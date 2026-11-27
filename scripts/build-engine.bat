@@ -1,0 +1,20 @@
+@echo off
+rem Build the Xash3D FWGS engine (unmodified upstream) into dist\<arch>.
+rem Usage: scripts\build-engine.bat x86^|x64
+rem Run from a PLAIN cmd: do NOT run vcvars first, otherwise waf fails with
+rem "Impossible to find a valid architecture for building ['msvc 17.0']".
+setlocal
+set ARCH=%1
+if "%ARCH%"=="" set ARCH=x86
+if not "%ARCH%"=="x86" if not "%ARCH%"=="x64" (echo usage: %~nx0 x86^|x64 & exit /b 1)
+for %%I in ("%~dp0..") do set ROOT=%%~fI
+if "%PYTHON%"=="" set PYTHON=%LOCALAPPDATA%\Programs\Python\Python314\python.exe
+set EXTRA=
+if "%ARCH%"=="x64" set EXTRA=-8
+
+cd /d "%ROOT%\engine\xash3d-fwgs" || exit /b 1
+"%PYTHON%" waf configure -o build\%ARCH% -s "%ROOT%\.tools\SDL2_VC" -T release %EXTRA% || exit /b 2
+"%PYTHON%" waf build || exit /b 3
+"%PYTHON%" waf install --destdir="%ROOT%\dist\%ARCH%" || exit /b 4
+copy /y "%ROOT%\.tools\SDL2_VC\lib\%ARCH%\SDL2.dll" "%ROOT%\dist\%ARCH%\" >nul || exit /b 5
+echo ENGINE %ARCH% OK
