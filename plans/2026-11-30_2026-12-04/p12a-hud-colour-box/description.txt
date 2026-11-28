@@ -1,0 +1,57 @@
+P12a — Soft-white HUD; health and ammo on grey rounded backing boxes (requested by the human on 2026-11-29)
+
+Feature F12.1. Goal and answers: the P12 section of goal.md (approved by the human on 2026-11-29, "accept all",
+relayed by the coordinator; OQ-H1 to OQ-H6). Task split pre-approved by the human on 2026-11-29 ("just do",
+relayed by the coordinator).
+
+Depends on: none (the HUD as delivered through P11). Can run in parallel with P12b; the two share no behaviour.
+Game-code change (fork release from the latest tf-base tag) and the hl gitlink bump, in that order.
+
+Requirement (human's words):
+  "I don't like the color of the HUD. They are yellow (if I'm correct). I want to use white, or a colour close to
+  white like the one now used for the log text at the top right of the screen. To keep the environment's lighting
+  from affecting the HUD, the HP HUD and the ammo HUD must be drawn inside a grey gradient box with rounded corners."
+
+User story:
+  - As a player, I read a neutral, near-white HUD whose health and ammo stay readable whatever the lighting behind
+    them, so that the HUD no longer looks like Half-Life's yellow and never washes out.
+
+Answers (human, 2026-11-29):
+  - H1: soft white, about 235/235/235.
+  - H2: the red "low health" and "no ammo" warning states stay red.
+  - H3: every HUD element that is yellow today turns soft white, not only health and ammo.
+  - H4: only health and ammo get a box, one box per element.
+  - H5: vertical gradient, lighter grey at the top and darker at the bottom; about 60 % opacity; corner radius about
+    8 px at 1080p, scaled with the resolution.
+  - H6: change the default colour and reset the saved value once, on the first run of the new build; players can
+    pick another colour afterwards and it is kept.
+
+Acceptance criteria:
+  1. On a fresh install, in single-player and multiplayer, every HUD element drawn in the HUD colour today (health,
+     ammo, weapon-selection buckets, pick-up history, flashlight and the rest) is drawn in soft white.
+  2. Low health and no ammo stay red as today.
+  3. On an existing install whose saved HUD colour is the old yellow default, the first run of the new build resets
+     the saved colour once to soft white. A colour the player sets afterwards survives restarts and is never reset
+     again.
+  4. The health read-out and the ammo read-out each sit inside their own backing box (grey, vertical gradient
+     lighter at the top, about 60 % opaque, rounded corners). No other element gets a box.
+  5. In a very bright scene (a white wall or bright sky) and a very dark one, the health and ammo numbers are
+     readable on their boxes. Screenshots of both are kept as evidence.
+  6. At 1280x720, 1920x1080 and 2560x1440 each box fully contains its read-out, its corners are rounded and scaled
+     with the resolution (about 8 px at 1080p), and it does not overlap other HUD elements.
+  7. With no weapon held there is no empty ammo box. When the read-outs are hidden (dead, spectator, intermission,
+     hud_draw 0) their boxes are hidden too.
+  8. Automated tests pass (self-test checks for the default colour, the one-time reset and the box sizing rule), and
+     smoke runs in single-player and on a listen server with a second client show no Host_Error.
+
+Existing tests that change: none expected. If one needs a change, the work stops and goes back to the human through
+the product-owner.
+
+Edge cases:
+  - A player who had chosen a non-default colour before the new build still gets the one-time reset (accepted).
+  - Very small resolutions or HUD scaling: the box shrinks with its read-out and never inverts or vanishes.
+  - Changing read-out widths (1 to 3 digits, the chambered-round "+1" of the USP): the box always contains the text.
+
+Out of scope:
+  - The minimap, the crosshair and the AWP scope overlay keep their own colours. Engine text (console, FPS/net
+    graph) is unchanged. No new player setting for the box.

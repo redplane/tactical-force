@@ -295,3 +295,40 @@ server entities, client events, prediction ← HUD ← renderer hooks (the rende
   dev-install only, hash-pinned in `import-dev-assets.bat`.
 - **Recorded deviations from CS (P11o):** no wall penetration; stance/movement tiers blended (P10a) instead of stepped;
   2.9 s reload; CS move speeds on a CS base (P11p); one zoom level; dry fire keeps the zoom; the movement blur of the scope overlay (TF's own rule; the world stays sharp).
+
+## Module map (P12, fork) — designed 2026-11-29
+
+Design approval for P12a-P12e came in advance from the human on 2026-11-29 ("just do, I only care about the final result"),
+relayed by the main session. Details are in each task's `architecture-design.md`.
+
+| Module | Where | Responsibility |
+|---|---|---|
+| `hud_style` (new, pure, client) + `HUD_DrawBackingBox` | `client/hud_style.{h,cpp}`, `client/hud_style_draw.cpp` | **P12a**: soft-white default (235/235/235), the one-time reset driven by the archived cvar `tf_hud_color_rev`, the health/ammo backing-box geometry (pad, radius 8 px at 1080 lines, gradient 96 → 32 grey, alpha 153) drawn with `pfnFillRGBABlend` (normal blending; `FillRGBA` is additive) |
+| Minimap (changed) | `client/hud_minimap.cpp` | **P12b**: the N/E/S/W letters and their discs are no longer drawn |
+| `tf_magazines` (new, pure, both DLLs) | `game_shared/weapons/tf_magazines.{h,cpp}` | **P12c**: DefaultMagazines per weapon (default 5, AWP 3, one table row per exception), the capped grants for a new weapon and a new duplicate, and `DecidePickup` (P11d's slot rule extended: a new duplicate gives ammo only, a dropped duplicate stays refused). "New weapon" = `m_iDefaultAmmo > 0` |
+| `CM3WeaponContext` + `tf_shotgun_reload` (new) | `game_shared/weapons/m3.{h,cpp}`, `tf_shotgun_reload.h` | **P12d**: the M3 (ID 21) and a reusable pure shell-by-shell reload state machine (phase in `m_fInSpecialReload`, interrupt in `weapon_data_t.iuser3`) |
+| `tf_ballistics` (changed) | `game_shared/weapons/tf_ballistics.{h,cpp}` | **P12d**: `Falloff::Linear` (trailing `BulletDef` fields) for the 12-gauge pellet: 15 to 590 u, linear to 1 at 1969 u, 1 to 3000 u |
+| `tf_pellets` (new, pure) + both weapon layers | `game_shared/weapons/tf_pellets.h`, `server/server_weapon_layer_impl.cpp`, `client/client_weapon_layer_impl.cpp` | **P12d**: independent seeds per pellet; pellet 1 keeps today's seeds, so one-bullet weapons are unchanged |
+| `tf_armoury` (new, pure) + `CArmoury` | `game_shared/weapons/tf_armoury.{h,cpp}`, `server/entities/armoury_entity.{h,cpp}` | **P12e**: item 10/11/25/29 → AWP/M3/USP/Colt, `count`, touch decision, removal tally and its one summary line; `CBasePlayer::TF_GiveNewItem` gives a weapon and reports whether anything was taken |
+
+Dependency direction is unchanged: pure tables and rules (`tf_ammo`, `tf_ballistics`, `tf_accuracy`, `tf_magazines`,
+`tf_shotgun_reload`, `tf_armoury`) ← weapon contexts ← server entities, client events and prediction ← HUD.
+
+## Cross-cutting (P12)
+
+- **IDs:** `weapon_m3` = 21 (CS `WEAPON_M3`), `12gauge` = ammo ID 19, `BULLET_PLAYER_12GAUGE` appended.
+- **Fork tags, in order:** P12a and P12b both branch from `tf-base-23`; the first merged is `tf-base-24`, the second merges
+  `master`, re-tests and is `tf-base-25` (recommended: P12b first). Then P12c `tf-base-26`, P12d `tf-base-27`, P12e
+  `tf-base-28`, each branched from the previous tag. Each `hl` PR bumps the gitlink in the same order.
+- **Configuration:** one archived client cvar `tf_hud_color_rev` (P12a); one import-script env var `TF_M3_ADDON_DIR` (P12d);
+  one `TF_DEV_TESTS`-only server command `tf_dev_armoury` (P12e). No secrets.
+- **Assets:** the M3 download plus CS's `m3_insertshell.wav`, `dryfire_rifle.wav`, HUD sheets, `shotgunshell.mdl` and the
+  `w_shotbox` pair (CS install's `valve`), dev-install only, hash-pinned; the import goes from 54 to 67 files and installs
+  the M3 all-or-nothing.
+- **Existing tests:** P12c changes the approved spawn-reserve check (24 → 60). P12d would fail five existing "no other ID"
+  guard assertions by design; they are listed in P12d's R1 and are **not** changed until the human confirms (P12d is
+  BLOCKED on that confirmation only). P12a, P12b and P12e change no existing test.
+- **References:** [RGD] adds `wpn_shared/wpn_m3.cpp`, `weapons.h:79-110` (`ArmouryItemPack`), `weapons.cpp:1576-1631`
+  (shotgun reload), `:2477-2860` (`CArmoury`); [CSC] adds `cl_dll/events/event_m3.cpp`, at the same pins.
+- **Recorded deviations from CS (P12d/P12e):** 6 pellets with a linear damage curve; the TF reload interrupt; carry 40;
+  no M3 tracer; armouries refill only on a map restart; unmapped armoury items are removed.

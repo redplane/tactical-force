@@ -377,3 +377,223 @@ P11o (AWP):
   during implementation (2026-11-29):** a fifth change, the AWP branch in `TestBoxFate` (`client/tf_weapons_selftest.cpp`).
 
 - [x] Approved by the human on 2026-11-29 (relayed by the coordinator).
+
+## P12 addition — HUD colour and box, minimap rim labels, M3 shotgun, armoury_entity, DefaultMagazines (2026-11-29)
+
+Status: **APPROVED by the human on 2026-11-29** ("accept all", relayed by the coordinator). Open questions:
+**38 of 38 resolved**, each with the recommended answer.
+Features: F12.1 to F12.5 in `features.md`. Tasks, in delivery order: `p12a-hud-colour-box/` and
+`p12b-minimap-no-rim-labels/` (in parallel), then `p12c-default-magazines/`, `p12d-m3-shotgun/`, `p12e-armoury-entity/`.
+Task split approved in advance by the human on 2026-11-29 ("just do, I only care about the final result", relayed
+by the coordinator).
+
+Requested by the human on 2026-11-29 (relayed by the coordinator, lightly cleaned up):
+
+> 1. HUD colour: "I don't like the color of the HUD. They are yellow (if I'm correct). I want to use white, or a
+>    colour close to white like the one now used for the log text at the top right of the screen. To keep the
+>    environment's lighting from affecting the HUD, the HP HUD and the ammo HUD must be drawn inside a grey gradient
+>    box with rounded corners."
+> 2. Minimap: "Remove the direction labels (North, South, West, East). I don't need them."
+> 3. Add a shotgun, weapon_m3 (Counter-Strike's M3). Model and sounds:
+>    `C:\Users\Techbank Software\Downloads\benelli_super_90` (third-party; never commit it).
+>    - Unlike CS: if the player presses Fire while a shell is being inserted, let that insertion finish, then play
+>      the after_reload animation. Once after_reload has finished, the player can click again to fire.
+>    - Each shot fires 6 small traces. Within 15 m each trace deals about 15 HP. Damage falls off linearly until
+>      50 m. Beyond 50 m each trace deals at least 1 HP.
+> 4. Support armoury_entity. For now: weapon_hkusp, weapon_coltpython, weapon_awp and weapon_m3 (after the M3 is
+>    added). Map the armoury item index to give the player the correct weapon. The Desert Eagle's index maps to
+>    weapon_coltpython.
+> 5. Each weapon has a property DefaultMagazines: 5 by default for every item, 3 for the AWP. When a weapon is given
+>    to the player, the backpack ammo is clip ammo x DefaultMagazines.
+
+## Goal
+
+Make the HUD readable and neutral in any lighting, with near-white text on a grey rounded backing box instead of
+Half-Life yellow. Declutter the minimap. Add the second Tactical Force primary weapon, the M3 pump shotgun, with a
+Tactical Force reload interrupt and pellet damage that depends on distance. Let Counter-Strike maps hand out the
+Tactical Force weapons through their `armoury_entity` pick-ups. Give every weapon a number of spare magazines, so a
+newly obtained weapon comes with a sensible ammo reserve.
+
+## Scope & assumptions
+
+In scope:
+- The HUD colour change, and a grey, rounded, gradient backing box behind the health and ammo read-outs, in SP and MP.
+- Removing the N/E/S/W rim labels from the P9 minimap.
+- `weapon_m3`: model, sounds, HUD sprites, ammo, firing, pellet damage with distance falloff, a shell-by-shell reload
+  with the Tactical Force interrupt rule, an accuracy profile (P10a model) and a move-speed penalty (P11p model).
+- `armoury_entity` on Counter-Strike maps (fy_dust_c11 is the test map) for the HK USP, Colt Python, AWP and M3.
+- A DefaultMagazines value per weapon that sets the reserve ammo when the player obtains that weapon.
+
+Out of scope (assumptions; correct me if wrong):
+- Other CS weapons, grenades, armour and the shield from `armoury_entity` (what happens to them is OQ-R2).
+- A buy menu, money, or team-based pick-up rules.
+- Wall penetration for M3 pellets; a second fire mode for the M3.
+- Committing any third-party file (the M3 download, files from the CS install). They reach the dev install only
+  through `scripts\import-dev-assets.bat`.
+- Any engine change (stock Xash3D FWGS).
+
+## Constraints that affect the stack
+
+- The M3 assets are a third-party download with no licence, and some files are missing. They go to the dev install
+  only (personal use).
+- The HUD box must keep the read-outs readable whatever the world lighting, in SP and MP.
+- `armoury_entity` item numbers come from Counter-Strike maps the team does not author. The mapping must match the
+  numbers CS map makers used (stock CS 1.6 plus the ReGameDLL extension for pistols).
+- Two requirements change approved decisions, and one of them changes an existing test: the P9 minimap rim labels
+  (OQ-C1) and the approved spawn reserve of 24 for the USP (OQ-C2).
+
+## Open questions
+
+All answered by the human on 2026-11-29 with "accept all" (relayed by the coordinator): each question takes the
+answer marked **(rec.)**.
+
+General:
+- [x] **OQ-G1 — Which sprint folder?** This batch is recorded in `plans/2026-11-30_2026-12-04/`, the live sprint that
+  already holds P9 to P11p. Keep it here **(rec.)**, or start a new sprint folder?
+  **Answer:** keep it in `plans/2026-11-30_2026-12-04/`.
+- [x] **OQ-G2 — Task order.** Proposed: the HUD colour and box, and the minimap labels (these two in parallel), then
+  DefaultMagazines, then the M3, then armoury_entity. Accept **(rec.)** or reorder?
+  **Answer:** accepted: P12a HUD colour and box and P12b minimap labels (in parallel), then P12c DefaultMagazines, then P12d M3, then P12e armoury_entity.
+
+Conflicts with approved decisions:
+- [x] **OQ-C1 — Minimap rim labels.** P9 approved "N/E/S/W on the rim" (`p9-minimap/description.txt`). Confirm they
+  are removed in both the rotating and the north-up modes **(rec.: yes, both modes)**. The heading read-out under the
+  circle was also approved in P9: does it stay **(rec.: it stays)** or go too?
+  **Answer:** the N/E/S/W rim labels are removed in both the rotating and the north-up modes; the heading read-out under the circle stays. Supersedes that part of P9.
+  Product-owner note (2026-11-29): P9 already removed the zone/heading label under the minimap on 2026-11-28 (human,
+  after the first screenshot), and today's build draws none. "Stays" is therefore recorded as "no change": the label
+  stays removed and is not brought back. Flagged to the human for confirmation in the P12 hand-off.
+- [x] **OQ-C2 — Spawn reserve.** OQ-P1 approved "USP 12 loaded + 24 reserve", and a self-test checks for 24. With
+  DefaultMagazines = 5 the reserve becomes 60. Confirm that the spawn loadout follows DefaultMagazines and that the
+  self-test changes to the new value **(rec.: yes)**. The alternative is to keep 24 at spawn as an exception.
+  **Answer:** the spawn loadout follows DefaultMagazines (USP 12 loaded + 60 reserve) and the self-test changes from 24 to 60. Explicitly confirmed by the human through this answer; supersedes that part of OQ-P1.
+
+HUD colour and box (requirement 1):
+- [x] **OQ-H1 — Which colour?** The "log text at the top right" could be the `tf_spread_debug` read-out (cream
+  255/220/120, which is still yellowish), the multiplayer kill notices, or the engine's FPS/net graph. Pick one:
+  (a) pure white 255/255/255; (b) soft white, about 235/235/235 **(rec.)**; (c) the exact colour of a text you name.
+  **Answer:** (b) soft white, about 235/235/235.
+- [x] **OQ-H2 — Warning colours.** Do the red "no ammo" and "low health" states stay red **(rec.: yes)**?
+  **Answer:** yes, the red warning states stay red.
+- [x] **OQ-H3 — How much of the HUD turns white?** (a) every HUD element that is yellow today: health, ammo, the
+  weapon-selection buckets, pick-up history, flashlight, and so on **(rec.)**; (b) only health and ammo.
+  **Answer:** (a) every HUD element that is yellow today turns soft white.
+- [x] **OQ-H4 — Which elements get the box?** Only health and ammo, as written **(rec.)**. One box per element
+  **(rec.)**, or one shared strip along the bottom of the screen?
+  **Answer:** only health and ammo get a box, one box per element.
+- [x] **OQ-H5 — Box look.** Gradient direction: (a) vertical, lighter grey at the top and darker at the bottom
+  **(rec.)**; (b) horizontal; (c) other. Opacity about 60 % **(rec.)**. Corner radius about 8 px at 1080p, scaled with
+  the resolution **(rec.)**. Give your own values if you prefer.
+  **Answer:** vertical gradient, lighter grey at the top and darker at the bottom; about 60 % opacity; corner radius about 8 px at 1080p, scaled with the resolution.
+- [x] **OQ-H6 — Existing installs.** The HUD colour setting is saved in `config.cfg`, so changing only the default
+  would leave existing installs yellow. (a) Change the default and reset the saved value once, on the first run of the
+  new build, so players can still pick another colour afterwards **(rec.)**; (b) force the colour and remove the
+  setting; (c) change the default only.
+  **Answer:** (a) change the default and reset the saved value once on the first run of the new build; players can pick another colour afterwards.
+
+M3 assets (requirement 3):
+- [x] **OQ-M1 — Missing files.** The download has no `m3_insertshell.wav` (the model asks for it) and no HUD sprites.
+  Take the missing files from the local Counter-Strike install, to the dev install only, never committed **(rec.)**?
+  **Answer:** yes, missing files come from the local Counter-Strike install, dev install only, never committed.
+- [x] **OQ-M2 — Sound file names.** Keep the sound paths built into the model, as was done for the AWP **(rec.)**? The
+  alternative is to rename them to the project convention `sound/weapons/m3/<role>_m3.wav`, which means remapping the
+  model's sound events.
+  **Answer:** keep the sound paths built into the model (AWP precedent).
+- [x] **OQ-M3 — Shell ejection.** The view model has a muzzle attachment but no shell-ejection attachment, and the
+  player model has no attachments. Use a fixed shell offset instead **(rec.)**? When is the shell ejected: at the pump
+  after each shot, as in CS **(rec.)**, or at the moment of the shot?
+  **Answer:** a fixed shell offset; the shell is ejected at the pump after each shot, as in CS.
+
+M3 behaviour (requirement 3):
+- [x] **OQ-M4 — Metres.** Use 1 m = 39.37 game units, so 15 m = 590 units and 50 m = 1969 units **(rec.)**?
+  **Answer:** 1 m = 39.37 units (15 m = 590 units, 50 m = 1969 units).
+- [x] **OQ-M5 — Damage curve.** Exactly 15 HP per pellet up to 15 m, falling linearly to 1 HP at 50 m, then 1 HP flat
+  beyond 50 m **(rec.)**? Six pellets then deal at most 90 HP up close.
+  **Answer:** 15 HP per pellet up to 15 m, linear to 1 HP at 50 m, 1 HP flat beyond.
+- [x] **OQ-M6 — Hit zones.** Is 15 HP the value for a body hit, with the usual head and limb multipliers on top
+  **(rec.)**, or 15 HP wherever the pellet lands?
+  **Answer:** 15 HP is a body hit; the usual head and limb multipliers apply on top.
+- [x] **OQ-M7 — Spread and range.** Use the P10a M3 spread cone (0.0675) **(rec.)**? Maximum pellet range: 3000 units
+  as in CS, beyond which a pellet does nothing **(rec.)**, or unlimited, so the 1 HP floor applies at any distance?
+  **Answer:** the P10a M3 cone (0.0675); maximum range 3000 units, beyond which a pellet does nothing.
+- [x] **OQ-M8 — Fire at the start of a reload.** If Fire is pressed during start_reload, before any shell is in, does
+  the M3 go straight to after_reload with no shell added **(rec.: yes)**, or must it insert one shell first?
+  **Answer:** yes, straight to after_reload with no shell added.
+- [x] **OQ-M9 — Clicks during after_reload.** Ignored, with no automatic shot when it ends, so the player must click
+  again **(rec.)**? Or remember one click and fire as soon as after_reload ends?
+  **Answer:** clicks during after_reload are ignored; no automatic shot; the player clicks again.
+- [x] **OQ-M10 — Held Fire.** If Fire is held down during a reload (not a fresh press), does it count as an interrupt
+  **(rec.: yes)**? After after_reload, does holding Fire shoot, or is a fresh press needed **(rec.: a fresh press)**?
+  **Answer:** held Fire counts as an interrupt during a reload; after after_reload a fresh press is needed to shoot.
+- [x] **OQ-M11 — Stats.** Counter-Strike values: 8 shells in the magazine, 0.875 s between shots, move speed 230 (a
+  reduction of 20 from the base 250) **(rec.)**? No extra round in the chamber, so at most 8 loaded **(rec.)**?
+  **Answer:** 8-shell magazine, 0.875 s between shots, move speed 230 (a reduction of 20), no chambered round.
+- [x] **OQ-M12 — Ammo type.** A new ammo type `12gauge` with its own map pick-up `ammo_12gauge`, because Half-Life's
+  `ammo_buckshot` is blocked by the map filter **(rec.)**. Carry limit 40 (8 x 5), because CS's 32 would cut the
+  DefaultMagazines reserve **(rec.)**? How many shells does one `ammo_12gauge` give: 8 **(rec.)**?
+  **Answer:** new ammo type `12gauge` with pick-up `ammo_12gauge` giving 8 shells; carry limit 40.
+- [x] **OQ-M13 — HUD slot.** The primary slot (slot 1), like the AWP **(rec.)**?
+  **Answer:** primary slot (slot 1).
+- [x] **OQ-M14 — Reload rules.** A reload adds shells one at a time up to 8, and does nothing when the magazine is
+  full or there is no reserve **(rec.)**?
+  **Answer:** yes: one shell at a time up to 8; nothing happens with a full magazine or no reserve.
+- [x] **OQ-M15 — Crosshair and accuracy.** The M3 gets the dynamic crosshair and the P10a shotgun accuracy behaviour
+  (no widening under sustained fire, as already approved for the shotgun archetype) **(rec.)**?
+  **Answer:** yes: dynamic crosshair and the P10a shotgun accuracy behaviour (no widening under sustained fire).
+
+DefaultMagazines (requirement 5):
+- [x] **OQ-D1 — On top of the loaded magazine?** A newly obtained USP has 12 loaded plus 60 in reserve **(rec.)**, or
+  60 in total (12 loaded plus 48 in reserve)?
+  **Answer:** on top of the loaded magazine (a new USP has 12 loaded + 60 reserve).
+- [x] **OQ-D2 — Where the value is set.** Fixed per weapon in the game code (5, AWP 3) **(rec.)**, or can a map or a
+  server setting override it?
+  **Answer:** fixed per weapon in the game code (5 by default, AWP 3); no map or server override.
+- [x] **OQ-D3 — Which ways of getting a weapon use it?** (a) map weapon pick-ups, the `give` command, the spawn
+  loadout and armoury_entity **(rec.)**; (b) a subset (name it).
+  **Answer:** (a) map weapon pick-ups, the `give` command, the spawn loadout and armoury_entity.
+- [x] **OQ-D4 — Duplicate pick-up.** If the player already has that weapon, give its magazines again, capped by the
+  carry limit, as Half-Life does with duplicates **(rec.)**, or give nothing?
+  **Answer:** a duplicate pick-up gives the magazines again, capped by the carry limit.
+- [x] **OQ-D5 — Dropped weapons.** A weapon dropped by a player carries only what is in its magazine, not a
+  DefaultMagazines reserve **(rec.)**?
+  **Answer:** yes, a dropped weapon carries only what is in its magazine.
+  Product-owner note (2026-11-29): read with the approved F11.4 rule, this means picking up a weapon a player dropped
+  never adds a DefaultMagazines reserve; F11.4 stays as delivered (the loaded rounds plus the reserve the player
+  carried of that ammo type travel with the weapon). Flagged to the human for confirmation in the P12 hand-off.
+- [x] **OQ-D6 — Carry limit.** The reserve is capped by the ammo type's carry limit **(rec.)**. With today's limits
+  only the AWP is affected, and it fits exactly (3 x 10 = 30, limit 30); the USP (60 of 100), Colt (30 of 36) and
+  M3 (40 of 40, if OQ-M12 is accepted) fit. Confirm the current limits stay **(rec.)**.
+  **Answer:** the reserve is capped by the carry limit; current limits stay (USP 100, Colt 36, AWP 30, M3 40).
+- [x] **OQ-D7 — Shared ammo types.** If two weapons use the same ammo type, each adds its own reserve, all capped by
+  the one carry limit **(rec.)**?
+  **Answer:** yes, each weapon adds its own reserve, capped by the one carry limit.
+
+armoury_entity (requirement 4):
+- [x] **OQ-R1 — Item numbers.** Stock CS 1.6 items 0 to 18 contain no pistols (10 = AWP, 11 = M3). The pistols exist
+  only in the ReGameDLL extension (25 = USP, 29 = Desert Eagle). Confirm the mapping 10 -> `weapon_awp`,
+  11 -> `weapon_m3`, 25 -> `weapon_hkusp`, 29 -> `weapon_coltpython` **(rec.)**.
+  **Answer:** confirmed: 10 -> `weapon_awp`, 11 -> `weapon_m3`, 25 -> `weapon_hkusp`, 29 -> `weapon_coltpython`.
+- [x] **OQ-R2 — Unmapped items.** fy_dust_c11 has 64 armoury entities (items 1 to 7, 10 to 13 and 15), and only 8 of
+  them map to Tactical Force weapons. (a) Remove the unmapped ones when the map loads, with one log line naming them
+  **(rec.)**; (b) keep them as invisible placeholders; (c) show their model but make them unusable.
+  **Answer:** (a) unmapped armoury entities are removed when the map loads, with one log line naming them.
+- [x] **OQ-R3 — The `count` key.** A CS armoury holds `count` items (default 1); each pick-up takes one, and the
+  model disappears at zero. Same here **(rec.)**?
+  **Answer:** yes, as in CS: each pick-up takes one, and the model disappears at zero.
+- [x] **OQ-R4 — Respawn.** Does an emptied armoury come back in multiplayer? (a) Only when the map restarts, since
+  Tactical Force has no rounds yet **(rec.)**; (b) after a delay (give the time); (c) never. In single-player it
+  never comes back **(rec.)**.
+  **Answer:** (a) multiplayer: only when the map restarts; single-player: never.
+- [x] **OQ-R5 — Slot already full.** If the player already has a weapon in that slot, the pick-up is refused and the
+  armoury stays, as in CS **(rec.)**, or is the held weapon dropped and replaced? Note that the USP and the Colt share
+  the secondary slot, so a player holding the USP cannot take a Colt from an armoury without dropping the USP first
+  under the recommended rule. If it is the same weapon the player already holds: take ammo only (per OQ-D4)
+  **(rec.)**, or refuse?
+  **Answer:** the pick-up is refused and the armoury stays when the slot holds a different weapon; the same weapon already held takes ammo only (per OQ-D4).
+- [x] **OQ-R6 — Ammo from an armoury.** The weapon comes with a full magazine plus the DefaultMagazines reserve
+  (OQ-D3) **(rec.)**?
+  **Answer:** yes, a full magazine plus the DefaultMagazines reserve.
+
+## Approval
+
+- [x] Approved by the human on 2026-11-29 ("accept all", relayed by the coordinator).

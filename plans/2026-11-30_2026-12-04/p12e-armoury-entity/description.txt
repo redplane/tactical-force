@@ -1,0 +1,60 @@
+P12e — armoury_entity gives Tactical Force weapons on Counter-Strike maps (requested by the human on 2026-11-29)
+
+Feature F12.5. Goal and answers: the P12 section of goal.md (approved by the human on 2026-11-29, "accept all",
+relayed by the coordinator; OQ-R1 to OQ-R6). Task split pre-approved by the human on 2026-11-29 ("just do",
+relayed by the coordinator).
+
+Depends on: P12c (DefaultMagazines) and P12d (the M3, item 11); as merged: P11d (slots and pick-up rules), P11n
+(fy_dust_c11), P11c, P11i, P11o (the other three weapons).
+Game-code change (fork release after P12d's) and the hl gitlink bump, in that order.
+
+Requirement (human's words):
+  "Support armoury_entity. For now: weapon_hkusp, weapon_coltpython, weapon_awp and weapon_m3 (after the M3 is
+  added). Map the armoury item index to give the player the correct weapon. The Desert Eagle's index maps to
+  weapon_coltpython."
+
+User story:
+  - As a player on a Counter-Strike map, I can walk over the map's weapon displays and take the Tactical Force
+    weapons they stand for, so that CS maps play with their intended weapon spots.
+
+Answers (human, 2026-11-29):
+  - R1: item 10 -> weapon_awp, 11 -> weapon_m3, 25 -> weapon_hkusp (USP), 29 -> weapon_coltpython (Desert Eagle).
+    Items 25 and 29 are the ReGameDLL numbering; stock CS 1.6 items 0 to 18 contain no pistols.
+  - R2: armouries with any other item are removed when the map loads, with one log line naming them.
+  - R3: the count key works as in CS: each pick-up takes one; the model disappears at zero.
+  - R4: multiplayer: an emptied armoury comes back only when the map restarts; single-player: never.
+  - R5: a different weapon already in that slot: the pick-up is refused and the armoury stays. The same weapon
+    already held: ammo only (P12c's duplicate rule).
+  - R6: the weapon comes as a new weapon: a full magazine plus the DefaultMagazines reserve.
+
+Acceptance criteria:
+  1. An armoury with item 10, 11, 25 or 29 shows and gives weapon_awp, weapon_m3, weapon_hkusp or weapon_coltpython.
+  2. Walking over it with that weapon's slot free gives the weapon with a full magazine and its DefaultMagazines
+     reserve, capped (P12c).
+  3. With a different weapon in that slot nothing is taken and the armoury stays. Holding the USP, a Colt armoury is
+     refused (they share the secondary slot); after dropping the USP it can be taken.
+  4. With the same weapon already held the player takes ammo only (the P12c duplicate amount, capped) and one item
+     is used up.
+  5. Each pick-up takes one of the armoury's count items (default 1); at zero the model disappears.
+  6. Multiplayer: emptied armouries come back only when the map restarts. Single-player: never.
+  7. Any other item number (other CS weapons, grenades, armour, the shield, unknown numbers) is removed at map load,
+     and one log line lists the removed item numbers and the count.
+  8. On fy_dust_c11 (64 armouries, items 1 to 7, 10 to 13 and 15) exactly the 8 armouries with mapped items remain
+     and work; the log line reports the others.
+  9. In multiplayer two players reaching one armoury at once never both take its last item, and every client sees
+     the model disappear.
+  10. Automated tests pass (self-test checks for the item mapping, unmapped removal, count, slot refusal and the
+      duplicate rule), and smoke runs in single-player and on fy_dust_c11 as a listen server with a second client
+      show no Host_Error.
+
+Existing tests that change: none expected. If one needs a change, the work stops and goes back to the human through
+the product-owner.
+
+Edge cases:
+  - count 0, negative or missing: treated as 1 (the CS default); never an error.
+  - Single-player save and load keeps each armoury's remaining count and visibility.
+  - A mapped weapon whose model is missing on the install: the weapon is still given; no crash.
+  - The full magazine and reserve when the reserve is already at the carry limit: P12c's cap rule.
+
+Out of scope:
+  - Other CS armoury items, a buy menu, teams, money and round restarts; the CS "use" key.

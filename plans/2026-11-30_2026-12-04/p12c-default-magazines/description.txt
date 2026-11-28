@@ -1,0 +1,65 @@
+P12c — DefaultMagazines: a new weapon brings spare magazines (requested by the human on 2026-11-29)
+
+Feature F12.3. Goal and answers: the P12 section of goal.md (approved by the human on 2026-11-29, "accept all",
+relayed by the coordinator; OQ-C2, OQ-D1 to OQ-D7). Task split pre-approved by the human on 2026-11-29 ("just do",
+relayed by the coordinator).
+
+Depends on: P12a and P12b only for fork release order (no shared behaviour); as merged: P11c (HK USP), P11d (drop
+and slots), P11f (chambered round), P11i (Colt Python), P11j (give), P11o (AWP). Blocks: P12d and P12e.
+Game-code change (fork release after the latest tag) and the hl gitlink bump, in that order.
+
+Requirement (human's words):
+  "Each weapon has a property DefaultMagazines: 5 by default for every item, 3 for the AWP. When a weapon is given
+  to the player, the backpack ammo is clip ammo x DefaultMagazines."
+
+User story:
+  - As a player, when I get a weapon I also get a fixed number of spare magazines for it, so that I can fight with it
+    straight away.
+
+Terms:
+  - Magazine size: the weapon's clip size, not counting a round in the chamber (USP 12, Colt 6, AWP 10, M3 8).
+  - New weapon: one that comes from a map weapon pick-up, the give command, impulse 101 (where it gives TF weapons),
+    the spawn loadout or an armoury_entity (P12e). A weapon a player dropped is not a new weapon.
+
+Answers (human, 2026-11-29):
+  - C2: the spawn loadout follows DefaultMagazines: USP 12 loaded + 60 reserve. The existing self-test that checks a
+    reserve of 24 changes to 60 (explicitly confirmed by the human). Supersedes OQ-P1's "12 + 24".
+  - D1: the reserve is on top of the loaded magazine.
+  - D2: the value is fixed per weapon in the game code (5 by default, AWP 3); no map or server override.
+  - D3: it applies to map pick-ups, give, the spawn loadout and armoury_entity.
+  - D4: a duplicate pick-up (the player already holds that weapon) gives the magazines again, capped.
+  - D5: a weapon a player dropped carries only what F11.4 already gives it; no DefaultMagazines reserve is added
+    (product-owner reading: F11.4's rule, loaded rounds plus the reserve that travelled with it, is unchanged;
+    flagged to the human).
+  - D6: the reserve is capped by the ammo type's carry limit; limits stay (45acp 100, 357mag 36, 338mag 30).
+  - D7: weapons sharing an ammo type each add their own reserve under the one carry limit.
+
+Acceptance criteria:
+  1. A new weapon arrives with a full magazine, and the player's reserve of its ammo type grows by magazine size x
+     DefaultMagazines, capped by the carry limit.
+  2. Results: HK USP 12 + 60, Colt Python 6 + 30, AWP 10 + 30. (The M3, 8 + 40, follows in P12d.)
+  3. Every spawn and respawn, in single-player and multiplayer, gives the USP 12 loaded and 60 in reserve. The
+     self-test reserve check changes from 24 to 60.
+  4. A player who already holds the same weapon and walks over a map-placed one keeps one weapon and gains the same
+     reserve amount, capped. (Holding a different weapon in that slot: F11.4's refusal is unchanged.)
+  5. Picking up a weapon a player dropped (G, death, or give swapping it out) adds no DefaultMagazines reserve;
+     F11.4's dropped-weapon ammo behaviour is unchanged.
+  6. With the reserve already at the carry limit, a new weapon still arrives with its full magazine and the reserve
+     stays at the limit.
+  7. give <code> (F11.10) gives the new weapon with its full magazine and reserve, capped.
+  8. Automated tests pass: self-test checks cover each weapon's reserve, the cap, the duplicate pick-up, the dropped
+     weapon (no bonus), the spawn loadout (60) and an invalid DefaultMagazines. Smoke runs in single-player and on a
+     listen server with a second client show no Host_Error.
+
+Existing tests that change: the spawn-loadout reserve check in client/tf_weapons_selftest.cpp (24 to 60), confirmed
+by the human. Any other test change stops the work and goes back to the human through the product-owner.
+
+Edge cases:
+  - give of the weapon already held: the old one is dropped with its reserve and the new one adds a fresh reserve,
+    capped (accepted: give is a cheat).
+  - The chambered round is not part of the magazine size: the USP reserve is 12 x 5 = 60, not 13 x 5.
+  - Single-player save and load keeps the reserve exactly.
+  - A negative or invalid DefaultMagazines gives no reserve and never errors.
+
+Out of scope:
+  - Ammo pick-ups (ammo_45acp and so on) and carry limits are unchanged. The M3 (P12d) and armoury_entity (P12e).
