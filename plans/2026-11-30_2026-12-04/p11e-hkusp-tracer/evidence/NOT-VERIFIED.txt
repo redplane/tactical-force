@@ -1,0 +1,15 @@
+Not verified or only partly verified (no Half-Life maps; a de_crossfire copy; scripts in .tools\p11a):
+- E2 "the streak lies on the line from the barrel tip to the decal": in slow motion (host_framerate 0.002) one screenshot shows a red
+  tracer streak on the line from the drawn barrel tip toward the impact (tracerred 1 to make it visible). The default tracer is thin
+  and lives 0.03-0.1 s, and the smoke and flash hide its first frames, so most screenshots show only the debug line. The
+  geometry is proved by the debug numbers: the start is the attachment 0 position rebuilt from the eye, 32 units along the line.
+- E3 cl_righthand 1 and FOV 50 / 120: the debug lines show the mirrored muzzle (x moves with the hand) and a small shift with FOV;
+  the screenshots show the gun on the correct side, but the tracer was not visible in them.
+- E4 (turning): the view-relative offset stayed constant (about 16.5 units from the eye) over a 28 degree turn between two shots.
+- E7/E8: the second client was driven by a script, not looked at; which of the two clients faced the other was not controlled, so
+  the two cases appear in one run: weaponmodel (wmAge 1) when the shooter was drawn, eye (wmAge 16 or more) when it was not.
+  The first position of the p_ muzzle (about 30 units in front of the shooter's eye, 6 to the side) looks plausible but was not
+  compared with a screenshot of the other player's barrel.
+- E7 third person (own weapon): the debug line says weaponmodel; the third-person camera could not be rotated, so the tracer start
+  at the p_ barrel was not seen in a screenshot.
+- The CS tracer frequency (OQ-E1) stays at every shot.

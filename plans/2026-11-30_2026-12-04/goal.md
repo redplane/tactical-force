@@ -142,9 +142,9 @@ takes its suggested default.
 # Goal: P11 — Counter-Strike-style weapons: remove the Half-Life weapons and the HEV suit, add the HK USP, drop and slots
 
 Status: **APPROVED by the human on 2026-11-28** (confirmed by the human 2026-11-28). Open questions:
-**11 of 11 resolved** (OQ-P1 to OQ-P11).
-Feature list: `features.md` (F11.1-F11.4). Tasks, in order: `p11a-remove-hl-weapons/`,
-`p11b-remove-hev-suit/`, `p11c-hk-usp/`, `p11d-weapon-drop-and-slots/`. Design: the P11 section of
+**15 of 15 resolved** (OQ-P1 to OQ-P11, and OQ-E1 to OQ-E4 for the P11e addition).
+Feature list: `features.md` (F11.1-F11.5). Tasks, in order: `p11a-remove-hl-weapons/`,
+`p11b-remove-hev-suit/`, `p11c-hk-usp/`, `p11d-weapon-drop-and-slots/`, `p11e-hkusp-tracer/`. Design: the P11 section of
 `architecture.md` and each task's `architecture-design.md`.
 
 Requested by the human on 2026-11-28 (verbatim extracts; the full wording is in each task's
@@ -238,5 +238,29 @@ take the architect's default; OQ-P2, P5, P6 and P7 were answered.
 
 ## Approval
 
-- [x] Approved by the human on 2026-11-28 (confirmed by the human 2026-11-28): the P11 feature set, the
-  architect's design, and the defaults OQ-P1 to OQ-P11, with OQ-P5 resolved as personal use.
+- [x] Approved by the human on 2026-11-28 ("approve both"): the P11 feature set, the architect's design,
+  and the defaults OQ-P1 to OQ-P11, with OQ-P5 resolved as personal use.
+
+## P11e addition — HK USP tracer (2026-11-28)
+
+Reported by the human on 2026-11-28 (verbatim): "the bullet trace does not come from the HK USP barrel
+(v model); the tracer line is long, I want it shorter and the start position should be a bit further
+from the pistol barrel".
+
+Goal: each USP tracer visibly leaves the pistol's barrel, a little in front of the muzzle, as a short
+streak to the impact point, in first person, third person and for other players. Feature F11.5, task
+`p11e-hkusp-tracer/`, after P11d. Out of scope: tracer colour and width, the shell ejection origin, and
+the engine's own tracer settings.
+
+Open questions: **4 of 4 resolved** (the human approved the design and its defaults on 2026-11-28,
+"approve").
+
+- [x] **OQ-E1 — Tracer frequency.** **Answer:** a tracer on every shot.
+- [x] **OQ-E2 — Default values.** **Answer:** start offset 32 units, length 64 units, speed 6000, as the
+  console settings `tf_tracer_offset`, `tf_tracer_length` and `tf_tracer_speed`. The human tunes them
+  live.
+- [x] **OQ-E3 — Shell ejection origin.** **Answer:** out of scope (a possible follow-up).
+- [x] **OQ-E4 — Attachment convention.** **Answer:** yes. "Attachment 0 = muzzle, attachment 1 = shell
+  ejection" is added to the asset convention in `CLAUDE.md`.
+
+- [x] Approved by the human on 2026-11-28 ("approve").

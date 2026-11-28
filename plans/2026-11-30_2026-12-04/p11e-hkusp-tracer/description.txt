@@ -1,0 +1,67 @@
+P11e — HK USP bullet tracer: start at the barrel, shorter (reported by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.5.
+
+Depends on: P11c (the HK USP, merged at tf-base-12) and P11d (tf-base-13). Fork base: tf-base-13.
+
+Requirement (human's words, relayed by the coordinator):
+  1. "The bullet tracer does not start at the HK USP barrel on the view model (v_hk-usp.mdl). Investigate
+     why and fix it."
+  2. "The tracer line is too long. They want it shorter, and starting a bit further out from the barrel,
+     not right at the muzzle."
+
+User story:
+  - As a player, I see each USP tracer leave from my pistol's barrel, as a short streak travelling to where
+    the bullet hits, so that the shot looks like it came from my gun.
+
+Terms:
+  - Muzzle: the barrel tip of the weapon model. In first person this is the view model's muzzle as drawn
+    on screen. For other players, and in third person, it is the barrel tip of the weapon in their hand.
+  - Start offset: the distance in front of the muzzle, along the tracer's path, where the tracer first
+    appears.
+
+Acceptance criteria:
+  1. First person, local player: the tracer's path starts at the USP view model's muzzle as drawn on
+     screen, plus the start offset along the path to the impact point. A screenshot of a shot shows the
+     tracer line pointing back to the barrel tip. This holds for cl_righthand 0 and 1, for
+     cl_viewmodel_fov 50, 90 and 120, and while turning quickly (the tracer never starts from the left
+     side of the screen).
+  2. The tracer ends at the bullet's impact point (the same point as the bullet decal) and never travels
+     past it.
+  3. The tracer is shorter than today. Its visible length is 64 units (today it is about 480), it first
+     appears 32 units in front of the muzzle, and it travels at 6000 units per second, the same speed as
+     today, so the travel time is unchanged (OQ-E2, resolved). These values are fixed, not random.
+  4. The start offset, length and speed can be tuned live from the console with tf_tracer_offset,
+     tf_tracer_length and tf_tracer_speed, with no restart, and the values are kept between sessions.
+     Out-of-range values are clamped to their limits (offset 0 to 256 units, length 8 to 600 units and
+     never more than the speed allows, speed 1000 to 20000 units per second). Non-numeric values fall back
+     to the default. Bad values never crash the game or hide the tracer for good.
+  5. With client weapon prediction off (cl_lw 0), the local player's tracer looks the same as with it on
+     (criteria 1-3).
+  6. Other players' tracers (seen by a second client on a listen server) start at the muzzle of the pistol
+     in that player's hand, plus the same start offset, with the same length. The same holds for the local
+     player in third person.
+  7. If the muzzle position is not available (the weapon was not drawn recently, for example a shooter
+     behind you), the tracer still appears. It starts from a fixed point near the shooter's right hand, in
+     front of the eye, and never from the left of the screen.
+  8. A tracer is drawn on every shot (OQ-E1, resolved), except point-blank shots where the impact is
+     closer than the start offset plus 16 units (48 units at the defaults). Then there is no tracer, and
+     the decal and sound are unchanged.
+  9. Shell ejection, the muzzle flash, decals, sounds and damage are unchanged.
+  10. Single-player and a listen server with a second client run with no Host_Error.
+  11. A developer readout (tf_tracer_debug 1) prints one console line per tracer: where its start came
+      from (view model, weapon model or the fallback point of criterion 7), the muzzle, start and impact
+      points, and the length, so criteria 1-8 can be checked against numbers.
+
+Out of scope:
+  - Tracer colour and width (engine tracer cvars); the shell ejection origin (OQ-E3, resolved: out of
+    scope, a possible follow-up); other weapons (none exist). The fix lives in shared event code, so
+    future weapons inherit it only if their models follow the asset convention "attachment 0 = muzzle,
+    attachment 1 = shell ejection" (OQ-E4, resolved).
+
+Change note (product-owner, 2026-11-28, approved by the developer gate and the human, "approve both"):
+the DRAFT header was replaced. Criterion 1 now covers turning quickly (test E4). Criterion 3 states the
+approved values (OQ-E2) and the unchanged speed. Criterion 4 names the console settings, keeps them
+between sessions, gives the limits and the non-numeric fallback. Criterion 8 adds the point-blank
+exception from the design (test E9). Criterion 11 (developer readout) was added for tests E2 and E6-E8.
+Out of scope marks OQ-E3 and OQ-E4 as resolved and states the attachment convention.
