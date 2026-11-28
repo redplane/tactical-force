@@ -290,3 +290,81 @@ Open questions: **4 of 4 resolved** (the human approved the design and its defau
 - [x] **OQ-F4 — Existing tests.** **Answer:** no existing test changes.
 
 - [x] Approved by the human on 2026-11-28 ("approve").
+
+## P11n, P11p and P11o addition — test map, Counter-Strike move speeds, AWP (2026-11-29)
+
+Status: **APPROVED by the human on 2026-11-29** (relayed by the coordinator). Open questions: **15 of 15 resolved.**
+Features: F11.14 (P11n), F11.16 (P11p), F11.15 (P11o) in `features.md`. Tasks, in delivery order:
+`p11n-fy-dust-c11/`, `p11p-cs-move-speed/`, `p11o-awp/`. Design: each task's `architecture-design.md`.
+
+Requested by the human on 2026-11-29 (relayed by the coordinator; full wording in each `description.txt`):
+
+> Bring the CS map fy_dust_c11 into the game and use it to test the AWP. Missing resources may come from the
+> Counter-Strike install, to the dev install only, never committed.
+> A new weapon `weapon_awp`, primary, HUD slot 1, with a CS-style one-level scope; while moving the scoped view is
+> a bit blurred, standing still or crouched it is sharp.
+> "I want to change the speed of Half life to Counter strike, apply to other weapons as well."
+
+## Goal
+
+Give the team a Counter-Strike test map with long sight lines, make every player move at Counter-Strike speeds
+(a base of 250 that a heavy weapon lowers, never to a standstill), and add the first Tactical Force primary weapon, the AWP, with a CS-style
+scope whose picture blurs while the player moves, so sniping rewards standing still or crouching.
+
+## Scope & assumptions
+
+In scope: `fy_dust_c11` and its missing textures and sky on the dev install; a base top speed of 250 that a held
+weapon can only reduce (by its penalty, down to a minimum walking-speed floor); the AWP, its `.338 Lapua Magnum` ammo,
+its scope overlay, its mandatory movement blur and its speed penalty (210 unscoped, 150 scoped).
+
+Out of scope: CS pick-up entities on maps; CS acceleration, stopping and walk speeds; any wider change to
+`hud_draw`; wall penetration; a chambered round for the AWP; a second zoom level; committing any third-party file.
+The P11 out-of-scope item "per-weapon movement speed" (2026-11-28) is superseded by P11p.
+
+## Constraints that affect the stack
+
+- The map and the AWP assets are third-party (a download with no licence and the local CS install): dev install
+  only, through the import script (personal use, OQ-P5).
+- The blur must not depend on any player setting, including `gl_posteffects 0` (human requirement).
+- The speed change affects every player's movement in single-player and multiplayer, including client prediction.
+
+## Open questions
+
+All answered by the human on 2026-11-29 (relayed by the coordinator).
+
+P11n (test map):
+- [x] **OQ-N1 — Import `cstrike.wad`?** **Answer:** no; the map uses none of its textures.
+- [x] **OQ-N2 — CS pick-up entities on the map?** **Answer:** ignored (as any unknown CS entity); the AWP is given
+  with `give awp`.
+- [x] **OQ-N3 — Where the map lives?** **Answer:** the dev install only; never committed.
+- [x] **OQ-N4 — The author's `.log` note?** **Answer:** not copied (it holds personal contact data).
+
+P11p (Counter-Strike move speeds):
+- [x] **OQ-S0 — Separate task?** **Answer:** yes, P11p, delivered before P11o.
+- [x] **OQ-S1 — Speed with no weapon?** **Answer:** 250 ("250 = base speed"), not CS's 240.
+- [x] **OQ-S2 — Colt Python speed?** **Answer:** 250 ("since it is a pistol"). HK USP and the dev primary 250 too.
+- [x] **OQ-S3 — Other movement settings?** **Answer:** top speed only. HL acceleration, stopping speed and walk speed
+  stay; `sv_maxspeed` stays 320. Dead players and observers have no limit.
+- [x] **OQ-S4 — Speed model (changed by the human on 2026-11-29, replacing absolute per-weapon speeds):**
+  **Answer:** the base speed is 250. Weapons do not set a speed of their own; the held weapon *reduces* the top speed
+  from the base by its penalty: USP, Colt and dev primary no reduction (250), no weapon 250, AWP to 210 unscoped and
+  150 scoped. A minimum-speed floor applies: however large the reduction, the player always keeps at least a walking
+  speed and is never stopped from moving. The exact floor value and the penalty form are the architect's decision.
+
+P11o (AWP):
+- [x] **Zoom and fire (OQ-W1, W2, W3, W4, W13):** **Answer:** one zoom level, field of view 40; a scoped shot drops
+  the zoom and it returns after the 1.45 s bolt; unscoped spread +0.08; no crosshair unscoped; a dry fire while
+  scoped keeps the zoom.
+- [x] **Movement (OQ-W5, W15, OQ-S4):** **Answer:** the AWP reduces the base 250 to 210 unscoped and 150 scoped (P11p).
+- [x] **Blur (OQ-W6, W7, W8, W16):** **Answer:** soft (about 5 px at 1080p), fading in and out over 0.15 s, shown
+  while moving: in the air or on a ladder, or upright and faster than 10 u/s; crouched is always sharp. Mandatory: it
+  cannot be turned off, even with `gl_posteffects 0`. If the blur cannot be drawn, a veil at 0.45 opacity is shown.
+- [x] **Drawing (OQ-W9, W17, W18) and the view model:** **Answer:** the scope is drawn in code and the overlay is
+  always drawn whatever `hud_draw` says; only the overlay ignores `hud_draw`, the rest of the HUD is unchanged (OQ-W18
+  option a). While zoomed the `v_` model is hidden (explicit human requirement).
+- [x] **Numbers (OQ-W10, W11, W12):** **Answer:** CS values: 115 damage with falloff, 10 rounds plus 30 carried,
+  `.338 Lapua Magnum` (`338mag`), 2.9 s reload, no chambered round; one shell 0.55 s after the shot; the model's
+  built-in sound names are kept.
+- [x] **Existing tests (OQ-W14):** **Answer:** the four existing self-test changes are confirmed.
+
+- [x] Approved by the human on 2026-11-29 (relayed by the coordinator).

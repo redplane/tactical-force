@@ -1,0 +1,49 @@
+TFSCOPE viewmodel hidden=0
+B_START 
+B_ZOOM_IN 
+TFSCOPE zoom=1 fov=40 side=client
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE baked tap=1.50 sigma=5.00 px at 1080 reticle=1 min_alpha_surround=1.000 min_alpha_reticle=0.251 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+TFSCOPE blur steady=0 amount=0.111
+TFSCOPE overlay level=1 amount=0.11 floor=0.25
+TFSCOPE overlay level=2 amount=0.33 floor=0.25
+TFSCOPE overlay level=3 amount=0.56 floor=0.25
+TFSCOPE overlay level=4 amount=0.78 floor=0.25
+TFSCOPE overlay level=5 amount=1.00 floor=0.25
+B_MOVE 
+TFSCOPE blur steady=1 amount=0.889
+TFSCOPE overlay level=4 amount=0.89 floor=0.25
+TFSCOPE overlay level=3 amount=0.67 floor=0.25
+TFSCOPE overlay level=2 amount=0.44 floor=0.25
+TFSCOPE overlay level=1 amount=0.22 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+B_SHOT 
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFSHELL queue ent=2 t=54.084
+TFSOUND weapons/awp/awp.wav ent=2
+TFSCOPE viewmodel hidden=0
+TFSHELL eject ent=2 t=54.672 late=0.038
+TFSCOPE resume fov=40 side=client
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+B_RESUMED 
+B_KILL_ZOOMED 
+B_DEAD 
+TFSCOPE viewmodel hidden=0
+B_RESPAWNED 
+B_LW0 
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+B_LW0_ZOOMED 
+TFSHELL queue ent=2 t=72.633
+TFSOUND weapons/awp/awp.wav ent=2
+TFSCOPE viewmodel hidden=0
+TFSHELL eject ent=2 t=73.184 late=0.002
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+B_LW0_SHOT_DONE 
+B_END 

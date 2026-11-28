@@ -314,6 +314,9 @@ Terms used below:
 | F11.11 | Unused HL weapon assets moved out of the dev install | Should | P11k clean HL dev install | F11.9, F11.10 (merge order) |
 | F11.12 | Minimal Half-Life base install (NPCs, items, grenades, box model) | Should | P11l minimal valve | F11.11, F11.10 (merge order), F11.4 |
 | F11.13 | Colt Python per-shot spread penalty and recovery | Should | P11m Colt shot recovery | F11.9, F10.1, F10.2 |
+| F11.14 | Test map `fy_dust_c11` on the dev install | Should | P11n fy_dust_c11 | none (uses the P11c/P11i import script) |
+| F11.16 | Counter-Strike move speeds: base 250, weapon penalties, minimum floor | Must | P11p CS move speed | F11.3, F11.9, F11.4 |
+| F11.15 | AWP sniper rifle: one-level scope, mandatory movement blur | Must | P11o AWP | F11.14, F11.16, F11.4, F11.6, F11.8, F11.10, F10.1, F10.2 |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
 builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
@@ -323,7 +326,11 @@ then P11h, P11i, P11j and P11k (all added 2026-11-28: the shell flag, the Colt P
 sources; P11k is `hl`-only and follows P11j for merge order), then P11l (added 2026-11-28: the minimal
 base install; it extends P11k's tool and quarantine and needs a new game-code release after P11j),
 strictly in sequence, then P11m (added 2026-11-29: the Colt's per-shot spread penalty; it shares no files with
-P11l and can run in parallel with it, but its fork release follows the latest tag). P11b depends on P11a only for merge order
+P11l and can run in parallel with it, but its fork release follows the latest tag), then, added 2026-11-29 and delivered strictly in this order (human,
+2026-11-29): P11n (the test map, `hl` only), P11p (CS move speeds; the next fork release) and P11o (the AWP; the fork
+release after P11p's, tested on P11n's map). P11n and P11p share no files; P11o needs both (it uses P11p's
+speed-penalty rule and both P11n and P11o extend the import script). Feature IDs follow the order the designs were
+written (F11.15 AWP, F11.16 speeds), not the delivery order. P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
 
@@ -940,6 +947,163 @@ quick follow-up shots are really less accurate than a rested shot.
 - A visual-only kick; movement or jump penalties; changes to the USP or other weapons, to recoil, damage, fire
   rate or the rest cone, or to the model, networking, prediction or crosshair code beyond the Colt's values; P11l.
 
+### F11.14 — Test map `fy_dust_c11` on the dev install (P11n)
+
+Requested by the human on 2026-11-29: bring the CS map `fy_dust_c11` (downloaded to
+`C:\Users\Techbank Software\Downloads\fy_dust_c11`) into the game as the AWP's test map; missing resources may come
+from `C:\Games\Counter-Strike Half-Life Edition`, to the dev install only, never committed. OQ-N1 to OQ-N4 answered by
+the human on 2026-11-29 (relayed by the coordinator): `cstrike.wad` is not imported, the CS pick-up entities are
+ignored, the map stays on the dev install only, and the author's `.log` note is not copied.
+
+**User story.** As the developer and tester, I can load `fy_dust_c11` in single-player and multiplayer, so the AWP
+(F11.15) can be tested on a map with long sight lines.
+
+**Acceptance criteria**
+- Given the dev-asset import is run, then the map, the `cs_dust` texture file and the six images of the `blue` sky
+  are copied into the dev install, each checked against its expected fingerprint; the total the import reports grows
+  by these 8 files; running it twice gives the same result.
+- Given the import, then the download folder and the CS install are unchanged (only read), and nothing from either is
+  committed; a copy placed under the mod's content folder cannot be committed by accident.
+- Given a source file that differs from its expected fingerprint, then that file is skipped with a mismatch message
+  and the existing install copy is unchanged; given a missing source, then that file is skipped with a missing-source
+  message and every other file is still copied.
+- Given single-player, when I start the map, then every wall shows its sand texture (no missing-texture pattern), the
+  blue sky is drawn, and the ladders work.
+- Given a listen server with a second client, then both players spawn on the map's multiplayer spawns and can see and
+  shoot each other.
+- Given the CS-only entities on the map (weapon pick-ups and buy rules), then they are ignored with only the engine's
+  normal "no spawn function" developer messages (OQ-N2).
+- Given the import was not run, then the game still starts, the run script prints a note that the map is not
+  imported, and asking for the map gives the engine's normal missing-map message, never a `Host_Error`.
+- Given the map smoke check, then it passes; SP and MP logs show no `Host_Error`. No existing test changes.
+
+**Edge cases & error handling**
+- The map lists `cstrike.wad` but uses none of its textures; it is not imported (OQ-N1), so only a harmless
+  missing-WAD developer message may appear.
+- If the `cs_dust` texture file is removed after import, the map still loads with missing-texture messages only.
+- The map's absolute texture-file paths are harmless (the engine finds texture files by name).
+- The author's `.log` note contains personal contact data; it is never copied or quoted (OQ-N4).
+- The download folder is only read: nothing in it is written, renamed, deleted or run.
+
+**Out of scope / assumptions**
+- Spawning TF weapons from the CS pick-up entities (a possible later feature, OQ-N2); committing the map or any of its
+  files (OQ-N3); changes to the smoke-check tools; other CS maps.
+
+### F11.15 — AWP sniper rifle: one-level scope, mandatory movement blur (P11o)
+
+Requested by the human on 2026-11-29: `weapon_awp`, a primary weapon on HUD slot 1, with a CS-style scope; while the
+player moves the scoped view is slightly blurred, standing still or crouched it is sharp. All of OQ-W1 to OQ-W18 were
+answered by the human on 2026-11-29 (relayed by the coordinator; see `goal.md`): OQ-W5, W8, W15 and W17 changed the
+defaults, OQ-W16 takes the default veil, OQ-W18 is option (a) (only the overlay ignores `hud_draw`), and the four
+existing self-test changes are confirmed (OQ-W14). The hidden view model while zoomed is an explicit human
+requirement.
+
+**User story.** As a player, I can carry an AWP as my primary weapon and scope in with the right mouse button; I must
+stand still or crouch to get a sharp scope picture, and carrying it, even more scoping it, slows me down.
+
+**Acceptance criteria**
+- Given single-player or multiplayer, then `weapon_awp` (code `awp`) exists in the Primary slot: key 1 selects it,
+  `give awp` gives it, and the one-weapon-per-slot rule (F11.4) applies.
+- Given the handling, then it follows the CS 1.6 AWP: 115 damage with range falloff, a 1.45 s bolt cycle between
+  shots, CS recoil, semi-automatic (one shot per press), 10 rounds; every reload fills to 10, never 11 (no chambered
+  round, F11.6) and takes 2.9 s; no wall penetration.
+- Given ammo, then it uses `.338 Lapua Magnum` (`338mag`, carry 30); `ammo_338mag` gives 10 and has a world model and
+  a HUD icon; the ammo travels with the weapon when dropped (F11.4).
+- Given the right mouse button, then it toggles one zoom level (field of view 40) in and out with a zoom click sound;
+  there is never a second level.
+- Given a scoped shot, then the zoom drops at the shot and comes back after the 1.45 s bolt; a reload, a weapon switch,
+  a drop or death ends the zoom; a dry fire while scoped keeps the zoom.
+- Given the spread, then the scoped spread depends on stance and movement (CS tiers) and the unscoped spread is the
+  scoped spread + 0.08.
+- Given the crosshair, then there is no crosshair when not zoomed; while zoomed the scope replaces it.
+- Given zoomed, then a CS-style scope drawn by the game is shown (round view, black surround, thin cross lines), and
+  it is always shown, whatever `hud_draw` says; only the scope overlay ignores `hud_draw` (OQ-W18 a).
+- Given zoomed, then the `v_` model is hidden; it is visible again whenever the zoom ends (unzoom, a scoped shot until
+  the zoom resumes, reload, weapon switch) and is never missing while not zoomed (except while dead).
+- Given zoomed and moving (in the air or on a ladder, or on the ground upright and faster than 10 u/s), then the
+  scoped view is softly blurred (about 5 px at 1080p), fading in over 0.15 s; standing still, or crouched on the
+  ground (still or crouch-walking), it is sharp, fading out over 0.15 s. The scope lines stay sharp.
+- Given any player setting, including `gl_posteffects 0`, `hud_draw 0` and `crosshair 0`, then the blur still appears
+  while zoomed and moving; it cannot be turned off. If the blur cannot be drawn, a veil at 0.45 opacity is shown
+  instead.
+- Given the AWP in hand, then its penalty reduces the top speed from the base 250 to 210, and to 150 while zoomed
+  (F11.16's penalty rule and floor); switching, dropping, dying or respawning applies the other weapon's (or no
+  weapon's, 250) speed.
+- Given a shot, then one big rifle shell is ejected about 0.55 s after it; the fire sound is the AWP's own; the
+  model's built-in bolt, magazine and draw sounds keep their names; dry fire has its own empty sound.
+- Given a dev install, then the assets follow the weapon-asset layout and arrive only through the hash-checked import
+  script; nothing third-party is committed; without them the game still starts.
+- Given a spawn, then the loadout is unchanged (HK USP).
+- Given the self-tests, then they pass; exactly four existing checks change (OQ-W14): the two tf_weapons_selftest
+  "no other ammo ID" guards move from 18 to 19, the ammo-row count becomes 3, and the tf_accuracy_selftest "no other
+  profile" guard also excepts the AWP. SP and a listen server with a second client on `fy_dust_c11` run with no
+  `Host_Error`.
+
+**Edge cases & error handling**
+- A crouch-jump is in the air, so it blurs; a crouch-walk on the ground stays sharp.
+- In multiplayer the zoom appears one round trip after the click (as in CS 1.6); the slow-down is felt at once.
+- 11 presses with 10 loaded: 10 shots, the 11th is a dry click that keeps the zoom.
+- Reload with 10 loaded or no reserve does nothing; reloading while zoomed unzooms first.
+- A drop or death while zoomed leaves no overlay and no lingering zoom; the dropped box holds the AWP and its reserve.
+- The CS AWP pick-ups on `fy_dust_c11` do not spawn (F11.14); tests use `give`.
+- A leg hit does not kill a 100 HP player; a chest, stomach or head hit does.
+
+**Out of scope / assumptions**
+- A second zoom level; wall penetration; a chambered round; a wider `hud_draw` change (OQ-W18 b); a spawn loadout
+  with the AWP; scope picture files from the CS install; renaming the model's built-in sounds.
+
+### F11.16 — Counter-Strike move speeds: base 250, weapon speed penalties, a minimum floor (P11p)
+
+Requested by the human on 2026-11-29 (answer to OQ-W15): "I want to change the speed of Half life to Counter strike,
+apply to other weapons as well." A separate task before P11o (OQ-S0). Answers on 2026-11-29 (relayed by the
+coordinator): the base speed is 250, replacing HL's 320; HK USP 250, Colt Python 250 ("since it is a pistol"), dev
+primary 250, no weapon 250 ("250 = base speed", not CS's 240); dead and observing players have no limit; top speed
+only, so HL acceleration, stopping speed and walk speed stay; `sv_maxspeed` stays 320. This supersedes the P11
+out-of-scope item "per-weapon movement speed" (2026-11-28).
+
+**Speed model changed by the human on 2026-11-29 (relayed by the coordinator), replacing absolute per-weapon
+speeds:** the base speed is 250. A weapon does not set a speed of its own; the held weapon *reduces* the top speed
+from the base by its penalty. The HK USP, the Colt Python and the dev primary have no reduction (250); no weapon is
+250; the AWP reduces it to 210 unscoped and 150 scoped (F11.15). A minimum-speed floor applies: however large the
+reduction, the player always keeps at least a walking speed and is never stopped from moving. The exact floor value
+and the form of the penalty are the architect's design decision.
+
+**User story.** As a player, I move at Counter-Strike speeds: the base is 250, and a heavy weapon slows me down
+from it, but never to a standstill.
+
+**Acceptance criteria**
+- Given single-player or multiplayer, when I run with the HK USP, the Colt Python or (dev builds) the dev primary,
+  then my top speed is the base 250 (was 320): these weapons have no reduction.
+- Given I hold no weapon (all dropped), then my top speed is 250.
+- Given a weapon that declares no penalty, then it runs at the base 250; a weapon with a penalty lowers the top speed
+  from the base (the AWP to 210, and 150 scoped, in F11.15). No weapon ever raises the speed above the base.
+- Given any weapon and any penalty, however large, then the top speed is never below the minimum walking speed
+  defined in the design: the player can always move.
+- Given I switch, drop, pick up, die or respawn, then the new weapon's (or no weapon's) speed applies at once, also
+  during the draw animation.
+- Given I am dead or observing, then no speed limit is applied by this rule; spectator movement is unchanged.
+- Given the walk key, crouching, ladders, acceleration and stopping, then they behave as in HL today apart from the
+  lower top speed (OQ-S3).
+- Given multiplayer with weapon prediction on and off (`cl_lw 1` and `0`), when I switch weapons while running, then
+  the client and the server agree on the speed, with no visible snap or prediction error.
+- Given a server whose `sv_maxspeed` is below 250, then that lower value still applies to everyone; the default
+  `sv_maxspeed` stays 320 and no engine change, config change or new setting is made.
+- Given the self-tests, then the new speed checks pass and no existing check changes; SP and a listen server with a
+  second client run with no `Host_Error`.
+
+**Edge cases & error handling**
+- A weapon whose penalty is negative or invalid never runs faster than 250; a penalty that would go below the floor
+  is held at the floor (the minimum walking speed defined in the design).
+- Crouch-running is a fraction of the top speed, so it is slower than before (about 83 instead of about 107).
+- HL single-player maps built for 320 may have long running jumps that become harder or impossible; CS maps (such as
+  `fy_dust_c11`) are built for 250. Accepted as the request's consequence.
+- The accuracy model's "full run" reference is already 250, so a full run now lands exactly on the moving tier; the
+  crosshair and accuracy values are unchanged.
+
+**Out of scope / assumptions**
+- CS acceleration, stopping and walk-key values (OQ-S3); changing `sv_maxspeed` or any config; a player-settable speed;
+  CS's VIP, freeze-period and observer speeds.
+
 ---
 
 ### Open questions (P11)
@@ -948,7 +1112,8 @@ None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-
 OQ-F4 (P11f) and OQ-G1 to OQ-G3 (P11g) the same day, as were OQ-H1 to OQ-H2 (P11h), OQ-I1 to OQ-I6 (P11i),
 OQ-J1 to OQ-J4 (P11j), OQ-K1 to OQ-K4 (P11k) and OQ-L1 to OQ-L9 (P11l), all at their defaults. OQ-M1 to
 OQ-M4 (P11m) were taken as accepted at their defaults on 2026-11-29 (the human asked the team to keep working
-without stops). The P11k and
+without stops). OQ-N1 to OQ-N4 (P11n), OQ-S0 to OQ-S4 (P11p) and OQ-W1 to OQ-W18 (P11o) were answered by the human
+on 2026-11-29 (relayed by the coordinator; see `goal.md`). The P11k and
 P11l moves themselves still need the human's separate confirmation of the printed list. Anything new goes back to the human
 through the product owner.
 
@@ -1004,3 +1169,14 @@ through the product owner.
   (`client/tf_accuracy_selftest.cpp` lines 456, 466-473, 474-475) change, accepted by the same choice. Additions
   to the draft: the rest cone after deploy and reload, the part-way recovery shot, both crosshair styles and the
   readout, the frame-rate check, the self-test criterion, and the edge cases.
+- 2026-11-29: F11.14 (P11n, test map `fy_dust_c11`), F11.15 (P11o, AWP) and F11.16 (P11p, Counter-Strike move speeds)
+  added from the human's requests and the architect's drafts (P11n §9, P11o §12, P11p §9). The human answered every
+  open question on 2026-11-29 (relayed by the coordinator; `goal.md`). Delivery order P11n, P11p, P11o; the IDs keep
+  the designs' numbering. The human then changed the speed model the same day (OQ-S4): a base of 250 that a held
+  weapon can only reduce by its penalty (AWP 210 / 150 scoped; USP, Colt, dev primary and no weapon unreduced),
+  with a minimum walking-speed floor whose value and penalty form the architect sets; F11.15 and F11.16 are worded in
+  those terms. This replaces the drafts' absolute per-weapon speeds and P11p's no-weapon 240 (now 250). F11.16
+  supersedes the P11 out-of-scope item "per-weapon movement speed". OQ-W18 is option (a): only the scope overlay
+  ignores `hud_draw`, so F10.4 is unchanged. Additions to the drafts: the import fingerprint and missing-source
+  cases, the run-script note, the ladder blur rule, the hidden view model in every zoom-ending case, the four
+  confirmed self-test changes, the speed floor, the invalid-penalty case, the crouch-speed and HL-map jump edge cases.
