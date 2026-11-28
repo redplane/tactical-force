@@ -1,7 +1,7 @@
 """Compile-log and engine-log checks (P5 design section 6.3). Standard library only.
 
 CLI: logcheck.py compile <log>
-     logcheck.py engine <log> --map <name>
+     logcheck.py engine <log> --map <name> [--client] [--no-world-lights]
 Exit: 0 pass, 9 findings with severity error, 2 log missing.
 """
 from __future__ import annotations
@@ -27,7 +27,8 @@ ENGINE_ERRORS = [r"Host_Error", r"Custom renderer disabled", r"Mod_LoadCubemaps:
 ENGINE_WARNINGS = [r"couldn't load grassinfo"]
 ENGINE_ALLOW = [r"Unable to find tf_\w+\.mip", r"Unable to find (sky|origin|null|clip)\.mip",
                 r"SDL: \[Error\] Unknown sensor type"]
-ENGINE_REQUIRE = [r'Dll loaded for game "Tactical Force', r"\d+ world lights"]
+WORLD_LIGHTS_REQUIRE = r"\d+ world lights"
+ENGINE_REQUIRE = [r'Dll loaded for game "Tactical Force', WORLD_LIGHTS_REQUIRE]
 
 
 def scan(text: str, errors: list, allow: list, severity: str = "error") -> list:
@@ -53,12 +54,14 @@ def check_compile(path: str) -> list:
     return scan(_read(path), COMPILE_ERRORS, [])
 
 
-def check_engine(path: str, map_name: str, client: bool = False) -> list:
+def check_engine(path: str, map_name: str, client: bool = False, require_world_lights: bool = True) -> list:
     """client=True: the log is from a joining client, so the map is seen in `status`, not in Spawn Server."""
     text = _read(path)
     findings = scan(text, ENGINE_ERRORS, ENGINE_ALLOW)
     findings += scan(text, ENGINE_WARNINGS, ENGINE_ALLOW, "warning")
     for pattern in ENGINE_REQUIRE:
+        if not require_world_lights and pattern == WORLD_LIGHTS_REQUIRE:
+            continue
         if not re.search(pattern, text):
             findings.append(LogFinding("error", 0, "missing required line", pattern))
     template = r"map:\s+%s\b" if client else r"Spawn Server: %s\b"
@@ -73,6 +76,8 @@ def main(argv: list) -> int:
     ap.add_argument("log")
     ap.add_argument("--map")
     ap.add_argument("--client", action="store_true", help="log of a client that joined a server")
+    ap.add_argument("--no-world-lights", action="store_true",
+                    help="per-map opt-out of the world-lights requirement (third-party maps without pxrad data)")
     args = ap.parse_args(argv)
     try:
         if args.mode == "compile":
@@ -80,7 +85,7 @@ def main(argv: list) -> int:
         else:
             if not args.map:
                 ap.error("--map is required for engine mode")
-            findings = check_engine(args.log, args.map, args.client)
+            findings = check_engine(args.log, args.map, args.client, not args.no_world_lights)
     except OSError as exc:
         print("logcheck: cannot read %s: %s" % (args.log, exc), file=sys.stderr)
         return 2
