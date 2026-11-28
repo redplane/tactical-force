@@ -1,0 +1,89 @@
+textures: 0 generated, 6 up to date
+=== tmpleak
+
+PrimeXT Tools v.0.90 (Nov 28 2026, commit tf-base-1, arch amd64, platform win32)
+
+Current pxcsg settings
+Name                 |  Setting  |  Default
+---------------------|-----------|-------------------------
+developer             [       2 ] [       2 ]
+wadtextures           [      on ] [      on ]
+nullify trigger       [      on ] [      on ]
+noclip                [     off ] [     off ]
+onlyents              [     off ] [     off ]
+CSG chop epsilon      [ 0.040000] [ 0.040000]
+compatibility mode    [ PrimeXT ] [ PrimeXT ]
+
+rootdir D:\big-projects\hl\.tools\build\bsp-x64
+source: tmpleak.map
+
+textures/origin width 16, height 16
+LoadMapFile: Valve Hammer 3.4
+
+   25 brushes
+   21 entities
+CreateBrush:        
+0%textures/tf_dev_concrete width 512, height 512
+.textures/tf_dev_tiles width 512, height 512
+..textures/tf_dev_chrome width 512, height 512
+10%..textures/tf_dev_bricks width 512, height 512
+.20%...textures/tf_dev_plate width 512, height 512
+30%...40%...50%...60%...70%textures/tf_dev_crate width 512, height 512
+...80%...90%...100% (0.02 secs)
+
+World Size: (2112 1088 448)
+
+CSGBrush:           
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100% (0.01 secs)
+
+  119 used faces
+total texture data 312 bytes
+0 seconds elapsed
+
+PrimeXT Tools v.0.90 (Nov 28 2026, commit tf-base-1, arch amd64, platform win32)
+
+Current pxbsp settings
+Name                 |  Setting  |  Default
+---------------------|-----------|-------------------------
+developer             [       2 ] [       2 ]
+max node size         [    Auto ] [    Auto ]
+merge faces depth     [       1 ] [       1 ]
+notjunc               [     off ] [     off ]
+noclip                [     off ] [     off ]
+nofill                [     off ] [     off ]
+portal chop epsilon   [ 0.040000] [ 0.040000]
+force vis             [      on ] [      on ]
+compatibility mode    [ PrimeXT ] [ PrimeXT ]
+
+CreateHull: 0
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100% (0.00 secs)
+                         === LEAK in hull 0 ===
+                         === LEAK in hull 0 ===
+                         === LEAK in hull 0 ===
+                         === LEAK in hull 0 ===
+58 nodes (51 after merging)
+BSP probably has a leak, writing portal file: tmpleak.prt
+t-junction: 0 seconds elapsed
+CreateHull: 1
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100% (0.00 secs)
+                         === LEAK in hull 1 ===
+                         === LEAK in hull 1 ===
+                         === LEAK in hull 1 ===
+                         === LEAK in hull 1 ===
+49 nodes (41 after merging)
+CreateHull: 2
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100% (0.00 secs)
+                         === LEAK in hull 2 ===
+                         === LEAK in hull 2 ===
+                         === LEAK in hull 2 ===
+                         === LEAK in hull 2 ===
+57 nodes (49 after merging)
+CreateHull: 3
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100% (0.00 secs)
+                         === LEAK in hull 3 ===
+                         === LEAK in hull 3 ===
+                         === LEAK in hull 3 ===
+                         === LEAK in hull 3 ===
+49 nodes (41 after merging)
+5 seconds elapsed
+LEAK: see D:\big-projects\hl\.tools\build\bsp-x64\tactical-force\maps\tmpleak.lin 
