@@ -13,22 +13,35 @@ model: sonnet
 
 # Project wiring — hl (READ FIRST — overrides the generic guidance below)
 
-This agent runs inside the **hl** repository. Values marked **TBD** are not decided yet. If a value
-you need is still TBD, **stop and report it**. Do not choose a stack, layout or command yourself.
+This agent runs inside the **hl** repository. The stack is decided (2026-11-28); these values are
+binding. If something you need is not covered here, **stop and report it**.
 
-- **Stack:** TBD (decided by the architect with human approval).
-- **Source layout:** TBD.
-- **Guidelines (the rubric):** TBD. If `guidelines/basics` exists, start at
+- **Stack:** C++ game code from **PrimeXT** (fork `redplane/PrimeXT`, submodule `game/primext`) on the
+  **stock, unmodified Xash3D FWGS** engine (submodule `engine/xash3d-fwgs`). Never edit the engine.
+  Windows **x64 only** for now (x86 deferred). Must support single-player **and** multiplayer.
+  hlsdk-portable is no longer used. Design: `plans/2026-11-23_2026-11-27/primext-investigation.md`.
+- **Source layout:** `game/primext/` (fork: `server/`, `client/`, `common/`, `game_shared/`,
+  `pm_shared/`, `utils/`); `content/tactical-force/` (gameinfo, licences, mod content); `scripts/`
+  (build/run); `dist/` and `.tools/` are git-ignored build output and scratch.
+- **Game-code changes** go into the fork: branch `tf/<slug>` from the latest `tf-base-N` tag, PR into
+  the fork's `master`, merge, tag `tf-base-N+1`, then a PR in `hl` bumps the `game/primext` gitlink.
+  Backported upstream fixes carry a `Backport-of: <repo>@<sha>` trailer.
+- **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md`, the architect's design, and the existing code.
 - **Where tasks & planning documents live:** repo files under **`plans/<Monday>_<Friday>/`**: one
   `<N>. <Task title>/` folder per task with `description.txt`, `architecture-design.md` and your
   `implementation-plan.md`. If the prompt names an external system, read the task from there.
-- **Database diagram:** TBD path (suggested `docs/database-diagram.md`, DBML syntax).
-- **Build / test / lint commands:** TBD.
-- **Pull requests:** platform TBD (GitHub `gh pr create --base <base>` or GitLab
-  `glab mr create --target-branch <base>`). **Branch convention:** TBD (suggested
-  `features/<slug>`).
+- **Database diagram:** not applicable (no database).
+- **Build / run / test commands (x64; the scripts call vcvars themselves):**
+  `scripts\build-engine.bat x64`, `scripts\build-game.bat`, `scripts\build-tools.bat` (map/model
+  compilers), `scripts\run.bat x64 +map <map>` (listen server: add `+maxplayers 4`). There is no
+  automated test suite yet: a task's tests are a clean x64 build plus a logged smoke run
+  (single-player map, listen server with a second client, no `Host_Error`). No lint step.
+- **Pull requests:** GitHub, `gh pr create --base <base>` in `redplane/tactical-force` or
+  `redplane/PrimeXT`, ready for review. You may merge your own PR (merge commit) once its tests pass.
+  Never force-push or rewrite `main`/`master`; never delete repos or branches without explicit human
+  confirmation. **Branch convention:** `features/<slug>` in `hl`, `tf/<slug>` in the fork.
 
 # Security — never expose secrets (NON-NEGOTIABLE)
 

@@ -1,0 +1,61 @@
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+START Sat 11/28/2026  4:18:36.26
+CMake Warning:
+  Ignoring extra path from command line:
+
+   ""-DCMAKE_SHARED_LINKER_FLAGS_RELEASE=/DEBUG""
+
+
+-- External vcpkg installation found at path: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\vcpkg
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x86-windows-static...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x86/cl.exe
+The following packages are already installed:
+    fmt:x86-windows-static@10.1.0 -- git+https://github.com/microsoft/vcpkg@d8209382ca192426861c6aa91d217ea8512bda46
+    imgui:x86-windows-static@1.89.9 -- git+https://github.com/microsoft/vcpkg@37d78911bfdf98548568771acd72f7e6a88d1e58
+    physx:x86-windows-static@4.1.2#6 -- D:\big-projects\hl\.tools\primext-spike\overlay-ports\physx
+  * vcpkg-cmake:x64-windows@2023-05-04 -- git+https://github.com/microsoft/vcpkg@88a7058fc7fa73a9c4c99cfcae9d79e2abf87a5a
+  * vcpkg-cmake-config:x64-windows@2022-02-06#1 -- git+https://github.com/microsoft/vcpkg@8d54cc4f487d51b655abec5f9c9c3f86ca83311f
+The package fmt provides CMake targets:
+
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt)
+
+    # Or use the header-only version
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt-header-only)
+
+imgui provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(imgui CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE imgui::imgui)
+
+All requested installations completed successfully in: 481 us
+-- Running vcpkg install - done
+-- Library postfix: 
+-- Building for 32-bit
+-- Compiled binaries output directory: D:/big-projects/hl/.tools/primext-spike/build/x86/Release/primext/bin/
+-- Configuring done (30.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: D:/big-projects/hl/.tools/primext-spike/build/x86
+CONFIGURED Sat 11/28/2026  4:19:07.10
+[1/2] Updating build info
+-- Build info up to date: 64fe05d
+[1/2] Install the project...
+-- Install configuration: "Release"
+CMake Error at client/cmake_install.cmake:36 (file):
+  file INSTALL cannot find
+  "D:/big-projects/hl/.tools/primext-spike/build/x86/Release/primext/bin/client.pdb":
+  No error.
+Call Stack (most recent call first):
+  cmake_install.cmake:37 (include)
+
+
+FAILED: CMakeFiles/install.util 
+C:\Windows\system32\cmd.exe /C "cd /D D:\big-projects\hl\.tools\primext-spike\build\x86 && "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -P cmake_install.cmake"
+ninja: build stopped: subcommand failed.
+BUILD FAIL 
