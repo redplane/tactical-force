@@ -16,7 +16,8 @@ Visual mockup (APPROVED by the human on 2026-11-28, proposals included):
   Scope: the minimap only. The other HUD elements in the mockup (health, armor, ammo, timer,
   crosshair) are context, not part of this task.
   Approved mockup behaviours (now requirements): map rotates with the player's view
-  (north-up as an option); player arrow + view cone at the centre; N/E/S/W on the rim; teammates as
+  (north-up as an option); player arrow + view cone at the centre; [N/E/S/W on the rim: removed
+  2026-11-29, see the change note]; teammates as
   blue dots, spotted enemies as orange diamonds, objectives as A/B badges; out-of-range teammates and
   objectives pinned to the rim; zone name + heading under the circle.
 
@@ -35,3 +36,9 @@ architecture-design.md: APPROVED by the human on 2026-11-28. All open questions 
 architect's defaults.
 
 Gate: no code until the human approves the mockup and the architecture design.
+
+Change note (2026-11-29, product-owner): the human asked to remove the direction labels ("Remove the direction
+labels (North, South, West, East). I don't need them."; goal.md OQ-C1, approved with "accept all"). The
+"N/E/S/W on the rim" requirement is withdrawn in both the rotating and the north-up modes, together with the dark
+discs behind the letters. The label under the minimap stays removed (2026-11-28 change above). Delivered by
+P12b (p12b-minimap-no-rim-labels/, feature F12.2); the P9 code stays as delivered until then.

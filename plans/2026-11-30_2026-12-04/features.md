@@ -1195,3 +1195,221 @@ through the product owner.
   still impossible to turn off; the `gl_posteffects` and veil wording is dropped); the blurred overlay never goes
   below 0.25 opacity and the black surround is always opaque; a fifth existing-test change (the AWP branch in
   `TestBoxFate`) is approved. `p11o-awp/description.txt` carries the matching change note.
+
+## P12 — HUD colour and box, minimap rim labels, DefaultMagazines, M3 shotgun, armoury_entity
+
+Goal and decisions: the P12 section of `goal.md` (approved by the human on 2026-11-29 with "accept all"; OQ-G1 to
+OQ-R6, 38 of 38 resolved, each at its recommended answer). The full numbered criteria are in each task's
+`description.txt`; the criteria below match them.
+
+Terms used below:
+- **Soft white:** the HUD colour about 235/235/235 (OQ-H1).
+- **Backing box:** a grey, vertical-gradient (lighter at the top), about 60 % opaque box with rounded corners (about
+  8 px at 1080p, scaled with the resolution) drawn behind one HUD read-out (OQ-H5).
+- **Magazine size:** a weapon's clip size, not counting a round in the chamber (USP 12, Colt 6, AWP 10, M3 8).
+- **DefaultMagazines:** how many spare magazines a newly obtained weapon brings: 5 by default, AWP 3.
+- **New weapon:** a weapon that comes from a map weapon pick-up, the `give` command, impulse 101 where it still
+  gives TF weapons, the spawn loadout or an `armoury_entity` (OQ-D3). A weapon a player dropped is not a new weapon.
+- **Metre:** 39.37 game units (OQ-M4).
+
+### Priority & sequencing
+
+| ID    | Feature                                              | MoSCoW | Task                         | Depends on |
+|-------|------------------------------------------------------|--------|------------------------------|------------|
+| F12.1 | Soft-white HUD; health and ammo on backing boxes     | Must   | P12a HUD colour and box      | none (P11 HUD as delivered) |
+| F12.2 | No N/E/S/W labels on the minimap rim                 | Must   | P12b minimap no rim labels   | none (P9 as delivered) |
+| F12.3 | DefaultMagazines: new weapons bring spare magazines  | Must   | P12c DefaultMagazines        | none (F11.3, F11.9, F11.15 as delivered) |
+| F12.4 | M3 pump shotgun with 12-gauge ammo                   | Must   | P12d M3 shotgun              | F12.3 |
+| F12.5 | `armoury_entity` gives TF weapons on CS maps         | Must   | P12e armoury_entity          | F12.3, F12.4 |
+
+Build order (OQ-G2): P12a and P12b in parallel (they share no behaviour; their fork releases still go out one after
+the other, each from the latest tag), then P12c, P12d, P12e strictly in sequence. P12d needs P12c so the M3 is born
+with its magazines; P12e needs P12c for the armoury ammo and P12d for item 11.
+
+---
+
+### F12.1 — Soft-white HUD; health and ammo on backing boxes (P12a)
+
+**User story.** As a player, I read a neutral, near-white HUD whose health and ammo stay readable whatever the
+lighting behind them, so that the HUD no longer looks like Half-Life's yellow and never washes out.
+
+**Acceptance criteria**
+- Given a fresh install, in single-player and multiplayer, then every HUD element that is yellow today (health,
+  ammo, weapon-selection buckets, pick-up history, flashlight and any other element drawn in the HUD colour) is drawn
+  in soft white.
+- Given low health or no ammo, then those warning states stay red as today (OQ-H2).
+- Given an existing install whose saved HUD colour is the old yellow default, when the new build runs for the first
+  time, then the saved colour is reset once to soft white. A colour the player sets afterwards is kept across
+  restarts and is not reset again (OQ-H6).
+- Given the HUD is shown, then the health read-out and the ammo read-out each sit inside their own backing box; no
+  other element gets a box (OQ-H4).
+- Given a very bright scene (a white wall or sky) and a very dark one, then the health and ammo numbers are readable
+  on their boxes in both.
+- Given resolutions of 1280x720, 1920x1080 and 2560x1440, then each box fully contains its read-out, its corners
+  are rounded and scaled with the resolution, and the box does not overlap the other HUD elements.
+- Given no weapon held (no ammo read-out), then no empty ammo box is drawn. Given a dead player, spectator,
+  intermission or `hud_draw 0`, then the boxes are hidden with the read-outs they back.
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- A player who had already chosen a non-default colour before the new build: the one-time reset still applies
+  (accepted; the player can set it again).
+- HUD scale or a very small resolution: the box shrinks with its read-out and never inverts or disappears.
+- Ammo read-out widths change (1, 2, 3 digits, the chambered-round "+1"): the box always contains the text.
+
+**Out of scope / assumptions**
+- The minimap, the crosshair and the AWP scope overlay keep their own colours. Engine text (console, FPS/net graph)
+  is unchanged. No new player setting for the box.
+
+### F12.2 — No N/E/S/W labels on the minimap rim (P12b)
+
+**User story.** As a player, I see a minimap without compass letters, so that it is less cluttered.
+
+**Acceptance criteria**
+- Given the minimap in rotating mode and in north-up mode, then no N, E, S or W letter and none of their dark
+  backing discs are drawn on the rim (OQ-C1).
+- Given the minimap, then everything else is unchanged: rotation, arrow, view cone, teammates, enemies, objective
+  badges, rim-pinned markers, height chevrons, frame and size.
+- Given the minimap, then no heading or zone label is drawn under it (unchanged since P9's 2026-11-28 change).
+- Given a smoke run on de_crossfire, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- Objective badges and markers pinned to the rim where the letters used to be stay readable and are not hidden.
+
+**Out of scope / assumptions**
+- Any other minimap change. This supersedes P9's "N/E/S/W on the rim" requirement.
+
+### F12.3 — DefaultMagazines: new weapons bring spare magazines (P12c)
+
+**User story.** As a player, when I get a weapon I also get a fixed number of spare magazines for it, so that I can
+fight with it straight away.
+
+**Acceptance criteria**
+- Given a new weapon, then it arrives with a full magazine and the player's reserve of its ammo type grows by
+  magazine size x DefaultMagazines, capped by the ammo type's carry limit (OQ-D1, OQ-D6).
+- Given the values fixed in the game code (OQ-D2): HK USP 12 + 60, Colt Python 6 + 30, AWP 10 + 30 (DefaultMagazines
+  3), M3 8 + 40 (from F12.4). No map key or server setting changes them.
+- Given a spawn or respawn in single-player or multiplayer, then the USP has 12 loaded and 60 in reserve; the
+  self-test that checked 24 now checks 60 (OQ-C2, confirmed by the human).
+- Given the player already holds the same weapon and picks up a map-placed one (or an armoury one, F12.5), then the
+  weapon is not duplicated and the reserve grows by the same amount, capped by the carry limit (OQ-D4).
+- Given a weapon a player dropped (G, death, or `give` swapping it out), when anyone picks it up, then no
+  DefaultMagazines reserve is added: F11.4 applies unchanged (its loaded rounds plus the reserve that travelled with
+  it) (OQ-D5).
+- Given two weapons with the same ammo type, then each adds its own reserve, capped by one carry limit (OQ-D7).
+- Given the reserve is already at the carry limit, then a new weapon still arrives with its full magazine and the
+  reserve stays at the limit.
+- Given the self-test and a smoke run, then all checks pass and there is no `Host_Error`.
+
+**Edge cases & error handling**
+- `give` of the weapon already held (F11.10): the old one is dropped with its reserve and the new one adds a fresh
+  reserve, capped. Accepted: `give` is a cheat.
+- The chambered round (F11.6) is not counted in the magazine size: the USP reserve is 12 x 5 = 60, not 13 x 5.
+- Single-player save and load keeps the reserve exactly.
+- A weapon with an invalid DefaultMagazines (negative) gives no reserve and never errors.
+
+**Out of scope / assumptions**
+- Ammo pick-ups (`ammo_45acp` and so on) are unchanged. Carry limits are unchanged (USP 100, Colt 36, AWP 30).
+
+### F12.4 — M3 pump shotgun with 12-gauge ammo (P12d)
+
+**User story.** As a player, I carry a Counter-Strike M3 pump shotgun in my primary slot that is deadly up close
+and weak far away, and whose reload I can interrupt to fire again, so that close-quarters fights reward it.
+
+**Acceptance criteria**
+- Given `give` with the M3's code or `weapon_m3`, or a map-placed `weapon_m3`, then the player gets the M3 in the
+  primary slot (slot 1) with 8 loaded and 40 in reserve (F12.3), with its view, player and world models and its
+  sounds.
+- Given the M3 fires, then 6 pellets leave within the P10a M3 cone (0.0675) and one shot follows another no faster
+  than every 0.875 s.
+- Given a pellet hits at 15 m (590 units) or closer, then it deals 15 HP for a body hit; between 15 m and 50 m the
+  damage falls linearly to 1 HP at 50 m (1969 units); beyond 50 m it deals 1 HP up to 3000 units, and nothing beyond
+  3000 units (OQ-M5, OQ-M7). Head and limb hits apply the usual multipliers to that value (OQ-M6).
+- Given a test at measured distances (for example 5 m, 15 m, 32.5 m, 50 m, 60 m), then the logged per-pellet damage
+  matches the curve: 15, 15, 8, 1, 1 (within rounding).
+- Given reload with a magazine below 8 and a reserve above 0, then start_reload plays, shells go in one at a time
+  until 8 or the reserve runs out, then after_reload plays. Given a full magazine or no reserve, then reload does
+  nothing (OQ-M14).
+- Given Fire is pressed or held while a shell is being inserted, then that insertion finishes (the shell counts),
+  after_reload plays, and no shot is fired.
+- Given Fire is pressed or held during start_reload, then after_reload plays straight away with no shell added
+  (OQ-M8, OQ-M10).
+- Given after_reload is playing, then clicks are ignored and no shot fires when it ends; after it ends, a fresh Fire
+  press is needed to shoot; holding Fire across it does not shoot (OQ-M9, OQ-M10).
+- Given an empty magazine and a reserve, when Fire is pressed, then the dry-fire sound plays and no pellet leaves;
+  the automatic reload behaviour matches the other TF weapons.
+- Given each shot, then one shell is ejected at the pump, from a fixed offset (OQ-M3). There is no chambered round
+  (OQ-M11).
+- Given the M3 is held, then the top speed is 230 (a penalty of 20 from the base 250, F11.16) (OQ-M11).
+- Given the M3, then the dynamic crosshair follows the P10a shotgun behaviour and does not widen under sustained fire
+  (OQ-M15).
+- Given ammo, then the M3 uses a new ammo type `12gauge` with a carry limit of 40; a map `ammo_12gauge` gives 8
+  shells, has a world model and a HUD icon, and the ammo travels with the weapon when dropped (F11.4) (OQ-M12).
+- Given a dev install, then the M3's files come from the download folder and missing ones (`m3_insertshell.wav`,
+  HUD sprites) from the local Counter-Strike install, through the import script only; nothing is committed (OQ-M1).
+  The sound paths built into the model are kept (OQ-M2).
+- Given multiplayer with prediction on and off, then firing, the interrupted reload and the animations show no
+  glitch on the shooter or on another client.
+- Given the self-test and smoke runs in single-player and on fy_dust_c11 as a listen server with a second client,
+  then all checks pass and there is no `Host_Error`.
+
+**Edge cases & error handling**
+- Drop, weapon switch, death or `give` during a reload: the reload stops, shells already inserted stay.
+- Reserve runs out part-way through a reload: after_reload plays and the M3 is ready to fire.
+- Pellets that hit the same target add up; the total is never above 90 HP for a body hit.
+- A missing import source: the import script reports the missing file and does not install a broken M3.
+- Primary slot already taken: the usual F11.4 rule for pick-ups and F11.10 rule for `give`.
+
+**Out of scope / assumptions**
+- Wall penetration; a second fire mode; an M3 spawn loadout; Half-Life's `ammo_buckshot` stays blocked.
+
+### F12.5 — `armoury_entity` gives TF weapons on CS maps (P12e)
+
+**User story.** As a player on a Counter-Strike map, I can walk over the map's weapon displays and take the
+Tactical Force weapons they stand for, so that CS maps play with their intended weapon spots.
+
+**Acceptance criteria**
+- Given an armoury with item 10, 11, 25 or 29, then it shows and gives `weapon_awp`, `weapon_m3`, `weapon_hkusp` or
+  `weapon_coltpython` respectively (item 29 is CS's Desert Eagle) (OQ-R1).
+- Given a player walks over an armoury whose weapon's slot is free, then they get the weapon as a new weapon: a full
+  magazine plus the DefaultMagazines reserve (F12.3, OQ-R6).
+- Given the player already holds a different weapon in that slot, then nothing is taken and the armoury stays (OQ-R5).
+- Given the player already holds the same weapon, then they take ammo only (F12.3's duplicate rule) and one item is
+  used up (OQ-R5, OQ-D4).
+- Given the `count` key (default 1), then each pick-up takes one item and the model disappears at zero (OQ-R3).
+- Given multiplayer, then emptied armouries come back only when the map restarts; given single-player, they never
+  come back (OQ-R4).
+- Given any other item number (other CS weapons, grenades, armour, shield, or an unknown number), then the entity is
+  removed when the map loads, and one log line names the removed items and how many (OQ-R2).
+- Given fy_dust_c11 (64 armouries, items 1 to 7, 10 to 13 and 15), then exactly the 8 armouries with mapped items
+  remain and work, and the rest are removed with the log line.
+- Given multiplayer, then two players reaching one armoury at once never both take its last item, and every client
+  sees the model disappear.
+- Given the self-test and smoke runs (single-player and a listen server with a second client on fy_dust_c11), then
+  all checks pass and there is no `Host_Error`.
+
+**Edge cases & error handling**
+- `count` 0 or negative: treated as 1 (the CS default); never an error.
+- Single-player save and load keeps each armoury's remaining count and whether it is shown.
+- An armoury whose mapped weapon model is missing on the install: the weapon is still given; no crash.
+- Holding the USP and walking onto a Colt armoury: refused (they share the secondary slot); dropping the USP first
+  allows it.
+
+**Out of scope / assumptions**
+- Other CS armoury items, a buy menu, teams, money and round restarts.
+
+### Open questions (P12)
+
+None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
+readings are flagged to the human in the hand-off: OQ-C1 (the heading label under the minimap was already removed in
+P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is unchanged).
+
+### Change log (P12)
+
+- 2026-11-29: F12.1 to F12.5 added from the human's requirements and the architect's code survey (relayed by the
+  coordinator); the human approved the P12 goal with "accept all". F12.2 supersedes P9's "N/E/S/W on the rim"
+  (`p9-minimap/description.txt` has a change note). F12.3 supersedes OQ-P1's spawn reserve of 24 (now 60) and
+  changes one existing self-test (24 to 60), confirmed by the human.
+- 2026-11-29: task split P12a to P12e approved in advance by the human ("just do, I only care about the final result",
+  relayed by the coordinator). Task folders: `p12a-hud-colour-box/`, `p12b-minimap-no-rim-labels/`,
+  `p12c-default-magazines/`, `p12d-m3-shotgun/`, `p12e-armoury-entity/`.
