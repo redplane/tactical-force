@@ -44,6 +44,19 @@ a second copy of `dist\x64` with `-port 27016 +connect 127.0.0.1`.
 
 Everything is written to git-ignored folders (`dist\`, `.tools\`). Half-Life data is never copied into the repo.
 
+## Minimap
+
+A circular HUD minimap is drawn in the top-left corner on every map (generated at load from the BSP, no
+overview image needed). Console variables (client, saved): `tf_minimap` (0/1), `tf_minimap_size` (0 = auto,
+else 128..480 px), `tf_minimap_zoom` (units from the centre to the rim, default 1500), `tf_minimap_rotate`
+(1 rotates with the view, 0 is north-up), `tf_minimap_alpha`, `tf_minimap_texel`, `tf_minimap_slice_step`,
+`tf_minimap_slice_above`, `tf_minimap_slice_below`, `tf_minimap_cache`, `tf_minimap_debug` (1 logs, 2 shows
+the unsliced map). Server: `tf_radar`, `tf_radar_hz`, `tf_radar_fov` (teammate and spotted-enemy data).
+Commands: `tf_minimap_rebake`, `tf_minimap_dump` (writes `minimap_dump\<map>_full.tga` and the current
+slice into the game folder, for checking only). With `gl_renderer 0` (engine renderer) the minimap is hidden.
+Objectives come from `func_bomb_target`, `info_bomb_target` and `info_tf_objective` (key `label`); see
+`game\primext\TACTICAL_FORCE.md`. The minimap has no text label.
+
 ## Environment Variables
 
 | Name | Purpose | Required | Default | Example |
