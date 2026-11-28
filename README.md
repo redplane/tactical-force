@@ -5,6 +5,8 @@ engine. Windows x64 only for now (x86 is deferred, see `plans/2026-11-23_2026-11
 
 ## Clone and submodules
 
+Install Git LFS once (`git lfs install`) before cloning: binary assets under `content/` are stored in LFS.
+
 ```
 git clone --recursive https://github.com/redplane/tactical-force.git
 cd tactical-force
@@ -32,8 +34,9 @@ git submodule update --init --recursive   # if you cloned without --recursive
 ```
 scripts\build-engine.bat x64      REM run from a plain cmd, without vcvars
 scripts\build-game.bat            REM PrimeXT DLLs + runtime data into dist\x64\tactical-force
-scripts\run.bat x64 +map <map>    REM e.g. +map de_crossfire
-scripts\build-tools.bat           REM optional: map/model compilers into dist\x64\tactical-force\devkit
+scripts\build-tools.bat           REM map/model compilers into dist\x64\tactical-force\devkit (needed for maps)
+scripts\build-maps.bat            REM compile content\tactical-force-src\maps\*.map into dist (see docs\map-pipeline.md)
+scripts\run.bat x64 +map <map>    REM e.g. +map de_crossfire, or +r_sun_allowed 2 +map tf_lighttest
 ```
 
 Multiplayer on one PC: `scripts\run.bat x64 +maxplayers 4 +map <map>`, then start a second instance from
@@ -48,7 +51,8 @@ Everything is written to git-ignored folders (`dist\`, `.tools\`). Half-Life dat
 | `HL_ROOT` | Folder containing the Half-Life `valve` directory (`run.bat`) | optional | `D:\Games` | `D:\Games` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |
-| `PYTHON` | Python for the engine build (`build-engine.bat`) | optional | `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` | `C:\Python312\python.exe` |
+| `PYTHON` | Python for the engine build (`build-engine.bat`) and for the map pipeline (`build-maps.bat`, `smoke-map.bat`) | optional | `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` | `C:\Python312\python.exe` |
+| `SMOKE_DIST` | Copy of `dist\x64` that `smoke-map.bat` runs from (so a running game is not disturbed) | optional | the repo's `dist\x64` | `D:\p5-run\x64` |
 
 No secrets are used.
 
