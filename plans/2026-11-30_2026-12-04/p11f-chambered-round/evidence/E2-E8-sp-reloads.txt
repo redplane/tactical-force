@@ -1,0 +1,56 @@
+# E2 E3 E4 E6 E8: SP reloads (12+24 fresh, fire 7, reload, no reload at 13, 12 -> 13, 13 shots then auto reload to 12, short reserve, reserve 0)
+486:E1_BEGIN 
+816:E1_END 
+817:E2_FIRE7_RELOAD 
+819:TFSHOT fire clip=11
+829:TFSHOT fire clip=10
+834:TFSHOT fire clip=9
+838:TFSHOT fire clip=8
+842:TFSHOT fire clip=7
+847:TFSHOT fire clip=6
+852:TFSHOT fire clip=5
+856:TFRELOAD start clip=5 reserve=24 target=13 load=8
+858:TFRELOAD done clip=13 reserve=16
+859:E3_RELOAD_AT_13 
+860:E3_END 
+861:E4_FIRE1_RELOAD 
+862:TFSHOT fire clip=12
+866:TFRELOAD start clip=12 reserve=16 target=13 load=1
+868:TFRELOAD done clip=13 reserve=15
+869:E4_EMPTY_THEN_AUTORELOAD 
+870:TFSHOT fire clip=12
+874:TFSHOT fire clip=11
+878:TFSHOT fire clip=10
+882:TFSHOT fire clip=9
+886:TFSHOT fire clip=8
+890:TFSHOT fire clip=7
+894:TFSHOT fire clip=6
+898:TFSHOT fire clip=5
+902:TFSHOT fire clip=4
+906:TFSHOT fire clip=3
+910:TFSHOT fire clip=2
+914:TFSHOT fire clip=1
+918:TFSHOT fire clip=0
+922:TFRELOAD start clip=0 reserve=15 target=12 load=12
+924:TFRELOAD done clip=12 reserve=3
+925:E6_13_SHOTS_DONE_ABOVE_THEN_DRY 
+926:E8_SHORT_RESERVE 
+927:TFSHOT fire clip=11
+931:TFSHOT fire clip=10
+935:TFSHOT fire clip=9
+939:TFSHOT fire clip=8
+943:TFSHOT fire clip=7
+947:TFSHOT fire clip=6
+951:TFSHOT fire clip=5
+955:TFSHOT fire clip=4
+959:TFRELOAD start clip=4 reserve=3 target=13 load=3
+961:TFRELOAD done clip=7 reserve=0
+962:TFSHOT fire clip=6
+966:TFSHOT fire clip=5
+970:TFSHOT fire clip=4
+974:TFSHOT fire clip=3
+978:TFSHOT fire clip=2
+982:TFSHOT fire clip=1
+986:TFSHOT fire clip=0
+1003:E8_RELOAD_AT_RESERVE_0 
+1004:E8_END 

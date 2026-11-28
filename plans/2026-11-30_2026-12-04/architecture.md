@@ -95,6 +95,7 @@ were **not** edited: P11 needs a goal section and feature IDs there (proposed F1
 | 3 | `p11c-hk-usp/` (including the `.45 ACP` ammo type) | `tf-base-12` | **ready** (OQ-P2 answered, OQ-P1/P3/P4 defaults approved; OQ-P5 resolved) |
 | 4 | `p11d-weapon-drop-and-slots/` | `tf-base-13` | **ready** (OQ-P7 answered, OQ-P8/P9 defaults approved) |
 | 5 | `p11e-hkusp-tracer/` (added 2026-11-28 after P11a-P11d merged) | `tf-base-14` | **ready for human review**: tracer from the muzzle (view-model / `p_` attachment 0), shorter, tunable; OQ-E1..E4 |
+| 6 | `p11f-chambered-round/` (added 2026-11-28 after P11e merged) | `tf-base-15` | **ready for human review**: read-only per-weapon chamber flag in the shared weapon context; USP reloads to 12 + 1 (TF deviation from CS 1.6); OQ-F1..F4 |
 
 Each task is its own fork PR (`tf/<slug>` from the previous tag), then an `hl` PR (`features/<slug>`) that
 bumps the gitlink. They are sequential: they edit the same files (`player.cpp`, `weapons.cpp`, gamerules),

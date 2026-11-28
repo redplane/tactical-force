@@ -1,0 +1,45 @@
+# E7 spread reset, E9 drop at 13, E13 save/load, E12 interrupted reload
+486:E7_FIRE5_RELOAD_12_TO_13 
+488:TFSHOT fire clip=11
+498:TFSHOT fire clip=10
+502:TFSHOT fire clip=9
+506:TFSHOT fire clip=8
+511:TFSHOT fire clip=7
+516:TFSPREAD client p=0 w=USP reset=reload
+517:TFRELOAD start clip=7 reserve=24 target=13 load=6
+518:TFSPREAD server p=1 w=USP reset=reload
+519:TFRELOAD done clip=13 reserve=18
+520:E7_END 
+521:E9_DROP_AT_13 
+523:TFDROP weapon_hkusp clip=13 reserve=18 (single-player: stays)
+525:TFDROP box taken: weapon_hkusp by Player
+526:TFDROP box ammo: 45acp 18 of 18 taken
+531:E9_PICKED 
+533:TFSHOT fire clip=12
+539:E9_FIRED_ONE_AFTER_PICKUP 
+540:E13_SAVE_LOAD 
+541:TFSPREAD client p=0 w=USP reset=reload
+542:TFRELOAD start clip=12 reserve=18 target=13 load=1
+543:TFSPREAD server p=1 w=USP reset=reload
+544:TFRELOAD done clip=13 reserve=17
+546:Loading game from save/p11fsave.sav...
+548:Loading game from save/tfp11d.HL1...
+682:TFSHOT fire clip=12
+687:E13_FIRED_ONE_AFTER_LOAD 
+688:E12_INTERRUPTED_RELOAD 
+690:TFSHOT fire clip=11
+696:TFSHOT fire clip=10
+702:TFSHOT fire clip=9
+707:TFSPREAD client p=0 w=USP reset=reload
+708:TFRELOAD start clip=9 reserve=17 target=13 load=4
+709:TFSPREAD server p=1 w=USP reset=reload
+710:TFDROP reload cancelled by the drop
+712:TFDROP weapon_hkusp clip=9 reserve=17 (single-player: stays)
+713:E12_DROPPED_MID_RELOAD 
+716:TFDROP box taken: weapon_hkusp by Player
+717:TFDROP box ammo: 45acp 17 of 17 taken
+725:TFSHOT fire clip=8
+731:E12_FIRED_ONE_AFTER_PICKUP 
+732:E10_DROP_AND_GIVE_FRESH 
+734:TFDROP weapon_hkusp clip=8 reserve=29 (single-player: stays)
+737:E10_FIRED_ONE_FRESH 

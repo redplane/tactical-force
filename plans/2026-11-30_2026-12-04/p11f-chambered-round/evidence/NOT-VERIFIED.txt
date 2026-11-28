@@ -1,0 +1,10 @@
+Not verified or only partly verified (no Half-Life maps; a de_crossfire copy; scripts in .tools\p11a):
+- E6 "the 14th press dry-clicks once": the 13 shots were fired and the gun then auto-reloaded (reserve available), so the dry click
+  was not reached in this run; dry fire is unchanged code (P11c verified one click per press) and the shot count 13 -> 0 is in the log.
+- E11: client B's counts were compared through the HUD screenshots (13 | 16, 13 | 15 for cl_lw 1; the cl_lw 0 pair against the server
+  log) and the server TFRELOAD lines; a frame-by-frame check for a one-frame HUD correction was not done. The predicted
+  `reset=reload` lines of the client (cl_lw 1) match the server's.
+- E8: the short-reserve case in the log is 4 + 3 -> 7 + 0 (not 5 + 3 -> 8 + 0 as the example in the description); the arithmetic is
+  the same and 5 + 3 is a self-test case.
+- E10: `give weapon_hkusp` right after a drop first refused (the drop had not run yet), then a fresh weapon showed 12 (first shot gave
+  clip 11).
