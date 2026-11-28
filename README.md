@@ -163,6 +163,17 @@ Test aids: `tf_spread_debug 1` logs one `TFCROSS shot` line per shot (`circle_ta
 shot, in spread units, to compare with the logged `dx`, `dy`); `tf_spread_debug 2` also logs visibility changes. A dev
 build (`-DTF_DEV_TESTS`) has `tf_crosshair_selftest` and `tf_test_profile <weaponId> <sourceWeaponId|clear>`.
 
+## Dev install clean-up (P11k)
+
+The Half-Life weapon, ammo and HEV models, sounds and HUD lists in `%HL_ROOT%alve` (default `D:Games`) are unused since P11a/P11b. `scriptsclean-hl-dev-install.bat` finds the ones nothing references any more (game code, engine paths, maps present, HUD lists, sentences, sounds baked into models that stay, the dev-asset import) and can move them out of the way. It treats `valve` as the mod's base only: stock Half-Life started from the same folder would miss its weapons. Only the weapon, ammo and HEV families are in scope (`scriptsassetshl-asset-scope.txt`); NPCs, maps, menus and `soundvox` are never touched.
+
+1. `scriptsclean-hl-dev-install.bat --list` prints the files that would move, with sizes, the in-scope files that stay with the reason, a total and a `confirm token`. It changes nothing.
+2. **Confirmation gate:** read the list. Only after you have confirmed that exact list, set `TF_CLEAN_CONFIRM` to the token and run `scriptsclean-hl-dev-install.bat --apply`. A changed install or code changes the token, so a stale confirmation is refused (exit 8). No agent runs `--apply` without your explicit confirmation.
+3. `--apply` MOVES the files to `TF_HL_QUARANTINE_DIR` (default `.toolshl-quarantine`, outside `HL_ROOT`) and writes `manifest-<time>.txt` (path, size, SHA-256). Nothing is deleted; emptying the quarantine is your own step.
+4. `scriptsclean-hl-dev-install.bat --restore <manifest>` puts every file back (same path, checked SHA-256) and refuses to overwrite a different file.
+
+Tests run against throw-away folders only: `python -I -m unittest discover -s scriptsassets	ests`.
+
 ## Environment Variables
 
 | Name | Purpose | Required | Default | Example |
@@ -170,6 +181,8 @@ build (`-DTF_DEV_TESTS`) has `tf_crosshair_selftest` and `tf_test_profile <weapo
 | `HL_ROOT` | Folder containing the Half-Life `valve` directory (`run.bat`; `import-dev-assets.bat` also reads `valve\models` for the ammo model, falling back to `CS_ROOT\valve\models`) | optional | `D:\Games` | `D:\Games` |
 | `TF_USP_ADDON_DIR` | The downloaded HK USP add-on's `czero_addon` folder (unsilenced version), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\01_usp_compact\czero_addon` | `D:\assets\01_usp_compact\czero_addon` |
 | `TF_COLT_ADDON_DIR` | The downloaded Colt Python add-on's `cstrike` folder, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike` | `D:\assets\colt-python\cstrike` |
+| `TF_HL_QUARANTINE_DIR` | Where `clean-hl-dev-install.bat --apply` moves files (must not be inside `HL_ROOT`) | optional | `.toolshl-quarantine` | `D:ackuphl-quarantine` |
+| `TF_CLEAN_CONFIRM` | The confirmation token printed by `clean-hl-dev-install.bat --list`; needed for `--apply` only, set after the human confirmed the list | required for `--apply` | none | the 64-hex token |
 | `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |
