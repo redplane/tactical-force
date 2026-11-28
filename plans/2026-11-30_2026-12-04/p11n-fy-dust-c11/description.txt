@@ -1,0 +1,62 @@
+P11n — Test map fy_dust_c11 on the dev install (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; feature F11.14. The human answered OQ-N1 to OQ-N4 (architecture-design.md
+§10) on 2026-11-29 (relayed by the coordinator); the answers are recorded below and in goal.md.
+
+Depends on: none new. It uses the merged dev-asset import script (P11c, P11i) and the map smoke check (P5).
+hl change only: no game-code change, no new fork release. Delivered first of P11n, P11p, P11o. Independent of P11p
+(no shared files). Blocks: P11o (the AWP is tested on this map, and both tasks extend the import script).
+
+Requirement (human's words, relayed by the coordinator):
+  Bring the CS map fy_dust_c11 from C:\Users\Techbank Software\Downloads\fy_dust_c11 into the game and use it to
+  test the AWP. Missing resources may be copied from C:\Games\Counter-Strike Half-Life Edition, to the dev install
+  only, never committed.
+
+User story:
+  - As the developer and tester, I can load fy_dust_c11 in single-player and multiplayer, so the AWP (P11o) can be
+    tested on a map with long sight lines.
+
+Answers (human, 2026-11-29):
+  - N1: cstrike.wad is not imported. The map lists it but uses none of its textures.
+  - N2: the CS pick-up entities on the map (weapon pick-ups and buy rules) are ignored, like any unknown CS entity.
+    The AWP is given with "give awp" in P11o.
+  - N3: the map stays on the dev install only. Nothing from the download or the CS install is committed.
+  - N4: the author's .log note in the download is not copied (it is an author note with personal contact data, not a
+    game file).
+
+Acceptance criteria:
+  1. The dev-asset import copies into the dev install the map, the cs_dust texture file and the six images of the
+     "blue" sky (8 files), each checked against its expected fingerprint. The total the import reports grows by
+     these 8 files. Running the import twice gives the same result and success both times.
+  2. The import only reads the download folder and the CS install: before and after a run, both are unchanged. Nothing
+     from either is committed, and a copy placed under the mod's content folder cannot be committed by accident.
+  3. A source file that differs from its expected fingerprint is skipped with a mismatch message and the matching
+     result code, and the copy already in the install is unchanged. A missing source is skipped with a
+     missing-source message and its result code, and every other file is still copied.
+  4. In single-player the map loads with every wall showing its sand texture (no missing-texture pattern and no
+     missing-texture message for the four cs_dust textures), the blue sky is drawn, and the ladders work.
+  5. On a listen server with a second client, both players spawn on the map's multiplayer spawn points and can see
+     and shoot each other. Neither log shows a Host_Error.
+  6. The CS-only entities (weapon pick-ups and buy rules) produce only the engine's normal "no spawn function"
+     developer messages and no error (N2).
+  7. Without the import, the game still starts, the run script prints a note that fy_dust_c11 is not imported, and
+     asking for the map gives the engine's normal missing-map message, never a Host_Error.
+  8. The map smoke check passes on fy_dust_c11. The README describes the map, how to import it and where the
+     download is looked for.
+
+Existing tests that change: none.
+
+Edge cases:
+  - The map lists cstrike.wad; since it is not imported (N1), a harmless missing-texture-file developer message may
+    appear. It is not an error.
+  - If the cs_dust texture file is removed from the install after the import, the map still loads, with
+    missing-texture messages only and no Host_Error.
+  - The map's absolute texture-file paths are harmless: the engine finds texture files by name.
+  - The download folder can be elsewhere; the import lets the developer point to it, and falls back to the Downloads
+    folder named above.
+  - The download folder is only read: nothing in it is written, renamed, deleted or run.
+  - The .log note's personal data is never copied, quoted or committed (N4).
+
+Out of scope:
+  - Spawning TF weapons from the CS pick-up entities (a possible later feature, N2); committing the map or any of its
+    files (N3); importing cstrike.wad (N1); changes to the smoke-check tools; other CS maps.
