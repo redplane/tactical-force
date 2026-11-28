@@ -1,0 +1,120 @@
+P10a — Accuracy model: spread reacts to movement, air, crouch and sustained fire (requested by the human on 2026-11-28)
+
+Feature IDs: F10.1 (see ../features.md). Goal and decisions: ../goal.md (APPROVED 2026-11-28).
+Depends on: none. P10b (dynamic crosshair) depends on this task.
+
+Requirement (human's words):
+  "I want to have a dynamic crosshair instead of a static crosshair in half life. I want to have 3 type
+  of crosshair: normal counter strike crosshair, Normal counter strike crosshair with dot at the center,
+  a circle dynamic crosshair with dot at the center."
+  Follow-up decision: "Real accuracy". Bullet spread really grows when moving, airborne/jumping and
+  firing, and shrinks when crouching. The crosshair (P10b) shows that spread.
+
+User story:
+  As a player, I want my shots to be accurate when I stand still, crouch or fire in short bursts, and
+  inaccurate when I run, jump or hold the trigger, so that careful tactical play is rewarded.
+
+Decided input (human, 2026-11-28; "defaults are fine" for OQ1-OQ9):
+  - Per-weapon values copied from Counter-Strike 1.6 (widen and recover amounts too):
+      Glock -> Glock-18 (secondary rapid fire less accurate), .357 Python -> Desert Eagle,
+      MP5 -> MP5 Navy, Shotgun -> M3.
+  - Same values in single-player and multiplayer.
+  - Spread only: no CS camera view kick. Half-Life's existing view punch is kept.
+  - CS 1.6 has no moving or crouch spread term for the MP5 Navy, and no state term for the M3. Tactical Force adds
+    them using CS's own crosshair factors: moving x1.5 (blended by speed, up to 250 u/s), crouched x0.5, and for the
+    Shotgun only airborne x2 (the MP5 keeps CS's own airborne x5). The Shotgun secondary resting spread
+    (0.1345) is the M3 value scaled by Half-Life's double/single ratio. These are TF extensions, not CS values.
+    The Glock secondary (CS Glock-18 burst values) gets a TF extension: its walking/running spread is at least its
+    standing spread x1.5 (walking blended by speed), so moving is wider than standing and crouched
+    (crouched < standing < walking < running < airborne). CS 1.6 burst values alone would make standing wider
+    than moving.
+
+Terms:
+  Bullet weapons = Glock (primary and secondary), Python, MP5 bullets, Shotgun (primary and secondary).
+  Shot-group test = from a fixed distance to a flat wall on de_crossfire, fire a fixed number of shots
+  in a given state and measure the spread of the impact marks.
+
+Acceptance criteria:
+  1. A first shot, standing still on the ground, lands within the weapon's CS-profile resting spread.
+  2. Running gives a wider shot group than resting; walking falls in between. For the MP5 the comparison is made on
+     the shots after the first (the CS MP5 first shot has zero spread in every state).
+  3. Airborne (jumping or falling) gives a wider shot group than running. Same MP5 rule as criterion 2.
+  4. Crouched and still gives a tighter shot group than standing still. Same MP5 rule as criterion 2.
+  5. Holding fire widens the spread with each shot, up to the weapon's CS-profile maximum, at Half-Life's existing
+     fire rate. This is measurable for the Glock secondary (maximum after about 9 shots) and the MP5 (maximum from
+     the 10th shot). The Glock primary widens slightly per shot and does not reach its maximum within one magazine.
+     The Python does not widen at its 0.75 s cycle because the CS recovery (0.4 s) is shorter than the cycle. The
+     Shotgun does not widen (see criterion 7). These are consequences of keeping CS's real-time formula.
+  6. After firing stops, the spread returns to resting within the CS-profile recovery time. Recovery
+     after a partial burst is partial. The Python's partial recovery is only observable if it is fired again
+     within 0.4 s of a shot.
+  7. Each bullet weapon's resting spread, widening per shot, maximum and recovery match its CS profile. The
+     architecture design lists the values and their source. The Shotgun has no widening, maximum or recovery (the
+     CS M3 has none). Its resting spread is the CS M3 cone (primary) and the same cone scaled by Half-Life's
+     secondary/primary ratio (secondary).
+  8. The Glock's secondary fire is less accurate than its primary fire.
+  9. The Shotgun's pellet pattern follows the same movement, crouch and air rules (TF extension factors, see
+     "Decided input"); primary and secondary keep their relative difference. Holding fire does not widen it.
+  10. The same weapon in the same state has the same spread in single-player and multiplayer.
+  11. Multiplayer with client-side weapon prediction on: the impact marks the player sees match where
+      the server put the shots, and shot-group results are the same with prediction on and off.
+  12. A tester can read the current spread in-game, to check shot-group results against the
+      expected value.
+  13. View punch is unchanged; no CS view kick is added.
+  14. Other weapons (crowbar, satchel, snark, tripmine, egon, gauss, crossbow, RPG, hornet gun, hand
+      grenade, MP5 grenade launcher) are unchanged.
+  15. Reusable for future weapons (human, 2026-11-28: "make sure these type of weapons could be re-used in
+      future when I want to add more weapons. For example, in future I can add Colt M1911 or M4A1, ...").
+      Adding a new bullet weapon to the accuracy model needs only: one accuracy profile of an existing
+      archetype (pistol, rifle/SMG, or fixed cone), one registry row, and the standard spread call in the
+      weapon's fire code. It needs no change to the model itself, networking, prediction, the in-game spread
+      readout or the crosshair. A documented example (M1911 as a pistol, M4A1 as a rifle) is in the README
+      "Accuracy" section.
+
+Edge cases:
+  - Frame rate: the same burst gives the same spread at 30, 60, 144 and uncapped FPS. Recovery does
+    not depend on frame rate or server tick rate.
+  - Weapon switch, reload, death and respawn reset the spread to resting.
+  - A dry click on an empty magazine does not widen the spread.
+  - Ladders and water follow CS 1.6 (off the ground counts as airborne). The design states each case.
+  - The airborne penalty ends when the player is back on the ground.
+  - Single-player save/load: after loading, the spread is at resting.
+  - Listen server with several players firing: each player's spread depends only on that player.
+  - Python zoom (multiplayer) does not change spread (assumption: matches today).
+
+Out of scope:
+  - NPC/monster accuracy. Damage, fire rate, ammo, other balance.
+  - Any HUD/crosshair change (that is P10b); the stock crosshair stays until P10b ships.
+  - CS recoil/view-kick patterns.
+
+Test map: de_crossfire as a multiplayer listen server (scripts\run.bat x64 +map de_crossfire), plus one
+single-player check that the same values apply. Valve/CS content, never commit it.
+
+Delivery: game-code PR into redplane/PrimeXT on a tf/<slug> branch from tf-base-4, tag the next
+tf-base-N, then a PR in hl that bumps the game/primext gitlink.
+
+Gate: no code until the human approves architecture-design.md.
+
+Change note (2026-11-28, product-owner): applied the architect's OQ-A1, OQ-A2 and OQ-A4. The human accepted
+the defaults ("defaults are fine") and the developer approved all three as the confirmation gate (wording from
+implementation-plan.md section 0). Changes:
+  - "Decided input": added the TF-extension paragraph for MP5/Shotgun moving, crouch and air factors and the
+    Shotgun secondary resting spread (OQ-A1). Reason: CS 1.6 has no such terms for the MP5 Navy and M3.
+  - Criteria 2, 3, 4: MP5 comparisons use the shots after the first (CS MP5 first shot has zero spread) (OQ-A1).
+  - Criterion 5 replaced: per-weapon sustained-fire expectations at HL fire rates under CS's real-time
+    recovery formula (OQ-A2).
+  - Criterion 6: added the Python partial-recovery sentence (OQ-A2).
+  - Criteria 7 and 9 replaced: the Shotgun has no sustained-fire widening, maximum or recovery; its state rules
+    use the TF extension factors (OQ-A4).
+  - Criteria 1, 8 and 10-14 unchanged.
+
+Change note (2026-11-28, product-owner): two changes from the human.
+  - Glock secondary: the developer found that the CS Glock-18 burst values make standing (0.0300) wider than
+    walking (0.0245) and running (0.0185). Options: (a) accept as CS-faithful, or (b) add a TF extension.
+    The human first chose (a), and I briefly added a criterion 2 exception. The human then changed their mind
+    (verbatim: "Ah wait, for glock, moving has less accuracy than standing and couching"), which is option (b).
+    Result: the criterion 2 exception was reverted, so criterion 2 holds for all weapons (with the MP5
+    first-shot rule). The Glock secondary TF extension (moving >= standing x1.5) was added to "Decided input".
+  - Criterion 15 added: new weapons reuse the accuracy model through a profile, a registry row and the standard
+    spread call. This is the human's new requirement (quoted in the criterion). The developer has already
+    implemented it; the example is in the README "Accuracy" section.

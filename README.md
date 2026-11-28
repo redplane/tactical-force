@@ -57,6 +57,31 @@ slice into the game folder, for checking only). With `gl_renderer 0` (engine ren
 Objectives come from `func_bomb_target`, `info_bomb_target` and `info_tf_objective` (key `label`); see
 `game\primext\TACTICAL_FORCE.md`. The minimap has no text label.
 
+## Accuracy (bullet spread)
+
+Bullet spread now reacts to movement, being airborne, crouching and sustained fire, with the same values in
+single-player and multiplayer. Values come from Counter-Strike 1.6 (Glock primary/secondary = Glock-18
+semi/burst, Python = Desert Eagle, MP5 bullets = MP5 Navy, Shotgun = M3). CS has no moving/crouch term for the
+MP5 and none at all for the M3, so those use CS's own crosshair factors, and the CS Glock burst (secondary) has a moving spread tighter than standing, so its moving value is set to standing x1.5 (a TF extension, not CS). Moving factors are x1.5 blended by speed up to
+250 u/s, crouched x0.5, Shotgun airborne x2). The MP5 first shot has zero spread (CS behaviour). The Python does
+not widen at its 0.75 s fire rate and the Glock primary barely does; the Shotgun does not widen (CS values at
+Half-Life's fire rates). View punch is unchanged. Client prediction uses the same shared code as the server.
+
+Tester cvars: `tf_spread_debug 1` (client) draws the current spread readout at the top right (`[predicted]` or
+`[server]` with `cl_lw 0`) and logs one `TFSPREAD client ...` console line per predicted shot; `tf_spread_log 1`
+(server) logs `TFSPREAD server ...` per counted shot and per reset. Shot-group method: `sv_cheats 1`, `sv_aim 0`,
+`tf_spread_log 1`, stand 256 units from a flat wall, compare the RMS and maximum of `(dx, dy)` from the log per
+`tier` (`stand`, `duck`, `walk`, `move`, `air`). A dev build (`-DTF_DEV_TESTS`) also has `tf_accuracy_selftest`.
+
+Adding a weapon's accuracy profile: profiles are data, not code paths. In
+`game\primext\game_shared\weapons\tf_accuracy.cpp` add one `constexpr Profile` (archetype `Pistol` = Glock/Desert
+Eagle formula, `Shots` = MP5/rifle formula, `Fixed` = constant cone; tiers air/moving/ducking/standing, accuracy
+range, window and rate or shots divisor/base/max/decay) and one row in `kRegistry` (weapon id plus profile, plus
+the weapon's header include). In the weapon's fire code call `ConsumeShotSpread( tf_accuracy::FireMode::Primary )`
+(after the empty, underwater and clip checks) and pass the result to `FireBullets`, then `NoteShotResult( dir )`.
+The model, networking, prediction, the `tf_spread_debug` readout and the P10b crosshair need no change. A
+documentation-only M1911 (Pistol) and M4A1 (Shots) example is in the comment at the top of `tf_accuracy.h`.
+
 ## Environment Variables
 
 | Name | Purpose | Required | Default | Example |

@@ -1,0 +1,848 @@
+EXT: Improved MOVETYPE_PUSH is enabled
+EXT: Studio MOVETYPE_STEP Lerping is enabled
+GL_MAX_TEXTURE_SIZE: 32768
+GL_MAX_TEXTURE_UNITS_ARB: 4
+GL_MAX_CUBE_MAP_TEXTURE_SIZE_ARB: 32768
+GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT: 16.0
+GL_MAX_RECTANGLE_TEXTURE_SIZE: 32768
+GL_MAX_ARRAY_TEXTURE_LAYERS_EXT: 2048
+GL_MAX_TEXTURE_COORDS_ARB: 8
+GL_MAX_TEXTURE_IMAGE_UNITS_ARB: 32
+EXT: Improved MOVETYPE_PUSH is enabled
+EXT: Studio MOVETYPE_STEP Lerping is enabled
+A_BEGIN 
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=M3 reset=deploy
+TFSPREAD server p=1 w=M3 reset=holster
+TFSPREAD server p=2 w=Glock-18 reset=holster
+TFSPREAD server p=2 w=M3 reset=deploy
+TFSPREAD server p=2 w=M3 reset=holster
+TFSPREAD server p=2 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.099 spread=0.0182 dx=0.00612 dy=-0.01030 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00140 dy=0.00558 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00628 dy=0.00291 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00230 dy=0.00328 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00283 dy=-0.00445 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=1.517 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00443 dy=-0.00184 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00701 dy=0.01339 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00128 dy=-0.00962 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00126 dy=-0.00349 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00400 dy=0.00467 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00400 dy=0.00467 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00175 dy=0.00584 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00175 dy=0.00584 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00012 dy=-0.00060 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00012 dy=-0.00060 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00411 dy=0.00201 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00411 dy=0.00201 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00074 dy=0.00843 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00074 dy=0.00843 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00467 dy=0.00327 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00467 dy=0.00327 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=0.01362 dy=-0.01026 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=0.01362 dy=-0.01026 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.01245 dy=0.01138 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.01245 dy=0.01138 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=1.602 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.01242 dy=0.01528 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00809 dy=0.00732 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01840 dy=-0.00712 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00744 dy=-0.00451 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=air acc=0.000 shots=9 age=1.034 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=252.2
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=air acc=0.000 shots=9 age=1.034 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=252.3
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=-0.01545 dy=-0.00842 speed=320.5
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=-0.01545 dy=-0.00842 speed=320.5
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=0.00837 dy=-0.01265 speed=320.2
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=0.00837 dy=-0.01265 speed=320.2
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=3 age=0.100 spread=0.0295 dx=0.00436 dy=-0.00145 speed=320.1
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=3 age=0.100 spread=0.0295 dx=0.00436 dy=-0.00145 speed=320.1
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=4 age=0.100 spread=0.0314 dx=0.00492 dy=0.01193 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=4 age=0.100 spread=0.0314 dx=0.00492 dy=0.01193 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=0.100 spread=0.0338 dx=-0.00668 dy=-0.00827 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=0.100 spread=0.0338 dx=-0.00668 dy=-0.00827 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=6 age=0.100 spread=0.0368 dx=-0.03075 dy=0.01123 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=6 age=0.100 spread=0.0368 dx=-0.03075 dy=0.01123 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=5 age=1.933 spread=0.0000 dx=0.00000 dy=0.00000 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=1 age=0.100 spread=0.0909 dx=0.02043 dy=0.03403 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=2 age=0.100 spread=0.0936 dx=-0.03703 dy=0.00611 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=3 age=0.100 spread=0.0295 dx=-0.02283 dy=-0.00178 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=4 age=0.100 spread=0.0314 dx=0.02043 dy=-0.01305 speed=320.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.00140 dy=-0.00571 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.00140 dy=-0.00571 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.01388 dy=0.01690 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.01388 dy=0.01690 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.201 spread=0.0503 dx=0.02376 dy=0.01614 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.201 spread=0.0503 dx=0.02376 dy=0.01614 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.201 spread=0.0605 dx=-0.02076 dy=0.00748 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.201 spread=0.0605 dx=-0.02076 dy=0.00748 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=1.434 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=-0.00085 dy=0.01121 speed=320.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.01039 dy=0.05474 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.01039 dy=0.05474 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=0.01919 dy=0.02361 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.101 spread=0.0196 dx=-0.00848 dy=0.00768 speed=0.1
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.201 spread=0.0809 dx=0.03006 dy=0.04898 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.201 spread=0.0809 dx=0.03006 dy=0.04898 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.00135 dy=0.04265 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.00135 dy=0.04265 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy reset=reload
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=-0.03129 dy=0.00758 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=-0.03129 dy=0.00758 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.00551 dy=-0.01227 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.00551 dy=-0.01227 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.02936 dy=0.09972 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.02936 dy=0.09972 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.01883 dy=-0.08010 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.01883 dy=-0.08010 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.10203 dy=-0.04841 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.10203 dy=-0.04841 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.10092 dy=-0.07339 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.10092 dy=-0.07339 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=1 age=2.017 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00260 dy=0.00407 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00260 dy=0.00407 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=1 age=0.100 spread=0.0091 dx=0.00463 dy=0.00484 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.101 spread=0.0187 dx=-0.00642 dy=0.00232 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.101 spread=0.0187 dx=-0.00642 dy=0.00232 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=2 age=0.117 spread=0.0094 dx=-0.00139 dy=-0.00820 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00187 dy=-0.01018 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00187 dy=-0.01018 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=3 age=0.083 spread=0.0098 dx=0.00403 dy=0.00611 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00307 dy=0.01617 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00307 dy=0.01617 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=4 age=0.100 spread=0.0105 dx=0.00879 dy=0.00381 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00723 dy=-0.00336 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00723 dy=-0.00336 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00912 dy=0.01486 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00912 dy=0.01486 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=0.01881 dy=0.01832 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=0.01881 dy=0.01832 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00044 dy=0.01386 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00044 dy=0.01386 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=reload
+TFSPREAD server p=2 w=MP5 Navy reset=holster
+TFSPREAD server p=2 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01675 dy=0.01444 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.201 spread=0.0401 dx=0.01059 dy=-0.01809 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.00992 dy=0.00049 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.00495 dy=0.01962 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.05965 dy=-0.03080 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00785 dy=-0.01609 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.04644 dy=0.04851 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.04166 dy=0.06307 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.02627 dy=0.01114 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.02627 dy=0.01114 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.04364 dy=-0.00967 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.00160 dy=0.00060 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.00160 dy=0.00060 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.02588 dy=-0.02622 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.02856 dy=-0.01555 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.02856 dy=-0.01555 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.00897 dy=-0.00299 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.00897 dy=-0.00299 speed=0.0
+TFSPREAD server p=2 w=Glock-18 reset=holster
+TFSPREAD server p=2 w=Desert Eagle reset=deploy
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.900 shots=0 age=10.000 spread=0.0130 dx=0.00256 dy=0.00013 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=0.00787 dy=0.01118 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00541 dy=-0.00819 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00541 dy=-0.00819 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00277 dy=-0.00092 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00277 dy=-0.00092 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00308 dy=0.00747 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00308 dy=0.00747 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00413 dy=-0.00512 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00413 dy=-0.00512 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=-0.01075 dy=-0.00499 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01883 dy=0.00688 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01883 dy=0.00688 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.01192 dy=-0.00385 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.01192 dy=-0.00385 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.01333 dy=-0.01283 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.01333 dy=-0.01283 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00101 dy=0.02519 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00101 dy=0.02519 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=9 age=1.033 spread=0.0000 dx=0.00000 dy=0.00000 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=9 age=1.033 spread=0.0000 dx=0.00000 dy=0.00000 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=0.02185 dy=0.00355 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=0.02185 dy=0.00355 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=-0.00594 dy=0.01135 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=-0.00594 dy=0.01135 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=3 age=0.100 spread=0.0295 dx=0.00741 dy=0.00353 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=3 age=0.100 spread=0.0295 dx=0.00741 dy=0.00353 speed=320.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.700 spread=0.0130 dx=-0.00541 dy=-0.00738 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=4 age=0.100 spread=0.0314 dx=-0.02361 dy=-0.02635 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=4 age=0.100 spread=0.0314 dx=-0.02361 dy=-0.02635 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=0.100 spread=0.0338 dx=0.00071 dy=0.01578 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=0.100 spread=0.0338 dx=0.00071 dy=0.01578 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=6 age=0.100 spread=0.0368 dx=0.00809 dy=0.00945 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=6 age=0.100 spread=0.0368 dx=0.00809 dy=0.00945 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=0.00186 dy=0.00291 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=-0.00329 dy=-0.00393 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle reset=reload
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.01501 dy=0.01501 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.01501 dy=0.01501 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.201 spread=0.0401 dx=0.00111 dy=0.02351 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.201 spread=0.0401 dx=0.00111 dy=0.02351 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.00326 dy=0.00654 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.00326 dy=0.00654 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.03534 dy=0.01591 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.03534 dy=0.01591 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle reset=holster
+TFSPREAD server p=2 w=M3 reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.02277 dy=-0.02549 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.02277 dy=-0.02549 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.03353 dy=0.04009 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.03353 dy=0.04009 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.06522 dy=-0.03606 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.06522 dy=-0.03606 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=-0.01692 dy=0.06607 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=-0.01692 dy=0.06607 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.06231 dy=0.05372 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.06231 dy=0.05372 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=0.03169 dy=-0.05412 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=0.03169 dy=-0.05412 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.02362 dy=0.00117 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.02362 dy=0.00117 speed=0.0
+TFSPREAD server p=2 w=M3 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0675 dx=0.01218 dy=0.00643 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=M3 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0675 dx=-0.00356 dy=-0.03122 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01112 dy=0.01522 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01112 dy=0.01522 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00089 dy=-0.00825 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00089 dy=-0.00825 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01352 dy=0.00657 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01352 dy=0.00657 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00084 dy=0.00529 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00084 dy=0.00529 speed=0.0
+TFSPREAD server p=2 w=M3 mode=sec tier=stand acc=0.000 shots=0 age=10.000 spread=0.1345 dx=-0.04818 dy=-0.05398 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00163 dy=0.01780 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00163 dy=0.01780 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00419 dy=0.02302 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00419 dy=0.02302 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.00190 dy=0.01092 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.00190 dy=0.01092 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.01189 dy=-0.01821 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.01189 dy=-0.01821 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=9 age=1.035 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=9 age=1.035 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=0.00127 dy=-0.00519 speed=320.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=0.00127 dy=-0.00519 speed=320.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00996 dy=0.00948 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00996 dy=0.00948 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00678 dy=0.00825 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00678 dy=0.00825 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00086 dy=0.00487 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00086 dy=0.00487 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.01064 dy=0.00723 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.01064 dy=0.00723 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00352 dy=0.00550 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00352 dy=0.00550 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=M3 reset=holster
+TFSPREAD server p=2 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.01285 dy=0.00512 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.01285 dy=0.00512 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01440 dy=-0.01614 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01440 dy=-0.01614 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.04038 dy=0.00656 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.04038 dy=0.00656 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.01524 dy=0.00727 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.01524 dy=0.00727 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00148 dy=0.03303 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00148 dy=0.03303 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.00757 dy=0.02526 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.00757 dy=0.02526 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01328 dy=-0.00060 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00087 dy=-0.00356 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01044 dy=0.00994 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00722 dy=0.00879 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=1.602 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00555 dy=0.00503 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00294 dy=-0.01250 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00936 dy=-0.00334 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01778 dy=-0.00843 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00384 dy=0.00735 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00384 dy=0.00735 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00471 dy=0.00225 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00471 dy=0.00225 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01479 dy=-0.01650 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01479 dy=-0.01650 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00044 dy=0.00975 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00044 dy=0.00975 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=1.600 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00170 dy=0.00567 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00496 dy=0.00579 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00496 dy=0.00579 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00012 dy=-0.00057 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00229 dy=0.00765 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00229 dy=0.00765 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00386 dy=0.00189 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.00017 dy=-0.00082 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.00017 dy=-0.00082 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00069 dy=0.00782 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.00582 dy=0.00285 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.00582 dy=0.00285 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.033 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.033 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01592 dy=0.00675 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01592 dy=0.00675 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.01611 dy=0.01309 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.01611 dy=0.01309 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00078 dy=0.00029 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00078 dy=0.00029 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01923 dy=-0.01511 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01923 dy=-0.01511 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01277 dy=-0.00696 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01277 dy=-0.00696 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00731 dy=-0.01105 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00731 dy=-0.01105 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=1.933 spread=0.0000 dx=-0.00000 dy=0.00000 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=0.01325 dy=-0.00428 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=-0.01392 dy=-0.01339 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00067 dy=0.01670 speed=0.1
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01392 dy=0.01348 speed=0.1
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=5 age=1.436 spread=0.0000 dx=0.00000 dy=0.00000 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=1 age=0.100 spread=0.0273 dx=0.00599 dy=0.00700 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=move acc=0.000 shots=2 age=0.100 spread=0.0281 dx=0.00262 dy=0.00876 speed=320.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00012 dy=-0.00060 speed=0.1
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00411 dy=0.00201 speed=0.1
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.00388 dy=0.01064 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.00388 dy=0.01064 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.02045 dy=-0.00820 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.02045 dy=-0.00820 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.01798 dy=-0.00169 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.01798 dy=-0.00169 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.02567 dy=-0.03845 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.02567 dy=-0.03845 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00638 dy=-0.04101 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00638 dy=-0.04101 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00778 dy=-0.00254 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00778 dy=-0.00254 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=5 age=1.284 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=1 age=0.100 spread=0.0909 dx=0.03555 dy=-0.00788 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.03323 dy=-0.03938 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.03323 dy=-0.03938 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=2 age=0.100 spread=0.0936 dx=-0.03397 dy=0.02536 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=3 age=0.100 spread=0.0982 dx=-0.02118 dy=-0.02145 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.02746 dy=-0.03609 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.02746 dy=-0.03609 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=air acc=0.000 shots=4 age=0.100 spread=0.1045 dx=-0.02642 dy=-0.03163 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.03377 dy=0.06635 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.03377 dy=0.06635 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.03474 dy=-0.00281 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.03474 dy=-0.00281 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.04513 dy=0.02300 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.04513 dy=0.02300 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=5 age=2.016 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=1 age=0.100 spread=0.0091 dx=-0.00764 dy=0.00341 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=2 age=0.100 spread=0.0094 dx=0.00437 dy=-0.00817 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=3 age=0.100 spread=0.0098 dx=0.00252 dy=-0.00745 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=duck acc=0.000 shots=4 age=0.100 spread=0.0105 dx=0.00326 dy=0.00172 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy reset=holster
+TFSPREAD server p=2 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=MP5 Navy reset=reload
+TFSPREAD server p=1 w=MP5 Navy reset=reload
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01835 dy=0.02511 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00237 dy=0.00050 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00237 dy=0.00050 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.02768 dy=0.01346 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.00364 dy=0.03979 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.00428 dy=0.02460 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00491 dy=-0.03434 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.03274 dy=0.03978 speed=0.0
+TFSPREAD server p=2 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=-0.07664 dy=0.03418 speed=0.0
+TFSPREAD server p=2 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01670 dy=-0.01029 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01670 dy=-0.01029 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.00363 dy=-0.00590 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.00363 dy=-0.00590 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.04413 dy=0.01872 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.04413 dy=0.01872 speed=0.0
+TFSPREAD server p=2 w=Glock-18 reset=holster
+TFSPREAD server p=2 w=Desert Eagle reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.00242 dy=0.00090 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.00242 dy=0.00090 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.04012 dy=-0.02185 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.04012 dy=-0.02185 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.01199 dy=-0.00400 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.01199 dy=-0.00400 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.900 shots=0 age=10.000 spread=0.0130 dx=-0.00094 dy=0.01026 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=-0.00626 dy=-0.00726 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=-0.00446 dy=0.00161 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.01564 dy=0.01271 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.01564 dy=0.01271 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00075 dy=0.00028 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00075 dy=0.00028 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01806 dy=-0.01419 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01806 dy=-0.01419 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01185 dy=-0.00645 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01185 dy=-0.00645 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00671 dy=-0.01015 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00671 dy=-0.01015 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00363 dy=-0.00121 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00363 dy=-0.00121 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=0.00422 dy=0.01023 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=0.00422 dy=0.01023 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.00585 dy=-0.00725 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.00585 dy=-0.00725 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.700 spread=0.0130 dx=0.00838 dy=0.00708 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.033 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.033 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00779 dy=0.00310 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00779 dy=0.00310 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00612 dy=-0.00132 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00612 dy=-0.00132 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00703 dy=-0.00788 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00703 dy=-0.00788 speed=0.0
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=0.00643 dy=0.00317 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01569 dy=0.00145 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01569 dy=0.00145 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.01806 dy=0.00293 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.01806 dy=0.00293 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00519 dy=0.00992 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00519 dy=0.00992 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=Desert Eagle mode=pri tier=stand acc=0.760 shots=0 age=1.017 spread=0.0130 dx=0.00173 dy=-0.00691 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=2 w=Desert Eagle reset=reload
+TFSPREAD server p=2 w=Desert Eagle reset=holster
+TFSPREAD server p=2 w=M3 reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01387 dy=0.00883 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01387 dy=0.00883 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01542 dy=-0.01384 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01542 dy=-0.01384 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.02522 dy=0.02522 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.02522 dy=0.02522 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.00168 dy=0.03552 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.00168 dy=0.03552 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00458 dy=0.00919 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.00458 dy=0.00919 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.04724 dy=0.02127 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.04724 dy=0.02127 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=-0.02933 dy=-0.03284 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=-0.02933 dy=-0.03284 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.04198 dy=0.05019 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.04198 dy=0.05019 speed=0.0
+TFSPREAD server p=2 w=M3 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0675 dx=0.04827 dy=-0.02669 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.07981 dy=-0.04413 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.07981 dy=-0.04413 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.02002 dy=0.07818 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.02002 dy=0.07818 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.06700 dy=0.05776 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.06700 dy=0.05776 speed=0.0
+TFSPREAD server p=2 w=M3 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0675 dx=0.03187 dy=0.02166 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD server p=2 w=M3 mode=sec tier=stand acc=0.000 shots=0 age=10.000 spread=0.1345 dx=0.00152 dy=0.08104 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01214 dy=-0.00901 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01214 dy=-0.00901 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.101 spread=0.0187 dx=-0.00318 dy=0.00064 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.101 spread=0.0187 dx=-0.00318 dy=0.00064 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.101 spread=0.0196 dx=-0.00792 dy=0.01308 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.101 spread=0.0196 dx=-0.00792 dy=0.01308 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01138 dy=0.01290 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01138 dy=0.01290 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01379 dy=0.01887 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01379 dy=0.01887 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.101 spread=0.0245 dx=-0.00117 dy=-0.01082 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.101 spread=0.0245 dx=-0.00117 dy=-0.01082 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.101 spread=0.0269 dx=-0.01853 dy=0.00901 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.101 spread=0.0269 dx=-0.01853 dy=0.00901 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00119 dy=0.00750 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00119 dy=0.00750 speed=0.0
+TFSPREAD server p=2 w=M3 reset=holster
+TFSPREAD server p=2 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01381 dy=0.00170 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01381 dy=0.00170 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00307 dy=-0.00012 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00307 dy=-0.00012 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00080 dy=-0.00386 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00080 dy=-0.00386 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01527 dy=-0.00069 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01527 dy=-0.00069 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00018 dy=-0.01040 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00105 dy=-0.00429 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00105 dy=-0.00429 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00953 dy=-0.00382 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.01305 dy=0.01242 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.01305 dy=0.01242 speed=0.0
+TFSPREAD server p=2 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00636 dy=0.01498 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD server p=2 w=MP5 Navy reset=holster
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.00451 dy=-0.00143 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.00451 dy=-0.00143 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.01809 dy=0.00161 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.01809 dy=0.00161 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.201 spread=0.0503 dx=0.02155 dy=0.00859 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.201 spread=0.0503 dx=0.02155 dy=0.00859 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.02171 dy=-0.02433 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.02171 dy=-0.02433 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.05672 dy=0.00921 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.05672 dy=0.00921 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.02037 dy=0.00972 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.02037 dy=0.00972 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00594 dy=-0.00129 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00594 dy=-0.00129 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00671 dy=-0.00752 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00671 dy=-0.00752 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.01473 dy=0.00136 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.01473 dy=0.00136 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01675 dy=0.00272 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01675 dy=0.00272 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00477 dy=0.00911 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00477 dy=0.00911 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00617 dy=0.00294 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00617 dy=0.00294 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.02026 dy=-0.02261 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.02026 dy=-0.02261 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00062 dy=0.01382 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00062 dy=0.01382 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01012 dy=-0.00624 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.01012 dy=-0.00624 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00338 dy=0.00178 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00338 dy=0.00178 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00178 dy=-0.00288 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00178 dy=-0.00288 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00558 dy=0.00671 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00558 dy=0.00671 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01974 dy=0.00837 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01974 dy=0.00837 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.02111 dy=0.01716 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.02111 dy=0.01716 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=reload
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.00659 dy=0.00770 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.00659 dy=0.00770 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.00025 dy=-0.00123 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.00025 dy=-0.00123 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.00166 dy=0.01885 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.00166 dy=0.01885 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.03067 dy=-0.02310 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.03067 dy=-0.02310 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.01650 dy=-0.02698 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.01650 dy=-0.02698 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.01814 dy=-0.04510 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=0.01814 dy=-0.04510 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=-0.04729 dy=-0.00825 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=-0.04729 dy=-0.00825 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=-0.01510 dy=-0.08879 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=-0.01510 dy=-0.08879 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.07600 dy=-0.00445 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.07600 dy=-0.00445 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=0.04036 dy=-0.06800 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=0.04036 dy=-0.06800 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.03840 dy=0.01776 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.03840 dy=0.01776 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy reset=reload
+TFSPREAD client p=0 w=MP5 Navy reset=reload
+TFSPREAD server p=1 w=MP5 Navy reset=reload
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00018 dy=-0.01040 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00018 dy=-0.01040 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00953 dy=-0.00382 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00953 dy=-0.00382 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00636 dy=0.01498 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00636 dy=0.01498 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00746 dy=-0.00070 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00746 dy=-0.00070 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=1.083 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=1.083 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00582 dy=0.00269 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00582 dy=0.00269 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00206 dy=0.00294 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00206 dy=0.00294 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00246 dy=-0.00388 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00246 dy=-0.00388 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01737 dy=-0.01746 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.01737 dy=-0.01746 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00623 dy=0.01095 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00623 dy=0.01095 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.01638 dy=-0.01216 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.01638 dy=-0.01216 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01143 dy=0.01036 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01143 dy=0.01036 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01532 dy=0.01898 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01532 dy=0.01898 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.201 spread=0.0503 dx=-0.02801 dy=-0.01726 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.201 spread=0.0503 dx=-0.02801 dy=-0.01726 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.00548 dy=-0.00889 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.00548 dy=-0.00889 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.06200 dy=0.02630 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.06200 dy=0.02630 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00323 dy=0.00120 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00323 dy=0.00120 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00328 dy=0.00173 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00328 dy=0.00173 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00169 dy=-0.00275 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00169 dy=-0.00275 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00524 dy=0.00630 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00524 dy=0.00630 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01831 dy=0.00777 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01831 dy=0.00777 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.01939 dy=0.01576 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.01939 dy=0.01576 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00098 dy=0.00036 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00098 dy=0.00036 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.02475 dy=-0.01944 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.02475 dy=-0.01944 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.01679 dy=-0.00914 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=-0.01679 dy=-0.00914 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.035 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.035 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00273 dy=-0.00087 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00273 dy=-0.00087 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.101 spread=0.0187 dx=-0.00489 dy=-0.01290 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.101 spread=0.0187 dx=-0.00489 dy=-0.01290 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00884 dy=0.00079 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00884 dy=0.00079 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00599 dy=-0.00151 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.00599 dy=-0.00151 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.101 spread=0.0225 dx=0.00965 dy=0.00385 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.101 spread=0.0225 dx=0.00965 dy=0.00385 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00802 dy=-0.00174 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00802 dy=-0.00174 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.00030 dy=-0.00758 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01351 dy=-0.00960 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01351 dy=-0.00960 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.01529 dy=-0.00504 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.01529 dy=-0.00504 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.01538 dy=0.01394 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.01538 dy=0.01394 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.02889 dy=-0.01030 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=-0.02889 dy=-0.01030 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.04566 dy=0.03854 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.04566 dy=0.03854 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.201 spread=0.0809 dx=-0.01215 dy=-0.00386 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.201 spread=0.0809 dx=-0.01215 dy=-0.00386 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.04104 dy=0.00366 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.04104 dy=0.00366 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.04342 dy=0.01731 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.200 spread=0.1014 dx=0.04342 dy=0.01731 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.03998 dy=-0.04480 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=-0.03998 dy=-0.04480 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=0.09614 dy=0.01561 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=0.09614 dy=0.01561 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.03018 dy=0.01439 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.03018 dy=0.01439 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00200 dy=0.00285 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00200 dy=0.00285 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00235 dy=-0.00370 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00235 dy=-0.00370 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.01632 dy=-0.01640 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.01632 dy=-0.01640 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00578 dy=0.01015 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00578 dy=0.01015 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01505 dy=-0.01117 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01505 dy=-0.01117 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00417 dy=0.00083 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00417 dy=0.00083 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.01085 dy=0.01792 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.01085 dy=0.01792 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.01613 dy=0.01829 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.01613 dy=0.01829 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00893 dy=0.00457 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.00893 dy=0.00457 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00846 dy=-0.01410 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=-0.00846 dy=-0.01410 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00736 dy=0.00041 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00736 dy=0.00041 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01825 dy=0.00460 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01825 dy=0.00460 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01712 dy=0.00211 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.01712 dy=0.00211 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00403 dy=-0.00015 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=0.00403 dy=-0.00015 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01430 dy=-0.00510 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=-0.01430 dy=-0.00510 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.02592 dy=0.02188 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=0.02592 dy=0.02188 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.00757 dy=-0.00240 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=-0.00757 dy=-0.00240 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.02727 dy=0.00243 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.02727 dy=0.00243 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.03032 dy=0.01209 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=0.03032 dy=0.01209 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.02902 dy=-0.03251 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.02902 dy=-0.03251 speed=0.0
+TFSPREAD client p=0 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=reload
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00475 dy=-0.01252 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00475 dy=-0.01252 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00843 dy=0.00075 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00843 dy=0.00075 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00562 dy=-0.00142 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.00562 dy=-0.00142 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00895 dy=0.00357 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00895 dy=0.00357 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00737 dy=-0.00159 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00737 dy=-0.00159 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=reload
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy reset=holster
+TFSPREAD server p=1 w=Glock-18 reset=deploy
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.01218 dy=-0.01075 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.900 shots=0 age=10.000 spread=0.0300 dx=0.01218 dy=-0.01075 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01950 dy=0.03221 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.811 shots=0 age=0.200 spread=0.0402 dx=-0.01950 dy=0.03221 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.02475 dy=0.01268 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.777 shots=0 age=0.200 spread=0.0504 dx=0.02475 dy=0.01268 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.02271 dy=0.00126 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.743 shots=0 age=0.200 spread=0.0606 dx=0.02271 dy=0.00126 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.05376 dy=0.00662 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.709 shots=0 age=0.200 spread=0.0708 dx=-0.05376 dy=0.00662 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00329 dy=-0.01591 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.675 shots=0 age=0.200 spread=0.0810 dx=-0.00329 dy=-0.01591 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.00426 dy=-0.01734 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.641 shots=0 age=0.200 spread=0.0912 dx=0.00426 dy=-0.01734 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.201 spread=0.1013 dx=0.03498 dy=0.04259 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.607 shots=0 age=0.201 spread=0.1013 dx=0.03498 dy=0.04259 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.05269 dy=0.03581 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.573 shots=0 age=0.200 spread=0.1116 dx=0.05269 dy=0.03581 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.04116 dy=0.01484 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.539 shots=0 age=0.200 spread=0.1200 dx=-0.04116 dy=0.01484 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.01760 dy=0.09279 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=-0.01760 dy=0.09279 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.04458 dy=0.07264 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.04458 dy=0.07264 speed=0.0
+TFSPREAD client p=0 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.00178 dy=0.05612 speed=0.0
+TFSPREAD server p=1 w=Glock-18 mode=sec tier=stand acc=0.511 shots=0 age=0.200 spread=0.1200 dx=0.00178 dy=0.05612 speed=0.0
+TFSPREAD server p=1 w=Glock-18 reset=holster
+TFSPREAD server p=1 w=MP5 Navy reset=deploy
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00821 dy=-0.01369 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=-0.00821 dy=-0.01369 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00702 dy=0.00039 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00702 dy=0.00039 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01714 dy=0.00432 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=-0.01714 dy=0.00432 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01588 dy=0.00195 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=-0.01588 dy=0.00195 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00370 dy=-0.00014 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=0.00370 dy=-0.00014 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00100 dy=-0.00482 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00100 dy=-0.00482 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.01965 dy=-0.00089 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=7 age=0.100 spread=0.0269 dx=-0.01965 dy=-0.00089 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00138 dy=-0.00564 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=8 age=0.100 spread=0.0296 dx=0.00138 dy=-0.00564 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=9 age=1.034 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.01238 dy=-0.00073 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=1 age=0.100 spread=0.0182 dx=0.01238 dy=-0.00073 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00876 dy=-0.01723 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=2 age=0.100 spread=0.0187 dx=0.00876 dy=-0.01723 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00660 dy=-0.01113 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=3 age=0.100 spread=0.0196 dx=0.00660 dy=-0.01113 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00156 dy=0.00623 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=4 age=0.100 spread=0.0209 dx=0.00156 dy=0.00623 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00721 dy=0.00334 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=5 age=0.100 spread=0.0225 dx=-0.00721 dy=0.00334 speed=0.0
+TFSPREAD client p=0 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00270 dy=0.00385 speed=0.0
+TFSPREAD server p=1 w=MP5 Navy mode=pri tier=stand acc=0.000 shots=6 age=0.100 spread=0.0245 dx=-0.00270 dy=0.00385 speed=0.0
