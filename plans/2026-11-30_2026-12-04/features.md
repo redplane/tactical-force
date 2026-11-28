@@ -316,7 +316,7 @@ Terms used below:
 | F11.13 | Colt Python per-shot spread penalty and recovery | Should | P11m Colt shot recovery | F11.9, F10.1, F10.2 |
 | F11.14 | Test map `fy_dust_c11` on the dev install | Should | P11n fy_dust_c11 | none (uses the P11c/P11i import script) |
 | F11.16 | Counter-Strike move speeds: base 250, weapon penalties, minimum floor | Must | P11p CS move speed | F11.3, F11.9, F11.4 |
-| F11.15 | AWP sniper rifle: one-level scope, mandatory movement blur | Must | P11o AWP | F11.14, F11.16, F11.4, F11.6, F11.8, F11.10, F10.1, F10.2 |
+| F11.15 | AWP sniper rifle: one-level scope, mandatory scope-overlay blur | Must | P11o AWP | F11.14, F11.16, F11.4, F11.6, F11.8, F11.10, F10.1, F10.2 |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
 builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
@@ -989,14 +989,16 @@ ignored, the map stays on the dev install only, and the author's `.log` note is 
 - Spawning TF weapons from the CS pick-up entities (a possible later feature, OQ-N2); committing the map or any of its
   files (OQ-N3); changes to the smoke-check tools; other CS maps.
 
-### F11.15 — AWP sniper rifle: one-level scope, mandatory movement blur (P11o)
+### F11.15 — AWP sniper rifle: one-level scope, mandatory scope-overlay blur (P11o)
 
 Requested by the human on 2026-11-29: `weapon_awp`, a primary weapon on HUD slot 1, with a CS-style scope; while the
-player moves the scoped view is slightly blurred, standing still or crouched it is sharp. All of OQ-W1 to OQ-W18 were
+player moves the scope is slightly blurred, standing still or crouched it is sharp. All of OQ-W1 to OQ-W18 were
 answered by the human on 2026-11-29 (relayed by the coordinator; see `goal.md`): OQ-W5, W8, W15 and W17 changed the
-defaults, OQ-W16 takes the default veil, OQ-W18 is option (a) (only the overlay ignores `hud_draw`), and the four
-existing self-test changes are confirmed (OQ-W14). The hidden view model while zoomed is an explicit human
-requirement.
+defaults, OQ-W18 is option (a) (only the overlay ignores `hud_draw`), and the four existing self-test changes are
+confirmed (OQ-W14). The hidden view model while zoomed is an explicit human requirement. During implementation
+(2026-11-29) the human changed the reticle (the `scope_awp.spr` sprite), the crosshair (never drawn while zoomed), the
+blur (only the scope overlay blurs) and its opacity (floor 0.25, surround always opaque), and approved a fifth
+existing-test change (TestBoxFate). Delivered: fork PR #23 (`tf-base-23`) and hl PR #33.
 
 **User story.** As a player, I can carry an AWP as my primary weapon and scope in with the right mouse button; I must
 stand still or crouch to get a sharp scope picture, and carrying it, even more scoping it, slows me down.
@@ -1015,17 +1017,21 @@ stand still or crouch to get a sharp scope picture, and carrying it, even more s
   a drop or death ends the zoom; a dry fire while scoped keeps the zoom.
 - Given the spread, then the scoped spread depends on stance and movement (CS tiers) and the unscoped spread is the
   scoped spread + 0.08.
-- Given the crosshair, then there is no crosshair when not zoomed; while zoomed the scope replaces it.
-- Given zoomed, then a CS-style scope drawn by the game is shown (round view, black surround, thin cross lines), and
-  it is always shown, whatever `hud_draw` says; only the scope overlay ignores `hud_draw` (OQ-W18 a).
+- Given the crosshair, then there is no crosshair when not zoomed, and while zoomed the Half-Life/dynamic crosshair is
+  never drawn (either style, any crosshair setting); the scope reticle replaces it.
+- Given zoomed, then a CS-style scope is shown: a round view and a black surround drawn by the game, with the
+  `scope_awp.spr` reticle from the high-resolution scopes pack in the centre (no code-drawn cross lines, not CS's
+  `ch_sniper`); it is always shown, whatever `hud_draw` says; only the scope overlay ignores `hud_draw` (OQ-W18 a).
 - Given zoomed, then the `v_` model is hidden; it is visible again whenever the zoom ends (unzoom, a scoped shot until
   the zoom resumes, reload, weapon switch) and is never missing while not zoomed (except while dead).
-- Given zoomed and moving (in the air or on a ladder, or on the ground upright and faster than 10 u/s), then the
-  scoped view is softly blurred (about 5 px at 1080p), fading in over 0.15 s; standing still, or crouched on the
-  ground (still or crouch-walking), it is sharp, fading out over 0.15 s. The scope lines stay sharp.
-- Given any player setting, including `gl_posteffects 0`, `hud_draw 0` and `crosshair 0`, then the blur still appears
-  while zoomed and moving; it cannot be turned off. If the blur cannot be drawn, a veil at 0.45 opacity is shown
-  instead.
+- Given zoomed and moving (in the air or on a ladder, or on the ground upright and faster than 10 u/s), then only the
+  scope overlay (the circle and the reticle sprite) is softly blurred, fading in over 0.15 s; the world and the rest of
+  the HUD stay sharp. Standing still, or crouched on the ground (still or crouch-walking), the overlay is sharp, fading
+  back over 0.15 s.
+- Given any player setting, including `hud_draw 0`, `crosshair 0` and `cl_lw 0`, then the overlay blur still appears
+  while zoomed and moving; it cannot be turned off.
+- Given the overlay is blurred, then it never goes below 0.25 opacity, and the black surround is always fully opaque
+  (the world is never visible outside the round view).
 - Given the AWP in hand, then its penalty reduces the top speed from the base 250 to 210, and to 150 while zoomed
   (F11.16's penalty rule and floor); switching, dropping, dying or respawning applies the other weapon's (or no
   weapon's, 250) speed.
@@ -1034,10 +1040,11 @@ stand still or crouch to get a sharp scope picture, and carrying it, even more s
 - Given a dev install, then the assets follow the weapon-asset layout and arrive only through the hash-checked import
   script; nothing third-party is committed; without them the game still starts.
 - Given a spawn, then the loadout is unchanged (HK USP).
-- Given the self-tests, then they pass; exactly four existing checks change (OQ-W14): the two tf_weapons_selftest
-  "no other ammo ID" guards move from 18 to 19, the ammo-row count becomes 3, and the tf_accuracy_selftest "no other
-  profile" guard also excepts the AWP. SP and a listen server with a second client on `fy_dust_c11` run with no
-  `Host_Error`.
+- Given the self-tests, then they pass; exactly five existing checks change: the four of OQ-W14 (the two
+  tf_weapons_selftest "no other ammo ID" guards move from 18 to 19, the ammo-row count becomes 3, and the
+  tf_accuracy_selftest "no other profile" guard also excepts the AWP) and the fifth, approved by the human on
+  2026-11-29 (an AWP branch in tf_weapons_selftest's TestBoxFate world-model loop). SP and a listen server with a
+  second client on `fy_dust_c11` run with no `Host_Error`.
 
 **Edge cases & error handling**
 - A crouch-jump is in the air, so it blurs; a crouch-walk on the ground stays sharp.
@@ -1050,7 +1057,8 @@ stand still or crouch to get a sharp scope picture, and carrying it, even more s
 
 **Out of scope / assumptions**
 - A second zoom level; wall penetration; a chambered round; a wider `hud_draw` change (OQ-W18 b); a spawn loadout
-  with the AWP; scope picture files from the CS install; renaming the model's built-in sounds.
+  with the AWP; scope picture files from the CS install (including `ch_sniper`); code-drawn cross lines; a blur of
+  the world view; renaming the model's built-in sounds.
 
 ### F11.16 — Counter-Strike move speeds: base 250, weapon speed penalties, a minimum floor (P11p)
 
@@ -1180,3 +1188,10 @@ through the product owner.
   ignores `hud_draw`, so F10.4 is unchanged. Additions to the drafts: the import fingerprint and missing-source
   cases, the run-script note, the ladder blur rule, the hidden view model in every zoom-ending case, the four
   confirmed self-test changes, the speed floor, the invalid-penalty case, the crouch-speed and HL-map jump edge cases.
+- 2026-11-29: F11.15 updated after P11o merged (fork PR #23, `tf-base-23`; hl PR #33) for the human's changes made
+  during implementation on 2026-11-29 (relayed by the coordinator): the reticle is `scope_awp.spr` from the
+  high-resolution scopes pack (no code-drawn cross lines, not CS's `ch_sniper`); the Half-Life/dynamic crosshair is
+  never drawn while zoomed; only the scope overlay blurs while moving (the world and the rest of the HUD stay sharp,
+  still impossible to turn off; the `gl_posteffects` and veil wording is dropped); the blurred overlay never goes
+  below 0.25 opacity and the black surround is always opaque; a fifth existing-test change (the AWP branch in
+  `TestBoxFate`) is approved. `p11o-awp/description.txt` carries the matching change note.

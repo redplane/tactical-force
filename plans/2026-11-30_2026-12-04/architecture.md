@@ -257,10 +257,10 @@ the P11 table above; its design is in `p11m-colt-shot-recovery/`.
 |---|---|---|---|
 | 13 | `p11n-fy-dust-c11/` | none (`hl` only) | **ready** (approved 2026-11-29; OQ-N1..N4 defaults accepted); no test changes |
 | 14 | `p11p-cs-move-speed/` | `tf-base-22` (from `tf-base-21`) | **final, ready** (2026-11-29): base speed 250 minus a per-weapon penalty, walking floor 120 (human speed model, 2026-11-29, revision 2); USP, Colt and no weapon 250; separate task confirmed (OQ-S0); top speed only (OQ-S3); no existing test changes |
-| 15 | `p11o-awp/` | `tf-base-23` (from `tf-base-22`) | **final, ready** (revision 4, 2026-11-29): every OQ resolved (W5, W8, W15, W17 changed by the human; W16 and W18 defaults); the four self-test guard changes confirmed; the hidden view model while zoomed is a human requirement; only the scope overlay ignores `hud_draw` |
+| 15 | `p11o-awp/` | `tf-base-23` (from `tf-base-22`) | **merged, as built (revision 6, 2026-11-29)**: fork PR #23 (`3df571b`, `tf-base-23`), hl PR #33 (`6e2f61e`). Every OQ resolved; five existing self-test changes approved (the four of OQ-W14 plus the AWP branch of `TestBoxFate`). Human scope changes during implementation (2026-11-29): reticle sprite `scope_awp.spr` (`TF_SCOPE_ADDON_DIR`, import row 54), no code-drawn lines, both crosshairs hidden while scoped, blur of the scope overlay only (world and HUD sharp), opacity floor 0.25 |
 
 Order: P11n (the test map, `hl` only) and P11p (fork) are independent; P11o needs both. It is tested on the map,
-overrides P11p's per-weapon speed, and extends `scripts\import-dev-assets.bat` after P11n (28 → 36 → 53 rows).
+overrides P11p's per-weapon speed, and extends `scripts\import-dev-assets.bat` after P11n (28 → 36 → 54 rows as built: P11o added the reticle row 54).
 
 ## Module map (P11o, fork)
 
@@ -272,11 +272,11 @@ overrides P11p's per-weapon speed, and extends `scripts\import-dev-assets.bat` a
 | `CAWP`, `CAmmo338Mag` (new) | `server/weapons/weapon_awp.*`, `server/entities/ammo_338mag.*` | `weapon_awp`, `ammo_338mag` |
 | AWP events (new) | `client/events/awp_fire_event.*`, `awp_zoom_event.*` | fire (animation, tracer, sound, delayed shell) and the zoom click |
 | `tf_delayed_shells` (new) | `client/tf_delayed_shells.{h,cpp}` | a small per-frame queue for shells ejected after a delay (bolt action) |
-| `CHudSniperScope` + `scope_math` (new) | `client/hud_sniper_scope.*`, `client/scope_math.*` | CS-layout overlay drawn procedurally; blur state machine; `TF_ScopeOverlayActive`, `TF_ScopeHidesViewModel`, `TF_GetScopeBlur` |
-| PrimeXT client renderer (changed, fork) | `client/render/gl_postprocess.cpp`, `gl_backend.cpp`, `gl_studio_draw.cpp` | `RenderScopeBlur()` runs the existing gaussian shaders **without** the `gl_posteffects` gate (`CBasePostEffects::Begin`), so no player setting disables it; a veil fallback when the shader cannot run; the view model is skipped while scoped. **Engine untouched** |
+| `CHudSniperScope` + `scope_math` (new) | `client/hud_sniper_scope.*`, `client/scope_math.*` | CS-layout overlay: code-drawn circle and surround plus the `scope_awp.spr` reticle (no code-drawn lines); the movement blur applies to the overlay only, as 6 pre-blurred copies with an opacity floor of 0.25 (`kMinOpacity`, `BlendBlurredAlpha`); drawn from `CHud::Redraw` before the `hud_draw` check; no shader, works on any renderer; `TF_ScopeOverlayActive`, `TF_ScopeHidesViewModel` |
+| PrimeXT client renderer (changed, fork) | `client/render/gl_studio_draw.cpp` | the view model is skipped while scoped. **As built (human change 2026-11-29) there is no scope blur in the renderer**: the full-screen `RenderScopeBlur` (`gl_postprocess.cpp`) and an intermediate overlay pass (`gl_scope_overlay.cpp`, `glsl/common/scope_overlay_*`, hooks in `gl_backend`/`gl_rmisc`/`gl_local`) were built and removed. **Engine untouched** |
 | `tf_speed` + `GetSpeedPenalty` (new, **P11p**) | `game_shared/weapons/tf_speed.{h,cpp}`, `game_shared/weapon_context.h`, `server/player.cpp`, `client/weapon_predicting_context.cpp` | CS movement (human speed model, 2026-11-29): top speed = clamp( base 250 − `GetSpeedPenalty()`, walking floor 120, 250 ); weapons declare a penalty, never an absolute speed (USP/Colt/no weapon 0 → 250); dead/observer no clamp; derived every frame after the weapon think on the server (`pfnSetClientMaxspeed`) and in prediction (`m_playerState.maxSpeed`); the existing `clientmaxspeed` clamp in `playermove.cpp` applies it. `sv_maxspeed` stays 320 (as in CS). **P11o** declares the AWP penalty 40 / 100 zoomed (→ 210 / 150) |
 | Scope overlay and `hud_draw` (P11o) | `client/hud_redraw.cpp` | the overlay is drawn before the `hud_draw` gate (human, 2026-11-29); the view model is hidden while zoomed (human requirement, 2026-11-29). Only the overlay ignores `hud_draw` (OQ-W18 resolved: (a), no P11q); the rest of the HUD, F10.4 and its self-tests are unchanged |
-| Crosshair (changed) | `client/crosshair_math.*`, `client/hud_crosshair.cpp` | trailing `VisState::hipHidden` (no crosshair unscoped for sniper rows) |
+| Crosshair (changed) | `client/crosshair_math.*`, `client/hud_crosshair.cpp` | trailing `VisState::hipHidden` (no crosshair unscoped for sniper rows) and `VisState::scopeActive` (stock and dynamic crosshairs hidden while scoped) |
 
 Dependency direction is unchanged: `tf_scope`, `tf_accuracy`, `tf_ammo`, `tf_ballistics` (pure) ← weapon contexts ←
 server entities, client events, prediction ← HUD ← renderer hooks (the renderer only reads the HUD's exported state).
@@ -285,12 +285,13 @@ server entities, client events, prediction ← HUD ← renderer hooks (the rende
 
 - **IDs:** `weapon_awp` = 18 (CS `WEAPON_AWP`), `338mag` = ammo ID 18, `BULLET_PLAYER_338MAG` appended.
 - **Movement (P11p, human 2026-11-29):** base 250 minus the held weapon's penalty, never below the walking floor 120 (400 × `cl_movespeedkey` 0.3), replaces HL's 320 through `pev->maxspeed`; no engine, cvar or cfg change; [RGD] `player.cpp` `ResetMaxSpeed` and `weapons.h` `*_MAX_SPEED` are the references.
-- **Configuration:** new import-script env vars `TF_MAP_FY_DUST_DIR` (P11n) and `TF_AWP_ADDON_DIR` (P11o); the CS install's
+- **Configuration:** new import-script env vars `TF_MAP_FY_DUST_DIR` (P11n), `TF_AWP_ADDON_DIR` and `TF_SCOPE_ADDON_DIR` (P11o; the reticle pack, added 2026-11-29); the CS install's
   `valve\models` is read through a `%CSV%` variable that the P11k scanner ignores. Game side: only the `TF_DEV_TESTS`
   cvar `tf_dev_scope_blur` (clamped to [0.25, 6], never 0). Release builds have no setting that affects the scope blur. No secrets.
 - **References:** [RGD] adds `wpn_shared/wpn_awp.cpp` and `weapontype.h`; [CSC] adds `cl_dll/hud/sniperscope.cpp`,
   `cl_dll/events/event_awp.cpp` and `cl_dll/ammo.cpp` (no crosshair for snipers, lines 1611-1615), at the same pins.
 - **Assets:** the map, `cs_dust.wad` and the `blue` sky (CS) and the AWP download plus CS sounds, sprites, the shell and the
-  `w_9mmARclip` pair (from the CS install's `valve`) are dev-install only, hash-pinned in `import-dev-assets.bat`.
+  `w_9mmARclip` pair (from the CS install's `valve`), and the third-party reticle `scope_awp.spr` (P11o, 2026-11-29) are
+  dev-install only, hash-pinned in `import-dev-assets.bat`.
 - **Recorded deviations from CS (P11o):** no wall penetration; stance/movement tiers blended (P10a) instead of stepped;
-  2.9 s reload; CS move speeds on a CS base (P11p); one zoom level; dry fire keeps the zoom; the movement blur (TF's own rule).
+  2.9 s reload; CS move speeds on a CS base (P11p); one zoom level; dry fire keeps the zoom; the movement blur of the scope overlay (TF's own rule; the world stays sharp).

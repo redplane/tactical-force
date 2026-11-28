@@ -293,7 +293,7 @@ Open questions: **4 of 4 resolved** (the human approved the design and its defau
 
 ## P11n, P11p and P11o addition — test map, Counter-Strike move speeds, AWP (2026-11-29)
 
-Status: **APPROVED by the human on 2026-11-29** (relayed by the coordinator). Open questions: **15 of 15 resolved.**
+Status: **APPROVED by the human on 2026-11-29** (relayed by the coordinator). Open questions: **16 of 16 resolved (the crosshair-while-zoomed decision added during P11o, 2026-11-29).**
 Features: F11.14 (P11n), F11.16 (P11p), F11.15 (P11o) in `features.md`. Tasks, in delivery order:
 `p11n-fy-dust-c11/`, `p11p-cs-move-speed/`, `p11o-awp/`. Design: each task's `architecture-design.md`.
 
@@ -315,7 +315,7 @@ scope whose picture blurs while the player moves, so sniping rewards standing st
 
 In scope: `fy_dust_c11` and its missing textures and sky on the dev install; a base top speed of 250 that a held
 weapon can only reduce (by its penalty, down to a minimum walking-speed floor); the AWP, its `.338 Lapua Magnum` ammo,
-its scope overlay, its mandatory movement blur and its speed penalty (210 unscoped, 150 scoped).
+its scope overlay with the `scope_awp.spr` reticle, its mandatory overlay movement blur and its speed penalty (210 unscoped, 150 scoped).
 
 Out of scope: CS pick-up entities on maps; CS acceleration, stopping and walk speeds; any wider change to
 `hud_draw`; wall penetration; a chambered round for the AWP; a second zoom level; committing any third-party file.
@@ -325,7 +325,8 @@ The P11 out-of-scope item "per-weapon movement speed" (2026-11-28) is superseded
 
 - The map and the AWP assets are third-party (a download with no licence and the local CS install): dev install
   only, through the import script (personal use, OQ-P5).
-- The blur must not depend on any player setting, including `gl_posteffects 0` (human requirement).
+- The scope-overlay blur must not depend on any player setting (human requirement; since 2026-11-29 only the overlay
+  blurs, not the world view).
 - The speed change affects every player's movement in single-player and multiplayer, including client prediction.
 
 ## Open questions
@@ -356,15 +357,23 @@ P11o (AWP):
   the zoom and it returns after the 1.45 s bolt; unscoped spread +0.08; no crosshair unscoped; a dry fire while
   scoped keeps the zoom.
 - [x] **Movement (OQ-W5, W15, OQ-S4):** **Answer:** the AWP reduces the base 250 to 210 unscoped and 150 scoped (P11p).
-- [x] **Blur (OQ-W6, W7, W8, W16):** **Answer:** soft (about 5 px at 1080p), fading in and out over 0.15 s, shown
-  while moving: in the air or on a ladder, or upright and faster than 10 u/s; crouched is always sharp. Mandatory: it
-  cannot be turned off, even with `gl_posteffects 0`. If the blur cannot be drawn, a veil at 0.45 opacity is shown.
-- [x] **Drawing (OQ-W9, W17, W18) and the view model:** **Answer:** the scope is drawn in code and the overlay is
-  always drawn whatever `hud_draw` says; only the overlay ignores `hud_draw`, the rest of the HUD is unchanged (OQ-W18
-  option a). While zoomed the `v_` model is hidden (explicit human requirement).
+- [x] **Blur (OQ-W6, W7, W8, W16):** **Answer:** soft, fading in and out over 0.15 s, shown while moving: in the air
+  or on a ladder, or upright and faster than 10 u/s; crouched is always sharp. Mandatory: no setting can turn it off.
+  **Changed by the human during implementation (2026-11-29):** only the scope overlay (the circle and the reticle
+  sprite) blurs; the field of view (the world) and the rest of the HUD stay sharp. The blurred overlay never goes
+  below 0.25 opacity and the black surround is always fully opaque. The earlier whole-view blur, its
+  `gl_posteffects` wording and the 0.45 veil fallback no longer apply.
+- [x] **Drawing (OQ-W9, W17, W18) and the view model:** **Answer:** the circle and the black surround are drawn by the
+  game and the overlay is always drawn whatever `hud_draw` says; only the overlay ignores `hud_draw`, the rest of the
+  HUD is unchanged (OQ-W18 option a). While zoomed the `v_` model is hidden (explicit human requirement).
+  **Changed by the human during implementation (2026-11-29):** the reticle is `scope_awp.spr` from the high-resolution
+  scopes pack, replacing the code-drawn thin cross lines (and not CS's `ch_sniper`).
+- [x] **Crosshair while zoomed (human, during implementation, 2026-11-29):** **Answer:** the Half-Life/dynamic
+  crosshair is never drawn while zoomed.
 - [x] **Numbers (OQ-W10, W11, W12):** **Answer:** CS values: 115 damage with falloff, 10 rounds plus 30 carried,
   `.338 Lapua Magnum` (`338mag`), 2.9 s reload, no chambered round; one shell 0.55 s after the shot; the model's
   built-in sound names are kept.
-- [x] **Existing tests (OQ-W14):** **Answer:** the four existing self-test changes are confirmed.
+- [x] **Existing tests (OQ-W14):** **Answer:** the four existing self-test changes are confirmed. **Added by the human
+  during implementation (2026-11-29):** a fifth change, the AWP branch in `TestBoxFate` (`client/tf_weapons_selftest.cpp`).
 
 - [x] Approved by the human on 2026-11-29 (relayed by the coordinator).
