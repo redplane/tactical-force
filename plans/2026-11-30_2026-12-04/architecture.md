@@ -97,6 +97,19 @@ were **not** edited: P11 needs a goal section and feature IDs there (proposed F1
 | 5 | `p11e-hkusp-tracer/` (added 2026-11-28 after P11a-P11d merged) | `tf-base-14` | **ready for human review**: tracer from the muzzle (view-model / `p_` attachment 0), shorter, tunable; OQ-E1..E4 |
 | 6 | `p11f-chambered-round/` (added 2026-11-28 after P11e merged) | `tf-base-15` | **ready for human review**: read-only per-weapon chamber flag in the shared weapon context; USP reloads to 12 + 1 (TF deviation from CS 1.6); OQ-F1..F4 |
 | 7 | `p11g-viewmodel-always-mirrored/` (added 2026-11-28 from the human's request) | `tf-base-16` | **ready for human review; no `description.txt` yet** (product-owner to create it from §12 of the design): `cl_righthand` removed, the view-model mirror hard-coded (`tf_viewmodel::kMirrored`), the tracer eye fallback on the right; OQ-G1..G3 |
+| 8 | `p11h-shell-ejection-property/` (added 2026-11-28 from the human's request) | `tf-base-17` | **ready** (design and OQ-H1..H2 defaults accepted 2026-11-28; `description.txt` from §12 by the product-owner): a read-only `EjectsShells()` property (shared context + `CBasePlayerWeapon` forwarder), carried to every client in the fire event's `bparam2`; one gated shell path `CBaseGameEvent::EjectShell`; OQ-H1..H2 |
+| 9 | `p11i-colt-python/` (added 2026-11-28) | `tf-base-18` | **ready** (design and OQ-I1..I6 defaults accepted 2026-11-28, including the two self-test guards that widen: ammo ID 17, weapon ID 26; `description.txt` from §12 by the product-owner). `weapon_coltpython` (code `colt-python`, ID 26), `.357 Magnum` ammo `357mag` (ID 17, `ammo_357mag`), CS Deagle handling with 6 rounds; no shells, no chamber; both fire sounds renamed (`colt-python.wav`, `fire2_colt-python.wav`, picked at random per shot), `bull_draw/bull_reload.wav` kept as is (human correction); OQ-I1..I6 |
+| 10 | `p11j-give-command/` (added 2026-11-28) | `tf-base-19` | **ready** (design and OQ-J1..J4 defaults accepted 2026-11-28; `description.txt` from §12 by the product-owner): `give <code or TF classname>` drops the slot occupant (G behaviour) and gives the new weapon; other arguments keep the legacy `give`; `sv_cheats` read live; OQ-J1..J4 |
+| 11 | `p11k-clean-hl-dev-install/` (added 2026-11-28) | none (`hl` only) | **ready** (design and OQ-K1..K4 defaults accepted 2026-11-28; `description.txt` from §12 by the product-owner), **with a hard human gate that still applies: `--apply` on `D:\Games` needs the human's confirmation token at run time; accepting the design is not approval to move files**: a reference scanner plus move-to-quarantine for 133 unused HL weapon, ammo and HEV files in `D:\Games\valve`; restorable; OQ-K1..K4 |
+
+P11h-P11k (added 2026-11-28) run strictly in this order: P11i needs P11h's property; P11j needs two Secondary weapons;
+P11k must see P11i's import sources. Their new modules:
+- `tf_shells.h` (P11h);
+- `colt_python.*`, `weapon_coltpython.*`, `ammo_357mag.*`, `coltpython_fire_event.*` (P11i);
+- `tf_weapon_registry.*`, `tf_loadout::DecideGive` (P11j);
+- `scripts/assets/hl_unused_assets.py` and `scripts\clean-hl-dev-install.bat` (P11k, in `hl`).
+
+The dependency direction is unchanged.
 
 Each task is its own fork PR (`tf/<slug>` from the previous tag), then an `hl` PR (`features/<slug>`) that
 bumps the gitlink. They are sequential: they edit the same files (`player.cpp`, `weapons.cpp`, gamerules),
@@ -132,7 +145,9 @@ Requested by the human on 2026-11-28: "each weapon's models go in models/weapons
 sprites", and the fire sound is `<code>.wav`.
 
 - **Weapon code:** lower case, `a-z 0-9 -`, at most 20 characters (path limit below). Example: `hk-usp`. The
-  entity classname is `weapon_` + the code without hyphens (`weapon_hkusp`).
+  entity classname is `weapon_` + the code without hyphens (`weapon_hkusp`). This is required, not style:
+  `LINK_ENTITY_TO_CLASS` exports a C function named after the classname, which the engine looks up in the game DLL, so
+  a hyphen is not a valid identifier there (P11i OQ-I1).
 - **Weapon models:** `models/weapons/<code>/<prefix>_<code>.mdl` with prefix `v`, `p`, `w`, for example
   `models/weapons/hk-usp/v_hk-usp.mdl`.
   - Related files keep the same stem. A texture model is `<prefix>_<code>T.mdl`: FWGS derives it from the
@@ -209,7 +224,7 @@ sprites", and the fire sound is `<code>.wav`.
   the engine's "No spawn function" path. Developer mode logs the count. Entities still used by maps
   (`monster_tripmine`, `monster_snark`, `func_tankrocket` / `rpg_rocket`) are not on the list.
 - **IDs:** HL weapon IDs 1-15 and HL ammo IDs 1-12 are never reused. TF weapon IDs start at 16 (`weapon_hkusp`
-  = 16, CS's `WEAPON_USP`). TF ammo IDs start at 16 (`45acp` = 16).
+  = 16, CS's `WEAPON_USP`). TF ammo IDs start at 16 (`45acp` = 16). P11i adds `weapon_coltpython` = 26 (CS `WEAPON_DEAGLE`) and `357mag` = 17.
 - **Configuration:**
   - new env vars `TF_USP_ADDON_DIR` and `CS_ROOT`, plus the existing `HL_ROOT`, read by the import script (P11c);
   - new server cvar `tf_weapon_staytime` (P11d);

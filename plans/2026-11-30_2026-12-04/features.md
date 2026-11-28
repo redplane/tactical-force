@@ -308,10 +308,17 @@ Terms used below:
 | F11.5 | HK USP tracer from the barrel, shorter     | Must   | P11e HK USP tracer            | F11.3, F11.4        |
 | F11.6 | Round in the chamber (reload to 12 + 1)    | Must   | P11f chambered round          | F11.3, F11.4        |
 | F11.7 | View model always mirrored; no cl_righthand | Must  | P11g view model always mirrored | F11.5, F11.6      |
+| F11.8 | Weapons declare whether they eject shells  | Must   | P11h shell-ejection property  | F11.7               |
+| F11.9 | Colt Python revolver and .357 Magnum ammo  | Must   | P11i Colt Python              | F11.8, F11.4, F11.6 |
+| F11.10 | `give <weapon-code>` replaces the slot's weapon | Should | P11j give command        | F11.9, F11.4        |
+| F11.11 | Unused HL weapon assets moved out of the dev install | Should | P11k clean HL dev install | F11.9, F11.10 (merge order) |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
 builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
 then P11g (added 2026-11-28, view model always mirrored; built on P11f for merge order),
+then P11h, P11i, P11j and P11k (all added 2026-11-28: the shell flag, the Colt Python that needs it, the
+`give` swap that needs two secondaries, and the dev-install clean-up that must see the Colt's import
+sources; P11k is `hl`-only and follows P11j for merge order),
 strictly in sequence. P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
@@ -702,10 +709,152 @@ Counter-Strike draws it, with no hand setting to get wrong.
 
 ---
 
+### F11.8 — Weapons declare whether they eject shells (P11h)
+
+Requested by the human on 2026-11-28: "CBasePlayerWeapon must carry a property that says whether a weapon
+ejects shells." Defaults OQ-H1 and OQ-H2 accepted by the human on 2026-11-28.
+
+**User story.** As a player, I see brass shells only from weapons that really eject them, so a revolver does
+not throw shells.
+
+**Acceptance criteria**
+- Given any weapon, then it has a read-only "ejects shells" flag set by its own code and readable on the
+  weapon base class (OQ-H1); a weapon that does not set it ejects shells.
+- Given a weapon with "no shells" fires, then no shell appears for the shooter or any other player, in
+  single-player and multiplayer, with `cl_lw` 0 and 1.
+- Given the HK USP fires, then its shells look and behave exactly as after F11.7.
+- Given either value, then shooting, sound, tracer, muzzle flash, accuracy and ammo are unchanged.
+- Given the developer self-test, then it checks the default, the USP's value and that both values reach the
+  shell code unchanged; all checks pass.
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- No in-game weapon has "no shells" until F11.9; the in-game check is done with the Colt Python (OQ-H2).
+- Another player's shot follows the shooter's weapon value, not the watching client's.
+
+**Out of scope / assumptions**
+- Shell origin at model attachment 1; new shell models; a shells on/off setting.
+
+### F11.9 — Colt Python revolver and the .357 Magnum ammo type (P11i)
+
+Requested by the human on 2026-11-28 (code `colt-python`, classname `weapon_coltpython`, ammo code
+`357mag`; no shells, no chambered round, the USP's slot; a cstrike Desert Eagle skin; `deagle-1.wav` →
+`colt-python.wav`, `deagle-2.wav` → `fire2_colt-python.wav`; `bull_draw.wav` and `bull_reload.wav` keep
+their names). Defaults OQ-I1 to OQ-I6 accepted by the human on 2026-11-28; OQ-I6 lets two existing
+self-test "no other ID" guards widen by one row each.
+
+**User story.** As a player, I can carry a Colt Python revolver as my secondary weapon instead of the HK USP.
+
+**Acceptance criteria**
+- Given single-player or multiplayer, then `weapon_coltpython` exists on key 2 (Secondary), and the
+  one-weapon-per-slot rule (F11.4) keeps either the USP or the Colt, never both.
+- Given I fire, then it is semi-automatic, holds 6, and every reload fills to 6, never 7 (no chamber,
+  F11.6); a fresh Colt starts with 6.
+- Given it fires, then no shell appears for anyone (F11.8), with `cl_lw` 0 and 1.
+- Given the handling, then it follows the CS 1.6 Desert Eagle (damage 54 with falloff, spread, accuracy
+  recovery, 0.225 s cycle, recoil), except 6 rounds, a 2.7 s reload and no wall penetration.
+- Given ammo, then it uses `.357 Magnum` (`357mag`, carry 36); `ammo_357mag` gives 6 and has a world model and
+  a HUD icon; the ammo travels with the weapon when dropped (F11.4).
+- Given each shot, then one of `sound/weapons/colt-python/colt-python.wav` and
+  `sound/weapons/colt-python/fire2_colt-python.wav` plays at random; `bull_draw.wav` and `bull_reload.wav`
+  play from the model during draw and reload; dry fire has its own empty sound.
+- Given the models `models/weapons/colt-python/{v,p,w}_colt-python.mdl`, then the muzzle flash and the tracer
+  start at the barrel's end and the view model is mirrored (F11.7).
+- Given a dev install, then the assets arrive only through `scripts\import-dev-assets.bat` (hash-checked);
+  nothing third-party is committed; without them the game still starts.
+- Given a spawn, then the loadout is still the HK USP (OQ-I4).
+- Given the self-test and a smoke run, then all checks pass and there is no `Host_Error`.
+
+**Edge cases & error handling**
+- Reload with 6 loaded or no reserve does nothing.
+- The two downloaded fire sounds are byte-identical; both must still be loaded and chosen.
+- Each client chooses the sound variant on its own (cosmetic, as in CS).
+- A multiplayer death drops one box with the Colt and its reserve (F11.4).
+
+**Out of scope / assumptions**
+- Wall penetration; secondary attack; a Colt loadout; impulse 101 changes; per-round cylinder reload.
+
+### F11.10 — `give <weapon-code>` replaces the weapon in that slot (P11j)
+
+Requested by the human on 2026-11-28: "if the weapon's slot is occupied, drop the weapon in it first, then
+give the new one." Defaults OQ-J1 to OQ-J4 accepted by the human on 2026-11-28.
+
+**User story.** As a tester, I can type `give colt-python` to swap my pistol for the Colt, the same way as
+dropping it with G and picking up the Colt.
+
+**Acceptance criteria**
+- Given `give <code>` with any TF weapon code in any letter case, or that weapon's classname, then the same
+  behaviour applies.
+- Given the slot is occupied, then the occupant is dropped exactly as with G (loaded rounds and reserve
+  inside, a box that can be picked up), then the new weapon is given and selected at once (OQ-J4).
+- Given the slot is free, then the weapon is given and selected.
+- Given I already hold that weapon, then it is dropped and a fresh one is given (OQ-J2).
+- Given `sv_cheats 0`, then a clear refusal and no change; given `sv_cheats 1` on the server, then any
+  player may use it, and the change applies at once with no map reload (OQ-J1).
+- Given I am dead, a spectator, or at intermission, then a refusal and no change.
+- Given any other `give` argument, then today's behaviour; removed HL items stay unobtainable.
+- Given `give` with no argument, then the usage and the list of TF weapon codes.
+- Given a give during a reload, then the reload is cancelled and the dropped weapon keeps its pre-reload
+  rounds.
+- Given multiplayer, then other players see the box and the new weapon; the player's HUD and prediction show
+  no glitch.
+- Given the self-test and a smoke run, then all checks pass and there is no `Host_Error`.
+
+**Edge cases & error handling**
+- An unknown code prints a message and gives nothing.
+- A future slot that G cannot drop (knife, grenades): the occupant is removed, not thrown (OQ-J3).
+- Autocompletion lists classnames, not codes (engine behaviour).
+- Repeated gives leave boxes; they expire in multiplayer and stay in single-player (F11.4).
+
+**Out of scope / assumptions**
+- Impulse 101 and its map-load cheat check; host-only permission; code autocompletion.
+- F11.4's "a TF weapon given while the slot is full is refused" no longer holds for `give`; it still holds
+  for map pick-ups and boxes.
+
+### F11.11 — Unused Half-Life weapon assets moved out of the dev install (P11k)
+
+Requested by the human on 2026-11-28: "Remove the unneeded Half-Life models, sprites and sounds from the dev
+install at D:\Games. Files are moved to quarantine, never deleted, and running the move needs the human's
+confirmation." Defaults OQ-K1 to OQ-K4 accepted by the human on 2026-11-28 (scope: weapon, ammo and HEV
+families only; `sound\fvox` kept; `D:\Games\valve` is the mod's base only).
+
+**User story.** As the developer of Tactical Force, I want the Half-Life weapon, ammo and HEV files the mod no
+longer uses removed from my install, so that only the mod's own weapons appear, and so that I can undo it.
+
+**Acceptance criteria**
+- Given the list mode, then every in-scope file that nothing references (code, engine, maps present, HUD,
+  sentences, sounds named inside kept models, the dev-asset import) is shown with sizes and a total, the kept
+  in-scope files are shown with reasons, and the install is unchanged.
+- Given files still needed (import sources of F11.3 and F11.9, the dropped-weapon box model, `sound\fvox`),
+  then they stay.
+- Given the move, then it runs only after the human explicitly confirmed that exact list; an agent message is
+  not confirmation; a list that changed since confirmation refuses to move.
+- Given a move, then files go to a quarantine with a manifest, never deleted; a restore puts every file back
+  exactly and refuses to overwrite a different file.
+- Given the move, then nothing outside the list is touched, and no agent deletes anything.
+- Given the cleaned install, then single-player and a listen server run with no `Host_Error` and no
+  missing-file message for moved files; the USP, the Colt and the dev-asset import still work; `give`
+  autocompletion lists only the TF weapons and the kept developer entity.
+- Given the tool's automated tests, then they use throw-away folders only, never `D:\Games`, and all pass.
+- Given the README, then it documents list, move, restore and the confirmation gate.
+
+**Edge cases & error handling**
+- A second list after the move shows nothing; a part-way failure keeps a manifest so restore still works.
+- A later HL map that needs a moved file logs a missing file (not fatal); the fix is restore.
+- Steam "verify files" restoring the files is harmless.
+
+**Out of scope / assumptions**
+- NPC, map, menu and other non-weapon assets (OQ-K4); deleting; wiring into build or run scripts; the mod's
+  own folder.
+
+---
+
 ### Open questions (P11)
 
 None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) and OQ-F1 to
-OQ-F4 (P11f) and OQ-G1 to OQ-G3 (P11g) the same day. Anything new goes back to the human
+OQ-F4 (P11f) and OQ-G1 to OQ-G3 (P11g) the same day, as were OQ-H1 to OQ-H2 (P11h), OQ-I1 to OQ-I6 (P11i),
+OQ-J1 to OQ-J4 (P11j) and OQ-K1 to OQ-K4 (P11k), all at their defaults. The P11k move itself still needs the
+human's separate confirmation of the printed list. Anything new goes back to the human
 through the product owner.
 
 ### Change log (P11)
@@ -739,3 +888,9 @@ through the product owner.
   every shooter. F11.7's shell and fallback criteria now say "true right", and its "unchanged from F11.5"
   criterion excepts the eye-fallback point; the fallback criterion wins. The F11.5 text and the P11e files
   are left as delivered.
+- 2026-11-28: F11.8 (P11h, shell flag), F11.9 (P11i, Colt Python and `.357 Magnum`), F11.10 (P11j, `give`
+  with slot replacement) and F11.11 (P11k, dev-install clean-up) added from the human's requests and §12 of
+  each architect draft. The human accepted every open question at its default (relayed by the
+  coordinator). Additions to the drafts: F11.9 adds the spawn-start count, dry-fire sound and drop/death
+  edge cases; F11.10 adds giving the held weapon, a give during reload, an unknown code, and the F11.4 note;
+  F11.11 adds the stale-list refusal, the README and the fixture-only tests.

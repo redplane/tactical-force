@@ -1,0 +1,67 @@
+P11i — Colt Python revolver and the .357 Magnum ammo type (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.9. The human accepted every open question at its
+default on 2026-11-28 (OQ-I1 to OQ-I6; relayed by the coordinator), including OQ-I6: the two existing
+self-test "no other ID" guards may widen by one row each.
+
+Depends on: P11h (shell flag, tf-base-17), and P11c (HK USP, ammo table), P11d (drop and one weapon per
+slot) and P11f (chamber flag) as merged. Fork base: tf-base-17. Blocks: P11j (needs two secondary weapons)
+and P11k (the clean-up must know the Colt's import sources).
+
+Requirement (human's words, relayed by the coordinator):
+  "Add weapon_colt-python (code colt-python, classname weapon_coltpython, .357 ammo using the code 357mag).
+  It ejects no shells, has no chambered round, and uses the HK USP's slot. The assets are a cstrike Desert
+  Eagle skin. deagle-1.wav becomes colt-python.wav and deagle-2.wav becomes fire2_colt-python.wav.
+  bull_draw.wav and bull_reload.wav keep their names."
+
+User story:
+  - As a player, I can carry a Colt Python revolver as my secondary weapon instead of the HK USP.
+
+Terms:
+  - Weapon code: colt-python. Classname: weapon_coltpython (OQ-I1, resolved: no hyphen in classnames).
+  - Ammo code: 357mag; display name ".357 Magnum"; pick-up ammo_357mag.
+
+Acceptance criteria:
+  1. weapon_coltpython exists in single-player and multiplayer. It uses key 2 (Secondary), the same slot as
+     the HK USP, and the one-weapon-per-slot rule applies (P11d): while I hold a USP I cannot pick up a
+     Colt, and the other way round.
+  2. It is semi-automatic (one shot per trigger press), holds 6 rounds, and every reload fills to 6, never
+     7: it has no chambered round (P11f flag "no chamber"). A fresh Colt starts with 6 loaded (OQ-I2).
+  3. It never ejects shells (P11h flag "no shells"), for the shooter and for other players, with cl_lw 0
+     and 1.
+  4. Damage (54 with range falloff) follows the CS 1.6 Desert Eagle. Recoil, spread and the time between shots
+     follow Half-Life's weapon_357 (human requirement, 2026-11-28, confirmed by the developer): a fixed
+     1 degree cone (0.00873) with no movement, jump or burst penalty and no recovery, a view punch of -10
+     degrees per shot, and 0.75 s between shots. The crosshair shows the same constant cone. The deliberate
+     differences from the Desert Eagle are 6 rounds, a 2.7 s reload (the full reload animation, OQ-I3) and
+     no wall penetration.
+  5. It fires the new .357 Magnum ammo (code 357mag, carry limit 36). ammo_357mag gives 6 rounds and has a
+     world model and a HUD icon. Ammo stays with the weapon when it is dropped or picked up (P11d).
+  6. Two fire sounds, one picked at random for each shot: sound/weapons/colt-python/colt-python.wav (from
+     deagle-1.wav) and sound/weapons/colt-python/fire2_colt-python.wav (from deagle-2.wav) (OQ-I5).
+     bull_draw.wav and bull_reload.wav keep their names and play from the model during draw and reload.
+     Dry fire plays the Colt's own empty sound.
+  7. Models are models/weapons/colt-python/{v,p,w}_colt-python.mdl (with its T.mdl companion where the
+     model needs one). The muzzle flash and tracer start at the end of the barrel; the view model is
+     mirrored like every TF view model (P11g).
+  8. The assets reach a dev install only through scripts\import-dev-assets.bat (hash-checked); nothing
+     third-party is committed. Without them the game still starts, with no Host_Error.
+  9. The spawn loadout is unchanged: players still spawn with the HK USP (OQ-I4). The Colt is placed on maps,
+     picked up, or given (P11j).
+  10. The developer self-test covers the Colt's and 357mag's values, and all its checks pass. Only the two
+      guards named in OQ-I6 change among the existing checks.
+  11. Single-player and a listen server with a second client run with no Host_Error.
+
+Edge cases:
+  - Reload with 6 loaded, or with no reserve: nothing happens (no animation, no sound).
+  - In this download deagle-1.wav and deagle-2.wav are byte-identical, so the two fire sounds sound the same
+    until one is replaced; both must still be loaded and chosen.
+  - Each client picks the fire sound variant on its own, so two players may hear different variants of the
+    same shot (cosmetic, as in CS).
+  - Dying in multiplayer with the Colt drops one box with the Colt and its 357mag reserve (P11d).
+  - A changed or missing source asset makes the import skip that file with a warning; it does not stop the
+    game.
+
+Out of scope:
+  - Wall penetration; a secondary attack; a Colt spawn loadout; giving the Colt through impulse 101; shell
+    ejection; a cylinder-by-cylinder reload.
