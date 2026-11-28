@@ -18,17 +18,11 @@ PRs that are ready for review, not drafts. To add those agents later, copy them 
 `guidelines/basics/agents/templates/`, add the same wiring block, and switch the developer back to
 draft PRs that are marked ready only after review and QA.
 
-## Before first real use: fill in the wiring
+## Project wiring
 
-Each agent file starts with a **"Project wiring — hl"** section. Everything marked **TBD** there is a
-placeholder. When the stack is chosen, the architect's first design can propose the values, or you
-can ask:
-
-> Fill in the "Project wiring — hl" block in all three files under `.claude/agents/` and the
-> Conventions section of `CLAUDE.md`: stack **[...]**, source layout **[...]**, build/test/lint
-> commands **[...]**, PR platform **[GitHub `gh` / GitLab `glab`]**, branch convention **[...]**.
-
-Keep the three wiring blocks identical.
+Each agent file starts with a **"Project wiring — hl"** section. It was filled in on 2026-11-28 (task
+P6) for the PrimeXT + Xash3D FWGS stack. Keep the three wiring blocks consistent with each other and
+with the Conventions section of `CLAUDE.md`.
 
 ## Running the pipeline
 

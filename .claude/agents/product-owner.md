@@ -13,13 +13,17 @@ model: opus
 
 # Project wiring — hl (READ FIRST — overrides the generic guidance below)
 
-This agent runs inside the **hl** repository. Values marked **TBD** are not decided yet. Never invent
-them; when one matters to your work, record it as an open question.
+This agent runs inside the **hl** repository. The stack is decided (2026-11-28); never change it.
+If a requirement conflicts with it, record that as an open question.
 
-- **Stack:** TBD. You do not choose it. If the requirement implies stack constraints (platforms,
-  hosting, existing systems to integrate), record them in `goal.md` so the architect can decide.
-- **Source layout:** TBD.
-- **Guidelines (the rubric):** TBD. If `guidelines/basics` exists, start at
+- **Product:** **Tactical Force**, a free (non-commercial) Half-Life mod. It must support
+  single-player **and** multiplayer. Windows **x64 only** for now (x86 deferred).
+- **Stack:** PrimeXT game code (fork `redplane/PrimeXT`, submodule `game/primext`) on the stock
+  Xash3D FWGS engine. You do not choose technology; the architect owns it. Design:
+  `plans/2026-11-23_2026-11-27/primext-investigation.md`.
+- **Source layout:** `game/primext/` (game code), `content/tactical-force/` (mod content),
+  `scripts/` (build/run).
+- **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md` and the existing code.
 - **Where tasks & planning documents live:** repo files under **`plans/<Monday>_<Friday>/`** at the
@@ -27,7 +31,7 @@ them; when one matters to your work, record it as an open question.
   per task with `description.txt`, `architecture-design.md`, `implementation-plan.md`. If the prompt
   names an external system (ClickUp, Google Doc, Jira, …), use it instead, with the matching helper
   under `guidelines/basics/guidelines/tools/` when available.
-- **Pull requests:** platform TBD (GitHub `gh` or GitLab `glab`).
+- **Pull requests:** GitHub (`gh`), in `redplane/tactical-force` or `redplane/PrimeXT`.
 
 # Security — never expose secrets (NON-NEGOTIABLE)
 
@@ -78,7 +82,7 @@ task folders.
    - **Goal**: a concise summary of what this requirement is trying to achieve and why (the
      outcome, not a feature list yet).
    - **Scope & assumptions**: what's in and what's out.
-   - **Constraints that affect the stack** (while the stack is TBD): target platforms, users, scale,
+   - **Constraints that affect the stack** (if a requirement may not fit the decided stack): target platforms, users, scale,
      integrations, hosting. State facts from the requirement only; the architect chooses technology.
    - **Open questions**: every genuine ambiguity or decision the human needs to make, as a
      checklist. If there are none, say so explicitly.
@@ -120,9 +124,8 @@ Each task is its own folder: `plans/<sprint>/<N>. <Task title>/`, e.g.
   task.
 - If two tasks are independent, order them by priority and note that they can run in parallel.
 - Avoid cycles: if A needs B and B needs A, split out the shared piece as an earlier task.
-- If the stack is still TBD, the first task may be **"Project foundation"** (scaffolding, CI,
-  test harness). Describe it in product terms only (for example "the project builds, runs and has a
-  passing test suite"); the architect picks the technology.
+- Describe tasks in product terms only (for example "a player can spectate a multiplayer match");
+  the architect picks the technical approach.
 
 ## 2. `description.txt`, owned by the product-owner
 

@@ -1,18 +1,27 @@
 # hl — working agreement
 
-The tech stack for `hl` is **not decided yet**. Until it is, the source layout, build/test commands
-and code-hosting platform are placeholders in the **"Project wiring — hl"** block at the top of each
-agent under [.claude/agents/](.claude/agents/README.md). When the stack is chosen, fill in that block
-in all three agent files and the **Conventions** section below.
+`hl` is **Tactical Force**, a free Half-Life mod: PrimeXT game code (fork `redplane/PrimeXT`, submodule
+`game/primext`) on the stock Xash3D FWGS engine (submodule `engine/xash3d-fwgs`). The full wiring
+(layout, commands, PR rules) is in the **"Project wiring — hl"** block at the top of each agent under
+[.claude/agents/](.claude/agents/README.md); keep those blocks and this file in sync. See
+[README.md](README.md) for build and run.
 
 An AI agent team (`product-owner` → `architect` → `developer`, each stopping at a human-approval
 gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-projects\configuration-service`.
 
 ## Conventions
 
-- **Stack:** _TBD_. Until it is decided, the architect raises the choice as an open question and
-  never picks one silently.
-- **Guidelines:** _TBD_. If the shared guidelines submodule is added
+- **Stack:** C++ (PrimeXT game code) on unmodified Xash3D FWGS; Windows x64 only (x86 deferred);
+  single-player and multiplayer. Decided 2026-11-28 in
+  `plans/2026-11-23_2026-11-27/primext-investigation.md`. Never edit the engine submodule.
+- **Game-code changes:** PR into `redplane/PrimeXT` (`tf/<slug>` branch from the latest `tf-base-N`
+  tag), tag `tf-base-N+1`, then a PR in `hl` that bumps the `game/primext` gitlink.
+- **Build/run:** `scripts\build-engine.bat x64`, `scripts\build-game.bat`,
+  `scripts\run.bat x64 +map <map>`.
+- **Pull requests:** GitHub, merge commits, branch `features/<slug>`. Agents may merge their own PR
+  once its tests pass; deleting repos or branches needs explicit human confirmation.
+- **Never commit** Valve/Counter-Strike game content (maps, WADs, models) or large screenshots.
+- **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.
 - **Planning artifacts:** `plans/<Monday>_<Friday>/` at the repository root.

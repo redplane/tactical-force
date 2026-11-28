@@ -1,0 +1,34 @@
+diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
+index 31e63af..26ca6e5 100644
+--- a/client/CMakeLists.txt
++++ b/client/CMakeLists.txt
+@@ -147,8 +147,10 @@ if(MSVC)
+ 	target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>:/GL>) # enable whole program optimization
+ 
+ 	# enable dynamic debugging feature for release mode
+-	target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
+-	target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
++	if(CMAKE_SIZEOF_VOID_P EQUAL 8)
++		target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
++		target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
++	endif()
+ endif()
+ 
+ # set static compiler runtime
+diff --git a/server/CMakeLists.txt b/server/CMakeLists.txt
+index 5d6c8a9..4e94e9d 100644
+--- a/server/CMakeLists.txt
++++ b/server/CMakeLists.txt
+@@ -160,8 +160,10 @@ if(MSVC)
+ 	target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:Release>:/GL>) # enable whole program optimization
+ 
+ 	# enable dynamic debugging feature for release mode
+-	target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
+-	target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
++	if(CMAKE_SIZEOF_VOID_P EQUAL 8)
++		target_compile_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
++		target_link_options(${PROJECT_NAME} PRIVATE $<$<CONFIG:RelWithDebInfo>:/dynamicdeopt>)
++	endif()
+ endif()
+ 
+ # set static compiler runtime
