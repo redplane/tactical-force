@@ -1,0 +1,16 @@
+PASS DefaultLoadout: weapon_hkusp, 45acp, 24; the ammo resolves
+PASS FindByCode hk-usp / HK-USP -> the USP (id 16)
+PASS FindByCode colt-python -> id 26
+PASS FindByCode hkusp, weapon_hkusp, empty, nullptr, crowbar -> nullptr
+PASS FindByClassname weapon_hkusp / WEAPON_COLTPYTHON -> found
+PASS FindByClassname hk-usp, weapon_9mmhandgun, nullptr, empty -> nullptr
+PASS Resolve code and classname -> found; ammo_45acp -> nullptr (legacy path)
+PASS tf_weapon_registry integrity: codes [a-z0-9-] 1..20, classname = weapon_ + code without hyphens, ids unique in [16, 32), not on the filter list
+PASS DecideGive Secondary: 0 -> Give, 1 -> DropThenGive
+PASS DecideGive Primary 1 and Equipment 1 -> DropThenGive
+PASS DecideGive Melee: 1 -> RemoveThenGive, 0 -> Give
+PASS DecideGive Grenade: 3 -> Give, 4 -> RemoveThenGive (not droppable by G)
+PASS DecideGive unknown slot 9 and -1 -> Give
+PASS DecideGive never returns Refuse
+PASS GiveActionName covers every action
+tf_weapons_selftest: 155 passed, 0 failed

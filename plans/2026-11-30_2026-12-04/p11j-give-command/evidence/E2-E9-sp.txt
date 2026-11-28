@@ -1,0 +1,43 @@
+491:J_BEGIN 
+648:tf_weapons_selftest: 155 passed, 0 failed
+649:J_ST_END 
+650:J_E2_NOCHEATS 
+651:give: requires sv_cheats 1
+652:give: requires sv_cheats 1
+653:J_E2_END 
+655:J_E3_GIVE_COLT 
+656:TFGIVE player=1 code=colt-python slot=1 action=DropThenGive
+657:TFDROP weapon_hkusp clip=12 reserve=24 (single-player: stays)
+658:give: dropped hk-usp, gave colt-python
+661:J_E4_GIVE_USP 
+662:TFGIVE player=1 code=hk-usp slot=1 action=DropThenGive
+663:TFDROP weapon_coltpython clip=6 reserve=0 (single-player: stays)
+664:give: dropped colt-python, gave hk-usp
+668:J_E5_CASE 
+669:TFGIVE player=1 code=hk-usp slot=1 action=DropThenGive
+670:TFDROP weapon_hkusp clip=12 reserve=0 (single-player: stays)
+671:give: dropped hk-usp, gave hk-usp
+672:TFGIVE player=1 code=colt-python slot=1 action=DropThenGive
+673:TFDROP weapon_hkusp clip=12 reserve=0 (single-player: stays)
+674:give: dropped hk-usp, gave colt-python
+676:TFGIVE player=1 code=colt-python slot=1 action=DropThenGive
+677:TFDROP weapon_coltpython clip=6 reserve=0 (single-player: stays)
+678:give: dropped colt-python, gave colt-python
+679:J_E6_LEGACY 
+680:TF ammo pickup: .45 ACP 0 -> 12
+687:TF map filter: removed weapon_9mmhandgun at (96 -2032 -1723.97)
+690:J_E7_USAGE 
+691:usage: give <weapon-code or classname>
+692:TF weapons: hk-usp
+693:TF weapons: colt-python
+694:J_E9_RELOAD 
+695:TFGIVE player=1 code=hk-usp slot=1 action=DropThenGive
+696:TFDROP weapon_coltpython clip=6 reserve=0 (single-player: stays)
+697:give: dropped colt-python, gave hk-usp
+713:TFGIVE player=1 code=colt-python slot=1 action=DropThenGive
+714:TFDROP reload cancelled by the drop
+715:TFDROP weapon_hkusp clip=11 reserve=12 (single-player: stays)
+716:give: dropped hk-usp, gave colt-python
+717:J_E8_DEAD 
+719:give: not now
+720:J_END 
