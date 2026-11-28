@@ -1,14 +1,16 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets of the HK USP into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets of the HK USP and the Colt Python into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
 rem the pinned value below. It never writes to, renames in or deletes from the source folders and runs nothing from them.
+rem Rule: no two rows may have the same destination (a later row would silently overwrite the earlier file).
 rem Env (all optional):
 rem   TF_USP_ADDON_DIR  the addon's czero_addon folder (the unsilenced version). Default: %USERPROFILE%\Downloads\01_usp_compact\czero_addon
+rem   TF_COLT_ADDON_DIR the Colt Python download's cstrike folder. Default: %USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
-rem Exit codes: 0 all 15 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped).
+rem Exit codes: 0 all 28 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -17,6 +19,7 @@ if /i not "%ARCH%"=="x64" (echo usage: %~nx0 [x64] & exit /b 1)
 for %%I in ("%~dp0..") do set ROOT=%%~fI
 set DST=%ROOT%\dist\%ARCH%\tactical-force
 if "%TF_USP_ADDON_DIR%"=="" set TF_USP_ADDON_DIR=%USERPROFILE%\Downloads\01_usp_compact\czero_addon
+if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 
@@ -49,7 +52,29 @@ rem The clip model pair: CS uses the Half-Life w_9mmclip for its .45 pickup. The
 call :row "%AMMO%\w_9mmclip.mdl" "models\ammo\45acp\w_45acp.mdl" 2afde7ef1e3d987d203f517715dedc482768cc666c964a617990326734ee00e1
 call :row "%AMMO%\w_9mmclipt.mdl" "models\ammo\45acp\w_45acpT.mdl" 18ce87d7f1e23f69f479a99a2e5c49ee5ea95e2712ade3b4c6496fbc172bae3d
 
-echo import-dev-assets: %COPIED% of 15 files copied to %DST%
+rem ---- Colt Python (P11i). The download is a CS Desert Eagle reskin; the files are renamed to the weapon-code convention.
+set C=%TF_COLT_ADDON_DIR%
+set HLV=%HL_ROOT%\valve
+if not exist "%HLV%\models\w_357ammobox.mdl" set HLV=%CS_ROOT%\valve
+call :row "%C%\models\v_deagle.mdl" "models\weapons\colt-python\v_colt-python.mdl" c8d3bc1583b99d2012a0c57d3de763e3218c050c2fc7389b254f6cc4169732b1
+call :row "%C%\models\p_deagle.mdl" "models\weapons\colt-python\p_colt-python.mdl" b41bae4f3ed616f13b6eccc829a4defb6ba7c960809b970592a596542f859d00
+call :row "%C%\models\w_deagle.mdl" "models\weapons\colt-python\w_colt-python.mdl" de63c437c3c68d1cfa609904feb7a3759c73f4e51371d274c080532a13777e98
+rem the two fire sounds (the event picks one at random); in this download the two files are byte-identical
+call :row "%C%\sound\weapons\deagle-1.wav" "sound\weapons\colt-python\colt-python.wav" 43f6c57f694fd332c4e83da11d40f9201ab0cdaf794b8a74ace3e4ac9bead1f7
+call :row "%C%\sound\weapons\deagle-2.wav" "sound\weapons\colt-python\fire2_colt-python.wav" 43f6c57f694fd332c4e83da11d40f9201ab0cdaf794b8a74ace3e4ac9bead1f7
+rem the two sounds the v_ model plays itself, from this baked path (kept under their original names)
+call :row "%C%\sound\weapons\bull_draw.wav" "sound\weapons\bull_draw.wav" d282b1667abd7918278e6aa4668a3060541786d7072f1efc5985e47e8a2c36e0
+call :row "%C%\sound\weapons\bull_reload.wav" "sound\weapons\bull_reload.wav" 6456657f98eca2ac32add6e3f38ce4671de46d78ed0b706355ac981d3e263635
+call :row "%CS%\sound\weapons\dryfire_pistol.wav" "sound\weapons\colt-python\dryfire_colt-python.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+rem Counter-Strike HUD sheets (Desert Eagle selection icons)
+call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\colt-python\select_colt-python.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
+call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\colt-python\select-active_colt-python.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
+rem Half-Life: the .357 icon sheet and the .357 ammo box pair (P11k must keep these three files)
+call :row "%HLV%\sprites\640hud7.spr" "sprites\ammo\357mag\hud_357mag.spr" eb71320c50499a45566d24e36c322183b1888c557cb363d03371b2f9e6448d18
+call :row "%HLV%\models\w_357ammobox.mdl" "models\ammo\357mag\w_357mag.mdl" 6e6d8fa5e868d9bdf740d6aa39d58c495661ecedabc519522e60d2abcc58de63
+call :row "%HLV%\models\w_357ammoboxt.mdl" "models\ammo\357mag\w_357magT.mdl" f8a950e28d16fa920fd0071374f7ba5322a0d6a4ddb2f7f358ed5e8c652426c3
+
+echo import-dev-assets: %COPIED% of 28 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

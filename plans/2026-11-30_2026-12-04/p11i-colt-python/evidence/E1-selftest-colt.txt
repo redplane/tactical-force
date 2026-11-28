@@ -1,0 +1,36 @@
+tf_weapons_selftest: 141 passed, 0 failed
+tf_accuracy_selftest: 91 passed, 0 failed
+PASS Find: upper case and Ammo_357
+PASS tf_ammo::ByName 45acp / 45ACP -> id 16, max 100, pickup 12, ammo_45acp, .45 ACP
+PASS tf_ammo::ByName unknown, empty and nullptr -> nullptr
+PASS tf_ammo::ById 16 -> 45acp
+PASS tf_ammo::ById 0, 1..12 (old HL range), 15, 18, 32, -1 -> nullptr
+PASS tf_ammo table integrity: ids in [16, 32), unique, ammo_ pickups not on the map filter list, max > 0
+PASS tf_shells: encode true -> 1
+PASS tf_shells: encode false -> 0
+PASS tf_shells: decode 1 -> ejects
+PASS tf_shells: decode 0 -> no shells
+PASS tf_shells: decode 2 and -1 -> ejects (any non-zero)
+PASS tf_shells: decode(encode(b)) == b for both values
+PASS tf_shells: the default for a weapon that says nothing is ejects shells
+PASS tf_shells: HKUSP_EJECTS_SHELLS is true
+PASS tf_ammo::ByName 357mag / 357MAG -> id 17, max 36, pickup 6, ammo_357mag, .357 Magnum
+PASS tf_ammo::ByName 357 and .357 -> nullptr
+PASS tf_ammo::ById 17 -> 357mag, 16 -> 45acp, 18 -> nullptr
+PASS tf_ammo has two rows (the integrity loop covers both)
+PASS GetBulletDef 357MAG -> 54 / 0.81 / 4096
+PASS Colt DamageAtDistance 0 / 250 / 500 / 1000 -> 54 / 48 / 43 / 35
+PASS Colt DamageAtDistance 2000 / 4096 / negative -> 23 / 9 / 54
+PASS Colt asset path macros expand as the convention says
+PASS every Colt and 357mag path is shorter than MAX_QPATH (64), including the T.mdl name
+PASS FireSoundForRoll 0 -> main, 1 -> fire2
+PASS FireSoundForRoll -1, 2, 99 -> main; two fire sounds
+PASS Colt constants: no chamber, no shells, 6 rounds, DRAW 5, RELOAD 4, id 26
+PASS Colt reload math: clip 0 / 3 / 6 with reserve 36 -> load 6 / 3 / 0, never 7
+PASS Find: weapon_coltpython and ammo_357mag are not filtered; the removed ammo_357 still is
+PASS GetProfile ids 0..31 -> nullptr except 16 (USP) and 26 (Colt Python)
+PASS GetProfile 26 -> the Colt Python, Fixed archetype (HL weapon_357 cone)
+PASS Colt resting: stand, duck, move, air all 0.00873 (fixed 1 degree cone)
+PASS Colt 6 shots at 0.75 s: every shot 0.00873 (no burst penalty)
+PASS Colt fast fire, moving: still 0.00873; secondary tier equal
+PASS Colt HL constants: cone 0.00873, punch -10, cycle 0.75 s

@@ -1,0 +1,55 @@
+P11j — give <weapon-code> replaces the weapon in that slot (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.10. The human accepted every open question at its
+default on 2026-11-28 (OQ-J1 to OQ-J4; relayed by the coordinator).
+
+Depends on: P11i (Colt Python, tf-base-18; two secondary weapons to swap), which depends on P11h; it reuses
+P11d's drop and one-weapon-per-slot rule. Fork base: tf-base-18.
+
+Requirement (human's words, relayed by the coordinator):
+  "A give <weapon-code> command: if the weapon's slot is occupied, drop the weapon in it first, then give the
+  new one."
+
+User story:
+  - As a tester, I can type give colt-python to swap my pistol for the Colt, the same way as dropping it
+    with G and picking up the Colt.
+
+Acceptance criteria:
+  1. give <code> works for every TF weapon code (today hk-usp and colt-python), in any letter case. The TF
+     weapon classnames (weapon_hkusp, weapon_coltpython) behave the same way.
+  2. If the weapon's slot is occupied, the weapon in it is dropped exactly as with G (its loaded rounds and
+     its reserve inside, a box that can be picked up again), then the new weapon is given and selected at
+     once (OQ-J4).
+  3. If the slot is free, the weapon is simply given and selected at once.
+  4. Giving the weapon I already hold drops the old one and gives a fresh one (OQ-J2). The fresh weapon has
+     its normal starting load; the reserve ammo went into the dropped box.
+  5. It needs sv_cheats 1, in single-player and multiplayer. In multiplayer any player may use it while the
+     server's sv_cheats is 1, and turning sv_cheats on or off takes effect at once, with no map reload
+     (OQ-J1). Without cheats it prints a clear refusal and nothing changes.
+  6. A dead player, a spectator, or anyone during intermission is refused with a message; nothing changes.
+  7. Every other give argument behaves as before (for example ammo and items); removed Half-Life weapons and
+     ammo stay unobtainable.
+  8. give with no argument prints the usage and the list of TF weapon codes.
+  9. A give during a reload cancels the reload; the dropped weapon keeps the rounds it had before the reload
+     (P11d).
+  10. In multiplayer, other players see the dropped box and the new weapon in the player's hands, and the
+      player's HUD and prediction show the new weapon with no glitch.
+  11. The developer self-test covers code and classname lookup and the drop-or-give decision, and all its
+      checks pass.
+  12. Single-player and a listen server with a second client run with no Host_Error.
+
+Edge cases:
+  - An unknown code prints a clear message and gives nothing.
+  - A future slot whose weapons cannot be dropped with G (for example a knife or grenades): the occupant is
+    removed, not thrown, and the new weapon is given (OQ-J3).
+  - Console autocompletion of give lists classnames, not codes (an engine behaviour); both work when typed.
+  - Repeated gives with cheats on leave several boxes on the floor; in multiplayer they expire like any
+    dropped weapon, in single-player they stay (P11d). Accepted: it is a cheat.
+  - Walking over a box while the slot is full still does nothing (P11d is unchanged for map pick-ups and
+    boxes); only give replaces.
+
+Out of scope:
+  - Changing impulse 101 or its map-load cheat check; host-only permission; autocompletion of codes.
+
+Change against P11d: P11d's smoke check "give weapon_hkusp while holding one is refused" no longer holds for
+TF weapons given by give (they now drop and replace). It still holds for map pick-ups and boxes.

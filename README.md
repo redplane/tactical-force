@@ -86,6 +86,10 @@ convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
 
 **Shells (P11h).** Every weapon has a fixed, read-only "ejects shells" property (default: yes; the HK USP ejects). A weapon that sets it to no never spawns a shell, for the shooter or for other players. `developer 2` prints a `TFSHELL eject|skip ent=N` line per shot. Details: `gameprimextTACTICAL_FORCE.md`.
 
+## Colt Python and the .357 Magnum ammo (P11i)
+
+`weapon_coltpython` (code `colt-python`) is a semi-automatic six-round revolver in the Secondary slot (key 2), the same slot as the HK USP, so the one-weapon-per-slot rule (P11d) lets you hold only one of the two. Damage follows the CS 1.6 Desert Eagle (54, falling off 0.81x per 500 units); recoil, spread and fire rate follow Half-Life's `weapon_357`: a fixed 1 degree cone (no movement, jump or burst penalty, so the crosshair stays constant), a -10 degree view punch and 0.75 s between shots. Deliberate differences from the Desert Eagle: 6 rounds, a 2.7 s reload that always fills to 6 (no chambered round), and no wall penetration. It ejects no shells. It fires the new `.357 Magnum` ammo (`357mag`, carry 36; `ammo_357mag` gives 6) with one of two fire sounds picked at random per shot. Players still spawn with the HK USP. Place it with `weapon_coltpython` or give it with a cheat. Its assets come from `scripts\import-dev-assets.bat` (env var `TF_COLT_ADDON_DIR`) and are never committed. Details: `game\primext\TACTICAL_FORCE.md`.
+
 ## HK USP and the .45 ACP ammo (P11c)
 
 The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 24 in reserve, in single-player and
@@ -97,7 +101,7 @@ type (max 100, `ammo_45acp` pickup gives 12 and stays on the ground when you are
 `game\primext\TACTICAL_FORCE.md`.
 
 **Dev assets.** The USP's models, sounds and HUD sprites come from a downloaded add-on and a Counter-Strike install.
-They are never committed. `scripts\import-dev-assets.bat [x64]` copies 15 files into `dist\x64\tactical-force`, renamed
+They are never committed. `scripts\import-dev-assets.bat [x64]` copies 28 files (the USP, the Colt Python and their ammo) into `dist\x64\tactical-force`, renamed
 to the weapon-code convention (`models\weapons\hk-usp\v_hk-usp.mdl` ...), only if each file's SHA-256 matches the pinned
 value; it never writes to the source folders. `scripts\build-game.bat` runs it at the end and only prints
 `WARNING: dev assets not imported` on failure; `scripts\run.bat` warns when `v_hk-usp.mdl` is missing. Without the assets
@@ -163,6 +167,7 @@ build (`-DTF_DEV_TESTS`) has `tf_crosshair_selftest` and `tf_test_profile <weapo
 |---|---|---|---|---|
 | `HL_ROOT` | Folder containing the Half-Life `valve` directory (`run.bat`; `import-dev-assets.bat` also reads `valve\models` for the ammo model, falling back to `CS_ROOT\valve\models`) | optional | `D:\Games` | `D:\Games` |
 | `TF_USP_ADDON_DIR` | The downloaded HK USP add-on's `czero_addon` folder (unsilenced version), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\01_usp_compact\czero_addon` | `D:\assets\01_usp_compact\czero_addon` |
+| `TF_COLT_ADDON_DIR` | The downloaded Colt Python add-on's `cstrike` folder, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike` | `D:\assets\colt-python\cstrike` |
 | `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |

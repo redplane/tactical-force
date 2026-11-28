@@ -1,0 +1,57 @@
+P11k — Clean unused Half-Life weapon assets out of the dev install (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.11. The human accepted every open question at its
+default on 2026-11-28 (OQ-K1 to OQ-K4; relayed by the coordinator). Accepting the defaults is not the
+confirmation needed in criterion 3: that is a separate, later step by the human.
+
+Depends on: P11i (Colt Python; its import reads Half-Life files that must stay) and P11j (give command;
+merge order only). hl only: no game-code change and no new fork tag.
+
+Requirement (human's words, relayed by the coordinator):
+  "Remove the unneeded Half-Life models, sprites and sounds from the dev install at D:\Games. Files are
+  moved to quarantine, never deleted, and running the move needs the human's confirmation."
+
+User story:
+  - As the developer of Tactical Force, I want the Half-Life weapon, ammo and HEV files that the mod no
+    longer uses removed from my install, so that only the mod's own weapons appear (for example in give
+    autocompletion), and so that I can undo it if needed.
+
+Terms:
+  - Dev install: D:\Games (the HL_ROOT default), whose valve folder is the base game the mod runs on.
+  - Quarantine: a folder outside the install where moved files are kept, with a manifest that lists each
+    file, its size and a checksum.
+  - Scope: the Half-Life weapon, ammo and HEV families only (OQ-K4, resolved).
+
+Acceptance criteria:
+  1. A list mode shows, without changing anything, every in-scope Half-Life model, sound and HUD sprite list
+     that nothing references any more (game code, engine, maps present, HUD, sentences, sounds named inside
+     kept models, the dev-asset import), with sizes and a total. It also shows the in-scope files that stay,
+     each with its reason. Running it leaves the install byte-for-byte unchanged.
+  2. Files the mod or engine still needs stay, including the import sources of P11c and P11i, the dropped
+     weapon box model, and the HEV voice folder sound\fvox (OQ-K2, resolved: kept).
+  3. Files are moved only after the human has explicitly confirmed that exact list in the conversation. An
+     agent message is not confirmation. If the list changes after it was confirmed (install or code
+     changed), the move refuses to run until the new list is confirmed.
+  4. Moved files go to the quarantine with a manifest (OQ-K3, resolved: move, never delete). A restore puts
+     every file back exactly (same path, same content) and refuses to overwrite a different file.
+  5. Nothing outside the listed files is touched. No agent deletes anything; emptying the quarantine is the
+     human's own manual step.
+  6. After the move, single-player and a listen server with a second client run with no Host_Error and no
+     missing-file message for any moved file; the HK USP and the Colt Python work; the dev-asset import still
+     succeeds; give autocompletion lists only the TF weapons and the kept developer entity.
+  7. The tool has automated tests that run against throw-away test folders only, never against D:\Games,
+     and they all pass.
+  8. The README describes the list, move and restore steps and the confirmation gate.
+
+Edge cases:
+  - Running the list again after the move shows nothing to move.
+  - A move that fails part-way leaves a manifest of what was moved, so restore still works.
+  - A Half-Life map installed later that needs a moved file shows a missing-file message (not fatal); the fix
+    is restore, or a new list before playing it.
+  - A Steam "verify files" that puts the files back is harmless; the next list shows them again.
+  - D:\Games\valve is treated as the mod's base only, not as a copy used to play stock Half-Life (OQ-K1,
+    resolved). Stock Half-Life started from it would miss its weapons.
+
+Out of scope:
+  - Assets outside the weapon, ammo and HEV families (NPCs, maps, menus, other sounds) (OQ-K4); deleting
+    files; running the tool from the build or run scripts; the mod's own folder.

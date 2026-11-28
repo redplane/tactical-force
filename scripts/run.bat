@@ -17,6 +17,7 @@ if not exist "%ROOT%\dist\%ARCH%\xash3d.exe" (echo Engine not built: run scripts
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\bin\server_amd64.dll" (echo Game not built: run scripts\build-game.bat %ARCH% & exit /b 1)
 
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\hk-usp\v_hk-usp.mdl" echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat). The HK USP will be invisible and silent.
+if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\colt-python\v_colt-python.mdl" echo WARNING: Colt Python dev assets not imported (see scripts\import-dev-assets.bat). The Colt Python will be invisible and silent.
 set ARGS=
 :collect
 if "%~1"=="" goto launch
