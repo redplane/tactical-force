@@ -313,6 +313,7 @@ Terms used below:
 | F11.10 | `give <weapon-code>` replaces the slot's weapon | Should | P11j give command        | F11.9, F11.4        |
 | F11.11 | Unused HL weapon assets moved out of the dev install | Should | P11k clean HL dev install | F11.9, F11.10 (merge order) |
 | F11.12 | Minimal Half-Life base install (NPCs, items, grenades, box model) | Should | P11l minimal valve | F11.11, F11.10 (merge order), F11.4 |
+| F11.13 | Colt Python per-shot spread penalty and recovery | Should | P11m Colt shot recovery | F11.9, F10.1, F10.2 |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
 builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
@@ -321,7 +322,8 @@ then P11h, P11i, P11j and P11k (all added 2026-11-28: the shell flag, the Colt P
 `give` swap that needs two secondaries, and the dev-install clean-up that must see the Colt's import
 sources; P11k is `hl`-only and follows P11j for merge order), then P11l (added 2026-11-28: the minimal
 base install; it extends P11k's tool and quarantine and needs a new game-code release after P11j),
-strictly in sequence. P11b depends on P11a only for merge order
+strictly in sequence, then P11m (added 2026-11-29: the Colt's per-shot spread penalty; it shares no files with
+P11l and can run in parallel with it, but its fork release follows the latest tag). P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
 
@@ -896,13 +898,57 @@ menus, the mod and the maps I play need, and I want to bring any group back with
 - Maps, WADs, `gfx`, `resource`, common/player/UI sounds, the mod's own folder; deleting; wiring into build or
   run scripts; stock Half-Life play from `D:\Games\valve`. Single-player death is unchanged (OQ-L9).
 
+### F11.13 — Colt Python per-shot spread penalty and recovery (P11m)
+
+Requested by the human on 2026-11-29: "The Colt has high damage and high recoil, so I expect the crosshair to
+expand when it fires." The human chose a real accuracy penalty over a visual-only kick, and asked the team to keep
+working without stops, so OQ-M1 to OQ-M4 (design §13) are taken as accepted at their defaults (relayed by the
+coordinator). This partly supersedes F11.9 criterion 4 ("no burst penalty and no recovery"); the recoil (-10), the
+fire interval (0.75 s) and the rest cone (0.00873) stay HL weapon_357 values.
+
+**User story.** As a player, I see the Colt's crosshair open after each shot and close as the gun settles, and my
+quick follow-up shots are really less accurate than a rested shot.
+
+**Acceptance criteria**
+- Given full recovery (including after deploy or reload), when I fire, then the spread is exactly 0.00873 (HL 1°).
+- Given shots at the fastest rate (0.75 s), then the second is 2× the rest spread, the third 3×, and no shot ever
+  exceeds 3× (OQ-M1).
+- Given no further shots, then the spread is back at 0.00873 within 1.0 s after one shot and within 1.5 s after
+  rapid fire; a shot part-way through recovery lies between rest and the state it recovers from.
+- Given a shot, then the crosshair (line and circle styles) opens and closes with recovery, always shows the spread
+  the next bullet would have, never clips at 1080p, and the spread readout shows the same value.
+- Given moving, ducking or jumping, then the Colt's spread is unchanged (OQ-M2); the P10b base-gap movement effect
+  is unchanged.
+- Given single-player or multiplayer with `cl_lw 1` or `0`, then client and server spreads agree within 0.0001 per
+  shot, the `cl_lw 0` crosshair still opens and closes, and 30/60/144/1000 fps agree within 0.0001.
+- Given the HK USP, then its spread, recovery and crosshair are exactly as before.
+- Given the Colt, then recoil, damage, fire rate, magazine, reload and sounds are unchanged.
+- Given the accuracy and crosshair self-tests, then they pass. Only three P11i Colt checks in
+  `client/tf_accuracy_selftest.cpp` change, accepted by the human's choice of a real penalty: line 456 (Fixed
+  kind becomes the burst/recovery kind), lines 466-473 (every burst shot 0.00873 becomes the 1×/2×/3×/3× sequence)
+  and lines 474-475 (fast fire while moving still 0.00873 becomes the 3× cap). No HK USP check changes. SP and a
+  listen server with a second client run with no `Host_Error`.
+
+**Edge cases & error handling**
+- The 0.75 s cycle bounds the quick-shot cost at 2×; a human-timed shot slightly later is a little narrower, so
+  smoke checks compare each logged spread with the model from its own logged state.
+- A reload (2.7 s) outlasts recovery; a weapon swap resets to rest (OQ-M4) and is no faster than waiting.
+- After one shot the crosshair holds at the 3× cap for about 0.5 s before closing (OQ-M3; true spread).
+- The circle style is at its minimum size at rest, so rest to 2× is a small step there (pre-existing P10b).
+
+**Out of scope / assumptions**
+- A visual-only kick; movement or jump penalties; changes to the USP or other weapons, to recoil, damage, fire
+  rate or the rest cone, or to the model, networking, prediction or crosshair code beyond the Colt's values; P11l.
+
 ---
 
 ### Open questions (P11)
 
 None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) and OQ-F1 to
 OQ-F4 (P11f) and OQ-G1 to OQ-G3 (P11g) the same day, as were OQ-H1 to OQ-H2 (P11h), OQ-I1 to OQ-I6 (P11i),
-OQ-J1 to OQ-J4 (P11j), OQ-K1 to OQ-K4 (P11k) and OQ-L1 to OQ-L9 (P11l), all at their defaults. The P11k and
+OQ-J1 to OQ-J4 (P11j), OQ-K1 to OQ-K4 (P11k) and OQ-L1 to OQ-L9 (P11l), all at their defaults. OQ-M1 to
+OQ-M4 (P11m) were taken as accepted at their defaults on 2026-11-29 (the human asked the team to keep working
+without stops). The P11k and
 P11l moves themselves still need the human's separate confirmation of the printed list. Anything new goes back to the human
 through the product owner.
 
@@ -950,3 +996,11 @@ through the product owner.
   delivered. Additions to the draft: the stale-list refusal, the unsafe-scope refusal, the kept-files criterion,
   the unkeep command, the full-restore-after-group-restore check, the README, the "no existing test changes"
   rule, and the edge cases.
+- 2026-11-29: F11.13 (P11m, Colt Python per-shot spread penalty and recovery) added from the human's request and
+  §12 of the architect's draft in `p11m-colt-shot-recovery/`. The human chose a real accuracy penalty over a
+  visual-only kick; OQ-M1 to OQ-M4 are taken as accepted at their defaults because the human asked the team to
+  keep working without stops (relayed by the coordinator). F11.9 criterion 4's "no burst penalty and no recovery"
+  is superseded; the F11.9 text and the P11i files are left as delivered. The three P11i self-test checks
+  (`client/tf_accuracy_selftest.cpp` lines 456, 466-473, 474-475) change, accepted by the same choice. Additions
+  to the draft: the rest cone after deploy and reload, the part-way recovery shot, both crosshair styles and the
+  readout, the frame-rate check, the self-test criterion, and the edge cases.

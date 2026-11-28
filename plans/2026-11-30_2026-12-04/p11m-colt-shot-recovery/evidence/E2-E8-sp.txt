@@ -1,0 +1,15 @@
+Single-player de_crossfire, developer 2, tf_spread_debug 1, tf_spread_log 1 (client and server TFSPREAD lines were identical in every shot below).
+Pacing: about 0.8 s between presses (the weapon cycle is 0.75 s).
+
+E2 rested first shot:   acc=0.875 age=10.000 spread=0.0087 (client = server)
+E3 four quick shots:    0.0087 -> acc=0.375 age=0.831 spread=0.0146 -> acc=0.291 age=0.800 spread=0.0216 -> acc=0.191 age=0.800 spread=0.0262
+                        each line equals 0.06984 * (1 - clamp(acc + 0.5 * age, 0.625, 0.875)) from its own acc and age
+E4 partial recovery:    after one shot, a shot at age=0.917 -> spread=0.0116 (wider than rest, narrower than 2x)
+E4 full recovery:       after one shot, a shot at age=1.170 (>= 1.0 s) -> spread=0.0087 again
+E6 moving (320 u/s):    shots at age 0.803 / 0.800 -> spread 0.0156 / 0.0226 (tier=move), the same values as standing
+E6 ducking:             tier=duck, spread 0.0157 / 0.0227 (same as standing)
+E6 jumping:             tier=air first shot 0.0087, then 0.0175 at age=0.750 (same formula)
+E5 crosshair (TFCROSS shot lines, circle style 1): radius_px 11.25 at rest (0.00873), 11.83 at 0.0157, 16.69 at 0.0227 (3x); the line style (0) screenshots show the gap opening after
+   the shot and closing back; the on-screen readout "next shot" read 0.0087 at rest and 0.0215 shortly after three quick shots. Screenshots are in dist\x64\tactical-force\scrshots (git-ignored, not committed).
+E8 HK USP, 10 shots at the fastest rate: 0.0080, 0.0120, 0.0161, 0.0203, 0.0244, 0.0284, 0.0326, 0.0367, 0.0400, 0.0400 (the P11c sequence, unchanged)
+No Host_Error or Sys_Error.
