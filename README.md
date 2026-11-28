@@ -92,6 +92,18 @@ convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
 
 **Movement speed (P11p).** The top running speed is Counter-Strike's base 250 (Half-Life used 320): 250 minus the held weapon's speed penalty, never below a walking floor of 120. The HK USP, the Colt Python, the dev primary and no weapon have no penalty (250); `sv_maxspeed` stays 320 (a lower server value still wins), and acceleration, stopping and the walk key are unchanged. With `developer 2` the log shows `TFSPEED max=... penalty=... weapon=...` on each change. Details: `gameprimextTACTICAL_FORCE.md`.
 
+## AWP and the .338 Lapua Magnum ammo (P11o)
+
+`weapon_awp` (code `awp`) is a bolt-action sniper rifle in the Primary slot (key 1). Handling follows the CS 1.6 AWP: 115 damage with range falloff (0.99x per 500 units), a 1.45 s bolt cycle, one shot per press, a -2 degree view punch, 10 rounds, a 2.9 s reload that always fills to 10 (no chambered round), and no wall penetration. It fires the new `.338 Lapua Magnum` ammo (`338mag`, carry 30; `ammo_338mag` gives 10) and ejects one big rifle shell 0.55 s after each shot. Players still spawn with the HK USP; give it with `give awp`.
+
+**Scope.** The right mouse button toggles ONE zoom level (field of view 40) with a click and a lower mouse sensitivity. A scoped shot drops the zoom and it comes back after the bolt; a reload, a switch, a drop or death ends it; a dry click keeps it. While zoomed the game draws a CS-style scope (a round view and a black surround, with the high resolution `scope_awp` reticle sprite in the centre; no other cross lines) and the `v_` model is hidden. The default Half-Life crosshair is never drawn while zoomed. The scope is always drawn, whatever `hud_draw` says (the rest of the HUD still obeys it). There is no crosshair when not zoomed. The unscoped spread is the scoped spread + 0.08.
+
+**Movement blur (mandatory).** While zoomed and moving (in the air, on a ladder, or upright above 10 u/s) the scope (the circle and the reticle) is softly blurred (about 5 px at 1080p), fading over 0.15 s; standing still or crouched on the ground it is sharp. Only the scope blurs: the 3D world seen through it and the rest of the HUD stay sharp. The blur never makes the scope more transparent than 0.25 opacity, and the black surround stays fully opaque. The blur cannot be turned off by any setting (`gl_posteffects`, `hud_draw` ... have no effect on it).
+
+**Speed (P11p rule).** The AWP's speed penalty takes the base 250 to 210, and to 150 while zoomed (never below the floor 120). With `developer 2` the log shows `TFSPEED ... zoomed=<0|1>`, `TFSCOPE zoom=...`, `TFSCOPE blur ...` and `TFSCOPE viewmodel hidden=...`.
+
+Its assets come from `scripts\import-dev-assets.bat` (env var `TF_AWP_ADDON_DIR`, plus the Counter-Strike install) and are never committed; without them the game still starts and `run.bat` warns. Details: `game\primext\TACTICAL_FORCE.md`.
+
 **Console command `give` (P11j).** With `sv_cheats 1` (read live, any player in multiplayer), `give hk-usp` or `give colt-python` (code or classname, any letter case) drops the weapon you hold in that slot the way G does (its rounds and reserve go in the box), then gives the new weapon and selects it. Without cheats it prints `give: requires sv_cheats 1`; dead players, spectators and intermission are refused with `give: not now`; `give` alone lists the codes. Every other `give` argument works as before; removed Half-Life items stay unobtainable. Details: `gameprimextTACTICAL_FORCE.md`.
 
 ## HK USP and the .45 ACP ammo (P11c)
@@ -107,7 +119,7 @@ type (max 100, `ammo_45acp` pickup gives 12 and stays on the ground when you are
 **Test map `fy_dust_c11`.** A Counter-Strike map (long sight lines, for testing the AWP). `scripts\import-dev-assets.bat` copies `fy_dust_c11.bsp` (looked for in `TF_MAP_FY_DUST_DIR`, default `%USERPROFILE%\Downloads\fy_dust_c11`), `cs_dust.wad` and the six `blue` sky images (from `CS_ROOT\cstrike`) into the dev install, hash-checked; then `scripts\run.bat x64 +map fy_dust_c11` (add `+maxplayers 4` for a listen server). CS-only entities (`armoury_entity`, `info_map_parameters`) are ignored. Nothing is committed (git-ignored); without the import `run.bat` prints a note.
 
 **Dev assets.** The USP's models, sounds and HUD sprites come from a downloaded add-on and a Counter-Strike install.
-They are never committed. `scripts\import-dev-assets.bat [x64]` copies 36 files (the USP, the Colt Python and their ammo, plus the test map `fy_dust_c11`) into `dist\x64\tactical-force`, renamed
+They are never committed. `scripts\import-dev-assets.bat [x64]` copies 54 files (the USP, the Colt Python, the AWP and their ammo, plus the test map `fy_dust_c11`) into `dist\x64\tactical-force`, renamed
 to the weapon-code convention (`models\weapons\hk-usp\v_hk-usp.mdl` ...), only if each file's SHA-256 matches the pinned
 value; it never writes to the source folders. `scripts\build-game.bat` runs it at the end and only prints
 `WARNING: dev assets not imported` on failure; `scripts\run.bat` warns when `v_hk-usp.mdl` is missing. Without the assets
@@ -212,6 +224,8 @@ Tests run against throw-away folders only: `python -I -m unittest discover -s sc
 | `HL_ROOT` | Folder containing the Half-Life `valve` directory (`run.bat`; `import-dev-assets.bat` also reads `valve\models` for the ammo model, falling back to `CS_ROOT\valve\models`) | optional | `D:\Games` | `D:\Games` |
 | `TF_USP_ADDON_DIR` | The downloaded HK USP add-on's `czero_addon` folder (unsilenced version), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\01_usp_compact\czero_addon` | `D:\assets\01_usp_compact\czero_addon` |
 | `TF_COLT_ADDON_DIR` | The downloaded Colt Python add-on's `cstrike` folder, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike` | `D:\assets\colt-python\cstrike` |
+| `TF_AWP_ADDON_DIR` | The downloaded AWP add-on folder (holds `models` and `sound`), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation` | `D:\assets\awp` |
+| `TF_SCOPE_ADDON_DIR` | The `1main\sprites` folder of the third-party "High resolution scopes" pack (holds `scope_awp.spr`, the scope reticle), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites` | `D:\assets\scopes\1main\sprites` |
 | `TF_HL_QUARANTINE_DIR` | Where `clean-hl-dev-install.bat --apply` moves files (must not be inside `HL_ROOT`) | optional | `.toolshl-quarantine` | `D:ackuphl-quarantine` |
 | `TF_CLEAN_CONFIRM` | The confirmation token printed by `clean-hl-dev-install.bat --list`; needed for `--apply` only, set after the human confirmed the list | required for `--apply` | none | the 64-hex token |
 | `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |

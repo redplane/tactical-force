@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -8,10 +8,12 @@ rem Rule: no two rows may have the same destination (a later row would silently 
 rem Env (all optional):
 rem   TF_USP_ADDON_DIR  the addon's czero_addon folder (the unsilenced version). Default: %USERPROFILE%\Downloads\01_usp_compact\czero_addon
 rem   TF_COLT_ADDON_DIR the Colt Python download's cstrike folder. Default: %USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
+rem   TF_AWP_ADDON_DIR  the AWP download folder (holds models and sound subfolders). Default: %USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
+rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites folder (scope_awp.spr). Default: %USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 36 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped).
+rem Exit codes: 0 all 54 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -21,6 +23,8 @@ for %%I in ("%~dp0..") do set ROOT=%%~fI
 set DST=%ROOT%\dist\%ARCH%\tactical-force
 if "%TF_USP_ADDON_DIR%"=="" set TF_USP_ADDON_DIR=%USERPROFILE%\Downloads\01_usp_compact\czero_addon
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
+if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
+if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
@@ -75,6 +79,33 @@ rem Half-Life: the .357 icon sheet and the .357 ammo box pair (P11k must keep th
 call :row "%HLV%\sprites\640hud7.spr" "sprites\ammo\357mag\hud_357mag.spr" eb71320c50499a45566d24e36c322183b1888c557cb363d03371b2f9e6448d18
 call :row "%HLV%\models\w_357ammobox.mdl" "models\ammo\357mag\w_357mag.mdl" 6e6d8fa5e868d9bdf740d6aa39d58c495661ecedabc519522e60d2abcc58de63
 call :row "%HLV%\models\w_357ammoboxt.mdl" "models\ammo\357mag\w_357magT.mdl" f8a950e28d16fa920fd0071374f7ba5322a0d6a4ddb2f7f358ed5e8c652426c3
+rem ---- AWP (P11o). The download is a CSO2 AWP model set; the files are renamed to the weapon-code convention.
+set W=%TF_AWP_ADDON_DIR%
+set CSV=%CS_ROOT%\valve\models
+call :row "%W%\models\v_awp.mdl" "models\weapons\awp\v_awp.mdl" aaf25ce44c9d4af02c5cc0341a12f6312e15623397ba8869b0f32429c21ff6d2
+call :row "%W%\models\p_awp.mdl" "models\weapons\awp\p_awp.mdl" 66a2080a38c1325a0acf70c0d8f7056672ec0ad50db48c6b012dc2f05a52d754
+call :row "%W%\models\w_awp.mdl" "models\weapons\awp\w_awp.mdl" ecd62ba9f2afc4731adb60883785a3ef6f7321272976c15ce630a540104eec63
+rem the main fire sound (the model does not play it; the fire event does)
+call :row "%W%\sound\weapons\awp1.wav" "sound\weapons\awp\awp.wav" 2aad2f733c842847e1c723734e72d77e285178304000620507267897d9eae2f1
+rem the five sounds the v_ model plays itself, from this baked path (kept under their original names, OQ-W12)
+call :row "%W%\sound\weapons\awp\boltback.wav" "sound\weapons\awp\boltback.wav" 2ad002146da67fca4b407c571caa27f11be938644f111d3dfd0a0887a516e16b
+call :row "%W%\sound\weapons\awp\boltforward.wav" "sound\weapons\awp\boltforward.wav" 5a3b0d1a2a2acdfd152c75d7de6dc2b9d51cde54294e43be8720d90362d34280
+call :row "%W%\sound\weapons\awp\draw.wav" "sound\weapons\awp\draw.wav" c2ad179461ee39a23847c6f779c0c0efd1d9e3b1c180132729d5aa8bc86a7de6
+call :row "%W%\sound\weapons\awp\magin.wav" "sound\weapons\awp\magin.wav" 0cafe63e3418f530a551ebaf703fdb712180bd8571776879c6df94de4a9deb06
+call :row "%W%\sound\weapons\awp\magout.wav" "sound\weapons\awp\magout.wav" cb7e27f0bc1e9d1e6163260d51f9370774ed431c0a22d8f2c9309730bfd226e1
+rem Counter-Strike: the zoom click and the rifle dry-fire click
+call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\awp\zoom_awp.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\awp\dryfire_awp.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+rem Counter-Strike HUD sheets (AWP selection icons) and the .338 ammo icon (the same sheet as the 45acp icon, a different destination)
+call :row "%CS%\sprites\640hud2.spr" "sprites\weapons\awp\select_awp.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :row "%CS%\sprites\640hud5.spr" "sprites\weapons\awp\select-active_awp.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\338mag\hud_338mag.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+rem the scope reticle (P11o, human change 2026-11-29): scope_awp.spr of the third-party "High resolution scopes" pack, folder 1main\sprites (a 556x556 cross reticle with a worn look)
+call :row "%TF_SCOPE_ADDON_DIR%\scope_awp.spr" "sprites\weapons\awp\scope_awp.spr" 065577cb795fbe55eb6b04f7ef4158b90cfbcc53eb2e1be57692d0228b46bbea
+rem the big rifle shell (belongs to the ammo type) and the ammo pick-up model pair (the HL rifle magazine from CS own valve folder, renamed together)
+call :row "%CS%\models\rshell_big.mdl" "models\ammo\338mag\shell_338mag.mdl" 280daa1089d1a2740cc7f250da7b0628bafd2710a14ae060956fd43406a99510
+call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\338mag\w_338mag.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
+call :row "%CSV%\w_9mmarclipt.mdl" "models\ammo\338mag\w_338magT.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
 rem ---- Test map fy_dust_c11 (P11n). Original names kept: the skyname and wad keys of the map require them. cstrike.wad and the author .log note are not imported.
 call :row "%TF_MAP_FY_DUST_DIR%\fy_dust_c11.bsp" "maps\fy_dust_c11.bsp" fe851c5ce394084cb30449a6bbc8aa2740db1a2d8d26fc66bc8d0b5fe66998ab
 call :row "%CS%\cs_dust.wad" "cs_dust.wad" f6f5b83318d5445a0c44b1c783dfcb04dba568e5670c9271cf1f93071787fa19
@@ -85,7 +116,7 @@ call :row "%CS%\gfx\env\bluelf.tga" "gfx\env\bluelf.tga" bebcbb243a31a4be1165c72
 call :row "%CS%\gfx\env\bluert.tga" "gfx\env\bluert.tga" 65011f382aba0b59a926bae42de4e287b84c7e015033bcd3e06e28a54681861a
 call :row "%CS%\gfx\env\blueup.tga" "gfx\env\blueup.tga" 7feade919622dca601b48cf9f4ae22f22f17c8cbd5c3ab4784c56c98741a7c58
 
-echo import-dev-assets: %COPIED% of 36 files copied to %DST%
+echo import-dev-assets: %COPIED% of 54 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
