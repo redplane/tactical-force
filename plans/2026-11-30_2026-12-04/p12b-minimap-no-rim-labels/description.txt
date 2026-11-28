@@ -1,0 +1,38 @@
+P12b — Remove the N/E/S/W labels from the minimap rim (requested by the human on 2026-11-29)
+
+Feature F12.2. Goal and answers: the P12 section of goal.md (approved by the human on 2026-11-29, "accept all",
+relayed by the coordinator; OQ-C1). Task split pre-approved by the human on 2026-11-29 ("just do", relayed by the
+coordinator).
+
+Depends on: none (P9 minimap as delivered). Can run in parallel with P12a; the two share no behaviour.
+Game-code change (fork release from the latest tf-base tag) and the hl gitlink bump, in that order.
+Supersedes P9's approved "N/E/S/W on the rim" (p9-minimap/description.txt has a change note).
+
+Requirement (human's words):
+  "Remove the direction labels (North, South, West, East). I don't need them."
+
+User story:
+  - As a player, I see a minimap without compass letters, so that it is less cluttered.
+
+Answers (human, 2026-11-29):
+  - C1: the rim letters are removed in both the rotating and the north-up modes. The heading read-out stays as it
+    is: P9 already removed the label under the minimap on 2026-11-28, so nothing is drawn under it and nothing is
+    brought back (product-owner reading, flagged to the human).
+
+Acceptance criteria:
+  1. In rotating mode and in north-up mode, no N, E, S or W letter is drawn on the minimap rim, and neither are the
+     dark discs drawn behind them.
+  2. Everything else on the minimap is unchanged: rotation, player arrow, view cone, teammates, spotted enemies,
+     objective badges, rim-pinned markers, height chevrons, frame, size and position.
+  3. No heading or zone label is drawn under the minimap (unchanged since 2026-11-28).
+  4. Automated tests pass and a smoke run on de_crossfire (single-player map and a listen server with a second
+     client) shows no Host_Error. Before and after screenshots in both modes are kept as evidence.
+
+Existing tests that change: none expected. If one needs a change, the work stops and goes back to the human through
+the product-owner.
+
+Edge cases:
+  - Objective badges and teammates pinned to the rim where the letters used to be stay visible and readable.
+
+Out of scope:
+  - Any other minimap change; any other HUD change (P12a).
