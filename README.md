@@ -68,6 +68,15 @@ monster snarks and rocket turrets still work; NPCs drop no weapon. The player sp
 Details and how to extend the list: `game\primext\TACTICAL_FORCE.md`. A dev build (`-DTF_DEV_TESTS`) also has
 `tf_weapons_selftest`.
 
+**Drop and slots (P11d).** G (a `drop` command) throws the active weapon forward with its loaded rounds and all reserve
+ammo of its type; walk over it to take it back (the dropper can too). G is bound once at game start, only if nothing is
+bound to `drop` yet; a player who bound `drop` to another key keeps it. You carry at most one weapon per slot (Primary
+key 1, Secondary key 2): a weapon whose slot is full is not picked up, and none of its ammo is taken; ammo above the
+100-round limit stays in the box. In multiplayer, dying drops both the primary and the secondary weapon, each in its own box,
+and the reserve ammo goes with the first dropped weapon that uses it; unused reserve is lost. Dropped weapons disappear
+after `tf_weapon_staytime` seconds in multiplayer (server cvar, default 300; 0 or a negative value means never; maximum
+3600) and stay in single-player (they are saved). After a drop with no weapon left, the ammo counter and crosshair hide.
+
 ## HK USP and the .45 ACP ammo (P11c)
 
 The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 24 in reserve, in single-player and

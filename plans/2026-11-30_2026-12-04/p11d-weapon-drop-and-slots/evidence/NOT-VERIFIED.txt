@@ -1,0 +1,17 @@
+Not verified or only partly verified (no Half-Life maps are installed; a de_crossfire copy was used; scripts in .tools\p11a):
+- E14 (two players reach the same box in the same frame): not staged. Both players spawn close together on this map and a
+  scripted same-frame touch could not be made deterministic. The code guards it: CWeaponBox::Touch returns at once for a box
+  flagged FL_KILLME, the box is flagged by UTIL_Remove before a second Touch can run, and each weapon is checked with
+  CanHavePlayerItem again after the previous one was added. Verified by code reading only.
+- E10 "a player with only a free secondary slot takes only the USP box": the multiplayer run was confounded (the test player
+  re-took its own dropped USP). Covered instead by: the SP slot test with the dev primary (the primary is allowed while the USP
+  is held; a second primary and a second USP are refused), the MP run where an empty player took both boxes and the extras
+  were refused, and the pure CanCarry / ChooseDeathDrops self-test cases.
+- E6 at intermission and as a spectator: not staged (needs an end of level and a spectating client). Dead and no-weapon drops
+  were checked (nothing happens, no error); the guards for spectator, observer and g_fGameOver are in DropPlayerItem.
+- E8: B's drop and the pick-ups happened on the listen server (box taken, staytime 10, the box expired after 10 s), but which
+  player took which box was not asserted. cl_lw 1 ghost shots after a drop: B's client log shows no predicted shot lines after
+  its drop and the server log shows none.
+- E11 (SP death): the SP death path is unchanged (DeadPlayerWeapons for SP still returns GR_PLR_DROP_GUN_NO). SP kill then drop
+  produced no drop and no error. A full death-screen reload was not exercised.
+- E13: timing uses wait frames (4000 frames for the 60 s check). The staytime 3 case expired as expected; -1 and 0 never did.

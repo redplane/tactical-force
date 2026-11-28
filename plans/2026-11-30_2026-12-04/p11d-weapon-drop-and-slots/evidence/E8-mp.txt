@@ -1,0 +1,21 @@
+# E8: listen server + second client: staytime 10, drops, death box expires
+510:TFDROP weapon_hkusp clip=12 reserve=24 staytime=10 (0 = never)
+520:A_DROP_OWN 
+522:TFDROP weapon_hkusp clip=12 reserve=24 staytime=10 (0 = never)
+523:A_TP_TO_B 
+527:TFDROP box expired or removed (contents: weapon 1)
+530:TFDROP slot 1 is full: weapon_hkusp refused
+535:TFDROP weapon_hkusp clip=12 reserve=100 staytime=10 (0 = never)
+536:TFDROP death: 1 weapon(s) dropped
+539:TFDROP box taken: weapon_hkusp by Player
+540:TFDROP box ammo: 45acp 100 of 100 taken
+541:A_WAIT_DEATH 
+545:TFDROP box expired or removed (contents: weapon 1)
+561:- Player (1) has left the game
+573:A_END 
+--- client B
+482:B_BEGIN 
+483:B_DROP 
+485:B_GIVE 
+486:B_KILL 
+490:B_END 

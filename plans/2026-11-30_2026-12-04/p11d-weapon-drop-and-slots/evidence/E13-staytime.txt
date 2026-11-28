@@ -1,0 +1,11 @@
+# E13: tf_weapon_staytime -1 and 0 never expire (staytime=0 logged, no expired line), 3 expires
+492:E13_NEG_BEGIN 
+493:TFDROP weapon_hkusp clip=12 reserve=24 staytime=0 (0 = never)
+495:E13_NEG_60S_PASSED 
+498:E13_ZERO_BEGIN 
+499:TFDROP weapon_hkusp clip=12 reserve=0 staytime=0 (0 = never)
+500:E13_ZERO_10S_PASSED 
+502:E13_THREE_BEGIN 
+503:TFDROP weapon_hkusp clip=12 reserve=0 staytime=3 (0 = never)
+504:TFDROP box expired or removed (contents: weapon 1)
+505:E13_THREE_DONE 
