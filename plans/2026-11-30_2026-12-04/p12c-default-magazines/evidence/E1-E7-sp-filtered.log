@@ -1,0 +1,32 @@
+P12C_BEGIN_SPAWN 
+TFMAG new weapon_hkusp clip=12 reserve=0->60 mags=5 cap=100
+tf_weapons_selftest: 239 passed, 0 failed
+tf_accuracy_selftest: 107 passed, 0 failed
+tf_scope_selftest: 60 passed, 0 failed
+tf_crosshair_selftest: 81 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 34 passed, 0 failed
+P12C_E3_COLT 
+TFGIVE player=1 code=colt-python slot=1 action=DropThenGive
+TFDROP weapon_hkusp clip=12 reserve=60 (single-player: stays)
+TFMAG new weapon_coltpython clip=6 reserve=0->30 mags=5 cap=36
+P12C_E3_AWP 
+TFGIVE player=1 code=awp slot=0 action=Give
+TFMAG new weapon_awp clip=10 reserve=0->30 mags=3 cap=30
+P12C_E4_USP_NEW 
+TFGIVE player=1 code=hk-usp slot=1 action=DropThenGive
+TFDROP weapon_coltpython clip=6 reserve=30 (single-player: stays)
+TFMAG new weapon_hkusp clip=12 reserve=0->60 mags=5 cap=100
+P12C_E4_DUP_PARTIAL 
+TFMAG duplicate weapon_hkusp clip=12 reserve=60->100 mags=5 cap=100
+P12C_E4_DUP_CAP 
+P12C_E5_DROP_USP 
+TFDROP weapon_hkusp clip=12 reserve=100 (single-player: stays)
+P12C_E5_WALK 
+P12C_E5_END 
+P12C_E6_DROP 
+P12C_E6_CAP_NEW 
+TFGIVE player=1 code=hk-usp slot=1 action=Give
+TFMAG new weapon_hkusp clip=12 reserve=100->100 mags=5 cap=100
+P12C_E7_SAVE 
+P12C_END 
