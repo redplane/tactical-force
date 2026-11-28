@@ -56,6 +56,9 @@ Acceptance criteria — styles (F10.2):
       (resting spread 0.0675), for the Glock secondary above 0.047, and for airborne states. For weapons with a
       secondary mode the circle shows the mode of the button held; a first secondary shot fired by a click from
       rest lands in the wider spread of that mode.
+  5c. The circle of style 2 never draws smaller than 5 units of a 480-line screen (about 11.25 px at 1080p), so a
+      resting pistol circle stays clearly outside the dot. Below that size the circle is larger than the spread
+      (shots remain inside).
   6. Style 2 still marks the true spread after a resolution or field-of-view change.
   7. Other weapons: the crosshair reacts to movement and crouch only. Firing does not widen it.
   8. The stock Half-Life crosshair is never drawn as well as the new one.
@@ -163,5 +166,13 @@ Revision 3). The human reviewed the impact and accepted it ("1. a"). Changes, in
   - Criterion 9: the default `tf_crosshair_alpha` is 130 (was 200).
   - Criterion 21: "circle exact" is qualified with "below the cap" to match 5b.
   - Edge case "very high spread": bounded by the CS maximum.
-Follow-up in progress: the human chose "2. b", a larger circle minimum size. Its wording will come from the
-developer and will be applied in a later change note.
+Follow-up: the human chose "2. b", a larger circle minimum size. It shipped and is recorded as criterion 5c (see
+the next change note).
+
+Change note (2026-11-28, product-owner): added criterion 5c, the circle minimum size. After the windowed "too
+small" report (checked, not a bug: the circle was exact, so a resting pistol circle was small), the human was
+offered a larger minimum radius or a non-zero default gap and chose "2. b", a larger circle minimum. It shipped in
+PrimeXT #8 (tag tf-base-8, commit e20c510) and hl #11. The minimum radius is 5 units of a 480-line screen, scaled by
+height: 7.5 px at 720p, 11.25 px at 1080p, 15 px at 1440p (was 6.5 px at 1080p). Evidence:
+E11-resolutions-tf-base-8.txt. Criterion 5 is unaffected, because below the minimum the circle is larger than the
+spread and shots stay inside it. The "Follow-up in progress" line in the previous change note now points here.

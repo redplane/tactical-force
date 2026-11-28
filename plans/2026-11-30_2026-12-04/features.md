@@ -133,6 +133,10 @@ accuracy as it changes, so that I know when a shot is worth taking.
   after a 10-shot spray, at least 95% of impacts land inside the circle drawn at the moment of firing
   (OQ7).
 - Given a weapon with a secondary mode, then the circle shows the mode of the button held.
+- Given style 2 at a small spread (for example a resting pistol), then the circle never draws smaller
+  than 5 units of a 480-line screen (7.5 px at 720p, 11.25 px at 1080p, 15 px at 1440p), so it stays
+  clearly outside the dot. Below that size the circle is larger than the spread, so shots stay inside
+  it. (The human chose "2. b" after the windowed "too small" report.)
 - Given style 2, when the resolution or field of view changes, then the circle still marks the true
   spread.
 - Given an "other weapon", then the crosshair widens with movement and air and tightens when crouched,
@@ -151,8 +155,8 @@ accuracy as it changes, so that I know when a shot is worth taking.
   centred, crisp, and the same relative size.
 - Very high spread (airborne spray): the crosshair is bounded by the CS maximum, so it stays on screen
   and does not cover the whole view.
-- Windowed mode: sizes match fullscreen at the same resolution. A small resting pistol circle is
-  correct because the circle is exact; this was checked and is not a bug.
+- Windowed mode: sizes match fullscreen at the same resolution. The "too small" report was checked
+  and is not a bug. The resting pistol circle is now kept at the minimum size above.
 - Lag in multiplayer: the crosshair follows the local predicted state with no visible stutter.
 - No noticeable frame-time cost compared with the stock crosshair.
 
@@ -250,3 +254,6 @@ the human through the product owner.
   F10.3 now have a default alpha of 130 (was 200). The windowed "too small" report was checked: not a bug.
   A follow-up for a larger circle minimum size (the human chose "2. b") is in progress; its wording will
   come from the developer.
+- 2026-11-28: the "2. b" follow-up shipped (PrimeXT #8, tf-base-8; hl #11). F10.2 now has a circle
+  minimum size: 5 units of a 480-line screen, 11.25 px at 1080p (was 6.5 px). This mirrors P10b criterion
+  5c. The 95%-inside test is unaffected.
