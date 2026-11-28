@@ -1,0 +1,88 @@
+P11m — Colt Python: per-shot spread penalty and recovery (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; feature F11.13. The human chose a real accuracy penalty over a
+visual-only crosshair kick on 2026-11-29 (relayed by the coordinator) and asked the team to keep working
+without stops, so OQ-M1 to OQ-M4 (architecture-design.md §13) are taken as accepted at their defaults.
+This partly supersedes F11.9 criterion 4 (P11i, 2026-11-28: "a fixed 1 degree cone ... no burst penalty
+and no recovery"); the recoil, the fire interval and the rest cone stay Half-Life's weapon_357 values.
+
+Depends on: P11i (the Colt Python), P10a (the accuracy model) and P10b (the dynamic crosshair), all merged.
+Game-code change (new fork release after the latest one) and hl change, in that order. Independent of P11l
+(no shared files, no install change). Blocks: nothing.
+
+Requirement (human's words, relayed by the coordinator):
+  "The Colt has high damage and high recoil, so I expect the crosshair to expand when it fires." The human
+  chose a REAL accuracy penalty, not a visual-only kick: each shot widens the spread for a short time, the
+  crosshair always shows the true spread, and the first shot after full recovery stays at Half-Life's 1
+  degree.
+
+User story:
+  - As a player, I see the Colt's crosshair open after each shot and close as the gun settles, and my quick
+    follow-up shots are really less accurate than a rested shot, so the revolver rewards a slow, deliberate
+    rhythm.
+
+Terms:
+  - Rest cone: Half-Life's 1 degree cone, spread 0.00873.
+  - Fastest rate: the Colt's minimum time between shots, 0.75 s.
+  - Full recovery: the spread is back at the rest cone.
+
+Defaults accepted (OQ-M1 to OQ-M4):
+  - M1: the numbers: a shot at the fastest rate is 2x the rest cone, the next 3x, and 3x is the cap; full
+    recovery takes 1.0 s after one shot and at most 1.5 s after rapid fire.
+  - M2: no movement, duck or jump penalty on the Colt's spread.
+  - M3: right after a shot the crosshair opens to the 3x cap and holds there briefly (about 0.5 s after a
+    single shot) before it closes; this is the true spread.
+  - M4: deploy, reload and holster still return the Colt to rest accuracy (unchanged).
+
+Acceptance criteria:
+  1. The first shot after full recovery has exactly Half-Life's 1 degree cone (spread 0.00873), including
+     the first shot after deploy and after a reload.
+  2. Each shot widens the spread for a short time: a shot fired at the fastest rate (0.75 s after the
+     previous one) has twice the rest spread, the next one three times; the spread never exceeds three
+     times the rest cone, however fast or long the player fires.
+  3. With no further shots, the spread returns to 0.00873 within 1.0 second after one shot and within 1.5
+     seconds after rapid fire. A shot fired part-way through recovery is wider than a rested shot and
+     narrower than the state it is recovering from.
+  4. The crosshair opens after a shot and closes during recovery, in both crosshair styles. It always shows
+     the spread the next bullet would have (the same calculation drives both), and at 1080p it never clips
+     at its maximum gap. The developer spread readout shows the same value.
+  5. Moving, ducking and jumping do not change the Colt's spread (M2; Half-Life feel kept). The existing
+     crosshair movement effect on the line style's base gap (P10b, every weapon) is unchanged.
+  6. Single-player and multiplayer, with weapon prediction on and off (cl_lw 1 and 0): the client's spread
+     agrees with the server's within 0.0001 for every shot, and with cl_lw 0 the crosshair still opens and
+     closes. The result does not depend on the frame rate (30, 60, 144 and 1000 fps within 0.0001).
+  7. The HK USP behaves exactly as before: its spread sequence, recovery and crosshair are unchanged.
+  8. The recoil (view punch -10), damage, fire rate (0.75 s), magazine, reload, sounds and all other Colt
+     behaviour are unchanged.
+  9. Automated tests pass: the accuracy self-test (the Colt's rest, per-shot, cap, recovery, movement,
+     frame-rate and prediction cases, and every HK USP case unchanged) and the crosshair self-test (the
+     Colt's gaps at rest, 2x and 3x strictly increase and stay below the maximum gap). Single-player and a
+     listen server with a second client run with no Host_Error.
+
+Existing tests that change (accepted by the human's choice of a real penalty, 2026-11-29):
+  - The P11i Colt self-test in client/tf_accuracy_selftest.cpp (line numbers at the current fork release):
+    - line 456: "the Colt is a Fixed profile" becomes the same check with the burst/recovery (Pistol) kind;
+    - lines 466-473: "Colt 6 shots at 0.75 s: every shot 0.00873 (no burst penalty)" is replaced by the
+      rising 1x / 2x / 3x / 3x sequence;
+    - lines 474-475: "Colt fast fire, moving: still 0.00873; secondary tier equal" is replaced by "fast fire
+      while moving reaches the 3x cap; secondary equals primary".
+  - These checks contradict the chosen behaviour and cannot survive it. No other existing test changes; in
+    particular every HK USP check stays as it is.
+
+Edge cases:
+  - Firing faster than the fastest rate is impossible (0.75 s cycle), so the 2x follow-up is the most a
+    single quick shot can cost.
+  - Firing the last round and reloading: the reload (2.7 s) outlasts recovery, so the next shot is rested.
+  - Swapping weapons and back returns the Colt to rest (M4); the deploy delay makes this no faster than
+    waiting.
+  - Shots timed by a human are never exactly 0.75 s apart: a shot slightly later than 0.75 s is a little
+    narrower than 2x. Smoke checks compare each logged spread with the model from its own logged state, not
+    with fixed values (except the rested shot).
+  - At rest the circle crosshair style is drawn at its minimum size, so the step from rest to 2x is small
+    in that style; the 3x step is clearly visible (existing P10b behaviour, only noted).
+  - Other players' bullets come from the server; each client draws only its own crosshair.
+
+Out of scope:
+  - A visual-only crosshair kick; movement, duck or jump penalties for the Colt; any change to the HK USP or
+    to other weapons; changing the recoil, damage, fire rate or rest cone; any change to the accuracy model,
+    networking, prediction or crosshair code beyond the Colt's own values; the P11l install work.
