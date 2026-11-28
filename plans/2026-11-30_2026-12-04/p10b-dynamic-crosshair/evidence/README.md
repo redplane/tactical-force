@@ -29,3 +29,16 @@ Self-test 63 passed, 0 failed (3 new `MinRadiusPx` cases), P10a self-test 78/0. 
 (`E4-circle-tables-tf-base-8.txt`, share of impacts inside the circle): Glock primary 100 / 100 / 100 % (duck / move / stand),
 Python 100 / 100 / 100 %, MP5 100 / 95 / 97 %, Shotgun duck 100 %; air and the Shotgun above the cap are unchanged by design;
 the Glock secondary stand 46.7 % (was 26.7 %). E11: radius at rest 7.5 / 11.25 / 15 px at 720 / 1080 / 1440 lines.
+
+## tf-base-9 (real transparency and smooth ring, 2026-11-28)
+
+Root cause of the jagged circle and the "cheap" solid colour: the engine TriAPI `Color4f(r, g, b, a)` in `kRenderTransTexture` mode
+multiplies the colour by `a` and sends alpha 1.0 to OpenGL (`ref/gl/gl_triapi.c` `TriColor4f`). So vertex alpha only darkened the colour
+(alpha 130 was a dark opaque green) and the 1 px edge feather faded to black instead of transparent (black specks around a stair-stepped
+ring). Full write-up: `circle-diagnosis.md`. Fix: alpha moved into small 2x1 RGBA textures (12 levels, baked only when
+`tf_crosshair_alpha` changes; the fire dip picks a level), vertex colour is plain rgb, ring = 3 strips with at least 48 segments, outline drawn
+beside the shapes. Evidence: zoomed crops (not committed, `.tools\p10b\shots\diag` before and `diag2`, `e3-alpha` after) show black specks and
+opaque dark green before; after: a smooth anti-aliased ring and dot, no black fringe, the wall visible through the ring and the lines at alpha
+130, alpha 255 bright, alpha 60 faint; the fire dip lines are visibly dimmer. Self-test 73 passed, 0 failed (10 new alpha-bake cases); P10a 78/0.
+E4 shares as tf-base-8 (circle floor unchanged); E11 radii unchanged (7.5 / 11.25 / 15 px at 720 / 1080 / 1440); E13 CPU draw time
+0.010 to 0.030 ms average (outline on and off, three styles, firing), occasional 0.4 to 0.5 ms spikes, within the 0.05 ms budget on average.

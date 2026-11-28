@@ -101,7 +101,7 @@ Console variables (client side, saved in `config.cfg`; a server cannot change th
 | `tf_crosshair_thickness` | 1 | 0.5..10 | line and ring thickness, 480-line units |
 | `tf_crosshair_gap` | 0 | -4..20 | extra gap, added after the CS cap |
 | `tf_crosshair_color` | `50 250 50` | 0..255 x3 | colour |
-| `tf_crosshair_alpha` | 130 | 25..255 | opacity of every part (lines, dot, ring, outline) |
+| `tf_crosshair_alpha` | 130 | 25..255 | real transparency of every part (lines, dot, ring, outline); the fire dip lowers it to 60 % |
 | `tf_crosshair_outline` | 0 | 0/1 | black outline |
 | `tf_crosshair_dot` | 2 | 0.5..8 | dot diameter (styles 1 and 2) |
 | `tf_crosshair_dynamic` | 1 | 0/1 | 0 keeps the resting size (display only) |
