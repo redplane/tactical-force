@@ -1,12 +1,26 @@
-// Tactical Force — Xash3D FWGS game definition
-// Keys: engine/xash3d-fwgs/Documentation/gameinfo.md
+// Tactical Force - Xash3D FWGS game definition (PrimeXT game code)
+// Keys: engine/xash3d-fwgs/Documentation/gameinfo.md and game/primext/game_dir/gameinfo.txt
 // The game DLLs are built from game/primext (redplane/PrimeXT fork) with -DGAMEDIR=tactical-force.
-// On 64-bit the engine resolves dlls/hl.dll to dlls/hl_amd64.dll (LibraryNaming.md).
+// On 64-bit the engine resolves bin/server.dll to bin/server_amd64.dll (LibraryNaming.md).
 
-title       "Tactical Force"
 basedir     "valve"
-gamedll     "dlls/hl.dll"
-dllpath     "cl_dlls"
+gamedir     "tactical-force"
+title       "Tactical Force"
 startmap    "c0a0"
 trainmap    "t0a0"
 version     0.1
+noskills    "1"
+render_picbutton_text "1"
+internal_vgui_support "1"
+dllpath     "bin"
+gamedll     "bin/server.dll"
+sp_entity   "info_player_start"
+mp_entity   "info_player_deathmatch"
+hull0       ( 0 0 0 ) ( 0 0 0 )
+hull1       ( -16 -16 -36 ) ( 16 16 36 )
+hull2       ( -32 -32 -32 ) ( 32 32 32 )
+hull3       ( -16 -16 -18 ) ( 16 16 18 )
+max_edicts      2048
+max_tempents    1024
+max_beams       128
+max_particles   65535
