@@ -30,6 +30,16 @@ PASS ParseColor ok
 PASS ParseColor clamps 300 -5 10
 PASS ParseColor bad strings -> false
 PASS ClampSetting below, inside, above, NaN, +-inf
+PASS AlphaLevelByte top level = the alpha setting
+PASS AlphaLevelByte bottom level = 0.6 x alpha (78 at 130)
+PASS AlphaLevelByte is monotone
+PASS AlphaLevelByte clamps the level
+PASS AlphaLevelByte at the cvar limits 255 and 25
+PASS AlphaLevelIndex full alpha and the dip floor
+PASS AlphaLevelIndex mid dip is a middle level
+PASS AlphaLevelIndex clamps
+PASS AlphaLevelIndex picks the level whose byte was given
+PASS AlphaLevelIndex NaN and zero base are safe
 PASS Sanitize defaults
 PASS Sanitize bad values (style 7, size -3, thickness 0, gap 99, alpha 0, dot 0, bad colour)
 PASS Sanitize upper clamps
@@ -61,7 +71,7 @@ PASS DetectShot first shot after a stale gap -> shot
 PASS future weapon: resting spread from its profile alone
 PASS future weapon: lines and circle pixels follow the profile
 PASS future weapon: running widens the gap
-tf_crosshair_selftest: 63 passed, 0 failed
+tf_crosshair_selftest: 73 passed, 0 failed
 PASS GetProfile glock pistol
 PASS GetProfile python pistol
 PASS GetProfile mp5 shots
