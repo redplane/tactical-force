@@ -1,0 +1,8 @@
+Not verified in this run (no Half-Life content is installed; only valve\maps\de_crossfire.bsp exists):
+- Real Half-Life maps (c1a0 etc.): replaced by a de_crossfire copy with extra entities (scripts in .tools\p11a, not committed).
+- func_recharge and func_healthcharger (E4): they need brush models. The code change is a small, direct edit.
+- player_weaponstrip with the remove-suit flag (E6): needs a player activator; the flag is simply no longer read.
+- The spawn-point "start with suit" flag was present in the test map and the player spawned normally; the flag is no longer read.
+- Falling damage / drowning with s_show (E3): the damage path was exercised only by `kill`; the HEV sentence code is removed
+  (grep for HEV in the log shows no sentence). `hurtme` does not exist in this engine.
+- HUD checks were made from screenshots in .tools\p11a (health 100, flashlight icon, no armour element); not committed.
