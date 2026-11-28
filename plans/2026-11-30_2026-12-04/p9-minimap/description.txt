@@ -1,0 +1,37 @@
+P9 — Circular HUD minimap (requested by the human on 2026-11-28)
+
+Requirement (human's words):
+  "I want to have a mini map on the top-left of screen (like Call of Duty or CS:GO does). The mini map
+  must be auto-generated so I don't need to change to spectator mode to capture and generate a tga
+  file. The map must be displayed in a circle frame, not the square frame."
+
+Hard requirements:
+  1. Minimap drawn on the HUD, top-left corner of the screen.
+  2. Auto-generated from the loaded map: no spectator-mode capture, no hand-made overview TGA,
+     no per-map manual step.
+  3. Circular frame (round mask + rim), not square.
+
+Visual mockup (APPROVED by the human on 2026-11-28, proposals included):
+  https://claude.ai/artifact/3utmH8uS9fCXhv2ebXSkae
+  Scope: the minimap only. The other HUD elements in the mockup (health, armor, ammo, timer,
+  crosshair) are context, not part of this task.
+  Approved mockup behaviours (now requirements): map rotates with the player's view
+  (north-up as an option); player arrow + view cone at the centre; N/E/S/W on the rim; teammates as
+  blue dots, spotted enemies as orange diamonds, objectives as A/B badges; out-of-range teammates and
+  objectives pinned to the rim; zone name + heading under the circle.
+
+Changes from the human on 2026-11-28, after the first in-game screenshot:
+  - Remove the zone/heading label under the minimap (for example "North · S 180°").
+  - The view cone must be a soft, mostly transparent fill, not a solid grey wedge.
+
+Follow-ups approved by the human on 2026-11-28, after final_zoom.png:
+  - The view cone must be fainter: a light tint, with the map readable under it.
+  - Band redraw while climbing fast must fit the 10 ms target (it was 15-21 ms).
+  - The rim, frame and icons inside the minimap must have smooth, anti-aliased edges.
+
+Test map: de_crossfire (scripts\run.bat x64 +map de_crossfire). Valve/CS content, never commit it.
+
+architecture-design.md: APPROVED by the human on 2026-11-28. All open questions (Q1-Q10) take the
+architect's defaults.
+
+Gate: no code until the human approves the mockup and the architecture design.

@@ -1,0 +1,49 @@
+PASS BearingFromYaw 0 -> 90
+PASS BearingFromYaw 90 -> 0
+PASS BearingFromYaw 180 -> 270
+PASS BearingFromYaw 270 -> 180
+PASS BearingFromYaw -90 -> 180
+PASS BearingFromYaw 450 -> 0
+PASS BandIndex below the world clamps to 0
+PASS BandIndex on the world floor = 0
+PASS BandIndex exactly on a boundary
+PASS BandIndex just below a boundary
+PASS BandIndex mid world
+PASS KeepBand inside the band
+PASS KeepBand inside the upper hysteresis
+PASS KeepBand inside the lower hysteresis
+PASS KeepBand outside going up switches
+PASS KeepBand outside going down switches
+PASS KeepBand band 0 keeps everything below the world
+PASS WorldToUV min corner = (0,0)
+PASS WorldToUV max corner = (1,1)
+PASS WorldToUV centre = (0.5,0.5)
+PASS WorldToUV outside is not clamped
+PASS WorldToDisc theta 0 north is up
+PASS WorldToDisc theta 0 east is right
+PASS WorldToDisc theta 90 west is up
+PASS WorldToDisc theta 90 north is right
+PASS WorldToDisc zoom scaling
+PASS WorldToDisc zero offset
+PASS DiscToWorld inverts WorldToDisc
+PASS PinToRim inside is not pinned
+PASS PinToRim exactly on R-m is not pinned
+PASS PinToRim outside is pinned, direction kept
+PASS PinToRim zero vector
+PASS PinToRim accepts a NULL flag pointer
+PASS ParseRadar 0 entries
+PASS ParseRadar 64 entries
+PASS ParseRadar more than 64 is capped
+PASS ParseRadar count > payload reads whole entries only
+PASS ParseRadar empty payload
+PASS ParseRadar unknown flag bits are ignored
+PASS ParseRadar complete list drops stale entries
+PASS ParseWorldEntities func_bomb_target uses the centre of *N
+PASS ParseWorldEntities first objective is A
+PASS ParseWorldEntities info_bomb_target origin
+PASS ParseWorldEntities info_tf_objective with a label
+PASS ParseWorldEntities automatic lettering in lump order
+PASS ParseWorldEntities brush index out of range is skipped
+PASS ParseWorldEntities malformed lump does not crash
+PASS ParseWorldEntities garbage, empty and NULL text
+tf_minimap_selftest: 48 passed, 0 failed
