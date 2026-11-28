@@ -1,0 +1,111 @@
+P10b — Dynamic crosshair HUD: three CS-style styles driven by the real spread (requested by the human on 2026-11-28)
+
+Feature IDs: F10.2, F10.3, F10.4 (see ../features.md). Goal and decisions: ../goal.md (APPROVED 2026-11-28).
+Depends on: P10a (accuracy model). The crosshair shows the spread that P10a produces.
+
+Requirement (human's words):
+  "I want to have a dynamic crosshair instead of a static crosshair in half life. I want to have 3 type
+  of crosshair: normal counter strike crosshair, Normal counter strike crosshair with dot at the center,
+  a circle dynamic crosshair with dot at the center."
+
+User stories:
+  - As a player, I want to choose a Counter-Strike-style crosshair that shows my real accuracy as it
+    changes, so that I know when a shot is worth taking.
+  - As a player, I want to tune its style and look from the console and keep my choice between
+    sessions, so that it suits my eyes and my screen.
+  - As a player, I want the crosshair only when it is useful, so that it never clutters death screens,
+    spectating, scoreboards or scopes.
+
+Decided input (human, 2026-11-28; "defaults are fine" for OQ1-OQ9):
+  - Only three styles: 0 = CS crosshair, 1 = CS crosshair + centre dot, 2 = circle + centre dot.
+    No stock Half-Life crosshair style.
+  - Lines (styles 0 and 1) move like CS 1.6 (approximate). The circle (style 2) is an exact indicator
+    of the spread.
+  - Other weapons (crowbar, satchel, snark, tripmine, egon, gauss, crossbow unzoomed, RPG, hornet gun,
+    hand grenade, MP5 grenade launcher): the crosshair reacts to movement only (wider running and
+    airborne, tighter crouched). Firing does not widen it.
+  - Settings: console only. An Options menu page is deferred (F10.5, a later task).
+  - Defaults: style 0, CS green, dynamic on.
+  - Zoomed views keep the stock zoom crosshair. Hidden when dead, spectating, at intermission, and with
+    `crosshair 0`. No "on target" indication.
+
+Visual mockup: REQUIRED before implementation (OQ9). It shows the three styles at rest, running and
+spraying, for human approval. Link it here once approved.
+
+Acceptance criteria — styles (F10.2):
+  1. Style 0: four lines (top, bottom, left, right) around an empty centre gap, as in CS 1.6.
+  2. Style 1: style 0 plus a centre dot.
+  3. Style 2: a circle plus a centre dot.
+  4. Styles 0/1 with a bullet weapon: the gap widens when running, jumping and spraying, and returns to
+     resting with CS-like timing.
+  5. Style 2 with a bullet weapon: the circle's radius equals the current spread. In shot-group tests
+     at rest, running, crouched and after a 10-shot spray, at least 95% of impacts land inside the
+     circle drawn when the shot was fired.
+  6. Style 2 still marks the true spread after a resolution or field-of-view change.
+  7. Other weapons: the crosshair reacts to movement and crouch only. Firing does not widen it.
+  8. The stock Half-Life crosshair is never drawn as well as the new one.
+  9. A new player gets style 0, CS green, dynamic on.
+
+Acceptance criteria — settings (F10.3):
+  10. From the console the player can set style (0/1/2), size, thickness, gap, colour, alpha, outline
+      on/off, dot size and dynamic on/off. The architect names them (proposed: tf_crosshair_*).
+  11. Changes take effect at once, with no map reload or restart.
+  12. Settings are kept after quitting and restarting the game.
+  13. Dynamic off: the crosshair stays at its resting size. Accuracy is still real (display only).
+  14. In multiplayer, settings affect only the local player's screen. A server cannot change them.
+
+Acceptance criteria — visibility (F10.4):
+  15. `crosshair 0` hides the new crosshair; `crosshair 1` shows it again.
+  16. Hidden while dead; shown again after respawn.
+  17. Hidden in every spectator mode.
+  18. Hidden during intermission.
+  19. While zoomed (crossbow scope, Python zoom), the stock zoom crosshair shows instead; the new one
+      comes back when unzoomed.
+  20. Hidden when the HUD is hidden, or with no suit or no weapon.
+
+Acceptance criteria — future weapons (added 2026-11-28, see change note):
+  21. The crosshair works for any weapon that has an accuracy profile (P10a criterion 15), with no
+      per-weapon crosshair code. A future weapon such as an M1911 or M4A1 gets a correct dynamic
+      crosshair (all three styles, the circle exact) from its profile alone.
+
+Edge cases:
+  - Resolutions 1280x720, 1920x1080, 2560x1440, and 4:3 and ultra-wide: centred, crisp, the same
+    relative size.
+  - Very high spread (airborne spray): the crosshair stays on screen and does not fill the view.
+  - Out-of-range settings (style 7, negative size, alpha too high) are clamped or fall back to the
+    default. No crash, and the crosshair does not vanish. An invalid colour falls back to the default.
+    Size or thickness 0 is clamped to the smallest visible value.
+  - The dot size setting is ignored for style 0.
+  - Dying while zoomed, zooming at intermission, or fast weapon switching never shows both crosshairs,
+    or the stock crosshair, even for one frame.
+  - Multiplayer lag: the crosshair follows the local predicted state with no visible stutter.
+  - No noticeable frame-time cost compared with the stock crosshair.
+
+Out of scope:
+  - Options menu page (F10.5, deferred to a later task).
+  - Hit markers, damage indicators, "on target" colour, aim assist.
+  - Changes to the zoom/scope overlays. New art assets.
+  - Accuracy changes (done in P10a).
+
+Test map: de_crossfire as a multiplayer listen server (scripts\run.bat x64 +map de_crossfire). Valve/CS
+content, never commit it. Screenshots for evidence stay small and out of git if large.
+
+Delivery: game-code PR into redplane/PrimeXT on a tf/<slug> branch from the tf-base-N tag that P10a
+produced, tag the next tf-base-N, then a PR in hl that bumps the game/primext gitlink.
+
+Gate: no code until the human approves the mockup and architecture-design.md.
+
+Change note (2026-11-28, product-owner): two additions from the human's P10a changes.
+  - New acceptance criterion 21 (human, 2026-11-28: "make sure these type of weapons could be re-used in future
+    when I want to add more weapons. For example, in future I can add Colt M1911 or M4A1, ..."):
+      21. The crosshair works for any weapon that has an accuracy profile (P10a criterion 15), with no
+          per-weapon crosshair code. A future weapon such as an M1911 or M4A1 gets a correct dynamic
+          crosshair (all three styles, the circle exact) from its profile alone.
+  - Flag for P10b's architect review: the Python and the Shotgun do not widen under sustained fire (P10a
+    criteria 5 and 7), so for them criterion 4's "widens when spraying" does not apply, and criterion 5's
+    "after a 10-shot spray" case means the spread as it really is after those shots.
+
+Change note (2026-11-28, product-owner): removed the earlier flag that the Glock secondary crosshair narrows
+when the player starts moving. The human changed their mind: a P10a TF extension now makes Glock secondary
+moving spread wider than standing and crouched. The crosshair widens when moving, as for every other bullet
+weapon. Criterion 21 still stands.

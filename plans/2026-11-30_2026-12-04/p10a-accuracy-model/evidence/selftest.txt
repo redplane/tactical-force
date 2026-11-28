@@ -1,0 +1,79 @@
+PASS GetProfile glock pistol
+PASS GetProfile python pistol
+PASS GetProfile mp5 shots
+PASS GetProfile shotgun fixed
+PASS GetProfile other weapons, 0, -1, MAX_WEAPONS -> nullptr
+PASS TierBase air
+PASS TierBase air ignores duck and speed
+PASS TierBase still standing
+PASS TierBase still ducking
+PASS TierBase speed 1 (t = 0)
+PASS TierBase speed 0.5 (below dead zone)
+PASS TierBase speed 125.5 (t = 0.5)
+PASS TierBase speed 250 (t = 1)
+PASS TierBase speed 400 (clamped)
+PASS TierBase ducking + running reaches move tier
+PASS TierBase ducking + moving blends from duck
+PASS TierBase secondary uses the secondary tier
+PASS SpeedBlend bounds
+PASS NextAccuracy pistol: first shot after reset = accMax
+PASS NextAccuracy pistol: below min clamps to accMin
+PASS NextAccuracy pistol: still below min after 0.2 s
+PASS NextAccuracy pistol: partial age is linear
+PASS NextAccuracy pistol: long age clamps to accMax
+PASS NextAccuracy python: first shot = accMax
+PASS NextAccuracy python: floor is 0.55
+PASS NextAccuracy shots: kEff 0 -> 0 (first shot perfect)
+PASS NextAccuracy shots: age < 0.4 no decay
+PASS NextAccuracy shots: 3 decayed after 0.47 s
+PASS NextAccuracy shots: decay below 0 -> 0
+PASS NextAccuracy shots: cap 0.75 at k = 9
+PASS NextAccuracy shots: cap 0.75 at k = 15
+PASS NextAccuracy shots: k = 8 below cap
+PASS NextAccuracy fixed -> 1
+PASS ConsumeShot pistol: spread equals NextSpread, resting 0.0100
+PASS ConsumeShot pistol: stores accNext - W*K, age 0
+PASS ConsumeShot shots: first shot 0, shots = 1
+PASS ConsumeShot shots: capped at 15
+PASS ConsumeShot shots: stores kEff + 1 after decay
+PASS ConsumeShot fixed: state untouched
+PASS table: Glock primary resting
+PASS table: Glock secondary resting (moving is the TF extension x1.5)
+PASS table: Glock primary maximum
+PASS table: Glock secondary maximum
+PASS table: Python resting
+PASS table: Python maximum
+PASS table: MP5 ground spread by shot 0..10
+PASS table: MP5 maximum air 0.15, TF moving 0.045, ducking 0.015
+PASS table: MP5 air is x5 of ground
+PASS table: Shotgun resting primary 0.0675, secondary 0.1345
+PASS table: Shotgun secondary/primary ratio 1.992 (criterion 9)
+PASS table: Shotgun TF extension moving x1.5, ducking x0.5, air x2
+PASS table: Shotgun secondary keeps its ratio in every state
+PASS table: Glock secondary > primary in all four tiers (criterion 8)
+PASS table: crouched < standing < walking < running < airborne for every weapon (criteria 2-4)
+PASS table: Glock secondary crouched < standing < walking < running < airborne, running = standing x1.5
+PASS sequence: Glock secondary reaches the 0.1200 maximum by shot 10
+PASS sequence: Glock secondary spread rises monotonically
+PASS sequence: Glock recovers to 0.9 at 1.42 s
+PASS sequence: Glock partial recovery at 0.7 s is partial
+PASS sequence: Glock primary widens slightly, below the maximum within a magazine (OQ-A2)
+PASS sequence: Python at 0.75 s stays at 0.0130 (OQ-A2)
+PASS sequence: Python widens when fired faster than 0.4 s apart
+PASS sequence: MP5 30 shots hit the 0.0300 cap from the 10th shot
+PASS sequence: MP5 0.2 s pause is unchanged
+PASS sequence: MP5 0.6 s pause is partial (kEff 7, 0.0269)
+PASS sequence: MP5 0.8 s pause is resting (spread 0)
+PASS frame rate: Glock secondary burst identical across 30/60/144/1000 Hz stepping (0.001)
+PASS frame rate: MP5 burst identical across 30/60/144/1000 Hz stepping (1e-6)
+PASS AdvanceAge negative ignored
+PASS AdvanceAge zero ignored
+PASS AdvanceAge caps at 10
+PASS Quantize 0.12345 -> 0.123
+PASS Quantize 0.12355 -> 0.124
+PASS Quantize idempotent
+PASS ResetState pistol
+PASS ResetState shots
+PASS ResetState fixed
+PASS TierName all tiers
+tf_accuracy_selftest: 78 passed, 0 failed

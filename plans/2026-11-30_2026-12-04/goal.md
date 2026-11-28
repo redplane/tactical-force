@@ -1,0 +1,138 @@
+# Goal: P10 — Dynamic crosshair with a real accuracy model
+
+Status: **APPROVED by the human on 2026-11-28.** Open questions: **9 of 9 resolved.**
+Feature list: `features.md` (F10.1-F10.5). Tasks: `p10a-accuracy-model/`, then `p10b-dynamic-crosshair/`.
+
+Requested by the human on 2026-11-28 (verbatim):
+
+> "I want to have a dynamic crosshair instead of a static crosshair in half life. I want to have 3 type
+> of crosshair: normal counter strike crosshair, Normal counter strike crosshair with dot at the center,
+> a circle dynamic crosshair with dot at the center."
+
+Task folders: `p10a-accuracy-model/` then `p10b-dynamic-crosshair/` in this sprint (P9 minimap shares
+this sprint).
+
+## Goal
+
+Replace Half-Life's static crosshair with a Counter-Strike-style dynamic crosshair that tells the
+player the truth about where their shots can land. Today every Tactical Force weapon fires with a fixed
+spread cone, so standing still, running, jumping and spraying are equally accurate. The outcome is a
+tactical shooting feel: being still, crouching and firing in short bursts are rewarded; running,
+jumping and holding the trigger are punished. The crosshair shows the player that, live.
+
+## Already decided (human answers to the architect's Q1-Q10, 2026-11-28)
+
+1. **Real accuracy, not just visuals.** Bullet spread really grows while moving, while airborne/jumping
+   and while firing, and shrinks while crouching. The crosshair displays that spread.
+2. Per-weapon values (wording to confirm, see OQ1).
+3. **Zoomed views** (crossbow scope, Python zoom in multiplayer, etc.) keep the stock zoom crosshair.
+4. Crowbar, satchel, snark, tripmine, egon, gauss get a crosshair (what "dynamic" means for them, see OQ2).
+5. **Three styles only:** (a) CS crosshair, (b) CS crosshair + centre dot, (c) dynamic circle + centre
+   dot. No stock Half-Life crosshair fallback. Settings proposed by the architect: style, size,
+   thickness, gap, colour, alpha, outline, dot size, dynamic on/off. Where they are set, see OQ3.
+6. `crosshair 0` hides the new crosshair too.
+7. Widen and recover amounts **copy Counter-Strike 1.6** behaviour and values. Refinement (P10a
+   OQ-A1/A2/A4, 2026-11-28, human accepted the defaults): where CS has no term (MP5 Navy movement and
+   crouch, M3 state and sustained fire), Tactical Force adds factors taken from CS's crosshair rules,
+   and the Shotgun does not widen under sustained fire. See `p10a-accuracy-model/description.txt`.
+8. Hidden while dead, spectating, and during intermission.
+9. No "on target" / aim-assist indication.
+10. Test on **de_crossfire** as a multiplayer listen server is enough.
+
+## Scope & assumptions
+
+In scope:
+- An accuracy model for the player's bullet weapons that reacts to movement speed, being airborne,
+  crouching and sustained fire, in **single-player and multiplayer**.
+- The three crosshair styles, drawn on the HUD, reacting live to the current spread.
+- Player settings for style and appearance, saved between sessions.
+- Hiding rules: `crosshair 0`, dead, spectator, intermission, zoomed (stock zoom crosshair shown instead).
+
+Assumptions (correct me if wrong; they are not questions):
+- Only the local player's weapons change. NPC/monster accuracy (HGrunts, Barney, turrets, Apache) is untouched.
+- In multiplayer the server decides where bullets go; the crosshair on each client must agree with
+  what the server uses, including with client-side weapon prediction on.
+- Settings are per player (client side); a server cannot force another player's crosshair style.
+- No new art assets are required; the crosshair is drawn, not a sprite sheet.
+- Windows x64 only, as for the rest of the mod.
+- No change to the engine (stock Xash3D FWGS). Game-code changes go to `redplane/PrimeXT`
+  (`tf/<slug>` from `tf-base-4`), then a gitlink bump PR in `hl`.
+
+Out of scope:
+- CS-style recoil / view-kick patterns (the camera jumping up while spraying), unless OQ6 says otherwise.
+- New weapons, weapon balance beyond spread, damage changes.
+- Hit markers, damage indicators, aim-assist feedback.
+- Changing the stock zoom/scope overlays.
+
+## Constraints that affect the stack
+
+Facts only; the architect chooses the approach.
+- Real accuracy affects shooting, which the server owns in multiplayer and the client predicts, so this
+  is not a HUD-only change.
+- Half-Life already uses **different fixed spreads in single-player and multiplayer** for some weapons
+  (for example the MP5 is tighter in single-player than in multiplayer). See OQ5.
+- Half-Life weapons are not CS weapons, so "copy CS 1.6 values" needs a mapping from each HL weapon to a
+  CS weapon (or a generic profile). See OQ1.
+
+## Open questions
+
+All nine were resolved by the human on 2026-11-28 with the reply "defaults are fine": each question
+takes its suggested default.
+
+- [x] **OQ1 — Per-weapon values and the CS mapping.** You answered "Yes" to per-weapon values. I read
+  that as: each weapon has its own spread, widening and recovery, copied from the closest CS 1.6
+  weapon. Is this mapping right, or do you want a different one?
+  - Glock 9mm → CS Glock-18 (secondary rapid fire → Glock-18 burst/less accurate)
+  - .357 Python → CS Desert Eagle
+  - MP5 → CS MP5 Navy
+  - Shotgun → CS M3 (pellet pattern still widens/shrinks with movement and crouch)
+  - Default suggestion if you just say "yes": use this mapping.
+  - **Answer (2026-11-28):** default. Use the mapping above.
+- [x] **OQ2 — Crosshair on non-bullet weapons.** You answered "crosshair" for crowbar, satchel, snark,
+  tripmine, egon, gauss. Which do you want?
+  - (a) They show the chosen style but it **reacts to movement only** (widens when running/jumping,
+    tighter when crouching), as a visual cue, with no accuracy change since they do not fire bullets.
+  - (b) They show the chosen style **fixed at its resting size** (static, never moves).
+  - Also: should the same rule cover the other projectile weapons not in your list (crossbow unzoomed,
+    RPG, hornet gun, hand grenade, MP5 grenade launcher)? Suggestion: (a) for all of them.
+  - **Answer (2026-11-28):** default. (a), for all of those weapons: the crosshair reacts to movement
+    only, with no accuracy change.
+- [x] **OQ3 — Where settings are changed.** Console variables only, or also a page/section in the
+  in-game Options menu (style picker, sliders, colour)? Suggestion: console now, menu as a separate
+  later task.
+  - **Answer (2026-11-28):** default. Console only in this sprint; an Options menu page is deferred
+    to a later task.
+- [x] **OQ4 — Defaults.** Which style is the default for a new player, and which default colour?
+  Suggestion: style (a) CS crosshair, CS green, dynamic on.
+  - **Answer (2026-11-28):** default. Style (a) CS crosshair, CS green, dynamic on.
+- [x] **OQ5 — Single-player vs multiplayer values.** HL today uses tighter spread in single-player.
+  Should the new accuracy use the **same CS values in both modes**, or keep single-player more forgiving?
+  Suggestion: same values in both (simpler, consistent); note that single-player campaign becomes harder
+  when moving.
+  - **Answer (2026-11-28):** default. The same CS values in single-player and multiplayer.
+- [x] **OQ6 — CS recoil / view kick.** "Copy CS" for widen/recover: does that include CS's camera kick
+  while spraying (view climbs up), or only the spread and crosshair? Suggestion: spread and crosshair
+  only; keep HL's existing view punch.
+  - **Answer (2026-11-28):** default. Spread and crosshair only; Half-Life's view punch is kept.
+- [x] **OQ7 — How exact must the crosshair be?** In CS 1.6 the line crosshairs are an approximation of
+  spread, not an exact boundary. Which do you want?
+  - (a) All three styles are an **exact** indicator: nearly all shots land inside the gap/circle.
+  - (b) Line styles **move like CS** (approximate); the circle style is exact.
+  Suggestion: (b). Either choice becomes a measurable acceptance test (shots on a wall vs drawn size).
+  - **Answer (2026-11-28):** default. (b): the line styles move like CS, the circle style is exact.
+- [x] **OQ8 — Split into tasks.** Proposed order (each its own PrimeXT PR + gitlink bump):
+  - P10a — Accuracy model: weapon spread reacts to movement, air, crouch and sustained fire (SP + MP),
+    no HUD change yet; verifiable by shot groups on a wall.
+  - P10b — Dynamic crosshair HUD: three styles, settings, hiding rules, driven by P10a's spread.
+  - (P10c — Options menu page, only if OQ3 asks for it.)
+  OK, or one combined task?
+  - **Answer (2026-11-28):** default. P10a, then P10b. No P10c: the menu page is deferred (OQ3).
+- [x] **OQ9 — Visual mockup gate.** For P9 you approved a mockup before code. Do you want a mockup of
+  the three styles (resting, running, spraying) to approve before implementation? Suggestion: yes,
+  quick and cheap.
+  - **Answer (2026-11-28):** default. Yes, a mockup gate before P10b implementation.
+
+## Approval
+
+- [x] Approved by the human on 2026-11-28. Reply (verbatim): "defaults are fine". It resolved OQ1-OQ9
+  with their suggested defaults and approved the goal.
