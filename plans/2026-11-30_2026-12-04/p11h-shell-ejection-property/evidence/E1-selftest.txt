@@ -1,0 +1,130 @@
+483:H_ST_BEGIN 
+484-PASS Find: every listed classname found with the right kind
+485-PASS Find: 17 weapons and 13 ammo rows
+486-PASS Find: mixed case WEAPON_9mmHandgun
+487-PASS Find: upper case and Ammo_357
+488-PASS Find: item_suit and item_battery are HEVItem
+489-PASS Find: mixed case ITEM_Suit
+490-PASS Find: exactly 2 HEVItem rows
+491-PASS Find: kept names (world entities, NPCs, TF names, near misses) -> nullptr
+492-PASS Find: empty and nullptr -> nullptr
+493-PASS Count == 32 (17 weapons, 13 ammo, 2 HEV items)
+494-PASS At: first and last rows
+495-PASS At: out of range -> nullptr
+496-PASS counters: reset gives 0 / 0 / 0
+497-PASS counters: 2 weapons, 1 ammo, 0 HEV, total 3
+498-PASS counters: HEVItem counted
+499-PASS counters: two HEV items counted, total 5
+500-PASS counters: out-of-range kind ignored
+501-PASS counters: reset again gives 0
+502-PASS list integrity: no duplicate names (case-insensitive)
+503-PASS list integrity: every name starts with weapon_, ammo_ or item_
+504-PASS list integrity: kind matches the prefix
+505-PASS tf_ammo::ByName 45acp / 45ACP -> id 16, max 100, pickup 12, ammo_45acp, .45 ACP
+506-PASS tf_ammo::ByName unknown, empty and nullptr -> nullptr
+507-PASS tf_ammo::ById 16 -> 45acp
+508-PASS tf_ammo::ById 0, 1..12 (old HL range), 15, 17, 32, -1 -> nullptr
+509-PASS tf_ammo table integrity: ids in [16, 32), unique, ammo_ pickups not on the map filter list, max > 0
+510-PASS GetBulletDef 45ACP -> 34 / 0.79 / 4096
+511-PASS GetBulletDef 9MM, NONE, -1, 999 -> nullptr
+512-PASS DamageAtDistance 0 / 250 / 500 / 1000 -> 34 / 30 / 26 / 21
+513-PASS DamageAtDistance 2000 / 4096 / negative -> 13 / 4 / 34
+514-PASS PlayerHitgroupMultiplier generic 1, head 4, chest 1, stomach 1.25
+515-PASS PlayerHitgroupMultiplier arms 1, legs 0.75, unknown 10 -> 1
+516-PASS DefaultLoadout: weapon_hkusp, 45acp, 24; the ammo resolves
+517-PASS asset path macros expand as the convention says
+518-PASS every USP and ammo path is shorter than MAX_QPATH (64), including the T.mdl name
+519-PASS hkusp_e order guards the addon model sequences
+520-PASS Find: weapon_hkusp and ammo_45acp are not filtered
+521-PASS the USP has an accuracy profile
+522-PASS latch: pressed and fired -> 1
+523-PASS latch: still held after the 0.15 s cycle, no shot -> stays 1
+524-PASS latch: held, never fired -> 0 (a fresh press may fire)
+525-PASS latch: released -> 0 from 1 and from 0
+526-PASS latch: a scripted shot without the button still latches
+527-PASS latch: two presses, each held for 100 frames -> exactly 2 shots
+528-PASS GetSlotRule 0 -> Primary, max 1, droppable
+529-PASS GetSlotRule 1 -> Secondary, max 1, droppable
+530-PASS GetSlotRule 2 -> Melee, not droppable
+531-PASS GetSlotRule 3 -> Grenade, max 4
+532-PASS GetSlotRule 4 -> Equipment, droppable
+533-PASS GetSlotRule -1, 5, 99 -> nullptr
+534-PASS CanCarry Primary: 0 allows, 1 denies
+535-PASS CanCarry Secondary: 0 allows, 1 denies
+536-PASS CanCarry Grenade: 3 allows, 4 denies
+537-PASS CanCarry unknown slot -> Allow
+538-PASS CanDrop slots 0, 1, 4 -> true
+539-PASS CanDrop slots 2, 3 -> false
+540-PASS CanDrop unknown slot -> true
+541-PASS ChooseDeathDrops {1} -> [0]
+542-PASS ChooseDeathDrops {0, 1} -> [0, 1]
+543-PASS ChooseDeathDrops {1, 0} -> [1, 0] (the primary first)
+544-PASS ChooseDeathDrops {2} (melee) -> []
+545-PASS ChooseDeathDrops {} -> []
+546-PASS ChooseDeathDrops {3, 1} -> [1]
+547-PASS ChooseDeathDrops {0, 1, 4} -> [0, 1, 2]
+548-PASS ChooseDeathDrops maxOut 1 with {0, 1} -> [0]
+549-PASS ChooseDeathDrops maxOut 1 with {1, 0} keeps the highest priority (the primary, index 1)
+550-PASS ChooseDeathDrops an unknown slot drops last
+551-PASS AssignReserveAmmo {16} -> {true}
+552-PASS AssignReserveAmmo {-1, 16} -> {false, true}
+553-PASS AssignReserveAmmo {16, 16} -> {true, false}
+554-PASS AssignReserveAmmo {7, 16} -> {true, true}
+555-PASS AssignReserveAmmo count 0 writes nothing
+556-PASS ClampStayTime -5, -0.0, 0 -> 0 (never expire)
+557-PASS ClampStayTime NaN -> 0
+558-PASS ClampStayTime 10 -> 10, 3600 -> 3600, 9999 -> 3600
+559-PASS SanitizeTracerParams: the defaults stay (32 / 64 / 6000)
+560-PASS SanitizeTracerParams: offset -5 -> 0, 999 -> 256
+561-PASS SanitizeTracerParams: length 1 -> 8, 9999 -> 600, capped at speed * 0.1 (200 at speed 2000)
+562-PASS SanitizeTracerParams: speed 10 -> 1000, 1e6 -> 20000
+563-PASS SanitizeTracerParams: NaN in every field -> the defaults
+564-PASS SanitizeTracerParams: NaN in one field -> that default only
+565-PASS ChooseMuzzleSource: local first person, view model age 0 -> ViewModel
+566-PASS ChooseMuzzleSource: view model age 2 -> ViewModel
+567-PASS ChooseMuzzleSource: view model age 3, weapon age 0 -> WeaponModel
+568-PASS ChooseMuzzleSource: both stale -> EyeFallback
+569-PASS ChooseMuzzleSource: age -1 (never) counts as stale
+570-PASS ChooseMuzzleSource: local in third person -> WeaponModel (view model ignored)
+571-PASS ChooseMuzzleSource: remote, weapon age 1 -> WeaponModel (view model ignored)
+572-PASS ChooseMuzzleSource: remote, stale weapon -> EyeFallback
+573-PASS ViewRelative / FromViewRelative: round trip (identity, yaw 90, pitch -30 + yaw 45)
+574-PASS ViewRelative: 10 forward, 5 right, -3 up -> (10, 5, -3)
+575-PASS EyeFallbackMuzzle: right-handed +4 right, -4 up, +16 forward
+576-PASS EyeFallbackMuzzle: left-handed -4 right
+577-PASS EyeFallbackMuzzle: at pitch 60 the down offset follows the camera up, not world Z
+578-PASS view model is mirrored
+580-PASS cl_righthand is not registered by the game (fails only after a manual set cl_righthand)
+581-PASS ComputeTracer: impact at 1000, defaults -> start 32, vel 6000, life 0.16133, length factor 0.10667
+582-PASS ComputeTracer: impact at 40 (8 left, under 16) -> no tracer
+583-PASS ComputeTracer: impact at 48 -> draws, life 16 / 6000 (the point-blank limit is offset + 16)
+584-PASS ComputeTracer: length 700 at speed 6000 -> length factor capped at 1
+585-PASS ComputeTracer: zero distance -> no tracer, no NaN
+586-PASS ComputeTracer: 20 random pairs: start + vel * life = the impact, length factor <= 1, no overshoot
+587-PASS tf_reload: chamber, empty, reserve 30 -> target 12, load 12, can 1
+588-PASS tf_reload: chamber, 5 loaded, reserve 30 -> target 13, load 8, can 1
+589-PASS tf_reload: chamber, 1 loaded, reserve 30 -> target 13, load 12, can 1
+590-PASS tf_reload: chamber, full magazine, reserve 30 -> target 13, load 1, can 1
+591-PASS tf_reload: chamber, 13 loaded (full + chamber) -> target 13, load 0, can 0
+592-PASS tf_reload: chamber, 5 loaded, reserve 3 (short) -> target 13, load 3, can 1
+593-PASS tf_reload: chamber, 5 loaded, reserve 0 -> target 13, load 0, can 0
+594-PASS tf_reload: chamber, negative reserve (guard) -> target 13, load 0, can 0
+595-PASS tf_reload: chamber, empty, reserve 7 (short) -> target 12, load 7, can 1
+596-PASS tf_reload: no chamber, 5 loaded -> target 12, load 7, can 1
+597-PASS tf_reload: no chamber, full magazine -> target 12, load 0, can 0
+598-PASS tf_reload: no chamber, empty -> target 12, load 12, can 1
+599-PASS tf_reload: no chamber, 13 loaded (guard) -> target 12, load 0, can 0
+600-PASS tf_reload: a no-clip weapon (maxClip -1) never reloads
+601-PASS tf_reload: 5+30 -> 13+22, 12+30 -> 13+29, 0+30 -> 12+18, 5+3 -> 8+0
+602-PASS tf_reload: a reload never takes more reserve than it adds
+603-PASS HKUSP_CHAMBER is true; the default for other weapons is no chamber
+604-PASS tf_shells: encode true -> 1
+605-PASS tf_shells: encode false -> 0
+606-PASS tf_shells: decode 1 -> ejects
+607-PASS tf_shells: decode 0 -> no shells
+608-PASS tf_shells: decode 2 and -1 -> ejects (any non-zero)
+609-PASS tf_shells: decode(encode(b)) == b for both values
+610-PASS tf_shells: the default for a weapon that says nothing is ejects shells
+611-PASS tf_shells: HKUSP_EJECTS_SHELLS is true
+612-tf_weapons_selftest: 127 passed, 0 failed
+613-H_ST_END 

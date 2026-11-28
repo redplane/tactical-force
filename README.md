@@ -84,6 +84,8 @@ person the weapon in their hand), a short distance out, and is a short streak th
 default. `tf_tracer_debug 1` prints one `TFTRACER` line per shot (source, muzzle, start, impact). Weapon models follow the
 convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
 
+**Shells (P11h).** Every weapon has a fixed, read-only "ejects shells" property (default: yes; the HK USP ejects). A weapon that sets it to no never spawns a shell, for the shooter or for other players. `developer 2` prints a `TFSHELL eject|skip ent=N` line per shot. Details: `gameprimextTACTICAL_FORCE.md`.
+
 ## HK USP and the .45 ACP ammo (P11c)
 
 The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 24 in reserve, in single-player and
