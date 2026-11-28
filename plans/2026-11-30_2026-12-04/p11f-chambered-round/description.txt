@@ -1,0 +1,69 @@
+P11f — Round in the chamber: reload to magazine + 1 (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.6.
+
+Depends on: P11c (HK USP), P11d (drop and pick-up) and P11e (merge order); fork at tf-base-14 (P11e
+merged).
+
+Requirement (human's words, relayed by the coordinator; the message was cut off at the end):
+  "in CBasePlayerWeapon, there must be a protected readonly property to specify that the weapon could have
+  one bullet in chamber or not. If the value is true, when weapon has bullet in clip and it is reloaded, the
+  number of bullet will add 1 more because of 1 bullet in chamber. For HK USP, it has"
+  Read as "For HK USP, it has [a chamber]": the HK USP's value is true (OQ-F1, resolved: the USP has a
+  chamber).
+
+User story:
+  - As a player, when I reload my HK USP before it is empty, I keep the round already in the chamber, so I
+    hold 12 + 1 = 13 rounds, as with the real pistol. Reloading from empty gives 12.
+
+Terms:
+  - Magazine size: the weapon's normal clip size (HK USP: 12).
+  - Chamber flag: a fixed, per-weapon yes/no value that says whether the weapon can keep one round in the
+    chamber. It is set by the weapon's code and cannot change while playing.
+  - Tactical reload: a reload while at least 1 round is loaded. Empty reload: a reload with 0 loaded.
+
+Acceptance criteria:
+  1. Every weapon has the chamber flag. It is read-only once the weapon exists, and each weapon sets its own
+     value. The default for weapons that do not set it is "no chamber". The HK USP sets "chamber" (OQ-F1).
+  2. Chamber weapon, tactical reload: the loaded count after the reload is magazine size + 1 (USP: 13), or
+     less if the reserve runs out (criterion 5). A reload never takes more from the reserve than it adds.
+  3. Chamber weapon, empty reload (including the automatic reload when the magazine runs dry): the loaded
+     count after the reload is the magazine size (USP: 12).
+  4. "Can I reload?": a reload starts only if it would add at least 1 round and reserve ammo exists. USP with
+     12 loaded: it can reload (to 13). With 13 loaded it cannot: the key does nothing, with no animation and
+     no sound.
+  5. The reserve goes down by exactly the number of rounds added. Examples (USP): 5 loaded + 30 reserve →
+     13 loaded, 22 reserve. 12 + 30 → 13 + 29. 0 + 30 → 12 + 18. 5 + 3 → 8 + 0. Any count + 0 reserve → no
+     reload.
+  6. A weapon without the chamber flag behaves as today: reload fills to the magazine size, never beyond.
+  7. The HUD shows the real loaded count (13) with no clipping or error. The reserve count updates when the
+     reload completes, as today.
+  8. Client prediction (cl_lw 1) and the server always agree on the loaded and reserve counts after every
+     reload (no correction jump). cl_lw 0 gives the same result.
+  9. A dropped USP (P11d) keeps its loaded count, including 13. Picking it up gives back exactly that count.
+     A newly spawned or given USP (default loadout, give, map placement) starts with the magazine size, 12,
+     plus the loadout reserve; the first reload tops it up to 13 (OQ-F2, resolved).
+  10. Firing, semi-automatic fire and dry fire are unchanged. A 13-round USP fires 13 shots, one per trigger
+      press; the 13th plays the last-round animation; the next press dry-clicks once.
+  11. Every successful reload, including a 12 → 13 top-up, resets the spread to resting (P10a). This is
+      unchanged behaviour, because it happens whenever a reload starts.
+  12. Reload animation and timing are the same for tactical and empty reloads (the model has one reload
+      sequence; 2.7 s; OQ-F3, resolved).
+  13. Single-player and a listen server with a second client run with no Host_Error.
+
+Edge cases:
+  - A reload interrupted by switching weapons, dropping the weapon or dying adds nothing and leaves the
+    reserve unchanged.
+  - Single-player save and load keeps the loaded count, including 13.
+
+Out of scope:
+  - Separate tactical and empty reload animations or timings; magazine-based ammo (keeping partially empty
+    magazines); a chamber check or inspect key.
+
+F11.3 deviation from CS 1.6 (a tactical reload gives 12 + 1): recorded in ../features.md, F11.3 change
+note.
+
+Change note (product-owner, 2026-11-28, approved by the developer gate and the human, "approve both"):
+the DRAFT header was replaced; Depends on now lists P11e (merge order); OQ-F1, OQ-F2 and OQ-F3 are marked
+resolved; criterion 2 says a reload never takes more reserve than it adds; an edge-case list was added
+(interrupted reload, save/load); the F11.3 change-note block became a pointer to features.md.

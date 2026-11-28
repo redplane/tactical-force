@@ -142,9 +142,11 @@ takes its suggested default.
 # Goal: P11 — Counter-Strike-style weapons: remove the Half-Life weapons and the HEV suit, add the HK USP, drop and slots
 
 Status: **APPROVED by the human on 2026-11-28** (confirmed by the human 2026-11-28). Open questions:
-**15 of 15 resolved** (OQ-P1 to OQ-P11, and OQ-E1 to OQ-E4 for the P11e addition).
-Feature list: `features.md` (F11.1-F11.5). Tasks, in order: `p11a-remove-hl-weapons/`,
-`p11b-remove-hev-suit/`, `p11c-hk-usp/`, `p11d-weapon-drop-and-slots/`, `p11e-hkusp-tracer/`. Design: the P11 section of
+**19 of 19 resolved** (OQ-P1 to OQ-P11, OQ-E1 to OQ-E4 for the P11e addition, and OQ-F1 to OQ-F4
+for the P11f addition).
+Feature list: `features.md` (F11.1-F11.6). Tasks, in order: `p11a-remove-hl-weapons/`,
+`p11b-remove-hev-suit/`, `p11c-hk-usp/`, `p11d-weapon-drop-and-slots/`, `p11e-hkusp-tracer/`,
+`p11f-chambered-round/`. Design: the P11 section of
 `architecture.md` and each task's `architecture-design.md`.
 
 Requested by the human on 2026-11-28 (verbatim extracts; the full wording is in each task's
@@ -262,5 +264,29 @@ Open questions: **4 of 4 resolved** (the human approved the design and its defau
 - [x] **OQ-E3 — Shell ejection origin.** **Answer:** out of scope (a possible follow-up).
 - [x] **OQ-E4 — Attachment convention.** **Answer:** yes. "Attachment 0 = muzzle, attachment 1 = shell
   ejection" is added to the asset convention in `CLAUDE.md`.
+
+- [x] Approved by the human on 2026-11-28 ("approve").
+
+## P11f addition — round in the chamber (2026-11-28)
+
+Requested by the human on 2026-11-28 (verbatim; the message was cut off at the end): "in
+CBasePlayerWeapon, there must be a protected readonly property to specify that the weapon could have one
+bullet in chamber or not. If the value is true, when weapon has bullet in clip and it is reloaded, the
+number of bullet will add 1 more because of 1 bullet in chamber. For HK USP, it has"
+
+Goal: weapons can keep one round in the chamber, set per weapon and fixed. A chamber weapon reloaded with
+rounds still loaded holds magazine + 1; reloaded from empty it holds the magazine. The HK USP has a chamber,
+so it holds up to 12 + 1. This is a deliberate deviation from CS 1.6, which has no chambered round (see
+the F11.3 change note). Feature F11.6, task `p11f-chambered-round/`, after P11e. Out of scope: separate
+tactical and empty reload animations, magazine-based ammo, a chamber-check key.
+
+Open questions: **4 of 4 resolved** (the human approved the design and its defaults on 2026-11-28,
+"approve").
+
+- [x] **OQ-F1 — The cut-off message ("For HK USP, it has …").** **Answer:** the USP has a chamber: 12 + 1.
+- [x] **OQ-F2 — Fresh weapons and the spawn loadout.** **Answer:** a fresh USP has 12 loaded; one reload
+  tops it up to 13.
+- [x] **OQ-F3 — Tactical vs empty reload.** **Answer:** one reload animation and the same 2.7 s for both.
+- [x] **OQ-F4 — Existing tests.** **Answer:** no existing test changes.
 
 - [x] Approved by the human on 2026-11-28 ("approve").

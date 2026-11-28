@@ -306,9 +306,11 @@ Terms used below:
 | F11.3 | HK USP secondary pistol and .45 ACP ammo   | Must   | P11c HK USP                   | F11.2, F10.1, F10.2 |
 | F11.4 | Drop (G), pick-up and one weapon per slot  | Must   | P11d weapon drop and slots    | F11.3               |
 | F11.5 | HK USP tracer from the barrel, shorter     | Must   | P11e HK USP tracer            | F11.3, F11.4        |
+| F11.6 | Round in the chamber (reload to 12 + 1)    | Must   | P11f chambered round          | F11.3, F11.4        |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
-builds on the merged P11d), strictly in sequence. P11b depends on P11a only for merge order
+builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
+strictly in sequence. P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
 
@@ -465,6 +467,12 @@ recovers like the CS 1.6 USP, so that pistol fights feel like Counter-Strike.
 - The silenced USP, per-weapon movement speed, buy menus, money.
 - Redistributable assets: not needed, personal home use (OQ-P5).
 
+**Change note (2026-11-28, F11.6 / P11f).** CS 1.6 parity now has one deliberate deviation, by the human's
+request: CS 1.6 has no chambered round, so a CS USP always reloads to 12. In Tactical Force a reload with
+at least one round loaded gives 13 (12 + 1), and a reload from empty gives 12 (F11.6). The reload rule above
+("only when the magazine is not full") now follows F11.6: with 12 loaded the USP can still reload to 13;
+with 13 it cannot. A fresh USP still starts with 12. Everything else in F11.3 stays CS 1.6.
+
 ---
 
 ### F11.4 — Drop (G), pick-up and one weapon per slot (P11d)
@@ -582,9 +590,71 @@ travelling to where the bullet hits, so that the shot looks like it came from my
 
 ---
 
+### F11.6 — Round in the chamber: reload to magazine + 1 (P11f)
+
+Requested by the human on 2026-11-28 (the message was cut off at the end): "in CBasePlayerWeapon, there
+must be a protected readonly property to specify that the weapon could have one bullet in chamber or not.
+If the value is true, when weapon has bullet in clip and it is reloaded, the number of bullet will add 1
+more because of 1 bullet in chamber. For HK USP, it has". Design and defaults approved by the human on
+2026-11-28 ("approve"), OQ-F1 to OQ-F4.
+
+Terms:
+- **Magazine size:** the weapon's normal clip size (HK USP: 12).
+- **Chamber flag:** a fixed, per-weapon yes/no value that says whether the weapon can keep one round in
+  the chamber. Each weapon sets it; it cannot change while playing. Weapons that do not set it have no
+  chamber.
+- **Tactical reload:** a reload with at least 1 round loaded. **Empty reload:** a reload with 0 loaded.
+
+**User story.** As a player, when I reload my HK USP before it is empty, I keep the round already in the
+chamber, so I hold 12 + 1 = 13 rounds, as with the real pistol. Reloading from empty gives 12.
+
+**Acceptance criteria**
+- Given the HK USP, then it has the chamber flag (OQ-F1). Given a weapon that does not set the flag, then
+  it has no chamber.
+- Given a chamber weapon with at least 1 round loaded and enough reserve, when it is reloaded, then it
+  holds the magazine size + 1 (USP: 13).
+- Given a chamber weapon with 0 loaded, when it is reloaded (by the key or automatically when the
+  magazine runs dry), then it holds the magazine size (USP: 12).
+- Given a USP with 12 loaded and reserve ammo, when I press reload, then it reloads to 13. Given 13
+  loaded, or no reserve, when I press reload, then nothing happens: no animation and no sound.
+- Given a reload, then the reserve goes down by exactly the number of rounds added. USP examples
+  (loaded + reserve before → after): 5 + 30 → 13 + 22; 12 + 30 → 13 + 29; 0 + 30 → 12 + 18;
+  5 + 3 → 8 + 0; any count + 0 → no reload.
+- Given a weapon without the chamber flag, then a reload fills to the magazine size and never beyond, as
+  today.
+- Given 13 loaded, then the HUD shows 13 and the right reserve, with no clipping or error. The reserve
+  updates when the reload completes, as today.
+- Given multiplayer with client prediction on, then the client and the server agree on the loaded and
+  reserve counts after every reload, with no visible correction. Prediction off gives the same result.
+- Given a USP with 13 loaded, when it is dropped (F11.4) and picked up, then it still has 13.
+- Given a fresh USP (spawn loadout, `give`, impulse 101, map placement), then it has 12 loaded plus the
+  loadout reserve (OQ-F2). The first reload tops it up to 13.
+- Given a USP with 13 loaded, when I fire, then it fires 13 shots, one per trigger press; the 13th plays
+  the last-round animation and the next press dry-clicks once. Firing and dry fire are otherwise
+  unchanged.
+- Given any successful reload, including 12 → 13, then the spread resets to resting (F10.1), as today.
+- Given a tactical or an empty reload, then both use the same reload animation and the same 2.7 s
+  (OQ-F3).
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- A reload interrupted by switching weapons, dropping or dying adds nothing and leaves the reserve
+  unchanged.
+- Single-player save and load with 13 loaded: the USP still has 13 after loading.
+- Reserve shorter than the gap: the weapon takes what is left (5 + 3 → 8), never more.
+- The 100-round reserve limit and the .45 ACP pickup are unchanged (F11.3).
+
+**Out of scope / assumptions**
+- Separate tactical and empty reload animations or timings (OQ-F3).
+- Magazine-based ammo (keeping partly used magazines); a chamber-check or inspect key.
+- No existing test changes (OQ-F4).
+
+---
+
 ### Open questions (P11)
 
-None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) the same day. Anything new goes back to the human
+None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) and OQ-F1 to
+OQ-F4 (P11f) the same day. Anything new goes back to the human
 through the product owner.
 
 ### Change log (P11)
@@ -600,3 +670,8 @@ through the product owner.
   in `p11e-hkusp-tracer/`. The human approved the design and the defaults OQ-E1 to OQ-E4 ("approve").
   F11.5 adds two items the draft does not state: the point-blank no-tracer rule and the developer
   readout (both from the design's tests).
+- 2026-11-28: F11.6 (P11f, round in the chamber) added from the human's request and the architect's draft
+  in `p11f-chambered-round/`. The human approved the design and the defaults OQ-F1 to OQ-F4 ("approve").
+  F11.3 gained a change note: CS 1.6 parity now deviates, because a tactical reload gives 12 + 1. F11.6
+  adds two edge cases the draft does not state: an interrupted reload, and save/load with 13 loaded
+  (both from the design).

@@ -87,7 +87,8 @@ convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
 ## HK USP and the .45 ACP ammo (P11c)
 
 The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 24 in reserve, in single-player and
-multiplayer. It behaves like the Counter-Strike 1.6 unsilenced USP: strictly semi-automatic (one shot per press, at
+multiplayer (a fresh weapon holds 12; a reload with a round still loaded gives 12 + 1 = 13 because of the chambered round, a
+deliberate Tactical Force deviation from CS 1.6; a reload from empty gives 12). It behaves like the Counter-Strike 1.6 unsilenced USP: strictly semi-automatic (one shot per press, at
 most one every 0.15 s), 12-round magazine, reload 2.7 s, damage 34 falling off 0.79x per 500 units (head x4, stomach
 x1.25, legs x0.75 on players), a 2 degree view kick per shot, no secondary fire. Ammo is the data-driven `.45 ACP`
 type (max 100, `ammo_45acp` pickup gives 12 and stays on the ground when you are full). Details and the code layout:
