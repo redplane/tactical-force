@@ -1,7 +1,11 @@
-# P11o — AWP sniper rifle, one-level scope with a CS overlay and a movement blur: architecture design
+# P11o — AWP sniper rifle, one-level scope with a CS overlay and a movement blur: architecture design (as built, revision 6)
 
-- **Task:** P11o (`plans/2026-11-30_2026-12-04/p11o-awp/`). **There is no `description.txt` yet.** The architect does
-  not write it. The product-owner (or the human) creates it from the draft in §12.
+- **Task:** P11o (`plans/2026-11-30_2026-12-04/p11o-awp/`). `description.txt` is the product-owner's (§12 was its draft).
+- **As built (revision 6, 2026-11-29):** merged as fork PR #23 (`3df571b`, tag `tf-base-23`) and hl PR #33 (`6e2f61e`).
+  This revision records the human's scope changes made during implementation (2026-11-29; `implementation-plan.md` §8
+  and §8b, `evidence/README.md`): the reticle sprite `scope_awp.spr`, no code-drawn cross lines, both crosshairs hidden
+  while scoped, the blur on the scope overlay only (world and HUD sharp), and an opacity floor of 0.25. Superseded design
+  parts are marked in place; the merged code is the reference.
 - **Feature ID:** proposed F11.15 (P11n uses F11.14).
 - **Depends on:** P11n (the test map `fy_dust_c11`, `hl` only), and as merged: P10a/P10b (accuracy model, crosshair),
   P11c/P11d/P11f/P11h (weapon pattern, ammo table, slot rule, chamber and shell flags), P11i/P11m (latest weapon
@@ -12,12 +16,14 @@
   W9..W14 at their defaults (including the four self-test changes of §10.1); OQ-W5, W8, W15 and W17 changed by the human;
   OQ-W16 and W18 at their defaults. The hidden view model while zoomed is an explicit human requirement (§4.7, E19).
   Revision 5 applies the human's speed model (2026-11-29): the AWP declares a speed penalty (40, zoomed 100) on
-  P11p's base speed 250 instead of an absolute speed (§4.3.4). Implement after P11n and P11p.
+  P11p's base speed 250 instead of an absolute speed (§4.3.4). Revision 6 (as built): the human's scope changes above
+  and a fifth approved existing-test change (§10.1).
 - **Requirement (the human, relayed by the coordinator, 2026-11-29):**
   - new weapon `weapon_awp`; assets from `C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation`
     (untrusted: inspected, nothing executed);
   - secondary attack = scope/zoom like CS's AWP, **one zoom level only** (toggle in/out);
-  - the scope overlay looks like CS's sniper scope (black surround, crosshair lines);
+  - the scope overlay looks like CS's sniper scope (black surround, crosshair lines); **changed 2026-11-29:** the
+    crosshair lines are the reticle sprite `scope_awp.spr`, not code-drawn lines;
   - **difference from CS:** while the player is moving (not standing still and not crouching) the scope view is a bit
     blurred; standing still or crouched = sharp;
   - primary weapon, **HUD slot 1** (key `1`);
@@ -33,9 +39,9 @@
 ## 1. Goal
 
 Add `weapon_awp`: a bolt-action sniper rifle in the Primary slot with CS 1.6 AWP handling, a new `.338 Lapua Magnum`
-ammo type, a single-level scope drawn as a CS-style overlay, a mandatory gaussian blur of the scoped view while the
-player moves (no player setting can disable it), and CS's move-speed penalty (210, 150 zoomed) through a new per-weapon
-max-speed rule. All of it is game code in the fork (PrimeXT's client renderer included); the engine is not touched.
+ammo type, a single-level scope drawn as a CS-style overlay with a sprite reticle, a mandatory blur of the scope overlay
+(circle and reticle only; the world and the HUD stay sharp) while the player moves (no player setting can disable it), and CS's move-speed penalty (210, 150 zoomed) through a new per-weapon
+max-speed rule. All of it is game code in the fork; the engine is not touched.
 
 ## 2. Asset findings (inspected read-only on 2026-11-29)
 
@@ -109,8 +115,12 @@ max-speed rule. All of it is game code in the fork (PrimeXT's client renderer in
 
 - CS has no dedicated `.338` box model (CS ammo uses generic boxes). The HL rifle magazine `w_9mmARclip` is the closest;
   `D:\Games\valve` no longer has it (P11l quarantine), so it is read from the CS install's `valve` folder.
-- The CS scope textures `cstrike\sprites\scope_arc*.tga` exist (256×256, 32-bit) but are **not needed**: the overlay is
-  generated in code (§4.7, OQ-W9).
+- The CS scope textures `cstrike\sprites\scope_arc*.tga` exist (256×256, 32-bit) but are **not needed**: the circle and
+  surround are generated in code (§4.7, OQ-W9).
+- **Added 2026-11-29 (human change):** the reticle `scope_awp.spr` from the third-party pack
+  `high_resolution_scopes_f1905\High resolution scopes\1main\sprites` (556×556, one frame, `SPR_ALPHTEST`, 309 966 bytes,
+  SHA-256 `065577cb795fbe55eb6b04f7ef4158b90cfbcc53eb2e1be57692d0228b46bbea`). Reticle only; the pack's other files
+  (backups, alternative sets, `weapon_*.txt`) are not used. Dev install only, never committed.
 
 ## 3. Reference values (CS 1.6 AWP, [RGD] `wpn_awp.cpp`, `weapons.h:807-811`, `weapontype.h`)
 
@@ -345,97 +355,68 @@ template<> struct CBaseWeaponContext::AssignedWeaponID<CAWPWeaponContext> { stat
   behind. It skips an entity that no longer exists or is dead. It is called from the client's existing per-frame
   entity hook (the developer names it; `HUD_CreateEntities` or the frame where tempents are updated).
 
-### 4.6 The movement blur — mandatory, independent of every player setting (revision 2; human 2026-11-29, OQ-W8)
+### 4.6 The movement blur — the scope overlay only (as built, revision 6; human changes 2026-11-29)
 
-**The human's answer:** the blur is required and must not be possible to turn off; it must work with
-`gl_posteffects 0` or any other player setting; fork code only. **It is possible without an engine change**, because
-the blur runs entirely in PrimeXT's client renderer, which is fork code. Findings:
+**Human changes during implementation (2026-11-29, relayed by the coordinator; `implementation-plan.md` §8 and §8b):**
+"Blur only the scope sprite and the scope circle, not the field of view; the world and the rest of the HUD stay
+sharp", and "while blurred, the overlay never falls below 0.25 opacity ... never see-through". These **supersede** the
+revision 2 design of this section (the ungated full-screen `RenderScopeBlur` pass, `TF_ScopeBlurShaderReady`, the
+`BlurFactors`/`ChooseBlurPath` helpers and the frosted-veil fallback), which were built and then removed.
 
-- **Why revision 1 could be switched off:** `RenderBlur()` (`client/render/gl_postprocess.cpp:656-676`) calls
-  `CBasePostEffects::Begin()`, and `Begin()` returns false when `gl_posteffects` is 0 (`gl_postprocess.cpp:440-452`;
-  the cvar is registered `FCVAR_ARCHIVE` at line 463). That is the only player-setting gate on this path.
-- **What does not depend on the cvar:** the blur shaders are compiled unconditionally (`InitPostEffects` →
-  `InitializeShaders`, lines 36-42 and 461-471); the screen-copy texture `tr.screen_color` and its framebuffer are
-  created unconditionally (`InitializeTextures` → `InitScreencopyFramebuffer`, line 81); `RequestScreenColor()` handles
-  both `gl_hdr` 0 and 1 (lines 113-127); `V_RenderPostEffect()` only needs a valid program (line 540). `r_postfx_enable`
-  only affects the colour-grading pass, and `gl_dof`, `gl_sunshafts`, `r_bloom` are separate passes.
+- **What blurs:** only the scope overlay itself, i.e. the circle mask (its soft inner edge) and the reticle sprite
+  (§4.7). The 3D world seen through the scope, the view model and the rest of the HUD are never blurred.
+- **How (2D, no shader, any renderer):** `CHudSniperScope` bakes, once per `VidInit`, `scope_math::kBlurLevels` = **6**
+  pre-blurred copies of the circle mask and of the reticle (level 0 sharp … level 5 full blur; a gaussian of
+  `kReferenceSigmaPx` 5 px at 1080 lines for the table value `blurTapPx` 1.5 → `SigmaFraction`), with
+  `scope_math::BlurAlpha` (a separable gaussian on 8-bit masks). Each frame `DrawOverlay` draws the copy for the current
+  amount (`BlurLevel( amount )`, rounded) with TriAPI, from `CHud::Redraw` **before** the `hud_draw` check. No offset
+  copies, one draw per picture.
+- **Mandatory:** it reads no display cvar and needs no shader or post-effect, so `gl_posteffects`, `r_postfx_enable`,
+  `gl_hdr`, `hud_draw`, `crosshair` and `cl_lw` cannot switch it off (OQ-W8 stays satisfied, now trivially).
+- **Opacity floor (human, 2026-11-29):** `scope_math::kMinOpacity` = **0.25** (`kMinOpacityByte` 64). Every baked level
+  goes through `BlendBlurredAlpha( sharp, blurred, t )`: a pixel that is drawn when sharp never falls below
+  `min( sharp, 64 )` at any level (a clear pixel stays clear), so the thin reticle lines never vanish at full blur. The
+  black surround stays fully opaque at every level: `BlurredMaskAlpha` widens the soft circle edge **inward only**
+  (`BlurFeather( sigmaFraction )`), so the world outside the circle is never visible.
+  - *Found during implementation:* the "sometimes transparent" effect was the gaussian of 1–2 px reticle lines peaking
+    at 0.1–0.3 at full blur, plus the circle edge thinning the surround; both are fixed by the floor and the
+    inward-only edge. Reversing direction (A-D strafing) passes through speed 0 for one or two frames and dips the amount
+    by about 0.1 (level 5 → 4 → 5); harmless with the floor, so **no hysteresis** was added (it would delay the required
+    0.15 s sharp fade).
+- **Unchanged from revision 2:** the trigger (`tf_scope::IsSteady`: in the air or on a ladder, or upright above 10 u/s;
+  crouched always sharp), the state machine `scope_math::StepBlurAmount` with `tf_scope::kBlurFadeTime` 0.15 s, the
+  movement sample from `GetLocalAccuracySample` (sharp if none), the strength (OQ-W7), and the dev-only cvar
+  `tf_dev_scope_blur` (default −1, otherwise px per tap clamped to [0.25, 6]).
+- **Logs (`developer 2`):** `TFSCOPE baked ... min_alpha_surround=1.000 min_alpha_reticle=0.251 floor=0.25` at bake time;
+  `TFSCOPE overlay level=<n> amount=<a> floor=0.25` on every level change; `TFSCOPE blur steady=<0|1> amount=<a>` on
+  trigger changes.
 
-**Design:**
-- `gl_postprocess.cpp` gets its own scope pass that **does not call `Begin()` / `RenderBlur()`**:
-  ```cpp
-  // TF P11o: mandatory scope movement blur. Deliberately NOT gated by gl_posteffects (CBasePostEffects::Begin) or by any
-  // other cvar: only the normal pass (no cubemap / subview pass) and a valid shader are required.
-  void RenderScopeBlur( void );
-  bool TF_ScopeBlurShaderReady( void );	// post.blurShader[0] > 0 && post.blurShader[1] > 0 && tr.screen_color is valid
-  ```
-  `RenderScopeBlur` returns unless `RP_NORMALPASS()` and `TF_GetScopeBlur( bx, by )`; then `GL_Setup2D()`, sets
-  `post.blurFactor`, runs `RequestScreenColor()` + `V_RenderPostEffect( blurShader[0] )` and again for `blurShader[1]`,
-  then `post.End()`. It is declared in `gl_local.h` and called in `gl_backend.cpp` right after `RenderNerveGasBlur()`,
-  before the HDR bloom/tonemap, so it works in the HDR and the LDR pipeline. The post-effects run after the world and
-  the view model and **before** the HUD (`gl_backend.cpp:481-498`), so the scope overlay stays sharp.
-- **The blur's own condition never reads a display setting:** `TF_GetScopeBlur` depends only on the scope state
-  (§4.7: alive, zoomed with a scoped weapon) and the movement sample. It does not read `hud_draw`, `crosshair`,
-  `gl_posteffects`, `r_postfx_enable`, `gl_hdr`, `cl_lw` (both prediction paths give a sample) or any `tf_` cvar.
-- **Fallback (only if the shader cannot run):** if `TF_ScopeBlurShaderReady()` is false (a missing or broken
-  `glsl/postfx/gaussblur_*.glsl`), or the PrimeXT renderer did not initialise (`g_fRenderInitialized` false: hardware
-  without the GL features, or the engine forced to another renderer such as `-ref soft`), the scope overlay draws a
-  **frosted veil** over the scoped view instead: a translucent grey quad inside the scope circle, its alpha scaled by the
-  same blur amount (`kVeilAlpha` 0.45 at full amount). It is not a real blur, but the penalty is still applied and it
-  cannot be turned off. A `developer 1` warning `TFSCOPE blur fallback=veil reason=<shader|renderer>` is printed once per
-  map. OQ-W16.
-- **State machine (pure, `client/scope_math.{h,cpp}`):**
-  ```cpp
-  namespace scope_math
-  {
-  // amount in [0,1]: 0 = sharp, 1 = full blur. Not zoomed -> 0 at once. Otherwise moves towards target (1 when not steady,
-  // 0 when steady) at 1 / fadeTime per second; dt <= 0 or non-finite leaves it unchanged.
-  float StepBlurAmount( float amount, bool zoomed, bool steady, float dt, float fadeTime );
-  // pixels per tap at this screen size = amount * tapPx1080 * screenH / 1080; output in shader units (the shader's
-  // tap is 0.01953 of the screen), so the blur is round (the same in pixels on x and y) at any aspect ratio
-  void BlurFactors( float amount, float tapPx1080, int screenW, int screenH, float &blurX, float &blurY );
-  enum class BlurPath { None, Shader, Veil };
-  // amount <= 0 -> None; shaderReady -> Shader; otherwise Veil (never None while amount > 0)
-  BlurPath ChooseBlurPath( float amount, bool shaderReady );
-  float VeilAlpha( float amount );	// clamp( amount, 0, 1 ) * kVeilAlpha
-  }
-  ```
-- **Inputs:** `zoomed` = the scope state of §4.7 (not whether the overlay was drawn); `steady` =
-  `tf_scope::IsSteady( sample.movement )` from `GetLocalAccuracySample` (predicted with `cl_lw 1`, the message fallback
-  with `cl_lw 0`). If no valid sample exists, `steady` is true (no blur). Updated once per frame in
-  `CHudSniperScope::Think()` (`CHud::Think` runs from `UpdateClientData` for every active element, whatever
-  `hud_draw` says, before the frame is rendered), so the render reads this frame's value.
-- **Strength:** `blurTapPx` 1.5 at 1080 lines: a gaussian of about 5 px sigma, visibly soft, the scene stays
-  readable (OQ-W7, approved).
-- **Dev tuning:** `TF_DEV_TESTS` builds only: client cvar `tf_dev_scope_blur` (default −1 = use the table value;
-  otherwise px per tap clamped to **[0.25, 6]**, so even a dev build cannot reach 0). Release builds register no cvar.
+### 4.7 The scope overlay: `client/hud_sniper_scope.{h,cpp}` (new HUD element; as built, revision 6)
 
-### 4.7 The scope overlay: `client/hud_sniper_scope.{h,cpp}` (new HUD element)
-
-- `class CHudSniperScope : public CHudBase` with `Init`, `VidInit`, `Think`, `Draw`; registered in `hud.cpp` with the
-  other TF elements, drawn after the world and before the crosshair/ammo HUD.
+- `class CHudSniperScope : public CHudBase` with `Init`, `VidInit` (the bakes), `Think` (scope state, blur amount) and
+  `DrawOverlay`; registered in `hud.cpp`.
 - **Scope state ("active"):** the local player is alive, not observing, not in intermission; `gHUD.m_zoomMode` is set;
   and the HUD's current weapon has a `tf_scope` row. It is computed in `Think()` and never reads a display cvar.
-  Exported for the renderer:
+  Exported:
   ```cpp
-  bool TF_ScopeOverlayActive( void );		// the scope state above
-  bool TF_ScopeHidesViewModel( void );		// active && ScopeDef::hideViewModelZoomed
-  bool TF_GetScopeBlur( float &blurX, float &blurY );	// false = no shader blur this frame (amount 0, or the Veil path)
+  bool TF_ScopeOverlayActive( void );	// the scope state above
+  bool TF_ScopeHidesViewModel( void );	// active && ScopeDef::hideViewModelZoomed
   ```
-- **Always drawn, not affected by `hud_draw`** (human, 2026-11-29, OQ-W17): `CHud::Redraw` draws the HUD elements only inside
-  `if( m_pCvarDraw->value )` (`client/hud_redraw.cpp:87`). The scope overlay (and the fallback veil) is drawn from
-  `CHud::Redraw` **before** that check, so hiding the HUD cannot give a clear, unmasked or unblurred scoped view. The rest
-  of the HUD still obeys `hud_draw`.
-- **Fallback veil (§4.6):** drawn with untextured engine TriAPI quads (`kRenderTransColor`), which work with any
-  renderer; if the mask texture could not be created either, the circle mask is replaced by the square plus the bars.
-- **Look (the [CSC] `sniperscope.cpp` layout, drawn procedurally — no scope files, OQ-W9):**
-  - a centred square of side = screen height; inside it, black outside a circle of radius height/2. The mask is an
-    RGBA texture built once in `VidInit` with a feathered edge (the `hud_minimap.cpp` anti-aliased mask technique,
-    `MASK_FILL`/feather), drawn black with TriAPI;
-  - two black bars fill the screen left and right of the square;
-  - a black horizontal line across the square at the centre and a black vertical line over the full height; thickness
-    `max( 1, round( screenH / 1080 ) )` px (CS: 1 px).
-  - Pure geometry in `scope_math`: `struct Layout { float left, right, cx, cy, radius, line; }; Layout ComputeLayout(
-    int w, int h );` and `float MaskAlpha( float x, float y, float featherUnits );` (unit space; 255 outside, 0 inside).
+- **Always drawn, not affected by `hud_draw`** (human, 2026-11-29, OQ-W17): `CHud::Redraw` draws the other HUD elements
+  only inside `if( m_pCvarDraw->value )` (`client/hud_redraw.cpp:87`); the scope overlay is drawn **before** that check.
+  The rest of the HUD still obeys `hud_draw` (OQ-W18 (a)).
+- **Look (human changes 2026-11-29, superseding "drawn procedurally — no scope files" and the code-drawn lines):**
+  - **circle and surround drawn in code**, in the [CSC] `sniperscope.cpp` layout: a centred square of side = screen
+    height, black outside a circle of radius height/2 (feathered mask texture), black bars left and right of the square;
+  - **no code-drawn cross lines**;
+  - **the reticle is a sprite:** `sprites/weapons/awp/scope_awp.spr` from the third-party "High resolution scopes" pack
+    (556×556, one frame, `SPR_ALPHTEST`: index 255 transparent; reticle only — a cross, thick at the edges, thin in
+    the middle, with a few "worn" specks). It is decoded to an alpha mask with `scope_math::DecodeSpriteAlpha`, drawn
+    tinted black as a centred square of `CrosshairSize( screenH )` = the screen height. Without the file the circle and
+    surround are still drawn (no reticle), no `Host_Error`.
+  - Pure helpers in `scope_math`: `struct Layout { float left, right, cx, cy, radius; }; Layout ComputeLayout( int w,
+    int h );`, `MaskAlpha`, `BlurredMaskAlpha`, `BlurFeather`, `BlurAlpha`, `BlurLevel`, `SigmaFraction`,
+    `BlendBlurredAlpha`, `CrosshairSize`, `DecodeSpriteAlpha`, `StepBlurAmount`.
 - **View model hidden while zoomed — explicit human requirement (2026-11-29):** `CStudioModelRenderer::DrawViewModel`
   (`client/render/gl_studio_draw.cpp:2639`) returns early when `TF_ScopeHidesViewModel()`. Because this follows the same
   scope state as the overlay (`gHUD.m_zoomMode`, i.e. the FOV actually shown), the view model is never visible inside
@@ -448,13 +429,17 @@ the blur runs entirely in PrimeXT's client renderer, which is fork code. Finding
   - death → not drawn (already: `CL_IsDead()`, line 2647), and the FOV is reset, so after respawn it is visible.
   The view model's own muzzle flash (event 5001) is therefore not seen while zoomed; the scoped shot drops the zoom in
   the same command, so in SP the flash and bolt animation are visible, and in MP they appear after one round trip (R3).
-- **Crosshair (P10b):** `crosshair_math::VisState` gets a trailing `bool hipHidden`; `ComputeVisibility` returns
-  `Hidden` when `!zoomed && hipHidden` (after the existing checks). `hud_crosshair.cpp` sets it from
-  `tf_scope::GetScope( weapon->iId )->hideHipCrosshair`. Zoomed is already `Hidden` because `weapon_awp.txt` has no
-  `zoom` row (`ComputeVisibility`: zoomed without a zoom sprite → Hidden). The existing `VisState` initialisers have
-  nine values, so the new trailing field is false there and the existing checks keep their meaning.
+  Log: `TFSCOPE viewmodel hidden=<0|1>`.
+- **Crosshair (P10b; human change 2026-11-29):** `crosshair_math::VisState` gets two trailing fields:
+  - `bool hipHidden`: `Hidden` when not zoomed and the weapon's `ScopeDef::hideHipCrosshair` (no crosshair unscoped,
+    CS 1.6 snipers);
+  - `bool scopeActive`: while the scope overlay is shown, **both the stock and the dynamic crosshair are forced
+    hidden** (the reticle sprite is the scope's crosshair), whatever the weapon's `zoom` sprite rows say
+    (`crosshair_math.cpp:126`).
+  The existing `VisState` initialisers have nine values, so both new fields are false there and the existing checks keep
+  their meaning.
 - **Logs (`developer 2`):** `TFSCOPE zoom=<0|1> fov=<n>` on every toggle (server and predicted client),
-  `TFSCOPE resume fov=40` on re-zoom, `TFSCOPE blur steady=<0|1> amount=<a>` only when `steady` or the target changes.
+  `TFSCOPE resume fov=40` on re-zoom, plus the blur/overlay lines of §4.6.
 
 ### 4.8 Committed content (`hl`)
 
@@ -468,8 +453,8 @@ the blur runs entirely in PrimeXT's client renderer, which is fork code. Finding
 ## 5. Dev assets: `scripts\import-dev-assets.bat` (extended after P11n)
 
 New env var `TF_AWP_ADDON_DIR` (§7) and a variable `CSV=%CS_ROOT%\valve\models` (named so the P11k scanner, which
-reads only `%HL_ROOT%`/`%HLV%`/`%AMMO%` rows, ignores it: these files are not in `D:\Games\valve`). 17 rows; the total
-goes from 36 (after P11n) to **53**.
+reads only `%HL_ROOT%`/`%HLV%`/`%AMMO%` rows, ignores it: these files are not in `D:\Games\valve`). As built: 18 rows
+(the 17 below plus row 54, the reticle, human change 2026-11-29); the total goes from 36 (after P11n) to **54**.
 
 | Source | Destination under `dist\x64\tactical-force\` | SHA-256 |
 |---|---|---|
@@ -490,6 +475,7 @@ goes from 36 (after P11n) to **53**.
 | `%CS%\models\rshell_big.mdl` | `models\ammo\338mag\shell_338mag.mdl` | §2.3 |
 | `%CSV%\w_9mmarclip.mdl` | `models\ammo\338mag\w_338mag.mdl` | §2.3 |
 | `%CSV%\w_9mmarclipt.mdl` | `models\ammo\338mag\w_338magT.mdl` (renamed with its model) | §2.3 |
+| `%TF_SCOPE_ADDON_DIR%\scope_awp.spr` (row 54; added 2026-11-29) | `sprites\weapons\awp\scope_awp.spr` | `065577cb795fbe55eb6b04f7ef4158b90cfbcc53eb2e1be57692d0228b46bbea` |
 
 The developer writes the **full** 64-digit hashes from §2.1/§2.3 into the script (shortened here for width only).
 `scripts\run.bat`: the dev-asset warning also checks `models\weapons\awp\v_awp.mdl`.
@@ -505,6 +491,7 @@ The developer writes the **full** 64-digit hashes from §2.1/§2.3 into the scri
 | Name | Purpose | Required | Default | Example | Bound / validated |
 |---|---|---|---|---|---|
 | `TF_AWP_ADDON_DIR` (new) | the AWP download folder (holds `models\`, `sound\`) | optional | `%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation` | `D:\assets\awp` | missing file → row skipped, exit 7; per-file SHA-256 |
+| `TF_SCOPE_ADDON_DIR` (new, added 2026-11-29) | the "High resolution scopes" pack's `1main\sprites` folder (holds `scope_awp.spr`) | optional | `%USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites` | `D:\assets\scopes\1main\sprites` | missing file → row skipped, exit 7; SHA-256 |
 | `CS_ROOT` (existing) | `cstrike\...` and now also `valve\models\` of the CS install | optional | unchanged | — | unchanged |
 
 No secrets. Game-side configuration: only the dev-only `tf_dev_scope_blur` cvar (§4.6); release builds add no cvar.
@@ -512,7 +499,7 @@ No secrets. Game-side configuration: only the dev-only `tf_dev_scope_blur` cvar 
 ## 8. Contract summary
 
 - §4.2 `tf_scope`, §4.3 `CAWPWeaponContext`, `ItemPostFrameBegin` and the `GetSpeedPenalty` override (the hook is P11p's), §4.5
-  `tf_delayed_shells`, §4.6/§4.7 `scope_math`, `RenderScopeBlur`, `TF_ScopeBlurShaderReady` and the three `TF_Scope*`
+  `tf_delayed_shells`, §4.6/§4.7 `scope_math` and the two `TF_Scope*`
   functions, the rows in §4.4.
 - `weapon_awp` and `ammo_338mag` are exported and not on the P11a filter list. `EjectsShells() == true`,
   `CanChamberRound() == false` for the AWP.
@@ -521,8 +508,12 @@ No secrets. Game-side configuration: only the dev-only `tf_dev_scope_blur` cvar 
   - with the AWP active, the player's max speed is 250 − 40 = 210, or 250 − 100 = 150 while zoomed (P11p's rule, on
     the server and in prediction, never below 120);
   - while the zoomed FOV is shown, the `v_` model is not drawn, and outside the zoom it is (human requirement);
-  - while scoped, not steady and the blur amount > 0, **a blur is always applied** — the shader blur, or the veil when
-    the shader cannot run; no cvar or player setting changes this;
+  - while scoped, not steady and the blur amount > 0, **the scope overlay (circle and reticle) is drawn blurred**; the
+    world, the view model and the rest of the HUD are never blurred; no cvar or player setting changes this (as built,
+    human change 2026-11-29);
+  - a pixel of the overlay that is drawn when sharp never falls below 0.25 opacity at any blur level, and the surround
+    outside the circle stays fully opaque;
+  - while the scope overlay is shown, neither the stock nor the dynamic crosshair is drawn;
   - the overlay, the view-model hiding and the blur are local-client only and never affect the server.
 
 ## 9. Files to create / change
@@ -540,20 +531,20 @@ Fork (`tf/p11o-awp` from `tf-base-22`, after P11p):
 | `client/weapon_predicting_context.cpp` | `WEAPON_AWP` case; `iuser3` |
 | `client/events/awp_fire_event.*`, `awp_zoom_event.*`, `game_event_manager.{h,cpp}` | new events |
 | `client/tf_delayed_shells.{h,cpp}` | new, plus the per-frame call |
-| `client/hud_sniper_scope.{h,cpp}`, `client/scope_math.{h,cpp}`, `client/hud.{h,cpp}`, `client/hud_redraw.cpp` | new element, registered; the overlay drawn before the `hud_draw` check |
-| `client/crosshair_math.{h,cpp}`, `client/hud_crosshair.cpp` | `hipHidden` |
-| `client/render/gl_postprocess.cpp`, `gl_local.h`, `gl_backend.cpp`, `gl_studio_draw.cpp` | the ungated `RenderScopeBlur`, `TF_ScopeBlurShaderReady`; view-model gate |
+| `client/hud_sniper_scope.{h,cpp}`, `client/scope_math.{h,cpp}`, `client/hud.{h,cpp}`, `client/hud_redraw.cpp` | new element, registered; the overlay (circle, surround, sprite reticle, pre-blurred levels) drawn before the `hud_draw` check |
+| `client/crosshair_math.{h,cpp}`, `client/hud_crosshair.cpp` | `hipHidden`, `scopeActive` |
+| `client/render/gl_studio_draw.cpp` | view-model gate only. (Revision 2's `gl_postprocess.cpp` / `gl_local.h` / `gl_backend.cpp` scope blur and an intermediate `gl_scope_overlay.cpp` + `glsl/common/scope_overlay_*.glsl` pass were built and removed by the human change of 2026-11-29; no renderer file outside the view-model gate changes) |
 | `client/scope_selftest.cpp` (new), `client/tf_weapons_selftest.cpp`, `client/tf_accuracy_selftest.cpp`, `client/crosshair_selftest.cpp` | §10 |
 | `client/CMakeLists.txt`, `server/CMakeLists.txt` | the new files (if the lists are explicit) |
-| `TACTICAL_FORCE.md` | the AWP, `338mag`, the scope, the mandatory blur and its fallback, the AWP speeds, the hidden view model, the deviations (penetration, 2.9 s reload, blended tiers, dry fire keeps the zoom) |
+| `TACTICAL_FORCE.md` | the AWP, `338mag`, the scope, the scope-only mandatory blur and its opacity floor, the reticle sprite, the AWP speeds, the hidden view model, the deviations (penetration, 2.9 s reload, blended tiers, dry fire keeps the zoom) |
 
 `hl` (`features/p11o-awp`): `scripts/import-dev-assets.bat`, `scripts/run.bat`,
 `content/tactical-force/sprites/weapon_awp.txt`, `content/tactical-force/events/{awp,awpzoom}.sc`, `README.md` (the weapon,
-its ammo, the env var), the gitlink bump to `tf-base-23`, `evidence/`.
+its ammo, the env vars `TF_AWP_ADDON_DIR` and `TF_SCOPE_ADDON_DIR`), the gitlink bump to `tf-base-23`, `evidence/`.
 
 ## 10. Tests to define
 
-### 10.1 Existing tests that must change — **confirmed by the human, 2026-11-29 (OQ-W14)**
+### 10.1 Existing tests that must change — **confirmed by the human, 2026-11-29 (OQ-W14, plus a fifth as built)**
 
 | File:line | Today | Change | Why |
 |---|---|---|---|
@@ -561,8 +552,9 @@ its ammo, the env var), the gitlink bump to `tf-base-23`, `evidence/`.
 | `client/tf_weapons_selftest.cpp:487-488` | `... && tf_ammo::ById( 18 ) == NULL` | `ById( 19 ) == NULL` (and the message) | same reason |
 | `client/tf_weapons_selftest.cpp:489` | `tf_ammo::Count() == 2` | `== 3` (message "three rows") | the third ammo row |
 | `client/tf_accuracy_selftest.cpp:116-120` | ids 0..31 → nullptr except 16 and 26 | also except `WEAPON_AWP` (18) | 18 now has a profile; a new positive case covers it |
+| `client/tf_weapons_selftest.cpp` `TestBoxFate` (about line 726; **fifth change, found during implementation, approved by the human 2026-11-29**) | the "every registry weapon has a world model path" loop knows only the USP and the Colt; any other code sets `models = false` | an `AWP_CODE` branch checks `TF_WEAPON_MODEL( AWP_CODE, "w" )` | the registry gains the AWP row (§4.4); without the branch the guard fails by design ("a new weapon must be added here") |
 
-These are the same "no other ID" guards that P11i widened (OQ-I6). No assertion about the USP or the Colt changes, and
+The first four are the same "no other ID" guards that P11i widened (OQ-I6); the fifth extends the registry guard the same way. No assertion about the USP or the Colt changes, and
 no `crosshair_selftest` assertion changes (the new `VisState` field is trailing and false in the existing cases).
 **The AWP speed override, the blur redesign and the always-drawn overlay change no existing assertion** (P11p's base-speed change changes none either, P11p §8.1) (no self-test reads player speed,
 `pev->maxspeed` or the post-effects path; searched `client/*selftest*.cpp`). Any other existing test that turns out to
@@ -581,8 +573,8 @@ need a change stops the work and goes back to the human.
 | filter | `Find( "weapon_awp" )`, `Find( "ammo_338mag" )` → nullptr |
 | `tf_accuracy_selftest`: AWP profile | `GetProfile( 18 )` → Fixed, "AWP"; `NextSpread` Primary: stand 0.001, duck 0.0, run (≥ 250) 0.25, air 0.85, walk 125 u/s 0.1250, scoped max 150 u/s 0.1500; Secondary: 0.081, 0.08, 0.33, 0.93, walk 0.2050, unscoped max 210 u/s 0.2900 (±1e-4); unchanged after 5 consumed shots (no burst term) |
 | `tf_scope_selftest` (new): `tf_scope` | `GetScope( 18 )` row values; `GetScope( 16 / 26 / 0 / −1 / 99 )` → nullptr; `IsZoomedFov`: 0, 90, 120, −5, NaN → false; 40, 10, 89.9 → true; `ToggleFov`: 0 → 40, 90 → 40, 40 → 0, 10 → 0 (never a second level); `AccuracyMode`: AWP zoomed → Primary, AWP not zoomed → Secondary (also with secondaryHeld), USP secondaryHeld → Secondary, USP not → Primary; `IsSteady`: still standing, still ducking, ducking at 200 u/s, standing at 10.0 → true; standing at 10.1, standing at 150 (scoped max), standing at 250, airborne still, airborne ducking → false |
-| `scope_math` | `StepBlurAmount`: not zoomed from 1 → 0; zoomed steady from 1 by 0.075 s → 0.5, by 1 s → 0 (floor); zoomed moving from 0 by 0.075 → 0.5, by 1 s → 1 (cap); dt 0, −1, NaN → unchanged; fade time 0 → jump to target; frame-rate independence (1 × 0.1 s = 10 × 0.01 s within 1e-5); `BlurFactors`: amount 0 → 0/0; 1920×1080 amount 1 tap 1.5 → `blurX * 0.01953 * 1920 == 1.5` and `blurY * 0.01953 * 1080 == 1.5` (±1e-4); 1280×720 scales to 1.0 px; w or h ≤ 0 → 0/0; `ChooseBlurPath`: amount 0 → None (either readiness); amount 0.3 + ready → Shader; amount 0.3 + not ready → **Veil** (never None while amount > 0); `VeilAlpha`: 0 → 0, 1 → 0.45, 2 → 0.45, −1 → 0; `ComputeLayout( 1920, 1080 )` → left 420, right 1500, cx 960, cy 540, radius 540, line 1; `( 3840, 2160 )` → line 2; `( 1080, 1080 )` → left 0 (no bars); `MaskAlpha`: centre 0, far corner 255, on the radius about half (feather) |
-| `crosshair_selftest` (added cases) | `hipHidden` and not zoomed → Hidden; `hipHidden` and zoomed without a zoom sprite → Hidden; `hipHidden` false → today's results |
+| `scope_math` (as built, revision 6) | `StepBlurAmount`: not zoomed from 1 → 0; zoomed steady from 1 by 0.075 s → 0.5, by 1 s → 0; zoomed moving from 0 by 0.075 → 0.5, by 1 s → 1; dt 0, −1, NaN → unchanged; fade time 0 → jump; frame-rate independence; `BlurLevel` 0 → 0, 1 → 5, NaN → 0, out of range clamped; `SigmaFraction` 1.5 → 5/1080, ≤ 0 or NaN → 0; `ComputeLayout( 1920, 1080 )` → left 420, right 1500, cx 960, cy 540, radius 540 (no `line` field); `( 1080, 1080 )` → left 0; `MaskAlpha`: centre 0, far corner 255, about half on the radius; `kMinOpacity` 0.25 / `kMinOpacityByte` 64; `BlendBlurredAlpha` sweep over sharp, blurred and t: never below `min( sharp, 64 )`, 0 stays 0; `BlurredMaskAlpha` ≥ the sharp mask (edge widens inward only) and 255 outside the circle at every level; `BlurAlpha` size checks; `CrosshairSize` = screen height, ≤ 0 → 0; `DecodeSpriteAlpha`: SPR_ALPHTEST index 255 → 0, others 255, SPR_INDEXALPHA index = alpha, bad header / truncated / too large → false |
+| `crosshair_selftest` (added cases) | `hipHidden` and not zoomed → Hidden; `hipHidden` false → today's results; `scopeActive` → Hidden whether or not a zoom sprite exists (stock and dynamic), `scopeActive` false → today's results |
 | `tf_delayed_shells` | queue 3 entries at t 0 (0.55), 0.1 (0.55), 0.2 (0.55): `TakeDue( 0.6 )` → 1 (the first), `TakeDue( 0.76 )` → 2, `TakeDue( 9 )` → 0; capacity: 17 queued → 16 kept, the oldest dropped; `Clear()` → empty; negative delay → due at once |
 
 ### 10.3 Smoke evidence (logs in `evidence/`; screenshots in `.tools\p11o\`), on `fy_dust_c11` (P11n)
@@ -590,20 +582,20 @@ need a change stops the work and goes back to the human.
 | ID | Run | Pass condition |
 |---|---|---|
 | E1 | build + `TF_DEV_TESTS`; `tf_weapons_selftest`, `tf_accuracy_selftest`, `tf_crosshair_selftest`, `tf_scope_selftest` | clean x64 build; all PASS |
-| E2 | `import-dev-assets.bat x64` twice; a changed copy of one AWP file | 53 files, exit 0; then exit 6 with that file skipped; the download unchanged (listing + hashes before/after) |
+| E2 | `import-dev-assets.bat x64` twice; a changed copy of one AWP file | 54 files (as built, with the reticle row), exit 0; then exit 6 with that file skipped; the download unchanged (listing + hashes before/after) |
 | E3 | SP `fy_dust_c11`, `sv_cheats 1`, `give awp`, `give ammo_338mag` ×3 | key **1** selects the AWP; draw animation with `draw.wav`; HUD 10 / 30 with the icon; no dynamic crosshair while not zoomed |
 | E4 | right-click, right-click, hold right-click 1 s | in (FOV 40) / out / toggles every 0.3 s; never a second level (`TFSCOPE ... fov=40` and `fov=0` only); `zoom_awp.wav` on each toggle |
-| E5 | zoomed: screenshot | CS-style overlay (round view, black bars, thin cross lines), no view model, no dynamic crosshair; sensitivity lower while zoomed |
+| E5 | zoomed: screenshot | CS-style overlay (round view, black bars) with the `scope_awp` reticle and **no code-drawn lines**; no view model; neither the stock nor the dynamic crosshair; sensitivity lower while zoomed |
 | E6 | fire zoomed, then wait | the zoom drops at the shot, the bolt animation plays with `boltback`/`boltforward`, the zoom returns after 1.45 s (`TFSCOPE resume`); the muzzle flash and the tracer start at the barrel end; one shell leaves the ejection side about 0.55 s after the shot (`developer 2` shows the delayed shell) |
-| E7 | blur: zoomed, stand still → walk → stop → crouch → crouch-walk → jump | sharp / blurred within 0.15 s / sharp within 0.15 s / sharp / sharp / blurred in the air; `TFSCOPE blur` lines match; screenshots of sharp and blurred at the same spot; overlay lines sharp in both |
+| E7 | blur: zoomed, stand still → walk → stop → crouch → crouch-walk → jump | the **scope overlay only** (circle edge and reticle): sharp / blurred within 0.15 s / sharp within 0.15 s / sharp / sharp / blurred in the air; **the world and the HUD stay sharp**; `TFSCOPE blur` and `TFSCOPE overlay level=…` lines match; the reticle never below 0.25 opacity (`TFSCOPE baked … min_alpha_reticle=0.251 floor=0.25`), the surround never see-through; a 10 s A-D strafe run logs only the expected level changes |
 | E8 | P10a spread runs, `tf_spread_log 1`: scoped stand, duck, run, air; the same unscoped | logged spreads = §10.2 cells (±0.001); unscoped = scoped + 0.08 |
 | E9 | reload at 4 and at 0 while zoomed; reload at 10 | zoom drops; 4 → 10 and 0 → 10 (never 11) with `magout`/`magin`/bolt sounds; at 10 nothing happens |
 | E10 | holster while zoomed (key 2), `drop` (G) while zoomed, die while zoomed (MP) | FOV back to default each time; no overlay; dropped/death box holds `w_awp` and all `338mag` reserve |
 | E11 | 11 trigger presses with 10 loaded | 10 shots, one per press; the 11th dry-clicks (`dryfire_awp.wav`) and keeps the zoom |
 | E12 | listen server `+maxplayers 4 +map fy_dust_c11`, second client B with the AWP, `cl_lw 1` then 0 | A hears B's shot and zoom click; A sees B's tracer and shell; predicted and server `TFSPREAD` lines match; B's overlay/blur follow B's own movement only; body hit at ~500 units = 113, head kills |
 | E13 | holding the dev primary or another AWP, walk over a `weapon_awp` | refused (P11d one per slot); after G-drop it is picked up |
-| E14 | **mandatory blur** (revision 2): zoomed and walking, repeated with each of `gl_posteffects 0`, `r_postfx_enable 0`, `gl_hdr 0` and `1` (restart where the cvar needs it), `hud_draw 0`, `crosshair 0`, `cl_lw 0` | the scoped view is blurred in every run (screenshots at the same spot); `hud_draw 0` still shows the overlay; no `Host_Error` |
-| E15 | blur fallback: rename `glsl\postfx\gaussblur_fp.glsl` away (restore afterwards), zoomed and walking | the veil appears instead of the blur; one `TFSCOPE blur fallback=veil reason=shader` line; no `Host_Error` |
+| E14 | **mandatory blur** (as built): zoomed and walking with `gl_posteffects 0`, `hud_draw 0`, `r_postfx_enable 0`, `crosshair 0`, `cl_lw 0` | the scope overlay is drawn and blurred in every run (it reads no cvar and needs no shader); `hud_draw 0` hides only the rest of the HUD; no `Host_Error` |
+| E15 | **removed** (human change 2026-11-29): there is no shader path and no veil to test |
 | E16 | **move speed** (revision 5: base 250 − penalty), `developer 2`, `cl_showpos 1` (or `TFSPEED` lines): run with the USP; deploy the AWP; zoom; unzoom; fire zoomed and wait for the resume; reload zoomed; switch to the USP; drop the USP too (no weapon); die and respawn (MP) | 250 / 210 (also during the draw) / 150 / 210 / 210 then 150 / 210 / 250 / 250 / 250 after respawn; `TFSPEED` lines match each change; with `cl_lw 1` in MP no prediction jitter on the toggles (no visible snap; `cl_showerror 1` shows no prediction errors) |
 | E17 | rename `models\weapons\awp` away; start SP and MP | no `Host_Error`; `run.bat` warns |
 | E19 | **view model hidden while zoomed** (human requirement, 2026-11-29), SP and then MP as client B (`cl_lw 1`), `developer 2`, a screenshot or short capture at each step: (a) zoom in; (b) scoped shot, then wait for the resume; (c) unzoom; (d) zoom, then reload; (e) zoom, then switch to the USP (key 2); (f) zoom, then die (MP, `kill`), then respawn | (a) no `v_` model inside the scope; (b) at the shot the zoom drops and the `v_awp` bolt animation is visible, after 1.45 s the zoom returns and the model is hidden again; (c) the model is visible; (d) visible, with the reload animation; (e) the USP's view model is drawn, never the AWP's; (f) no view model while dead, a normal one after respawn. At no step is a view model drawn while the zoomed FOV and overlay are shown, nor missing while unzoomed (except while dead) |
@@ -613,18 +605,18 @@ need a change stops the work and goes back to the human.
 
 - **R1:** the `p_`/`w_` models (CSO2) sit on a CS skeleton; on HL `player.mdl` with the `bow` set they may look off.
   Cosmetic.
-- **R2 (revision 2):** the blur no longer depends on `gl_posteffects` or any other setting. The only remaining ways to
-  lose the *shader* blur are a missing/broken shader file or a renderer that cannot run PrimeXT's pipeline; both fall
-  back to the veil (OQ-W16). A player who edits the game's own files (for example deletes the shader **and** changes the
-  client DLL) is outside what game code can prevent; this is a home mod with no anti-cheat.
+- **R2 (as built):** the blur is a 2D effect of the overlay itself, drawn with TriAPI from pre-baked textures; it depends
+  on no shader, post-effect or cvar and works on any renderer. Only the blurred overlay costs something visible: the
+  world seen through the scope stays sharp (by the human's choice), so the penalty is a blurred reticle and circle edge,
+  not a blurred view. Editing the game's own files is outside what game code can prevent (home mod, no anti-cheat).
 - **R3:** zoom latency in MP = one round trip (the FOV comes from the server's `SetFOV`, as in CS 1.6 and HL's
   crossbow). The overlay and FOV always agree because both read `gHUD.m_iFOV`. The speed follows the predicted FOV on the
   shooter's client, so the slow-down is felt at once even before the zoom is shown.
 - **R4:** `armoury_entity` AWPs on `fy_dust_c11` do not spawn (P11n OQ-N2); the tests use `give`.
 - **R5:** the bone-chain reader is approximate; if attachment 0/1 turn out wrong in game (E6), the tracer/shell
   offsets are adjusted in code, never by editing the model.
-- **R6:** an extra full-screen blur pass while scoped and moving costs two screen copies and two shader passes per
-  frame (the same cost as the underwater blur). Only while scoped and moving.
+- **R6 (as built):** no extra render pass; the cost is the one-time bake of 6 levels of two masks per `VidInit` and one
+  textured quad per picture per frame.
 
 ## 12. Proposed `description.txt` (for the product-owner / human to create)
 
@@ -639,13 +631,15 @@ Acceptance criteria:
    HUD icon.
 4. The right mouse button toggles ONE zoom level (40) in and out, with a click sound; firing drops the zoom and it
    comes back after the bolt cycle; reloading, switching, dropping or dying ends the zoom.
-5. While zoomed the screen shows a CS-style sniper scope (round view, black surround, thin cross lines), always, whatever
+5. While zoomed the screen shows a CS-style sniper scope (round view, black surround, the `scope_awp` reticle sprite;
+   no code-drawn lines), always, whatever
    `hud_draw` says; the view model (`v_` model) and the crosshair are hidden while zoomed and come back when the zoom
-   ends (unzoom, a scoped shot until the zoom resumes, reload, weapon switch). Not zoomed, there is no crosshair (as CS).
-6. While zoomed and moving (walking or running upright, or in the air), the scoped view is slightly blurred; standing
-   still or crouched (still or moving) it is sharp. The change fades over about 0.15 s; the scope lines stay sharp.
-   **The blur cannot be turned off**: it works with `gl_posteffects 0` and with any other player setting; if the blur
-   shader cannot run, a frosted veil is shown instead.
+   ends (unzoom, a scoped shot until the zoom resumes, reload, weapon switch); neither the stock nor the dynamic crosshair
+   is drawn while scoped. Not zoomed, there is no crosshair (as CS).
+6. While zoomed and moving (walking or running upright, or in the air), **the scope overlay** (circle and reticle) is
+   slightly blurred; the world and the rest of the HUD stay sharp; standing still or crouched (still or moving) it is
+   sharp. The change fades over about 0.15 s. The blurred overlay never falls below 0.25 opacity and the surround stays
+   opaque. **The blur cannot be turned off** by any player setting. (As built, human changes 2026-11-29.)
 7. Holding the AWP slows the player from the base speed 250 by a penalty: to 210, and to 150 while zoomed (CS values);
    never below the walking floor (P11p). Switching, dropping, dying or respawning applies the other weapon's (or no
    weapon's) speed.
@@ -675,7 +669,11 @@ Acceptance criteria:
   also with `gl_posteffects 0` or any other player setting; fork code only. Redesigned in §4.6: an own scope blur pass
   that bypasses the `gl_posteffects` gate (the shaders and screen-copy targets exist regardless of the cvar), a
   condition that reads no display setting, and a veil fallback when the shader cannot run. No engine change is needed.
-- **OQ-W9 — Scope picture:** **resolved, default accepted:** drawn in code.
+  **Superseded as built (human change 2026-11-29):** only the scope overlay blurs, through pre-blurred 2D copies drawn by
+  the HUD element; no shader pass and no veil (§4.6). Still mandatory and cvar-free.
+- **OQ-W9 — Scope picture:** **resolved, default accepted:** drawn in code. **Changed as built (human, 2026-11-29):** the
+  circle and surround stay code-drawn, the reticle is the sprite `scope_awp.spr` (`TF_SCOPE_ADDON_DIR`, import row 54),
+  and there are no code-drawn cross lines.
 - **OQ-W10 — Numbers:** **resolved, default accepted:** CS values, 2.9 s reload, no chambered round.
 - **OQ-W11 — Shell ejection:** **resolved, default accepted:** one big rifle shell 0.55 s after the shot.
 - **OQ-W12 — Baked sound names:** **resolved, default accepted:** kept as the model plays them.
@@ -694,15 +692,33 @@ Acceptance criteria:
   declare a penalty, not "a CS-style max speed": AWP 40 / 100, USP and Colt 0; floor 120 (P11p §1.2-§1.3). Nothing
   else in TF depends on 320 and no existing self-test changes (P11p §2.1, §8.1).
 - **OQ-W16 — Blur fallback:** **resolved (2026-11-29): no answer given, so the default applies:** the frosted veil at
-  0.45 opacity.
+  0.45 opacity. **Superseded as built (human change 2026-11-29):** the scope-only 2D blur needs no fallback; the veil and
+  `kVeilAlpha` were removed. Replaced by the human's opacity floor `scope_math::kMinOpacity` 0.25 (§4.6).
 - **OQ-W17 — Scope overlay and `hud_draw`:** **resolved (2026-11-29):** the human: "The hud must always be drawn, and will
-  not affected by hud_draw." The scope overlay (and the veil) is always drawn while zoomed, before the `hud_draw` check
+  not affected by hud_draw." The scope overlay is always drawn while zoomed, before the `hud_draw` check
   (§4.7). The wider reading was OQ-W18 (resolved below).
 - **View model while zoomed:** **recorded as an explicit human requirement (2026-11-29):** hidden while zoomed
   (§4.7, E19). Already the design; no question.
 
 ### 13.3 Final answer (2026-11-29)
 
-- **OQ-W18 — Does the whole TF HUD ignore `hud_draw`?** **Resolved, default (a) accepted:** only the scope overlay (and
-  the fallback veil) ignores `hud_draw`; the rest of the HUD still follows it. No P11q task; F10.4 and
+- **OQ-W18 — Does the whole TF HUD ignore `hud_draw`?** **Resolved, default (a) accepted:** only the scope overlay
+  ignores `hud_draw`; the rest of the HUD still follows it. No P11q task; F10.4 and
   `client/crosshair_selftest.cpp:153` are unchanged.
+
+### 13.4 Human changes during implementation (2026-11-29; recorded as built, revision 6)
+
+- **Reticle:** `scope_awp.spr` (556×556, reticle only) from the "High resolution scopes" pack, imported through the new
+  optional `TF_SCOPE_ADDON_DIR` (row 54; 54 files). The circle and the black surround stay code-drawn. (First asked as
+  CS's `ch_sniper`, revised the same day.)
+- **No code-drawn cross lines.**
+- **Crosshair:** the stock and the dynamic crosshairs are forced hidden while scoped (`VisState::scopeActive`).
+- **Blur only the scope overlay** (circle mask and reticle), via 6 pre-blurred copies drawn from `CHud::Redraw` before
+  the `hud_draw` check; the world and the rest of the HUD stay sharp; no shader, no cvar, any renderer. Trigger and
+  0.15 s fade unchanged; no hysteresis.
+- **Opacity floor 0.25** (`scope_math::kMinOpacity`, `BlendBlurredAlpha`); the surround always opaque; logged at
+  `developer 2` as `TFSCOPE overlay level=… floor=0.25`.
+- **Removed:** the full-screen `RenderScopeBlur` and `TF_ScopeBlurShaderReady`; the intermediate renderer overlay pass
+  (`gl_scope_overlay.cpp`, `glsl/common/scope_overlay_*.glsl`) and its `gl_backend`/`gl_rmisc`/`gl_local` hooks; the veil
+  and `kVeilAlpha`; `BlurFactors`, `ChooseBlurPath`, `VeilAlpha`, `kShaderTap`, `TF_GetScopeBlur`; smoke E15.
+- **Fifth existing-test change approved:** the AWP branch in `TestBoxFate` (§10.1).
