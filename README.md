@@ -64,7 +64,7 @@ The 14 Half-Life player weapons and their ammo pickups are gone from both DLLs. 
 loads normally: the game removes those entities on purpose at map load (and when `give` or `game_player_equip`
 asks for one), using an explicit list of removed classnames. With `developer 1` the console prints one line per
 map, `TF map filter: removed N Half-Life entities (...)`; `developer 2` also lists each entity. Wall tripmines,
-monster snarks and rocket turrets still work; NPCs drop no weapon. Until P11c the player spawns with no weapon.
+monster snarks and rocket turrets still work; NPCs drop no weapon. Until P11c the player spawns with no weapon. The HEV suit is gone too (P11b): every player spawns with 100 HP, no armour and no HEV voice, and the HUD and flashlight need no suit.
 Details and how to extend the list: `game\primext\TACTICAL_FORCE.md`. A dev build (`-DTF_DEV_TESTS`) also has
 `tf_weapons_selftest`.
 
@@ -100,7 +100,7 @@ Accuracy): style 0 = four lines, 1 = lines + centre dot, 2 = circle + centre dot
 pixels (exact up to the CS maximum, 15 units of a 480-line screen, about 34 px at 1080p); the lines approximate it
 with CS-like movement factors, decay and shot fade, and are capped at the same CS maximum. Weapons without an
 accuracy profile react to movement only. The stock zoom crosshair is shown only while zoomed. It is hidden with
-`crosshair 0`, when dead, observing, at intermission, with the HUD hidden (`hud_draw 0`), or with no suit or weapon.
+`crosshair 0`, when dead, observing, at intermission, with the HUD hidden (`hud_draw 0`), or with no weapon.
 A new weapon needs no crosshair code: it uses its accuracy profile.
 
 Console variables (client side, saved in `config.cfg`; a server cannot change them; invalid values are clamped):
