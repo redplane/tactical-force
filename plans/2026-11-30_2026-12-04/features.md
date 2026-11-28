@@ -118,7 +118,10 @@ accuracy as it changes, so that I know when a shot is worth taking.
 - Given style 2, then it is a circle plus a centre dot.
 - Given styles 0 and 1 with a bullet weapon, when I run, jump or spray, then the gap widens. When I
   stop, it returns to its resting size with CS-like timing. It approximates spread; it is not an
-  exact boundary (OQ7).
+  exact boundary (OQ7). The line gap comes from each weapon's accuracy profile (a base gap plus the real
+  spread, with CS-like movement factors, decay and shot fade), not from CS's per-weapon gap table. A
+  resting gap can therefore differ a little from CS's (Glock about 16 px instead of 18 px at 1080p)
+  (OQ-B4).
 - Given style 2 with a bullet weapon, then the circle's radius on screen equals the current spread.
   In a shot-group test at rest, running, crouched and after a 10-shot spray, at least 95% of impacts
   land inside the circle drawn at the moment of firing (OQ7).
@@ -188,7 +191,8 @@ death screens, spectating, scoreboards or scopes.
 - Given intermission (end of match or level), then it is hidden (decision 8).
 - Given I zoom (crossbow scope, Python zoom), then the stock zoom crosshair or overlay shows instead,
   and the new crosshair comes back when I unzoom (decision 3).
-- Given the HUD is hidden, or I have no suit or no weapon (start of single-player), then it is hidden.
+- Given the HUD is hidden (by the player's `hud_draw 0` or by the game), or I have no suit or no weapon
+  (start of single-player), then it is hidden.
 
 **Edge cases & error handling**
 - Dying while zoomed, or zooming during intermission, never shows both crosshairs.
@@ -223,3 +227,6 @@ the human through the product owner.
   moving), then changed their mind: "Ah wait, for glock, moving has less accuracy than standing and
   couching". The briefly added F10.1 exception and the F10.2 "narrows when moving" criterion were
   removed. A TF extension was added to F10.1: Glock secondary moving spread is at least standing x1.5.
+- 2026-11-28: F10.2 records the OQ-B4 note: line gaps come from each weapon's profile and can differ a
+  little from CS's gap table. F10.4 clarifies that a hidden HUD includes `hud_draw 0` and the game hiding
+  the HUD. Both mirror P10b's description.txt (criteria 4a and 20).

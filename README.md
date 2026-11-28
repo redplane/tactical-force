@@ -82,6 +82,34 @@ the weapon's header include). In the weapon's fire code call `ConsumeShotSpread(
 The model, networking, prediction, the `tf_spread_debug` readout and the P10b crosshair need no change. A
 documentation-only M1911 (Pistol) and M4A1 (Shots) example is in the comment at the top of `tf_accuracy.h`.
 
+## Crosshair
+
+The stock Half-Life crosshair is replaced by three CS-style crosshairs driven by the real bullet spread (see
+Accuracy): style 0 = four lines, 1 = lines + centre dot, 2 = circle + centre dot. The circle radius is the spread in
+pixels (exact up to the CS maximum, 15 units of a 480-line screen, about 34 px at 1080p); the lines approximate it
+with CS-like movement factors, decay and shot fade, and are capped at the same CS maximum. Weapons without an
+accuracy profile react to movement only. The stock zoom crosshair is shown only while zoomed. It is hidden with
+`crosshair 0`, when dead, observing, at intermission, with the HUD hidden (`hud_draw 0`), or with no suit or weapon.
+A new weapon needs no crosshair code: it uses its accuracy profile.
+
+Console variables (client side, saved in `config.cfg`; a server cannot change them; invalid values are clamped):
+
+| Cvar | Default | Range | Meaning |
+|---|---|---|---|
+| `tf_crosshair_style` | 0 | 0..2 | 0 lines, 1 lines + dot, 2 circle + dot |
+| `tf_crosshair_size` | 5 | 1..40 | line length, 480-line units |
+| `tf_crosshair_thickness` | 1 | 0.5..10 | line and ring thickness, 480-line units |
+| `tf_crosshair_gap` | 0 | -4..20 | extra gap, added after the CS cap |
+| `tf_crosshair_color` | `50 250 50` | 0..255 x3 | colour |
+| `tf_crosshair_alpha` | 130 | 25..255 | opacity of every part (lines, dot, ring, outline) |
+| `tf_crosshair_outline` | 0 | 0/1 | black outline |
+| `tf_crosshair_dot` | 2 | 0.5..8 | dot diameter (styles 1 and 2) |
+| `tf_crosshair_dynamic` | 1 | 0/1 | 0 keeps the resting size (display only) |
+
+Test aids: `tf_spread_debug 1` logs one `TFCROSS shot` line per shot (`circle_tan` is the circle drawn before the
+shot, in spread units, to compare with the logged `dx`, `dy`); `tf_spread_debug 2` also logs visibility changes. A dev
+build (`-DTF_DEV_TESTS`) has `tf_crosshair_selftest` and `tf_test_profile <weaponId> <sourceWeaponId|clear>`.
+
 ## Environment Variables
 
 | Name | Purpose | Required | Default | Example |
