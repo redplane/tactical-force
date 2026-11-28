@@ -1,0 +1,59 @@
+P11g — View model always mirrored; remove cl_righthand (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.7. Design and defaults OQ-G1 to OQ-G3 approved by
+the human on 2026-11-28 ("do it").
+
+Depends on: P11e (HK USP tracer, tf-base-14) and P11f (chambered round, tf-base-15; merge order). Fork
+base: tf-base-15.
+
+Requirement (human's words, relayed by the coordinator):
+  "I want to remove cl_righthand, I want cl_righthand always be 1. That means this game will flip the v
+  model from Counter-Strike."
+
+User story:
+  - As a player, I always see my weapon held on the right of the screen, drawn the way Counter-Strike
+    draws it, with no hand setting to get wrong.
+
+Terms:
+  - View model: the first-person weapon model (v_ model).
+  - Mirrored: drawn as the former cl_righthand 1 setting drew it. The Counter-Strike v_ models used by the
+    mod are made for the other hand, so the mirror puts them on the right.
+
+Acceptance criteria:
+  1. In first person, the HK USP view model is always drawn mirrored, on the right of the screen, with no
+     inside-out or missing faces, idle and while firing, in single-player and on a listen server.
+  2. cl_righthand is no longer a game setting: the game does not register it, it is not saved to
+     config.cfg, and it is in no menu. Typing cl_righthand 0 (or set cl_righthand 0) changes nothing; the
+     view model stays mirrored.
+  3. An existing config.cfg that contains cl_righthand causes no error beyond one console warning at the
+     first start, and the line is gone after the next config save.
+  4. The muzzle flash and the tracer start are at the drawn barrel of the mirrored model: the tracer still
+     points back to the barrel tip at cl_viewmodel_fov 50, 90 and 120 (F11.5 criterion 1, now with one
+     mirrored case). Shells come out on the right, the same side as the drawn pistol.
+  5. When the muzzle position is not available (the view model was not drawn recently, or
+     r_drawviewmodel 0), the tracer starts from the fixed point near the shooter's right hand, in front of
+     the eye, for every shooter, the local player included (OQ-G1, resolved: the right side).
+  6. Other players' weapon models (p_), their tracers, and the local player's weapon in third person are
+     unchanged from P11e. Each client mirrors only its own view model; nothing changes for other players.
+  7. The developer self-test (tf_weapons_selftest) checks that the mirror is on and that the game does not
+     register cl_righthand, and all its checks pass.
+  8. game/primext/TACTICAL_FORCE.md documents the fixed mirror, the removed cvar, the harmless old config
+     line, and the asset rule "v_ models must use Counter-Strike handedness (they are always mirrored)"
+     (OQ-G2, resolved: TACTICAL_FORCE.md only, not CLAUDE.md).
+  9. Single-player and a listen server with a second client run with no Host_Error.
+
+Edge cases:
+  - A future v_ model made for the Half-Life hand would show on the left. Accepted: every TF weapon must
+    use Counter-Strike handedness (criterion 8).
+  - If the mirrored USP shows on the left, the developer stops and reports to the human before going on
+    (OQ-G1).
+  - The engine's own renderer fallback (gl_renderer 0) does not mirror the view model, as today. It is a
+    debug fallback only.
+
+Out of scope:
+  - Shell ejection from the model's ejection port, attachment 1 (OQ-G3, resolved: out of scope; the fixed
+    right-side origin stays; a possible follow-up).
+  - Mirroring under gl_renderer 0 (needs an engine change); a player hand option; x86.
+
+F11.5 criterion 1 ("cl_righthand 0 and 1") is replaced by this task: recorded in ../features.md, P11
+change log. The delivered P11e files are not edited.
