@@ -102,8 +102,10 @@ x1.25, legs x0.75 on players), a 2 degree view kick per shot, no secondary fire.
 type (max 100, `ammo_45acp` pickup gives 12 and stays on the ground when you are full). Details and the code layout:
 `game\primext\TACTICAL_FORCE.md`.
 
+**Test map `fy_dust_c11`.** A Counter-Strike map (long sight lines, for testing the AWP). `scripts\import-dev-assets.bat` copies `fy_dust_c11.bsp` (looked for in `TF_MAP_FY_DUST_DIR`, default `%USERPROFILE%\Downloads\fy_dust_c11`), `cs_dust.wad` and the six `blue` sky images (from `CS_ROOT\cstrike`) into the dev install, hash-checked; then `scripts\run.bat x64 +map fy_dust_c11` (add `+maxplayers 4` for a listen server). CS-only entities (`armoury_entity`, `info_map_parameters`) are ignored. Nothing is committed (git-ignored); without the import `run.bat` prints a note.
+
 **Dev assets.** The USP's models, sounds and HUD sprites come from a downloaded add-on and a Counter-Strike install.
-They are never committed. `scripts\import-dev-assets.bat [x64]` copies 28 files (the USP, the Colt Python and their ammo) into `dist\x64\tactical-force`, renamed
+They are never committed. `scripts\import-dev-assets.bat [x64]` copies 36 files (the USP, the Colt Python and their ammo, plus the test map `fy_dust_c11`) into `dist\x64\tactical-force`, renamed
 to the weapon-code convention (`models\weapons\hk-usp\v_hk-usp.mdl` ...), only if each file's SHA-256 matches the pinned
 value; it never writes to the source folders. `scripts\build-game.bat` runs it at the end and only prints
 `WARNING: dev assets not imported` on failure; `scripts\run.bat` warns when `v_hk-usp.mdl` is missing. Without the assets
@@ -211,6 +213,7 @@ Tests run against throw-away folders only: `python -I -m unittest discover -s sc
 | `TF_HL_QUARANTINE_DIR` | Where `clean-hl-dev-install.bat --apply` moves files (must not be inside `HL_ROOT`) | optional | `.toolshl-quarantine` | `D:ackuphl-quarantine` |
 | `TF_CLEAN_CONFIRM` | The confirmation token printed by `clean-hl-dev-install.bat --list`; needed for `--apply` only, set after the human confirmed the list | required for `--apply` | none | the 64-hex token |
 | `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |
+| `TF_MAP_FY_DUST_DIR` | The folder holding the downloaded `fy_dust_c11.bsp`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\fy_dust_c11` | `D:\assets\maps\fy_dust_c11` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |
 | `PYTHON` | Python for the engine build (`build-engine.bat`) and for the map pipeline (`build-maps.bat`, `smoke-map.bat`) | optional | `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` | `C:\Python312\python.exe` |

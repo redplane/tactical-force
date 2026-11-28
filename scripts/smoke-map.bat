@@ -1,6 +1,7 @@
 @echo off
 rem Timed smoke run of a map with the PrimeXT renderer, then an engine-log check.
-rem Usage: scripts\smoke-map.bat <map> [seconds=60]
+rem Usage: scripts\smoke-map.bat <map> [seconds=60] [--no-world-lights]
+rem   --no-world-lights: skip the "N world lights" requirement; only for third-party maps built without pxrad data (fy_dust_c11, P11n).
 rem Starts dist\x64\xash3d.exe with the same arguments as run.bat (keep both in sync) plus +r_sun_allowed 2 +map <map>,
 rem waits, closes only the instance it started, then runs scripts\maps\logcheck.py engine on dist\x64\engine.log.
 rem Env: HL_ROOT (default D:\Games), PYTHON (default %LOCALAPPDATA%\Programs\Python\Python314\python.exe),
@@ -14,6 +15,7 @@ set DIST=%SMOKE_DIST%
 if "%DIST%"=="" set DIST=%ROOT%\dist\x64
 set MAP=%~1
 set SECS=%~2
+set OPTS=%~3
 if "%MAP%"=="" (echo usage: %~nx0 ^<map^> [seconds] & exit /b 1)
 if "%SECS%"=="" set SECS=60
 
@@ -31,7 +33,7 @@ set DIED=0
 tasklist /fi "PID eq %PID%" | findstr /b /c:"xash3d.exe" >nul || (echo ERROR: the game exited before %SECS% seconds& set DIED=1)
 taskkill /pid %PID% /f >nul 2>&1
 powershell -NoProfile -Command "Start-Sleep -Seconds 2"
-"%PYTHON%" "%ROOT%\scripts\maps\logcheck.py" engine "%DIST%\engine.log" --map %MAP%
+"%PYTHON%" "%ROOT%\scripts\maps\logcheck.py" engine "%DIST%\engine.log" --map %MAP% %OPTS%
 set RC=%ERRORLEVEL%
 if "%DIED%"=="1" exit /b 9
 exit /b %RC%
