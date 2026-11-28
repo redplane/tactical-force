@@ -1,18 +1,20 @@
 @echo off
-rem Launch Tactical Force.
-rem Usage: scripts\run.bat [x86^|x64] [extra engine args, e.g. +map c1a0]
+rem Launch Tactical Force (PrimeXT game code, stock FWGS engine).
+rem Usage: scripts\run.bat [x64] [extra engine args, e.g. +map de_crossfire  or  +maxplayers 4 +map de_crossfire]
 rem Half-Life data is read (read-only) from %HL_ROOT%\valve; default HL_ROOT is D:\Games.
+rem x86 is deferred (investigation P1 F3b).
 setlocal
 rem Resolve paths BEFORE any shift: shift also moves %0.
 for %%I in ("%~dp0..") do set ROOT=%%~fI
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 
-set ARCH=x86
-if /i "%~1"=="x86" (set ARCH=x86& shift)
+set ARCH=x64
 if /i "%~1"=="x64" (set ARCH=x64& shift)
+if /i "%~1"=="x86" (echo x86 is deferred: use x64. & exit /b 1)
 
 if not exist "%HL_ROOT%\valve\liblist.gam" (echo Half-Life data not found in "%HL_ROOT%\valve". Set HL_ROOT. & exit /b 1)
 if not exist "%ROOT%\dist\%ARCH%\xash3d.exe" (echo Engine not built: run scripts\build-engine.bat %ARCH% & exit /b 1)
+if not exist "%ROOT%\dist\%ARCH%\tactical-force\bin\server_amd64.dll" (echo Game not built: run scripts\build-game.bat %ARCH% & exit /b 1)
 
 set ARGS=
 :collect
@@ -23,4 +25,4 @@ goto collect
 
 :launch
 cd /d "%ROOT%\dist\%ARCH%" || exit /b 1
-start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -console -windowed%ARGS%
+start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed%ARGS%
