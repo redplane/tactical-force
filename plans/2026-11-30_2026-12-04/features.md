@@ -676,12 +676,15 @@ Counter-Strike draws it, with no hand setting to get wrong.
 - Given an existing `config.cfg` with a `cl_righthand` line, when the game starts, then there is at most
   one console warning and no error, and the line is gone after the next config save.
 - Given I fire the USP, then the muzzle flash and the tracer start are at the drawn barrel, and the tracer
-  points back to the barrel tip at view-model field of view 50, 90 and 120. Shells come out on the right.
+  points back to the barrel tip at view-model field of view 50, 90 and 120. Shells come out on the
+  shooter's true right.
 - Given the muzzle is not available (view model not drawn recently, or `r_drawviewmodel 0`), then the
-  tracer starts from the fixed point near the shooter's right hand, for every shooter, the local player
-  included (OQ-G1).
+  tracer starts from the fixed point near the shooter's true right hand, for every shooter, the local
+  player included (OQ-G1).
 - Given a listen server with a second client, then each client mirrors only its own view model; other
-  players' `p_` models and tracers, and my weapon in third person, are unchanged from F11.5.
+  players' `p_` models and tracers, and my weapon in third person, are unchanged from F11.5, except the
+  eye-fallback point, which is now on the right for every shooter (previous criterion). Where the two
+  differ, the previous criterion wins (approved by the human).
 - Given the developer self-test, then it checks that the mirror is on and that `cl_righthand` is not
   registered, and all checks pass.
 - Given `game/primext/TACTICAL_FORCE.md`, then it documents the fixed mirror, the removed cvar and the asset
@@ -729,3 +732,10 @@ through the product owner.
   and the view model is always mirrored, so that criterion now has one mirrored case. The F11.5 text and the
   delivered P11e files are left as delivered. F11.5's fallback rule ("near the shooter's right hand") now
   holds for the local player in every case (OQ-G1).
+- 2026-11-28: F11.5 and F11.7 wording aligned with the delivered P11g (hl PR #21, tf-base-16), approved by
+  the human ("do it"). The implementation found that the game code's "right" direction is the shooter's
+  left. (1) F11.5 as delivered in P11e put the eye fallback on the left for other players, and its shells
+  on the left. (2) P11g corrected both: shells and the eye fallback are now on the shooter's true right for
+  every shooter. F11.7's shell and fallback criteria now say "true right", and its "unchanged from F11.5"
+  criterion excepts the eye-fallback point; the fallback criterion wins. The F11.5 text and the P11e files
+  are left as delivered.
