@@ -1,0 +1,78 @@
+P11p — Counter-Strike movement speeds: base 250, weapon speed penalties, a minimum floor (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; feature F11.16. The human answered OQ-S0 to OQ-S3
+(architecture-design.md §10) on 2026-11-29 (relayed by the coordinator), then changed the speed model the same day
+(recorded as OQ-S4 in goal.md): weapons no longer set an absolute speed; the held weapon reduces the speed from the
+base by its penalty, and a minimum-speed floor applies. The exact floor value and the form of the penalty are the
+architect's design decision. This supersedes the P11 out-of-scope item "per-weapon movement speed" (2026-11-28).
+
+Depends on: P11c (HK USP), P11i and P11m (Colt Python) and P11d (the dev primary, drop and slots), all merged.
+Game-code change (new fork release after the latest one) and hl change, in that order. Delivered after P11n and
+before P11o (human, 2026-11-29); independent of P11n (no shared files). Blocks: P11o (the AWP uses this task's
+speed-penalty rule).
+
+Requirement (human's words, relayed by the coordinator):
+  "I want to change the speed of Half life to Counter strike, apply to other weapons as well."
+  Then (2026-11-29): the base speed is 250. Weapons don't set a specific speed; the held weapon decreases the speed
+  from the base by its penalty. USP, Colt and dev primary: no reduction (250). No weapon: 250 ("250 = base speed").
+  AWP: reduced to 210 unscoped and 150 scoped. There is a minimum-speed floor: however large the reduction, the
+  player always keeps at least a walking speed and is never stopped from moving.
+
+User story:
+  - As a player, I move at Counter-Strike speeds: the base is 250, and a heavy weapon slows me down from it, but
+    never to a standstill.
+
+Terms:
+  - Base speed: 250, the top running speed with no reduction. It replaces Half-Life's 320.
+  - Penalty: how much the held weapon lowers the top speed below the base.
+  - Floor: the minimum walking speed defined in the design; the top speed is never below it.
+
+Answers (human, 2026-11-29):
+  - S0: a separate task, delivered before P11o.
+  - S1: no weapon: 250 (the base), not Counter-Strike's 240.
+  - S2: the Colt Python has no reduction (250, "since it is a pistol"); the HK USP and the dev primary too.
+  - S3: top speed only. Half-Life's acceleration, stopping speed and walk speed are unchanged; sv_maxspeed stays 320.
+    Dead and observing players have no limit from this rule.
+  - S4: the speed model above (base, penalty, floor).
+
+Acceptance criteria:
+  1. In single-player and multiplayer, running with the HK USP, the Colt Python or (dev builds) the dev primary, the
+     top speed is the base 250 (it was 320): these weapons have no reduction.
+  2. With no weapon (every weapon dropped), the top speed is 250.
+  3. A weapon that declares no penalty runs at the base 250. A weapon with a penalty lowers the top speed from the
+     base (the AWP to 210, and 150 scoped, in P11o). No weapon ever raises the top speed above the base.
+  4. However large a weapon's penalty, the top speed is never below the minimum walking speed defined in the design:
+     the player can always move.
+  5. Switching, dropping, picking up, dying and respawning apply the new weapon's (or no weapon's) speed at once,
+     also during the new weapon's draw animation.
+  6. Dead and observing players get no limit from this rule; spectator movement is unchanged.
+  7. The walk key, crouching, ladders, acceleration and stopping behave as in Half-Life today, apart from the lower
+     top speed (S3).
+  8. In multiplayer with weapon prediction on and off (cl_lw 1 and 0), switching weapons while running shows no
+     visible snap or prediction error: the client and the server agree on the speed.
+  9. A server whose sv_maxspeed is below 250 still limits everyone to that value. The default sv_maxspeed stays 320;
+     there is no engine change, no config change and no new player setting.
+  10. Automated tests pass: new self-test checks cover the base speed, no weapon, a weapon without a penalty, a
+      weapon with a penalty, the floor, dead and observing players, and invalid penalties. Single-player and a
+      listen server with a second client run with no Host_Error. Logged smoke runs show the speeds above.
+
+Existing tests that change: none. If one turns out to need a change, the work stops and goes back to the human
+through the product-owner.
+
+Edge cases:
+  - A weapon whose penalty is negative or invalid never runs faster than the base 250.
+  - A penalty that would take the speed below the floor is held at the floor.
+  - Crouch-running is a fraction of the top speed, so it is slower than before (about 83 instead of about 107);
+    the walk-key speed is below 250 and stays as it is.
+  - Half-Life single-player maps built for 320 may have long running jumps that become harder or impossible at 250;
+    CS maps such as fy_dust_c11 are built for 250. Accepted as a consequence of the request.
+  - The accuracy model's "full run" reference is already 250, so a full run now lands exactly on the moving tier;
+    the accuracy and crosshair values do not change.
+
+Out of scope:
+  - Counter-Strike acceleration, stopping and walk-key values (S3); changing sv_maxspeed or any config; a
+    player-settable speed; Counter-Strike's VIP, freeze-period and observer speeds; the AWP itself (P11o).
+
+Change note (2026-11-29, product-owner): written after the human changed the speed model (S4). The design's draft
+(§9) and its tests use absolute per-weapon speeds and 240 with no weapon; this description follows the human's
+answers (penalties from the base 250, 250 with no weapon, a floor). The architect is updating the design.
