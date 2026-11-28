@@ -1,8 +1,6 @@
 P11a — Remove all Half-Life weapons (requested by the human on 2026-11-28)
 
-DRAFT written by the architect, because no product-owner breakdown existed for this request. The
-product-owner owns this file: review it, confirm or replace it, and add the matching goal section and
-feature ID (proposed F11.1) to ../goal.md and ../features.md.
+Reviewed by the product-owner 2026-11-28; feature F11.1.
 
 Depends on: none (the fork at tf-base-9). Blocks: P11b, P11c, P11d (they are built in that order).
 
@@ -17,14 +15,17 @@ Acceptance criteria:
   1. None of the 14 Half-Life player weapons can be obtained in single-player or multiplayer: crowbar,
      9mm handgun (Glock), .357 Python, MP5 (with grenade launcher), shotgun, crossbow, RPG, gauss, egon,
      hornet gun, hand grenade, satchel charge, tripmine and snark. They are not obtained from map entities,
-     `give`, impulse 101, game_player_equip, multiplayer spawn defaults, or NPC drops.
+     `give`, impulse 101, game_player_equip, multiplayer spawn defaults, or NPC drops. Here "tripmine"
+     and "snark" mean the weapons a player carries; wall-mounted tripmines and monster snarks stay
+     (criterion 5).
   2. The Half-Life ammo pickups for those weapons are removed too (ammo_9mmclip, ammo_9mmAR, ammo_9mmbox,
      ammo_ARgrenades, ammo_357, ammo_buckshot, ammo_crossbow, ammo_rpgclip, ammo_gaussclip, ammo_egonclip
      and their aliases).
   3. A Half-Life map that places those weapons or ammo still loads and plays with no Host_Error. The game
      removes them on purpose when the map loads, using an explicit list of removed Half-Life classnames.
      It does not rely on the engine failing to find them. In developer mode the console shows how many
-     were removed on each map. (Human, 2026-11-28, OQ-P6: "remove HL weapon and ammo entities from maps by
+     were removed on each map; the count matches the listed entities in that map and resets on each new
+     map. (Human, 2026-11-28, OQ-P6: "remove HL weapon and ammo entities from maps by
      code at map load".) The same list also blocks them at runtime (give, game_player_equip).
   4. NPCs that used to drop a Half-Life weapon on death (Barney, human grunt, alien grunt) drop nothing,
      and nothing errors.
@@ -35,15 +36,14 @@ Acceptance criteria:
   6. After this task alone the player spawns with no weapon (the HK USP arrives in P11c). The HUD and the
      P10b crosshair hide correctly with no weapon, and the game does not error.
   7. The accuracy model (P10a) and the dynamic crosshair (P10b) still work for future weapons. Their
-     self-tests still cover the Pistol, Shots and Fixed archetypes.
+     self-tests still cover the pistol, rifle/SMG (Shots) and fixed-cone archetypes.
   8. Single-player and a listen server with a second client run with no Host_Error.
 
 Out of scope:
   - Adding any new weapon (P11c), drop and slot rules (P11d), the HEV suit (P11b).
   - NPC weapons and NPC damage.
 
-Notes for the product-owner (change requests):
-  - F10.1 (P10a) names the Glock, Python, MP5 and Shotgun. Once they are removed, those per-weapon criteria
-    are historical. Please mark them so in features.md. The model, its archetypes and the crosshair stay.
-  - F10.2 mentions the crossbow scope and the Python zoom. No zoom weapon remains, but the zoom path in the
-    crosshair stays for future scoped weapons.
+Change note (product-owner, 2026-11-28, approved by the developer gate and the human): the DRAFT header
+was replaced; criterion 1 says "tripmine"/"snark" mean the carried weapons; criterion 3 says the count
+matches the map's entities and resets per map (tests E3, E8); criterion 7 uses the features.md archetype
+names. The notes for the product-owner were removed: they are done in features.md (F10.1, F10.2, F10.4).

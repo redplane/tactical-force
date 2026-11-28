@@ -1,8 +1,6 @@
 P11b — Remove the HEV suit; players start with 100 HP (requested by the human on 2026-11-28)
 
-DRAFT written by the architect, because no product-owner breakdown existed for this request. The
-product-owner owns this file: review it, confirm or replace it, and add the feature ID (proposed F11.2)
-to ../features.md.
+Reviewed by the product-owner 2026-11-28; feature F11.2.
 
 Depends on: P11a (merge order only: both tasks edit player.cpp and impulse 101). Blocks: P11c.
 
@@ -22,8 +20,8 @@ Acceptance criteria:
   3. The HUD (health, ammo, weapon selection, crosshair, damage icons, flashlight indicator) shows from the
      first frame of single-player, with no suit. Weapon selection keys work without a suit.
   4. The flashlight works without a suit.
-  5. There is no armour: no armour HUD, no armour batteries (item_battery is removed at map load, as in criterion 2), and wall-mounted suit
-     chargers (func_recharge) still appear in maps but give nothing when used.
+  5. There is no armour: no armour HUD, no armour batteries (item_battery is removed at map load, as in
+     criterion 2), and wall-mounted suit chargers (func_recharge) still appear in maps but give nothing when used.
   6. Health kits and wall-mounted health chargers (func_healthcharger) heal anyone, up to 100, with no
      suit needed.
   7. There is no HEV voice in any mode: no logon, health, damage, ammo, death-flatline or pickup
@@ -38,6 +36,6 @@ Out of scope:
   - CS-style Kevlar/helmet armour (a possible later task).
   - Changing player movement speed, fall damage or drowning.
 
-Note for the product-owner (change request):
-  - F10.4 / P10b says the crosshair is hidden when the player has "no suit". With no suit concept, this
-    becomes "no weapon" only. Please update the criterion.
+Change note (product-owner, 2026-11-28, approved by the developer gate and the human): the DRAFT header
+was replaced and criterion 5 re-wrapped (content unchanged). The note for the product-owner was removed:
+F10.4 in features.md now says "no weapon".

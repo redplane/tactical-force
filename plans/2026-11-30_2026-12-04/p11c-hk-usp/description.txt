@@ -1,8 +1,6 @@
 P11c — HK USP secondary weapon with CS 1.6 behaviour, and the .45 ACP ammo type (requested by the human on 2026-11-28)
 
-DRAFT written by the architect, because no product-owner breakdown existed for this request. The
-product-owner owns this file: review it, confirm or replace it, and add the feature ID (proposed F11.3)
-to ../features.md.
+Reviewed by the product-owner 2026-11-28; feature F11.3.
 
 Depends on: P11b (and through it P11a). Uses P10a (accuracy model) and P10b (crosshair) unchanged.
 Blocks: P11d.
@@ -29,8 +27,9 @@ User story:
 Acceptance criteria:
   1. The weapon is "HK USP", entity weapon_hkusp, in the Secondary slot: key 2 selects it.
   2. Models: models/weapons/hk-usp/v_hk-usp.mdl (view), p_hk-usp.mdl (third person), w_hk-usp.mdl
-     (world). They come from the downloaded addon, renamed by the dev-install step. The downloaded folder
-     is never modified, and none of these files is committed.
+     (world). They come from the downloaded addon, renamed by the dev-install step. The addon model
+     replaces the CS P228 and uses the P228's animation sequences. The downloaded folder is never
+     modified, and none of these files is committed.
   3. Behaviour like CS 1.6, unsilenced:
      a. Semi-automatic: one shot per trigger press, at most one shot every 0.15 s.
      b. Magazine 12; reserve up to 100 rounds of .45 ACP; reload 2.7 s; reload only when the magazine is
@@ -40,6 +39,13 @@ Acceptance criteria:
      d. No holster animation (switching away is immediate), no silencer, no secondary fire (the right
         mouse button does nothing).
      e. Dry fire with an empty magazine: one empty click per trigger press.
+     f. No secondary attack (human, 2026-11-28): given the USP is held, when the player presses the
+        secondary attack (right mouse button), then nothing happens: no shot, no animation, no sound, no
+        silencer, no zoom, and no change to the spread.
+     g. Strictly semi-automatic (human, 2026-11-28): given the USP has rounds loaded, when the player
+        presses and holds the fire button, then exactly one shot is fired, however long the button is
+        held. When the player releases and presses again (at least 0.15 s after the previous shot), then
+        exactly one more shot is fired.
   4. Animations: idle, three random shoot animations, a separate "last round" shoot animation, reload and
      draw, played as CS plays them. The model's extra "inspect" animation is not used.
   5. Sounds: the CS 1.6 unsilenced USP fire sound on every shot, installed as sound/weapons/hk-usp/hk-usp.wav
@@ -47,7 +53,9 @@ Acceptance criteria:
   6. Damage: 34 at the muzzle, reduced with distance by the CS range modifier 0.79 per 500 units, maximum
      range 4096 units, no wall penetration. Hits on players use the CS hitgroup multipliers (head x4,
      stomach x1.25, legs x0.75, chest and arms x1).
-  7. Recoil: each shot kicks the view up by 2 degrees, recovering as in CS.
+  7. Recoil: each shot kicks the view up by 2 degrees, recovering as in CS. This view kick is a USP
+     feature the human requested ("Damage, recoil and spread match the CS 1.6 HK USP"). It does not
+     conflict with P10 OQ6, which only kept the accuracy model itself from adding a view kick.
   8. Spread and accuracy: the CS 1.6 USP values, through the P10a accuracy model (Pistol archetype). The
      dynamic crosshair (P10b) reacts to it with no USP-specific crosshair code.
   9. The player spawns with the USP, 12 rounds loaded and 24 in reserve, in single-player and multiplayer
@@ -56,7 +64,10 @@ Acceptance criteria:
       cl_lw 0.
   11. A developer can install the assets with one script from their own copies (the downloaded addon and
       their Counter-Strike install). The script checks it is copying exactly the expected files. Without the
-      assets the game still starts (see the design for what the player sees).
+      assets: the build and run scripts print a warning that the dev assets are not imported, and the
+      game still starts and loads a map in single-player and on a listen server with a second client,
+      with no Host_Error. The USP's models, sounds and HUD icons are then missing (it may be invisible
+      or silent); nothing else changes.
   12. Single-player and a listen server with a second client run with no Host_Error.
 
 Acceptance criteria — .45 ACP ammo type:
@@ -75,3 +86,9 @@ Out of scope:
   - Drop (G), pick-up and the one-weapon-per-slot rule (P11d).
   - The silenced USP, CS movement speed per weapon (CS: 250 u/s with the USP), buy menus, money.
   - Redistributable assets: not needed, the mod is for personal/home use (OQ-P5, resolved).
+
+Change note (product-owner, 2026-11-28, approved by the developer gate and the human): the DRAFT header
+was replaced; criterion 2 says the addon model replaces the CS P228 and uses its sequences; criterion 7
+explains the view kick versus P10 OQ6; criterion 11 states the behaviour without the assets instead of
+pointing to the design; criteria 3f (no secondary attack) and 3g (strict semi-automatic) were added from
+the human, matching F11.3 in features.md.
