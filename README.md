@@ -163,16 +163,43 @@ Test aids: `tf_spread_debug 1` logs one `TFCROSS shot` line per shot (`circle_ta
 shot, in spread units, to compare with the logged `dx`, `dy`); `tf_spread_debug 2` also logs visibility changes. A dev
 build (`-DTF_DEV_TESTS`) has `tf_crosshair_selftest` and `tf_test_profile <weaponId> <sourceWeaponId|clear>`.
 
-## Dev install clean-up (P11k)
+## Dev install clean-up (P11k, P11l: a minimal valve folder)
 
-The Half-Life weapon, ammo and HEV models, sounds and HUD lists in `%HL_ROOT%alve` (default `D:Games`) are unused since P11a/P11b. `scriptsclean-hl-dev-install.bat` finds the ones nothing references any more (game code, engine paths, maps present, HUD lists, sentences, sounds baked into models that stay, the dev-asset import) and can move them out of the way. It treats `valve` as the mod's base only: stock Half-Life started from the same folder would miss its weapons. Only the weapon, ammo and HEV families are in scope (`scriptsassetshl-asset-scope.txt`); NPCs, maps, menus and `soundvox` are never touched.
+The Half-Life files in `%HL_ROOT%\valve` (default `D:\Games`) that the mod no longer uses can be moved out of the way with
+`scripts\clean-hl-dev-install.bat`. It treats `valve` as the mod's base only: stock Half-Life started from the same folder would miss
+its weapons, NPCs and sounds. It finds the files in `models`, `sound` and `sprites` that nothing references any more (live game code, the
+engine, the menu, the mod's text files, HUD lists, sentences that code or maps play, sounds baked into models that stay, the maps played and
+the dev-asset import) and tags each with the **groups** that would need it (`scripts\assets\hl-asset-scope.txt`):
 
-1. `scriptsclean-hl-dev-install.bat --list` prints the files that would move, with sizes, the in-scope files that stay with the reason, a total and a `confirm token`. It changes nothing.
-2. **Confirmation gate:** read the list. Only after you have confirmed that exact list, set `TF_CLEAN_CONFIRM` to the token and run `scriptsclean-hl-dev-install.bat --apply`. A changed install or code changes the token, so a stale confirmation is refused (exit 8). No agent runs `--apply` without your explicit confirmation.
-3. `--apply` MOVES the files to `TF_HL_QUARANTINE_DIR` (default `.toolshl-quarantine`, outside `HL_ROOT`) and writes `manifest-<time>.txt` (path, size, SHA-256). Nothing is deleted; emptying the quarantine is your own step.
-4. `scriptsclean-hl-dev-install.bat --restore <manifest>` puts every file back (same path, checked SHA-256) and refuses to overwrite a different file.
+| Group | What | Comes back with |
+|---|---|---|
+| `weapons` | Half-Life weapon, ammo and HEV models, sounds, HUD lists, and the weapon box model | the files only |
+| `grenades` | grenade, snark and tripmine models and sounds | files + `+tf_hl_allow grenades` |
+| `items` | Half-Life pick-up models and sounds | files + `+tf_hl_allow items` |
+| `npcs` | Half-Life monsters, their models, sprites and sound folders | files + `+tf_hl_allow npcs` |
+| `voice` | the campaign announcer words and the HEV voice (`vox`, `fvox`, `holo`, `tride`) | files + `+tf_hl_allow voice` |
+| `world` | unused props, gibs, effect sprites, ambient, door, button and debris sounds | the files only |
 
-Tests run against throw-away folders only: `python -I -m unittest discover -s scriptsassets	ests`.
+The game filters Half-Life NPCs, items, grenades and the announcer at spawn (maps that place them load without them; the map summary line
+counts each kind), so nothing precaches the removed files. The weapon box has no model of its own: a dropped weapon shows its own world model.
+Never touched: `gfx`, `resource`, the WADs, `maps`, `sound\common`, `sound\player`, `sound\UI`, and the mod's own folder.
+
+1. `scripts\clean-hl-dev-install.bat --list` prints the files that would move (with their groups and sizes), the in-scope files that stay with
+   the reason, a **summary by group**, a total and a `confirm token`. It changes nothing. It refuses (exit 6) if game code it treats as unused
+   could still create an entity that is not filtered.
+2. **Confirmation gate:** read the list. Only after you have confirmed that exact list, set `TF_CLEAN_CONFIRM` to the token and run
+   `scripts\clean-hl-dev-install.bat --apply`. A changed install, code or kept group changes the token, so a stale confirmation is refused
+   (exit 8). No agent runs `--apply` without your explicit confirmation.
+3. `--apply` MOVES the files to `TF_HL_QUARANTINE_DIR` (default `.tools\hl-quarantine`, outside `HL_ROOT`) and writes `manifest-<time>.txt`
+   (path, size, SHA-256, groups). Nothing is deleted; emptying the quarantine is your own step.
+4. `--restore <manifest>` puts every file of one manifest back (same path, checked SHA-256) and refuses to overwrite a different file.
+5. **Bring one group back:** `--restore-group <group>` restores that group from every manifest (byte for byte, no token needed), marks it
+   *kept* so the next list does not propose it again, and prints what to do next. For `npcs`, `items`, `grenades` and `voice` also start
+   the game with the setting, set before the map loads: `scripts\run.bat x64 +tf_hl_allow npcs +map <map>` (`all` or several names, for
+   example `npcs,items`). Restore the files first: without them the game asks for missing files. `--unkeep-group <group>` clears the mark; the
+   next `--list` then proposes that group again, behind the same confirmation.
+
+Tests run against throw-away folders only: `python -I -m unittest discover -s scripts\assets\tests`.
 
 ## Environment Variables
 

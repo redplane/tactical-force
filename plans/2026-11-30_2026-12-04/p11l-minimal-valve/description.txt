@@ -1,0 +1,93 @@
+P11l — Minimal Half-Life base install (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.12. The human pre-approved the direction and accepted
+every open question at its default on 2026-11-28 (OQ-L1 to OQ-L9 in architecture-design.md §11; relayed by
+the coordinator). Accepting the defaults is not the confirmation needed in criterion 5: the human must still
+confirm the printed list before anything on D:\Games is moved. That is a separate, later step by the human.
+
+Depends on: P11k (the clean-up tool, its quarantine and its 133-file manifest) and P11j (the latest game-code
+release; merge order). It also builds on P11d (weapon drop) and P11a (the map filter), both already merged.
+Game-code change (new fork release) and hl change, in that order.
+
+Requirement (human's words, relayed by the coordinator):
+  "Remove w_weaponbox, the grenade/snark/tripmine models, the HL item models and the NPCs (scientist,
+  zombie, ...). When needed, I will ask you to bring them back. For now, keep the valve folder as minimal."
+
+User story:
+  - As the developer of Tactical Force, I want D:\Games\valve to hold only what the engine, the menus, the
+    mod and the maps I play need, so that nothing Half-Life-specific is left over, and I want to bring any
+    group back with one command when I ask for it.
+
+Terms:
+  - Dev install, quarantine, list mode, move and restore: as in P11k.
+  - Maps I play: de_crossfire and tf_lighttest.
+  - Groups: weapons (P11k's families plus the weapon box model), grenades, items, npcs, voice (announcer and
+    HEV voice files) and world (unused props, sprites and ambient/door/button/debris sounds). Each moved file
+    is tagged with every group that would need it.
+
+Defaults accepted (OQ-L1 to OQ-L9):
+  - L1: a weapon box that would hold no weapon is not shown and its ammo is discarded (covers map-placed ammo
+    boxes, the legacy ammo-only death box and what is left after a partial pick-up).
+  - L2: Half-Life NPCs, items and grenades are kept out by the game's map filter (no source deleted), so
+    bringing them back is a setting, not a code change.
+  - L3: "minimal" means everything in models, sound and sprites that no live code, engine, menu, mod text
+    file, HUD list, kept model or played map uses, outside the common, player and UI sounds. This is wider
+    than the three named groups (voice and world are added).
+  - L4: the HEV voice folder sound\fvox is removed now; this reverses P11k's OQ-K2.
+  - L5: the Half-Life campaign announcer entity is filtered (voice group).
+  - L6: brush entities, triggers, generic props, effects, scripted sequences and monster makers are kept.
+  - L7: a group comes back with one restore command plus one setting; restoring needs no confirmation token.
+  - L8: P11k's earlier moves can be restored as group weapons.
+  - L9: single-player death is unchanged (no box).
+
+Acceptance criteria:
+  1. Dropped weapons (G and the multiplayer death drop) show the weapon's own world model; the weapon box
+     model is no longer used anywhere. No box without a weapon appears; its ammo is discarded (L1). A map
+     that places an ammo-only weapon box loads without it.
+  2. Maps that place Half-Life NPCs, items, snarks, tripmines, grenades or announcers load without them and
+     without errors, and nothing precaches their files. This includes monster makers (they create nothing)
+     and breakable crates that would drop Half-Life items (they drop nothing). The mod's weapons and ammo,
+     brush entities, triggers and generic props are unaffected. The map's summary line counts each removed
+     group.
+  3. A list mode shows, without changing anything, every unreferenced file in models, sound and sprites
+     (outside the common, player and UI sounds), each with its groups and size, a summary by group, and the
+     files that stay with their reason. Running it leaves the install byte-for-byte unchanged. It refuses to
+     produce a list if game code it treats as unused could still create an entity that is not filtered.
+  4. Files the engine, the menus (including the player-setup model preview), the mod's HUD and text files,
+     the maps I play, the kept doors, buttons, chargers and breakables, and the dev-asset import need, stay.
+  5. Files are moved only after the human has explicitly confirmed that exact list in the conversation (the
+     group summary and token are enough). An agent message, the coordinator's pre-approval of the direction,
+     or acceptance of the defaults is not confirmation. If the list changes after it was confirmed, the move
+     refuses to run until the new list is confirmed. Moved files go to the quarantine with a manifest that
+     records their groups; nothing is deleted.
+  6. One command brings a group back (for example the NPCs) from every manifest, byte for byte, and refuses
+     to overwrite a different file; it tells the user which setting to start the game with. With that
+     setting, that group spawns again (for example a scientist appears with no missing-file message). A
+     second command clears the "kept" mark so the next list proposes that group again, behind the same
+     confirmation. A full restore of a manifest still works after a group restore.
+  7. After the move, single-player and a listen server with a second client on de_crossfire start and play:
+     the HK USP and the Colt Python fire, give works, the G drop and the death drop show the weapon's model
+     and can be picked up, the menus (main, options, player setup, create server) open, the dev-asset import
+     still succeeds, and the logs show no missing-file message for any moved file and no Host_Error or
+     Sys_Error.
+  8. Automated tests pass: the game self-test (filter lists, group setting, weapon-box decision) and the
+     tool's tests, which run on throw-away folders only, never on D:\Games. No existing test changes.
+  9. The README describes the groups, the list, move, group restore and unkeep steps, the start setting, and
+     the confirmation gate.
+
+Edge cases:
+  - Running the list again after the move shows nothing to move.
+  - An unknown or non-restorable group name in the setting is ignored and reported once in the console; an
+    unknown group name in the restore command is an error and nothing moves.
+  - Enabling a group with the setting without restoring its files would ask for missing files; the README
+    and the restore message say to restore first.
+  - A later Half-Life map (for example the campaign) shows missing-file warnings (not fatal) and loses its
+    NPCs and items; the fix is a group restore plus the setting.
+  - A move that fails part-way leaves a manifest of what was moved, so restore still works.
+  - A Steam "verify files" that puts files back is harmless; the next list shows them again.
+  - D:\Games\valve stays the mod's base only, not a copy used to play stock Half-Life.
+
+Out of scope:
+  - Maps, WADs, the menu folders (gfx, resource), the common, player and UI sounds, the mod's own folder;
+    deleting anything (emptying the quarantine is the human's own manual step); running the tool from the
+    build or run scripts; playing stock Half-Life from D:\Games\valve.
