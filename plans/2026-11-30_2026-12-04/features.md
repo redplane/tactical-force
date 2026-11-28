@@ -122,9 +122,17 @@ accuracy as it changes, so that I know when a shot is worth taking.
   spread, with CS-like movement factors, decay and shot fade), not from CS's per-weapon gap table. A
   resting gap can therefore differ a little from CS's (Glock about 16 px instead of 18 px at 1080p)
   (OQ-B4).
-- Given style 2 with a bullet weapon, then the circle's radius on screen equals the current spread.
-  In a shot-group test at rest, running, crouched and after a 10-shot spray, at least 95% of impacts
-  land inside the circle drawn at the moment of firing (OQ7).
+- Given styles 0 and 1, then the gap and line length never exceed the largest CS 1.6 crosshair (gap
+  capped at 15 units of a 480-line screen, about 34 px at 1080p). Any user gap setting is added after
+  the cap. (Human: "Crosshair is too big, consider limit them like what Counter strike does".)
+- Given style 2 with a bullet weapon, then the circle's radius on screen equals the current spread, up
+  to the same maximum radius (about 34 px at 1080p, spread 0.047). Above it the circle is capped and not
+  exact, for example the Shotgun, the Glock secondary above 0.047, and airborne states. The human
+  accepted this.
+- Given style 2 with the spread below the cap, then in a shot-group test at rest, running, crouched and
+  after a 10-shot spray, at least 95% of impacts land inside the circle drawn at the moment of firing
+  (OQ7).
+- Given a weapon with a secondary mode, then the circle shows the mode of the button held.
 - Given style 2, when the resolution or field of view changes, then the circle still marks the true
   spread.
 - Given an "other weapon", then the crosshair widens with movement and air and tightens when crouched,
@@ -133,14 +141,18 @@ accuracy as it changes, so that I know when a shot is worth taking.
   no per-weapon crosshair code.
 - Given any style, then the stock Half-Life crosshair is never drawn as well. There is no stock
   style (decision 5).
-- Given a new player, then the default is style 0, CS green, dynamic on (OQ4).
+- Given a new player, then the default is style 0, CS green, dynamic on (OQ4), semi-transparent
+  (alpha 130, was 200). (Human: "I want crosshair color to be transparent, the thick color is so cheap".)
 - The human approved a mockup of the three styles at rest, running and spraying before
   implementation (OQ9).
 
 **Edge cases & error handling**
 - Resolutions 1280x720, 1920x1080, 2560x1440, and 4:3 and ultra-wide aspect ratios: the crosshair is
   centred, crisp, and the same relative size.
-- Very high spread (airborne spray): the crosshair stays on screen and does not cover the whole view.
+- Very high spread (airborne spray): the crosshair is bounded by the CS maximum, so it stays on screen
+  and does not cover the whole view.
+- Windowed mode: sizes match fullscreen at the same resolution. A small resting pistol circle is
+  correct because the circle is exact; this was checked and is not a bug.
 - Lag in multiplayer: the crosshair follows the local predicted state with no visible stutter.
 - No noticeable frame-time cost compared with the stock crosshair.
 
@@ -163,6 +175,8 @@ my choice between sessions, so that it suits my eyes and my screen.
 - Given I quit and start the game again, then my settings are kept.
 - Given dynamic off, then the crosshair stays at its resting size. Accuracy is still real, so only the
   display stops moving.
+- Given a new player, then the default alpha (transparency) is 130 (was 200). Alpha applies to every
+  part of the crosshair, outline included.
 - Given multiplayer, then my settings affect only my screen. A server cannot change them.
 
 **Edge cases & error handling**
@@ -230,3 +244,9 @@ the human through the product owner.
 - 2026-11-28: F10.2 records the OQ-B4 note: line gaps come from each weapon's profile and can differ a
   little from CS's gap table. F10.4 clarifies that a hidden HUD includes `hud_draw 0` and the game hiding
   the HUD. Both mirror P10b's description.txt (criteria 4a and 20).
+- 2026-11-28: P10b Revision 3, after shipping (PrimeXT #7, tf-base-7; hl #10). F10.2 now caps the line gap
+  and the circle at the CS 1.6 maximum (about 34 px at 1080p). The 95%-inside circle test applies only
+  below that cap; above it the circle is capped and not exact (the human accepted this, "1. a"). F10.2 and
+  F10.3 now have a default alpha of 130 (was 200). The windowed "too small" report was checked: not a bug.
+  A follow-up for a larger circle minimum size (the human chose "2. b") is in progress; its wording will
+  come from the developer.
