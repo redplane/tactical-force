@@ -21,6 +21,11 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
 - **Pull requests:** GitHub, merge commits, branch `features/<slug>`. Agents may merge their own PR
   once its tests pass; deleting repos or branches needs explicit human confirmation.
 - **Never commit** Valve/Counter-Strike game content (maps, WADs, models) or large screenshots.
+- **Weapon assets:** models in `models/weapons/<code>/{v,p,w}_<code>.mdl` (related files such as
+  `T.mdl` keep the stem); main fire sound `sound/weapons/<code>/<code>.wav`, other sounds
+  `<role>_<code>.wav`; HUD sprites `sprites/weapons/<code>/<role>_<code>.spr`; ammo types the same
+  under `ammo/<ammo>/`. Third-party assets reach a dev install only via
+  `scripts\import-dev-assets.bat` and are never committed.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.
