@@ -1,0 +1,10 @@
+Not verified in this run (reason: no Half-Life content is installed; only valve\maps\de_crossfire.bsp exists):
+- E3/E3b on c1a0..c1a2 and c2a1: replaced by a test map (de_crossfire copy with 31 listed entities added to its
+  entity lump). The counts match (31 removed = 18 weapons + 13 ammo). The scripts are in .tools\p11a (not committed).
+- E4 (kill a Barney / grunt and see no drop): the NPC drop code was removed and the NPCs spawn and survive, but no
+  NPC was killed, because the player has no weapon. Verified by code inspection only.
+- E5 (tripmine beam explosion, func_tankrocket firing): monster_tripmine, monster_snark, barney, human grunt and alien
+  grunt spawn from the test map and run 20+ frames with no error and are not counted by the filter. A tank rocket
+  and the tripmine explosion were not exercised (func_tankrocket needs a brush model and a target).
+- cycler_weapon with a missing model crashes the engine in the test map; it was left out of the map (unrelated to this change,
+  caused by the missing HL model).
