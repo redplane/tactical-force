@@ -1,0 +1,18 @@
+Not verified or only partly verified in this run (no Half-Life maps are installed; only de_crossfire exists; a test map made
+from a de_crossfire copy was used, scripts in .tools\p11a, not committed):
+- E7 hitgroup multipliers on players (head x4, stomach x1.25, legs x0.75): covered by the PlayerHitgroupMultiplier self-test
+  cases and the one-line use in CBasePlayer::TraceAttack, but no real second-client hit was scored (aiming two clients is not
+  scriptable here). Range falloff WAS checked: TFSHOT lines at 358 / 633 / 1432 / 1880 units gave 28 / 25 / 17 / 14 (and 16 at
+  1511, 13 at 1883), equal to int( 34 * 0.79^(d/500) ).
+- E10 third-person model (R1): the thirdperson camera cannot be rotated in this engine build (cam_* commands did nothing), so
+  the p_ model in the hand and the w_ model's orientation were not confirmed. The w_ / ammo models on the floor render (thin
+  dark shapes in the screenshots). An unrelated "Couldn't create instance for entity 1" line appears in thirdperson.
+- E4 sounds: s_show 1 printed `weapons/hk-usp/hk-usp.wav` and the pickup sound `items/9mmclip1.wav` being played; the reload and
+  draw sounds (baked into the model) and the dry-fire click were not individually listed. No "Could not load sound" for
+  any USP sound.
+- E4 muzzle flash: the muzzle smoke and flash show in the screenshot (from the model event / server flag).
+- E12: no .tbn cache file was written (none exists for these models); nothing logged as an error.
+- E14: the ammo box models are in the world and textured-looking; a close-up of w_45acp was not captured.
+- E16: SP respawn after death needs a save (the dead player cannot respawn without one), so "respawn" was checked in
+  multiplayer (client B: 12 | 24, 100 HP after respawn) and on map load (12 | 24).
+- E13 HUD pickup history showed the .45 icon and "+12"; at 100 reserve the box stayed (TF ammo pickup log lines).

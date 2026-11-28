@@ -43,6 +43,9 @@ copy /y "%SRC%\game_dir\delta.lst" "%DST%\" >nul || exit /b 4
 copy /y "%SRC%\game_dir\*.fnt" "%DST%\" >nul || exit /b 4
 rem Our content last, so it wins.
 xcopy /e /i /y /q "%ROOT%\content\%GAMEDIR%" "%DST%" >nul || exit /b 4
+rem Dev assets (HK USP models, sounds, HUD sprites) come from the developer's own copies; never committed. A failure only warns.
+call "%~dp0import-dev-assets.bat" %ARCH%
+if errorlevel 1 echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat)
 echo GAME %ARCH% OK
 exit /b 0
 
