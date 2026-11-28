@@ -16,6 +16,7 @@ if not exist "%HL_ROOT%\valve\liblist.gam" (echo Half-Life data not found in "%H
 if not exist "%ROOT%\dist\%ARCH%\xash3d.exe" (echo Engine not built: run scripts\build-engine.bat %ARCH% & exit /b 1)
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\bin\server_amd64.dll" (echo Game not built: run scripts\build-game.bat %ARCH% & exit /b 1)
 
+if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\hk-usp\v_hk-usp.mdl" echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat). The HK USP will be invisible and silent.
 set ARGS=
 :collect
 if "%~1"=="" goto launch

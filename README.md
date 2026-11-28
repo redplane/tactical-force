@@ -64,18 +64,35 @@ The 14 Half-Life player weapons and their ammo pickups are gone from both DLLs. 
 loads normally: the game removes those entities on purpose at map load (and when `give` or `game_player_equip`
 asks for one), using an explicit list of removed classnames. With `developer 1` the console prints one line per
 map, `TF map filter: removed N Half-Life entities (...)`; `developer 2` also lists each entity. Wall tripmines,
-monster snarks and rocket turrets still work; NPCs drop no weapon. Until P11c the player spawns with no weapon. The HEV suit is gone too (P11b): every player spawns with 100 HP, no armour and no HEV voice, and the HUD and flashlight need no suit.
+monster snarks and rocket turrets still work; NPCs drop no weapon. The player spawns with the HK USP (see below). The HEV suit is gone too (P11b): every player spawns with 100 HP, no armour and no HEV voice, and the HUD and flashlight need no suit.
 Details and how to extend the list: `game\primext\TACTICAL_FORCE.md`. A dev build (`-DTF_DEV_TESTS`) also has
 `tf_weapons_selftest`.
+
+## HK USP and the .45 ACP ammo (P11c)
+
+The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 24 in reserve, in single-player and
+multiplayer. It behaves like the Counter-Strike 1.6 unsilenced USP: strictly semi-automatic (one shot per press, at
+most one every 0.15 s), 12-round magazine, reload 2.7 s, damage 34 falling off 0.79x per 500 units (head x4, stomach
+x1.25, legs x0.75 on players), a 2 degree view kick per shot, no secondary fire. Ammo is the data-driven `.45 ACP`
+type (max 100, `ammo_45acp` pickup gives 12 and stays on the ground when you are full). Details and the code layout:
+`game\primext\TACTICAL_FORCE.md`.
+
+**Dev assets.** The USP's models, sounds and HUD sprites come from a downloaded add-on and a Counter-Strike install.
+They are never committed. `scripts\import-dev-assets.bat [x64]` copies 15 files into `dist\x64\tactical-force`, renamed
+to the weapon-code convention (`models\weapons\hk-usp\v_hk-usp.mdl` ...), only if each file's SHA-256 matches the pinned
+value; it never writes to the source folders. `scripts\build-game.bat` runs it at the end and only prints
+`WARNING: dev assets not imported` on failure; `scripts\run.bat` warns when `v_hk-usp.mdl` is missing. Without the assets
+the game still starts and runs, but the USP is invisible and silent. Exit codes: 0 all copied, 6 a hash mismatch (that
+file is skipped), 7 a source file is missing.
 
 ## Accuracy (bullet spread)
 
 Bullet spread reacts to movement, being airborne, crouching and sustained fire, with the same values in
 single-player and multiplayer. The model has three archetypes, each taken from Counter-Strike 1.6: pistol
-(accuracy window), rifle/SMG (shots fired) and fixed cone. **No weapon has a profile yet**: the Half-Life
-weapons were removed in P11a and the first Tactical Force weapon (the HK USP, a pistol profile) arrives in
-P11c. The CS Glock-18, Desert Eagle, MP5 Navy and M3 numbers now live only in the dev self-test, as test
-fixtures that exercise all three archetypes. View punch is unchanged. Client prediction uses the same shared
+(accuracy window), rifle/SMG (shots fired) and fixed cone. The only weapon with a profile is the HK USP (pistol:
+standing 0.0080 at rest up to 0.0400 in sustained fire, ducking x0.8, moving 0.0180, airborne 0.0960, back to rest
+1.46 s after the last shot). The CS Glock-18, Desert Eagle, MP5 Navy and M3 numbers live only in the dev self-test, as
+test fixtures that exercise all three archetypes. View punch is unchanged. Client prediction uses the same shared
 code as the server.
 
 Tester cvars: `tf_spread_debug 1` (client) draws the current spread readout at the top right (`[predicted]` or
@@ -125,7 +142,9 @@ build (`-DTF_DEV_TESTS`) has `tf_crosshair_selftest` and `tf_test_profile <weapo
 
 | Name | Purpose | Required | Default | Example |
 |---|---|---|---|---|
-| `HL_ROOT` | Folder containing the Half-Life `valve` directory (`run.bat`) | optional | `D:\Games` | `D:\Games` |
+| `HL_ROOT` | Folder containing the Half-Life `valve` directory (`run.bat`; `import-dev-assets.bat` also reads `valve\models` for the ammo model, falling back to `CS_ROOT\valve\models`) | optional | `D:\Games` | `D:\Games` |
+| `TF_USP_ADDON_DIR` | The downloaded HK USP add-on's `czero_addon` folder (unsilenced version), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\01_usp_compact\czero_addon` | `D:\assets\01_usp_compact\czero_addon` |
+| `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |
 | `PYTHON` | Python for the engine build (`build-engine.bat`) and for the map pipeline (`build-maps.bat`, `smoke-map.bat`) | optional | `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` | `C:\Python312\python.exe` |

@@ -1,0 +1,39 @@
+# E4/E4a/E4c: hold 120 frames fires once (clip 12 to 11); right click: no TFSHOT/TFSPREAD line; 8 more taps drain the magazine
+479:E4A_HOLD_BEGIN 
+481:TFSHOT fire clip=11
+491:E4A_HOLD_END 
+492:E4A_REPRESS 
+493:TFSHOT fire clip=10
+498:E4C_RIGHTCLICK_BEGIN 
+499:E4C_RIGHTCLICK_END 
+500:E4_DRAIN_BEGIN 
+501:TFSHOT fire clip=9
+506:TFSHOT fire clip=8
+510:TFSHOT fire clip=7
+514:TFSHOT fire clip=6
+519:TFSHOT fire clip=5
+523:TFSHOT fire clip=4
+527:TFSHOT fire clip=3
+531:TFSHOT fire clip=2
+535:E4B_LAST_AND_DRY 
+536:TFSHOT fire clip=1
+540:TFSHOT fire clip=0
+544:TFSPREAD server p=1 w=USP reset=reload
+545:E4B_DRY_END 
+546:E4_RELOADED 
+549:TFSHOT fire clip=11
+555:TFSHOT fire clip=10
+559:TFSHOT fire clip=9
+563:TFSHOT fire clip=8
+567:TFSHOT fire clip=7
+571:TFSHOT fire clip=6
+# E4b: dry click (separate run)
+480:TFSHOT fire clip=11
+490:TFSHOT fire clip=10
+529:TFSHOT fire clip=1
+533:E4B_LAST 
+534:TFSHOT fire clip=0
+538:TFSHOT dry click (clip 0) latch=1
+539:E4B_FIRST_PRESS_DONE 
+540:TFSPREAD server p=1 w=USP reset=reload
+541:E4B_DRY_END 
