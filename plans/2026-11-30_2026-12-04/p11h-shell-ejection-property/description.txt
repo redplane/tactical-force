@@ -1,0 +1,42 @@
+P11h — Weapons declare whether they eject shells (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.8. The human accepted every open question at its
+default on 2026-11-28 (OQ-H1, OQ-H2; relayed by the coordinator).
+
+Depends on: P11g (view model always mirrored, tf-base-16). Fork base: tf-base-16. Blocks: P11i (the Colt
+Python is the first weapon that ejects no shells).
+
+Requirement (human's words, relayed by the coordinator):
+  "CBasePlayerWeapon must carry a property that says whether a weapon ejects shells."
+
+User story:
+  - As a player, I see brass shells only from weapons that really eject them, so a revolver does not throw
+    shells.
+
+Terms:
+  - Shell flag: a fixed, per-weapon yes/no value that says whether the weapon ejects a spent shell when it
+    fires. It is set by the weapon's code and cannot change while playing.
+
+Acceptance criteria:
+  1. Every weapon has the shell flag. It is read-only once the weapon exists, each weapon sets its own value,
+     and it can be read on the weapon base class (CBasePlayerWeapon) (OQ-H1, resolved: the value may be held
+     in shared weapon code as long as the base class exposes it read-only, as was done for the chamber flag).
+  2. A weapon that does not set the flag ejects shells (the default is "ejects shells").
+  3. A weapon whose flag is "no shells" never spawns a shell: not for the shooter and not for any other
+     player, in single-player and multiplayer, with cl_lw 0 and cl_lw 1.
+  4. The HK USP's flag is "ejects shells". Its shells look and behave exactly as after P11g (same position,
+     same direction, the shooter's true right), for the shooter and for other players.
+  5. Shooting, sound, tracer, muzzle flash, accuracy and ammo do not change for either value.
+  6. The developer self-test checks the default value, the HK USP's value, and that "no shells" and "ejects
+     shells" both reach the code that spawns shells unchanged; all its checks pass.
+  7. Single-player and a listen server with a second client run with no Host_Error.
+
+Edge cases:
+  - Until P11i there is no weapon with "no shells" in the game. The "no shells" case is covered here by the
+    self-test and is checked in game with the Colt Python in P11i (OQ-H2, resolved).
+  - In multiplayer, another player's shot must follow the shooter's weapon value, not the watching client's
+    own weapon.
+
+Out of scope:
+  - Moving the shell origin to model attachment 1 (P11g OQ-G3); new shell models; a console setting that
+    turns shells on or off.
