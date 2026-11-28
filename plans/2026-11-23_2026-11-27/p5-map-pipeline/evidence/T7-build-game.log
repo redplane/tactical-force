@@ -1,0 +1,55 @@
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+-- External vcpkg installation found at path: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\vcpkg
+-- Running vcpkg install
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x64-windows-static...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+The following packages are already installed:
+    fmt:x64-windows-static@10.1.0 -- git+https://github.com/microsoft/vcpkg@d8209382ca192426861c6aa91d217ea8512bda46
+    imgui:x64-windows-static@1.89.9 -- git+https://github.com/microsoft/vcpkg@37d78911bfdf98548568771acd72f7e6a88d1e58
+    physx:x64-windows-static@4.1.2#6 -- D:\big-projects\hl\game\primext\./vcpkg-overlay/ports\physx
+  * vcpkg-cmake:x64-windows@2023-05-04 -- git+https://github.com/microsoft/vcpkg@88a7058fc7fa73a9c4c99cfcae9d79e2abf87a5a
+  * vcpkg-cmake-config:x64-windows@2022-02-06#1 -- git+https://github.com/microsoft/vcpkg@8d54cc4f487d51b655abec5f9c9c3f86ca83311f
+The package fmt provides CMake targets:
+
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt)
+
+    # Or use the header-only version
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt-header-only)
+
+imgui provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(imgui CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE imgui::imgui)
+
+All requested installations completed successfully in: 320 us
+-- Running vcpkg install - done
+-- Library postfix: _amd64
+-- Building for 64-bit
+-- Compiled binaries output directory: D:/big-projects/hl/.tools/build/primext-x64/RelWithDebInfo/tactical-force/bin/
+-- Configuring done (4.8s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/big-projects/hl/.tools/build/primext-x64
+[1/5] Updating build info
+-- Build info up to date: tf-base-1-36-gaf80ca8
+[2/5] Building CXX object client\CMakeFiles\client.dir\render\gl_imgui_backend.cpp.obj
+D:\big-projects\hl\game\primext\public\build_enums.h(132): warning C4005: 'BIT': macro redefinition
+D:\big-projects\hl\game\primext\game_shared\vector.h(26): note: see previous definition of 'BIT'
+[3/5] Building CXX object client\CMakeFiles\client.dir\cdll_int.cpp.obj
+D:\big-projects\hl\game\primext\public\build_enums.h(132): warning C4005: 'BIT': macro redefinition
+D:\big-projects\hl\game\primext\game_shared\vector.h(26): note: see previous definition of 'BIT'
+[4/5] Linking CXX shared library RelWithDebInfo\tactical-force\bin\client_amd64.dll
+[4/5] Install the project...
+-- Install configuration: "RelWithDebInfo"
+-- Installing: D:/big-projects/hl/dist/x64/tactical-force/bin/client_amd64.pdb
+-- Up-to-date: D:/big-projects/hl/dist/x64/tactical-force/bin/client_amd64.lib
+-- Installing: D:/big-projects/hl/dist/x64/tactical-force/bin/client_amd64.dll
+-- Up-to-date: D:/big-projects/hl/dist/x64/tactical-force/bin/server_amd64.pdb
+-- Up-to-date: D:/big-projects/hl/dist/x64/tactical-force/bin/server_amd64.lib
+-- Up-to-date: D:/big-projects/hl/dist/x64/tactical-force/bin/server_amd64.dll
+GAME x64 OK
