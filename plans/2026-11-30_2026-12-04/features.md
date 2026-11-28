@@ -307,9 +307,11 @@ Terms used below:
 | F11.4 | Drop (G), pick-up and one weapon per slot  | Must   | P11d weapon drop and slots    | F11.3               |
 | F11.5 | HK USP tracer from the barrel, shorter     | Must   | P11e HK USP tracer            | F11.3, F11.4        |
 | F11.6 | Round in the chamber (reload to 12 + 1)    | Must   | P11f chambered round          | F11.3, F11.4        |
+| F11.7 | View model always mirrored; no cl_righthand | Must  | P11g view model always mirrored | F11.5, F11.6      |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
 builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
+then P11g (added 2026-11-28, view model always mirrored; built on P11f for merge order),
 strictly in sequence. P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
@@ -651,10 +653,56 @@ chamber, so I hold 12 + 1 = 13 rounds, as with the real pistol. Reloading from e
 
 ---
 
+### F11.7 — View model always mirrored; remove `cl_righthand` (P11g)
+
+Requested by the human on 2026-11-28: "I want to remove cl_righthand, I want cl_righthand always be 1.
+That means this game will flip the v model from Counter-Strike." Design and defaults approved by the human
+on 2026-11-28 ("do it"), OQ-G1 to OQ-G3. It amends F11.5: criterion 1's "`cl_righthand` 0 and 1" becomes one
+mirrored case.
+
+Terms:
+- **Mirrored:** the view model is drawn as the former `cl_righthand 1` drew it. The Counter-Strike `v_`
+  models are made for the other hand, so the mirror puts them on the right of the screen.
+
+**User story.** As a player, I always see my weapon held on the right of the screen, drawn the way
+Counter-Strike draws it, with no hand setting to get wrong.
+
+**Acceptance criteria**
+- Given first person, then the HK USP view model is always drawn mirrored, on the right of the screen,
+  with no inside-out or missing faces, idle and while firing, in single-player and on a listen server.
+- Given the console, then `cl_righthand` is not a game setting: it is not registered, not saved to
+  `config.cfg` and in no menu. Typing `cl_righthand 0` or `set cl_righthand 0` leaves the view model
+  mirrored.
+- Given an existing `config.cfg` with a `cl_righthand` line, when the game starts, then there is at most
+  one console warning and no error, and the line is gone after the next config save.
+- Given I fire the USP, then the muzzle flash and the tracer start are at the drawn barrel, and the tracer
+  points back to the barrel tip at view-model field of view 50, 90 and 120. Shells come out on the right.
+- Given the muzzle is not available (view model not drawn recently, or `r_drawviewmodel 0`), then the
+  tracer starts from the fixed point near the shooter's right hand, for every shooter, the local player
+  included (OQ-G1).
+- Given a listen server with a second client, then each client mirrors only its own view model; other
+  players' `p_` models and tracers, and my weapon in third person, are unchanged from F11.5.
+- Given the developer self-test, then it checks that the mirror is on and that `cl_righthand` is not
+  registered, and all checks pass.
+- Given `game/primext/TACTICAL_FORCE.md`, then it documents the fixed mirror, the removed cvar and the asset
+  rule "`v_` models must use Counter-Strike handedness" (OQ-G2: there only, not in `CLAUDE.md`).
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- A future `v_` model made for the Half-Life hand would show on the left; accepted, by the asset rule.
+- If the mirrored USP shows on the left, the developer stops and reports to the human (OQ-G1).
+- The engine renderer fallback (`gl_renderer 0`) does not mirror, as today; debug only.
+
+**Out of scope / assumptions**
+- Shell ejection from attachment 1 (OQ-G3); the fixed right-side origin stays.
+- Mirroring under `gl_renderer 0` (needs an engine change); a player hand option; x86.
+
+---
+
 ### Open questions (P11)
 
 None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) and OQ-F1 to
-OQ-F4 (P11f) the same day. Anything new goes back to the human
+OQ-F4 (P11f) and OQ-G1 to OQ-G3 (P11g) the same day. Anything new goes back to the human
 through the product owner.
 
 ### Change log (P11)
@@ -675,3 +723,9 @@ through the product owner.
   F11.3 gained a change note: CS 1.6 parity now deviates, because a tactical reload gives 12 + 1. F11.6
   adds two edge cases the draft does not state: an interrupted reload, and save/load with 13 loaded
   (both from the design).
+- 2026-11-28: F11.7 (P11g, view model always mirrored) added from the human's request and the architect's
+  draft in `p11g-viewmodel-always-mirrored/`. The human approved the design and the defaults OQ-G1 to OQ-G3
+  ("do it"). F11.5 criterion 1's "`cl_righthand` 0 and 1" clause is replaced by F11.7: the cvar is removed
+  and the view model is always mirrored, so that criterion now has one mirrored case. The F11.5 text and the
+  delivered P11e files are left as delivered. F11.5's fallback rule ("near the shooter's right hand") now
+  holds for the local player in every case (OQ-G1).
