@@ -57,15 +57,26 @@ slice into the game folder, for checking only). With `gl_renderer 0` (engine ren
 Objectives come from `func_bomb_target`, `info_bomb_target` and `info_tf_objective` (key `label`); see
 `game\primext\TACTICAL_FORCE.md`. The minimap has no text label.
 
+
+## Weapons (Half-Life weapons removed, P11a)
+
+The 14 Half-Life player weapons and their ammo pickups are gone from both DLLs. A map that still places them
+loads normally: the game removes those entities on purpose at map load (and when `give` or `game_player_equip`
+asks for one), using an explicit list of removed classnames. With `developer 1` the console prints one line per
+map, `TF map filter: removed N Half-Life entities (...)`; `developer 2` also lists each entity. Wall tripmines,
+monster snarks and rocket turrets still work; NPCs drop no weapon. Until P11c the player spawns with no weapon.
+Details and how to extend the list: `game\primext\TACTICAL_FORCE.md`. A dev build (`-DTF_DEV_TESTS`) also has
+`tf_weapons_selftest`.
+
 ## Accuracy (bullet spread)
 
-Bullet spread now reacts to movement, being airborne, crouching and sustained fire, with the same values in
-single-player and multiplayer. Values come from Counter-Strike 1.6 (Glock primary/secondary = Glock-18
-semi/burst, Python = Desert Eagle, MP5 bullets = MP5 Navy, Shotgun = M3). CS has no moving/crouch term for the
-MP5 and none at all for the M3, so those use CS's own crosshair factors, and the CS Glock burst (secondary) has a moving spread tighter than standing, so its moving value is set to standing x1.5 (a TF extension, not CS). Moving factors are x1.5 blended by speed up to
-250 u/s, crouched x0.5, Shotgun airborne x2). The MP5 first shot has zero spread (CS behaviour). The Python does
-not widen at its 0.75 s fire rate and the Glock primary barely does; the Shotgun does not widen (CS values at
-Half-Life's fire rates). View punch is unchanged. Client prediction uses the same shared code as the server.
+Bullet spread reacts to movement, being airborne, crouching and sustained fire, with the same values in
+single-player and multiplayer. The model has three archetypes, each taken from Counter-Strike 1.6: pistol
+(accuracy window), rifle/SMG (shots fired) and fixed cone. **No weapon has a profile yet**: the Half-Life
+weapons were removed in P11a and the first Tactical Force weapon (the HK USP, a pistol profile) arrives in
+P11c. The CS Glock-18, Desert Eagle, MP5 Navy and M3 numbers now live only in the dev self-test, as test
+fixtures that exercise all three archetypes. View punch is unchanged. Client prediction uses the same shared
+code as the server.
 
 Tester cvars: `tf_spread_debug 1` (client) draws the current spread readout at the top right (`[predicted]` or
 `[server]` with `cl_lw 0`) and logs one `TFSPREAD client ...` console line per predicted shot; `tf_spread_log 1`
