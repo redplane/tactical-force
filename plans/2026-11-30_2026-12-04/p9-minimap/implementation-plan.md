@@ -164,3 +164,32 @@ same `glsl/common/minimap_compose_{vp,fp}.glsl` files; the dev command `tf_test_
 Measured: full pass 10 to 37 ms (de_crossfire, 876x1644 texels); a band 5 to 10 ms when idle but 15 to 21 ms during a
 fast climb (above the design's 10 ms target; GPU synchronised in the log); HUD draw 0.03 ms average, 0.08 to 0.13 ms
 worst. Evidence and what was not run (E7): `evidence/README.md`.
+
+## 11. Addendum: polish round (fork branch `tf/p9-minimap-polish`, tag `tf-base-4`)
+
+Three fixes approved by the human after reviewing `tf-base-3`.
+
+1. **Fainter view cone.** Strength is now `CONE_STRENGTH` 0.12, drawn additively with a soft wedge texture that fades
+   towards the tip (warm yellow 1.0/0.88/0.45). Measured on de_crossfire (same view, build with and without cone): about
+   +15 to +20 of 255 on dark, mid and bright floor alike, so contrast under the wedge is kept. Why additive and not
+   alpha: the TriAPI alpha test drops texels with a low alpha (a wedge baked at 0.16 alpha did not draw at all in single
+   player), and the colour is premultiplied by its alpha, so a low-alpha fill came out as a dark wedge.
+2. **Band redraw during a fast climb.** Finding: the 15 to 21 ms were not bake cost. The bake is cheap (CPU about 1.3 ms,
+   GPU 0.4 to 2 ms by timer query). With vsync on, the first draw of a bake waits for the previous frame to finish
+   (about 14 ms); that wait was logged as bake time (the build before logged the same with vsync on; with `gl_vsync 0`
+   the same climb showed 2 to 6 ms). Chosen approach: (a) the developer log drains the queued frame before it starts the
+   clock and also prints the GPU time (timer query), so the log shows the bake alone, and (b) the pre-warm is
+   direction-aware (the band the player is moving towards first, with a large cache also the one after it), so the next
+   band is ready before the switch. Not chosen: cheaper pass, frame spreading, disk cache (nothing to save: the real cost
+   is already small). Result: during the climb avg 3 ms and worst 8 ms (none above 10 ms); only the first bake after a map load is slower (8 to 22 ms in the runs, cold shaders and targets). Numbers
+   before and after: `evidence/band-timing-before-after.txt`. The release build (log off) is unchanged except the
+   pre-warm order; the frame-queue wait is not our cost and cannot be removed by the minimap.
+3. **Smooth edges.** Every shape is now a quad textured with a small RGBA mask whose alpha falls off over about
+   1.2 px (circle, diamond, notched arrow, triangle built at VidInit from signed distances); the rim and the ticks are
+   strips with a soft cross-section profile texture; the cone is a wedge texture rebuilt when the FOV changes; the disc
+   has 96 segments and its edge sits under the soft rim. N/E/S/W and badge letters are the engine font (already smooth).
+   Checked at 1920x1080 and 1280x720 with sizes 128, default (0.24 of the height) and 480. Limit: the TriAPI alpha test
+   cuts the faintest part of a feather, so edges are smooth but not a perfect gradient. Zoomed pairs in `.tools\p9`.
+
+Not verified: a second real client (E7, still not run), any resolution other than the two above, and MSAA on/off
+(the shapes do not depend on it).
