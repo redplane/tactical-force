@@ -17,6 +17,9 @@ PASS LineLength at rest = size
 PASS LineLength grows by half the excess
 PASS LineLength capped at 3 x size
 PASS LineLength never below size
+PASS MinRadiusPx default at 1080p = 11.25 px
+PASS MinRadiusPx scales with height (720p = 7.5 px)
+PASS MinRadiusPx never inside a big dot and ring
 PASS SpreadToPixels spread 0 -> 0
 PASS SpreadToPixels 0.75 at fovY 73.74, H 1080 -> 540
 PASS SpreadToPixels doubling H doubles px
@@ -58,7 +61,7 @@ PASS DetectShot first shot after a stale gap -> shot
 PASS future weapon: resting spread from its profile alone
 PASS future weapon: lines and circle pixels follow the profile
 PASS future weapon: running widens the gap
-tf_crosshair_selftest: 60 passed, 0 failed
+tf_crosshair_selftest: 63 passed, 0 failed
 PASS GetProfile glock pistol
 PASS GetProfile python pistol
 PASS GetProfile mp5 shots

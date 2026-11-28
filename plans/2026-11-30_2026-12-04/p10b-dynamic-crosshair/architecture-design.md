@@ -22,6 +22,8 @@
 - **Size limits like CS.** [CSC] `cl_dll/ammo.cpp` caps the gap: `#define MAX_XHAIR_GAP 15` (line 1283) and, in `GetCrosshairGap` (1292-1464), `xhairGap = min(xhairGap + deltaGap, MAX_XHAIR_GAP)` on a shot, `xhairGap = max(xhairGap, minGap)`, and the user gap is added after the cap. CS scales by height: `ScaleForRes(value, height) = rint(value * height / 480)` (lines 1286-1290), the same as our `s`. We now use one generic cap: **the target gap is limited to `kMaxGap` = 15 units (33.75 px at 1080p; was unlimited, 95 px at 1080p for a Glock secondary spray in the mockup), the user gap is added after the cap, and the circle radius is limited to the same `kMaxGap · s` px (was 324 px).** The line length stays `size + 0.5 · (gap - restGap)`, so with the gap capped it is at most about 10 units (CS: `(distance - minDistance) · 0.5 + 5`). Per-weapon `Distances`/`minGap` tables are still not used (criterion 21).
 - **Transparency.** Default `tf_crosshair_alpha` 200 -> 130 (51 %). One alpha is applied to lines, dot, ring and the outline (the outline is not more opaque than the colour); the CS fire dip is relative: 40 units per shot down to 0.6 · alpha (78 at the default), recovering at 200 units/s up to alpha.
 - **Circle exactness.** Because the circle is capped at 0.047 tangent units at 1080p (15 · 2.25 px / 720 px per unit), it is exact for the Glock primary, the Python and the MP5 up to the CS limit, but no longer for the Shotgun (resting spread 0.0675), the Glock secondary beyond 0.047, and airborne pistols. E4 reports the share of impacts inside the circle per state.
+
+**Revision 4 (2026-11-28, circle minimum):** the human found the resting circle too small (7 px at 1080p). The minimum radius `rMin` is now `max(5 · s, dot/2 + thickness + 2)` px, 5 units = 11.25 px at 1080p (7.5 px at 720p, 15 px at 1440p). Reason: the 4.5 px dot has a radius of 2.25 px and the ring is 2.25 px thick, so r = 11.25 px leaves about 8 px of clear space between dot and ring (before: 2.5 px); it is a third of the CS maximum (33.75 px), so there is still room to grow. Below `rMin` the circle is larger than the spread, so the share of impacts inside it can only rise (criterion 5 is not hurt); the circle is exact (radius = spread) only from spread 0.0156 (11.25 px at 1080p) up to the cap 0.0469. The MP5 before its first shot, and a resting Glock (0.0100) or Python (0.0130), are drawn at the floor.
 **Changes in revision 2:**
 - base `tf-base-6`;
 - the real P10a sample API and the 6-byte `TFAccuracy` payload;
@@ -213,7 +215,7 @@ Visibility = Hidden | Dynamic | StockZoom
     `fovY = 2·atan(tan(m_iFOV/2)·3/4)`, the engine's 4:3-defined horizontal FOV.
 - **Drawn radius:**
   - `r = max(rTrue + max(gap, 0)·s, rMin)`.
-  - `rMin = dot/2 + thickness + 2 px` (6.5 px at 1080p with the defaults). That floor only ever makes
+  - `rMin = max(5·s, dot/2 + thickness + 2)` px (revision 4: 11.25 px at 1080p; it was 6.5 px). That floor only ever makes
     the circle *larger* than the truth, for example for the MP5's spread-0 first shot.
   - Rising is instant. Falling is smoothed with τ = 40 ms, so the circle is never smaller than the true
     spread at the moment of firing.

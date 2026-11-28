@@ -21,3 +21,11 @@ same spread and reports the share of impacts with `hypot(dx, dy) <= circle_tan`.
 | E11 | `E11-resolutions-windowed-fullscreen.txt`: radius_px scales exactly with height (Glock at rest 4.8 / 5.2 / 7.2 / 9.6 px at 720 / 768 / 1080 / 1440 lines); windowed and fullscreen 1920x1080 are identical |
 | E14 | dev-only `tf_test_profile 6 7` gives the crossbow the M3 profile: crouched circle 24 px at 1080p, readout "next shot 0.0338", no crosshair code change |
 | Not run | E12 `net_fakelag`, E13 frame cost, intermission and SP no-suit cases of E9, frame-by-frame 100 fps capture of E10 |
+
+## tf-base-8 (circle minimum raised, 2026-11-28)
+
+The minimum circle radius is `max(5 units, dot/2 + thickness + 2)`: 11.25 px at 1080p (7.5 px at 720p, 15 px at 1440p), was 6.5 px.
+Self-test 63 passed, 0 failed (3 new `MinRadiusPx` cases), P10a self-test 78/0. E4 after the change
+(`E4-circle-tables-tf-base-8.txt`, share of impacts inside the circle): Glock primary 100 / 100 / 100 % (duck / move / stand),
+Python 100 / 100 / 100 %, MP5 100 / 95 / 97 %, Shotgun duck 100 %; air and the Shotgun above the cap are unchanged by design;
+the Glock secondary stand 46.7 % (was 26.7 %). E11: radius at rest 7.5 / 11.25 / 15 px at 720 / 1080 / 1440 lines.
