@@ -29,12 +29,14 @@ Acceptance criteria:
      first start, and the line is gone after the next config save.
   4. The muzzle flash and the tracer start are at the drawn barrel of the mirrored model: the tracer still
      points back to the barrel tip at cl_viewmodel_fov 50, 90 and 120 (F11.5 criterion 1, now with one
-     mirrored case). Shells come out on the right, the same side as the drawn pistol.
+     mirrored case). Shells come out on the shooter's true right, the same side as the drawn pistol.
   5. When the muzzle position is not available (the view model was not drawn recently, or
-     r_drawviewmodel 0), the tracer starts from the fixed point near the shooter's right hand, in front of
-     the eye, for every shooter, the local player included (OQ-G1, resolved: the right side).
+     r_drawviewmodel 0), the tracer starts from the fixed point near the shooter's true right hand, in
+     front of the eye, for every shooter, the local player included (OQ-G1, resolved: the right side).
   6. Other players' weapon models (p_), their tracers, and the local player's weapon in third person are
-     unchanged from P11e. Each client mirrors only its own view model; nothing changes for other players.
+     unchanged from P11e, except the eye-fallback point, which is now on the right for every shooter
+     (criterion 5). Each client mirrors only its own view model. Where criteria 5 and 6 differ, criterion 5
+     wins (approved by the human on 2026-11-28).
   7. The developer self-test (tf_weapons_selftest) checks that the mirror is on and that the game does not
      register cl_righthand, and all its checks pass.
   8. game/primext/TACTICAL_FORCE.md documents the fixed mirror, the removed cvar, the harmless old config
@@ -57,3 +59,10 @@ Out of scope:
 
 F11.5 criterion 1 ("cl_righthand 0 and 1") is replaced by this task: recorded in ../features.md, P11
 change log. The delivered P11e files are not edited.
+
+Change note (2026-11-28, product-owner, after delivery in hl PR #21 / tf-base-16; approved by the human,
+"do it"): criteria 4 and 5 now say "the shooter's true right", and criterion 6 now excepts the
+eye-fallback point. Reason: the implementation found that the game code's "right" direction is the
+shooter's left, so the first run put shells and the eye fallback on the left. The delivered fix puts both
+on the true right for every shooter. P11e's eye fallback was on the left for other players (and its
+shells on the left); P11g corrected that, so criterion 5 wins over criterion 6 for other players.
