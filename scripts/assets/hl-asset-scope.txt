@@ -1,62 +1,39 @@
-# Tactical Force P11k: which Half-Life assets the clean-up tool may consider. Names only, no content.
-# Globs are relative to valve/ and support * only. Anything still referenced is kept anyway (see hl_unused_assets.py).
-# candidates
+# Tactical Force P11k/P11l: which Half-Life assets the clean-up tool may consider. Names only, no content.
+# Globs are relative to valve/ and support * only (* also matches /). A file is only moved if nothing references it any more
+# (live game code, engine paths, the menu, the mod's text files, HUD lists, sentences, kept models, maps played, the dev import).
+#
+# Directives: protect <glob>  (never a candidate)         keep <path>  (a candidate that always stays)
+#   group <name>              (a group; the globs that follow are its candidates; the first matching group wins)
+#   dead-code <fork glob>     (inside a group: code that is dead while the group is out of the install; its string literals no longer keep files)
+#   live-code <fork glob>     (an exception to dead-code)      dead-literal <text>  (a literal only dead code uses)
+# Never candidates (outside the globs below): gfx/, resource/, sound/common, sound/player, sound/UI, sound/sentences.txt,
+# sound/materials.txt, the WADs, maps/, events/ and every .cfg/.txt at the root.
+
+protect models/player.mdl
+protect models/player/*
+protect sprites/hud.txt
+keep sprites/weapon_question.txt     # kept dev entity (P11a)
+
+# ---- weapons: P11a/P11b/P11d families (P11k) and the weapon box model (P11l) ----
+group weapons
 models/v_*.mdl
 models/p_*.mdl
-models/w_357.mdl
-models/w_357t.mdl
-models/w_357ammo.mdl
-models/w_357ammot.mdl
-models/w_357ammobox.mdl
-models/w_357ammoboxt.mdl
-models/w_9mmar.mdl
-models/w_9mmart.mdl
-models/w_9mmarclip.mdl
-models/w_9mmarclipt.mdl
-models/w_9mmclip.mdl
-models/w_9mmclipt.mdl
-models/w_9mmhandgun.mdl
-models/w_9mmhandgunt.mdl
-models/w_argrenade.mdl
-models/w_argrenadet.mdl
-models/w_chainammo.mdl
-models/w_chainammot.mdl
-models/w_crossbow.mdl
-models/w_crossbowt.mdl
-models/w_crossbow_clip.mdl
-models/w_crossbow_clipt.mdl
-models/w_crowbar.mdl
-models/w_crowbart.mdl
-models/w_egon.mdl
-models/w_egont.mdl
-models/w_gauss.mdl
-models/w_gausst.mdl
-models/w_gaussammo.mdl
-models/w_gaussammot.mdl
-models/w_grenade.mdl
-models/w_grenadet.mdl
-models/w_hgun.mdl
-models/w_hgunt.mdl
-models/w_rpg.mdl
-models/w_rpgt.mdl
-models/w_rpgammo.mdl
-models/w_rpgammot.mdl
-models/w_satchel.mdl
-models/w_satchelt.mdl
-models/w_shotbox.mdl
-models/w_shotboxt.mdl
-models/w_shotgun.mdl
-models/w_shotgunt.mdl
-models/w_shotshell.mdl
-models/w_shotshellt.mdl
-models/w_sqknest.mdl
-models/w_sqknestt.mdl
-models/w_squeak.mdl
-models/w_squeakt.mdl
-models/w_suit.mdl
-models/w_suitt.mdl
-models/w_battery.mdl
-models/w_batteryt.mdl
+models/w_357*.mdl
+models/w_9mm*.mdl
+models/w_argrenade*.mdl
+models/w_chainammo*.mdl
+models/w_crossbow*.mdl
+models/w_crowbar*.mdl
+models/w_egon*.mdl
+models/w_gauss*.mdl
+models/w_hgun*.mdl
+models/w_rpg*.mdl
+models/w_satchel*.mdl
+models/w_shot*.mdl
+models/w_sqknest*.mdl
+models/w_suit*.mdl
+models/w_battery*.mdl
+models/w_weaponbox.mdl
 models/crossbow_bolt.mdl
 sound/weapons/*.wav
 sound/items/9mmclip*.wav
@@ -66,6 +43,100 @@ sound/items/cliprelease1.wav
 sound/items/guncock1.wav
 sound/items/gunpickup*.wav
 sprites/weapon_*.txt
-# always keep (even if unreferenced)
-keep sprites/weapon_question.txt      # cycler_weapon / weapon_question HUD list (kept dev entity, P11a)
-keep models/w_weaponbox.mdl           # P11d fallback box model
+
+# ---- grenades: snark, tripmine, grenade models and sounds ----
+group grenades
+dead-code server/entities/monster_snark.*
+dead-code server/entities/monster_tripmine.*
+models/w_grenade*.mdl
+models/w_squeak*.mdl
+models/v_tripmine.mdl
+sound/squeek/*.wav
+
+# ---- items: Half-Life pick-ups ----
+group items
+dead-code server/entities/item_healthkit.*
+dead-code server/entities/item_antidote.*
+dead-code server/entities/item_security.*
+dead-code server/entities/item_longjump.*
+dead-code server/entities/item_airtank.*
+dead-code server/entities/item_sodacan.*
+dead-code server/entities/env_beverage.*
+models/w_*.mdl
+models/can.mdl
+sound/items/*.wav
+
+# ---- npcs: Half-Life monsters, their projectiles and their sounds ----
+group npcs
+dead-code server/monsters/*
+live-code server/monsters/genericmonster.*
+live-code server/monsters/playermonster.*
+live-code server/monsters/spritemonster.*
+live-code server/monsters/mortar.*
+dead-code server/entities/controller_energy_ball.*
+dead-code server/entities/controller_head_ball.*
+dead-code server/entities/nihilanth_energy_ball.*
+dead-code server/entities/bigmomma_mortar.*
+dead-code server/entities/bullsquid_split.*
+dead-code server/entities/gargantua_stomp.*
+dead-code server/entities/apache_rocket.*
+dead-code server/entities/streak_spiral.*
+dead-code server/entities/info_bigmomma.*
+dead-literal models/w_grenade.mdl     # CGrenade::ShootTimed, called only from server/monsters
+dead-literal models/holo.mdl          # genericmonster special case for the HL training hologram
+sound/agrunt/*.wav
+sound/apache/*.wav
+sound/aslave/*.wav
+sound/barnacle/*.wav
+sound/barney/*.wav
+sound/boid/*.wav
+sound/bullchicken/*.wav
+sound/controller/*.wav
+sound/garg/*.wav
+sound/gman/*.wav
+sound/gonarch/*.wav
+sound/hassault/*.wav
+sound/headcrab/*.wav
+sound/hgrunt/*.wav
+sound/hornet/*.wav
+sound/houndeye/*.wav
+sound/ichy/*.wav
+sound/leech/*.wav
+sound/nihilanth/*.wav
+sound/roach/*.wav
+sound/scientist/*.wav
+sound/tentacle/*.wav
+sound/turret/*.wav
+sound/x/*.wav
+sound/zombie/*.wav
+
+# ---- voice: the announcer (speaker presets) and the HEV voice ----
+group voice
+dead-literal C1A0_
+dead-literal C1A1_
+dead-literal C1A2_
+dead-literal C1A3_
+dead-literal C1A4_
+dead-literal C2A1_
+dead-literal C2A2_
+dead-literal C2A3_
+dead-literal C2A4_
+dead-literal C2A5_
+dead-literal C3A1_
+dead-literal C3A2_
+sound/vox/*.wav
+sound/fvox/*.wav
+sound/holo/*.wav
+sound/tride/*.wav
+
+# ---- world: models, sprites and ambient sounds that nothing uses ----
+group world
+models/*.mdl
+sprites/*.spr
+sound/ambience/*.wav
+sound/buttons/*.wav
+sound/debris/*.wav
+sound/doors/*.wav
+sound/fans/*.wav
+sound/plats/*.wav
+sound/misc/*.wav

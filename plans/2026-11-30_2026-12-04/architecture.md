@@ -101,13 +101,16 @@ were **not** edited: P11 needs a goal section and feature IDs there (proposed F1
 | 9 | `p11i-colt-python/` (added 2026-11-28) | `tf-base-18` | **ready** (design and OQ-I1..I6 defaults accepted 2026-11-28, including the two self-test guards that widen: ammo ID 17, weapon ID 26; `description.txt` from §12 by the product-owner). `weapon_coltpython` (code `colt-python`, ID 26), `.357 Magnum` ammo `357mag` (ID 17, `ammo_357mag`), CS Deagle handling with 6 rounds; no shells, no chamber; both fire sounds renamed (`colt-python.wav`, `fire2_colt-python.wav`, picked at random per shot), `bull_draw/bull_reload.wav` kept as is (human correction); OQ-I1..I6 |
 | 10 | `p11j-give-command/` (added 2026-11-28) | `tf-base-19` | **ready** (design and OQ-J1..J4 defaults accepted 2026-11-28; `description.txt` from §12 by the product-owner): `give <code or TF classname>` drops the slot occupant (G behaviour) and gives the new weapon; other arguments keep the legacy `give`; `sv_cheats` read live; OQ-J1..J4 |
 | 11 | `p11k-clean-hl-dev-install/` (added 2026-11-28) | none (`hl` only) | **ready** (design and OQ-K1..K4 defaults accepted 2026-11-28; `description.txt` from §12 by the product-owner), **with a hard human gate that still applies: `--apply` on `D:\Games` needs the human's confirmation token at run time; accepting the design is not approval to move files**: a reference scanner plus move-to-quarantine for 133 unused HL weapon, ammo and HEV files in `D:\Games\valve`; restorable; OQ-K1..K4 |
+| 12 | `p11l-minimal-valve/` (added 2026-11-28) | `tf-base-20` | **ready** (direction pre-approved 2026-11-28; defaults OQ-L1..L9; `description.txt` from §12 by the product-owner), **with the P11k `--apply` gate**: a second, filter-only `tf_map_filter` list (68 NPC, item, grenade and announcer classes, also enforced in `UTIL_PrecacheOther` and `monstermaker`); cvar `tf_hl_allow` lets a restored group spawn again; the weapon box has no model of its own (no weapon, no box; ammo discarded); scanner v2 with groups, dead code, sentence resolution and `--restore-group`; about 2 460 more files (69 MiB) leave `D:\Games\valve` |
 
 P11h-P11k (added 2026-11-28) run strictly in this order: P11i needs P11h's property; P11j needs two Secondary weapons;
 P11k must see P11i's import sources. Their new modules:
 - `tf_shells.h` (P11h);
 - `colt_python.*`, `weapon_coltpython.*`, `ammo_357mag.*`, `coltpython_fire_event.*` (P11i);
 - `tf_weapon_registry.*`, `tf_loadout::DecideGive` (P11j);
-- `scripts/assets/hl_unused_assets.py` and `scripts\clean-hl-dev-install.bat` (P11k, in `hl`).
+- `scripts/assets/hl_unused_assets.py` and `scripts\clean-hl-dev-install.bat` (P11k, in `hl`);
+- `tf_map_filter` filter-only list, `TF_FilterBlocks`, `tf_loadout::DecideBoxFate` (P11l, fork), and the scanner v2
+  groups with `--restore-group` (P11l, `hl`).
 
 The dependency direction is unchanged.
 

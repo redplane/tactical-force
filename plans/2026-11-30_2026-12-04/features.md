@@ -312,13 +312,15 @@ Terms used below:
 | F11.9 | Colt Python revolver and .357 Magnum ammo  | Must   | P11i Colt Python              | F11.8, F11.4, F11.6 |
 | F11.10 | `give <weapon-code>` replaces the slot's weapon | Should | P11j give command        | F11.9, F11.4        |
 | F11.11 | Unused HL weapon assets moved out of the dev install | Should | P11k clean HL dev install | F11.9, F11.10 (merge order) |
+| F11.12 | Minimal Half-Life base install (NPCs, items, grenades, box model) | Should | P11l minimal valve | F11.11, F11.10 (merge order), F11.4 |
 
 Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
 builds on the merged P11d), then P11f (added 2026-11-28, chambered round; built on P11e for merge order),
 then P11g (added 2026-11-28, view model always mirrored; built on P11f for merge order),
 then P11h, P11i, P11j and P11k (all added 2026-11-28: the shell flag, the Colt Python that needs it, the
 `give` swap that needs two secondaries, and the dev-install clean-up that must see the Colt's import
-sources; P11k is `hl`-only and follows P11j for merge order),
+sources; P11k is `hl`-only and follows P11j for merge order), then P11l (added 2026-11-28: the minimal
+base install; it extends P11k's tool and quarantine and needs a new game-code release after P11j),
 strictly in sequence. P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
@@ -847,14 +849,61 @@ longer uses removed from my install, so that only the mod's own weapons appear, 
 - NPC, map, menu and other non-weapon assets (OQ-K4); deleting; wiring into build or run scripts; the mod's
   own folder.
 
+### F11.12 — Minimal Half-Life base install (P11l)
+
+Requested by the human on 2026-11-28: "Remove w_weaponbox, the grenade/snark/tripmine models, the HL item
+models and the NPCs (scientist, zombie, ...). When needed, I will ask you to bring them back. For now, keep the
+valve folder as minimal." Direction pre-approved and defaults OQ-L1 to OQ-L9 (design §11) accepted by the human
+on 2026-11-28 (relayed by the coordinator). The move itself still needs the human's confirmation of the printed
+list. OQ-L3 widens the scope beyond the named groups (groups `voice` and `world`); OQ-L4 removes `sound\fvox`,
+reversing F11.11's OQ-K2.
+
+**User story.** As the developer of Tactical Force, I want `D:\Games\valve` to hold only what the engine, the
+menus, the mod and the maps I play need, and I want to bring any group back with one command when I ask for it.
+
+**Acceptance criteria**
+- Given a G drop or a multiplayer death drop, then the box shows the weapon's own world model and the weapon box
+  model is used nowhere; a box without a weapon never appears and its ammo is discarded; a map-placed ammo-only
+  box is removed.
+- Given a map that places Half-Life NPCs, items, snarks, tripmines, grenades or announcers, then it loads without
+  them and without errors, nothing precaches their files, monster makers create nothing, crates drop no HL items,
+  and the TF weapons, brush entities, triggers and generic props are unaffected; the summary line counts each group.
+- Given the list mode, then every unreferenced file in models, sound and sprites (outside common, player and UI
+  sounds) is shown with its groups and size, a summary by group, and the kept files with reasons; the install is
+  unchanged; it refuses to list if code treated as unused could still create an unfiltered entity.
+- Given files needed by the engine, the menus (player-setup preview included), the HUD, the mod's text files, the
+  played maps, the kept brush entities and the dev-asset import, then they stay.
+- Given the move, then it runs only after the human explicitly confirmed that exact list (agent messages, the
+  pre-approval and the accepted defaults are not confirmation); a changed list refuses to move; files go to the
+  quarantine with a manifest recording their groups; nothing is deleted.
+- Given a group restore, then that group's files come back byte for byte from every manifest, a different file is
+  never overwritten, the start setting is printed, and with it the group spawns again; an unkeep command makes the
+  next list propose the group again behind the same gate; a full manifest restore still works.
+- Given the cleaned install, then single-player and a listen server with a second client on `de_crossfire` play
+  (USP and Colt fire, `give`, G and death drops with the weapon's model, pick-up, menus, dev-asset import) with no
+  missing-file message for a moved file and no `Host_Error` or `Sys_Error`.
+- Given the game self-test and the tool's tests (throw-away folders only), then they pass and no existing test
+  changes; the README documents groups, list, move, group restore, unkeep, the start setting and the gate.
+
+**Edge cases & error handling**
+- A second list after the move shows nothing; a part-way failure keeps a manifest so restore still works.
+- Unknown group names in the setting are ignored and reported once; in the restore command they are an error.
+- Enabling a group without restoring its files asks for missing files; the README and the restore message warn.
+- A later HL map shows non-fatal missing-file warnings and loses its NPCs and items; the fix is a group restore.
+- Steam "verify files" restoring files is harmless.
+
+**Out of scope / assumptions**
+- Maps, WADs, `gfx`, `resource`, common/player/UI sounds, the mod's own folder; deleting; wiring into build or
+  run scripts; stock Half-Life play from `D:\Games\valve`. Single-player death is unchanged (OQ-L9).
+
 ---
 
 ### Open questions (P11)
 
 None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) and OQ-F1 to
 OQ-F4 (P11f) and OQ-G1 to OQ-G3 (P11g) the same day, as were OQ-H1 to OQ-H2 (P11h), OQ-I1 to OQ-I6 (P11i),
-OQ-J1 to OQ-J4 (P11j) and OQ-K1 to OQ-K4 (P11k), all at their defaults. The P11k move itself still needs the
-human's separate confirmation of the printed list. Anything new goes back to the human
+OQ-J1 to OQ-J4 (P11j), OQ-K1 to OQ-K4 (P11k) and OQ-L1 to OQ-L9 (P11l), all at their defaults. The P11k and
+P11l moves themselves still need the human's separate confirmation of the printed list. Anything new goes back to the human
 through the product owner.
 
 ### Change log (P11)
@@ -894,3 +943,10 @@ through the product owner.
   coordinator). Additions to the drafts: F11.9 adds the spawn-start count, dry-fire sound and drop/death
   edge cases; F11.10 adds giving the held weapon, a give during reload, an unknown code, and the F11.4 note;
   F11.11 adds the stale-list refusal, the README and the fixture-only tests.
+- 2026-11-28: F11.12 (P11l, minimal Half-Life base install) added from the human's request and §12 of the
+  architect's draft in `p11l-minimal-valve/`. The human pre-approved the direction and accepted OQ-L1 to OQ-L9 at
+  their defaults (relayed by the coordinator); the list confirmation before the move stays a separate human
+  step. F11.11's "`sound\fvox` kept" is superseded by OQ-L4; the F11.11 text and the P11k files are left as
+  delivered. Additions to the draft: the stale-list refusal, the unsafe-scope refusal, the kept-files criterion,
+  the unkeep command, the full-restore-after-group-restore check, the README, the "no existing test changes"
+  rule, and the edge cases.
