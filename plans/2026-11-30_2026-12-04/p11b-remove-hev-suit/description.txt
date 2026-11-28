@@ -1,0 +1,43 @@
+P11b — Remove the HEV suit; players start with 100 HP (requested by the human on 2026-11-28)
+
+DRAFT written by the architect, because no product-owner breakdown existed for this request. The
+product-owner owns this file: review it, confirm or replace it, and add the feature ID (proposed F11.2)
+to ../features.md.
+
+Depends on: P11a (merge order only: both tasks edit player.cpp and impulse 101). Blocks: P11c.
+
+Requirement (human's words):
+  "Remove the HEV suit feature. Players start with 100 HP by default. That means no suit pickup or
+  requirement, no HEV armor or charger dependency, no HEV voice/HUD gating."
+
+User story:
+  - As a player, I have my full HUD, flashlight and 100 HP from the moment I spawn, with no Half-Life
+    suit to find, so that the game behaves like Counter-Strike.
+
+Acceptance criteria:
+  1. Every player spawns with 100 health (maximum 100) and 0 armour, in single-player and multiplayer, on
+     first spawn and on every respawn.
+  2. There is no suit to pick up: an item_suit placed in a map is removed at map load by the same explicit
+     list as the Half-Life weapons (P11a), and nothing requires the suit.
+  3. The HUD (health, ammo, weapon selection, crosshair, damage icons, flashlight indicator) shows from the
+     first frame of single-player, with no suit. Weapon selection keys work without a suit.
+  4. The flashlight works without a suit.
+  5. There is no armour: no armour HUD, no armour batteries (item_battery is removed at map load, as in criterion 2), and wall-mounted suit
+     chargers (func_recharge) still appear in maps but give nothing when used.
+  6. Health kits and wall-mounted health chargers (func_healthcharger) heal anyone, up to 100, with no
+     suit needed.
+  7. There is no HEV voice in any mode: no logon, health, damage, ammo, death-flatline or pickup
+     sentences.
+  8. Other pickups that needed the suit (long-jump module, antidote, security card, item_generic with the
+     "only if in suit" flag) work without it, with no HEV voice.
+  9. A level designer's "start with suit" flag on a spawn point and "remove suit" on player_weaponstrip
+     are ignored without error.
+  10. Single-player and a listen server with a second client run with no Host_Error.
+
+Out of scope:
+  - CS-style Kevlar/helmet armour (a possible later task).
+  - Changing player movement speed, fall damage or drowning.
+
+Note for the product-owner (change request):
+  - F10.4 / P10b says the crosshair is hidden when the player has "no suit". With no suit concept, this
+    becomes "no weapon" only. Please update the criterion.
