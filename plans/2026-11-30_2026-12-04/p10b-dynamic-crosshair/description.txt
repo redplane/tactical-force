@@ -29,8 +29,8 @@ Decided input (human, 2026-11-28; "defaults are fine" for OQ1-OQ9):
   - Zoomed views keep the stock zoom crosshair. Hidden when dead, spectating, at intermission, and with
     `crosshair 0`. No "on target" indication.
 
-Visual mockup: REQUIRED before implementation (OQ9). It shows the three styles at rest, running and
-spraying, for human approval. Link it here once approved.
+Visual mockup: APPROVED by the human on 2026-11-28 ("approve"). File: mockup.html in this folder. It shows
+  the three styles at rest, running and spraying (OQ9).
 
 Acceptance criteria — styles (F10.2):
   1. Style 0: four lines (top, bottom, left, right) around an empty centre gap, as in CS 1.6.
@@ -38,6 +38,11 @@ Acceptance criteria — styles (F10.2):
   3. Style 2: a circle plus a centre dot.
   4. Styles 0/1 with a bullet weapon: the gap widens when running, jumping and spraying, and returns to
      resting with CS-like timing.
+  4a. (Note on criterion 4.) The lines of styles 0 and 1 approximate the spread from each weapon's accuracy
+      profile: a base gap plus the weapon's real spread, with CS-like movement factors, decay and shot fade.
+      They do not copy CS's per-weapon gap table, so a weapon's resting line gap can differ a little from
+      CS's (for example the Glock about 16 px instead of 18 px at 1080p). The exact indicator of the spread
+      is style 2 (criterion 5).
   5. Style 2 with a bullet weapon: the circle's radius equals the current spread. In shot-group tests
      at rest, running, crouched and after a 10-shot spray, at least 95% of impacts land inside the
      circle drawn when the shot was fired.
@@ -61,7 +66,8 @@ Acceptance criteria — visibility (F10.4):
   18. Hidden during intermission.
   19. While zoomed (crossbow scope, Python zoom), the stock zoom crosshair shows instead; the new one
       comes back when unzoomed.
-  20. Hidden when the HUD is hidden, or with no suit or no weapon.
+  20. Hidden when the HUD is hidden, or with no suit or no weapon. "HUD hidden" covers both the player's
+      `hud_draw 0` and the game hiding the HUD (HIDEHUD_* flags).
 
 Acceptance criteria — future weapons (added 2026-11-28, see change note):
   21. The crosshair works for any weapon that has an accuracy profile (P10a criterion 15), with no
@@ -93,7 +99,8 @@ content, never commit it. Screenshots for evidence stay small and out of git if 
 Delivery: game-code PR into redplane/PrimeXT on a tf/<slug> branch from the tf-base-N tag that P10a
 produced, tag the next tf-base-N, then a PR in hl that bumps the game/primext gitlink.
 
-Gate: no code until the human approves the mockup and architecture-design.md.
+Gate: no code until the human approves the mockup and architecture-design.md. Both were APPROVED on
+2026-11-28 (mockup.html and the revised architecture-design.md, all OQ-B defaults accepted).
 
 Change note (2026-11-28, product-owner): two additions from the human's P10a changes.
   - New acceptance criterion 21 (human, 2026-11-28: "make sure these type of weapons could be re-used in future
@@ -109,3 +116,21 @@ Change note (2026-11-28, product-owner): removed the earlier flag that the Glock
 when the player starts moving. The human changed their mind: a P10a TF extension now makes Glock secondary
 moving spread wider than standing and crouched. The crosshair widens when moving, as for every other bullet
 weapon. Criterion 21 still stands.
+
+Change note (2026-11-28, product-owner): the mockup gate is recorded as passed. The human approved mockup.html
+(in this folder) and the revised architecture-design.md with "approve", taking every architect default:
+  - OQ-B1: the MP5 circle stays at its minimum until the first shot.
+  - OQ-B2: the circle cap is kept.
+  - OQ-B3: sizes scale by screen height.
+  - OQ-B4: line gaps are profile-driven (Glock 16 px vs CS 18 px at 1080p).
+  - OQ-B5: the circle stays exact, with a 5 px dot.
+  - R4: a dev-only test profile is allowed.
+The acceptance criteria are not changed. Any OQ-B4 wording next to criterion 4 waits for the developer's
+confirmation.
+
+Change note (2026-11-28, product-owner): applied the architect's OQ-B4 change request. The human accepted the
+default, the developer approved it as the confirmation gate, and the human approved the P10b plan ("approved").
+  - Added 4a, a note on criterion 4: line gaps come from each weapon's accuracy profile, not CS's per-weapon gap
+    table, so resting gaps can differ a little from CS. Style 2 stays the exact indicator.
+  - Criterion 20: clarified that "HUD hidden" covers `hud_draw 0` and the game's HIDEHUD_* flags (developer's
+    note, no behaviour change).
