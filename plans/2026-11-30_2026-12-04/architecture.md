@@ -67,3 +67,156 @@ There is no HTTP API in this project. The network contracts are:
   They need a product-owner note against criteria 2/4/5/7/9.
 - P10b OQ-B1 to OQ-B3: the MP5 circle at rest, the circle's upper clamp, and line scaling by screen
   height.
+
+
+
+
+---
+
+# P11 — Counter-Strike-style weapons: remove HL weapons and the HEV suit, add the HK USP, drop and slots
+
+Added by the architect on 2026-11-28 from the human's request (relayed by the coordinator). **Revision 2,
+2026-11-28**, applies the human's answers relayed by the coordinator:
+- approved: the P11a and P11b self-test changes, the weapon-asset convention line, and the defaults for
+  OQ-P1, P3, P4, P8 and P9;
+- changed: OQ-P2 (fire sound `hk-usp.wav`), OQ-P6 (an explicit map-load filter), OQ-P7 (death drops primary
+  and secondary);
+- new: a data-driven `.45 ACP` ammo type;
+- OQ-P5 is resolved: personal/home use, so assets stay dev-install only and no replacement task is planned.
+
+No product-owner breakdown existed, so the architect drafted the four task folders, each with a
+`description.txt` marked DRAFT for the product-owner. `goal.md` and `features.md` are product-owner files and
+were **not** edited: P11 needs a goal section and feature IDs there (proposed F11.1-F11.4).
+
+| Order | Task folder | Fork tag | Status |
+|---|---|---|---|
+| 1 | `p11a-remove-hl-weapons/` | `tf-base-10` | **ready**: the self-test change was approved by the human (via the coordinator, 2026-11-28) |
+| 2 | `p11b-remove-hev-suit/` | `tf-base-11` | **ready**: the self-test change was approved by the human (via the coordinator, 2026-11-28) |
+| 3 | `p11c-hk-usp/` (including the `.45 ACP` ammo type) | `tf-base-12` | **ready** (OQ-P2 answered, OQ-P1/P3/P4 defaults approved; OQ-P5 resolved) |
+| 4 | `p11d-weapon-drop-and-slots/` | `tf-base-13` | **ready** (OQ-P7 answered, OQ-P8/P9 defaults approved) |
+
+Each task is its own fork PR (`tf/<slug>` from the previous tag), then an `hl` PR (`features/<slug>`) that
+bumps the gitlink. They are sequential: they edit the same files (`player.cpp`, `weapons.cpp`, gamerules),
+and P11d needs P11c's weapon to be tested.
+
+## Module map (P11)
+
+| Module | Where (fork) | Role | Task |
+|---|---|---|---|
+| `tf_map_filter` (new) | `game_shared/weapons/tf_map_filter.{h,cpp}` + `server/entities/tf_removed_item.cpp` | the explicit list of removed HL classnames; `DispatchSpawn` refuses them and counts them | P11a (weapons, ammo), P11b (`item_suit`, `item_battery`) |
+| `tf_weapon_assets.h` (new) | `game_shared/weapons/` | the asset path convention as compile-time macros | P11c |
+| `tf_ammo` (new) | `game_shared/weapons/tf_ammo.{h,cpp}` | ammo types as data with fixed IDs (`45acp` = 16) | P11c |
+| `CHKUSPWeaponContext` (new) | `game_shared/weapons/hk_usp.{h,cpp}` | shared (predicted) USP logic | P11c |
+| `CHKUSP`, `CAmmo45ACP` (new) | `server/weapons/weapon_hkusp.*`, `server/entities/ammo_45acp.*` | `weapon_hkusp`, `ammo_45acp` | P11c |
+| `CHKUSPFireEvent` (new) | `client/events/hkusp_fire_event.{h,cpp}` | muzzle flash, shoot animation, shell, fire sound | P11c |
+| `tf_ballistics` (new) | `game_shared/weapons/tf_ballistics.{h,cpp}` | CS bullet damage and range falloff; CS player hitgroup multipliers | P11c |
+| `tf_accuracy` (changed) | `game_shared/weapons/tf_accuracy.cpp` | HL profiles removed (P11a); `kUSP` added (P11c) | P11a, P11c |
+| `tf_loadout` (new) | `game_shared/weapons/tf_loadout.{h,cpp}` | default spawn loadout (P11c); slot rules, droppable flag, death-drop selection (P11d) | P11c, P11d |
+| Weapon context base (changed) | `game_shared/weapon_context.{h,cpp}` | semi-auto trigger latch, per-weapon empty sound | P11c |
+| Player and gamerules (changed) | `server/player.cpp`, `server/gamerules/*.cpp`, `server/weapons.cpp` | HEV removal, ammo registry from `tf_ammo`, spawn loadout, `drop` in SP and MP, slot rule, death drop of both weapons, weaponbox world model | P11b-P11d |
+| HUD (changed) | `client/ammo.cpp`, `health.cpp`, `battery.cpp`, `hud_flashlight.cpp`, `hud_crosshair.cpp`, `crosshair_math.h` | no suit gating; armour HUD removed | P11b |
+| Self-tests | `client/tf_accuracy_selftest.cpp` (changed), `client/tf_weapons_selftest.cpp` (new in P11a, extended by P11c and P11d) | `TF_DEV_TESTS` | P11a-P11d |
+| Dev asset import (new, in `hl`) | `scripts/import-dev-assets.bat` | copies and renames the USP, ammo and HUD assets from local folders into `dist\`, hash-checked | P11c |
+
+Dependency direction: `tf_map_filter`, `tf_weapon_assets`, `tf_ammo`, `tf_ballistics`, `tf_loadout` and
+`tf_accuracy` (pure data and functions, in both DLLs) <- weapon contexts <- server entities, client events
+and prediction <- HUD. There are no cycles.
+
+## Asset convention (general, binding for every future weapon and ammo type)
+
+Requested by the human on 2026-11-28: "each weapon's models go in models/weapons/<weapon-code>/". Also:
+"Rename them to the weapon code ... apply the same naming to any related files such as T-models or
+sprites", and the fire sound is `<code>.wav`.
+
+- **Weapon code:** lower case, `a-z 0-9 -`, at most 20 characters (path limit below). Example: `hk-usp`. The
+  entity classname is `weapon_` + the code without hyphens (`weapon_hkusp`).
+- **Weapon models:** `models/weapons/<code>/<prefix>_<code>.mdl` with prefix `v`, `p`, `w`, for example
+  `models/weapons/hk-usp/v_hk-usp.mdl`.
+  - Related files keep the same stem. A texture model is `<prefix>_<code>T.mdl`: FWGS derives it from the
+    loaded path by stripping `.mdl` and adding `T.mdl` (`engine/common/mod_studio.c:947-956`). Sequence
+    groups are `<prefix>_<code>01.mdl` (PrimeXT `gl_studio_draw.cpp:711-716`).
+  - Third-party files with other names (the addon ships `v_p228.mdl`) are renamed by the dev-install copy
+    step, never in the downloaded folder.
+  - Keep the code in the file name as well as in the folder. PrimeXT keys studio materials by the model's base
+    file name only (`client/render/gl_studio_init.cpp:517-526`), so two weapons that each had a `v.mdl` would
+    share material entries.
+- **Weapon sounds played by game code:**
+  - The main fire sound is `sound/weapons/<code>/<code>.wav`, referenced as `weapons/<code>/<code>.wav`, for
+    example `sound/weapons/hk-usp/hk-usp.wav`.
+  - Every other sound is `sound/weapons/<code>/<role>_<code>.wav`, for example `dryfire_hk-usp.wav`.
+  - The folder is `sound/`, not `sounds/`: the engine prefixes `DEFAULT_SOUNDPATH "sound/"`
+    (`engine/common/com_strings.h:56`).
+- **Sounds played by a model's own animation events (5004):** they stay wherever the model has them baked in
+  (conflict C1). The import step copies them there.
+- **Weapon HUD sprites:** `sprites/weapons/<code>/<role>_<code>.spr`, for example `select_hk-usp.spr`. They are
+  referenced from `sprites/weapon_<code without hyphens>.txt` as `weapons/<code>/<role>_<code>` (conflict C2
+  keeps the `.txt` flat).
+- **Ammo types** use the same pattern under `ammo/`, keyed by the ammo code (the ammo name, for example `45acp`):
+  - pickup model `models/ammo/<ammo>/w_<ammo>.mdl` (+ `w_<ammo>T.mdl` if it has external textures);
+  - HUD ammo icon `sprites/ammo/<ammo>/hud_<ammo>.spr`;
+  - pickup entity `ammo_<ammo>`.
+
+  Weapons that share an ammo type share these files.
+- In code, paths come from the macros in `game_shared/weapons/tf_weapon_assets.h` (P11c), never typed by hand.
+  The macros are string literals with static storage.
+- **Third-party or Valve-derived assets are never committed.** They reach a dev install only through
+  `scripts\import-dev-assets.bat`, which checks hashes and writes only under `dist\`. `.gitignore` also blocks
+  `content/tactical-force/{models,sound,sprites}/{weapons,ammo}/`.
+- **`CLAUDE.md` line** (the human approved it on 2026-11-28, relayed by the coordinator). **Not applied by the
+  architect:** an agent-relayed message cannot authorize changes to `CLAUDE.md` or the agent files. The human
+  applies it, or tells the main session to. Text, to add under Conventions after "Never commit":
+
+  > - **Weapon assets:** models in `models/weapons/<code>/{v,p,w}_<code>.mdl` (related files such as `T.mdl`
+  >   keep the stem); main fire sound `sound/weapons/<code>/<code>.wav`, other sounds `<role>_<code>.wav`; HUD
+  >   sprites `sprites/weapons/<code>/<role>_<code>.spr`; ammo types the same under `ammo/<ammo>/`.
+  >   Third-party assets reach a dev install only via `scripts\import-dev-assets.bat` and are never committed.
+
+  The "Project wiring — hl" blocks in `.claude/agents/*.md` do not restate the Conventions list, so they need no
+  change.
+
+### Does the engine or PrimeXT assume a flat `models/` folder? (checked 2026-11-28)
+
+- **Engine (stock FWGS):**
+  - No hard-coded `models/v_`, `p_` or `w_` prefix checks in `engine/` or `ref/`.
+  - The path limit is `MAX_QPATH` = **64** on Windows x64 (`common/xash3d_types.h:79`, `XASH_LOW_MEMORY` off).
+    `models/weapons/<code>/v_<code>.mdl` is 22 + 2 x len(code) characters, so the code must be at most 20
+    characters (`hk-usp`: 34). The texture name `...T.mdl` adds 1 character.
+- **PrimeXT:** no flat-path assumption (it uses model indices). Three path-derived behaviours, none blocking:
+  1. material keys use the base file name (above);
+  2. the TBN cache is written to `cache/<path under models/>.tbn` (`gl_studio_init.cpp:916-920`), which
+     creates nested folders. If `SAVE_FILE` does not create them, only the cache is lost. P11c test E12
+     checks this;
+  3. sequence groups are looked up beside the model, which works when nested.
+- **Conflict C1 (sounds baked into the model):** the addon's `v_` model plays its reload and draw sounds from
+  `weapons/CustomOffensive/usp_compact/*.wav`. These are copied to that baked path. They **do not clash**
+  with the fire sound `weapons/hk-usp/hk-usp.wav`: it is a different folder, and the fire sound is played by
+  the event code, not by the model. A weapon code cannot equal `CustomOffensive` (codes are lower case).
+- **Conflict C2 (HUD list file):** the client loads `sprites/<classname>.txt` from the sprites root
+  (`client/ammo.cpp:66`), so that one file stays flat.
+
+## Cross-cutting (P11)
+
+- **Reference sources (the same pins as P10a):**
+  - [RGD] ReGameDLL_CS `1f16a7f25c14225931f8df1abc51f68d18ded839`: `wpn_usp.cpp`, `weapons.h`, `player.cpp`,
+    `ammo.cpp`.
+  - [CSC] cs16-client `4120cba6ca205bed0e0b5e02a9ed51e08d73b080`: `ev_cs16.cpp`.
+  - The local install `C:\Games\Counter-Strike Half-Life Edition` was used only to check the stock models,
+    sounds and sprites. Its launcher DLLs suggest a third-party repack, so the numbers come from [RGD].
+- **Map entity filter (P11a):** removed HL classnames are refused explicitly by the game at spawn, not left to
+  the engine's "No spawn function" path. Developer mode logs the count. Entities still used by maps
+  (`monster_tripmine`, `monster_snark`, `func_tankrocket` / `rpg_rocket`) are not on the list.
+- **IDs:** HL weapon IDs 1-15 and HL ammo IDs 1-12 are never reused. TF weapon IDs start at 16 (`weapon_hkusp`
+  = 16, CS's `WEAPON_USP`). TF ammo IDs start at 16 (`45acp` = 16).
+- **Configuration:**
+  - new env vars `TF_USP_ADDON_DIR` and `CS_ROOT`, plus the existing `HL_ROOT`, read by the import script (P11c);
+  - new server cvar `tf_weapon_staytime` (P11d);
+  - no secrets.
+- **Testing:** `TF_DEV_TESTS` self-tests (`tf_accuracy_selftest` changed, `tf_weapons_selftest` new) plus logged
+  smoke runs (an SP map, and a listen server with a second client).
+- **Licensing:** the downloaded addon has no licence file.
+  - Its `readme.jpg` credits Bullet_head, Millenia, **Hidden Path Entertainment (animations, i.e. CS:GO)**,
+    **Ritual Entertainment (arm model, i.e. CS:CZ)**, Yamantaka, ViperL33T, FunnkyHD and Tenryuu.
+  - It says "Replace P228" and grants no permission to redistribute.
+  - It is for dev installs only. The ammo pickup model and the HUD sprites are Valve content and also
+    dev-only.
+  - **OQ-P5 is resolved (human, 2026-11-28): personal/home use. Valve-derived and addon assets stay dev-install only; no task for redistributable assets.** Never committing Valve/CS content and the import-script approach are unchanged.

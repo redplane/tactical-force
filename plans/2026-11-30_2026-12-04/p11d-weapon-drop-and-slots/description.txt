@@ -1,0 +1,63 @@
+P11d — Drop weapon (G), pick it up again, one weapon per slot (requested by the human on 2026-11-28)
+
+Reviewed by the product-owner 2026-11-28; feature F11.4.
+
+Depends on: P11c (the HK USP is the only weapon to test with).
+
+Requirement (human's words):
+  "Pressing G (a `drop` command) drops the current weapon on the ground, and it can be picked up again."
+  (2026-11-28, answer OQ-P7) "on death in multiplayer, drop both the primary and the secondary weapon, each
+  with its ammo, staying tf_weapon_staytime."
+  "A player can carry one primary weapon and one secondary weapon. Primary weapons themselves are out of
+  scope for now, but the slot rule (at most one per slot) should be designed in."
+
+User stories:
+  - As a player, I press G to throw my current weapon on the ground, and I can walk over it to take it
+    back, so that I can give a weapon to a teammate or swap weapons as in Counter-Strike.
+  - As a player, I carry at most one primary and one secondary weapon, so that loadouts stay tactical.
+
+Acceptance criteria:
+  1. G is bound to `drop` once, only if nothing is bound to `drop` yet; a player who already bound `drop`
+     to another key keeps that binding (OQ-P9). Pressing it (or typing `drop`) drops the active weapon in
+     single-player and multiplayer. It is thrown forward in the look direction and lands on the ground,
+     shown with that weapon's world model (for the USP, w_hk-usp).
+  2. The dropped weapon keeps its loaded rounds. The player's reserve ammo of that weapon's type goes with
+     it, as in CS. For the HK USP that is .45 ACP (45acp, from P11c). A player picking it up takes as much as
+     fits under the 100-round limit; the rest stays on the ground.
+  3. After dropping, the player has no active weapon if it was the only one, or switches to the next best
+     weapon. The view model, HUD ammo and crosshair update with no error.
+  4. Walking over a dropped weapon once it lies on the ground picks it up, with its rounds and its ammo,
+     if the player has a free slot for it. The dropper can pick it up again.
+  5. Slot rule: at most one weapon in the Primary slot (key 1) and one in the Secondary slot (key 2). A
+     player whose slot is already taken does not pick up another weapon for that slot by walking over it,
+     and takes none of its ammo. The weapon stays on the ground (CS behaviour, OQ-P8).
+  6. The rule is data, not code: a future primary weapon gets the Primary rule by its slot, with no
+     change to the rule code. Future slots (knife, grenades) can be marked not droppable or allow several
+     items.
+  7. `drop` does nothing (and does not error) when the player is dead, spectating, at intermission, or has
+     no active weapon.
+  8. Multiplayer death: the player drops both the primary and the secondary weapon (whichever they carry),
+     each as its own pick-up with its own world model, each with its loaded rounds. The reserve of each ammo
+     type goes with the first dropped weapon that uses it, so ammo is never duplicated. Reserve ammo
+     that no dropped weapon carries is lost, as in CS; the player respawns with the default loadout
+     (OQ-P11). Each disappears after the stay time of criterion 9. (Human, 2026-11-28, OQ-P7.) In
+     single-player nothing drops on death, as before.
+  9. Dropped weapons disappear after a server-set time in multiplayer (default 300 s, as CS). In
+     single-player they stay, and they are kept in save games.
+  10. Client prediction stays correct when dropping and picking up (cl_lw 1). A listen server with a
+      second client shows the other player's dropped weapon and lets either player pick it up.
+  11. Single-player and a listen server with a second client run with no Host_Error.
+
+Edge cases:
+  - Two players reach the same dropped weapon at once: only one of them gets it, and it is never
+    duplicated.
+  - tf_weapon_staytime 0 means dropped weapons never expire in multiplayer. A negative value is clamped
+    to 0, so it also means never expire. The server never crashes on either value.
+
+Out of scope:
+  - Primary weapons themselves; buying; a "use" key pick-up; dropping ammo or grenades separately.
+
+Change note (product-owner, 2026-11-28, approved by the developer gate and the human): the DRAFT header
+was replaced; criterion 1 uses the OQ-P9 wording (bind G once, only if nothing is bound to drop);
+criterion 8 adds OQ-P11 (unused reserve ammo is lost on an MP death); an edge-case list was added (two
+players, one weapon; tf_weapon_staytime 0 and negative values), matching F11.4 in features.md.

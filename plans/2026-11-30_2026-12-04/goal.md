@@ -136,3 +136,107 @@ takes its suggested default.
 
 - [x] Approved by the human on 2026-11-28. Reply (verbatim): "defaults are fine". It resolved OQ1-OQ9
   with their suggested defaults and approved the goal.
+
+---
+
+# Goal: P11 — Counter-Strike-style weapons: remove the Half-Life weapons and the HEV suit, add the HK USP, drop and slots
+
+Status: **APPROVED by the human on 2026-11-28** (confirmed by the human 2026-11-28). Open questions:
+**11 of 11 resolved** (OQ-P1 to OQ-P11).
+Feature list: `features.md` (F11.1-F11.4). Tasks, in order: `p11a-remove-hl-weapons/`,
+`p11b-remove-hev-suit/`, `p11c-hk-usp/`, `p11d-weapon-drop-and-slots/`. Design: the P11 section of
+`architecture.md` and each task's `architecture-design.md`.
+
+Requested by the human on 2026-11-28 (verbatim extracts; the full wording is in each task's
+`description.txt`):
+
+> "Remove all Half-Life weapons."
+> "Remove the HEV suit feature. Players start with 100 HP by default. That means no suit pickup or
+> requirement, no HEV armor or charger dependency, no HEV voice/HUD gating."
+> "Damage, recoil and spread match the CS 1.6 HK USP (unsilenced)." "It sits in the Secondary slot (key 2)."
+> "Pressing G (a `drop` command) drops the current weapon on the ground, and it can be picked up again."
+> "A player can carry one primary weapon and one secondary weapon."
+
+## Goal
+
+Turn Tactical Force from a Half-Life arsenal into a Counter-Strike-style loadout. The Half-Life weapons,
+their ammo and the HEV suit go away, so every player starts like a CS player: 100 HP, no armour, a pistol.
+The first Tactical Force weapon, the HK USP, plays like the CS 1.6 USP. Players can drop and pick up
+weapons and carry at most one primary and one secondary, so loadouts stay tactical. The weapon, ammo and
+slot rules are reusable, so later weapons are added as data and assets, not new systems.
+
+## Already decided (human, 2026-11-28)
+
+1. **All Half-Life player weapons and their ammo are removed**, in single-player and multiplayer. The game
+   removes their entities from maps at load, on purpose, from an explicit list (OQ-P6). Wall-mounted
+   tripmines, snarks placed as monsters and rocket turrets are world entities and stay.
+2. **The HEV suit is removed entirely.** Players have 100 HP and no armour. No suit pickup, no suit
+   requirement, no HEV voice, no HUD gating by the suit.
+3. **HK USP** in the Secondary slot (key 2), CS 1.6 unsilenced behaviour, using the downloaded addon model
+   (which replaces the CS P228 and uses its animation sequences). It uses a new **.45 ACP** ammo type,
+   designed as data. Players spawn with it (OQ-P1).
+4. **G drops the current weapon**; it can be picked up again. One primary and one secondary per player.
+   On death in **multiplayer** both weapons drop (OQ-P7). **Single-player** has no death drop (OQ-P10).
+5. **Personal home use (OQ-P5).** Valve/CS-derived and addon assets stay on dev installs only, reached
+   through an import script, and are never committed.
+
+## Scope & assumptions
+
+In scope:
+- Removing the 14 Half-Life player weapons and their ammo pickups from every way of getting them (maps,
+  `give`, impulse 101, map equipment entities, multiplayer spawn, NPC drops).
+- Removing the HEV suit, its armour, its voice and every suit requirement (HUD, flashlight, pickups).
+- The HK USP and the .45 ACP ammo type and pickup.
+- Drop (G), pick-up, the one-per-slot rule, and the multiplayer death drop.
+- A dev-only asset import step for the USP, ammo and HUD files.
+
+Assumptions (not questions):
+- Half-Life maps must keep loading and playing with no engine error, even though they place removed items.
+- NPC weapons, NPC damage and NPC accuracy are unchanged. NPCs no longer drop Half-Life weapons.
+- The P10a accuracy model and the P10b crosshair stay and serve the USP and future weapons.
+- Windows x64 only; no engine change; game code through the PrimeXT fork (`tf-base-10` to `tf-base-13`).
+
+Out of scope:
+- Primary weapons themselves (only the slot rule is built for them).
+- CS Kevlar/helmet armour, buy menus, money, the silenced USP, per-weapon movement speed.
+- A "use" key pick-up, dropping ammo or grenades on their own.
+- Redistributable replacement assets (personal use, OQ-P5).
+
+## Constraints that affect the stack
+
+Facts only; the architect chose the approach.
+- The assets come from third parties (a downloaded addon with no licence, and a local Counter-Strike
+  install), so they can only live on a developer's own install.
+- Half-Life maps place the removed weapons, ammo and suit, and some map logic may wait for a pickup that
+  no longer exists (accepted, OQ-P6).
+
+## Open questions
+
+All eleven were resolved on 2026-11-28 (confirmed by the human 2026-11-28). OQ-P1, P3, P4, P8, P9, P10 and P11
+take the architect's default; OQ-P2, P5, P6 and P7 were answered.
+
+- [x] **OQ-P1 — Spawn loadout.** **Answer:** default. Every spawn in SP and MP gives the USP with 12 rounds
+  loaded and 24 in reserve.
+- [x] **OQ-P2 — USP fire sound.** **Answer:** the CS stock unsilenced USP sound, renamed to
+  `hk-usp.wav` in the hk-usp weapon sound folder.
+- [x] **OQ-P3 — Hitgroup multipliers.** **Answer:** default. CS player multipliers (head x4, stomach x1.25,
+  legs x0.75, chest and arms x1) for bullets hitting players; NPC hitgroups unchanged.
+- [x] **OQ-P4 — The model's inspect animation.** **Answer:** default. Not used.
+- [x] **OQ-P5 — Release assets.** **Answer:** personal home use. Assets stay dev-install only; no task for
+  redistributable assets.
+- [x] **OQ-P6 — Half-Life weapon and ammo entities in maps.** **Answer:** removed by code at map load,
+  from an explicit list (the suit and batteries use the same list).
+- [x] **OQ-P7 — Multiplayer death drop.** **Answer:** both the primary and the secondary drop, each with its
+  ammo, each staying for the server's weapon stay time.
+- [x] **OQ-P8 — Walking over a weapon whose slot is full.** **Answer:** default. Nothing is picked up,
+  ammo included; the weapon stays on the ground (CS behaviour).
+- [x] **OQ-P9 — Default G bind.** **Answer:** default. G is bound to `drop` once, only if nothing is bound
+  to `drop` yet.
+- [x] **OQ-P10 — Single-player death drop.** **Answer:** default. Nothing drops on death in single-player.
+- [x] **OQ-P11 — Reserve ammo that no dropped weapon uses, on a multiplayer death.** **Answer:** default.
+  It is lost, as in CS; the player respawns with the default loadout.
+
+## Approval
+
+- [x] Approved by the human on 2026-11-28 (confirmed by the human 2026-11-28): the P11 feature set, the
+  architect's design, and the defaults OQ-P1 to OQ-P11, with OQ-P5 resolved as personal use.

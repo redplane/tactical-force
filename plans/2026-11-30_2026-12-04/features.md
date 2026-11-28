@@ -1,13 +1,20 @@
 # Features — sprint 2026-11-30 to 2026-12-04
 
 P9 (circular HUD minimap) is in this sprint too; its scope lives in `p9-minimap/description.txt`.
-This file adds P10. Goal and decisions: `goal.md` (approved 2026-11-28, OQ1-OQ9 resolved).
+This file adds P10 and P11. Goal and decisions: `goal.md` (P10 approved 2026-11-28, OQ1-OQ9 resolved;
+P11 approved 2026-11-28, OQ-P1 to OQ-P11 resolved).
+
+Note (2026-11-28, P11): P11a removes every Half-Life player weapon. The P10 text below that names the
+Glock, Python, MP5, Shotgun or the "other weapons" describes what shipped in P10a/P10b; F10.1's
+per-weapon criteria are retired (see F10.1). The accuracy model, its archetypes and the crosshair stay and
+apply to the HK USP (F11.3) and future weapons.
 
 ## P10 — Dynamic crosshair with a real accuracy model
 
 Terms used below:
-- **Bullet weapons:** Glock (primary and secondary fire), .357 Python, MP5 (bullets), Shotgun
-  (primary and secondary fire).
+- **Bullet weapons:** at P10 time, Glock (primary and secondary fire), .357 Python, MP5 (bullets),
+  Shotgun (primary and secondary fire). From P11 on, every weapon with an accuracy profile (today the HK
+  USP, F11.3).
 - **Other weapons:** crowbar, satchel, snark, tripmine, egon, gauss, crossbow (unzoomed), RPG, hornet
   gun, hand grenade, MP5 grenade launcher.
 - **Spread:** how far from the aim point a shot can land. **Resting spread:** the spread of a first
@@ -39,37 +46,21 @@ work because they share no behaviour.
 **User story.** As a player, I want my shots to be accurate when I stand still, crouch or fire in short
 bursts, and inaccurate when I run, jump or hold the trigger, so that careful tactical play is rewarded.
 
-**Acceptance criteria**
+**Acceptance criteria** (generic; they apply to every weapon with an accuracy profile, today the HK USP)
 - Given a bullet weapon, when I fire a first shot standing still on the ground, then it lands within
   that weapon's CS-profile resting spread.
 - Given a bullet weapon, when I fire while running, then the shot group is wider than at rest.
-  Walking speed falls between resting and running. For the MP5, compare the shots after the first:
-  the CS MP5 first shot has zero spread in every state.
+  Walking speed falls between resting and running.
 - Given a bullet weapon, when I fire while airborne (jumping or falling), then the shot group is wider
-  than when running. Same MP5 rule.
+  than when running.
 - Given a bullet weapon, when I fire while crouched and still, then the shot group is tighter than
-  standing still. Same MP5 rule.
-- Given a bullet weapon, when I hold fire at Half-Life's fire rate, then the spread widens per CS's
-  real-time formula, up to the CS-profile maximum. The Glock secondary maxes out after about 9 shots
-  and the MP5 from the 10th shot. The Glock primary widens slightly and does not max out within one
-  magazine. The Python does not widen, because its CS recovery (0.4 s) is shorter than its 0.75 s
-  cycle. The Shotgun does not widen.
+  standing still.
+- Given a bullet weapon, when I hold fire at its fire rate, then the spread widens per CS's real-time
+  formula, up to the CS-profile maximum.
 - Given I stop firing, when the CS-profile recovery time has passed, then the next shot is back to
-  resting spread. Recovery after a partial burst is partial. For the Python this can only be seen if
-  it is fired again within 0.4 s of a shot.
+  resting spread. Recovery after a partial burst is partial.
 - Given each bullet weapon, then its resting spread, widening per shot, maximum and recovery match its
-  CS profile. The architect's design documents the values and where they came from. The Shotgun has
-  no widening, maximum or recovery, as with the CS M3.
-- Given the MP5 and the Shotgun, then the moving, crouch and (Shotgun only) airborne factors are
-  Tactical Force extensions taken from CS's crosshair factors. CS 1.6 has no such spread terms for the
-  MP5 Navy or the M3. The values are in P10a's description.txt.
-- Given the Glock secondary (CS Glock-18 burst values), then a TF extension makes its walking/running
-  spread at least its standing spread x1.5 (walking blended by speed). The order is crouched < standing
-  < walking < running < airborne. CS 1.6 burst values alone would make standing wider than moving.
-  (Human, 2026-11-28: "for glock, moving has less accuracy than standing and couching".)
-- Given the Glock, then secondary (rapid) fire is less accurate than primary fire.
-- Given the Shotgun, then the pellet pattern widens and tightens with the same movement, crouch and
-  air rules. Primary and secondary fire keep their relative difference. Holding fire does not widen it.
+  CS profile. The architect's design documents the values and where they came from.
 - Given single-player and multiplayer, then the same weapon in the same state has the same spread (OQ5).
 - Given multiplayer with client-side weapon prediction on, then the impact marks the player sees
   match where the server put the shots. A shot-group test gives the same result with prediction on and
@@ -77,13 +68,36 @@ bursts, and inaccurate when I run, jump or hold the trigger, so that careful tac
 - Given a tester, then they can read the current spread in-game, so shot-group results can be checked
   against the expected value.
 - Given any weapon, then the camera view punch is unchanged from today. No CS view kick is added (OQ6).
-- Given the other weapons, then their behaviour and accuracy are unchanged.
+  (From P11c the HK USP adds its own CS recoil, F11.3; that is a weapon feature, not a model change.)
 - Given a future bullet weapon (for example a Colt M1911 or M4A1), when it is added, then it needs only
   one accuracy profile of an existing archetype (pistol, rifle/SMG, or fixed cone), one registry row,
   and the standard spread call in its fire code. It needs no change to the model, networking,
   prediction, the spread readout or the crosshair. A documented M1911/M4A1 example is in the README
   "Accuracy" section. (Human, 2026-11-28: "make sure these type of weapons could be re-used in future
   when I want to add more weapons.")
+- Given the archetypes (pistol, rifle/SMG, fixed cone), then the self-tests keep covering each of them
+  after the Half-Life weapons are removed (P11a keeps the former CS profiles as test fixtures).
+
+**Retired criteria (historical, 2026-11-28, P11a).** They held when P10a shipped. The weapons they name
+are removed by F11.1, so they are no longer tested:
+- ~~MP5: for the running, airborne and crouched criteria, compare the shots after the first; the CS MP5
+  first shot has zero spread in every state.~~
+- ~~Sustained fire per weapon: the Glock secondary maxes out after about 9 shots and the MP5 from the
+  10th shot. The Glock primary widens slightly and does not max out within one magazine. The Python does
+  not widen, because its CS recovery (0.4 s) is shorter than its 0.75 s cycle. The Shotgun does not
+  widen. Python recovery can only be seen if it is fired again within 0.4 s of a shot.~~
+- ~~The Shotgun has no widening, maximum or recovery, as with the CS M3.~~
+- ~~Given the MP5 and the Shotgun, then the moving, crouch and (Shotgun only) airborne factors are
+  Tactical Force extensions taken from CS's crosshair factors. CS 1.6 has no such spread terms for the
+  MP5 Navy or the M3. The values are in P10a's description.txt.~~
+- ~~Given the Glock secondary (CS Glock-18 burst values), then a TF extension makes its walking/running
+  spread at least its standing spread x1.5 (walking blended by speed). The order is crouched < standing
+  < walking < running < airborne. CS 1.6 burst values alone would make standing wider than moving.
+  (Human, 2026-11-28: "for glock, moving has less accuracy than standing and couching".)~~
+- ~~Given the Glock, then secondary (rapid) fire is less accurate than primary fire.~~
+- ~~Given the Shotgun, then the pellet pattern widens and tightens with the same movement, crouch and
+  air rules. Primary and secondary fire keep their relative difference. Holding fire does not widen it.~~
+- ~~Given the other weapons, then their behaviour and accuracy are unchanged.~~
 
 **Edge cases & error handling**
 - Frame rate: the same burst gives the same spread at 30, 60, 144 and uncapped FPS. Recovery
@@ -96,8 +110,8 @@ bursts, and inaccurate when I run, jump or hold the trigger, so that careful tac
 - Single-player save/load: after loading, the spread is at resting.
 - Several players firing at once on a listen server: each player's spread depends only on that
   player's own movement and fire.
-- Python zoom (multiplayer): zooming does not change spread. Assumption: this matches today's
-  behaviour and is not a request.
+- (Historical: the Python is removed by F11.1.) Python zoom (multiplayer): zooming does not change
+  spread. Assumption: this matches today's behaviour and is not a request.
 
 **Out of scope / assumptions**
 - NPC and monster accuracy is unchanged.
@@ -139,7 +153,8 @@ accuracy as it changes, so that I know when a shot is worth taking.
   it. (The human chose "2. b" after the windowed "too small" report.)
 - Given style 2, when the resolution or field of view changes, then the circle still marks the true
   spread.
-- Given an "other weapon", then the crosshair widens with movement and air and tightens when crouched,
+- (Historical; rule kept for future weapons. F11.1 removes every "other weapon", so this cannot be
+  tested until a non-bullet weapon is added.) Given an "other weapon", then the crosshair widens with movement and air and tightens when crouched,
   but firing does not widen it and accuracy does not change (OQ2).
 - Given any weapon with an accuracy profile, including future weapons, then the crosshair works with
   no per-weapon crosshair code.
@@ -207,10 +222,12 @@ death screens, spectating, scoreboards or scopes.
 - Given I am dead, then it is hidden. After respawning it shows again (decision 8).
 - Given I am a spectator in any spectator mode, then it is hidden (decision 8).
 - Given intermission (end of match or level), then it is hidden (decision 8).
-- Given I zoom (crossbow scope, Python zoom), then the stock zoom crosshair or overlay shows instead,
+- (Historical; rule kept for future weapons. F11.1 removes the crossbow and the Python, so no zoom
+  weapon remains to test this with.) Given I zoom (crossbow scope, Python zoom), then the stock zoom crosshair or overlay shows instead,
   and the new crosshair comes back when I unzoom (decision 3).
-- Given the HUD is hidden (by the player's `hud_draw 0` or by the game), or I have no suit or no weapon
-  (start of single-player), then it is hidden.
+- Given the HUD is hidden (by the player's `hud_draw 0` or by the game), or I have no weapon
+  (for example after dropping my only weapon, F11.4), then it is hidden. There is no suit condition:
+  the HEV suit is removed (F11.2). (Was "no suit or no weapon (start of single-player)".)
 
 **Edge cases & error handling**
 - Dying while zoomed, or zooming during intermission, never shows both crosshairs.
@@ -257,3 +274,259 @@ the human through the product owner.
 - 2026-11-28: the "2. b" follow-up shipped (PrimeXT #8, tf-base-8; hl #11). F10.2 now has a circle
   minimum size: 5 units of a 480-line screen, 11.25 px at 1080p (was 6.5 px). This mirrors P10b criterion
   5c. The 95%-inside test is unaffected.
+- 2026-11-28: P11 alignment (product owner). F10.1's per-weapon criteria for the Glock, Python, MP5 and
+  Shotgun, and the "other weapons unchanged" criterion, moved to a "Retired criteria (historical)" list,
+  because F11.1 removes those weapons. The generic criteria stay; an archetype self-test coverage
+  criterion was added (P11a keeps the CS profiles as fixtures). The Python zoom edge case is marked
+  historical. F10.4 now says "no weapon" instead of "no suit or no weapon", because F11.2 removes the suit.
+
+---
+
+## P11 — Counter-Strike-style weapons: remove HL weapons and the HEV suit, add the HK USP, drop and slots
+
+Goal and decisions: the P11 section of `goal.md` (approved 2026-11-28, OQ-P1 to OQ-P11 resolved). Design:
+the P11 section of `architecture.md` and each task's `architecture-design.md`. The full numbered criteria
+are in each task's `description.txt`; the criteria below match them.
+
+Terms used below:
+- **Half-Life player weapons (14):** crowbar, 9mm handgun (Glock), .357 Python, MP5 (with grenade
+  launcher), shotgun, crossbow, RPG, gauss, egon, hornet gun, hand grenade, satchel charge, tripmine and
+  snark, as weapons a player carries.
+- **World entities that stay:** wall-mounted tripmines, snarks placed as monsters, rocket turrets (and
+  the rockets they fire), NPC grenades, hornets and Apache rockets.
+- **Smoke run:** a single-player map, and a multiplayer listen server on de_crossfire with a second
+  client, each watched for engine errors (`Host_Error`).
+
+### Priority & sequencing
+
+| ID    | Feature                                    | MoSCoW | Task                          | Depends on          |
+|-------|--------------------------------------------|--------|-------------------------------|---------------------|
+| F11.1 | No Half-Life weapons or ammo               | Must   | P11a remove HL weapons        | none                |
+| F11.2 | No HEV suit; 100 HP, no armour             | Must   | P11b remove HEV suit          | F11.1               |
+| F11.3 | HK USP secondary pistol and .45 ACP ammo   | Must   | P11c HK USP                   | F11.2, F10.1, F10.2 |
+| F11.4 | Drop (G), pick-up and one weapon per slot  | Must   | P11d weapon drop and slots    | F11.3               |
+
+Build order: P11a, P11b, P11c, P11d, strictly in sequence. P11b depends on P11a only for merge order
+(they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
+task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
+
+---
+
+### F11.1 — No Half-Life weapons or ammo (P11a)
+
+**User story.** As a player of Tactical Force, I only find Tactical Force (Counter-Strike-style) weapons
+in the game, so that the mod plays like a tactical shooter and not like Half-Life.
+
+**Acceptance criteria**
+- Given single-player or multiplayer, then none of the 14 Half-Life player weapons can be obtained: not
+  from map entities, `give`, impulse 101, map equipment entities (game_player_equip), multiplayer spawn
+  defaults, or NPC drops.
+- Given a map or a `give` command, then none of the Half-Life ammo pickups for those weapons can be
+  obtained either (9mm clip, 9mm AR, 9mm box, AR grenades, .357, buckshot, crossbow, RPG, gauss/egon,
+  and their aliases).
+- Given a Half-Life map that places those weapons or ammo, when it loads, then it loads and plays with no
+  `Host_Error`, and none of them lies on the floor. The game removes them on purpose from an explicit
+  list of removed classnames, not by the engine failing to find them (OQ-P6).
+- Given developer mode, when a map loads, then the console shows how many listed entities were removed
+  on that map. The count matches the entities in the map and restarts on each new map.
+- Given `give` or a map equipment entity names a removed item at runtime, then nothing is given, nothing
+  errors, and the same list blocks it.
+- Given an NPC that used to drop a Half-Life weapon on death (Barney, human grunt, alien grunt), when it
+  dies, then it drops nothing and nothing errors.
+- Given a map with wall-mounted tripmines, monster snarks or rocket turrets, then they still work (a
+  tripmine beam explodes on touch, a turret fires rockets that explode). They are not on the removal list
+  and are not counted by it. NPC grenades, hornets and Apache rockets are unchanged.
+- Given P11a alone (before F11.3), when a player spawns, then they have no weapon, and the HUD weapon
+  parts and the crosshair hide correctly with no error.
+- Given the accuracy model (F10.1) and the dynamic crosshair (F10.2), then they still work for future
+  weapons, and their self-tests still cover the pistol, rifle/SMG and fixed-cone archetypes.
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- A removed classname missing from the list shows up as an engine "no spawn function" line. The smoke
+  run's log check catches it.
+- A map whose logic waits for a weapon pickup to trigger something never fires that trigger. Accepted
+  (OQ-P6).
+- Level change: the removal count starts again for the new map, with no carry-over.
+
+**Out of scope / assumptions**
+- New weapons (F11.3), drop and slot rules (F11.4), the HEV suit (F11.2).
+- NPC weapons and NPC damage.
+
+---
+
+### F11.2 — No HEV suit; 100 HP, no armour (P11b)
+
+**User story.** As a player, I have my full HUD, flashlight and 100 HP from the moment I spawn, with no
+Half-Life suit to find, so that the game behaves like Counter-Strike.
+
+**Acceptance criteria**
+- Given any spawn or respawn in single-player or multiplayer, then the player has 100 health (maximum
+  100) and 0 armour.
+- Given a map that places a suit, when it loads, then the suit is removed by the same explicit list as
+  F11.1, and nothing in the game requires the suit.
+- Given the first frame of single-player, then the HUD shows (health, ammo, weapon selection, crosshair,
+  damage icons, flashlight indicator) with no suit, and the weapon selection keys work.
+- Given no suit, then the flashlight turns on and off and its HUD indicator shows.
+- Given any mode, then there is no armour: no armour HUD; armour batteries are removed at map load by the
+  same list; wall-mounted suit chargers still appear in maps but give nothing when used.
+- Given a player below 100 health, when they use a health kit or a wall-mounted health charger, then they
+  are healed up to 100 and not beyond, with no suit needed.
+- Given any mode, then no HEV voice plays: no logon, health, damage, ammo, death-flatline or pickup
+  sentences.
+- Given pickups that used to need the suit (long-jump module, antidote, security card, generic items with
+  the "only if in suit" flag), then they work without it and with no HEV voice.
+- Given a level designer's "start with suit" flag on a spawn point, or "remove suit" on a weapon-strip
+  entity, then it is ignored with no error and the HUD stays.
+- Given a smoke run (with a kill and a respawn in multiplayer), then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- Fall damage, low health and drowning play no HEV sentence.
+- A map whose logic waits for the suit pickup never fires that trigger. Accepted (same family as OQ-P6).
+- A save game from before P11b may warn about unknown fields when loaded. Accepted: there is no public
+  release.
+
+**Out of scope / assumptions**
+- CS-style Kevlar/helmet armour (a possible later task).
+- Player movement speed, fall damage, drowning.
+
+---
+
+### F11.3 — HK USP secondary pistol and the .45 ACP ammo type (P11c)
+
+**User story.** As a player, I carry an HK USP pistol in my secondary slot that looks, sounds, shoots and
+recovers like the CS 1.6 USP, so that pistol fights feel like Counter-Strike.
+
+**Acceptance criteria — weapon**
+- Given the weapon list, then the "HK USP" is in the Secondary slot, and key 2 selects it.
+- Given a dev install with the assets imported, then the USP uses its own view, third-person and world
+  models from its own model folder, named after the weapon code (hk-usp). They come from the downloaded
+  addon (which replaces the CS P228 and uses its animation sequences), renamed by the import step. The
+  downloaded folder is never modified and none of the files is committed.
+- Given the USP, then it behaves like the CS 1.6 USP unsilenced:
+  - semi-automatic: one shot per trigger press, at most one shot every 0.15 s;
+  - magazine 12, reserve up to 100 rounds of .45 ACP, reload 2.7 s; reload only when the magazine is not
+    full and there is reserve ammo; automatic reload when the magazine is empty and the trigger is
+    released;
+  - a draw animation on deploy, and the first shot is possible 0.75 s after deploy;
+  - no holster animation (switching away is immediate), no silencer, and the right mouse button does
+    nothing;
+  - with an empty magazine, one empty click per trigger press.
+- Given the USP, then it plays idle, one of three shoot animations at random, a separate last-round shoot
+  animation, reload and draw, as CS plays them. The model's inspect animation is never played (OQ-P4).
+- Given a shot, then the CS 1.6 unsilenced USP fire sound plays, installed as the weapon's `hk-usp.wav`
+  (OQ-P2). Reload and draw sounds come from the model. Dry fire makes an empty click.
+- Given the USP is held, when the player presses the secondary attack (right mouse button), then
+  nothing happens: no shot, no animation, no sound, no silencer, no zoom, and no change to the spread.
+  (Human, 2026-11-28: the USP has no secondary attack.)
+- Given the USP has rounds loaded, when the player presses and holds the fire button, then exactly one
+  shot is fired, however long the button is held. When the player releases and presses again (at least
+  0.15 s after the previous shot), then exactly one more shot is fired. (Human, 2026-11-28: strictly
+  semi-automatic.)
+- Given a hit, then damage is 34 at the muzzle, reduced by the CS range factor 0.79 per 500 units, with a
+  maximum range of 4096 units and no wall penetration. Hits on players use the CS hitgroup multipliers:
+  head x4, stomach x1.25, legs x0.75, chest and arms x1 (OQ-P3). NPC hitgroups are unchanged.
+- Given a shot, then the view kicks up by 2 degrees and recovers as in CS.
+- Given the USP, then its spread and accuracy are the CS 1.6 USP values through the F10.1 model (pistol
+  archetype), and the F10.2 crosshair reacts to it with no USP-specific crosshair code.
+- Given any spawn or respawn in single-player or multiplayer, then the player has the USP with 12 rounds
+  loaded and 24 in reserve (OQ-P1). Impulse 101 gives it too.
+- Given multiplayer with client prediction on, and also off, then the client and the server agree on
+  every shot's spread.
+- Given a developer with their own copies of the addon and of Counter-Strike, then one script installs
+  every asset, checks it is copying exactly the expected files, and writes only into the dev install.
+- Given a dev install without the imported assets, then the game still starts and runs with no engine
+  error. (What the player sees then is in the design.)
+- Given a smoke run, then there is no `Host_Error`.
+
+**Acceptance criteria — .45 ACP ammo type**
+- Given the USP, then it uses the ".45 ACP" ammo type (name 45acp) with at most 100 rounds carried. The
+  12-round magazine belongs to the weapon.
+- Given the USP is held, then the HUD ammo counter shows the .45 ACP icon (from the CS HUD sprites, dev
+  install only).
+- Given a .45 ACP pickup, when a player walks over it, then it gives 12 rounds and never more than 100 in
+  total. If the player is already full, it stays on the ground. Its model is the clip model CS uses for
+  this pickup (the Half-Life clip model), installed under the ammo's own folder.
+- Given a USP is dropped or picked up (F11.4), then its .45 ACP ammo travels with it.
+- Given a future weapon that uses .45 ACP, then it shares the same type, carry limit, icon and pickup with
+  no new ammo code. Ammo IDs are fixed and never reuse the old Half-Life ammo IDs.
+
+**Edge cases & error handling**
+- Firing on an empty magazine never fires a shot and does not widen the spread (F10.1).
+- Pressing reload with a full magazine or no reserve does nothing.
+- Holding the trigger fires once; a new press is needed for the next shot.
+- The third-person model was made for CS player models and may sit wrongly on the Half-Life player
+  model. A fix would be a follow-up (design risk R1).
+
+**Out of scope / assumptions**
+- Drop, pick-up and the slot rule (F11.4).
+- The silenced USP, per-weapon movement speed, buy menus, money.
+- Redistributable assets: not needed, personal home use (OQ-P5).
+
+---
+
+### F11.4 — Drop (G), pick-up and one weapon per slot (P11d)
+
+**User stories.**
+- As a player, I press G to throw my current weapon on the ground, and I can walk over it to take it
+  back, so that I can give a weapon to a teammate or swap weapons as in Counter-Strike.
+- As a player, I carry at most one primary and one secondary weapon, so that loadouts stay tactical.
+
+**Acceptance criteria**
+- Given a player with nothing bound to `drop`, then G is bound to `drop` once (OQ-P9). A player who already
+  bound `drop` to another key keeps that binding.
+- Given an active weapon, when the player presses G or types `drop`, in single-player or multiplayer, then
+  the weapon is thrown forward in the look direction and lands on the ground, shown with its world model.
+- Given a dropped weapon, then it keeps its loaded rounds, and the player's reserve ammo of its type goes
+  with it, as in CS (for the USP, .45 ACP).
+- Given a player who picks up a dropped weapon, then they take as much of its reserve ammo as fits under
+  the carry limit. The rest stays with the weapon on the ground.
+- Given the player dropped their only weapon, then they have no active weapon. Otherwise they switch to
+  the next best weapon. The view model, HUD ammo and crosshair update with no error.
+- Given a dropped weapon lying on the ground, when a player with a free slot for it walks over it, then
+  they pick it up with its rounds and its ammo. The player who dropped it can pick it up again.
+- Given a player whose slot for that weapon is already taken (Primary, key 1, or Secondary, key 2), when
+  they walk over it, then they take neither the weapon nor its ammo, and it stays on the ground (OQ-P8).
+- Given a future primary weapon, then it follows the Primary slot rule by being placed in that slot, with
+  no change to the rule. Future slots (for example knife or grenades) can be set as not droppable or as
+  holding several items.
+- Given the player is dead, spectating, at intermission or has no active weapon, when they press G, then
+  nothing happens and nothing errors.
+- Given a multiplayer death, then the player drops both their primary and their secondary weapon
+  (whichever they carry), each as its own pick-up with its own world model and its loaded rounds. The
+  reserve of each ammo type goes with the first dropped weapon that uses it, so ammo is never duplicated
+  (OQ-P7). Reserve ammo that no dropped weapon uses is lost, as in CS (OQ-P11).
+- Given a single-player death, then nothing drops (OQ-P10).
+- Given multiplayer, then dropped weapons disappear after a server-set stay time (default 300 s, as in
+  CS). Given single-player, then dropped weapons stay and are kept in save games.
+- Given multiplayer with client prediction on, then dropping and picking up stay correct. On a listen
+  server with a second client, each player sees the other's dropped weapon and either can pick it up.
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- Pressing G repeatedly with one weapon: the first press drops it, later presses do nothing.
+- Two players reach the same dropped weapon at once: only one gets it, and it is never duplicated.
+- Single-player save and load with a weapon on the ground: it is still there with its rounds and ammo.
+- Stay time 0 (`tf_weapon_staytime 0`, the server setting named in the design): dropped weapons never
+  expire in multiplayer. A negative value is clamped to 0, so it also means never expire. The server
+  never crashes on either value. (Human, 2026-11-28.)
+
+**Out of scope / assumptions**
+- Primary weapons themselves; buying; a "use" key pick-up; dropping ammo or grenades on their own.
+
+---
+
+### Open questions (P11)
+
+None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28. Anything new goes back to the human
+through the product owner.
+
+### Change log (P11)
+
+- 2026-11-28: F11.1-F11.4 added from the architect's drafts in the four P11 task folders, after the
+  product owner's review. Suggested `description.txt` wording changes go through the developer gate.
+- 2026-11-28: the human approved the product-owner review ("approve both"). F10.2's "other weapon"
+  criterion and F10.4's zoom criterion are marked "historical; rule kept for future weapons". F11.3 gains
+  two criteria from the human: no secondary attack, and strictly semi-automatic (holding fire gives one
+  shot; release and press again for the next). F11.4 gains an edge case: stay time 0 means dropped
+  weapons never expire, and negative values are clamped to 0.
