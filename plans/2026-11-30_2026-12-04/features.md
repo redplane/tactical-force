@@ -305,8 +305,10 @@ Terms used below:
 | F11.2 | No HEV suit; 100 HP, no armour             | Must   | P11b remove HEV suit          | F11.1               |
 | F11.3 | HK USP secondary pistol and .45 ACP ammo   | Must   | P11c HK USP                   | F11.2, F10.1, F10.2 |
 | F11.4 | Drop (G), pick-up and one weapon per slot  | Must   | P11d weapon drop and slots    | F11.3               |
+| F11.5 | HK USP tracer from the barrel, shorter     | Must   | P11e HK USP tracer            | F11.3, F11.4        |
 
-Build order: P11a, P11b, P11c, P11d, strictly in sequence. P11b depends on P11a only for merge order
+Build order: P11a, P11b, P11c, P11d, then P11e (added 2026-11-28 from the human's tracer report; it
+builds on the merged P11d), strictly in sequence. P11b depends on P11a only for merge order
 (they change the same player and starting-equipment behaviour). P11d needs the USP to be tested. No P11
 task can run in parallel with another. P9 and P10 have shipped, so nothing else blocks P11.
 
@@ -516,9 +518,73 @@ recovers like the CS 1.6 USP, so that pistol fights feel like Counter-Strike.
 
 ---
 
+### F11.5 — HK USP tracer from the barrel, shorter (P11e)
+
+Requested by the human on 2026-11-28: "the bullet trace does not come from the HK USP barrel (v model);
+the tracer line is long, I want it shorter and the start position should be a bit further from the
+pistol barrel". Design and defaults approved by the human on 2026-11-28 ("approve"), OQ-E1 to OQ-E4.
+
+Terms:
+- **Muzzle:** the barrel tip of the weapon model. In first person, the view model's barrel tip as drawn
+  on screen. For other players, and in third person, the barrel tip of the pistol in their hand.
+- **Start offset:** the distance in front of the muzzle, along the tracer's path, where the tracer first
+  appears.
+- **Tracer test:** de_crossfire, standing 512 units from a flat wall, firing the USP and taking a
+  screenshot of each shot.
+
+**User story.** As a player, I see each USP tracer leave from my pistol's barrel as a short streak
+travelling to where the bullet hits, so that the shot looks like it came from my gun.
+
+**Acceptance criteria**
+- Given first person, when I fire the USP, then the tracer's path starts at the view model's muzzle as
+  drawn on screen, plus the start offset along the path to the impact point. A screenshot shows the
+  tracer line pointing back to the barrel tip. This holds with the view model on the right and on the
+  left (`cl_righthand` 0 and 1) and at view-model field of view 50, 90 and 120.
+- Given I fire while turning quickly, then the tracer still starts at the barrel and never from the left
+  side of the screen.
+- Given any shot, then the tracer ends at the bullet's impact point (where the decal appears) and never
+  travels past it.
+- Given the defaults, then the visible tracer is 64 units long (today about 480) and first appears 32
+  units in front of the muzzle, at a speed of 6000 units per second (unchanged travel time). Length and
+  start offset are fixed values, not random (OQ-E2).
+- Given the console, when I change `tf_tracer_offset`, `tf_tracer_length` or `tf_tracer_speed`, then the
+  next tracer uses the new value with no restart, and my values are kept between sessions. Out-of-range
+  values are clamped to their limits and non-numeric values fall back to the default; the game never
+  crashes and the tracer is never hidden for good (OQ-E2: the human tunes them live).
+- Given client weapon prediction off (`cl_lw 0`), then my tracer looks the same as with it on.
+- Given a listen server with a second client, when the other player fires, then their tracer starts at
+  the muzzle of the pistol in their hand, plus the same start offset, with the same length. The same
+  holds for my own tracer in third person.
+- Given the shooter's weapon was not drawn recently (for example a player firing from behind me), then
+  the tracer still appears. It starts from a fixed point near the shooter's right hand, in front of the
+  eye, and never from the left of the screen.
+- Given 12 shots, then each shot draws one tracer (OQ-E1: a tracer on every shot, as today).
+- Given a tester, then a developer readout can show, for each tracer, where its start came from (view
+  model, weapon model or fallback point) and its start, impact and length, so the criteria above can be
+  checked against numbers.
+- Given any shot, then the muzzle flash, shell ejection, decals, sounds and damage are unchanged.
+- Given a smoke run, then there is no `Host_Error`.
+
+**Edge cases & error handling**
+- Point-blank: when the impact point is too close for a tracer to travel (closer than the start offset
+  plus 16 units, 48 units at the defaults), no tracer is drawn. The decal and the sound are unchanged.
+  This is the only exception to "a tracer on every shot".
+- A length longer than the speed allows is capped, so the streak never overshoots the impact point.
+- A future weapon model whose muzzle is not where the convention expects falls back to the shooter's hand
+  position; the tracer still appears.
+
+**Out of scope / assumptions**
+- Tracer colour and width (engine settings), and the engine's own tracer settings, which are not changed.
+- The shell ejection origin (OQ-E3, a possible follow-up).
+- Other weapons: none exist. The fix lives in shared code, so future weapons inherit it if their models
+  follow the convention "attachment 0 = muzzle, attachment 1 = shell ejection" (OQ-E4, added to the asset
+  convention in `CLAUDE.md`).
+
+---
+
 ### Open questions (P11)
 
-None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28. Anything new goes back to the human
+None. OQ-P1 to OQ-P11 in `goal.md` were resolved on 2026-11-28, and OQ-E1 to OQ-E4 (P11e) the same day. Anything new goes back to the human
 through the product owner.
 
 ### Change log (P11)
@@ -530,3 +596,7 @@ through the product owner.
   two criteria from the human: no secondary attack, and strictly semi-automatic (holding fire gives one
   shot; release and press again for the next). F11.4 gains an edge case: stay time 0 means dropped
   weapons never expire, and negative values are clamped to 0.
+- 2026-11-28: F11.5 (P11e, HK USP tracer) added from the human's tracer report and the architect's draft
+  in `p11e-hkusp-tracer/`. The human approved the design and the defaults OQ-E1 to OQ-E4 ("approve").
+  F11.5 adds two items the draft does not state: the point-blank no-tracer rule and the developer
+  readout (both from the design's tests).

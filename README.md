@@ -77,6 +77,13 @@ and the reserve ammo goes with the first dropped weapon that uses it; unused res
 after `tf_weapon_staytime` seconds in multiplayer (server cvar, default 300; 0 or a negative value means never; maximum
 3600) and stay in single-player (they are saved). After a drop with no weapon left, the ammo counter and crosshair hide.
 
+**Bullet tracer (P11e).** The HK USP tracer starts at the muzzle you see (the view model's barrel; for other players and in third
+person the weapon in their hand), a short distance out, and is a short streak that ends at the impact point. Console variables
+(client side): `tf_tracer_offset` (default 32 units in front of the muzzle, 0..256), `tf_tracer_length` (default 64 units, 8..600),
+`tf_tracer_speed` (default 6000 units/s, 1000..20000); these three are saved. Bad values are clamped and a non-numeric value uses the
+default. `tf_tracer_debug 1` prints one `TFTRACER` line per shot (source, muzzle, start, impact). Weapon models follow the
+convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
+
 ## HK USP and the .45 ACP ammo (P11c)
 
 The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 24 in reserve, in single-player and
