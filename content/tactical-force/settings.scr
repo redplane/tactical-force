@@ -1,0 +1,84 @@
+// Tactical Force server options script (mainui format). Free-for-all only: no team options.
+//  "cvar" { "Prompt" { TYPE [range] } { default } }   TYPE: BOOL, STRING, NUMBER min max
+
+VERSION 1.0
+
+DESCRIPTION SERVER_OPTIONS
+{
+	"hostname"
+	{
+		"Server name"
+		{ STRING }
+		{ "Tactical Force" }
+	}
+
+	"maxplayers"
+	{
+		"Max players"
+		{ NUMBER 1.000000 32.000000 }
+		{ "8.000000" }
+	}
+
+	"sv_password"
+	{
+		"Server password"
+		{ STRING }
+		{ "" }
+	}
+
+	"mp_fraglimit"
+	{
+		"Frag limit (0 = none)"
+		{ NUMBER 0.000000 -1.000000 }
+		{ "0.000000" }
+	}
+
+	"mp_timelimit"
+	{
+		"Time limit in minutes (0 = none)"
+		{ NUMBER 0.000000 -1.000000 }
+		{ "0.000000" }
+	}
+
+	"mp_falldamage"
+	{
+		"Realistic fall damage"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_weaponstay"
+	{
+		"Weapons stay after pick-up"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_forcerespawn"
+	{
+		"Force respawn"
+		{ BOOL }
+		{ "1" }
+	}
+
+	"mp_footsteps"
+	{
+		"Footstep sounds"
+		{ BOOL }
+		{ "1" }
+	}
+
+	"mp_flashlight"
+	{
+		"Flashlight"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_autocrosshair"
+	{
+		"Auto crosshair"
+		{ BOOL }
+		{ "1" }
+	}
+}
