@@ -1,0 +1,103 @@
+P12f — HUD corner panels: AC/HP panel bottom-left, AMMO panel bottom-right (requested by the human on 2026-11-29)
+
+Feature F12.6 (follow-up to F12.1). Goal: the P12 section of goal.md. Approved in advance by the human on 2026-11-29
+("just do, I only care about the final result"; earlier batch: "accept all recommendations"), relayed by the main
+session. No questions were asked; every ambiguity below was settled by the product-owner and is marked ASSUMPTION.
+
+Depends on: P12a (HUD colour and box; merged as tf-base-25, hl PR #36). No behavioural dependency on P12b to P12e.
+P12e (armoury_entity) is being implemented in game/primext at the time of writing, so the fork branch for this task
+is cut from whatever tf-base tag is latest when the work starts (expected tf-base-28), not from tf-base-25.
+Game-code change (fork release) and the hl gitlink bump, in that order.
+
+Requirement (human's words):
+  "Wrap the HP and ammo in the gradient grey box, but it must be like the bottom left (for HP) and bottom right for
+  Ammo. For now, just leave AC (Armor capacity) at 0 like the screenshot. Make the number smaller, and make sure the
+  number and icon are aligned at the middle of the gradient grey box."
+
+Reference: a screenshot from another game supplied by the human (layout reference only; no art, font or icon from it
+is copied). It shows:
+  - Bottom-left: one compact dark-grey gradient box with two stacked rows: "AC 0" on top, "HP 100" below. Small
+    labels, modest-size numbers; each row's label and number are vertically centred in that row's strip.
+  - Bottom-right: one box with a small "AMMO" label and "30 / 90" (clip / reserve) in modest-size digits; the weapon
+    name ("M16") and a weapon silhouette sit just above it.
+
+User story:
+  - As a player, I read my armour, health and ammo from two compact, tidy panels tucked into the bottom corners of
+    the screen, so that the HUD takes less space and its numbers line up cleanly.
+
+Terms:
+  - Health panel: the bottom-left panel with the AC row (top) and the HP row (bottom).
+  - Ammo panel: the bottom-right panel with the AMMO row.
+  - Row strip: the horizontal band of a panel that one row occupies; a two-row panel is split into two equal strips.
+  - Row marker: what sits at the left of a row's number: the small text label ("AC", "HP", "AMMO"). The human's
+    word "icon" is read as this marker (see ASSUMPTION A3).
+  - P12a digits: the HUD number size as delivered by P12a at the same resolution.
+
+Assumptions (product-owner, pre-approved by the human's standing instruction; the architect may refine sizes):
+  A1. AC is a fixed placeholder that always shows 0. It is not wired to Half-Life armour (TF has no armour since
+      P11b). Wiring it is future work.
+  A2. Panels sit in the very bottom-left and bottom-right corners with a small margin from the screen edges: about
+      16 px at 1080p, scaled with the resolution (so about 11 px at 720p and 21 px at 1440p).
+  A3. Each row is led by a small text label ("AC", "HP", "AMMO") as in the reference. It replaces the health cross
+      icon and the divider bar of the health read-out, and the ammo-type icon of the ammo read-out. The human's
+      "icon" means this label (and, if drawn, the weapon silhouette of A5).
+  A4. Numbers are visibly smaller than the P12a digits: digit height about 60 % of the P12a digit height at the
+      same resolution (allowed range 50 % to 70 %). Labels are smaller still: cap height about half the digit
+      height. Clip and reserve are separated by " / " as in the reference.
+  A5. The weapon name and silhouette above the AMMO row are a Should, drawn only if the weapon's existing HUD
+      sprites (for example its weapon-selection sprite) and display name can be reused without new art. If not
+      cheap, the ammo panel shows only the AMMO label and the numbers; that is a pass. Which way was taken is
+      recorded in the evidence.
+  A6. Kept from P12a: soft-white text (about 235/235/235), the red low-health and no-ammo states, the grey
+      vertical-gradient (lighter at the top), about 60 % opaque, rounded-corner box, and scaling with resolution.
+      Each panel is one box (the health panel is one box holding both rows, not two boxes).
+  A7. Visibility as in P12a: both panels hidden while dead, as a spectator, at intermission and with hud_draw 0; the
+      ammo panel is hidden when no weapon is held. The AC row shows and hides with the HP row.
+  A8. A weapon without a clip (none ship today) shows only the reserve number in the AMMO row. The chambered round
+      shows in the clip number as today (for example USP "13 / 24"); no separate "+1".
+  A9. The P12a self-test expectations for the old health and ammo read-out geometry are replaced by the new panel
+      geometry checks. This change to existing tests is pre-approved by the human's standing instruction.
+
+Acceptance criteria:
+  1. In single-player and multiplayer, the health panel is drawn in the bottom-left corner: one gradient grey box
+     with two rows, "AC" with 0 on top and "HP" with the current health below. Its left and bottom edges sit at the
+     A2 margin from the screen edges (within 1 px).
+  2. The ammo panel is drawn in the bottom-right corner: one gradient grey box with an "AMMO" label and
+     "clip / reserve" for the held weapon (for example "8 / 40" for a fresh M3). Its right and bottom edges sit at the
+     A2 margin from the screen edges (within 1 px). If the weapon name and silhouette are drawn (A5), they sit inside
+     the panel above the AMMO row or immediately beside it, and do not overlap the numbers.
+  3. AC always reads 0, whatever happens in game (damage, pick-ups, respawn, map change).
+  4. Number digits are 50 % to 70 % of the P12a digit height at the same resolution; labels are smaller than the
+     digits.
+  5. In every row, the vertical centre of the label and the vertical centre of the number are each within 1 px of
+     that row strip's vertical centre, at 1280x720, 1920x1080 and 2560x1440. This is checked by the geometry
+     self-test and visible in the screenshots.
+  6. Each box fully contains its rows (and the weapon name/silhouette if drawn) for 1, 2 and 3 digit values on both
+     sides of the " / ", at all three resolutions; the panels do not overlap each other, the minimap, the weapon
+     selection, the pick-up history or the secondary-ammo read-out, and never extend beyond the screen.
+  7. Text is soft white; HP turns red at low health and the ammo numbers turn red with no ammo, as in P12a.
+  8. With no weapon held the ammo panel is not drawn (no empty box). Dead, spectator, intermission and hud_draw 0
+     hide both panels.
+  9. The HUD geometry self-test (tf_hud_selftest) passes with checks for: corner placement and margins at the three
+     resolutions, row-centre alignment (criterion 5), digit/label size ratio (criterion 4), box containment for
+     1 to 3 digit values (criterion 6), and the clip-less layout (A8). The other existing self-tests still pass.
+ 10. Smoke runs in single-player and on a listen server with a second client show both panels and no Host_Error.
+ 11. Evidence: screenshots at 1280x720, 1920x1080 and 2560x1440 showing both panels with a weapon held, plus one
+     with no weapon (no ammo panel) and one at low health (red HP), kept in this folder's evidence/.
+
+Edge cases:
+  - Health above 999 or below 0 is not expected; the displayed value is clamped to 0 to 999 and the box still
+    contains it.
+  - Reserve of 0 with ammo in the clip: shows "N / 0" in soft white (only a fully empty weapon is red, as today).
+  - Very small resolutions or HUD scaling: panels shrink with the text and keep their corner placement; they never
+    invert or vanish.
+  - Switching weapons updates the ammo panel width at once; the panel stays anchored to the right margin.
+  - Bright and dark backgrounds: numbers stay readable on the box, as accepted in P12a.
+
+Out of scope:
+  - Real armour / AC values (A1), any new player setting for the panels, new HUD art or fonts copied from the
+    reference, the minimap, crosshair, scope overlay, weapon selection and pick-up history layouts, and engine text
+    (console, version watermark, net graph).
+
+Existing tests that change: the P12a tf_hud_selftest geometry checks for the old health and ammo read-outs (A9),
+pre-approved. Any other existing test change stops the work and goes back to the human through the product-owner.
