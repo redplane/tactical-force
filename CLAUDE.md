@@ -40,7 +40,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   named (`SetSustainedAccuracy` in its constructor, constants in the weapon header, a row in
   `tf_accuracy::SustainedFor`). Every sniper or marksman weapon sets all three explicitly: a sniper
   never keeps its accuracy under sustained fire. The drop is applied once per shot: every round a
-  burst fires counts (a FAMAS burst of 3 is 3 drops, 3 % at the default), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
+  burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot, so 6 %, and the rounds of a burst spread wider), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
   `game/primext/TACTICAL_FORCE.md`.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow

@@ -1,0 +1,14 @@
+tf_weapons_selftest: 421 passed, 0 failed
+tf_accuracy_selftest: 260 passed, 0 failed
+tf_scope_selftest: 117 passed, 0 failed
+tf_crosshair_selftest: 184 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 303 passed, 0 failed
+PASS P12x FAMAS context: a three-round burst is three shots of 2 points (100 -> 94; 97 in P12w, 99 in P12u)
+PASS P12x FAMAS context: the one override is the drop, 2 per shot; min 70 and stable 1.5 s are the defaults
+PASS P12x FAMAS context: a burst cut short by an empty magazine costs only the 2 rounds fired (100 -> 96)
+PASS P12x FAMAS context: a Semi shot is one shot of 2 points (98)
+PASS P12x FAMAS context: a burst cut short after one round costs 2 points (100 -> 98)
+PASS P12x FAMAS burst: the spread of round 3 is greater than round 2, which is greater than round 1 (+0.002 each: 2 points x 0.10); the accuracy ends at 94
+PASS P12x FAMAS burst: the extra spread inside a burst is capped by the 70 % minimum accuracy (the accuracy never goes below 70, the term never above 0.03)
