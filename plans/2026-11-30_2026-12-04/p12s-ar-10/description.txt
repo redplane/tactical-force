@@ -1,0 +1,34 @@
+P12s — weapon_ar10: the AR-10 semi-automatic sniper rifle (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; feature F12.17 "AR-10". Scope approved by the human on 2026-11-29 ("approve all", relayed by the main session); the text was
+written by the architect without a product-owner pass and is kept as approved.
+
+Depends on (as merged): P12r (tf-base-42; the AUG lands first and shares files), P12q (scoped-weapon framework),
+P12p (armoury firing-mode rule), P12o-B (5.56 NATO), P12g (Settle accuracy kind), P11o (AWP scope).
+Game-code change in the fork (tf-base-43), then the hl PR (gitlink, content, import script).
+
+Requirement (human's words, in substance):
+  - Add weapon_ar10 (AR-10). Resources: C:\Users\Techbank Software\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
+  - Scope sprite: the same high_resolution_scopes_f1905\...\1main\sprites folder, copied and renamed to the TF
+    convention.
+  - A sniper rifle, semi-auto only: no dynamic crosshair, AWP-style scope behaviour.
+  - armoury_entity: the CS armoury index of weapon_sg550 gives weapon_ar10.
+
+User story:
+  - As a player I can take an AR-10 (armoury or give) and use it as a semi-automatic sniper rifle whose scope looks
+    and behaves like the AWP's.
+
+Acceptance criteria:
+  1. give ar-10 / give weapon_ar10 and armoury item 21 give the AR-10 (primary slot) with a full magazine and the
+     reserve; it fires Semi only (T is refused as single-mode, HUD 1 bullet).
+  1b. It keeps a round in the chamber (human, 2026-11-29): a reload with rounds left fills to 30 + 1, a reload from
+     empty to 30 (the FAMAS / AUG rule); a new AR-10 comes with 30 loaded.
+  2. No crosshair when not zoomed; zoomed: the AWP overlay with the AR-10's own reticle (scope_sg550 from the pack),
+     movement blur, hidden view model and crosshairs, zoom click; the zoom drops on reload, switch and death.
+  3. Handling follows CS 1.6's SG550 (the weapon the AR-10 pack replaces), with the deviations listed in the design.
+  4. Third-party assets only through scripts\import-dev-assets.bat (hash-pinned), never committed.
+  5. Self-tests pass; clean x64 build; SP and listen-server smoke runs logged; no Host_Error.
+
+Change note (product-owner, 2026-11-29, approved by the human, "approve all", relayed by the main session): the
+DRAFT header was replaced with the review line and the feature ID(s). No requirement, user story, acceptance
+criterion or dependency was changed.

@@ -1,0 +1,33 @@
+P12q — every scoped weapon behaves like the AWP when zoomed (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; feature F12.15 "Scoped-weapon framework". This task is the enabling
+refactor the architect split out of the AUG A2 / AR-10 request so the two weapons (P12r, P12s) only add data and
+weapon code. Scope approved by the human on 2026-11-29 ("approve all", relayed by the main session); the text was
+written by the architect without a product-owner pass and is kept as approved.
+
+Depends on (as merged): P11o (AWP scope, overlay, blur), P12g (AWP kick and Settle accuracy), P12i/P12o (firing modes),
+P12p (tf-base-40). Game-code change in the fork (tf-base-41), then the hl gitlink bump.
+
+Requirement (human's words, in substance):
+  - "Every scoped weapon behaves like the AWP when zoomed (blur, etc.)."
+  - "Marksman rifles like the AUG show a crosshair when not zoomed. Among guns, only sniper rifles have no dynamic
+    crosshair."
+  - Each scoped weapon has its own reticle sprite (the AUG and the AR-10 each get theirs from the high-resolution
+    scopes pack).
+
+User story:
+  - As a player, every scope in the game looks and feels the same way (black surround, reticle, blur while moving,
+    no gun model, no crosshair) whatever the scoped weapon, and only sniper rifles hide the crosshair when not zoomed.
+
+Acceptance criteria:
+  1. The scope behaviour (overlay, reticle, overlay-only movement blur, view model hidden, both crosshairs hidden while
+     zoomed, zoom click, zoom dropped on reload / holster / death, one zoom level) comes from one shared implementation
+     driven by a per-weapon data row; the reticle sprite is per weapon.
+  2. Each weapon has a class (pistol, shotgun, rifle, marksman rifle, sniper rifle); a self-test proves that exactly the
+     sniper rifles hide the crosshair when not zoomed.
+  3. The AWP behaves exactly as before (same FOV, resume after a shot, blur, sounds, speed, accuracy, networking).
+  4. Self-tests pass; clean x64 build; SP and listen-server smoke runs with the AWP logged; no Host_Error.
+
+Change note (product-owner, 2026-11-29, approved by the human, "approve all", relayed by the main session): the
+DRAFT header was replaced with the review line and the feature ID(s). No requirement, user story, acceptance
+criterion or dependency was changed.

@@ -466,6 +466,18 @@ exact-geometry checks change (pre-approved); F12.6's "make the number smaller" i
 1080 against P12a's 24 px). Depends on P12f and P12h; queued after P12i, with the fork branch cut from the latest
 tf-base tag when work starts (expected tf-base-32, giving tf-base-33).
 
+**Follow-up added 2026-11-29: P12p-P12s firing mode on drop and armoury, scoped-weapon framework, AUG A2, AR-10
+(F12.13 to F12.17).** The human asked (relayed by the main session) that a dropped weapon keeps its firing mode, that
+a weapon taken new from an armoury starts in Full-Auto when it has it (else Semi), that every scoped weapon behaves
+like the AWP when zoomed with its own reticle and only sniper rifles hide the crosshair when not zoomed, and for two
+new weapons: the AUG A2 (marksman rifle, Semi and Full-Auto, CS `weapon_aug` armoury index) and the AR-10 (sniper
+rifle, Semi only, 30 + 1, CS `weapon_sg550` armoury index), assets from third-party packs on the dev install only.
+The architect drafted the tasks without a product-owner pass (`p12p-fire-mode-drop-and-armoury-default/`,
+`p12q-scoped-weapon-framework/`, `p12r-aug-a2/`, `p12s-ar-10/`); the human approved their scope on 2026-11-29
+("approve all"), including the architect's open-question defaults and the existing self-test changes listed in the
+P12r and P12s designs. No open questions remain for the product-owner. Strict order P12p, P12q, P12r, P12s (expected
+tf-base-40 to tf-base-43).
+
 Requested by the human on 2026-11-29 (relayed by the coordinator, lightly cleaned up):
 
 > 1. HUD colour: "I don't like the color of the HUD. They are yellow (if I'm correct). I want to use white, or a

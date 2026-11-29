@@ -1,0 +1,26 @@
+== host (mp0)
+TFSCOPE zoom=1 fov=40 side=server
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSCOPE resume fov=40 side=server
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFSCOPE zoom=1 fov=40 side=server
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFRELOAD m3 idle->start clip=5 reserve=32 interrupt=0 side=server p=2
+TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 side=server p=2
+TFRELOAD m3 insert->after clip=6 reserve=31 interrupt=1 side=server p=2
+TFRELOAD m3 after->idle clip=6 reserve=31 interrupt=0 side=server p=2
+== client B (mp0)
+MPB_JOINED 
+MPB E3 zoom 
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+MPB E3 shot (drop+resume) 
+MPB E3 move 
+MPB E3 reload 
+MPB E3 zoom then switch 
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+MPB E4 m3 shots 
+MPB E4 m3 reload interrupt 
+MPB E4 famas full-auto 
+MPB_END 
