@@ -1,0 +1,109 @@
+--- host (server) log
+TFSPEED max=250 penalty=0 weapon=16
+TFSCOPE viewmodel hidden=0
+TFSPREAD server p=2 w=USP reset=deploy
+TFSPEED max=250 penalty=0 weapon=16
+TFSPREAD server p=2 w=USP reset=holster
+TFSPREAD server p=2 w=SG550 reset=deploy
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFTRIGGER switch-refused w=ar-10 reason=single-mode side=server
+TFSHOT fire clip=29 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.896 shots=0 age=10.000 spread=0.0260 dx=0.01253 dy=-0.00137 speed=0.0 settle=1.000
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSHOT fire clip=28 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.896 shots=0 age=1.627 spread=0.0260 dx=0.00212 dy=0.00842 speed=0.0 settle=1.000
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSHOT fire clip=27 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.851 shots=0 age=0.300 spread=0.0373 dx=-0.01705 dy=0.00336 speed=0.0 settle=0.318
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSHOT fire clip=26 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.851 shots=0 age=0.300 spread=0.0373 dx=0.01457 dy=-0.00323 speed=0.0 settle=0.318
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSHOT fire clip=25 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.851 shots=0 age=0.300 spread=0.0373 dx=-0.00696 dy=-0.01078 speed=0.0 settle=0.318
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSHOT fire clip=24 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.851 shots=0 age=0.300 spread=0.0373 dx=0.01470 dy=0.00204 speed=0.0 settle=0.318
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSHOT fire clip=23 zoomed=0
+TFSPREAD server p=2 w=SG550 mode=sec tier=stand acc=0.851 shots=0 age=0.300 spread=0.0373 dx=0.00484 dy=0.00129 speed=0.0 settle=0.318
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFRELOADQ queued w=ar-10 left=0.586 t=73.433 side=server p=2
+TFRELOAD start clip=23 reserve=90 target=31 load=8
+TFSPREAD server p=2 w=SG550 reset=reload
+TFRELOADQ start w=ar-10 late=0.001 clip=23 reserve=90 t=74.023 side=server p=2
+TFRELOAD done clip=31 reserve=82
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=20 zoomed=1
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=2
+TFSHOT fire clip=30 zoomed=1
+TFSPREAD server p=2 w=SG550 mode=pri tier=stand acc=0.996 shots=0 age=5.700 spread=0.0010 dx=-0.00077 dy=-0.00006 speed=0.0 settle=1.000
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFRELOAD start clip=30 reserve=82 target=31 load=1
+TFSPREAD server p=2 w=SG550 reset=reload
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFRELOAD done clip=31 reserve=81
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=20 zoomed=1
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=2
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFSPREAD server p=2 w=SG550 reset=holster
+TFTRIGGER drop w=ar-10 mode=semi player=2
+TFSPREAD server p=2 w=SG550 reset=holster
+TFTRIGGER drop w=hk-usp mode=semi player=2
+TFSPREAD server p=2 w=USP reset=deploy
+TFSPEED max=250 penalty=0 weapon=16
+TFSPREAD server p=2 w=USP reset=holster
+--- client B log
+TFSCOPE viewmodel hidden=0
+TFANIMSYNC from=6 to=0 side=client
+MPB_JOINED 
+TFANIMSYNC from=0 to=4 side=client
+MPB T refused 
+TFTRIGGER switch-refused w=ar-10 reason=single-mode side=client
+MPB fire held 
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+MPB clicks 
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+MPB reload with rounds left 
+TFRELOADQ queued w=ar-10 left=0.585 t=73.443 side=client
+TFRELOADQ start w=ar-10 late=0.001 clip=23 reserve=90 t=74.033 side=client
+MPB zoom 
+TFSCOPE zoom=1 fov=40 side=client
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=2
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE baked w=ar-10 tap=1.50 sigma=5.00 px at 1080 reticle=1 min_alpha_surround=1.000 min_alpha_reticle=0.251 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+MPB zoomed shot 
+TFSOUND weapons/ar-10/ar-10.wav ent=2
+MPB zoom moving 
+TFSCOPE blur steady=0 amount=0.067
+TFSCOPE overlay level=1 amount=0.13 floor=0.25
+TFSCOPE overlay level=2 amount=0.33 floor=0.25
+TFSCOPE overlay level=3 amount=0.53 floor=0.25
+TFSCOPE overlay level=4 amount=0.73 floor=0.25
+TFSCOPE overlay level=5 amount=0.93 floor=0.25
+TFSCOPE blur steady=1 amount=0.933
+TFSCOPE overlay level=4 amount=0.87 floor=0.25
+TFSCOPE overlay level=3 amount=0.67 floor=0.25
+TFSCOPE overlay level=2 amount=0.47 floor=0.25
+TFSCOPE overlay level=1 amount=0.27 floor=0.25
+TFSCOPE overlay level=0 amount=0.07 floor=0.25
+MPB reload drops zoom 
+TFSCOPE zoom=0 (reload) fov=0 side=client
+TFSCOPE viewmodel hidden=0
+MPB zoom then die 
+TFSCOPE zoom=1 fov=40 side=client
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=2
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+MPB_END 
+TFANIMSYNC from=0 to=6 side=client
+TFSCOPE viewmodel hidden=0

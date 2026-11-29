@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -17,8 +17,9 @@ rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fir
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl, w_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
 rem   TF_AUG_ADDON_DIR  the AUG A2 download folder (holds v_aug.mdl, p_aug.mdl, w_aug.mdl). Default: %USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons subfolder holds the AUG sounds). Default: the same folder as TF_FIREMODE_SOUND_DIR
+rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 96 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) and the AUG A2 files (14) are each all-or-nothing.
+rem Exit codes: 0 all 108 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) and the AR-10 files (12) are each all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -36,6 +37,7 @@ if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
 if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
+if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
 
@@ -250,7 +252,44 @@ goto aug_done
 echo AUG A2 skipped: a source is missing or differs; no AUG A2 file installed
 :aug_done
 
-echo import-dev-assets: %COPIED% of 96 files copied to %DST%
+rem ---- AR-10 (P12s). The model download is the third-party "AR-10 Ultra Pack" (SG550 replacement; Creidts.txt names its authors; no licence: personal use, dev install only, never committed
+rem or copied); the dry-fire click, zoom click and select icons are from the Counter-Strike install, the reticle from the high resolution scopes pack.
+rem ALL-OR-NOTHING like the M3, the FAMAS and the AUG: all 12 sources are checked (existence and SHA-256) first, only if all pass are the 12 files copied.
+rem The three reload sounds are played by the v_ model itself from its baked path (weapons\sbr_*.wav), kept under their original names. sg550-2.wav (identical to sg550-1.wav) and the
+rem pack's weapons\sbr_forearm.wav (the draw sound, not in the pack) are not installed. The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block.
+set G=%TF_AR10_ADDON_DIR%
+set M3OK=1
+call :check "%G%\models\v_sg550.mdl" 8ec4913fb34932c9c26b24a9ebe80f5d3a27e9202daec67ba92e52ebac3f3377
+call :check "%G%\models\p_sg550.mdl" aae8b7f327ac9811be24d1f26600d824b6b5ae7a7f435cfcf8a019f23ad5fb6a
+call :check "%G%\models\w_sg550.mdl" 8b165ccbce32a57382e725fad28da948c38260a0b66d140a6f11945df943b401
+call :check "%G%\sound\weapons\sg550-1.wav" 4517881096a4465d06a3ea1a13ee5d2f197482fc84367393046e8d78d00f8d86
+call :check "%G%\sound\weapons\sbr_clipout.wav" c52e73afdbf5394cfe9ecb8863715baa56832f2818996b5fc202cef0889d8045
+call :check "%G%\sound\weapons\sbr_clipin.wav" 018ae7ba36527e1dc60cdf3497f1e76e360c093c15523235a9e4b9499f5f0c70
+call :check "%G%\sound\weapons\sbr_boltpull.wav" f6ae3110c41173bd383fe7a41f140d5191e3f5ca60da8d631949307f5d064868
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sound\weapons\zoom.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :check "%TF_SCOPE_ADDON_DIR%\scope_sg550.spr" 3e07b69da23643b4693988473d89f4f69f8f80654e1e29e07014c4432f8a8c3b
+if not "!M3OK!"=="1" goto ar10_skipped
+call :row "%G%\models\v_sg550.mdl" "models\weapons\ar-10\v_ar-10.mdl" 8ec4913fb34932c9c26b24a9ebe80f5d3a27e9202daec67ba92e52ebac3f3377
+call :row "%G%\models\p_sg550.mdl" "models\weapons\ar-10\p_ar-10.mdl" aae8b7f327ac9811be24d1f26600d824b6b5ae7a7f435cfcf8a019f23ad5fb6a
+call :row "%G%\models\w_sg550.mdl" "models\weapons\ar-10\w_ar-10.mdl" 8b165ccbce32a57382e725fad28da948c38260a0b66d140a6f11945df943b401
+call :row "%G%\sound\weapons\sg550-1.wav" "sound\weapons\ar-10\ar-10.wav" 4517881096a4465d06a3ea1a13ee5d2f197482fc84367393046e8d78d00f8d86
+call :row "%G%\sound\weapons\sbr_clipout.wav" "sound\weapons\sbr_clipout.wav" c52e73afdbf5394cfe9ecb8863715baa56832f2818996b5fc202cef0889d8045
+call :row "%G%\sound\weapons\sbr_clipin.wav" "sound\weapons\sbr_clipin.wav" 018ae7ba36527e1dc60cdf3497f1e76e360c093c15523235a9e4b9499f5f0c70
+call :row "%G%\sound\weapons\sbr_boltpull.wav" "sound\weapons\sbr_boltpull.wav" f6ae3110c41173bd383fe7a41f140d5191e3f5ca60da8d631949307f5d064868
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\ar-10\dryfire_ar-10.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\ar-10\zoom_ar-10.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\ar-10\select_ar-10.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\ar-10\select-active_ar-10.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :row "%TF_SCOPE_ADDON_DIR%\scope_sg550.spr" "sprites\weapons\ar-10\scope_ar-10.spr" 3e07b69da23643b4693988473d89f4f69f8f80654e1e29e07014c4432f8a8c3b
+goto ar10_done
+:ar10_skipped
+echo AR-10 skipped: a source is missing or differs; no AR-10 file installed
+:ar10_done
+
+echo import-dev-assets: %COPIED% of 108 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

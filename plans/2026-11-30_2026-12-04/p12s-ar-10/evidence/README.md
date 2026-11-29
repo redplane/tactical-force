@@ -1,0 +1,15 @@
+P12s evidence (fork tf-base-43). Dev build (TF_DEV_TESTS) for self-tests and runs; release build for E12. fy_dust_c11, `tf_dev_armoury 21` (OQ-S11).
+
+E1 self-tests: weapons 421, accuracy 224, scope 114, crosshair 184, minimap 48, hud 138, trigger 288; 0 failed (E1-selftests.txt). Clean x64 dev and release builds.
+Existing-test changes: ONLY the five approved in design 8.1. No extra change (TestArmouryMode needs none: the Semi-only AR-10 gives Semi).
+One fix of my own new tests during development: the fallback shoot length is ( 32 - 1 ) / 35 = 0.8857 s (I had typed 32 / 35); the installed-model test confirms 0.8857.
+E2 import: 107 of 108 files (the only skip is the expected hash mismatch of the human-modified fy_dust_c11.bsp; never overwritten). NOT verified: renaming a source to see the AR-10 block skipped (the same :check code path as the AUG block).
+E3 (E3-E9-sp.txt): `TFARMOURY take item=21 weapon=weapon_ar10 result=take-weapon`, `TFTRIGGER armoury-default w=ar-10 mode=semi`, `TFCARRY new weapon_ar10 clip=30 reserve=0->90`; HUD 30 / 90 in the screenshot; T -> `switch-refused w=ar-10 reason=single-mode` (client and server).
+E4: Fire held 2 s -> one round; 7 clicks at maximum rate -> every gap 0.36 s or 0.31 s (never under 0.25 s; measured from the TFANIM times).
+E4b chamber: reload at 23 -> `TFRELOAD start clip=23 target=31 load=8`, done clip=31; R at 31 does nothing; clip emptied (32 shots, last `clip=0`, one dry click latched), R -> `target=30 load=30`, done clip=30.
+E5: unzoomed screenshot shows no crosshair; zoom `TFSCOPE zoom=1 fov=40`, `TFSPEED max=150` zoomed / 210 not, AR-10 reticle overlay with the scale marks (`TFSCOPE baked w=ar-10`), view model hidden, blur `steady=0` while moving; a zoomed shot keeps `zoom=1`; reload `zoom=0 (reload)`, holster `zoom=0 (holster)`, kill drops it. Screenshots looked at; not committed (over 150 KB).
+E6 tf_spread_log: scoped rested 0.0010, scoped 0.25 s after a shot 0.0131 (settle 0.265), rested again 0.0010, unscoped rested 0.0260, unscoped 0.31 s after a shot 0.0371.
+E7: a shell is ejected (TFSHELL eject). NOT verified by eye: the muzzle flash position at attachment 0, the shell leaving attachment 1 and the third-person tracer; the shell offsets are the FAMAS / AUG ones, not tuned.
+E8 listen server (+maxplayers 4), client B cl_lw 1 (E10-E11-listen-cllw1.txt) and cl_lw 0 (E10-E11-listen-cllw0.txt): T refused, fire held, clicks, reload (queued behind the shoot animation, then 23 -> 31), zoom, zoomed shot, reload drops zoom, kill: client and server `TFSCOPE` / `TFRELOAD` / `TFTRIGGER` agree; TFANIMSYNC only at join / deploy / end, none on a shot or zoom. NOT verified: a death drop picked up by the host.
+E9: `weapons/sbr_forearm.wav` is reported missing once per map load as designed (`FS_LoadSound: couldn't load`); the draw is silent. NOT verified: TFKICK pairs (kick logging is only on the AWP; the kick is covered by the self-tests).
+E12 release build, `smoke-map.bat fy_dust_c11 60 --no-world-lights`: `logcheck: engine log OK (0 warnings)`, no Host_Error.
