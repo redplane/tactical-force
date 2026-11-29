@@ -40,7 +40,7 @@ binding. If something you need is not covered here, **stop and report it**.
   named (`SetSustainedAccuracy` in its constructor, constants in the weapon header, a row in
   `tf_accuracy::SustainedFor`). Every sniper or marksman weapon sets all three explicitly: a sniper
   never keeps its accuracy under sustained fire. The drop is applied once per shot: every round a
-  burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot, so 6 %, and the rounds of a burst spread wider), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
+  burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot and 4 % per Burst-mode round, 12 % for a burst of 3, and the rounds of a burst spread wider; a per-mode drop is the `burstDrop` field of the weapon's sustained row), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
   `game/primext/TACTICAL_FORCE.md`.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
