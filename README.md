@@ -68,14 +68,13 @@ monster snarks and rocket turrets still work; NPCs drop no weapon. The player sp
 Details and how to extend the list: `game\primext\TACTICAL_FORCE.md`. A dev build (`-DTF_DEV_TESTS`) also has
 `tf_weapons_selftest`.
 
-**Drop and slots (P11d).** G (a `drop` command) throws the active weapon forward with its loaded rounds and all reserve
-ammo of its type; walk over it to take it back (the dropper can too). G is bound once at game start, only if nothing is
+**Drop and slots (P11d).** G (a `drop` command) throws the active weapon forward with its loaded rounds only (the reserve ammo stays with you); walk over it to take it back (the dropper can too). G is bound once at game start, only if nothing is
 bound to `drop` yet; a player who bound `drop` to another key keeps it. You carry at most one weapon per slot (Primary
 key 1, Secondary key 2): a weapon whose slot is full is not picked up, and none of its ammo is taken; ammo above the
 100-round limit stays in the box. In multiplayer, dying drops both the primary and the secondary weapon, each in its own box,
-and the reserve ammo goes with the first dropped weapon that uses it; unused reserve is lost. Dropped weapons disappear
+with its loaded rounds only; the dead player's reserve is lost. Dropped weapons disappear
 after `tf_weapon_staytime` seconds in multiplayer (server cvar, default 300; 0 or a negative value means never; maximum
-3600) and stay in single-player (they are saved). After a drop with no weapon left, the ammo counter and crosshair hide.
+3600) and stay in single-player (they are saved). After a drop with no weapon left, the ammo counter and crosshair hide. Picking up a weapon never switches to it: press its slot key. Only an empty-handed player gets the weapon in hand.
 
 **Bullet tracer (P11e).** The HK USP tracer starts at the muzzle you see (the view model's barrel; for other players and in third
 person the weapon in their hand), a short distance out, and is a short streak that ends at the impact point. Console variables
@@ -88,13 +87,13 @@ convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
 
 ## Colt Python and the .357 Magnum ammo (P11i)
 
-`weapon_coltpython` (code `colt-python`) is a semi-automatic six-round revolver in the Secondary slot (key 2), the same slot as the HK USP, so the one-weapon-per-slot rule (P11d) lets you hold only one of the two. Damage follows the CS 1.6 Desert Eagle (54, falling off 0.81x per 500 units); recoil, spread and fire rate follow Half-Life's `weapon_357`: a fixed 1 degree cone (no movement, jump or burst penalty, so the crosshair stays constant), a -10 degree view punch and 0.75 s between shots. Deliberate differences from the Desert Eagle: 6 rounds, a 2.7 s reload that always fills to 6 (no chambered round), and no wall penetration. It ejects no shells. It fires the new `.357 Magnum` ammo (`357mag`, carry 36; `ammo_357mag` gives 6) with one of two fire sounds picked at random per shot. Players still spawn with the HK USP. Place it with `weapon_coltpython` or give it with a cheat. Its assets come from `scripts\import-dev-assets.bat` (env var `TF_COLT_ADDON_DIR`) and are never committed. Details: `game\primext\TACTICAL_FORCE.md`.
+`weapon_coltpython` (code `colt-python`) is a semi-automatic six-round revolver in the Secondary slot (key 2), the same slot as the HK USP, so the one-weapon-per-slot rule (P11d) lets you hold only one of the two. Damage follows the CS 1.6 Desert Eagle (54, falling off 0.81x per 500 units); recoil, spread and fire rate follow Half-Life's `weapon_357`: a fixed 1 degree cone (no movement, jump or burst penalty, so the crosshair stays constant), a -10 degree view punch and 0.75 s between shots. Deliberate differences from the Desert Eagle: 6 rounds, a 2.7 s reload that always fills to 6 (no chambered round), and no wall penetration. It ejects no shells. It fires the new `.357 Magnum` ammo (`357mag`, carry 60; `ammo_357mag` gives 6) with one of two fire sounds picked at random per shot. Players still spawn with the HK USP. Place it with `weapon_coltpython` or give it with a cheat. Its assets come from `scripts\import-dev-assets.bat` (env var `TF_COLT_ADDON_DIR`) and are never committed. Details: `game\primext\TACTICAL_FORCE.md`.
 
 **Movement speed (P11p).** The top running speed is Counter-Strike's base 250 (Half-Life used 320): 250 minus the held weapon's speed penalty, never below a walking floor of 120. The HK USP, the Colt Python, the dev primary and no weapon have no penalty (250); `sv_maxspeed` stays 320 (a lower server value still wins), and acceleration, stopping and the walk key are unchanged. With `developer 2` the log shows `TFSPEED max=... penalty=... weapon=...` on each change. Details: `gameprimextTACTICAL_FORCE.md`.
 
 ## AWP and the .338 Lapua Magnum ammo (P11o)
 
-`weapon_awp` (code `awp`) is a bolt-action sniper rifle in the Primary slot (key 1). Handling follows the CS 1.6 AWP: 115 damage with range falloff (0.99x per 500 units), a 1.45 s bolt cycle, one shot per press, 10 rounds, a 2.9 s reload that always fills to 10 (no chambered round), and no wall penetration. It fires the new `.338 Lapua Magnum` ammo (`338mag`, carry 30; `ammo_338mag` gives 10) and ejects one big rifle shell 0.55 s after each shot. Players still spawn with the HK USP; give it with `give awp`.
+`weapon_awp` (code `awp`) is a bolt-action sniper rifle in the Primary slot (key 1). Handling follows the CS 1.6 AWP: 115 damage with range falloff (0.99x per 500 units), a 1.45 s bolt cycle, one shot per press, 10 rounds, a 2.9 s reload that always fills to 10 (no chambered round), and no wall penetration. It fires the new `.338 Lapua Magnum` ammo (`338mag`, carry 60; `ammo_338mag` gives 10) and ejects one big rifle shell 0.55 s after each shot. Players still spawn with the HK USP; give it with `give awp`.
 
 **Scope.** The right mouse button toggles ONE zoom level (field of view 40) with a click and a lower mouse sensitivity. A scoped shot drops the zoom and it comes back after the bolt (not while a reload is queued or the magazine is empty with reserve: the zoom would flash and drop again, P12i); a reload, a switch, a drop or death ends it; a dry click keeps it. While zoomed the game draws a CS-style scope (a round view and a black surround, with the high resolution `scope_awp` reticle sprite in the centre; no other cross lines) and the `v_` model is hidden. The default Half-Life crosshair is never drawn while zoomed. The scope is always drawn, whatever `hud_draw` says (the rest of the HUD still obeys it). There is no crosshair when not zoomed. The unscoped spread is the scoped spread + 0.08.
 
@@ -108,7 +107,7 @@ Its assets come from `scripts\import-dev-assets.bat` (env var `TF_AWP_ADDON_DIR`
 
 ## M3 pump shotgun and the 12-gauge ammo (P12d)
 
-`weapon_m3` (code `m3`, `give m3`) is the Counter-Strike M3 pump shotgun in the Primary slot (key 1, after the AWP in the slot list). 8 shells loaded and 40 in reserve, 0.875 s between shots (one shot per click, P12i: holding Fire does not repeat), a view kick of 4 to 6 degrees (8 to 11 in the air), top speed 230 (P11p penalty 20), the dynamic crosshair with the P10a shotgun spread (0.0675 standing, it never widens under sustained fire). It fires the new `12-gauge` ammo (`12gauge`, carry 40; `ammo_12gauge` gives 8; Half-Life's `ammo_buckshot` stays blocked) and ejects one shell at the pump 0.45 s after each shot.
+`weapon_m3` (code `m3`, `give m3`) is the Counter-Strike M3 pump shotgun in the Primary slot (key 1, after the AWP in the slot list). 8 shells loaded and 32 in reserve, 0.875 s between shots (one shot per click, P12i: holding Fire does not repeat), a view kick of 4 to 6 degrees (8 to 11 in the air), top speed 230 (P11p penalty 20), the dynamic crosshair with the P10a shotgun spread (0.0675 standing, it never widens under sustained fire). It fires the new `12-gauge` ammo (`12gauge`, carry 64; `ammo_12gauge` gives 8; Half-Life's `ammo_buckshot` stays blocked) and ejects one shell at the pump 0.45 s after each shot.
 
 **Pellets.** Each shot is 6 small traces within the cone, out to 3000 units (nothing beyond). Per pellet, body hit: 15 HP up to 15 m, falling linearly to 1 HP at 50 m, 1 HP beyond (1 m = 39.37 units). Head x4, stomach x1.25, legs x0.75 apply on top; six body pellets are at most 90 HP. With `developer 2` each pellet logs `TFSHOT hit <class> hitgroup=<n> distance=<u> damage=<hp>`.
 
@@ -116,7 +115,7 @@ Its assets come from `scripts\import-dev-assets.bat` (env var `TF_AWP_ADDON_DIR`
 
 Its model and sounds come from a third-party download (`TF_M3_ADDON_DIR`, default `%USERPROFILE%\Downloads\benelli_super_90`) and the Counter-Strike install, through `scripts\import-dev-assets.bat` (all 13 M3 files or none), and are never committed; without them the game still starts and `run.bat` warns. Details: `game\primext\TACTICAL_FORCE.md`.
 
-**Console command `give` (P11j).** With `sv_cheats 1` (read live, any player in multiplayer), `give hk-usp` or `give colt-python` (code or classname, any letter case) drops the weapon you hold in that slot the way G does (its rounds and reserve go in the box), then gives the new weapon and selects it. Without cheats it prints `give: requires sv_cheats 1`; dead players, spectators and intermission are refused with `give: not now`; `give` alone lists the codes. Every other `give` argument works as before; removed Half-Life items stay unobtainable. Details: `gameprimextTACTICAL_FORCE.md`.
+**Console command `give` (P11j).** With `sv_cheats 1` (read live, any player in multiplayer), `give hk-usp` or `give colt-python` (code or classname, any letter case) drops the weapon you hold in that slot the way G does (its loaded rounds go in the box, the reserve stays with you), then gives the new weapon and selects it. Without cheats it prints `give: requires sv_cheats 1`; dead players, spectators and intermission are refused with `give: not now`; `give` alone lists the codes. Every other `give` argument works as before; removed Half-Life items stay unobtainable. Details: `gameprimextTACTICAL_FORCE.md`.
 
 ## Firing modes and the reload rule (P12i)
 
@@ -126,11 +125,11 @@ Every weapon states the firing modes it supports (flags: **Semi**, one shot per 
 
 ## Counter-Strike weapon displays (`armoury_entity`, P12e)
 
-On Counter-Strike maps the weapon displays (`armoury_entity`) give Tactical Force weapons when you walk over them: item 10 gives the AWP, 11 the M3, 25 the HK USP and 29 (the Desert Eagle) the Colt Python, each as a new weapon (full magazine plus its spare magazines). A different weapon already in that slot refuses the pick-up and the display stays; the same weapon gives ammo only. The map's `count` key says how many pick-ups a display holds. Displays with any other item are removed when the map loads, with one console line (on `fy_dust_c11`: 8 of 64 remain, the 4 AWP and 4 M3 ones). An empty display comes back only when the map restarts in multiplayer, never in single-player. Details: `game\primext\TACTICAL_FORCE.md`.
+On Counter-Strike maps the weapon displays (`armoury_entity`) give Tactical Force weapons when you walk over them: item 10 gives the AWP, 11 the M3, 25 the HK USP and 29 (the Desert Eagle) the Colt Python, each as a new weapon (full magazine plus its reserve: USP 100, Colt Python 30, AWP 30, M3 32, never above the carry limit). A different weapon already in that slot refuses the pick-up and the display stays; the same weapon gives ammo only. Each display holds exactly one pick-up (the map's `count` key is ignored). Displays with any other item are removed when the map loads, with one console line (on `fy_dust_c11`: 8 of 64 remain, the 4 AWP and 4 M3 ones). An empty display comes back only when the map restarts in multiplayer, never in single-player. Details: `game\primext\TACTICAL_FORCE.md`.
 
 ## HK USP and the .45 ACP ammo (P11c)
 
-The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 60 in reserve, in single-player and
+The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 100 in reserve, in single-player and
 multiplayer (a fresh weapon holds 12; a reload with a round still loaded gives 12 + 1 = 13 because of the chambered round, a
 deliberate Tactical Force deviation from CS 1.6; a reload from empty gives 12). It behaves like the Counter-Strike 1.6 unsilenced USP: strictly semi-automatic (one shot per press, at
 most one every 0.15 s), 12-round magazine, reload 2.7 s, damage 34 falling off 0.79x per 500 units (head x4, stomach

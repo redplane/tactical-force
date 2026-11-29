@@ -1,0 +1,34 @@
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+P12M_SPAWN 
+P12M_COLT 
+TFDROP weapon_hkusp clip=12 reserve-kept=100 (single-player: stays)
+TFCARRY new weapon_coltpython clip=6 reserve=0->30 carry=30 cap=60
+P12M_AWP 
+TFCARRY new weapon_awp clip=10 reserve=0->30 carry=30 cap=60
+TFPICKUP weapon_awp added, still holding weapon_coltpython (no auto-switch)
+P12M_M3 
+TFDROP weapon_awp clip=10 reserve-kept=60 (single-player: stays)
+TFCARRY new weapon_m3 clip=8 reserve=0->32 carry=32 cap=64
+P12M_USP_AGAIN_AT_CAP 
+TFDROP weapon_coltpython clip=6 reserve-kept=60 (single-player: stays)
+TFCARRY new weapon_hkusp clip=12 reserve=100->100 carry=100 cap=100
+TFPICKUP weapon_hkusp added, still holding weapon_m3 (no auto-switch)
+P12M_E12_DROP_M3_HOLD_USP 
+TFDROP weapon_m3 clip=8 reserve-kept=64 (single-player: stays)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFPICKUP weapon_awp added, still holding weapon_hkusp (no auto-switch)
+TFDROP box taken: weapon_awp by Player
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+P12M_REDROP_PRIMARY 
+TFDROP weapon_awp clip=10 reserve-kept=60 (single-player: stays)
+TFPICKUP weapon_m3 added, still holding weapon_hkusp (no auto-switch)
+TFDROP box taken: weapon_m3 by Player
+TFDROP slot 1: weapon_hkusp refused (refuse)
+P12M_EMPTY_HANDED 
+TFDROP weapon_hkusp clip=12 reserve-kept=100 (single-player: stays)
+TFDROP box taken: weapon_hkusp by Player
+TFDROP slot 1: weapon_coltpython refused (refuse)
+TFDROP slot 1: weapon_coltpython refused (refuse)
+TFDROP slot 1: weapon_coltpython refused (refuse)
+P12M_DONE 
