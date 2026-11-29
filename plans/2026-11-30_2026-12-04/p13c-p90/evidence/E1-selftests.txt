@@ -1,0 +1,79 @@
+P13c self-tests (dev build, tf/p13c-p90 code)
+tf_weapons_selftest: 474 passed, 0 failed
+tf_accuracy_selftest: 278 passed, 0 failed
+tf_scope_selftest: 117 passed, 0 failed
+tf_crosshair_selftest: 194 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 354 passed, 0 failed
+tf_player_anim_selftest: 51 passed, 0 failed, 0 skipped
+
+P13c cases passed:
+PASS P90 constants: id 23, clip 50, give 50, carry 100, weight 26
+PASS P90 constants: cycle 0.066, reload 3.4, deploy 0.75, dry 0.2, penalty 5, chamber (50 + 1), ejects shells, tracer, damage 21 / 0.885 / 8192
+PASS P90 sequence enum: idle 0, reload 1, draw 2, shoot1-3 3-5 (the model order)
+PASS P90 fallback shoot animation 0.700 s (22 frames at 30 fps)
+PASS P90 asset names follow the CLAUDE.md convention
+PASS P90 asset paths are shorter than MAX_QPATH 64
+PASS registry: p90 -> weapon_p90, id 23, P90, modes 3 (Semi + Full-Auto), default Full-Auto, submachine gun
+PASS registry: Resolve p90, weapon_p90 and a case change -> the row
+PASS registry: FindById 23 -> the P90
+PASS registry: weapon ids stay unique, the P90 id is in [16, 32)
+PASS tf_ammo 57mm: id 22, max 100, box 50, ammo_57mm, 5.7x28mm, pick-up model
+PASS tf_ammo: ids and names stay unique with the 57mm row
+PASS DefaultCarryFor( P90 ) = 100, not above the 5.7x28 carry limit
+PASS ForNewWeapon: P90 50 loaded + 100 reserve
+PASS P90 chamber: reload target 51 with rounds left, 50 from empty, 51 stays 51
+PASS P90 chamber: RoundsToLoad 46 from 5 (51 - 5), 50 from empty, 5 with only 5 in reserve
+PASS P90 chamber: CanReload false at 51, true at 50 with a reserve, false without a reserve
+PASS Bullet enum: the P90 bullet is appended (18), the older values keep their numbers
+PASS P90 damage at 0 / 500 / 1000 / 2000 / 3000 / 4096 u: 21 / 18 / 16 / 12 / 10 / 7
+PASS P90 point blank: head 84, stomach 26, leg 15
+PASS armoury: Find( 2 ) -> weapon_p90, its w_ model, P90, the last row (At( 8 ))
+PASS armoury P90: primary free -> TakeWeapon, held -> TakeAmmo, at the cap -> RefuseAtCap, another primary -> RefuseSlotFull, none left -> Empty
+PASS armoury P90: a new P90 from a display starts in Full-Auto (P12p)
+PASS P90: no scope row; a submachine gun shows the dynamic crosshair
+PASS GetProfile ids 0..31 -> nullptr except 16 (USP), 17 (FAMAS G2), 18 (AWP), 19 (AUG A2), 20 (AR-10), 21 (M3), 22 (MP7), 23 (P90) and 26 (Colt Python)
+PASS P13c GetProfile 23 -> the P90, Rifle archetype with the CS numbers (rest 0.2, 0.45 + k / 175, max 1.0, decay 0.4 s / 0.0225 s, cap 15)
+PASS P13c P90 standing spread by shot 0..11: 0.009 at rest (acc 0.2), 0.0205 .. 0.0411, then 0.045 (acc capped at 1.0)
+PASS P13c P90 maximum: air 0.3, moving 0.115 (at 250 u/s or more), ducking and standing 0.045 (CS has no ducking term)
+PASS P13c P90 125 u/s: the linear speed blend of the Rifle kind (not the CS step above 170 u/s)
+PASS P13c P90 rested: air 0.06, moving 0.023 (acc 0.2)
+PASS P13c P90 decay: 5 shots, 0.4 s + two steps later -> counted as 3 shots
+PASS P13c P90 cap: 40 counted shots give the 15 shot spread (0.045)
+PASS P13c P90: Full-Auto (Secondary) and Semi (Primary) share one cone in every tier and at every shot count
+PASS P13c SustainedFor( P90 ) -> the defaults (min 70, drop 1, stable 1.5 s)
+PASS P13c P90 crosshair: no scope row, not hidden -> the dynamic crosshair
+PASS P13c P90 crosshair: a Rifle profile with the Spread gap model
+PASS P13c P90 crosshair: rest 0.009, ten shots open it to 0.045
+PASS P13c P90 crosshair: after 0.4 s + ten steps with no shot it closes to the rest value again
+PASS P13c P90 crosshair: running widens it
+PASS registry: HK USP, Colt Python, AWP, M3 and AR-10 support exactly Semi and default to Semi (the FAMAS, AUG, MP7 and P90 rows are separate)
+PASS ArmouryMode: USP, Colt, AWP, M3 and AR-10 give Semi, the FAMAS, the AUG A2, the MP7 and the P90 give Full-Auto
+PASS P90 ItemInfo: id 23, slot 0 (primary), position 7, clip 50, weight 26, 57mm, max 100
+PASS P90: born in Full-Auto, modes 3 (Semi + Full-Auto), speed penalty 5 (245 u/s)
+PASS P90: weapon id 23, item slot 1, the dry-fire click path
+PASS P90 sustained fire: the defaults (min 70, drop 1, stable 1.5 s)
+PASS P90 sustained fire: the HUD registry agrees with the context
+PASS P90 KickFor: air first (0.9), then moving (0.45), ducking (0.275), standing (0.3)
+PASS P90: SetTriggerMode accepts 1 and 2
+PASS P90: SetTriggerMode refuses Burst (4), 0, 3 and 8, the mode stays
+PASS P90: the T cycle is Full-Auto -> Semi -> Full-Auto (no Burst)
+PASS P90: FallbackShootAnimLength of shoot1-3 is 0.700 s, the others 0
+PASS P90 Full-Auto: Fire held 1 s -> 13 to 16 rounds, each at least 0.066 s (+-1 frame) after the last
+PASS P90 Full-Auto: every round counts as a shot for the accuracy
+PASS P90 Full-Auto: sustained accuracy fell below 100 % and not below the 70 % floor
+PASS P90 Full-Auto: Fire held to the end fires the 50 rounds and stops (the dry click does not fire)
+PASS P90 Semi: Fire held 1 s -> exactly 1 round
+PASS P90 Semi: ten more releases and clicks 0.12 s apart -> one round per click (11 in all)
+PASS P90 reload with rounds missing: the reload starts
+PASS P90 tactical reload: clip 20 -> 51 (50 + the chambered round), reserve 100 -> 69
+PASS P90 empty reload: clip 0 -> 50, reserve 100 -> 50
+PASS P90: no reload at 51 (full with the chambered round)
+PASS P90: no reload without a reserve
+PASS P90 Semi: a standing first round kicks up 0.3 (CS up_base)
+PASS P90 Semi: the 2nd round kicks up 2 x 0.125 + 0.3 more (CS up_mod, shots 2)
+PASS P90 empty: no round fires, the dry click latches until the trigger is released
+PASS installed model: P90 shoot1-3 length 0.7000 s is within 1 ms of the fallback constant 0.7000
+PASS registry: the MP7 and the P90 (P13c) are submachine guns and have the set
+PASS terror.mdl (P13c): {ref,crouch} x {aim,shoot,reload} x carbine all exist
