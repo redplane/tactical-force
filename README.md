@@ -104,6 +104,16 @@ convention that attachment 0 is the muzzle and attachment 1 the shell ejection.
 
 Its assets come from `scripts\import-dev-assets.bat` (env var `TF_AWP_ADDON_DIR`, plus the Counter-Strike install) and are never committed; without them the game still starts and `run.bat` warns. Details: `game\primext\TACTICAL_FORCE.md`.
 
+## M3 pump shotgun and the 12-gauge ammo (P12d)
+
+`weapon_m3` (code `m3`, `give m3`) is the Counter-Strike M3 pump shotgun in the Primary slot (key 1, after the AWP in the slot list). 8 shells loaded and 40 in reserve, 0.875 s between shots (holding Fire repeats), a view kick of 4 to 6 degrees (8 to 11 in the air), top speed 230 (P11p penalty 20), the dynamic crosshair with the P10a shotgun spread (0.0675 standing, it never widens under sustained fire). It fires the new `12-gauge` ammo (`12gauge`, carry 40; `ammo_12gauge` gives 8; Half-Life's `ammo_buckshot` stays blocked) and ejects one shell at the pump 0.45 s after each shot.
+
+**Pellets.** Each shot is 6 small traces within the cone, out to 3000 units (nothing beyond). Per pellet, body hit: 15 HP up to 15 m, falling linearly to 1 HP at 50 m, 1 HP beyond (1 m = 39.37 units). Head x4, stomach x1.25, legs x0.75 apply on top; six body pellets are at most 90 HP. With `developer 2` each pellet logs `TFSHOT hit <class> hitgroup=<n> distance=<u> damage=<hp>`.
+
+**Reload.** Shells go in one at a time (start 0.55 s, 0.45 s per shell, then a 1.0 s pump) up to 8 or until the reserve is empty; reload does nothing with a full magazine or no reserve. Unlike CS, pressing or holding Fire while a shell is going in lets that shell finish, then plays the pump and fires nothing; pressing Fire right after the reload starts (before a shell goes in) goes straight to the pump with no shell. Clicks during the pump are ignored, and after it a fresh press fires (holding Fire through it does not). Switching, dropping, dying or `give` stops a reload; shells already in stay. Log: `TFRELOAD m3 <from>-><to> ...`.
+
+Its model and sounds come from a third-party download (`TF_M3_ADDON_DIR`, default `%USERPROFILE%\Downloads\benelli_super_90`) and the Counter-Strike install, through `scripts\import-dev-assets.bat` (all 13 M3 files or none), and are never committed; without them the game still starts and `run.bat` warns. Details: `game\primext\TACTICAL_FORCE.md`.
+
 **Console command `give` (P11j).** With `sv_cheats 1` (read live, any player in multiplayer), `give hk-usp` or `give colt-python` (code or classname, any letter case) drops the weapon you hold in that slot the way G does (its rounds and reserve go in the box), then gives the new weapon and selects it. Without cheats it prints `give: requires sv_cheats 1`; dead players, spectators and intermission are refused with `give: not now`; `give` alone lists the codes. Every other `give` argument works as before; removed Half-Life items stay unobtainable. Details: `gameprimextTACTICAL_FORCE.md`.
 
 ## HK USP and the .45 ACP ammo (P11c)
@@ -119,7 +129,7 @@ type (max 100, `ammo_45acp` pickup gives 12 and stays on the ground when you are
 **Test map `fy_dust_c11`.** A Counter-Strike map (long sight lines, for testing the AWP). `scripts\import-dev-assets.bat` copies `fy_dust_c11.bsp` (looked for in `TF_MAP_FY_DUST_DIR`, default `%USERPROFILE%\Downloads\fy_dust_c11`), `cs_dust.wad` and the six `blue` sky images (from `CS_ROOT\cstrike`) into the dev install, hash-checked; then `scripts\run.bat x64 +map fy_dust_c11` (add `+maxplayers 4` for a listen server). CS-only entities (`armoury_entity`, `info_map_parameters`) are ignored. Nothing is committed (git-ignored); without the import `run.bat` prints a note.
 
 **Dev assets.** The USP's models, sounds and HUD sprites come from a downloaded add-on and a Counter-Strike install.
-They are never committed. `scripts\import-dev-assets.bat [x64]` copies 54 files (the USP, the Colt Python, the AWP and their ammo, plus the test map `fy_dust_c11`) into `dist\x64\tactical-force`, renamed
+They are never committed. `scripts\import-dev-assets.bat [x64]` copies 67 files (the USP, the Colt Python, the AWP, the M3 and their ammo, plus the test map `fy_dust_c11`) into `dist\x64\tactical-force`, renamed
 to the weapon-code convention (`models\weapons\hk-usp\v_hk-usp.mdl` ...), only if each file's SHA-256 matches the pinned
 value; it never writes to the source folders. `scripts\build-game.bat` runs it at the end and only prints
 `WARNING: dev assets not imported` on failure; `scripts\run.bat` warns when `v_hk-usp.mdl` is missing. Without the assets
@@ -226,6 +236,7 @@ Tests run against throw-away folders only: `python -I -m unittest discover -s sc
 | `TF_COLT_ADDON_DIR` | The downloaded Colt Python add-on's `cstrike` folder, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike` | `D:\assets\colt-python\cstrike` |
 | `TF_AWP_ADDON_DIR` | The downloaded AWP add-on folder (holds `models` and `sound`), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation` | `D:\assets\awp` |
 | `TF_SCOPE_ADDON_DIR` | The `1main\sprites` folder of the third-party "High resolution scopes" pack (holds `scope_awp.spr`, the scope reticle), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites` | `D:\assets\scopes\1main\sprites` |
+| `TF_M3_ADDON_DIR` | The downloaded M3 (Benelli Super 90) folder (holds `v_m3.mdl`, `p_m3.mdl`, `w_m3.mdl` and `sounds`), read by `import-dev-assets.bat`; any missing or different file skips the whole M3 block | optional | `%USERPROFILE%\Downloads\benelli_super_90` | `D:\assets\m3` |
 | `TF_HL_QUARANTINE_DIR` | Where `clean-hl-dev-install.bat --apply` moves files (must not be inside `HL_ROOT`) | optional | `.toolshl-quarantine` | `D:ackuphl-quarantine` |
 | `TF_CLEAN_CONFIRM` | The confirmation token printed by `clean-hl-dev-install.bat --list`; needed for `--apply` only, set after the human confirmed the list | required for `--apply` | none | the 64-hex token |
 | `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |

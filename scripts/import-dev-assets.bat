@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -9,11 +9,12 @@ rem Env (all optional):
 rem   TF_USP_ADDON_DIR  the addon's czero_addon folder (the unsilenced version). Default: %USERPROFILE%\Downloads\01_usp_compact\czero_addon
 rem   TF_COLT_ADDON_DIR the Colt Python download's cstrike folder. Default: %USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 rem   TF_AWP_ADDON_DIR  the AWP download folder (holds models and sound subfolders). Default: %USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
+rem   TF_M3_ADDON_DIR   the M3 download folder (holds v_m3.mdl, p_m3.mdl, w_m3.mdl and the sounds subfolder). Default: %USERPROFILE%\Downloads\benelli_super_90
 rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites folder (scope_awp.spr). Default: %USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 54 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped).
+rem Exit codes: 0 all 67 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13) are all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -24,6 +25,7 @@ set DST=%ROOT%\dist\%ARCH%\tactical-force
 if "%TF_USP_ADDON_DIR%"=="" set TF_USP_ADDON_DIR=%USERPROFILE%\Downloads\01_usp_compact\czero_addon
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
+if "%TF_M3_ADDON_DIR%"=="" set TF_M3_ADDON_DIR=%USERPROFILE%\Downloads\benelli_super_90
 if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
@@ -116,7 +118,47 @@ call :row "%CS%\gfx\env\bluelf.tga" "gfx\env\bluelf.tga" bebcbb243a31a4be1165c72
 call :row "%CS%\gfx\env\bluert.tga" "gfx\env\bluert.tga" 65011f382aba0b59a926bae42de4e287b84c7e015033bcd3e06e28a54681861a
 call :row "%CS%\gfx\env\blueup.tga" "gfx\env\blueup.tga" 7feade919622dca601b48cf9f4ae22f22f17c8cbd5c3ab4784c56c98741a7c58
 
-echo import-dev-assets: %COPIED% of 54 files copied to %DST%
+rem ---- M3 (P12d). The download is a third-party Benelli Super 90 set; the files are renamed to the weapon-code convention. ALL-OR-NOTHING:
+rem every one of the 13 sources is checked (existence and SHA-256) first, and only if all pass are the 13 files copied, so a half-complete M3 is never installed.
+set M=%TF_M3_ADDON_DIR%
+set M3OK=1
+call :check "%M%\v_m3.mdl" e52ad80809d6768e18d1649cfeba920e542d41b669b12c3bf48c2083cdbaf42c
+call :check "%M%\p_m3.mdl" 610c4e58215388913d1b739a2f1c7c3283b73dd2a87e9904a950cd912b0f7eff
+call :check "%M%\w_m3.mdl" 70d3252e30bfa1023a3cdb6f91f1fc268df13ee8d8ce94d21890cd193af6e5a9
+call :check "%M%\sounds\m3-1.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
+call :check "%M%\sounds\m3_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
+call :check "%CS%\sound\weapons\m3_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :check "%CS%\sprites\640hud7.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :check "%CSV%\shotgunshell.mdl" 24a299315ccff74b2ea9c83ce6db74ad9089c26c5464a83277a7728c72f79bbe
+call :check "%CSV%\w_shotbox.mdl" 06ffc29848ee4532dda6a33ae348087a6e55ac5ae4379ecfb6115ffbd707edd6
+call :check "%CSV%\w_shotboxt.mdl" 4b0fd668234ffc79e9a5681008bf841f050c2fb816145fdcfa2f8eed4306d996
+if not "!M3OK!"=="1" goto m3_skipped
+call :row "%M%\v_m3.mdl" "models\weapons\m3\v_m3.mdl" e52ad80809d6768e18d1649cfeba920e542d41b669b12c3bf48c2083cdbaf42c
+call :row "%M%\p_m3.mdl" "models\weapons\m3\p_m3.mdl" 610c4e58215388913d1b739a2f1c7c3283b73dd2a87e9904a950cd912b0f7eff
+call :row "%M%\w_m3.mdl" "models\weapons\m3\w_m3.mdl" 70d3252e30bfa1023a3cdb6f91f1fc268df13ee8d8ce94d21890cd193af6e5a9
+rem the main fire sound (the model does not play it; the fire event does)
+call :row "%M%\sounds\m3-1.wav" "sound\weapons\m3\m3.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
+rem the two sounds the v_ model plays itself, from this baked path (kept under their original names, OQ-M2); m3_insertshell.wav is not in the download
+call :row "%M%\sounds\m3_pump.wav" "sound\weapons\m3_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
+call :row "%CS%\sound\weapons\m3_insertshell.wav" "sound\weapons\m3_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\m3\dryfire_m3.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+rem Counter-Strike HUD sheets (M3 selection icons; the same sheets as the USP rows, a different destination) and the 12-gauge icon
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\m3\select_m3.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\m3\select-active_m3.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\12gauge\hud_12gauge.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+rem the shotgun shell (belongs to the ammo type) and the ammo pick-up model pair (CS own valve folder, renamed together)
+call :row "%CSV%\shotgunshell.mdl" "models\ammo\12gauge\shell_12gauge.mdl" 24a299315ccff74b2ea9c83ce6db74ad9089c26c5464a83277a7728c72f79bbe
+call :row "%CSV%\w_shotbox.mdl" "models\ammo\12gauge\w_12gauge.mdl" 06ffc29848ee4532dda6a33ae348087a6e55ac5ae4379ecfb6115ffbd707edd6
+call :row "%CSV%\w_shotboxt.mdl" "models\ammo\12gauge\w_12gaugeT.mdl" 4b0fd668234ffc79e9a5681008bf841f050c2fb816145fdcfa2f8eed4306d996
+goto m3_done
+:m3_skipped
+echo M3 skipped: a source is missing or differs; no M3 file installed
+:m3_done
+
+echo import-dev-assets: %COPIED% of 67 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
@@ -141,4 +183,22 @@ for %%D in ("!T!") do set "DDIR=%%~dpD"
 if not exist "!DDIR!" mkdir "!DDIR!"
 copy /y %1 "!T!" >nul || (echo COPY FAILED: %~2 & set MISSING=1 & exit /b 0)
 set /a COPIED+=1
+exit /b 0
+
+:check
+rem %1 = source file, %2 = pinned SHA-256. Verifies existence and hash WITHOUT copying; any failure sets M3OK=0 (and MISSING / MISMATCH for the exit code).
+if not exist %1 (
+  echo MISSING source: %~1
+  set MISSING=1
+  set M3OK=0
+  exit /b 0
+)
+set H=
+for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile %1 SHA256 ^| findstr /v "CertUtil"') do if not defined H set H=%%H
+set H=!H: =!
+if /i not "!H!"=="%~2" (
+  echo HASH MISMATCH: %~1
+  set MISMATCH=1
+  set M3OK=0
+)
 exit /b 0
