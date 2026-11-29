@@ -1,0 +1,997 @@
+TFHUD live glyph cross src sprites/640hud7.spr rect 83 27 26 26 crop 26x26 ink 22x22
+SUITE_tf_trigger_selftest 
+PASS modes: Semi 1, Full-Auto 2, disjoint, known mask 3, none 0
+PASS IsSingleKnownMode: 0 F, 1 T, 2 T, 3 F, 4 F, 255 F
+PASS ModeName: none, semi, full-auto, invalid
+PASS IsValidDef: kSemiOnly, kLegacyAuto, {3,Semi}, {3,Full-Auto} are valid
+PASS IsValidDef: empty mask, default outside the mask, unknown bits are invalid
+PASS registry: every TF weapon row has a non-empty, known, valid mode mask that contains its default (4 rows)
+PASS registry: HK USP, Colt Python, AWP and M3 support exactly Semi and default to Semi
+PASS registry: FindById finds the AWP and the M3 and returns nullptr for id 5
+PASS contexts: the registry row and the context agree on the supported mask and the default (USP, Colt, AWP, M3)
+PASS contexts: a new weapon is in its default mode (Semi), has no shoot animation block and nothing queued
+PASS USP: Full-Auto is refused, the mode stays Semi
+PASS dev primary: inherits the USP, Semi
+PASS TrySet: accepted exactly when the request is one known flag inside the mask (4 combinations x 2 masks)
+PASS TrySet: a refused value leaves the current mode unchanged, an accepted one becomes current
+PASS TrySet: Semi-only refuses Full-Auto; the two-mode mask accepts Full-Auto and refuses 0 and 3
+PASS TrySet: after 2000 random sets on both masks the current mode is always one flag inside the mask
+PASS FromState: a supported value is kept, 0, 3, 4, 255 and -1 become the default (replaced = true)
+PASS context (Semi + Full-Auto mask): starts in the default, Semi
+PASS context: SetTriggerMode( Full-Auto ) is accepted and IsSemiAuto turns false
+PASS context: SetTriggerMode( 3 ) and ( 0 ) are refused, the mode is unchanged
+PASS context: ApplyTriggerModeState( 3 ) falls back to the default mode
+PASS context: ApplyTriggerModeState( 2 ) is taken
+PASS ShouldFire: fires only for a valid mode with Fire held, the cycle ended and no latch (24 combinations)
+PASS LatchAfterAttack: Semi latches, Full-Auto keeps what it had
+PASS release clears the latch (the existing P11c rule is unchanged)
+PASS Semi (cycle 0.875): Fire held 3 s gives exactly 1 shot
+PASS Semi: a click 0.5 s after a shot fires nothing, the next click after 0.875 s fires
+PASS Semi (cycle 0.875): ten clicks 0.2 s apart (0 to 1.8 s) give 2 shots, at 0 and 1.0 s, never sooner than the cycle
+PASS Semi: two presses of 100 frames each give 2 shots
+PASS Full-Auto (cycle 0.1): Fire held 1 s gives 10 or 11 shots
+PASS Full-Auto: 3 rounds, Fire held: 3 shots then exactly 1 dry click while held
+PASS Full-Auto: one more dry click per new press
+PASS Decide: all 16 input combinations match the rule
+PASS Due: less than 1 ms left is due (the CanAttack rule)
+PASS AutoReloadDue: needs an empty clip, no NOAUTORELOAD flag, the cycle over and the animation over
+PASS USP dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS USP dt=0.0100: R at L and one frame later starts in that frame
+PASS USP dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS USP dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS USP dt=0.0333: R at L and one frame later starts in that frame
+PASS USP dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS USP dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS USP dt=0.0033: R at L and one frame later starts in that frame
+PASS USP dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS USP: a second shot at the cycle moves the queued start to the end of its own animation
+PASS USP: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS USP: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS USP: the automatic reload starts when the last-round animation ends (0.3667 s), not at the cycle time 0.150
+PASS USP: with Fire held through the end there is no automatic reload until release
+PASS USP: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS Colt dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt dt=0.0100: R at L and one frame later starts in that frame
+PASS Colt dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS Colt dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt dt=0.0333: R at L and one frame later starts in that frame
+PASS Colt dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS Colt dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt dt=0.0033: R at L and one frame later starts in that frame
+PASS Colt dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS Colt: the cycle time is not shorter than the shoot animation (no second shot inside it)
+PASS Colt: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS Colt: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS Colt: the automatic reload starts when the last-round animation ends (0.7429 s), not at the cycle time 0.750
+PASS Colt: with Fire held through the end there is no automatic reload until release
+PASS Colt: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS Colt last round dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt last round dt=0.0100: R at L and one frame later starts in that frame
+PASS Colt last round dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS Colt last round dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt last round dt=0.0333: R at L and one frame later starts in that frame
+PASS Colt last round dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS Colt last round dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt last round dt=0.0033: R at L and one frame later starts in that frame
+PASS Colt last round dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS Colt last round: the cycle time is not shorter than the shoot animation (no second shot inside it)
+PASS Colt last round: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS Colt last round: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS Colt last round: the automatic reload starts when the last-round animation ends (0.6500 s), not at the cycle time 0.750
+PASS Colt last round: with Fire held through the end there is no automatic reload until release
+PASS Colt last round: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS AWP dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS AWP dt=0.0100: R at L and one frame later starts in that frame
+PASS AWP dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS AWP dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS AWP dt=0.0333: R at L and one frame later starts in that frame
+PASS AWP dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS AWP dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS AWP dt=0.0033: R at L and one frame later starts in that frame
+PASS AWP dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS AWP: a second shot at the cycle moves the queued start to the end of its own animation
+PASS AWP: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS AWP: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS AWP: the automatic reload starts when the last-round animation ends (1.9143 s), not at the cycle time 1.450
+PASS AWP: with Fire held through the end there is no automatic reload until release
+PASS AWP: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS M3 dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS M3 dt=0.0100: R at L and one frame later starts in that frame
+PASS M3 dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS M3 dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS M3 dt=0.0333: R at L and one frame later starts in that frame
+PASS M3 dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS M3 dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS M3 dt=0.0033: R at L and one frame later starts in that frame
+PASS M3 dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS M3: a second shot at the cycle moves the queued start to the end of its own animation
+PASS M3: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS M3: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS M3: the automatic reload starts when the last-round animation ends (1.0556 s), not at the cycle time 0.875
+PASS M3: with Fire held through the end there is no automatic reload until release
+PASS M3: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS Semi: a held Fire (latched) does not fire again, so the queued reload starts at the end
+PASS a new shot while a reload is queued keeps the queue
+PASS DecideZoomResume: Wait when not pending or the cycle is not over, Wait while a reload is pending, Drop in a reload, else Resume (16 combinations)
+PASS DecideZoomResume: the zoom comes back at the end of the bolt unless a reload is queued or pending (no flash)
+PASS SequenceLength: 12 frames at 30 fps = 0.3667 s ( ( n - 1 ) / fps )
+PASS SequenceLength: a 1 frame sequence is 0
+PASS SequenceLength: fps 0, seq >= numseq and seq < 0 are unknown (-1)
+PASS SequenceLength: a null header is unknown (-1)
+PASS SequenceLength: a wrong ident is unknown (-1)
+PASS fallback constants: USP 0.3667 / 0.3667, Colt 0.7429 / 0.6500, AWP 1.9143, M3 1.0556
+PASS the Colt's cycle time is not shorter than its shoot animation
+PASS installed model: USP shoot1-3 length 0.3667 s is within 1 ms of the fallback constant 0.3667
+PASS installed model: USP shoot_empty length 0.3667 s is within 1 ms of the fallback constant 0.3667
+PASS installed model: Colt shoot1-2 length 0.7429 s is within 1 ms of the fallback constant 0.7429
+PASS installed model: Colt shoot_empty length 0.6500 s is within 1 ms of the fallback constant 0.6500
+PASS installed model: AWP awm_fire1-3 length 1.9143 s is within 1 ms of the fallback constant 1.9143
+PASS installed model: M3 shoot1-2 length 1.0556 s is within 1 ms of the fallback constant 1.0556
+PASS naming: tf_trigger::TriggerMode (how the trigger works) is a different type from tf_accuracy::FireMode (primary or secondary attack)
+tf_trigger_selftest: 128 passed, 0 failed
+SUITE_tf_weapons_selftest 
+PASS Find: every listed classname found with the right kind
+PASS Find: 17 weapons and 13 ammo rows
+PASS Find: mixed case WEAPON_9mmHandgun
+PASS Find: upper case and Ammo_357
+PASS Find: item_suit and item_battery are HEVItem
+PASS Find: mixed case ITEM_Suit
+PASS Find: exactly 2 HEVItem rows
+PASS Find: kept names (world entities, NPCs, TF names, near misses) -> nullptr
+PASS Find: empty and nullptr -> nullptr
+PASS Count == 32 (17 weapons, 13 ammo, 2 HEV items)
+PASS At: first and last rows
+PASS At: out of range -> nullptr
+PASS counters: reset gives 0 / 0 / 0
+PASS counters: 2 weapons, 1 ammo, 0 HEV, total 3
+PASS counters: HEVItem counted
+PASS counters: two HEV items counted, total 5
+PASS counters: out-of-range kind ignored
+PASS counters: reset again gives 0
+PASS list integrity: no duplicate names (case-insensitive)
+PASS list integrity: every name starts with weapon_, ammo_ or item_
+PASS list integrity: kind matches the prefix
+PASS tf_ammo::ByName 45acp / 45ACP -> id 16, max 100, pickup 12, ammo_45acp, .45 ACP
+PASS tf_ammo::ByName unknown, empty and nullptr -> nullptr
+PASS tf_ammo::ById 16 -> 45acp
+PASS tf_ammo::ById 0, 1..12 (old HL range), 15, 20, 32, -1 -> nullptr
+PASS tf_ammo table integrity: ids in [16, 32), unique, ammo_ pickups not on the map filter list, max > 0
+PASS GetBulletDef 45ACP -> 34 / 0.79 / 4096
+PASS GetBulletDef 9MM, NONE, -1, 999 -> nullptr
+PASS DamageAtDistance 0 / 250 / 500 / 1000 -> 34 / 30 / 26 / 21
+PASS DamageAtDistance 2000 / 4096 / negative -> 13 / 4 / 34
+PASS PlayerHitgroupMultiplier generic 1, head 4, chest 1, stomach 1.25
+PASS PlayerHitgroupMultiplier arms 1, legs 0.75, unknown 10 -> 1
+PASS DefaultLoadout: weapon_hkusp, 45acp, 60; the ammo resolves
+PASS asset path macros expand as the convention says
+PASS every USP and ammo path is shorter than MAX_QPATH (64), including the T.mdl name
+PASS hkusp_e order guards the addon model sequences
+PASS Find: weapon_hkusp and ammo_45acp are not filtered
+PASS the USP has an accuracy profile
+PASS latch: pressed and fired -> 1
+PASS latch: still held after the 0.15 s cycle, no shot -> stays 1
+PASS latch: held, never fired -> 0 (a fresh press may fire)
+PASS latch: released -> 0 from 1 and from 0
+PASS latch: a scripted shot without the button still latches
+PASS latch: two presses, each held for 100 frames -> exactly 2 shots
+PASS GetSlotRule 0 -> Primary, max 1, droppable
+PASS GetSlotRule 1 -> Secondary, max 1, droppable
+PASS GetSlotRule 2 -> Melee, not droppable
+PASS GetSlotRule 3 -> Grenade, max 4
+PASS GetSlotRule 4 -> Equipment, droppable
+PASS GetSlotRule -1, 5, 99 -> nullptr
+PASS CanCarry Primary: 0 allows, 1 denies
+PASS CanCarry Secondary: 0 allows, 1 denies
+PASS CanCarry Grenade: 3 allows, 4 denies
+PASS CanCarry unknown slot -> Allow
+PASS CanDrop slots 0, 1, 4 -> true
+PASS CanDrop slots 2, 3 -> false
+PASS CanDrop unknown slot -> true
+PASS ChooseDeathDrops {1} -> [0]
+PASS ChooseDeathDrops {0, 1} -> [0, 1]
+PASS ChooseDeathDrops {1, 0} -> [1, 0] (the primary first)
+PASS ChooseDeathDrops {2} (melee) -> []
+PASS ChooseDeathDrops {} -> []
+PASS ChooseDeathDrops {3, 1} -> [1]
+PASS ChooseDeathDrops {0, 1, 4} -> [0, 1, 2]
+PASS ChooseDeathDrops maxOut 1 with {0, 1} -> [0]
+PASS ChooseDeathDrops maxOut 1 with {1, 0} keeps the highest priority (the primary, index 1)
+PASS ChooseDeathDrops an unknown slot drops last
+PASS AssignReserveAmmo {16} -> {true}
+PASS AssignReserveAmmo {-1, 16} -> {false, true}
+PASS AssignReserveAmmo {16, 16} -> {true, false}
+PASS AssignReserveAmmo {7, 16} -> {true, true}
+PASS AssignReserveAmmo count 0 writes nothing
+PASS ClampStayTime -5, -0.0, 0 -> 0 (never expire)
+PASS ClampStayTime NaN -> 0
+PASS ClampStayTime 10 -> 10, 3600 -> 3600, 9999 -> 3600
+PASS SanitizeTracerParams: the defaults stay (32 / 64 / 6000)
+PASS SanitizeTracerParams: offset -5 -> 0, 999 -> 256
+PASS SanitizeTracerParams: length 1 -> 8, 9999 -> 600, capped at speed * 0.1 (200 at speed 2000)
+PASS SanitizeTracerParams: speed 10 -> 1000, 1e6 -> 20000
+PASS SanitizeTracerParams: NaN in every field -> the defaults
+PASS SanitizeTracerParams: NaN in one field -> that default only
+PASS ChooseMuzzleSource: local first person, view model age 0 -> ViewModel
+PASS ChooseMuzzleSource: view model age 2 -> ViewModel
+PASS ChooseMuzzleSource: view model age 3, weapon age 0 -> WeaponModel
+PASS ChooseMuzzleSource: both stale -> EyeFallback
+PASS ChooseMuzzleSource: age -1 (never) counts as stale
+PASS ChooseMuzzleSource: local in third person -> WeaponModel (view model ignored)
+PASS ChooseMuzzleSource: remote, weapon age 1 -> WeaponModel (view model ignored)
+PASS ChooseMuzzleSource: remote, stale weapon -> EyeFallback
+PASS ViewRelative / FromViewRelative: round trip (identity, yaw 90, pitch -30 + yaw 45)
+PASS ViewRelative: 10 forward, 5 right, -3 up -> (10, 5, -3)
+PASS EyeFallbackMuzzle: right-handed +4 right, -4 up, +16 forward
+PASS EyeFallbackMuzzle: left-handed -4 right
+PASS EyeFallbackMuzzle: at pitch 60 the down offset follows the camera up, not world Z
+PASS view model is mirrored
+PASS cl_righthand is not registered by the game (fails only after a manual set cl_righthand)
+PASS ComputeTracer: impact at 1000, defaults -> start 32, vel 6000, life 0.16133, length factor 0.10667
+PASS ComputeTracer: impact at 40 (8 left, under 16) -> no tracer
+PASS ComputeTracer: impact at 48 -> draws, life 16 / 6000 (the point-blank limit is offset + 16)
+PASS ComputeTracer: length 700 at speed 6000 -> length factor capped at 1
+PASS ComputeTracer: zero distance -> no tracer, no NaN
+PASS ComputeTracer: 20 random pairs: start + vel * life = the impact, length factor <= 1, no overshoot
+PASS tf_reload: chamber, empty, reserve 30 -> target 12, load 12, can 1
+PASS tf_reload: chamber, 5 loaded, reserve 30 -> target 13, load 8, can 1
+PASS tf_reload: chamber, 1 loaded, reserve 30 -> target 13, load 12, can 1
+PASS tf_reload: chamber, full magazine, reserve 30 -> target 13, load 1, can 1
+PASS tf_reload: chamber, 13 loaded (full + chamber) -> target 13, load 0, can 0
+PASS tf_reload: chamber, 5 loaded, reserve 3 (short) -> target 13, load 3, can 1
+PASS tf_reload: chamber, 5 loaded, reserve 0 -> target 13, load 0, can 0
+PASS tf_reload: chamber, negative reserve (guard) -> target 13, load 0, can 0
+PASS tf_reload: chamber, empty, reserve 7 (short) -> target 12, load 7, can 1
+PASS tf_reload: no chamber, 5 loaded -> target 12, load 7, can 1
+PASS tf_reload: no chamber, full magazine -> target 12, load 0, can 0
+PASS tf_reload: no chamber, empty -> target 12, load 12, can 1
+PASS tf_reload: no chamber, 13 loaded (guard) -> target 12, load 0, can 0
+PASS tf_reload: a no-clip weapon (maxClip -1) never reloads
+PASS tf_reload: 5+30 -> 13+22, 12+30 -> 13+29, 0+30 -> 12+18, 5+3 -> 8+0
+PASS tf_reload: a reload never takes more reserve than it adds
+PASS HKUSP_CHAMBER is true; the default for other weapons is no chamber
+PASS tf_shells: encode true -> 1
+PASS tf_shells: encode false -> 0
+PASS tf_shells: decode 1 -> ejects
+PASS tf_shells: decode 0 -> no shells
+PASS tf_shells: decode 2 and -1 -> ejects (any non-zero)
+PASS tf_shells: decode(encode(b)) == b for both values
+PASS tf_shells: the default for a weapon that says nothing is ejects shells
+PASS tf_shells: HKUSP_EJECTS_SHELLS is true
+PASS tf_ammo::ByName 357mag / 357MAG -> id 17, max 36, pickup 6, ammo_357mag, .357 Magnum
+PASS tf_ammo::ByName 357 and .357 -> nullptr
+PASS tf_ammo::ById 17 -> 357mag, 16 -> 45acp, 20 -> nullptr
+PASS tf_ammo has four rows (the integrity loop covers all four)
+PASS GetBulletDef 357MAG -> 54 / 0.81 / 4096
+PASS Colt DamageAtDistance 0 / 250 / 500 / 1000 -> 54 / 48 / 43 / 35
+PASS Colt DamageAtDistance 2000 / 4096 / negative -> 23 / 9 / 54
+PASS Colt asset path macros expand as the convention says
+PASS every Colt and 357mag path is shorter than MAX_QPATH (64), including the T.mdl name
+PASS FireSoundForRoll 0 -> main, 1 -> fire2
+PASS FireSoundForRoll -1, 2, 99 -> main; two fire sounds
+PASS Colt constants: no chamber, no shells, 6 rounds, DRAW 5, RELOAD 4, id 26
+PASS Colt reload math: clip 0 / 3 / 6 with reserve 36 -> load 6 / 3 / 0, never 7
+PASS Find: weapon_coltpython and ammo_357mag are not filtered; the removed ammo_357 still is
+PASS tf_ammo::ByName 338mag / 338MAG -> id 18, max 30, pickup 10, ammo_338mag, .338 Lapua Magnum
+PASS tf_ammo::ByName 338 and .338 -> nullptr
+PASS tf_ammo::ById 18 -> 338mag, 17 still 357mag
+PASS GetBulletDef 338MAG -> 115 / 0.99 / 8192
+PASS AWP DamageAtDistance 0 / 250 / 500 / 1000 -> 115 / 114 / 113 / 112
+PASS AWP DamageAtDistance 2000 / 4096 / 8192 / negative -> 110 / 105 / 97 / 115
+PASS AWP asset path macros expand as the convention says (TF_AMMO_SHELL included)
+PASS every AWP and 338mag path is shorter than MAX_QPATH (64), including the T.mdl name
+PASS registry: FindByCode awp / AWP, Resolve weapon_awp -> the AWP row (id 18)
+PASS AWP constants: no chamber, shells, 10 rounds, SHOOT1 1, RELOAD 4, DRAW 5, id 18, penalty 40 / 100
+PASS AWP reload math: clip 0 / 4 / 10 with reserve 30 -> load 10 / 6 / 0, never 11
+PASS awp::SpeedPenaltyFor false -> 40, true -> 100
+PASS AWP speed through P11p: penalty 40 -> 210, 100 -> 150, above the floor 120
+PASS Find: weapon_awp and ammo_338mag are not filtered
+PASS FindByCode hk-usp / HK-USP -> the USP (id 16)
+PASS FindByCode colt-python -> id 26
+PASS FindByCode hkusp, weapon_hkusp, empty, nullptr, crowbar -> nullptr
+PASS FindByClassname weapon_hkusp / WEAPON_COLTPYTHON -> found
+PASS FindByClassname hk-usp, weapon_9mmhandgun, nullptr, empty -> nullptr
+PASS Resolve code and classname -> found; ammo_45acp -> nullptr (legacy path)
+PASS tf_weapon_registry integrity: codes [a-z0-9-] 1..20, classname = weapon_ + code without hyphens, ids unique in [16, 32), not on the filter list
+PASS DecideGive Secondary: 0 -> Give, 1 -> DropThenGive
+PASS DecideGive Primary 1 and Equipment 1 -> DropThenGive
+PASS DecideGive Melee: 1 -> RemoveThenGive, 0 -> Give
+PASS DecideGive Grenade: 3 -> Give, 4 -> RemoveThenGive (not droppable by G)
+PASS DecideGive unknown slot 9 and -1 -> Give
+PASS DecideGive never returns Refuse
+PASS GiveActionName covers every action
+PASS filter-only list: 68 rows, found by FindAny with their kind, none in the tombstone list, no duplicates
+PASS filter-only list per kind: 56 NPCs, 8 items, 3 grenades, 1 voice
+PASS FilteredAt out of range -> nullptr; the tombstone Count stays 32
+PASS FindAny: mixed case MONSTER_Scientist
+PASS FindAny: generic props, brush entities, scripted entities, TF classes -> nullptr
+PASS ParseAllowList empty and nullptr -> 0, no unknown
+PASS ParseAllowList npcs -> the npcs bit only
+PASS ParseAllowList mixed case and separators -> 4 bits
+PASS ParseAllowList all -> the 4 restorable bits
+PASS ParseAllowList zombies -> 0, 1 unknown
+PASS ParseAllowList weapons ammo hev -> 0, 3 unknown (not restorable)
+PASS IsRestorable: the 4 filter-only kinds only
+PASS GroupName for the 7 kinds and "" for 99
+PASS Blocks: tombstone rows are blocked with mask 0 and with all
+PASS Blocks: monster_scientist blocked with 0, allowed with npcs, blocked with items
+PASS Blocks: speaker allowed with voice
+PASS Blocks: a TF class, nullptr and empty -> nullptr
+PASS counters: 7 kinds counted once each, total 7, 99 and -1 ignored
+PASS counters reset -> 0
+PASS DecideBoxFate: a weapon with a model -> Show
+PASS DecideBoxFate: ammo only -> DiscardAmmo; nothing -> RemoveEmpty
+PASS DecideBoxFate: a map-placed box -> RemoveMapBox
+PASS BoxFateName for each fate and "" for 99
+PASS every registry weapon has a world model path
+PASS tf_speed: base is 250
+PASS tf_speed: floor is 120
+PASS tf_speed: floor below base
+PASS tf_speed: penalty 0 -> 250
+PASS tf_speed: penalty 40 -> 210
+PASS tf_speed: penalty 100 -> 150
+PASS tf_speed: penalty 129 -> 121
+PASS tf_speed: penalty 130 -> exactly the floor
+PASS tf_speed: penalty 131 -> floor
+PASS tf_speed: penalty 1000 -> floor, never 0
+PASS tf_speed: penalty +inf -> floor
+PASS tf_speed: negative penalty -> base
+PASS tf_speed: penalty -inf -> base
+PASS tf_speed: penalty NaN -> base
+PASS tf_speed: no weapon -> 250
+PASS tf_speed: no weapon ignores the penalty
+PASS tf_speed: weapon without penalty -> 250
+PASS tf_speed: weapon penalty 40 -> 210
+PASS tf_speed: weapon penalty 100 -> 150
+PASS tf_speed: weapon penalty 500 -> floor
+PASS tf_speed: weapon penalty -10 -> base
+PASS tf_speed: dead -> no clamp
+PASS tf_speed: dead, no weapon -> no clamp
+PASS tf_speed: observing -> no clamp
+PASS tf_speed: dead and observing -> no clamp
+PASS tf_speed: a living player's speed stays in [120, 250] for penalties -1000..1000
+PASS DefaultMagazinesFor: USP 5, Colt 5, AWP 3
+PASS DefaultMagazinesFor: unknown ids 0, 31, 99, -1 -> 5
+PASS ReserveFor: USP 60, Colt 30, AWP 30
+PASS ReserveFor: invalid DefaultMagazines or a no-clip weapon -> 0
+PASS ReserveFor: absurd input is clamped to 999 without overflow
+PASS the chambered round is not part of the magazine: 12 x 5 = 60, not 13 x 5
+PASS CappedAdd: room, partial room (D7), at the limit, over the limit
+PASS CappedAdd: exact fit, negative wanted, negative limit
+PASS ForNewWeapon: USP 12 + 60
+PASS ForNewWeapon: Colt 6 + 30
+PASS ForNewWeapon: AWP 10 + 30
+PASS ForNewWeapon: at the cap the magazine is still full, no reserve
+PASS ForNewWeapon: near the cap adds only what fits
+PASS ForNewWeapon: invalid DefaultMagazines gives no reserve
+PASS ForNewWeapon: a no-clip weapon
+PASS ForDuplicate: 60, capped 20, at the cap 0, AWP 30
+PASS DecidePickup: free slot takes, another weapon refuses, new duplicate ammo-only, dropped duplicate refuses
+PASS DecidePickup: primary slot full refuses, a dropped weapon into a free slot takes, unknown slot takes
+PASS PickupKindName
+PASS loadout reserve equals the USP magazine x DefaultMagazines
+PASS tf_ammo::ByName 12gauge / 12GAUGE -> id 19, max 40, box 8, ammo_12gauge, 12-gauge, csName buckshot
+PASS tf_ammo::ByName buckshot -> nullptr (the CS name is not the TF name)
+PASS tf_ammo::ById 19 -> 12gauge, 18 still 338mag
+PASS GetBulletDef 12GAUGE -> 15 / Linear / 590 / 1969 / 1 / 3000
+PASS the 12GAUGE row equals the M3_* constants
+PASS 590 and 1969 are 15 m and 50 m at 39.37 units per metre
+PASS the USP, Colt and AWP rows keep the CsPower falloff
+PASS registry: m3 / M3 / weapon_m3 -> the M3 row (id 21)
+PASS M3 and 12gauge asset path macros expand as the convention
+PASS every M3 / 12gauge path is shorter than MAX_QPATH
+PASS M3 constants: 8, 6 pellets, 0.875 s, no chamber, ejects, shell delay 0.45
+PASS m3_e matches the model's sequence order
+PASS speed: penalty 20 -> 230 (criterion 11)
+PASS DefaultMagazinesFor M3 -> 5
+PASS ForNewWeapon M3: 8 + 40; at the cap 8 + 0
+PASS map filter: weapon_m3 and ammo_12gauge pass, ammo_buckshot stays blocked
+PASS M3 damage: 0 and a negative distance -> 15
+PASS M3 damage: 5 m (197) and 15 m (590) -> 15
+PASS M3 damage: 20 m -> 13, 25 m -> 11
+PASS M3 damage: 32.5 m -> 8
+PASS M3 damage: 40 m -> 5, 45 m -> 3
+PASS M3 damage: 50 m, 60 m and 3000 u -> 1
+PASS M3 damage: beyond 3000 units -> 0 (nothing)
+PASS M3 damage: the ends of the slope round to 15 and 1
+PASS M3 damage: never increases with distance (0..3000 step 10)
+PASS M3 damage: never above 15 and never below 1 inside 3000
+PASS six body pellets at point blank = 90
+PASS M3 damage: head 60, stomach 18, leg 11 per pellet at point blank
+PASS M3 damage at 5 / 15 / 32.5 / 50 / 60 m (x 39.37) -> 15 / 15 / 8 / 1 / 1
+PASS tf_pellets::Seed pellet 1 = seed + 1..4 (one-bullet weapons unchanged)
+PASS tf_pellets::Seed: the 24 seeds of pellets 1..6 are distinct
+PASS M3 reload timing 0.55 / 0.45 / 1.0 / 1.5
+PASS CanStart: (0,8,40) T (7,8,1) T (8,8,40) F (3,8,0) F (-1,8,5) F (3,0,5) F
+PASS Begin: phase Start, anim Start, 0.55, sets the attack time
+PASS Step Idle: stays Idle, nothing
+PASS Step: invalid phases 7 and -1 -> Idle
+PASS Step Start + Fire: straight to After, no shell, latch held (criterion 7)
+PASS Step Start + Fire at the deadline: still no shell
+PASS Step Start, not done: stays
+PASS Step Start done, can start: Insert, no shell yet
+PASS Step Start done, full or no reserve: After
+PASS Step Insert, not done, no input: stays, no flag
+PASS Step Insert + Fire mid-insert: sets the interrupt, keeps Insert, no anim (criterion 6)
+PASS Step Insert, flag already set and Fire released: the flag stays
+PASS Step Insert done, no input: +1 shell and the next Insert
+PASS Step Insert done with the interrupt: the insert counts, then After
+PASS Step Insert done with Fire held: the insert counts, After, latch held
+PASS Step Insert done at clip 7: the 8th shell, then After
+PASS Step Insert done with reserve 1: the last shell, then After
+PASS Step Insert done with reserve 0: no shell, After
+PASS Step Insert done with a full clip: no shell, After
+PASS Step After, not done: stays
+PASS Step After + clicks: ignored, the latch is held (criterion 8)
+PASS Step After done: Idle, idle in 1.5 s, no latch (a fresh press fires)
+PASS Step After done with Fire held: Idle with the latch held (no shot)
+PASS PhaseName for 0..3 and ?
+PASS simulation: clip 2 / reserve 40, no input -> 8 / 34, 6 shells, one After, Idle
+PASS simulation: Fire held from the 3rd insert -> the insert finishes: clip 5 / reserve 37, After, Idle
+PASS simulation: Fire held through after_reload -> Idle with the latch held (no shot)
+PASS simulation: Fire during start -> clip 2 / reserve 40, no shell, After
+PASS simulation: the reserve runs out part-way -> After and ready
+PASS Find: 10 awp, 11 m3, 25 hkusp, 29 coltpython
+PASS Find: world models are the weapons' own w_ models
+PASS Find: every other value -1..40 and 99 (CS weapons, grenades, armour, shield) -> nullptr
+PASS Count 4, At
+PASS registry link: awp 18, m3 21, hkusp 16, coltpython 26
+PASS SanitizeCount: 0 -> 1, -3 -> 1, 1, 3
+PASS Decide: remaining 0 -> Empty
+PASS Decide: same class held -> TakeAmmo
+PASS Decide: same class at the cap -> RefuseAtCap
+PASS Decide: USP held, Colt armoury -> RefuseSlotFull
+PASS Decide: secondary free -> TakeWeapon
+PASS Decide: AWP held, M3 armoury -> RefuseSlotFull
+PASS Decide: primary free -> TakeWeapon (the cap only matters for a held weapon)
+PASS TouchResultName
+PASS Format: the fy_dust_c11 distribution
+PASS Format: unknown items (99, -1) are 'other x2' at the end
+PASS Format: nothing removed
+PASS Reset clears
+PASS Format: a 16-byte buffer is truncated and NUL-terminated
+PASS Format: no buffer -> 0
+tf_weapons_selftest: 320 passed, 0 failed
+SUITE_tf_accuracy_selftest 
+PASS GetProfile ids 0..31 -> nullptr except 16 (USP), 18 (AWP), 21 (M3) and 26 (Colt Python)
+PASS GetProfile 16 -> the USP, Pistol archetype
+PASS GetProfile -1 and MAX_WEAPONS -> nullptr
+PASS fixtures keep the Pistol, Shots and Fixed archetypes
+PASS GetProfile dev override returns the override
+PASS GetProfile dev override cleared -> nullptr
+PASS TierBase air
+PASS TierBase air ignores duck and speed
+PASS TierBase still standing
+PASS TierBase still ducking
+PASS TierBase speed 1 (t = 0)
+PASS TierBase speed 0.5 (below dead zone)
+PASS TierBase speed 125.5 (t = 0.5)
+PASS TierBase speed 250 (t = 1)
+PASS TierBase speed 400 (clamped)
+PASS TierBase ducking + running reaches move tier
+PASS TierBase ducking + moving blends from duck
+PASS TierBase secondary uses the secondary tier
+PASS SpeedBlend bounds
+PASS NextAccuracy pistol: first shot after reset = accMax
+PASS NextAccuracy pistol: below min clamps to accMin
+PASS NextAccuracy pistol: still below min after 0.2 s
+PASS NextAccuracy pistol: partial age is linear
+PASS NextAccuracy pistol: long age clamps to accMax
+PASS NextAccuracy python: first shot = accMax
+PASS NextAccuracy python: floor is 0.55
+PASS NextAccuracy shots: kEff 0 -> 0 (first shot perfect)
+PASS NextAccuracy shots: age < 0.4 no decay
+PASS NextAccuracy shots: 3 decayed after 0.47 s
+PASS NextAccuracy shots: decay below 0 -> 0
+PASS NextAccuracy shots: cap 0.75 at k = 9
+PASS NextAccuracy shots: cap 0.75 at k = 15
+PASS NextAccuracy shots: k = 8 below cap
+PASS NextAccuracy fixed -> 1
+PASS ConsumeShot pistol: spread equals NextSpread, resting 0.0100
+PASS ConsumeShot pistol: stores accNext - W*K, age 0
+PASS ConsumeShot shots: first shot 0, shots = 1
+PASS ConsumeShot shots: capped at 15
+PASS ConsumeShot shots: stores kEff + 1 after decay
+PASS ConsumeShot fixed: state untouched
+PASS table: Glock primary resting
+PASS table: Glock secondary resting (moving is the TF extension x1.5)
+PASS table: Glock primary maximum
+PASS table: Glock secondary maximum
+PASS table: Python resting
+PASS table: Python maximum
+PASS table: MP5 ground spread by shot 0..10
+PASS table: MP5 maximum air 0.15, TF moving 0.045, ducking 0.015
+PASS table: MP5 air is x5 of ground
+PASS table: Shotgun resting primary 0.0675, secondary 0.1345
+PASS table: Shotgun secondary/primary ratio 1.992 (criterion 9)
+PASS table: Shotgun TF extension moving x1.5, ducking x0.5, air x2
+PASS table: Shotgun secondary keeps its ratio in every state
+PASS table: Glock secondary > primary in all four tiers (criterion 8)
+PASS table: crouched < standing < walking < running < airborne for every weapon (criteria 2-4)
+PASS table: Glock secondary crouched < standing < walking < running < airborne, running = standing x1.5
+PASS sequence: Glock secondary reaches the 0.1200 maximum by shot 10
+PASS sequence: Glock secondary spread rises monotonically
+PASS sequence: Glock recovers to 0.9 at 1.42 s
+PASS sequence: Glock partial recovery at 0.7 s is partial
+PASS sequence: Glock primary widens slightly, below the maximum within a magazine (OQ-A2)
+PASS sequence: Python at 0.75 s stays at 0.0130 (OQ-A2)
+PASS sequence: Python widens when fired faster than 0.4 s apart
+PASS sequence: MP5 30 shots hit the 0.0300 cap from the 10th shot
+PASS sequence: MP5 0.2 s pause is unchanged
+PASS sequence: MP5 0.6 s pause is partial (kEff 7, 0.0269)
+PASS sequence: MP5 0.8 s pause is resting (spread 0)
+PASS frame rate: Glock secondary burst identical across 30/60/144/1000 Hz stepping (0.001)
+PASS frame rate: MP5 burst identical across 30/60/144/1000 Hz stepping (1e-6)
+PASS AdvanceAge negative ignored
+PASS AdvanceAge zero ignored
+PASS AdvanceAge caps at 10
+PASS Quantize 0.12345 -> 0.123
+PASS Quantize 0.12355 -> 0.124
+PASS Quantize idempotent
+PASS ResetState pistol
+PASS ResetState shots
+PASS ResetState fixed
+PASS TierName all tiers
+PASS USP resting: stand 0.0080, duck 0.0064, move 0.0180, air 0.0960
+PASS USP maximum: stand 0.0400, duck 0.0320, move 0.0900, air 0.4800
+PASS USP secondary tier equals primary (one bullet mode)
+PASS USP 10 shots at 0.15 s: 0.0080 ... 0.0367, then 0.0400 from the 9th
+PASS USP recovery at 0.732 s is partial
+PASS USP recovery at 1.464 s is resting (0.0080)
+PASS USP burst identical across 30/60/144/1000 Hz stepping (0.001)
+PASS GetProfile 26 -> the Colt Python, Pistol archetype (rest cone HL weapon_357)
+PASS Colt profile numbers: accMin 0.625, accMax 0.875, window 1.0, rate 0.5
+PASS Colt resting: stand, duck, move, air and secondary are exactly 0.00873
+PASS Colt 6 shots at 0.75 s: 1x, 2x, 3x, then the 3x cap (0.00873 / 0.01746 / 0.02619)
+PASS Colt burst spreads never decrease
+PASS Colt after 1 shot: age 0 / 0.5 / 0.75 / 1.0 s -> 3x / 3x / 2x / exactly rest
+PASS Colt after 3 shots: age 1.0 / 1.25 / 1.5 s -> 3x / 2x / exactly rest
+PASS Colt first shot after recovery from a 6-shot burst is exactly 0.00873
+PASS Colt shot part-way through recovery (0.9 s): wider than rest, narrower than 2x
+PASS Colt fast fire while moving reaches the 3x cap and never exceeds it; secondary equals primary
+PASS Colt 2x state: standing, ducking, walking, running and jumping give the same spread
+PASS Colt burst within 0.0001 across 30/60/144/1000 Hz stepping
+PASS Colt prediction round trip: client spread within 0.0001 of the server's after each of 3 quick shots
+PASS Colt HL constants: cone 0.00873, punch -10, cycle 0.75 s
+PASS GetProfile 18 -> the AWP, Settle archetype
+PASS AWP scoped settled: stand 0.0050, duck 0.0050, run 0.0375, air 0.85
+PASS AWP scoped settled: walking 125 u/s 0.0317, scoped top speed 150 u/s 0.0375
+PASS AWP unscoped settled: stand 0.0850, duck 0.0850, run 0.1175, air 0.93
+PASS AWP unscoped settled: walking 125 u/s 0.1117, 210 u/s 0.1175
+PASS AWP TierBase( primary, still ) = 0.0050
+PASS AWP unscoped = scoped + 0.08 for stand, duck and air
+PASS Settle: 0 at ages 0, 1.0 and 1.45
+PASS Settle: 0.5 at 1.95, 1 at 2.45, 5 and 10
+PASS Settle: 0.001 at 1.451 (linear)
+PASS Settle: 1 for every other archetype
+PASS AWP scoped standing: 0.0200 / 0.0125 / 0.0050 at 1.45 / 1.95 / 2.45 s and 0.0050 at 10 s
+PASS AWP scoped standing: ages 0 to 10 s all within [0.0050, 0.0200]
+PASS AWP scoped crouched: 0.0125 / 0.0088 / 0.0050
+PASS AWP scoped moving 150 u/s: 0.0750 / 0.0563 / 0.0375
+PASS AWP edge: 1 ms after the bolt still gets the worst value (stand, duck, moving)
+PASS AWP unscoped = scoped + 0.08 for six stances at settle 0, 0.5 and 1
+PASS AWP air: 0.85 scoped, 0.93 unscoped whatever the settle
+PASS AccuracyFromSpread: 98 / 95 / 92 / 85 / 70 percent
+PASS AccuracyFromSpread: 1 at 0, clamped to 0 at 0.25 and in the air
+PASS SpreadForAccuracy( 0.98 ) = 0.005, ( 0.70 ) = 0.075
+PASS AWP ConsumeShot( settled ): 0.0050, then age 0, accuracy 0, shots 0
+PASS AWP right after a shot: next spread 0.0200
+PASS AWP after a shot: 0.0200 at 1.45 s, 0.0125 at 1.95 s, 0.0050 at 2.45 s
+PASS MoveBlend: 0 up to 10 u/s, 0.5 at 80, 1 from 150 u/s
+PASS MoveBlend: other archetypes use SpeedBlend
+PASS AWP scoped standing 80 u/s: 0.0213 settled, 0.0475 right after the bolt
+PASS AWP: 5 and 10 u/s equal the still value
+PASS AWP: 150, 200 and 250 u/s equal the moving value
+PASS AWP crouch-walk 50 u/s: 0.0143 settled, 0.0304 worst
+PASS TierNameFor( AWP ): stand, duck, stand, walk, move, air
+PASS TierNameFor( USP ) equals TierName (unchanged readout for other weapons)
+PASS ResetState( AWP ) keeps the age, zeroes accuracy and shots
+PASS AWP holster + redeploy 0.5 s after a shot: not settled before 2.45 s
+PASS AWP reload during the settle: same clock, settled at 2.45 s
+PASS MarkRested: a newly obtained AWP fires settled
+PASS AWP state built like the context constructor is settled
+PASS ResetState( Pistol ) still sets age = kAgeCap
+PASS Kick shape: 0 before and at the shot
+PASS Kick shape: peak 1 at 0.03 s, above 0.95 at 0.05 s
+PASS Kick shape: exactly 0 from 1.40 s
+PASS Kick shape: the peak of a 1 ms sweep is 1, reached by 0.05 s
+PASS Kick shape: after the peak it never rises and no 1 ms step exceeds 0.002 (smooth return)
+PASS Kick: within 0.1 degree of zero at 1.35 s
+PASS Kick start: pitch -8, |yaw| <= 1.5 for random -1..2 (clamped)
+PASS Kick start: yaw is a whole number of 1/128 degrees, clamped to 1.5
+PASS Kick start: the same random gives the same kick
+PASS Kick: Active( { 0, 0 } ) false, Active( started ) true
+PASS Kick yaw: the same seed gives the same yaw; seeds 0 to 255 stay within 1.5 degrees
+PASS Kick yaw: at least 8 distinct yaws among seeds 0 to 31 (differs between shots)
+PASS Kick: the same curve value at any frame time step (30 and 300 fps), exactly 0 from 1.40 s
+PASS Kick: no offset at 1.449 s and 1.45 s (the follow-up shot is not moved), and the kick ends before the bolt
+PASS GetProfile 21 -> the M3, Fixed archetype
+PASS M3 primary tiers equal the P10a shotgun fixture
+PASS M3 secondary = primary (no second fire mode)
+PASS M3 spread: stand 0.0675, duck 0.03375, run 0.10125, air 0.135
+PASS M3 spread at 125 u/s is about 0.0843
+PASS M3 spread at its top speed 230 u/s is about 0.0985
+PASS M3 spread is unchanged after 10 consumed shots (no widening, criterion 12)
+tf_accuracy_selftest: 159 passed, 0 failed
+SUITE_tf_scope_selftest 
+PASS GetScope 18 -> FOV 40, hides hip crosshair and view model, resumes after a shot, 1.5 px tap
+PASS GetScope 16 / 26 / 0 / -1 / 99 -> nullptr
+PASS IsZoomedFov 0, 90, 120, -5, NaN -> false
+PASS IsZoomedFov 40, 10, 89.9 -> true
+PASS ToggleFov 0 -> 40, 90 -> 40, 40 -> 0, 10 -> 0 (never a second level)
+PASS AccuracyMode AWP zoomed -> Primary
+PASS AccuracyMode AWP not zoomed -> Secondary (also with secondaryHeld)
+PASS AccuracyMode USP: secondaryHeld -> Secondary, otherwise Primary (zoom ignored)
+PASS IsSteady: still standing, still ducking, ducking at 200 u/s, standing at exactly 10 -> true
+PASS IsSteady: standing at 10.1, 150, 250, airborne still, airborne ducking -> false
+PASS StepBlurAmount: not zoomed -> 0 at once
+PASS StepBlurAmount: zoomed steady from 1: 0.075 s -> 0.5, 1 s -> 0 (floor)
+PASS StepBlurAmount: zoomed moving from 0: 0.075 s -> 0.5, 1 s -> 1 (cap)
+PASS StepBlurAmount: dt 0, -1, NaN, inf -> unchanged
+PASS StepBlurAmount: fade time 0 jumps to the target
+PASS StepBlurAmount: a NaN amount counts as 0, an amount above 1 is clamped
+PASS StepBlurAmount: 1 x 0.06 s equals 10 x 0.006 s (frame-rate independent)
+PASS BlurLevel: 0 -> 0, 1 -> the last level, 0.5 -> 3, rounded
+PASS BlurLevel: below 0 -> 0, above 1 -> the last level, NaN and inf -> 0
+PASS SigmaFraction: the table tap 1.5 -> 5 px at 1080 lines, scales with the tap, non-positive or NaN -> 0
+PASS BlurFeather: 5 px at 1080 lines -> 0.0167 unit, 0 -> 0
+PASS BlurAlpha: sigma 0 copies
+PASS BlurAlpha: NaN sigma copies
+PASS BlurAlpha: a single pixel spreads, symmetrically, and its peak drops
+PASS BlurAlpha: a flat mask stays flat (clamped edges)
+PASS BlurAlpha: a non-positive size or nullptr -> false
+PASS opacity floor: 0.25 = 64 / 255, never below
+PASS BlendBlurredAlpha: sweep over sharp, blurred and t -> never below min( sharp, 64 )
+PASS BlendBlurredAlpha: a clear pixel (sharp 0) never gets more than the blurred value (0 stays 0)
+PASS BlendBlurredAlpha: an opaque pixel (sharp 255) keeps at least 0.25 for any blurred value and any t
+PASS BlendBlurredAlpha: t 0 = sharp, a fully faded opaque pixel -> 64, plain lerp above the floor, NaN t = sharp
+PASS overlay chain: sweep over fade time and a toggling moving state -> an opaque pixel is never below 0.25
+PASS BlurredMaskAlpha: beyond the circle (d >= 1.03) the surround stays fully black for every blur feather
+PASS BlurredMaskAlpha: well inside the circle stays clear
+PASS BlurredMaskAlpha: the blur only widens the edge inward (darker just inside)
+PASS ComputeLayout 1920x1080: left 420, right 1500, centre 960 / 540, radius 540 (no cross lines)
+PASS ComputeLayout 1080x1080: no bars
+PASS ComputeLayout: a portrait screen has no bars (left 0, right = width)
+PASS MaskAlpha: centre 0, far corner 255
+PASS MaskAlpha: about half on the radius, clear inside, black outside
+PASS MaskAlpha: feather 0 is a hard edge
+PASS CrosshairSize: the scope square (= the screen height), 0 for a non-positive height
+PASS DecodeSpriteAlpha: alpha-test sprite (texFormat 3, like scope_awp) -> opaque except index 255
+PASS DecodeSpriteAlpha: index-alpha sprite (texFormat 2) -> the palette index is the alpha
+PASS DecodeSpriteAlpha: a normal sprite -> opaque
+PASS DecodeSpriteAlpha: nullptr and a too short file -> false
+PASS DecodeSpriteAlpha: a truncated frame -> false
+PASS DecodeSpriteAlpha: a frame larger than the capacity -> false
+PASS DecodeSpriteAlpha: a bad magic -> false
+PASS DecodeSpriteAlpha: version 1 -> false
+PASS DecodeSpriteAlpha: zero frames -> false
+PASS DecodeSpriteAlpha: a frame group instead of a single frame -> false
+PASS tf_delayed_shells: 3 entries queued
+PASS tf_delayed_shells: TakeDue 0.6 -> the first entry only
+PASS tf_delayed_shells: TakeDue 0.76 -> the other two, in order
+PASS tf_delayed_shells: TakeDue 9 on an empty queue -> 0
+PASS tf_delayed_shells: 17 queued -> 16 kept, the oldest dropped
+PASS tf_delayed_shells: TakeDue honours maxOut, the rest stays queued
+PASS tf_delayed_shells: Clear() empties the queue
+PASS tf_delayed_shells: a negative delay is due at once
+tf_scope_selftest: 60 passed, 0 failed
+SUITE_tf_crosshair_selftest 
+PASS MovementFactor airborne x2 (any duck/speed)
+PASS MovementFactor ducking still x0.5
+PASS MovementFactor ducking and moving blends from 1
+PASS MovementFactor still = 1
+PASS MovementFactor speed 125.5 = 1.25
+PASS MovementFactor speed 400 = 1.5
+PASS TargetGap spread 0 still = base gap
+PASS TargetGap adds the spread term
+PASS TargetGap adds the user gap (negative allowed)
+PASS TargetGap dynamic off ignores movement
+PASS TargetGap capped at the CS maximum 15
+PASS TargetGap user gap is added after the cap (CS order)
+PASS DecayExcess 100 fps step equals the CS step
+PASS DecayExcess 1 s at 30/60/144/1000 fps steps agree (1e-4)
+PASS DecayExcess never below 0
+PASS LineLength at rest = size
+PASS LineLength grows by half the excess
+PASS LineLength capped at 3 x size
+PASS LineLength never below size
+PASS MinRadiusPx default at 1080p = 11.25 px
+PASS MinRadiusPx scales with height (720p = 7.5 px)
+PASS MinRadiusPx never inside a big dot and ring
+PASS SpreadToPixels spread 0 -> 0
+PASS SpreadToPixels 0.75 at fovY 73.74, H 1080 -> 540
+PASS SpreadToPixels doubling H doubles px
+PASS SpreadToPixels halving tan(fovY/2) doubles px (zoom)
+PASS FovYFallback 90 -> 73.74, 40 -> 30.54 (the design text said 30.51, an arithmetic slip)
+PASS ClampStyle -1,0,1,2,3,7,2.6,NaN
+PASS ParseColor ok
+PASS ParseColor clamps 300 -5 10
+PASS ParseColor bad strings -> false
+PASS ClampSetting below, inside, above, NaN, +-inf
+PASS AlphaLevelByte top level = the alpha setting
+PASS AlphaLevelByte bottom level = 0.6 x alpha (78 at 130)
+PASS AlphaLevelByte is monotone
+PASS AlphaLevelByte clamps the level
+PASS AlphaLevelByte at the cvar limits 255 and 25
+PASS AlphaLevelIndex full alpha and the dip floor
+PASS AlphaLevelIndex mid dip is a middle level
+PASS AlphaLevelIndex clamps
+PASS AlphaLevelIndex picks the level whose byte was given
+PASS AlphaLevelIndex NaN and zero base are safe
+PASS Sanitize defaults
+PASS Sanitize bad values (style 7, size -3, thickness 0, gap 99, alpha 0, dot 0, bad colour)
+PASS Sanitize upper clamps
+PASS Sanitize NaN falls back to the defaults
+PASS Visibility normal -> Dynamic
+PASS Visibility crosshair 0 -> Hidden
+PASS Visibility hud_draw 0 -> Hidden
+PASS Visibility dead -> Hidden
+PASS Visibility intermission -> Hidden
+PASS Visibility observing -> Hidden
+PASS Visibility HIDEHUD -> Hidden
+PASS Visibility no weapon -> Hidden
+PASS Visibility zoomed with sprite -> StockZoom
+PASS Visibility zoomed without sprite -> Hidden
+PASS Visibility zoomed and dead -> Hidden
+PASS Visibility hipHidden and not zoomed -> Hidden
+PASS Visibility hipHidden and zoomed without a zoom sprite -> Hidden
+PASS Visibility hipHidden false -> Dynamic as before
+PASS Visibility scopeActive -> Hidden
+PASS Visibility scopeActive and a zoom sprite -> Hidden (never the stock crosshair)
+PASS Visibility scopeActive false -> Dynamic as before
+PASS DetectShot first sample -> none
+PASS DetectShot unchanged shot counter, time passing -> none
+PASS DetectShot same age -> none
+PASS DetectShot shot counter increased -> shot (works for Fixed profiles)
+PASS DetectShot weapon changed -> none
+PASS DetectShot message with lastShotSpread > 0 -> shot
+PASS DetectShot message with shots increased and spread 0 (MP5 first shot) -> shot
+PASS DetectShot reset message (0, 0) -> none
+PASS DetectShot same message again -> none
+PASS DetectShot invalid sample keeps the baseline
+PASS DetectShot first predicted sample after the message path -> none
+PASS DetectShot first shot after a stale gap -> shot
+PASS future weapon: resting spread from its profile alone
+PASS future weapon: lines and circle pixels follow the profile
+PASS future weapon: running widens the gap
+PASS Colt gap: the Colt has an accuracy profile
+PASS Colt gap at 1080p: rest 6.79, 2x 9.59, 3x 12.38
+PASS Colt gaps strictly increase and stay below the maximum gap 15
+tf_crosshair_selftest: 81 passed, 0 failed
+SUITE_tf_hud_selftest 
+PASS default colour is 235/235/235
+PASS TF_HUD_DEFAULT_COLOR_STR matches the default colour
+PASS old default is 255/160/0
+PASS kColorRevision is 1
+PASS NeedsColorReset 0, -1, 0.5, NaN -> true
+PASS NeedsColorReset 1, 2 -> false
+PASS Pad 720/1080/1440/240/0/-5 -> 4/6/8/2/2/2
+PASS CornerRadius 200x40 at 720/1080/1440 -> 5/8/11
+PASS CornerRadius 200x6 clamped to h/2
+PASS CornerRadius 4x40 clamped to w/2
+PASS CornerRadius empty -> 0
+PASS Union overlapping
+PASS Union disjoint
+PASS Union with an empty operand -> the other
+PASS BoxAround grows by Pad on each side
+PASS BoxAround clipped to the screen
+PASS BoxAround empty -> empty
+PASS Row 0 of r8 has an inset
+PASS Row middle rows -> { 0, 0 }
+PASS Row symmetric
+PASS Row insets non-increasing over the top corner
+PASS Row edgeAlpha within [0, 153]
+PASS Row radius 0 -> every row { 0, 0 }
+PASS Row outside the box -> { 0, 0 }
+PASS Row never inverts the box (200x40 and 10x6)
+PASS RowGrey lighter at the top
+PASS RowGrey monotonic and within [32, 96]
+PASS RowGrey height 1 in range
+PASS Margin 720/1080/1440/0/-5 -> 11/16/21/2/2
+PASS RowPad 720/1080/1440/0 -> 3/4/5/2
+PASS LabelScale 12/16/24/0 -> 1/1/2/1
+PASS SlashScale 16/8/0 -> 2/1/1
+PASS DisplayValue -5/0/999/1000 -> 0/0/999/999
+PASS Digits 0/9/10/99/100/999/5000 -> 1/1/2/2/3/3/3
+PASS DigitRatioOk 16/24 and 12/24 true
+PASS DigitRatioOk 24/24, 11/24, 17/24, 16/0 false
+PASS live: the 320 small digits are loaded
+PASS live: scaled digit height is 2/3 R within 10 % at the current screen
+PASS live: label cap height is smaller than the small digit height
+TFHUD live digits small 12x16, P12a font height 24
+PASS font rows of A C H M O P exact
+PASS kSlashRows exact
+PASS every A-Z and 0-9 glyph: width 5, no bit past the width, ink in rows 0 and 6
+PASS FindGlyph maps lower case, rejects '#'
+PASS IsCovered AMMO true, a#, empty, null false
+PASS TextWidth AC/AMMO/AC x2/COLT PYTHON/empty/null -> 11/23/22/63/0/0
+PASS RowRuns 0x11, 0x1F, 0, 0x0A
+PASS health box exact at the five resolutions
+PASS health box left edge and bottom edge at Margin
+PASS health strips equal, adjacent, cover the box
+PASS health icons and numbers ink-centred in their strip (within 1 px)
+PASS health icons and numbers inside the strip, icon left of the number, no overlap
+PASS health digit cells (1-3 digits and 999) inside the number field
+PASS AC placeholder is 0
+PASS health box inside the screen
+PASS 640x480 and 800x600: both boxes positive and inside the screen
+PASS HP and AC rows: slash and field2 empty at 720/1080/1440 for HP 5/42/100/999
+PASS HP number field ends at the box right pad
+PASS nothing drawn right of the HP number
+PASS ammo slash is slashW x digitH (16x32 at 1080), a diagonal, not a bar
+PASS slash rows are a diagonal
+PASS ammo box right and bottom edges at Margin (all inputs, 3 resolutions)
+PASS ammo items inside the box and the screen
+PASS ammo icon, clip, slash, reserve centred in the AMMO strip (within 1 px) and inside it
+PASS ammo clip < slash < reserve, icon left of the numbers, no overlap
+PASS name and silhouette above the AMMO row, centred in their strips, not over the numbers
+PASS ammo digit cells inside their fields
+PASS ammo width stable: clip 13 -> 9, reserve 60 -> 59
+PASS A8: clip-less weapon shows (icon then) only the reserve
+PASS M3 ammo box exact at the five resolutions, with and without the icon
+PASS clip-less 1080 box exact
+PASS USP 13/60 of 100: 2 clip cells, 3 reserve cells, row width 202 with the USP icon at 1080
+PASS AmmoIsEmpty cases
+PASS icon centred in the AMMO strip within 1 px at 720/1080/1440
+PASS icon inside the AMMO strip and the box
+PASS icon left of the first number, no overlap, 1-3 digits both sides
+PASS icon gap to the clip is Pad when the row sets the width
+PASS icon at box.x + Pad
+PASS ammo row is R for every icon height (A7)
+PASS no ammo label rect
+PASS no-icon fallback: no icon rect, row is P + group + P, box contains everything
+PASS icon panel edges at the margin
+PASS icon panel exact rects
+PASS ReservedAmmoTop with icon 24 exact; every icon panel inside it
+PASS icon panel does not overlap the health box
+PASS ReservedAmmoTop maxIconH 0 equals the two-argument form
+PASS hud_scale 2 space 960x540: icon panel inside the screen, icon centred
+TFHUD live ammo icon weapon_hkusp 24x15
+TFHUD live ammo icon weapon_coltpython 24x21
+TFHUD live ammo icon weapon_awp 24x23
+TFHUD live ammo icon weapon_m3 24x22
+PASS ink-trimmed icons (15/21/23/22 rows) centred in the AMMO strip within 1 px at 720/1080/1440
+PASS ink-trimmed icons inside the strip and the box
+PASS AMMO row is R for every ink-trimmed icon (A7)
+TFHUD live ammo icon rect weapon_hkusp y=80 h=15 (expected y=80 h=15)
+TFHUD live ammo icon rect weapon_coltpython y=73 h=21 (expected y=73 h=21)
+TFHUD live ammo icon rect weapon_awp y=97 h=23 (expected y=97 h=23)
+TFHUD live ammo icon rect weapon_m3 y=73 h=22 (expected y=73 h=22)
+PASS live ammo rects of USP, Colt, AWP, M3 are the ink-trimmed rects
+PASS slash coverage 0..255, zero outside the cell
+PASS slash coverage is point-symmetric
+PASS slash has ink in every row (no gaps)
+PASS slash centre moves less than half a cell scale per row, never back (old stairs jumped 2 px)
+PASS slash is 1.5 to 2.1 px thick at scale 2 (matches the digit stroke)
+PASS slash x does not depend on clip (0-99) or reserve (0-40) value
+PASS health and ammo boxes do not overlap
+PASS both box tops in the lower half of the screen (clear of minimap and weapon selection)
+PASS pick-up history item 0 above the ammo panel, base <= screen height, last slot >= 0 (gap 45 and 24)
+PASS secondary-ammo row and icon above the ammo panel
+PASS every ammo panel (silhouette <= 45) is inside ReservedAmmoTop
+PASS ReservedAmmoTop and history base exact at 1080
+PASS ReservedAmmoTop and history base exact at 720 and 1440
+PASS R = round(H / 22.5) at hud scale 1: 32/48/64/64/96
+PASS digit cell 2/3 R within 10 %, digit width 3/4 of the height (hud scale 1 and 2)
+PASS health icon ink height = digit height (within 15 %)
+PASS ammo icons: one scale for all, cell 0.75 R, no ink above 0.8 R
+PASS health panel 2R tall, ammo panel R tall, every weapon, clip and clip-less
+PASS P, G, M, radius from R; P and M equal Pad/Margin of P12f at 720/1080/1440/2160/540/480/600
+PASS caps of the screen: floor(W/4) x floor(H/4)
+PASS hud scale 2 multiplies R (1080 -> 96, 720 -> 64); scale 0 or < 1 is 1
+PASS box gradient: RowGrey runs from about 96 at the top to about 32 at the bottom, never back, at every box height 21..192
+PASS ScaleGlyph: sizes, ink centre, zero ink = whole crop, zero crop / scale = absent
+PASS SlashCoverageWH equals SlashCoverage at integer scales; ink in every row at 11x21, 16x32, 22x43, 32x64
+PASS DecodeSpriteRgb: valid v2 additive, index alpha, alpha test
+PASS DecodeSpriteRgb rejects bad magic, v1, a frame group, a short file, a frame over the capacity, null, an unknown format and no palette
+PASS MeasureGlyph: crop box at threshold 16, ink box at 48 relative to the crop
+PASS InkBox / MeasureGlyph: empty rect, nothing visible, glow only (ink 0 = whole crop)
+PASS AreaResample at integer ratios (2x, 4x) equals pixel replication byte for byte
+PASS AreaResample rejects a zero size, an empty source and null
+PASS AreaResample at 1.3125x / 2.6875x / 1.5x: each 2 px stroke keeps its weight within 1 % (even strokes, no doubled column)
+PASS AreaResample: ink centre within 0.5 px of the predicted inkCY (digit sizes 21/32/43/64/24, off-centre glyph); InkCentre of an empty buffer is -1
+PASS BakeSlash: grey = SlashCoverageWH, alpha 255
+PASS vest: coverage non-empty at R = 21..96
+PASS vest: rasterisation is deterministic per size
+PASS vest: ink centre on the cell centre (within 0.5 px), R = 21..96
+PASS vest: ink box spans the cell (inside it), height = digit height, mirror symmetric
+PASS vest: zero outside the cell and for a degenerate size; neck opening at the top, solid at the bottom
+PASS every icon and digit field ink-centred within 1 px (health, four ammo icons, off-centre glyph; scale 1 and 2)
+PASS health icons share one column (ink centres within 1 px), numbers start at the same x
+PASS health icon column to number gap is round(R/6)
+PASS health icons inside their column, left of the number, no overlap
+PASS health numbers left-aligned in a 3-cell field ending at box right - P (1, 42, 100, 999)
+PASS no-icon health fallback: missing cross, suit or both; number still inside the box and on the margins
+PASS no label rects in the health rows
+PASS caps: each box <= floor(W/4) x floor(H/4) (5 resolutions, 1024x768, 640x480, 5:4, 32:9; scale 1 and 2; values 0..999; every icon; clip and clip-less)
+PASS AmmoWorstWidth and HealthWidth <= capW
+PASS both panels share R and digit size at all inputs; ammo row is R
+PASS R does not depend on the read-out values or the weapon
+PASS both panels inside the screen (incl. 5:4 and 32:9)
+PASS health and ammo panels do not overlap each other
+PASS panel edges on the R-margin
+PASS both panel tops in the lower half of the screen
+PASS cap binds: R shrinks to 53 at 1024x768 and 32 at 640x480 (hud scale 2)
+PASS cap binds: both panels share the shrunk R, between the scale-1 R and the requested R
+PASS ReservedAmmoTop in HUD space bounds the ammo panel at scale 1 and 2
+PASS ReservedAmmoTop exact: 1016 at 1080, 476 at 1080 hud scale 2
+PASS secondary-ammo row and icon above the ammo panel (scale 1 and 2)
+PASS pick-up history above the ammo panel (scale 1 and 2)
+PASS clip-less layout: icon then reserve, scaled
+PASS guard: vest and slash exist at R = 21, 32, 34, 48, 53, 64, 96
+PASS guard: vest and slash edges are anti-aliased, at most 4 (vest shoulder) / 3 (slash) partial pixels in a row run (no smear) at every guard R
+PASS guard: hard-edged strokes resampled at every guard R have at most one partial pixel per edge
+PASS guard: every stroke keeps the same weight at every guard R (no uneven doubling)
+PASS guard: every output column equals the exact area-weighted source columns at every guard R (no doubled or dropped column)
+PASS guard: integer ratios (R 48 -> 2x, R 96 -> 4x) are exact pixel replication
+PASS guard: repeated layout calls give byte-identical layouts (R = 21..96, 16:9 and 32:9)
+PASS guard: the health layout does not depend on the value shown (HP 5 / 50 / 100 fill fixed digit slots)
+PASS guard: ammo icon, slash, field and box x/y do not depend on clip 1..99 or reserve 0..100 (max 100)
+PASS guard: a third clip digit is a slot change: the box grows by one digit cell, right and bottom edges fixed
+PASS guard: every element rect is non-empty whole-pixel geometry inside the screen
+TFHUD live scale R=32 hud=1.00 digits 16x21 slash 11x21 cross 25x25 suit 19x21 caps 320x180 screen 1280x720
+PASS live: digits, slash, cross and suit baked at the current R; the renderer kept the texture sizes (PARM_TEX = w x h)
+TFHUD live glyph cross src 640hud7 rect 80 24 32 32 crop 26x26 ink 22x22 -> tex 25x25 inkC 12.5,12.5 (measured 12.5,12.5)
+TFHUD live glyph digits src 320hud2 cell 12x16 ink rows 2+12 -> tex 16x21 ink 2..17, centre in the row 16.0 (row centre 16.0)
+PASS live: digits, cross and suit ink centres within 1 px of the prediction; the digit field lands on the row centre
+TFHUD live glyph ammo weapon_hkusp src ammo/45acp/hud_45acp rect 96 80 24 15 crop 21x15 ink 21x15 -> tex 21x15 inkC 10.5,7.5 (measured y 7.5)
+TFHUD live glyph ammo weapon_coltpython src ammo/357mag/hud_357mag rect 24 73 24 21 crop 8x21 ink 8x21 -> tex 8x21 inkC 4.0,10.5 (measured y 10.5)
+TFHUD live glyph ammo weapon_awp src ammo/338mag/hud_338mag rect 24 97 24 23 crop 22x23 ink 22x23 -> tex 22x23 inkC 11.0,11.5 (measured y 11.5)
+TFHUD live glyph ammo weapon_m3 src ammo/12gauge/hud_12gauge rect 0 73 24 22 crop 22x22 ink 22x22 -> tex 22x22 inkC 11.0,11.0 (measured y 11.0)
+PASS live: each weapon's ammo icon bakes at the shared scale, ink within 0.8 R, ink centre within 1 px
+PASS guard (live art): digits 0-9, cross and every ammo icon resampled at R = 21, 32, 34, 48, 53, 64, 96 equal the exact area-weighted source (no doubled or dropped column)
+PASS guard (live art): integer ratios of the real digits and ammo icons are exact pixel replication
+PASS guard (live draw): no drawn panel rect has moved between frames with an unchanged screen, R and slot
+PASS live: scaled panels inside the 25 % caps at the current screen, same R
+PASS every registry row has a covered hudName of at most 12 chars
+PASS hudName of USP, Colt Python, AWP, M3
+tf_hud_selftest: 170 passed, 0 failed
+SUITE_tf_minimap_selftest 
+PASS BearingFromYaw 0 -> 90
+PASS BearingFromYaw 90 -> 0
+PASS BearingFromYaw 180 -> 270
+PASS BearingFromYaw 270 -> 180
+PASS BearingFromYaw -90 -> 180
+PASS BearingFromYaw 450 -> 0
+PASS BandIndex below the world clamps to 0
+PASS BandIndex on the world floor = 0
+PASS BandIndex exactly on a boundary
+PASS BandIndex just below a boundary
+PASS BandIndex mid world
+PASS KeepBand inside the band
+PASS KeepBand inside the upper hysteresis
+PASS KeepBand inside the lower hysteresis
+PASS KeepBand outside going up switches
+PASS KeepBand outside going down switches
+PASS KeepBand band 0 keeps everything below the world
+PASS WorldToUV min corner = (0,0)
+PASS WorldToUV max corner = (1,1)
+PASS WorldToUV centre = (0.5,0.5)
+PASS WorldToUV outside is not clamped
+PASS WorldToDisc theta 0 north is up
+PASS WorldToDisc theta 0 east is right
+PASS WorldToDisc theta 90 west is up
+PASS WorldToDisc theta 90 north is right
+PASS WorldToDisc zoom scaling
+PASS WorldToDisc zero offset
+PASS DiscToWorld inverts WorldToDisc
+PASS PinToRim inside is not pinned
+PASS PinToRim exactly on R-m is not pinned
+PASS PinToRim outside is pinned, direction kept
+PASS PinToRim zero vector
+PASS PinToRim accepts a NULL flag pointer
+PASS ParseRadar 0 entries
+PASS ParseRadar 64 entries
+PASS ParseRadar more than 64 is capped
+PASS ParseRadar count > payload reads whole entries only
+PASS ParseRadar empty payload
+PASS ParseRadar unknown flag bits are ignored
+PASS ParseRadar complete list drops stale entries
+PASS ParseWorldEntities func_bomb_target uses the centre of *N
+PASS ParseWorldEntities first objective is A
+PASS ParseWorldEntities info_bomb_target origin
+PASS ParseWorldEntities info_tf_objective with a label
+PASS ParseWorldEntities automatic lettering in lump order
+PASS ParseWorldEntities brush index out of range is skipped
+PASS ParseWorldEntities malformed lump does not crash
+PASS ParseWorldEntities garbage, empty and NULL text
+tf_minimap_selftest: 48 passed, 0 failed
