@@ -1780,7 +1780,7 @@
 	]
 ]
 
-@PointClass base(Targetname) iconsprite("sprites/CS/GamePlayerTeam.spr") = game_player_team : "Allows player to change teams"
+@PointClass base(Targetname) iconsprite("sprites/CS/GamePlayerTeam.spr") = game_player_team : "Allows player to change teams (TF: no team play; no effect)"
 [
 	master(string) : "Master"
 	spawnflags(flags) =
@@ -1804,7 +1804,7 @@
 	points(integer) : "Points to add (+/-)" : 1
 ]
 
-@PointClass base(Targetname, Master, Targetx) iconsprite("sprites/CS/GameTeamMaster.spr") = game_team_master : "Team based master/relay"
+@PointClass base(Targetname, Master, Targetx) iconsprite("sprites/CS/GameTeamMaster.spr") = game_team_master : "Team based master/relay (TF: no team play; acts as a plain master)"
 [
 	spawnflags(flags) =
 	[
@@ -1819,7 +1819,7 @@
 	teamindex(integer) : "Team Index (-1 = no team)" : -1
 ]
 
-@PointClass base(Targetname, Master, Targetx) iconsprite("sprites/CS/GameTeamSet.spr") = game_team_set : "Sets team of team_master"
+@PointClass base(Targetname, Master, Targetx) iconsprite("sprites/CS/GameTeamSet.spr") = game_team_set : "Sets team of team_master (TF: no team play; no effect)"
 [
 	spawnflags(flags) =
 	[
