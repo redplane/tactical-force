@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -15,8 +15,10 @@ rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). D
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl, w_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
+rem   TF_AUG_ADDON_DIR  the AUG A2 download folder (holds v_aug.mdl, p_aug.mdl, w_aug.mdl). Default: %USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
+rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons subfolder holds the AUG sounds). Default: the same folder as TF_FIREMODE_SOUND_DIR
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 82 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13) and the FAMAS files (14) are each all-or-nothing.
+rem Exit codes: 0 all 96 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) and the AUG A2 files (14) are each all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -33,7 +35,9 @@ if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
+if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
+if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
 
 set COPIED=0
 set MISMATCH=0
@@ -205,7 +209,48 @@ goto famas_done
 echo FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
 :famas_done
 
-echo import-dev-assets: %COPIED% of 82 files copied to %DST%
+rem ---- AUG A2 (P12r). The model download is a third-party Steyr AUG A2 set (no credits file); the sounds are from Counter Strike RED, the reticle from the high resolution scopes pack.
+rem ALL-OR-NOTHING like the M3 and the FAMAS: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
+rem The five reload sounds are played by the v_ model itself from its baked path (weapons\aug_*.wav and the MAC-10 named weapons\mac10_boltpull.wav), kept under their original names.
+rem The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block and are not copied again (no two rows share a destination).
+set G=%TF_AUG_ADDON_DIR%
+set R=%TF_AUG_SOUND_DIR%\weapons
+set M3OK=1
+call :check "%G%\v_aug.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
+call :check "%G%\p_aug.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
+call :check "%G%\w_aug.mdl" e1c90bad758e1aa240098c29e115ed4f780360cc0f6d83627d232437974c51da
+call :check "%R%\default\aug-1.wav" 62e06dd320e74972c771ef9c9b3f04bc4ba51c479ff4a5eb3d55c93e9b01736e
+call :check "%R%\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
+call :check "%R%\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
+call :check "%R%\aug_clipin.wav" 8b4a0b430750c8c2311fcd7414df19eede5933024c4a55e58f61bc98d8bdbe1b
+call :check "%R%\aug_clipout.wav" 2e15b172279c3b654f97bc4d5c5598486f7e8fa2659e103b17b86ea00b6a8218
+call :check "%R%\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
+call :check "%R%\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sound\weapons\zoom.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :check "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
+if not "!M3OK!"=="1" goto aug_skipped
+call :row "%G%\v_aug.mdl" "models\weapons\aug-a2\v_aug-a2.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
+call :row "%G%\p_aug.mdl" "models\weapons\aug-a2\p_aug-a2.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
+call :row "%G%\w_aug.mdl" "models\weapons\aug-a2\w_aug-a2.mdl" e1c90bad758e1aa240098c29e115ed4f780360cc0f6d83627d232437974c51da
+call :row "%R%\default\aug-1.wav" "sound\weapons\aug-a2\aug-a2.wav" 62e06dd320e74972c771ef9c9b3f04bc4ba51c479ff4a5eb3d55c93e9b01736e
+call :row "%R%\aug_boltpull.wav" "sound\weapons\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
+call :row "%R%\aug_boltslap.wav" "sound\weapons\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
+call :row "%R%\aug_clipin.wav" "sound\weapons\aug_clipin.wav" 8b4a0b430750c8c2311fcd7414df19eede5933024c4a55e58f61bc98d8bdbe1b
+call :row "%R%\aug_clipout.wav" "sound\weapons\aug_clipout.wav" 2e15b172279c3b654f97bc4d5c5598486f7e8fa2659e103b17b86ea00b6a8218
+call :row "%R%\mac10_boltpull.wav" "sound\weapons\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
+call :row "%R%\dryfire_rifle.wav" "sound\weapons\aug-a2\dryfire_aug-a2.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\aug-a2\zoom_aug-a2.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\aug-a2\select_aug-a2.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\aug-a2\select-active_aug-a2.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :row "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" "sprites\weapons\aug-a2\scope_aug-a2.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
+goto aug_done
+:aug_skipped
+echo AUG A2 skipped: a source is missing or differs; no AUG A2 file installed
+:aug_done
+
+echo import-dev-assets: %COPIED% of 96 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

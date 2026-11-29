@@ -1,0 +1,14 @@
+P12r evidence (fork tf-base-42). Dev build (TF_DEV_TESTS) for self-tests and runs; release build for E12.
+
+E1 self-tests: weapons 394, accuracy 208, scope 103, crosshair 181, minimap 48, hud 138, trigger 267; 0 failed (E1-selftests.txt). Clean x64 dev and release builds.
+Existing-test changes: the five approved in design 8.1, plus ONE beyond 8.1, approved by the coordinator under the human's standing instruction: tf_trigger_selftest TestArmouryMode (the expected Full-Auto row set now includes the AUG A2: `WEAPON_FAMASG2 || WEAPON_AUGA2`), because a display pick-up prefers Full-Auto when supported (P12p) and the AUG supports it.
+E2 import: 95 of 96 files (the only skip is the expected hash mismatch of the human-modified fy_dust_c11.bsp; never overwritten). No `truncated` line for the AUG sounds in the developer-2 console. NOT verified: renaming a source to see the AUG block skipped (the same :check code path as the FAMAS block).
+E3 fy_dust_c11 (E3-E9-sp.txt): `TF armoury: kept 16 of 64` and four `TFARMOURY kept item=7 (AUG)`; a display take: `TFTRIGGER armoury-default w=aug-a2 mode=full-auto`, `TFCARRY new weapon_auga2 clip=30 reserve=0->90`, `result=take-weapon`; HUD 30 / 90 seen in the screenshots. (A test display from tf_dev_armoury 7 was used for the walk-over.)
+E4/E6 (E4-E6-sp.txt): T switches Full-Auto <-> Semi (client and server lines); zoom `TFSCOPE zoom=1 fov=55`, overlay with the AUG reticle (`TFSCOPE baked w=aug-a2`), blur `steady=0` while moving, view model hidden, reload `zoom=0 (reload)`, holster `zoom=0 (holster)`, the five baked reload sounds play. Screenshots looked at (zoomed still with the AUG reticle; unzoomed with the dynamic crosshair); not committed (over 150 KB).
+E5: Full-Auto about 0.08 s apart unzoomed, 0.14 s zoomed (listen-server log TFANIM times); Semi one round per click. The zoom stays through zoomed full-auto fire.
+E7: a shell leaves to the right (TFSHELL eject, seen at the screen edge); the shell offsets are the FAMAS's and were NOT tuned by eye against attachment 1: not verified.
+E8: tf_spread_log: first shot 0.0040 in Full-Auto, Semi and zoomed Semi (zoom and mode change nothing).
+E9: the dynamic crosshair is shown unzoomed and hidden zoomed (screenshots); the spread grows per shot (0.0040 -> 0.0200 over 7 held shots).
+E10 listen server (+maxplayers 4), client B cl_lw 1 (E10-E11-listen-cllw1.txt): modes, zoom, Full-Auto, Semi, reload, kill: client and server `TFTRIGGER`/`TFSCOPE` agree; TFANIMSYNC only at join/deploy/end, none on a shot or zoom. NOT verified: a death drop picked up by the host (P12p rule is covered by the armoury-default and self-tests), TFKICK pairs (kick logging is only on the AWP).
+E11 cl_lw 0 (E10-E11-listen-cllw0.txt): server lines only; B's overlay follows (`TFSCOPE baked`/`overlay`).
+E12 release smoke-map fy_dust_c11 60 --no-world-lights: logcheck OK, no Host_Error.
