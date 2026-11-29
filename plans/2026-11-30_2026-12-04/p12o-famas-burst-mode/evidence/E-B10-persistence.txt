@@ -1,0 +1,22 @@
+TFHUD firemode semi mode=1 bullets=1
+TFGIVE player=1 code=famas-g2 slot=0 action=Give
+TFHUD firemode full-auto mode=2 bullets=2
+BB set Burst 
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFHUD firemode burst mode=4 bullets=3
+BB switch to USP and back 
+TFHUD firemode semi mode=1 bullets=1
+TFHUD firemode burst mode=4 bullets=3
+BB save 
+BB change to Semi 
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=client
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+TFHUD firemode semi mode=1 bullets=1
+BB load 
+TFHUD firemode burst mode=4 bullets=3
+BB after load 
+BB give again (new entity starts Full-Auto) 
+TFGIVE player=1 code=famas-g2 slot=0 action=DropThenGive
+TFHUD firemode full-auto mode=2 bullets=2
+BB end 

@@ -1,0 +1,27 @@
+TFARMOURY kept item=20 (FAMAS) count=1 (ignored, quantity 1) at (-96 0 16)
+TFARMOURY kept item=20 (FAMAS) count=1 (ignored, quantity 1) at (-16 0 16)
+TFARMOURY kept item=20 (FAMAS) count=1 (ignored, quantity 1) at (64 0 16)
+TFARMOURY kept item=10 (AWP) count=1 (ignored, quantity 1) at (144 0 16)
+TFARMOURY kept item=11 (M3) count=1 (ignored, quantity 1) at (224 0 16)
+TFARMOURY kept item=25 (USP) count=1 (ignored, quantity 1) at (304 0 16)
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFHUD firemode semi mode=1 bullets=1
+BB walk over the six armoury items 
+TFCARRY new weapon_famasg2 clip=30 reserve=0->90 carry=90 cap=180
+TFPICKUP weapon_famasg2 added, still holding weapon_hkusp (no auto-switch)
+TFARMOURY take item=20 weapon=weapon_famasg2 player=Player result=take-weapon left=0
+TFCARRY duplicate weapon_famasg2 clip=30 reserve=90->180 carry=90 cap=180
+TFARMOURY take item=20 weapon=weapon_famasg2 player=Player result=take-ammo left=0
+TFARMOURY refused item=20 weapon=weapon_famasg2 player=Player reason=refuse-at-cap count=1
+TFARMOURY refused item=10 weapon=weapon_awp player=Player reason=refuse-slot-full count=1
+TFARMOURY refused item=11 weapon=weapon_m3 player=Player reason=refuse-slot-full count=1
+TFARMOURY refused item=25 weapon=weapon_hkusp player=Player reason=refuse-at-cap count=1
+BB switch to the FAMAS and look 
+TFHUD firemode full-auto mode=2 bullets=2
+BB after: mode (Full-Auto) , switch to Burst and drop , pick up 
+TFHUD firemode burst mode=4 bullets=3
+BB drop 
+TFDROP weapon_famasg2 clip=30 reserve-kept=180 (single-player: stays)
+TFDROP box taken: weapon_famasg2 by Player
+BB walk onto the box 
+BB end 
