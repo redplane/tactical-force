@@ -23,7 +23,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
 - **Never commit** Valve/Counter-Strike game content (maps, WADs, models) or large screenshots.
 - **Weapon assets:** models in `models/weapons/<code>/{v,p,w}_<code>.mdl` (related files such as
   `T.mdl` keep the stem); main fire sound `sound/weapons/<code>/<code>.wav`, other sounds
-  `<role>_<code>.wav`; HUD sprites `sprites/weapons/<code>/<role>_<code>.spr`; ammo types the same
+  `<role>_<code>.wav` (a sound shared by every weapon: `sound/weapons/<role>.wav`); HUD sprites `sprites/weapons/<code>/<role>_<code>.spr`; ammo types the same
   under `ammo/<ammo>/`. In `v_`/`p_` models, attachment 0 is the muzzle and attachment 1 the shell
   ejection. Third-party assets reach a dev install only via
   `scripts\import-dev-assets.bat` and are never committed.
