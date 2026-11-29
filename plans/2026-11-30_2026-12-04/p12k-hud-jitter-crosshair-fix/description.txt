@@ -1,0 +1,32 @@
+P12k - HUD jitter and crosshair fix, 10 % panels, bold digits, 0..1000 values
+Written by the main session (not the product-owner) because this is an urgent bug fix; every gate was approved in advance
+by the human on 2026-11-29 ("just do, I only care about the final result"), relayed by the main session.
+
+Depends on: P12j (tf-base-33, hl PR #44). Delivered as fork tag tf-base-34.
+
+Human report (2026-11-29, after playing tf-base-33):
+  1. "The text in the ammo and armour panels is not smooth, it still jitters."
+  2. "Where is my dynamic crosshair?" (the P10a dynamic crosshair no longer shows)
+The human's desktop is 1920x1200 (P12j measured 720, 1080, 1440, 3440x1440 and 4K only).
+
+Acceptance (main session):
+  - The crosshair shows and behaves as in P10a: dynamic spread, all four weapons, AWP scope behaviour unchanged.
+  - Panel glyphs (digits, slash, vest, cross, ammo icons) are visibly smooth and stable at 1920x1200, 1080, 720, 1440.
+  - Regression guards: a check for whatever broke the crosshair; the no-jitter guard extended to the new sizes.
+  - Existing suites pass; an existing check may change only when directly wrong because of this work (listed in the plan).
+  - SP and listen-server smoke runs with no Host_Error.
+
+HUMAN REQUIREMENTS added during the task (2026-11-29, relayed by the main session; they override P12j A3/A4):
+  R1. "The (armour, HP) panel and the (ammo) panel must each occupy 10 % of the screen width and 10 % of the screen height.
+      I don't want the information to be small on a wide screen. Make sure text and icons are displayed smoothly."
+      Boxes exactly round(0.10 W) x round(0.10 H) (1920x1080 192x108, 1920x1200 192x120, 2560x1440 256x144,
+      3440x1440 344x144, 3840x2160 384x216, 1280x720 128x72), corner margins kept. Smoothness is a hard requirement.
+  R2. Correction: "Too ugly. The ammo panel doesn't need to be as big as the HP/armour panel, since that one combines 2 rows.
+      Make the ammo size equal to the HP or armour row, and HP = ammo size."
+      The health box keeps 10 % x 10 % with two equal rows. The ammo box is ONE row: exactly the height of one HP row, width
+      round(0.10 W); the HP/AC digits, the ammo digits and the icons have the same pixel size at every resolution; bottoms aligned.
+  R3. "Make the text wider, it's too thin. Also make sure HP, armour and backpack ammo can show up to 1000, and the weapon clip
+      can reach 999. Make sure they display properly."
+      Bolder code-drawn digits (stroke 0.17 of the digit height, width 0.60); HP, AC and reserve show 0..1000 (4 digits), the
+      clip 0..999; values above the limit clamp to it; fields have a fixed width and alignment; the worst case HP 1000 /
+      AC 1000 / ammo 999 / 1000 fits the boxes at every listed resolution, with both panels shrinking together if needed.
