@@ -42,6 +42,11 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   never keeps its accuracy under sustained fire. The drop is applied once per shot: every round a
   burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot and 4 % per Burst-mode round, 12 % for a burst of 3, and the rounds of a burst spread wider; a per-mode drop is the `burstDrop` field of the weapon's sustained row), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
   `game/primext/TACTICAL_FORCE.md`.
+- **New Primary-slot weapon -> add a back-weapon placement row:** a weapon in the Primary slot (HUD slot
+  1) is drawn on the player's back while it is not in hand (P13e). Every new Primary-slot weapon adds a
+  row to `tf_back_weapon` (`game/primext/game_shared/weapons/tf_back_weapon.cpp`: weapon id, origin and
+  angles in the anchor bone's frame, tuned in game on `terror.mdl` from a screenshot of the weapon on a
+  player's back); `TestBackWeapon` fails without it. List the row in the plan and the PR.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.
