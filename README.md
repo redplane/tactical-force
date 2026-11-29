@@ -116,6 +116,10 @@ Its model and sounds come from a third-party download (`TF_M3_ADDON_DIR`, defaul
 
 **Console command `give` (P11j).** With `sv_cheats 1` (read live, any player in multiplayer), `give hk-usp` or `give colt-python` (code or classname, any letter case) drops the weapon you hold in that slot the way G does (its rounds and reserve go in the box), then gives the new weapon and selects it. Without cheats it prints `give: requires sv_cheats 1`; dead players, spectators and intermission are refused with `give: not now`; `give` alone lists the codes. Every other `give` argument works as before; removed Half-Life items stay unobtainable. Details: `gameprimextTACTICAL_FORCE.md`.
 
+## Counter-Strike weapon displays (`armoury_entity`, P12e)
+
+On Counter-Strike maps the weapon displays (`armoury_entity`) give Tactical Force weapons when you walk over them: item 10 gives the AWP, 11 the M3, 25 the HK USP and 29 (the Desert Eagle) the Colt Python, each as a new weapon (full magazine plus its spare magazines). A different weapon already in that slot refuses the pick-up and the display stays; the same weapon gives ammo only. The map's `count` key says how many pick-ups a display holds. Displays with any other item are removed when the map loads, with one console line (on `fy_dust_c11`: 8 of 64 remain, the 4 AWP and 4 M3 ones). An empty display comes back only when the map restarts in multiplayer, never in single-player. Details: `game\primext\TACTICAL_FORCE.md`.
+
 ## HK USP and the .45 ACP ammo (P11c)
 
 The player spawns with the HK USP (Secondary slot, key 2): 12 rounds loaded and 60 in reserve, in single-player and
