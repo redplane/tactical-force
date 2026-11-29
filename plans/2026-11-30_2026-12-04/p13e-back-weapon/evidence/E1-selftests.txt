@@ -1,0 +1,33 @@
+P13e self-tests (dev build, tf/p13e-back-weapon code)
+tf_weapons_selftest: 522 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 56 passed, 0 failed, 0 skipped
+
+P13e cases passed:
+PASS back weapon: a carried primary with the pistol in hand -> its id
+PASS back weapon: a carried primary with no active item -> its id
+PASS back weapon: the primary is the active item -> 0 (it is in the hand)
+PASS back weapon: no primary carried -> 0
+PASS back weapon: dead -> 0
+PASS back weapon: observing or spectating -> 0
+PASS back weapon: EF_NODRAW -> 0
+PASS back weapon: an id above 31 (5 bits in delta.lst) is refused -> 0
+PASS back weapon: a negative id is refused -> 0
+PASS back weapon: id 31 (the highest) is shown
+PASS back weapon: every primary shows with the pistol in hand and is hidden when selected
+PASS back weapon: PlacementFor( unknown ) returns the default row (weaponId 0)
+PASS back weapon: PlacementFor( AWP ) is the AWP row; HasOwnPlacement is false for the default and an unknown id
+PASS back weapon: every non-pistol registry weapon has its own placement row (a new Primary-slot weapon adds one)
+PASS back weapon: every placement value is finite and in range, and no weapon has two rows
+PASS back weapon: the render tag never collides with a weapon id and round-trips the id
+PASS back weapon: the anchor bone chain is Bomb, Bip01 Spine2, Bip01 Spine
+PASS terror.mdl (P13e): the anchor bone is Bomb
+PASS terror.mdl (P13e): Bomb hangs on Bip01 Spine2
+PASS terror.mdl (P13e): sanity, the model has sequences
+PASS FindAnchorBone( NULL ) -> -1 and no name
+PASS FindAnchorBone( a header with no bones ) -> -1
