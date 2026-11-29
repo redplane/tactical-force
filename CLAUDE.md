@@ -27,6 +27,10 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   under `ammo/<ammo>/`. In `v_`/`p_` models, attachment 0 is the muzzle and attachment 1 the shell
   ejection. Third-party assets reach a dev install only via
   `scripts\import-dev-assets.bat` and are never committed.
+- **New weapon → update the FGD:** every task that adds a weapon must also update the level-editor
+  definitions in `content/tactical-force/tactical-force-cs.fgd`: the `armoury_entity` item list
+  (the weapon's CS item index, labelled `weapon_<class> (CS <name>) [TF]`) and the header comment
+  that lists the kept items. Keep the file's CRLF line endings.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.

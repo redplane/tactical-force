@@ -26,6 +26,11 @@ binding. If something you need is not covered here, **stop and report it**.
 - **Game-code changes** go into the fork: branch `tf/<slug>` from the latest `tf-base-N` tag, PR into
   the fork's `master`, merge, tag `tf-base-N+1`, then a PR in `hl` bumps the `game/primext` gitlink.
   Backported upstream fixes carry a `Backport-of: <repo>@<sha>` trailer.
+- **New weapon → update the FGD (always, every time):** a task that adds a weapon must also update
+  `content/tactical-force/tactical-force-cs.fgd`: add the weapon to the `armoury_entity` item list
+  at its CS item index as `weapon_<class> (CS <name>) [TF]`, and update the header comment listing
+  the kept items. Keep CRLF line endings (git-bash `sed -i` strips them; check with `file`). List
+  the FGD change in `implementation-plan.md` and the PR.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md`, the architect's design, and the existing code.
