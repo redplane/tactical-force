@@ -1,0 +1,19 @@
+# E3 m3: shot, R one frame later (cfg: .tools/p12i/gen_sp.sh), host_framerate 0.01
+TFANIMSYNC from=0 to=6 side=client
+E3_m3_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.390 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=m3 left=1.045 t=7.400 side=client
+TFRELOADQ queued w=m3 left=1.046 t=7.410 side=server p=1
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=client
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=8.450 side=client
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=server p=1
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=8.460 side=server p=1
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=server p=1
+E3_m3_END 

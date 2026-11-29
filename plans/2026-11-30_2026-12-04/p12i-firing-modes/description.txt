@@ -1,0 +1,277 @@
+P12i — Firing modes (Semi / Full-Auto) and no reload during the shoot animation, queued (requested by the human on
+2026-11-29, revised the same day)
+
+Feature F12.9 (touches F11.3 HK USP, F11.9 Colt Python, F11.15 AWP, F12.4 M3, F12.7 AWP recoil). Goal: the P12 section
+of goal.md. Approved in advance by the human on 2026-11-29 ("just do, I only care about the final result"), relayed by
+the main session; the human's revision of the same day (below) was also approved in advance. No questions were
+asked; every ambiguity below was settled by the product-owner and is marked ASSUMPTION (recommended option first,
+rejected options named).
+
+Depends on: P12g (AWP recoil and accuracy; in development in game/primext, expected tf-base-30) and P12h (ammo panel
+icon; designed, expected tf-base-31). There is no behavioural dependency on P12h, but there is a code dependency on
+P12g: both change the AWP's firing, zoom-resume and reload handling, so this task is built on top of P12g as
+delivered and P12g's self-tests must still pass. The fork branch is cut from whatever tf-base tag is latest when the
+work starts (expected tf-base-31, giving tf-base-32). Game-code change (fork release) and the hl gitlink bump, in that
+order. Blocks: nothing.
+
+Requirement (human's words, lightly cleaned up):
+  First request: "In CBasePlayerWeapon there must be a property for the current firing mode, which can be Semi,
+  Full-Auto or Bolt action. There must be a property for the available firing modes. The current firing mode must be
+  in the supported list (using bitwise operators). The AWP must be bolt action. For a bolt-action sniper, the player
+  cannot shoot and then reload immediately: he has to wait for the shoot animation to finish, then press reload."
+  Revision (same day, overrides the first request where they differ):
+    1. Drop Bolt as a firing mode. The modes are Semi and FullAuto only (bit flags, an available mask plus a current
+       mode, the current one must be in the mask). The AWP is Semi. The "wait for the shoot animation" rule is not
+       tied to bolt action.
+    2. No reload during the shoot animation, for EVERY weapon. A reload can only start when the weapon is fully idle,
+       meaning its shoot animation has finished.
+    3. The reload is QUEUED, not dropped. If the player presses Reload during the shoot animation, the reload starts
+       as soon as the animation finishes. The queued reload is cancelled if the player changes weapon at any point
+       before then, even switching away and back to the same weapon.
+    4. Semi means a fresh click for every shot. Holding Fire must not repeat.
+
+Today (as delivered up to P12f, checked in game/primext and the earlier designs on 2026-11-29, for reference only):
+  - There is no firing-mode concept. Each weapon only answers "am I semi-automatic?" (yes or no); all four TF weapons
+    answer yes.
+  - HK USP, Colt Python and AWP: a shot latches the trigger, so holding Fire gives exactly one shot and a fresh press
+    is needed for the next one (already "Semi" in the human's sense).
+  - M3: a normal shot does NOT latch the trigger, so holding Fire repeats a shot every 0.875 s (CS behaviour, P12d
+    design note R4). Only a dry click and the end of a reload require a fresh press.
+  - Reload: R starts a reload as soon as the weapon allows one, which for the HK USP, Colt Python and AWP is at once
+    after a shot, cutting the shoot animation short. The M3 already ignores R during its 0.875 s pump. When a weapon is
+    empty and no button is held, the automatic reload starts once the next shot would be allowed (the cycle time), not
+    when the shoot animation ends.
+  - Cycle time (earliest next shot) versus the shoot animation length of each TF view model, as measured in the
+    earlier designs (P11c, P11i, P11o, P12d architecture-design.md):
+        Weapon        cycle time   shoot animations (length)
+        HK USP        0.15 s       shoot1-3 about 0.40 s; shoot_empty (last round) to be measured
+        Colt Python   0.75 s       shoot1-2 0.74 s; shoot_empty (last round) 0.65 s
+        AWP           1.45 s       awm_fire1-3 1.91 s (bolt back at frame 26, forward at frame 34)
+        M3            0.875 s      shoot1-2 1.08 s
+    So for every weapon except the Colt the shoot animation is longer than the cycle: a next shot is possible
+    before the animation ends, and starting it cuts the animation and plays a new one.
+  - The name "FireMode" is already used in the accuracy code for "primary or secondary attack". The new firing mode
+    is a different concept; the two must not be confused (a naming note for the architect, not a design decision).
+  - The human says "CBasePlayerWeapon"; in this code base the shared weapon logic lives in the weapon context that
+    each CBasePlayerWeapon owns. Where the properties live is the architect's choice, as long as every weapon has them.
+
+User stories:
+  - As a player, I cannot cut a weapon's shoot animation short with a reload; if I press R too early the reload starts
+    by itself the moment the animation ends, so that shooting and reloading look and feel right and I never have to
+    re-press R.
+  - As a player, every semi-automatic weapon (all four today, including the M3) fires once per click, so that
+    holding Fire never wastes ammo.
+  - As a mod developer, every weapon states which firing modes it supports and which one it is in, and the game
+    refuses any mode the weapon does not support, so that new weapons (a Full-Auto rifle, and later a mode-switch
+    key) build on one rule instead of per-weapon special cases.
+
+Terms:
+  - Firing mode: how the trigger works. Exactly two exist:
+      Semi       one shot per click: a shot needs a fresh press of Fire; holding Fire does not fire again; at most
+                 one shot per cycle time.
+      Full-Auto  holding Fire keeps firing, one shot per cycle time, until the button is released or the magazine is
+                 empty.
+  - Supported modes: the set of firing modes a weapon type allows, stated once per weapon type, as a combination of
+    flags (the human's "bitwise operators"). It is never empty.
+  - Current mode: the firing mode a weapon is in right now. It is exactly one mode and always one of the supported
+    modes (the invariant).
+  - Shoot animation: the view-model animation played for a shot (including a last-round "shoot_empty" animation). It
+    "has finished" when it has played to its last frame; it is cut (and so never finishes) when a new shot, a weapon
+    change, a death or a drop replaces it.
+  - Fully idle (the human's word): no shoot animation is still playing for the weapon (rule 2). Only the shoot
+    animation counts; see A9 for the other animations.
+  - Queued reload: a reload request made while the shoot animation is playing, waiting to start when it finishes.
+
+Assumptions (product-owner, pre-approved by the human's standing instruction; the architect chooses how, not what):
+  A1. Representation (recommended): the two modes are distinct single-bit flags (Semi and Full-Auto; for example 1
+      and 2). The supported modes are a mask of those flags, fixed per weapon type (alongside the weapon's other fixed
+      properties, like the chamber and shell flags, or in the weapon registry; the architect chooses), and the
+      current mode is a value held by each weapon instance. The invariant "the current mode is exactly one flag and
+      (current AND supported) is not zero" holds at all times. Values for further modes are left free for later
+      tasks. Rejected: one property only (the mode) without a supported mask (does not meet "a property for the
+      available firing modes"); a mode stored per weapon type (two weapons of a type could not be in different modes
+      once a switch key exists). Bolt is not a mode (human's revision, rule 1).
+  A2. Invalid set (recommended): any attempt to set a mode the weapon does not support (not in the mask, zero, or both
+      flags at once) is refused: the current mode stays as it was, and with developer 2 a one-line warning names the
+      weapon and the refused value. If a weapon's state ever arrives with an invalid current mode (for example a
+      corrupt save or network value), it falls back to the weapon's default mode (A3). No crash, no assert in a
+      release build. A weapon type whose supported mask is empty, or whose default mode is not in its mask, is a
+      programming error caught by the self-test (criterion 1), not at run time. Rejected: an assert (would crash a
+      player's game on a bad save); falling back to the lowest supported flag instead of the default (equivalent
+      today, but the default is the weapon designer's stated intent); silently accepting the value.
+  A3. Default mode: each weapon type names one default mode, which must be in its supported mask. A newly obtained
+      weapon (spawn loadout, give, pick-up of a map weapon, armoury_entity, impulse) starts in its default mode.
+  A4. Per-weapon modes (human's revision for the AWP; product-owner for the rest):
+        HK USP       supported: Semi        default: Semi
+        Colt Python  supported: Semi        default: Semi
+        AWP          supported: Semi        default: Semi
+        M3           supported: Semi        default: Semi   (a pump shotgun: one shot per click)
+      No TF weapon is Full-Auto yet.
+  A5. Semi means a fresh click for every shot, for every weapon (rule 4). For the HK USP, Colt Python and AWP that is
+      today's behaviour (no change). For the M3 it IS A BEHAVIOUR CHANGE: today holding Fire repeats a shot every
+      0.875 s; after this task holding Fire gives one shot and the player must release and press again (still at most
+      one shot per 0.875 s). No other weapon changes. The human named this change (rule 4), so it is pre-approved; it
+      is still listed under the changes at the end of this file.
+  A6. When the shoot animation ends (recommended): at the length of the shoot animation that was actually played for
+      the last shot, as listed under "Today" (the developer re-measures each one on the dev install, including the
+      HK USP's shoot_empty, and records the values in the evidence). The block therefore lasts about 0.40 s (HK USP),
+      0.74 s / 0.65 s for the last round (Colt Python), 1.91 s (AWP) and 1.08 s (M3) after the last shot. Client and
+      server use the same lengths, so they agree on the moment. Rejected: the cycle time (the human tied the rule to
+      the animation, and for the AWP the bolt is still moving after 1.45 s); "whichever is longer of the two" (the
+      animation is the longer one for every weapon except the Colt, where they differ by 0.01 s).
+  A7. Reload requested during the shoot animation (rule 3): it is queued, not dropped. It starts by itself at the
+      moment the animation ends, exactly as if R had been pressed then (same reload rules: a full magazine or no
+      reserve still does nothing, the AWP still drops its zoom first). Pressing R several times during the animation
+      queues one reload, not several. Holding R past the end gives the same single reload. No sound, animation or
+      message when the request is queued.
+  A8. What cancels a queued reload (rule 3 and recommended additions): any weapon change before the reload has
+      started, even switching away and back to the same weapon (the human's words); also a drop (G) of that weapon,
+      death, and the weapon being taken away (give replacing it in its slot, F11.10). Recommended: a NEW SHOT while a
+      reload is queued does NOT cancel it; the new shot plays a new shoot animation and the queued reload starts when
+      that animation ends. (Rejected: firing cancels the queue. The human said only a weapon change cancels; with Semi
+      each such shot is a deliberate click.) Zooming in or out does not cancel it.
+  A9. Only the shoot animation blocks (recommended): the draw animation after a weapon change, the idle animations
+      and the M3's after_reload keep today's rules for when a reload may start. A dry click (empty magazine, no shot)
+      plays no shoot animation and blocks nothing, so R right after a dry click reloads at once. After a weapon change
+      the previous shoot animation is gone, so there is no carry-over block on the redeployed weapon (and no queued
+      reload, A8). Rejected: also blocking during the draw animation (the human tied "fully idle" to the shoot
+      animation; it would also change the deploy behaviour of every weapon).
+  A10. Automatic reload of an empty weapon (recommended): it follows the same rule. When the last round is fired and
+      no button is held, the automatic reload starts when the last-round shoot animation ends (today it starts at
+      the cycle time). This changes the moment for the HK USP, the AWP (1.45 s to 1.91 s) and the M3 (0.875 s to
+      1.08 s) and is listed under the changes at the end of this file. A held Fire still prevents the automatic
+      reload as today (one dry click per click instead).
+  A11. Interaction with the M3's reload flow (P12d): rule 2 only decides when a reload may START. Once started, P12d's
+      shell-by-shell flow is unchanged: start_reload, inserts, Fire during an insert lets that insert finish then plays
+      after_reload, Fire during start_reload goes to after_reload, clicks during after_reload are ignored, a fresh
+      click is needed after it. What changes: R during the M3's shoot animation (the 1.08 s after a shot) is now queued
+      instead of ignored, so the reload starts at 1.08 s by itself; after the 0.875 s pump the player may fire again
+      before 1.08 s, which plays a new shoot animation and pushes the queued reload to the end of that one (A8). With
+      Semi, a held Fire at 1.08 s does not fire, so the queued reload starts; and because P12d counts a held Fire as
+      an interrupt, that reload goes straight from start_reload to after_reload with no shell added (P12d criterion 7)
+      unless the player releases Fire. That is P12d's existing rule applied to a queued start, not a new rule; it is
+      called out so the developer tests it (edge case below).
+  A12. Interaction with P12g and P11o (AWP): no contradiction. The next shot is still possible 1.45 s after a shot
+      (only the reload is newly blocked, until 1.91 s); P12g's settle (held at 0 for 1.45 s, then 1.0 s to settled)
+      and kick (gone by 1.40 s) are unchanged; a scoped shot still drops the zoom at the shot. One rule is added at the
+      join (recommended): while a reload is queued, the zoom does NOT come back at the end of the 1.45 s bolt, because
+      the reload would drop it again 0.46 s later (a zoom flash); if the queued reload is cancelled (weapon change) or
+      does nothing (A7), today's rules apply. Rejected: letting the zoom come back and drop again. Consequence for
+      P12g: a reload can no longer start during the kick (it ends at 1.40 s, the block at 1.91 s), so P12g's edge case
+      "a reload during the kick recovery leaves no stuck view offset" can no longer be reached; it stays valid for
+      drop and death. P12g's numbers and self-tests must pass unchanged.
+  A13. Interaction with P12h (ammo panel icon): none. The HUD is unchanged by this task (no mode indicator, A14);
+      P12h's ammo panel and self-tests must pass unchanged.
+  A14. Mode switching: out of scope. No weapon supports more than one mode today, so there is no player key, no
+      console command and no HUD mode indicator. The structure (A1, A2) must let a later task add a switch key without
+      changing the representation; a self-test proves the refusal rule with a test mask that supports both modes
+      (criterion 2).
+  A15. Persistence and networking: the current mode is part of the weapon's state. In single-player it survives save
+      and load; a dropped and picked-up weapon keeps its current mode; in multiplayer the shooter's client and the
+      server agree on it, on the end of the shoot animation and on the queued reload (client prediction with cl_lw 1
+      and cl_lw 0 makes the same decisions; no reload is shown on the client that the server does not start). With one
+      mode per weapon today, the mode part is verified by the current mode equalling the default after each of these
+      steps. A queued reload is not kept across a save and load (recommended: a load starts with nothing queued; the
+      player presses R again). Death and respawn give a new weapon in its default mode with nothing queued.
+  A16. Full-Auto has no weapon yet. Its behaviour (holding Fire repeats at the weapon's cycle time until release or
+      empty, then one dry click per click) is defined now and covered only by the self-test of the trigger decision;
+      no in-game test is possible until a Full-Auto weapon exists. The shoot-animation reload rule (A6 to A10) applies
+      to Full-Auto weapons as well.
+
+Acceptance criteria:
+  1. Self-test, per weapon (A3, A4): for each of the HK USP, Colt Python, AWP and M3, the supported modes are exactly
+     Semi and the default is Semi; for every TF weapon in the weapon registry, the supported mask is not empty,
+     contains only the known flags, and contains the default mode; a newly created weapon of each type is in its
+     default mode.
+  2. Self-test, invariant (A1, A2): with a mask of Semi only and with a test mask of Semi and Full-Auto, setting each of
+     the 4 combinations of the two flags (none, Semi, Full-Auto, both) is accepted only when it is exactly one flag
+     contained in the mask; every refused value leaves the current mode unchanged; after any sequence of sets the
+     current mode is always exactly one flag inside the mask. An invalid value arriving as state (save or network) is
+     replaced by the default mode.
+  3. Self-test, trigger decision (A5, A16): given the mode, whether Fire is held or freshly pressed, and whether the
+     cycle has ended: Semi fires only on a fresh press once the cycle has ended, never on a held Fire; Full-Auto fires
+     on every frame Fire is held once the cycle has ended; for both a release clears the latch. The existing
+     semi-auto latch checks still pass.
+  4. Self-test, reload gate (A6 to A10), for a weapon with a shoot animation of length L (checked with each of the four
+     weapons' L): a reload request at 0 s, at L/2 and one frame before L after a shot is queued, not started; the
+     queued reload starts at L (within one frame); a request at L or later starts at once; several requests queue one
+     reload; a second shot at time t < L (when the cycle allows) moves the start to t + L of that shot; a weapon change
+     at any time before the start cancels it, including switching away and back; drop and death cancel it; a request
+     right after a dry click starts at once; the automatic reload of an empty weapon starts at the end of the
+     last-round animation, not at the cycle time.
+  5. In game, each weapon (single-player, fy_dust_c11, full magazine and reserve): fire one shot and press R
+     immediately: no reload starts during the shoot animation, the animation plays to its last frame, then the reload
+     starts by itself with no second press; the magazine shows one round fewer until then. Press R three times during
+     the animation: one reload. Press R, then switch away and back before the animation ends: no reload starts. Log
+     lines with timestamps show the queue, the start and each cancel, and the measured animation lengths (A6).
+  6. AWP (A12): a scoped shot drops the zoom; with R pressed during the shoot animation the zoom does not come back at
+     1.45 s and the reload starts at the end of the 1.91 s animation; with no R pressed the zoom comes back at 1.45 s
+     as today; a second shot at 1.45 s or later is still possible; P12g's spread, settle and kick values are
+     unchanged (P12g's self-tests pass).
+  7. M3 (A5, A11): holding Fire gives exactly one shot; release and press again gives the next shot, never sooner than
+     0.875 s after the previous one; R during the shoot animation is queued and the reload starts at its end; every
+     P12d reload criterion (interrupt, start_reload to after_reload on Fire, clicks ignored during after_reload, fresh
+     click after it) still holds once the reload has started.
+  8. HK USP and Colt Python: one shot per click and the same cycle times as today; only the reload timing of criterion
+     5 changes.
+  9. Persistence and agreement (A15): in single-player, save and load with each weapon: still Semi; drop and pick up:
+     still Semi; a reload queued before the save is not running after the load. In a listen server with a second
+     client, with cl_lw 1 and cl_lw 0, the second client's weapons follow criteria 5 to 7 with no reload animation
+     started and then cancelled on the client (no prediction mismatch), and the client and server log lines agree.
+  10. All existing self-tests pass (weapons, accuracy including P12g's, crosshair, scope, HUD including P12h's,
+      minimap), except the changes listed at the end of this file.
+  11. Smoke runs on fy_dust_c11 with no Host_Error: single-player, and a listen server with a second client, covering
+      criteria 5 to 9. Evidence (log excerpts, the measured shoot-animation lengths, and a short description of what
+      was seen) kept in this folder's evidence/.
+
+Edge cases:
+  - R pressed in the very frame of the shot: queued (the animation has started).
+  - R pressed exactly at the end of the animation and one frame later: starts at once, the same on the client and the
+    server.
+  - The last round fired with R held: the reload starts when the last-round animation ends (queued by R).
+  - A full magazine or no reserve when the queued reload is due: nothing happens and the queue is cleared, as a normal
+    R press would do.
+  - M3: R pressed during the shoot animation and Fire held through its end: the queued reload starts, and P12d's
+    held-Fire interrupt takes it straight to after_reload with no shell (A11); releasing Fire before the end gives a
+    normal reload.
+  - AWP: R pressed during the shoot animation, then the player fires again at 1.45 s: the new shot plays a new
+    animation and the reload starts 1.91 s after that shot; the zoom stays down throughout (A12).
+  - Weapon change during the shoot animation with a reload queued: no reload on the old weapon, none on the new one,
+    and none on returning to the old one.
+  - Death, drop, give-replace or respawn with a reload queued: nothing pending; a new weapon starts in its default mode
+    with nothing queued.
+  - High and low frame rates (30 to 300 fps) and multiplayer lag: the queued reload starts at the same moment; a
+    predicted client never shows a reload that the server does not start.
+  - A weapon whose state carries an unknown or invalid mode: falls back to its default (A2), with a developer-2
+    warning, no crash.
+
+Out of scope:
+  - A key, console command or menu to switch firing modes; a HUD or crosshair indication of the mode; burst fire or
+    any mode other than Semi and Full-Auto; a bolt-action mode.
+  - A Full-Auto weapon (A16); changing any weapon's damage, accuracy, recoil, cycle time, magazine or speed.
+  - Blocking firing, weapon switching, zooming, dropping or picking up during the shoot animation; blocking the reload
+    during the draw animation (A9); changing the M3's reload flow once it has started (A11).
+  - Bot or NPC weapons.
+
+Existing tests and behaviour that change (RISK for the human; flagged in the hand-off):
+  - M3 hold-to-repeat (A5): P12d's design note R4 ("holding Fire repeats every 0.875 s, as in CS") and P12d evidence
+    E4 ("holding repeats") no longer hold; holding Fire now gives one shot. No self-test pins this today. Direct
+    consequence of the human's rule 4 (pre-approved).
+  - Reload right after a shot, every weapon: today it starts at once (HK USP, Colt Python, AWP) or is ignored during
+    the pump (M3); now it is queued until the shoot animation ends. Direct consequence of rules 2 and 3 (pre-approved).
+    P12d evidence "R during the pump cycle ignored" becomes "queued". No existing self-test is known to pin the old
+    timing; the developer checks the P11c, P11f, P11i, P11o and P12d reload checks and lists any that change.
+  - Automatic reload of an empty weapon (A10): starts at the end of the last-round animation instead of the cycle time
+    (AWP 1.45 s to 1.91 s, M3 0.875 s to 1.08 s, HK USP about 0.15 s to the measured shoot_empty length). This
+    follows from the product-owner's reading that rule 2 covers every reload; flagged for the human's attention.
+  - AWP zoom not resuming while a reload is queued (A12): a product-owner addition at the join with P11o and P12g;
+    flagged for the human's attention.
+  - The existing semi-auto latch self-test keeps its meaning; if the developer replaces the weapons' "semi-automatic
+    yes/no" answer by the firing mode, checks that name that answer may be reworded, not weakened.
+  - No other existing check is expected to change. Any other change stops the work and goes back to the human through
+    the product-owner.
+
+Change note (2026-11-29, product-owner): rewritten the same day it was created after the human's revision, relayed by
+the main session: Bolt dropped as a mode (the AWP is Semi), the reload block applies to every weapon and lasts for the
+shoot animation, and an early reload is queued (cancelled by any weapon change) instead of dropped. Semi as one shot
+per click is now the human's own rule. Assumptions renumbered A1 to A16.

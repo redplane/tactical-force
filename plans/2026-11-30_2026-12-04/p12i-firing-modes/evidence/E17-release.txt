@@ -1,0 +1,25 @@
+# E17 release build: tf_trigger_selftest and tf_dev_trigger do not exist; AWP shot + R, then a scoped shot
+E17_BEGIN 
+TFANIMSYNC from=0 to=5 side=client
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.390 side=client
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=7.400 side=client
+TFRELOADQ queued w=awp left=1.904 t=7.410 side=server p=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.310 side=client
+TFRELOAD start clip=9 reserve=30 target=10 load=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.320 side=server p=1
+TFRELOAD done clip=10 reserve=29
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=15.020 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSHOT fire clip=9 zoomed=1
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=15.030 side=server p=1
+TFSCOPE resume fov=40 side=client
+TFSCOPE resume fov=40 side=server
+E17_END 
+
+# scripts\smoke-map.bat fy_dust_c11 60 --no-world-lights
+logcheck: engine log OK (0 warnings)

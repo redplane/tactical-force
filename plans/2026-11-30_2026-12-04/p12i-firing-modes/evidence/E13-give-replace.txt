@@ -1,0 +1,16 @@
+# E13 give-replace with a queue (AWP then give m3)
+E13_BEGIN 
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.390 side=client
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=7.400 side=client
+TFRELOADQ queued w=awp left=1.904 t=7.410 side=server p=1
+TFRELOADQ cancel w=awp reason=holster t=7.600 side=server p=1
+TFANIMSYNC from=1 to=6 side=client
+E13_AFTER_GIVE 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=11.610 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=11.620 side=server p=1
+E13_END 
+TFTRIGGER state w=m3 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0

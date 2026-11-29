@@ -1,0 +1,58 @@
+# E6 AWP scoped (tf_spread_debug 1)
+## e6a
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+E6A_BEGIN 
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=8.030 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSHOT fire clip=9 zoomed=1
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=8.040 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=8.040 side=client
+TFRELOADQ queued w=awp left=1.904 t=8.050 side=server p=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.950 side=client
+TFRELOAD start clip=9 reserve=30 target=10 load=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.960 side=server p=1
+TFRELOAD done clip=10 reserve=29
+E6A_END 
+TFSPREAD client p=0 w=AWP mode=pri tier=stand acc=0.980 shots=0 age=10.000 spread=0.0050 dx=0.00395 dy=0.00214 speed=0.0 settle=1.000
+TFKICK client start pitch=-8.000 yaw=-0.156 seed=708
+## e6b
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+E6B_BEGIN 
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=8.030 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSHOT fire clip=9 zoomed=1
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=8.040 side=server p=1
+TFSCOPE resume fov=40 side=client
+TFSCOPE resume fov=40 side=server
+E6B_END 
+TFSPREAD client p=0 w=AWP mode=pri tier=stand acc=0.980 shots=0 age=10.000 spread=0.0050 dx=0.00395 dy=0.00214 speed=0.0 settle=1.000
+TFKICK client start pitch=-8.000 yaw=-0.156 seed=708
+## e6c
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+E6C_BEGIN 
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=8.000 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSHOT fire clip=9 zoomed=1
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=8.010 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=8.010 side=client
+TFRELOADQ queued w=awp left=1.904 t=8.020 side=server p=1
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=9.450 side=client
+TFRELOADQ moved w=awp left=1.914 t=9.450 side=client
+TFSHOT fire clip=8 zoomed=0
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=9.460 side=server p=1
+TFRELOADQ moved w=awp left=1.914 t=9.460 side=server p=1
+TFRELOADQ start w=awp late=0.001 clip=8 reserve=30 t=11.370 side=client
+TFRELOAD start clip=8 reserve=30 target=10 load=2
+TFRELOADQ start w=awp late=0.001 clip=8 reserve=30 t=11.380 side=server p=1
+TFRELOAD done clip=10 reserve=28
+E6C_END 
+TFSPREAD client p=0 w=AWP mode=pri tier=stand acc=0.980 shots=0 age=10.000 spread=0.0050 dx=0.00174 dy=0.00024 speed=0.0 settle=1.000
+TFKICK client start pitch=-8.000 yaw=1.406 seed=705
+TFSPREAD client p=0 w=AWP mode=sec tier=stand acc=0.600 shots=0 age=1.450 spread=0.1000 dx=-0.08757 dy=0.03715 speed=0.0 settle=0.000
+TFKICK client start pitch=-8.000 yaw=1.398 seed=850

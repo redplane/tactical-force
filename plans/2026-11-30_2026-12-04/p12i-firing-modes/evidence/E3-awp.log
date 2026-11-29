@@ -1,0 +1,13 @@
+# E3 awp: shot, R one frame later (cfg: .tools/p12i/gen_sp.sh), host_framerate 0.01
+TFANIMSYNC from=0 to=5 side=client
+E3_awp_BEGIN 
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.390 side=client
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=7.400 side=client
+TFRELOADQ queued w=awp left=1.904 t=7.410 side=server p=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.310 side=client
+TFRELOAD start clip=9 reserve=30 target=10 load=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.320 side=server p=1
+TFRELOAD done clip=10 reserve=29
+E3_awp_END 
