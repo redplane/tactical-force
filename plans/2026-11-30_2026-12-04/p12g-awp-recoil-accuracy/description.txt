@@ -1,0 +1,162 @@
+P12g — AWP recoil and accuracy: a big visible kick and stance-based accuracy ranges that punish spamming (requested by the human on 2026-11-29)
+
+Feature F12.7 (follow-up to F11.15, the AWP, task P11o). Goal: the P12 section of goal.md. Approved in advance by the
+human on 2026-11-29 ("just do, I only care about the final result"), relayed by the main session. No questions were
+asked; every ambiguity below was settled by the product-owner and is marked ASSUMPTION (recommendation first).
+
+Depends on: P11o (AWP; merged, fork PR #23, tf-base-23, hl PR #33) and P10a (accuracy model, merged). Related: P10b
+(dynamic crosshair; the AWP draws none, so it is not affected). No behavioural dependency on P12a to P12f. P12e
+(armoury_entity) is in development in game/primext and P12f (HUD corner panels) is designed and next in line, so the
+fork branch for this task is cut from whatever tf-base tag is latest when the work starts (expected tf-base-29 or
+later), not from tf-base-23. Game-code change (fork release) and the hl gitlink bump, in that order. Blocks: nothing.
+
+Requirement (human's words, lightly cleaned up):
+  "I don't see any recoil on the AWP (perhaps the recoil is small). The recoil and spread of a sniper rifle should be
+  big, to stop the user from spamming bullets. If the user crouches and zooms, the accuracy will be 95%–98%. If he is
+  standing and zooms, the accuracy will be 92%–98%. Moving will decrease the accuracy to 70%–85%."
+
+Today (P11o as delivered, for reference): the AWP's spread is a constant per stance with no per-shot term: scoped
+standing 0.001, crouched 0.0, moving up to 0.25 (0.15 at the scoped top speed 150 u/s), in the air 0.85; unscoped is
+scoped + 0.08. The kick is CS's 2 degrees up, which fades in about 0.2 s and coincides with the scoped shot's unzoom,
+so it is barely seen.
+
+User story:
+  - As a player, I feel every AWP shot as a big kick of the view, and I get a sniper's precision only when I zoom in,
+    hold still (best crouched) and let the rifle settle after each shot, so that rapid follow-up shots, shots on the
+    move and shots from the air are unreliable and spamming the AWP does not pay.
+
+Terms:
+  - Spread: the number the shot's direction error is scaled by, as in P10a (the value the spread readout shows).
+  - Accuracy: a percentage derived from the spread, defined in A1.
+  - Settle: how far the rifle has recovered since its last shot, from 0 (right after a shot) to 1 (fully settled).
+  - Stance at the shot: crouched, standing or moving, on the ground, or in the air, measured when the shot is fired
+    (ground speed in u/s).
+  - Kick: the upward (and slightly sideways) jolt of the shooter's view caused by a shot.
+
+Assumptions (product-owner, pre-approved by the human's standing instruction; the architect may refine how, not the
+numbers, unless a number proves impossible, which goes back to the human):
+  A1. Meaning of "accuracy N%" (recommended): accuracy = 1 - spread / 0.25, so spread = 0.25 x (1 - accuracy).
+      0.25 is the reference spread for 0 % (it is CS's own scoped AWP running spread, the worst on-ground value the AWP
+      has today). This mirrors P10a's existing pistol rule (spread = base x (1 - accuracy)) and the "acc" the spread
+      readout already prints, and every other value below follows from this one reference number. Rejected
+      alternative: "share of shots landing in a head-sized circle at a stated distance", which depends on the
+      distance chosen and compresses the range (98 % and 70 % differ by only 1.5x in spread). For orientation only
+      (not an acceptance criterion): a fully settled 98 % shot (spread 0.005) lands inside a head-sized circle (radius
+      4 units) about 98 % of the time out to about 780 units, and inside a torso-sized circle (radius 8 units) out to
+      about 1570 units.
+  A2. Resulting scoped spreads (zoomed, on the ground):
+        Stance (scoped)                    best (settled)        worst (right after a shot)
+        Crouched, still (<= 10 u/s)        98 %  -> 0.0050       95 %  -> 0.0125
+        Standing, still (<= 10 u/s)        98 %  -> 0.0050       92 %  -> 0.0200
+        Moving at 150 u/s or faster        85 %  -> 0.0375       70 %  -> 0.0750
+      150 u/s is the AWP's zoomed top speed (P11p), so a zoomed player running flat out gets exactly the 70-85 %
+      range.
+  A3. "Accuracy is a range" (recommended): the best value applies when the rifle is settled, the worst value right
+      after a shot. After a shot, settle stays at 0 until the 1.45 s bolt cycle ends (the earliest moment a next shot
+      is possible), then rises linearly to 1 over the next 1.0 s, so the rifle is fully settled 2.45 s after the
+      shot. Accuracy = worst + (best - worst) x settle, using the stance at the moment of the next shot. So the
+      fastest possible follow-up shot always gets the worst value of its stance, and waiting one extra second gets
+      the best: this is the anti-spam rule.
+  A4. Moving: there is no separate walk tier. Between 10 u/s and 150 u/s both the best and the worst value blend
+      linearly from the still value of the stance (standing or crouched) to the moving value; at 150 u/s and above
+      the moving value applies. Walking (the walk key) and crouch-walking therefore fall in between. This dead zone
+      (10 u/s, the same "still" threshold as P11o's scope blur and CS's AWP) and the 150 u/s reference apply to the
+      AWP only; the HK USP, Colt Python and M3 keep P10a's rule unchanged.
+  A5. Unscoped (not zoomed, not mentioned by the human) stays much worse, as in CS: unscoped spread = the scoped
+      spread for the same stance, speed and settle + 0.08 (P11o's rule kept). That gives crouched 0.0850-0.0925,
+      standing 0.0850-0.1000, moving at 150 u/s or faster 0.1175-0.1550 (best-worst). The settle rule applies
+      unscoped too.
+  A6. In the air (jumping, falling, on a ladder): kept worse than moving, unchanged from P11o: scoped 0.85, unscoped
+      0.93, with no settle range (a shot from the air is a gamble whatever the settle).
+  A7. Kick (recoil): every shot kicks the shooter's view 8 degrees up plus a sideways part of up to 1.5 degrees left
+      or right. The sideways part varies shot to shot but is decided by the shot's shared random seed, so the client
+      and the server produce the same kick. The kick peaks within 0.05 s of the shot and the view returns smoothly
+      (no snap) to the aim it had before the shot, back by the end of the 1.45 s bolt. The player can move the mouse
+      during the recovery as usual. (Today's kick is 2 degrees and fades in about 0.2 s; the Colt Python's is 10
+      degrees and fades in about 0.8 s; the AWP's kick is four times today's and is held almost twice as long as
+      the Colt's, so it is the heaviest-feeling kick in the game. 8 degrees raises the unzoomed 1080p view by about
+      135 px at the peak.)
+  A8. The kick is the same zoomed or not. Because a scoped shot still drops the zoom at the shot and resumes it after
+      the bolt (P11o, unchanged), the scoped player sees the kick in the unzoomed view and is back on the pre-shot aim
+      when the zoom returns. A dry fire makes no kick.
+  A9. The kick never moves the shot that caused it, and it is fully recovered by the time the next shot is possible,
+      so it does not add error to the next shot; the larger follow-up error comes from the settle rule (A3) only.
+  A10. Settle depends only on the time since this AWP's last shot, and that time keeps running while the AWP is
+       holstered or reloading, so a quick switch away and back does not settle the rifle any faster (no CS-style
+       quick-switch trick). A newly obtained AWP (spawn, give, pick-up, armoury) and an AWP after respawn start fully
+       settled. Zooming in or out does not change the settle. Moving during the recovery does not slow the recovery;
+       only the stance at the moment of the shot matters.
+  A11. Multiplayer and client prediction: the shooter's client and the server compute the same spread and the same
+       kick for the same shot, with cl_lw 1 and cl_lw 0. The kick is first-person only; other players do not see the
+       shooter's view kick.
+
+Acceptance criteria:
+  1. Scoped, on the ground, the spread of a shot equals the A2 table for crouched still, standing still and moving
+     at 150 u/s or faster: best when settled, worst for a shot fired the moment the bolt allows (within 1e-4).
+  2. Settle follows A3: for a scoped standing still shot, the spread is 0.0200 at 1.45 s after the previous shot,
+     0.0125 at 1.95 s, 0.0050 at 2.45 s and later, and never smaller than 0.0050 or larger than 0.0200 at any time
+     (within 1e-4). Crouched at 1.95 s: 0.0088; moving at 150 u/s at 1.95 s: 0.0563.
+  3. Speed blending follows A4: scoped standing at 80 u/s gives 0.0213 settled and 0.0475 right after the bolt; at
+     10 u/s or below it equals the still value; at 150, 200 and 250 u/s it equals the moving value (within 1e-4).
+  4. Unscoped spreads equal the scoped value + 0.08 for every stance, speed and settle on the ground (A5); in the air
+     the spread is 0.85 scoped and 0.93 unscoped whatever the settle (A6).
+  5. Accuracy in A1 terms: the best and worst values per stance are crouched 98 % / 95 %, standing 98 % / 92 % and
+     moving 85 % / 70 %; the spread readout (tf_spread_log) shows the same spread as the shot used, and its accuracy
+     field shows the A1 accuracy of that shot.
+  6. The HK USP, Colt Python and M3 spreads are unchanged (their existing self-tests pass untouched).
+  7. Every AWP shot, zoomed or not, kicks the view 8 degrees up plus a sideways part of at most 1.5 degrees (A7):
+     the kick is at its peak within 0.05 s, decreases without a jump, and is back to within 0.1 degree of zero by
+     1.45 s after the shot, and exactly zero after it. The sideways part differs between shots and is the same on
+     the client and the server for the same shot. A dry fire makes no kick.
+  8. The shot that causes the kick goes where the view pointed before the kick; a shot fired at the earliest moment
+     after the bolt is not offset by any remaining kick (A9).
+  9. A scoped shot still drops the zoom at the shot and the zoom returns after the bolt; the view model, scope
+     overlay, blur, crosshair rules, speed and all other P11o behaviour are unchanged.
+ 10. Client and server agree: for the same shot, the client's and the server's spread readout lines show the same
+     stance, settle, spread and accuracy, and the predicted impact and the server's impact match, with cl_lw 1; with
+     cl_lw 0 the kick is still seen (driven by the server) and the numbers are the same. The kick is shown once (no
+     double kick, no snap back) in both modes.
+ 11. Self-tests: tf_accuracy_selftest checks criteria 1 to 6 per stance (crouched, standing, moving, air; scoped and
+     unscoped; settle at 0, 0.5 and 1; the speed blend); a check of the
+     kick curve covers criterion 7 (peak, monotonic return, zero at 1.45 s, sideways bound, the same result for the
+     same seed). A check covers A10: a holster and redeploy 0.5 s after a shot does not reach the settled value before
+     2.45 s after that shot, and a newly given AWP starts settled. All other self-tests (weapons, crosshair, scope, HUD, minimap) pass.
+ 12. Smoke runs on fy_dust_c11 with no Host_Error: single-player, and a listen server with a second client. In each,
+     evidence shows a visible kick: a screenshot sequence of a scoped and an unscoped shot (just before, about 0.05 s
+     after, and about 1.5 s after the shot) where the view is clearly raised after the shot and back on the aim
+     after the bolt, plus spread readout lines from the client and the server for a settled shot and for a shot fired
+     right after the bolt in each stance (crouched, standing, moving, air). Kept in this folder's evidence/.
+
+Edge cases:
+  - Crouch-walking zoomed (about 50 u/s): between the crouched and the moving values by the A4 blend; a crouch-jump
+    is in the air (A6).
+  - Landing from a jump: the air value applies only while not on the ground; the first shot after landing uses the
+    ground stance.
+  - Firing exactly at the bolt end and a frame later both give (within the 1e-4 tolerance) the worst value; the
+    settle never goes above 1 or below 0, however long the player waits.
+  - A switch to another weapon and back does not reset the settle (A10), and the kick of a shot fired just before
+    the switch does not linger on the new weapon beyond its normal recovery.
+  - A reload, drop or death during the kick recovery leaves no stuck view offset; respawn starts with no kick.
+  - High and low frame rates (30 to 300 fps) give the same kick size and the same recovery time.
+  - In multiplayer with lag, the shooter sees the kick at once (prediction) and it is not repeated when the server's
+    answer arrives.
+
+Out of scope:
+  - Changes to the HK USP, Colt Python or M3 accuracy or kick; changes to the P10a model for other weapons.
+  - Keeping the zoom through the kick (the scoped shot still unzooms, P11o); a "settle after zooming in" penalty or
+    any anti-quick-scope rule; a permanent aim drift (the view always returns).
+  - A crosshair or scope-reticle indication of the current spread; damage, range, bolt time, magazine or speed
+    changes; wall penetration.
+  - Other players seeing the shooter's view kick; any new player setting.
+
+Existing tests that change (RISK for the human; pre-approved by the standing instruction, flagged in the hand-off):
+  - client/tf_accuracy_selftest.cpp TestAWP (about lines 607-635): the expected values "AWP scoped: stand 0.001, duck
+    0.0, run 0.25", "walking 125 u/s 0.1250, scoped top speed 150 u/s 0.1500", "AWP unscoped: stand 0.081, duck
+    0.08, run 0.33", "walking 125 u/s 0.2050, unscoped top speed 210 u/s 0.2900" are replaced by the A2 to A5 values;
+    the "AWP spread is unchanged after 5 consumed shots (no burst term)" check is replaced by the settle checks
+    (criterion 2), because the AWP now has a per-shot term; the "Fixed archetype" kind check may change if the
+    architect picks another kind. The "air 0.85 / 0.93" and "unscoped = scoped + 0.08" checks keep their meaning.
+  - Any check that pins the AWP kick at 2 degrees (none found in the self-tests today; the value is the AWP_PUNCH_X
+    constant in awp.h).
+  - No other existing check is expected to change; in particular no HK USP, Colt, M3, crosshair or scope check. Any
+    other change stops the work and goes back to the human through the product-owner.

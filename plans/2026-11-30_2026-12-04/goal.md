@@ -387,6 +387,68 @@ Features: F12.1 to F12.5 in `features.md`. Tasks, in delivery order: `p12a-hud-c
 Task split approved in advance by the human on 2026-11-29 ("just do, I only care about the final result", relayed
 by the coordinator).
 
+**Follow-up added 2026-11-29: P12f HUD corner panels (F12.6, `p12f-hud-corner-panels/`).** The human asked:
+"Wrap the HP and ammo in the gradient grey box, but it must be like the bottom left (for HP) and bottom right for
+Ammo. For now, just leave AC (Armor capacity) at 0 like the screenshot. Make the number smaller, and make sure the
+number and icon are aligned at the middle of the gradient grey box." (with a layout-only reference screenshot from
+another game). Approved in advance by the human on 2026-11-29 ("just do, I only care about the final result"; earlier
+"accept all recommendations"), relayed by the main session. No new open questions: the product-owner's readings
+(AC a fixed 0, corner margins, text labels as the row "icon", smaller digits, optional weapon name and silhouette,
+P12a look and visibility kept) are recorded as assumptions A1 to A9 in the task's `description.txt`. Depends on
+P12a (merged, tf-base-25); the fork branch is cut from the latest tf-base tag when work starts (expected tf-base-28,
+after P12e).
+
+**Follow-up added 2026-11-29: P12g AWP recoil and accuracy (F12.7, `p12g-awp-recoil-accuracy/`).** The human
+said, after P11o was merged: "I don't see any recoil on the AWP (perhaps the recoil is small). The recoil and spread
+of a sniper rifle should be big, to stop the user from spamming bullets. If the user crouches and zooms, the accuracy
+will be 95%–98%. If he is standing and zooms, the accuracy will be 92%–98%. Moving will decrease the accuracy to
+70%–85%." Approved in advance by the human on 2026-11-29 ("just do, I only care about the final result"), relayed by
+the main session. No new open questions: the product-owner's readings are recorded as assumptions A1 to A11 in the
+task's `description.txt` (accuracy = 1 - spread / 0.25; worst right after a shot, settling linearly from the end of
+the 1.45 s bolt to fully settled at 2.45 s; moving range at the 150 u/s zoomed top speed; unscoped = scoped + 0.08;
+air unchanged; an 8-degree upward kick that recovers by the end of the bolt, zoomed or not). Supersedes F11.15's "CS
+recoil" and the AWP's CS-tier spreads. Risk flagged to the human: the existing `tf_accuracy_selftest` TestAWP
+expectations change. Depends on P11o (merged, tf-base-23) and P10a; delivered after P12f, with the fork branch cut
+from the latest tf-base tag when work starts (expected tf-base-29 or later).
+
+**Follow-up added 2026-11-29: P12h ammo panel icon (F12.8, `p12h-ammo-panel-icon/`).** The human said, after P12f
+was merged (tf-base-29, hl PR #40): "I don't want the text AMMO. Just display the icon of the ammo, that's enough."
+Approved in advance by the human on 2026-11-29 ("just do, I only care about the final result"), relayed by the main
+session. No new open questions: the product-owner's readings are recorded as assumptions A1 to A8 in the task's
+`description.txt` (the ammo-type icon from each weapon's existing HUD data replaces the "AMMO" label at the start of
+the row, vertically centred in the row; soft white, additive, red with the numbers when the weapon is empty; native
+size, fitted to the row; no icon -> nothing drawn, the label is not brought back; everything else in the panel
+unchanged). All four current ammo icons (.45 ACP, .357 Mag, .338 Mag, 12 gauge) exist on the dev install. Risk flagged
+to the human: the P12f `tf_hud_selftest` checks that pin the "AMMO" label geometry change (pre-approved). Depends on
+P12f; the fork branch is cut from the latest tf-base tag when work starts (expected tf-base-30, after P12g, giving
+tf-base-31).
+
+**Follow-up added 2026-11-29: P12i firing modes (F12.9, `p12i-firing-modes/`).** The human first said: "In
+CBasePlayerWeapon there must be a property for the current firing mode, which can be Semi, Full-Auto or Bolt action.
+There must be a property for the available firing modes. The current firing mode must be in the supported list (using
+bitwise operators). The AWP must be bolt action. For a bolt-action sniper, the player cannot shoot and then reload
+immediately: he has to wait for the shoot animation to finish, then press reload." The same day the human revised it:
+(1) drop Bolt as a mode: the modes are Semi and FullAuto only, the AWP is Semi, and the shoot-animation rule is not
+tied to bolt action; (2) no reload during the shoot animation, for every weapon: a reload starts only once the shoot
+animation has finished; (3) an early reload is queued, not dropped, and starts as soon as the animation finishes; any
+weapon change before then cancels it, even away and back; (4) Semi means a fresh click for every shot. Both approved
+in advance by the human on 2026-11-29 ("just do, I only care about the final result"), relayed by the main session.
+No new open questions: the product-owner's readings are recorded as assumptions A1 to A16 in the task's
+`description.txt` (single-bit mode flags, a supported mask per weapon type and a current mode per weapon instance;
+an unsupported set is refused and an invalid incoming value falls back to the weapon's default; all four weapons Semi;
+the block lasts for the shoot animation actually played, about HK USP 0.40 s, Colt 0.74 s, AWP 1.91 s, M3 1.08 s,
+re-measured by the developer; several presses queue one reload; a new shot does not cancel the queue but moves it to
+the end of its own animation; drop and death also cancel; a dry click and the draw animation block nothing; the
+automatic reload of an empty weapon also waits for the animation; the AWP zoom does not resume while a reload is
+queued; no mode-switch key or HUD indicator; modes kept across save/load and drop/pick-up, nothing queued survives a
+load). Fits P12d: rule 2 only decides when the M3's reload may start; its shell-by-shell flow is unchanged and its "R
+ignored during the pump" becomes "queued". Fits P12g: the next AWP shot is still possible at 1.45 s, unzoom on shot,
+settle and kick unchanged; only the reload waits until 1.91 s. No interaction with P12h. Risks flagged to the human:
+the M3 stops repeating while Fire is held and every weapon's reload after a shot is queued (direct consequences,
+pre-approved); the automatic-reload timing and the AWP zoom-resume rule (product-owner readings). Depends on P12g
+(code: both change the AWP) and is queued after P12h; the fork branch is cut from the latest tf-base tag when work
+starts (expected tf-base-31, giving tf-base-32).
+
 Requested by the human on 2026-11-29 (relayed by the coordinator, lightly cleaned up):
 
 > 1. HUD colour: "I don't like the color of the HUD. They are yellow (if I'm correct). I want to use white, or a

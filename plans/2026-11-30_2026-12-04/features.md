@@ -1221,6 +1221,10 @@ Terms used below:
 | F12.3 | DefaultMagazines: new weapons bring spare magazines  | Must   | P12c DefaultMagazines        | none (F11.3, F11.9, F11.15 as delivered) |
 | F12.4 | M3 pump shotgun with 12-gauge ammo                   | Must   | P12d M3 shotgun              | F12.3 |
 | F12.5 | `armoury_entity` gives TF weapons on CS maps         | Must   | P12e armoury_entity          | F12.3, F12.4 |
+| F12.6 | HUD corner panels: AC/HP bottom-left, AMMO bottom-right | Must | P12f HUD corner panels | F12.1 |
+| F12.7 | AWP recoil and stance-based accuracy (anti-spam)     | Must   | P12g AWP recoil and accuracy | none in P12 (F11.15 and F10 as delivered) |
+| F12.8 | Ammo panel: ammo icon replaces the "AMMO" label      | Must   | P12h ammo panel icon         | F12.6 |
+| F12.9 | Firing modes (Semi / Full-Auto); no reload during the shoot animation, queued | Must | P12i firing modes | F12.7 (code), F12.4; after F12.8 in the queue |
 
 Build order (OQ-G2): P12a and P12b in parallel (they share no behaviour; their fork releases still go out one after
 the other, each from the latest tag), then P12c, P12d, P12e strictly in sequence. P12d needs P12c so the M3 is born
@@ -1398,6 +1402,164 @@ Tactical Force weapons they stand for, so that CS maps play with their intended 
 **Out of scope / assumptions**
 - Other CS armoury items, a buy menu, teams, money and round restarts.
 
+### F12.6 — HUD corner panels: AC/HP bottom-left, AMMO bottom-right (P12f)
+
+Follow-up to F12.1, requested by the human on 2026-11-29 with a layout-only reference screenshot from another game.
+Approved in advance ("just do"); the product-owner's assumptions A1 to A9 are in `p12f-hud-corner-panels/description.txt`.
+
+**User story.** As a player, I read my armour, health and ammo from two compact panels tucked into the bottom
+corners, so that the HUD takes less space and its numbers line up cleanly.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the HUD is shown, then a bottom-left gradient box holds two rows, "AC 0" over "HP <health>", and a
+  bottom-right gradient box holds "AMMO <clip> / <reserve>", each at a small scaled margin (about 16 px at 1080p)
+  from the screen corner.
+- Given any game event, then AC reads 0 (a fixed placeholder, not wired to armour).
+- Given 1280x720, 1920x1080 and 2560x1440, then digits are 50 % to 70 % of the P12a digit height, labels are
+  smaller, and each row's label and number vertical centres are within 1 px of the row strip's centre (geometry
+  self-test plus screenshots).
+- P12a behaviour is kept: soft-white text, red low-health and no-ammo states, the gradient rounded box, resolution
+  scaling, panels hidden while dead, spectating, at intermission or with `hud_draw 0`; no ammo panel without a weapon.
+- Single-player and listen-server smoke runs show both panels and no `Host_Error`.
+
+**Out of scope / assumptions**
+- Real armour values, new art or fonts from the reference, any new player setting. The weapon name and silhouette
+  above the AMMO row are a Should, drawn only if existing HUD sprites make them cheap.
+
+### F12.7 — AWP recoil and stance-based accuracy (P12g)
+
+Follow-up to F11.15, requested by the human on 2026-11-29: "I don't see any recoil on the AWP ... The recoil and
+spread of a sniper rifle should be big, to stop the user from spamming bullets. Crouched and zoomed 95%–98%, standing
+and zoomed 92%–98%, moving 70%–85%." Approved in advance ("just do"); the product-owner's assumptions A1 to A11 are in
+`p12g-awp-recoil-accuracy/description.txt`. Delivered after P12f; the fork branch is cut from the latest tf-base tag
+when the work starts.
+
+**User story.** As a player, I feel every AWP shot as a big kick of the view, and I get a sniper's precision only
+when I zoom, hold still (best crouched) and let the rifle settle, so that spamming the AWP does not pay.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given accuracy = 1 - spread / 0.25 (A1), then scoped on the ground the spread is: crouched still 0.0050 settled /
+  0.0125 right after a shot (98 % / 95 %), standing still 0.0050 / 0.0200 (98 % / 92 %), moving at 150 u/s or faster
+  0.0375 / 0.0750 (85 % / 70 %), blended linearly by speed between 10 and 150 u/s.
+- Given a shot, then the rifle stays unsettled until the 1.45 s bolt ends and settles linearly over the next 1.0 s
+  (fully settled 2.45 s after the shot), so the fastest follow-up shot gets its stance's worst value; switching away
+  and back does not speed this up.
+- Given no zoom, then the spread is the scoped value + 0.08 (P11o rule); in the air it stays 0.85 scoped / 0.93
+  unscoped.
+- Given any AWP shot, zoomed or not, then the view kicks 8 degrees up plus up to 1.5 degrees sideways (same on client
+  and server), peaks within 0.05 s and returns smoothly to the pre-shot aim by the end of the 1.45 s bolt; the kick
+  never moves the shot that caused it. A scoped shot still unzooms at the shot (P11o).
+- Given multiplayer, then the client and the server agree on spread, settle and kick with `cl_lw` 1 and 0, and the
+  kick is shown once.
+- Given the self-tests, then `tf_accuracy_selftest` checks every stance, settle point and the kick curve; the HK USP,
+  Colt and M3 values are unchanged; SP and listen-server smoke runs on `fy_dust_c11` show a visible kick.
+
+**Edge cases & error handling**
+- Crouch-walking falls between crouched and moving; a crouch-jump is in the air; the first shot after landing uses
+  the ground stance.
+- Frame rate (30 to 300 fps) does not change the kick size or recovery time; a reload, drop or death during the kick
+  leaves no stuck view offset.
+
+**Out of scope / assumptions**
+- Other weapons' accuracy or kick; keeping the zoom through the kick; an anti-quick-scope rule; a permanent aim
+  drift; a spread indicator in the scope.
+- Risk flagged to the human: the existing `tf_accuracy_selftest` TestAWP expectations (scoped and unscoped stand,
+  duck, run and walk values, and "unchanged after 5 consumed shots") change; pre-approved by the standing instruction.
+
+### F12.8 — Ammo panel: the ammo icon replaces the "AMMO" label (P12h)
+
+Follow-up to F12.6, requested by the human on 2026-11-29: "I don't want the text AMMO. Just display the icon of the
+ammo, that's enough." Approved in advance ("just do"); the product-owner's assumptions A1 to A8 are in
+`p12h-ammo-panel-icon/description.txt`. Delivered after P12g; the fork branch is cut from the latest tf-base tag when
+the work starts (expected tf-base-30).
+
+**User story.** As a player, I see which ammo my weapon uses from its ammo icon at the start of the ammo row, without
+a redundant "AMMO" word, so that the ammo panel is cleaner and tells me more.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the HK USP, Colt Python, AWP or M3 is held, then the AMMO row starts with that weapon's ammo-type icon from
+  its existing HUD data (.45 ACP, .357 Mag, .338 Mag, 12 gauge), followed by the unchanged "clip / reserve", and the
+  text "AMMO" is not drawn.
+- Given 1280x720, 1920x1080 and 2560x1440, then the icon's vertical centre is within 1 px of the AMMO row strip's
+  centre, the icon is inside the strip and the box and left of the clip number without overlap, and the panel's right
+  and bottom edges stay at the P12f margin (geometry self-test plus screenshots).
+- Given the weapon has ammo, then the icon is soft white (additive, HUD colour); given the weapon is fully empty
+  ("0 / 0"), then the icon is red with the numbers.
+- Given a weapon without an ammo icon, then nothing is drawn in its place (no "AMMO" text, no error) and the panel
+  still contains its contents.
+- Given P12f's weapon name and silhouette, health panel, visibility rules and clip-less layout, then they are
+  unchanged.
+- Given the self-tests, then `tf_hud_selftest` passes with the updated ammo-panel checks and the other self-tests
+  still pass; SP and listen-server smoke runs show the icon and no `Host_Error`; per-weapon screenshots are looked at
+  by the developer and described in the evidence.
+
+**Edge cases & error handling**
+- An icon taller than the row at a small resolution or with `hud_scale 2` is fitted (row grows or icon scales) and
+  never spills out of the box; a missing sprite file on an install without the asset import falls back to no icon.
+
+**Out of scope / assumptions**
+- New or redrawn ammo art, icons for the AC / HP rows, the secondary-ammo read-out, any setting to bring the label
+  back.
+- Risk flagged to the human: the P12f `tf_hud_selftest` checks that pin the "AMMO" label geometry (label centring and
+  order, the AMMO text width, the exact M3 / clip-less / USP ammo box sizes) change; pre-approved by the standing
+  instruction.
+
+### F12.9 — Firing modes (Semi / Full-Auto); no reload during the shoot animation, queued (P12i)
+
+Requested by the human on 2026-11-29 and revised the same day: every weapon has a current firing mode and a set of
+supported modes, Semi or Full-Auto only, as bit flags, the current mode always inside the supported set; Semi means a
+fresh click for every shot; for every weapon a reload can only start once the shoot animation has finished, and a
+reload pressed earlier is queued and starts by itself when the animation ends, cancelled by any weapon change (even
+away and back). The AWP is Semi; Bolt is not a mode. Approved in advance ("just do"); the product-owner's assumptions
+A1 to A16 are in `p12i-firing-modes/description.txt`. Delivered after P12g and P12h; built on P12g's AWP code; the
+fork branch is cut from the latest tf-base tag when the work starts (expected tf-base-31, giving tf-base-32).
+
+**User stories.** As a player, I cannot cut a shoot animation short with a reload, and an early R press is not lost:
+the reload starts by itself when the animation ends. As a player, every semi-automatic weapon fires once per click.
+As a mod developer, every weapon states its supported firing modes and its current one, and an unsupported mode is
+refused, so that a Full-Auto weapon and a later mode-switch key build on one rule.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the two modes are single-bit flags, then each weapon type has a non-empty supported mask and a default mode
+  inside it, and each weapon instance has a current mode that is always exactly one flag inside the mask; setting an
+  unsupported, empty or two-flag value is refused and leaves the mode unchanged; an invalid value arriving as state
+  falls back to the default (self-test over all 4 flag combinations, including a two-mode test mask).
+- Given the per-weapon table, then the HK USP, Colt Python, AWP and M3 all support Semi only, default Semi.
+- Given Semi, then one shot per fresh click and a held Fire never repeats (the M3 changes); given Full-Auto (no weapon
+  yet), holding Fire repeats at the cycle time (self-test of the trigger decision only).
+- Given a shot, when R is pressed before its shoot animation ends (about HK USP 0.40 s, Colt 0.74 s / 0.65 s last
+  round, AWP 1.91 s, M3 1.08 s, re-measured by the developer), then no reload starts until the animation ends and the
+  reload then starts by itself; several presses queue one reload; a new shot moves the start to the end of its own
+  animation; a weapon change (even away and back), drop or death cancels it; a dry click blocks nothing; the
+  automatic reload of an empty weapon starts at the end of the last-round animation.
+- Given the AWP zoomed with a reload queued, then the zoom does not come back at the end of the 1.45 s bolt; otherwise
+  P11o/P12g behaviour (next shot at 1.45 s, unzoom on shot, settle, kick) is unchanged.
+- Given the M3, then a queued reload enters P12d's flow unchanged once it starts (interrupt, after_reload, fresh click).
+- Given single-player save/load, drop and pick-up, and a listen server with a second client (`cl_lw` 1 and 0), then
+  modes are kept, nothing queued survives a load, and client and server agree with no predicted reload that the server
+  does not start.
+- Given the self-tests and SP and listen-server smoke runs on `fy_dust_c11`, then all pass with no `Host_Error`, P12g's
+  and P12h's self-tests unchanged.
+
+**Edge cases & error handling**
+- R in the frame of the shot is queued; R at the end of the animation starts at once, the same on both sides.
+- A full magazine or no reserve when the queued reload is due: nothing happens, the queue is cleared.
+- M3 with Fire held through the end of the animation: the queued reload starts and P12d's held-Fire interrupt takes
+  it straight to after_reload with no shell (P12d's existing rule).
+- Death, drop, give-replace or respawn with a reload queued: nothing pending.
+
+**Out of scope / assumptions**
+- A mode-switch key, command or HUD indicator; burst or bolt-action modes; a Full-Auto weapon; blocking firing,
+  switching, zooming, dropping or picking up during the shoot animation; blocking reload during the draw animation;
+  any change to damage, accuracy, recoil, cycle times or the M3's reload flow once started.
+- Fits P12d: rule 2 only decides when a reload may start; the M3's R during the pump changes from ignored to queued.
+- Fits P12g: the next AWP shot is still possible at 1.45 s (only reload waits until 1.91 s); settle and kick are
+  unchanged; F12.7's "reload during the kick" edge case can no longer be reached.
+- Risks flagged to the human: the M3 no longer repeats while Fire is held (rule 4, P12d design note R4 and evidence
+  E4; pre-approved); every weapon's reload after a shot is now queued (rules 2 and 3; pre-approved); the automatic
+  reload of an empty weapon moves to the end of the last-round animation and the AWP zoom does not resume while a
+  reload is queued (product-owner readings A10 and A12, flagged for attention).
+
 ### Open questions (P12)
 
 None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
@@ -1413,3 +1575,22 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
 - 2026-11-29: task split P12a to P12e approved in advance by the human ("just do, I only care about the final result",
   relayed by the coordinator). Task folders: `p12a-hud-colour-box/`, `p12b-minimap-no-rim-labels/`,
   `p12c-default-magazines/`, `p12d-m3-shotgun/`, `p12e-armoury-entity/`.
+- 2026-11-29: F12.6 added (HUD corner panels, task `p12f-hud-corner-panels/`), a follow-up to F12.1 requested by the
+  human; approved in advance ("just do, I only care about the final result", relayed by the main session). It
+  replaces P12a's health and ammo read-out layout and the matching P12a self-test geometry checks (pre-approved).
+- 2026-11-29: F12.7 added (AWP recoil and stance-based accuracy, task `p12g-awp-recoil-accuracy/`), a follow-up to
+  F11.15 requested by the human; approved in advance ("just do, I only care about the final result", relayed by the
+  main session). It supersedes F11.15's "CS recoil" and the AWP's CS-tier spread values, and changes the
+  `tf_accuracy_selftest` TestAWP expectations (flagged to the human as a risk, pre-approved).
+- 2026-11-29: F12.8 added (ammo panel icon, task `p12h-ammo-panel-icon/`), a follow-up to F12.6 requested by the
+  human ("I don't want the text AMMO. Just display the icon of the ammo, that's enough."); approved in advance ("just
+  do, I only care about the final result", relayed by the main session). It supersedes F12.6's "AMMO" text label
+  and P12f's "no ammo icon" reading (P12f A3), and changes the P12f `tf_hud_selftest` checks that pin the label
+  geometry (flagged to the human as a risk, pre-approved).
+- 2026-11-29: F12.9 added (firing modes, task `p12i-firing-modes/`), requested by the human; approved in advance ("just
+  do, I only care about the final result", relayed by the main session), then revised the same day by the human
+  (also approved in advance): Bolt dropped (the AWP stays Semi), the modes are Semi and Full-Auto, every weapon's
+  reload waits for the end of its shoot animation and an early R is queued (cancelled by any weapon change). It
+  changes F12.4's M3 from hold-to-repeat to one shot per click (P12d design note R4) and every weapon's reload timing
+  after a shot (F11.3, F11.9, F11.15, F12.4); flagged to the human as risks. Ordered after F12.7 and F12.8; expected
+  tag tf-base-32.
