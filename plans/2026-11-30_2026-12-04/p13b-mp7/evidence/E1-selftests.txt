@@ -1,0 +1,79 @@
+P13b self-tests (dev build, tf/p13b-mp7 code)
+tf_weapons_selftest: 448 passed, 0 failed
+tf_accuracy_selftest: 269 passed, 0 failed
+tf_scope_selftest: 117 passed, 0 failed
+tf_crosshair_selftest: 189 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 329 passed, 0 failed
+tf_player_anim_selftest: 50 passed, 0 failed, 0 skipped
+
+P13b cases passed:
+PASS MP7 constants: id 22, clip 30, give 30, carry 90, weight 25
+PASS MP7 constants: cycle 0.075, reload 2.63, deploy 0.75, dry 0.2, penalty 0, chamber (30 + 1), ejects shells, no tracer, damage 26 / 0.84 / 8192
+PASS MP7 sequence enum: idle 0, reload 1, draw 2, shoot1-3 3-5 (the model order)
+PASS MP7 fallback shoot animation 0.667 s (21 frames at 30 fps)
+PASS MP7 asset names follow the CLAUDE.md convention
+PASS MP7 asset paths are shorter than MAX_QPATH 64
+PASS registry: mp7 -> weapon_mp7, id 22, MP7, modes 3 (Semi + Full-Auto), default Full-Auto, submachine gun
+PASS registry: Resolve mp7, weapon_mp7 and a case change -> the row
+PASS registry: FindById 22 -> the MP7
+PASS registry: weapon ids stay unique, the MP7 id is in [16, 32)
+PASS tf_ammo 46x30: id 21, max 120, box 30, ammo_46x30, 4.6x30mm, pick-up model
+PASS tf_ammo: ids and names stay unique with the 46x30 row
+PASS DefaultCarryFor( MP7 ) = 90, not above the 4.6x30 carry limit
+PASS ForNewWeapon: MP7 30 loaded + 90 reserve
+PASS MP7 chamber: reload target 31 with rounds left, 30 from empty, 31 stays 31
+PASS MP7 chamber: RoundsToLoad 26 from 5 (31 - 5), 30 from empty, 5 with only 5 in reserve
+PASS MP7 chamber: CanReload false at 31, true at 30 with a reserve, false without a reserve
+PASS Bullet enum: the MP7 bullet is appended (17), the older values keep their numbers
+PASS MP7 damage at 0 / 500 / 1000 / 2000 / 3000 / 4096 u: 26 / 21 / 18 / 12 / 9 / 6
+PASS MP7 point blank: head 104, stomach 32, leg 19
+PASS armoury: Find( 0 ) -> weapon_mp7, its w_ model, MP5 Navy, the last row (At( 7 ))
+PASS armoury MP7: primary free -> TakeWeapon, held -> TakeAmmo, at the cap -> RefuseAtCap, another primary -> RefuseSlotFull, none left -> Empty
+PASS armoury MP7: a new MP7 from a display starts in Full-Auto (P12p)
+PASS MP7: no scope row; a submachine gun shows the dynamic crosshair
+PASS P12q classes: USP and Colt pistol, M3 shotgun, FAMAS rifle, AWP sniper rifle, MP7 submachine gun
+PASS P12q classes: only SniperRifle hides the crosshair (a marksman rifle and a submachine gun do not)
+PASS GetProfile ids 0..31 -> nullptr except 16 (USP), 17 (FAMAS G2), 18 (AWP), 19 (AUG A2), 20 (AR-10), 21 (M3), 22 (MP7) and 26 (Colt Python)
+PASS P13b GetProfile 22 -> the MP7, Shots archetype with the CS numbers (220.1, 0.45, 0.75, 0.4 s, 0.0225 s, cap 15)
+PASS P13b MP7 standing spread by shot 0..10 equals the CS MP5 Navy table (0, 0.0182 .. 0.0296, 0.0300)
+PASS P13b MP7 maximum: air 0.15, moving 0.045 (x1.5), ducking 0.015 (x0.5)
+PASS P13b MP7 decay: 5 shots, 0.4 s + two steps later -> counted as 3 shots
+PASS P13b MP7 cap: 40 counted shots give the 15 shot spread (0.0300)
+PASS P13b MP7 equals the MP5 Navy fixture in every tier, shot count and age; Secondary equals Primary (one bullet mode)
+PASS P13b SustainedFor( MP7 ) -> the defaults (min 70, drop 1, stable 1.5 s)
+PASS P13b MP7 crosshair: no scope row, not hidden -> the dynamic crosshair
+PASS P13b MP7 crosshair: a Shots profile with the Spread gap model
+PASS P13b MP7 crosshair: rest 0, ten shots open it to 0.0300
+PASS P13b MP7 crosshair: after 0.4 s + ten steps with no shot it closes again
+PASS P13b MP7 crosshair: running widens it
+PASS registry: HK USP, Colt Python, AWP, M3 and AR-10 support exactly Semi and default to Semi (the FAMAS, AUG and MP7 rows are separate)
+PASS ArmouryMode: USP, Colt, AWP, M3 and AR-10 give Semi, the FAMAS, the AUG A2 and the MP7 give Full-Auto
+PASS MP7 ItemInfo: id 22, slot 0 (primary, human), position 6, clip 30, weight 25, 46x30, max 120
+PASS MP7: born in Full-Auto, modes 3 (Semi + Full-Auto), speed penalty 0 (250 u/s)
+PASS MP7: weapon id 22, item slot 1, the dry-fire click path
+PASS MP7 sustained fire: the defaults (min 70, drop 1, stable 1.5 s)
+PASS MP7 sustained fire: the HUD registry agrees with the context
+PASS MP7 KickFor: air first (0.9), then moving (0.5), ducking (0.225), standing (0.25)
+PASS MP7: SetTriggerMode accepts 1 and 2
+PASS MP7: SetTriggerMode refuses Burst (4), 0, 3 and 8, the mode stays
+PASS MP7: the T cycle is Full-Auto -> Semi -> Full-Auto (no Burst)
+PASS MP7: FallbackShootAnimLength of shoot1-3 is 0.667 s, the others 0
+PASS MP7 Full-Auto: Fire held 1 s -> 12 to 14 rounds, each at least 0.075 s (+-1 frame) after the last
+PASS MP7 Full-Auto: every round counts as a shot for the accuracy
+PASS MP7 Full-Auto: sustained accuracy fell below 100 % and not below the 70 % floor
+PASS MP7 Full-Auto: Fire held to the end fires the 30 rounds and stops (the dry click does not fire)
+PASS MP7 Semi: Fire held 1 s -> exactly 1 round
+PASS MP7 Semi: ten more releases and clicks 0.12 s apart -> one round per click (11 in all)
+PASS MP7 reload with rounds missing: the reload starts
+PASS MP7 tactical reload: clip 20 -> 31 (30 + the chambered round), reserve 90 -> 79
+PASS MP7 empty reload: clip 0 -> 30, reserve 90 -> 60
+PASS MP7: no reload at 31 (full with the chambered round)
+PASS MP7: no reload without a reserve
+PASS MP7 Semi: a standing first round kicks up 0.25 (CS up_base)
+PASS MP7 Semi: the 2nd round kicks up 2 x 0.125 + 0.25 more (CS up_mod, shots 2)
+PASS MP7 empty: no round fires, the dry click latches until the trigger is released
+PASS installed model: MP7 shoot1-3 length 0.6667 s is within 1 ms of the fallback constant 0.6667
+PASS registry: the MP7 is a submachine gun and has the set
+PASS terror.mdl (P13b): {ref,crouch} x {aim,shoot,reload} x mp5 all exist

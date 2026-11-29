@@ -1,0 +1,37 @@
+P13b — the HK MP7 submachine gun, on the armoury's CS MP5 Navy item (requested by the human on 2026-11-30)
+
+Change note (developer, confirmation gate, 2026-11-30): the architect drafted this description (no product-owner pass). The human
+approved the task split and descriptions as drafted ("approves", 2026-11-30), with no changes, and does not want a product-owner
+review; every open point of design section 10 was then resolved at the recommended default (design section 14). The DRAFT line was
+replaced by this note. No requirement, user story, acceptance criterion or dependency was changed. Feature ID: none yet (suggested
+F13.2 "HK MP7").
+
+Depends on (as merged): P13a (tf-base-50), P12z (tf-base-51; terror.mdl animation sets), P12s (tf-base-43; same
+registry, armoury and self-test files), P12u (sustained-fire accuracy), P12p (armoury firing-mode rule), P12i (firing
+modes), P12m (MaxCarry / DefaultCarry), P12e (armoury_entity).
+Game-code change in the fork (tf-base-52), then the hl PR (gitlink, FGD, sprites txt, import script).
+
+Requirement (human's words, 2026-11-30, with the correction of the same day):
+  - "I want to have weapon_mp5navy (resource in C:\Users\Techbank Software\Downloads\cz_mp5_darkelfas_navy_seal_tactica
+    \[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW\models), the armoury entity will support this too. Damage should
+    be the same as Counter strike"
+  - Correction: "I was wrong about mp5, it is mp7, but I keep the same thought about armoury entity".
+
+User story:
+  - As a player I can pick up an HK MP7 from a CS map's MP5 Navy display (or with give) and use it as a submachine gun
+    that hits as hard as the Counter-Strike MP5 Navy.
+
+Acceptance criteria (draft):
+  1. give <code> / give <classname> and armoury_entity item 0 (CS ARMOURY_MP5NAVY) give the MP7 in the Primary slot with
+     a full magazine and its DefaultCarry reserve. On fy_dust_c11 the four item-0 displays are now kept.
+  2. Damage, range falloff, magazine, cycle time, spread and recoil follow the CS 1.6 MP5 Navy (ReGameDLL values cited in
+     the design), with the deviations the human approves.
+  3. Sustained-fire accuracy: the defaults (drop 1 %, min 70 %, stable 1.5 s), unless the human names an override.
+  4. content/tactical-force/tactical-force-cs.fgd: item 0 relabelled "weapon_<class> (CS MP5 Navy) [TF]" and the header
+     comment lists item 0 among the kept items (CRLF kept).
+  5. Third-party assets only through scripts\import-dev-assets.bat (hash-pinned, all-or-nothing), renamed to the
+     weapon-code convention; never committed.
+  6. Self-tests pass; clean x64 build; SP and listen-server smoke runs logged; no Host_Error.
+
+Open points for the human (see architecture-design.md section 10): class name and code, damage, ammo type, firing
+modes, chambered round, suppressed or not (fire sound, flash, tracer), reload sounds.

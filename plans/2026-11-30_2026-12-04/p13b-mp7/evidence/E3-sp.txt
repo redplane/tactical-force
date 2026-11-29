@@ -1,0 +1,360 @@
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFTRIGGER armoury-default w=mp7 mode=full-auto default=full-auto
+TFCARRY new weapon_mp7 clip=30 reserve=0->90 carry=90 cap=120
+TFARMOURY take item=0 weapon=weapon_mp7 player=Player result=take-weapon left=0
+TFPANIM ext=-->onehanded zoomed=0
+TFHUD ammo glyphs digits 8x14 (baked) slash 6x14
+TFHUD ammo panel weapon_hkusp icon=15x11 digits 8x14
+BB armoury item 0 
+TFTRIGGER armoury-default w=mp7 mode=full-auto default=full-auto
+TFCARRY duplicate weapon_mp7 clip=30 reserve=90->120 carry=90 cap=120
+TFARMOURY take item=0 weapon=weapon_mp7 player=Player result=take-ammo left=0
+TFTRIGGER state w=mp7 mode=full-auto mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB use weapon_mp7 
+TFPANIM ext=onehanded->mp5 zoomed=0
+TFHUD ammo panel weapon_mp7 icon=none digits 8x14
+BB fire held 1 s Full-Auto 
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.215 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.225 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=-0.00000 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.298 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.308 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=1 age=0.084 spread=0.0192 dx=0.00065 dy=0.01631 speed=0.0 sust=99.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.369 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.379 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=2 age=0.070 spread=0.0207 dx=0.01037 dy=0.01037 speed=0.0 sust=98.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.439 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.449 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=3 age=0.071 spread=0.0226 dx=0.01904 dy=-0.01384 speed=0.0 sust=97.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.519 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.529 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=4 age=0.080 spread=0.0249 dx=-0.00119 dy=-0.01098 speed=0.0 sust=96.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.589 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.599 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=5 age=0.070 spread=0.0275 dx=-0.00230 dy=0.00178 speed=0.0 sust=95.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.669 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=10.679 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=6 age=0.080 spread=0.0305 dx=0.00086 dy=0.01063 speed=0.0 sust=94.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.739 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.749 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=7 age=0.070 spread=0.0339 dx=0.01452 dy=0.00579 speed=0.0 sust=93.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.819 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.829 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=8 age=0.080 spread=0.0376 dx=-0.00266 dy=0.01527 speed=0.0 sust=92.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.889 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.899 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=9 age=0.070 spread=0.0390 dx=-0.02040 dy=0.01347 speed=0.0 sust=91.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.969 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=10.979 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=10 age=0.080 spread=0.0400 dx=0.01656 dy=0.01980 speed=0.0 sust=90.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=11.039 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=11.049 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=11 age=0.070 spread=0.0410 dx=-0.00867 dy=0.01657 speed=0.0 sust=89.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=11.119 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=11.129 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=12 age=0.080 spread=0.0420 dx=0.00504 dy=-0.01897 speed=0.0 sust=88.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=11.189 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=11.199 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=13 age=0.070 spread=0.0430 dx=-0.00260 dy=-0.00717 speed=0.0 sust=87.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFTRIGGER state w=mp7 mode=full-auto mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB T to Semi 
+TFTRIGGER switch w=mp7 from=full-auto to=semi side=client
+TFTRIGGER switch w=mp7 from=full-auto to=semi side=server
+TFSOUND firemode mode=semi ent=1
+TFTRIGGER state w=mp7 mode=semi mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB Semi held 1 s 
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=13.619 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=13.629 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=14 age=2.430 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+BB T to Full-Auto 
+TFTRIGGER switch w=mp7 from=semi to=full-auto side=client
+TFTRIGGER switch w=mp7 from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+BB tactical reload 
+TFRELOAD start clip=15 reserve=120 target=31 load=16
+TFSPREAD server p=1 w=MP7 reset=reload
+TFRELOAD done clip=31 reserve=104
+BB reload at 31 
+BB empty the magazine 
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=22.625 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=22.635 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=-0.00000 dy=0.00000 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=22.705 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=22.715 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=1 age=0.080 spread=0.0192 dx=0.00143 dy=0.00571 speed=0.0 sust=99.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=22.775 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=22.785 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=2 age=0.070 spread=0.0207 dx=-0.00627 dy=0.01232 speed=0.0 sust=98.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=22.855 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=22.865 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=3 age=0.080 spread=0.0226 dx=0.01364 dy=-0.00423 speed=0.0 sust=97.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=22.925 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=22.935 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=4 age=0.070 spread=0.0249 dx=-0.00610 dy=0.02070 speed=0.0 sust=96.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.005 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.015 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=5 age=0.080 spread=0.0275 dx=0.00762 dy=0.01338 speed=0.0 sust=95.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.075 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.085 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=6 age=0.070 spread=0.0305 dx=-0.02525 dy=-0.01172 speed=0.0 sust=94.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.155 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.165 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=7 age=0.080 spread=0.0339 dx=0.02487 dy=0.01338 speed=0.0 sust=93.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.226 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.236 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=8 age=0.070 spread=0.0376 dx=0.02427 dy=0.02048 speed=0.0 sust=92.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.306 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.316 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=9 age=0.080 spread=0.0390 dx=-0.02385 dy=0.03264 speed=0.0 sust=91.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.376 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.386 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=10 age=0.070 spread=0.0400 dx=-0.02134 dy=-0.01152 speed=0.0 sust=90.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.456 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.466 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=11 age=0.080 spread=0.0410 dx=0.00265 dy=0.00532 speed=0.0 sust=89.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.526 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.536 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=12 age=0.070 spread=0.0420 dx=-0.01203 dy=-0.00303 speed=0.0 sust=88.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.606 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.616 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=13 age=0.080 spread=0.0430 dx=0.00734 dy=0.04034 speed=0.0 sust=87.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.676 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.686 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=14 age=0.070 spread=0.0440 dx=0.00810 dy=-0.01415 speed=0.0 sust=86.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.756 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.766 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0450 dx=0.01554 dy=0.02709 speed=0.0 sust=85.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.826 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=23.836 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0460 dx=0.03685 dy=0.00598 speed=0.0 sust=84.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.906 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.916 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0470 dx=0.01900 dy=0.02308 speed=0.0 sust=83.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.976 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=23.986 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0480 dx=0.00313 dy=-0.02352 speed=0.0 sust=82.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.056 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.066 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0490 dx=-0.00817 dy=0.03193 speed=0.0 sust=81.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.126 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.136 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0500 dx=0.01099 dy=0.01284 speed=0.0 sust=80.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.206 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.216 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0510 dx=0.01590 dy=0.00837 speed=0.0 sust=79.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.276 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.286 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0520 dx=-0.03276 dy=0.01373 speed=0.0 sust=78.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.356 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.366 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0530 dx=-0.00780 dy=-0.00686 speed=0.0 sust=77.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.426 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.436 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0540 dx=-0.01027 dy=0.00720 speed=0.0 sust=76.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.506 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.516 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0550 dx=-0.02096 dy=0.01899 speed=0.0 sust=75.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.576 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.586 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0560 dx=0.04272 dy=-0.00129 speed=0.0 sust=74.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.656 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.666 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0570 dx=0.04802 dy=-0.02480 speed=0.0 sust=73.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.726 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.736 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0580 dx=0.01299 dy=-0.03229 speed=0.0 sust=72.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.806 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=24.816 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.080 spread=0.0590 dx=0.01065 dy=0.00562 speed=0.0 sust=71.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.876 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=24.886 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0600 dx=-0.03476 dy=0.03055 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFRELOADQ auto w=mp7  t=26.626 side=client
+TFRELOAD start clip=0 reserve=104 target=30 load=30
+TFSPREAD server p=1 w=MP7 reset=reload
+TFRELOADQ auto w=mp7  t=26.636 side=server p=1
+BB reload from empty 
+TFRELOAD done clip=30 reserve=74
+BB give mp7 again 
+TFTRIGGER drop w=mp7 mode=full-auto player=1
+TFSPREAD server p=1 w=MP7 reset=holster
+TFCARRY new weapon_mp7 clip=30 reserve=74->120 carry=90 cap=120
+TFSPREAD server p=1 w=MP7 reset=deploy
+BB moving fire 
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.256 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.266 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0000 dx=0.00000 dy=0.00000 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=33.336 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=33.346 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=1 age=0.080 spread=0.0192 dx=-0.00736 dy=-0.00660 speed=0.0 sust=99.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.406 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.416 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=2 age=0.070 spread=0.0207 dx=0.01762 dy=-0.00836 speed=0.0 sust=98.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.486 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.496 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=3 age=0.080 spread=0.0226 dx=0.01232 dy=0.01397 speed=0.0 sust=97.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.556 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.566 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=4 age=0.070 spread=0.0249 dx=0.00325 dy=0.00069 speed=0.0 sust=96.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=33.636 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=33.646 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=5 age=0.080 spread=0.0275 dx=-0.00793 dy=-0.01359 speed=0.0 sust=95.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.706 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=33.716 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=6 age=0.070 spread=0.0305 dx=0.01374 dy=0.00122 speed=0.0 sust=94.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=33.786 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=33.796 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=stand acc=0.000 shots=7 age=0.080 spread=0.0339 dx=-0.00245 dy=0.02677 speed=0.0 sust=93.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+BB ducked fire 
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=34.956 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=34.966 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=8 age=1.170 spread=0.0000 dx=0.00000 dy=-0.00000 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.036 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.046 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=1 age=0.080 spread=0.0101 dx=-0.00200 dy=0.00655 speed=0.0 sust=99.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.106 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.116 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=2 age=0.070 spread=0.0114 dx=-0.00103 dy=-0.00167 speed=0.0 sust=98.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.186 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.196 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=3 age=0.080 spread=0.0128 dx=0.00411 dy=-0.00191 speed=0.0 sust=97.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.256 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.266 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=4 age=0.070 spread=0.0145 dx=0.00594 dy=0.00899 speed=0.0 sust=96.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.336 side=client
+TFANIM shoot w=mp7 seq=4 len=0.6667 src=model t=35.346 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=5 age=0.080 spread=0.0163 dx=0.00593 dy=-0.00703 speed=0.0 sust=95.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=35.406 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=35.416 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=6 age=0.070 spread=0.0183 dx=-0.01681 dy=-0.01320 speed=0.0 sust=94.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=35.486 side=client
+TFANIM shoot w=mp7 seq=3 len=0.6667 src=model t=35.496 side=server p=1
+TFSPREAD server p=1 w=MP7 mode=pri tier=duck acc=0.000 shots=7 age=0.080 spread=0.0205 dx=-0.00631 dy=0.00153 speed=0.0 sust=93.00
+TFSHELL eject ent=1
+TFSOUND weapons/mp7/mp7.wav ent=1
+BB end 
