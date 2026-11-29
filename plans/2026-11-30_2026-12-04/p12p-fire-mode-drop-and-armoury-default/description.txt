@@ -1,0 +1,33 @@
+P12p — the firing mode survives a drop; an armoury weapon starts in Full-Auto when it can (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; features F12.13 "Firing mode kept on drop" and F12.14 "Armoury pick-up
+firing mode". Scope approved by the human on 2026-11-29 ("approve all", relayed by the main session); the text was
+written by the architect without a product-owner pass and is kept as approved.
+
+Depends on (as merged): P12i (firing modes, tf-base-32), P12o-A/B (switch_fire_mode, the FAMAS, tf-base-38/39),
+P12e and P12m (armoury_entity, quantity 1), P11d (drop and weapon boxes).
+Game-code change in the fork (tf-base-40), then the hl gitlink bump.
+
+Requirement (human's words, in substance):
+  3. "When a weapon is dropped, its current fire mode is kept; whoever picks it up gets the same fire mode it had
+     when dropped."
+  4. "When picking a weapon up from an armoury entity, default to full-auto if the weapon supports multiple modes,
+     otherwise semi-auto (priority: full auto > semi auto)."
+
+User stories:
+  - As a player, when I pick up a rifle someone dropped, it fires in the mode its owner left it in.
+  - As a player on a CS map, a rifle I take from an armoury display is ready for automatic fire when it has it.
+
+Acceptance criteria:
+  1. G drop, the MP death drop and the give-replace drop all keep the weapon's current mode; the player who picks
+     the box up (the same player or another one, SP and MP, cl_lw 1 and 0) fires in that mode and the HUD bullet
+     indicator shows it at once.
+  2. SP save and load with the weapon lying in a box keeps the mode.
+  3. A weapon taken from an armoury_entity as a new weapon starts in Full-Auto if it supports Full-Auto, else in
+     Semi if it supports Semi, else in its own default. A take that only gives ammo changes nothing.
+  4. Weapons from give, the spawn loadout and map-placed weapon entities keep their registry default (unchanged).
+  5. Self-tests pass; clean x64 build; SP and listen-server smoke runs logged; no Host_Error.
+
+Change note (product-owner, 2026-11-29, approved by the human, "approve all", relayed by the main session): the
+DRAFT header was replaced with the review line and the feature ID(s). No requirement, user story, acceptance
+criterion or dependency was changed.

@@ -1,0 +1,48 @@
+== cl_lw 1: host A (server log)
+TFHUD firemode semi mode=1 bullets=1
+MPA A0 
+MPA stage1 done , waiting for stage 2 
+MPA E4 give famas , Semi , drop 
+TFHUD firemode full-auto mode=2 bullets=2
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFHUD firemode burst mode=4 bullets=3
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=client
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+TFHUD firemode semi mode=1 bullets=1
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+TFTRIGGER drop w=famas-g2 mode=semi player=1
+MPA E4 dropped 
+TFDROP box taken: weapon_famasg2 by Player (1)
+TFTRIGGER pickup w=famas-g2 mode=semi player=2 source=box
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+TFSHOT fire clip=29 mode=semi
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=server
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFTRIGGER state w=famas-g2 mode=burst mask=7 default=full-auto queued=0
+TFTRIGGER drop w=famas-g2 mode=burst player=2
+TFTRIGGER drop w=hk-usp mode=semi player=2
+MPA E6 walk to B death box 
+TFDROP box taken: weapon_famasg2 by Player
+TFTRIGGER pickup w=famas-g2 mode=burst player=1 source=box
+TFHUD firemode burst mode=4 bullets=3
+TFTRIGGER state w=famas-g2 mode=burst mask=7 default=full-auto queued=0
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSHOT fire clip=27 mode=burst
+TFSHOT fire clip=26 mode=burst
+MPA END 
+== cl_lw 1: client B
+TFHUD firemode semi mode=1 bullets=1
+MPB B0 
+MPB stage1 done , waiting for stage 2 
+MPB E4 navigate to the box 
+MPB fire held 
+MPB E6 set Burst , kill 
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=client
+TFHUD firemode full-auto mode=2 bullets=2
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFHUD firemode burst mode=4 bullets=3
+TFHUD firemode semi mode=1 bullets=1
+MPB_END 

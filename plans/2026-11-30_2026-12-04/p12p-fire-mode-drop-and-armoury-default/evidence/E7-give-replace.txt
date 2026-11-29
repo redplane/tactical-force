@@ -1,0 +1,24 @@
+TFHUD firemode semi mode=1 bullets=1
+TFHUD firemode full-auto mode=2 bullets=2
+BB E7 set Semi 
+TFHUD firemode burst mode=4 bullets=3
+TFHUD firemode semi mode=1 bullets=1
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB E7 give-replace 
+TFTRIGGER drop w=famas-g2 mode=semi player=1
+TFDROP weapon_famasg2 clip=30 reserve-kept=90 (single-player: stays)
+TFHUD firemode full-auto mode=2 bullets=2
+TFTRIGGER state w=famas-g2 mode=full-auto mask=7 default=full-auto queued=0
+BB E7 drop the new one and pick up a box 
+TFTRIGGER drop w=famas-g2 mode=full-auto player=1
+TFDROP weapon_famasg2 clip=30 reserve-kept=180 (single-player: stays)
+BB walk onto the box 
+TFDROP box taken: weapon_famasg2 by Player
+TFTRIGGER pickup w=famas-g2 mode=semi player=1 source=box
+TFDROP slot 0: weapon_famasg2 refused (refuse)
+TFHUD firemode semi mode=1 bullets=1
+TFDROP slot 0: weapon_famasg2 refused (refuse)
+TFDROP slot 0: weapon_famasg2 refused (refuse)
+TFDROP slot 0: weapon_famasg2 refused (refuse)
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB end 

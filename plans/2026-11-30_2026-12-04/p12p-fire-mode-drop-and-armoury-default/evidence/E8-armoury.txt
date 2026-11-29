@@ -1,0 +1,19 @@
+TFHUD firemode semi mode=1 bullets=1
+TFHUD firemode full-auto mode=2 bullets=2
+BB E8 set Semi 
+TFHUD firemode burst mode=4 bullets=3
+TFHUD firemode semi mode=1 bullets=1
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB E8 armoury 20 with the FAMAS held 
+TFARMOURY kept item=20 (FAMAS) count=0 (ignored, quantity 1) at (-912 144 -79.9688)
+TFTRIGGER armoury-default w=famas-g2 mode=full-auto default=full-auto
+TFARMOURY take item=20 weapon=weapon_famasg2 player=Player result=take-ammo left=0
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB E8 drop then take new from the armoury 
+TFTRIGGER drop w=famas-g2 mode=semi player=1
+TFDROP weapon_famasg2 clip=30 reserve-kept=180 (single-player: stays)
+TFDROP box taken: weapon_famasg2 by Player
+TFTRIGGER pickup w=famas-g2 mode=semi player=1 source=box
+TFARMOURY kept item=20 (FAMAS) count=0 (ignored, quantity 1) at (-848.031 144 -299.969)
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB end 

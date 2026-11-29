@@ -1,0 +1,35 @@
+TFHUD firemode semi mode=1 bullets=1
+TFHUD firemode full-auto mode=2 bullets=2
+BB E2 set Semi 
+TFHUD firemode burst mode=4 bullets=3
+TFHUD firemode semi mode=1 bullets=1
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB E2 drop 
+TFTRIGGER drop w=famas-g2 mode=semi player=1
+TFDROP weapon_famasg2 clip=30 reserve-kept=90 (single-player: stays)
+BB walk onto the box 
+TFDROP box taken: weapon_famasg2 by Player
+TFTRIGGER pickup w=famas-g2 mode=semi player=1 source=box
+TFTRIGGER state w=famas-g2 mode=semi mask=7 default=full-auto queued=0
+BB fire held 
+TFSHOT fire clip=29 mode=semi
+BB E3 set Burst 
+TFHUD firemode full-auto mode=2 bullets=2
+TFHUD firemode burst mode=4 bullets=3
+TFTRIGGER state w=famas-g2 mode=burst mask=7 default=full-auto queued=0
+BB E3 drop 
+TFTRIGGER drop w=famas-g2 mode=burst player=1
+TFDROP weapon_famasg2 clip=29 reserve-kept=90 (single-player: stays)
+TFDROP box taken: weapon_famasg2 by Player
+TFTRIGGER pickup w=famas-g2 mode=burst player=1 source=box
+BB E3 save 
+BB E3 load 
+BB walk onto the box 
+TFTRIGGER state w=famas-g2 mode=burst mask=7 default=full-auto queued=0
+BB fire held 
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSHOT fire clip=27 mode=burst
+TFSHOT fire clip=26 mode=burst
+BB end 
