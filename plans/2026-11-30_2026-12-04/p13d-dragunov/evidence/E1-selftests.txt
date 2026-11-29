@@ -1,0 +1,101 @@
+P13d self-tests (dev build, tf/p13d-dragunov code)
+tf_weapons_selftest: 505 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 51 passed, 0 failed, 0 skipped
+
+P13d cases passed:
+PASS Dragunov constants: id 24, clip 10, give 10, carry 30, weight 20
+PASS Dragunov constants: cycle 0.25, FOV 40, reload 3.5, deploy 0.75, dry 0.2, penalties 40 / 100, chamber (10 + 1), ejects shells, damage 80 / 0.98 / 8192
+PASS Dragunov sustained fire constants (sniper rule, human): min 65, drop 5, stable 1.5 s
+PASS Dragunov SpeedPenaltyFor: 210 u/s unzoomed, 150 u/s zoomed
+PASS Dragunov sequence enum: idle 0, shoot1-2 1-2, reload 3, draw 4 (the model order)
+PASS Dragunov fallback shoot animation 1.033 s (32 frames at 30 fps)
+PASS Dragunov settle time 1.433 s, kick up 0.75..1.75, side 0.75
+PASS Dragunov asset names follow the CLAUDE.md convention
+PASS Dragunov asset paths are shorter than MAX_QPATH 64
+PASS registry: dragunov -> weapon_dragunov, id 24, DRAGUNOV, Semi only, sniper rifle
+PASS registry: Resolve dragunov, weapon_dragunov and a case change -> the row
+PASS registry: FindById 24 -> the Dragunov
+PASS registry: weapon ids stay unique, the Dragunov id is in [16, 32)
+PASS tf_ammo 762nato: id 23, max 90, box 10, ammo_762nato, 7.62 NATO, pick-up model
+PASS tf_ammo: ids and names stay unique with the 762nato row
+PASS DefaultCarryFor( Dragunov ) = 30, not above the 7.62 NATO carry limit
+PASS ForNewWeapon: Dragunov 10 loaded + 30 reserve (no chambered round on a new weapon)
+PASS Dragunov chamber: reload target 11 with rounds left, 10 from empty, 11 stays 11
+PASS Dragunov chamber: RoundsToLoad 6 from 5 (5 + 30 -> 11 + 24), 10 from empty (0 + 30 -> 10 + 20), 1 from 10 (10 + 30 -> 11 + 29), 3 with only 3 in reserve (5 + 3 -> 8 + 0)
+PASS Dragunov chamber: CanReload false at 11, true at 10 with a reserve, false without a reserve
+PASS Bullet enum: the Dragunov bullet is appended (19), the older values keep their numbers
+PASS Dragunov damage at 0 / 500 / 1000 / 2000 / 3000 / 4096 u: 80 / 78 / 76 / 73 / 70 / 67
+PASS Dragunov point blank: head 320, stomach 100, leg 60
+PASS armoury: Find( 9 ) -> weapon_dragunov, its w_ model, G3SG1, the last row (At( 9 ))
+PASS armoury Dragunov: primary free -> TakeWeapon, held -> TakeAmmo, at the cap -> RefuseAtCap, another primary -> RefuseSlotFull, none left -> Empty
+PASS armoury Dragunov: a new Dragunov from a display starts in Semi (P12p, Semi-only rule)
+PASS Dragunov scope row: FOV 40, no crosshair unscoped, view model hidden, no resume after a shot, tap 1.5, zoom picks the tier, reticle and click paths, valid
+PASS Dragunov class rule: a sniper rifle shows no crosshair unscoped (P12q)
+PASS GetProfile ids 0..31 -> nullptr except 16 (USP), 17 (FAMAS G2), 18 (AWP), 19 (AUG A2), 20 (AR-10), 21 (M3), 22 (MP7), 23 (P90), 24 (Dragunov) and 26 (Colt Python)
+PASS P13d GetProfile 24 -> the Dragunov, Settle archetype
+PASS P13d Dragunov scoped right after a shot: standing 0.02475, ducking 0.01575 (acc 0.55)
+PASS P13d Dragunov scoped standing 0.5 s after a shot: 0.0165 (CS acc 0.70)
+PASS P13d Dragunov scoped settled (1.433 s): standing 0.0011, ducking 0.0007 (acc 0.98)
+PASS P13d Dragunov scoped standing at 5 s: still 0.0011
+PASS P13d Dragunov unscoped = scoped + 0.025 (standing and ducking, at five ages)
+PASS P13d Dragunov moving at 150 u/s or faster: 0.15 at every age (+ 0.025 unscoped)
+PASS P13d Dragunov air: 0.2025 at every age (the right-after-a-shot value, as the AR-10), + 0.025 unscoped
+PASS P13d Dragunov settle time 1.433 s (0.43 / 0.3)
+PASS P13d Dragunov 80 u/s settled: the AWP movement blend (10 -> 150 u/s)
+PASS P13d Dragunov ConsumeShot( rested ): 0.0011, then age 0 and the next spread 0.02475
+PASS P13d SustainedFor( Dragunov ) = { 65, 5, 1.5, burst 5 }
+PASS P13d the Dragunov takes the AR-10's drop and stable time; the AR-10 keeps its 70 % floor
+PASS P13d 10 shots from 100 %: 95, 90, 85, 80, 75, 70, 65, then the floor holds at 65
+PASS P13d recovery standing still: 65 -> 100 after 0.3 s hold + 1.5 s
+PASS P13d recovery is linear: 0.6 s after the hold gives 14 points
+PASS P13d recovery crouched: the whole range takes 1.2 s (1.2 + 0.3 hold = 1.5 s)
+PASS P13d recovery is paused while moving
+PASS P13d (control) the AR-10 floors at 70 with the same drop
+PASS P13d CsSniperPunch with the Dragunov maximum: ( 0, 0 ) -> ( -1.75, 0.75 )
+PASS P13d CsSniperPunch with the Dragunov minimum: ( 0, 0 ) -> ( -0.75, -0.75 )
+PASS P13d CsSniperPunch: a second shot adds up + punch.x * 0.25 ( -1 - ( 1.25 - 0.25 ) = -2 )
+PASS P13d Dragunov row: FOV 40, no crosshair unscoped, view model hidden zoomed, no resume after a shot, tap 1.5, zoomSelectsTier true
+PASS P13d Dragunov row: valid, with its own reticle and click sound
+PASS P13d AccuracyMode Dragunov: zoomed -> Primary (scoped tiers), unzoomed -> Secondary, secondaryHeld ignored
+PASS P13d Dragunov SecondaryAttack: toggles 0 -> 40 -> 0 and sets the next secondary attack +0.3
+PASS P13d Dragunov: a shot while zoomed keeps FOV 40 and resume 0
+PASS P13d Dragunov: the cycle after a shot is 0.25 s
+PASS P13d Dragunov: GetSpeedPenalty is 100 while zoomed (150 u/s)
+PASS P13d Dragunov: GetSpeedPenalty is 40 while not zoomed (210 u/s)
+PASS P13d Dragunov Reload with rounds missing: FOV 0, resume 0
+PASS P13d Dragunov Holster: FOV 0
+PASS P13d Dragunov crosshair: not zoomed -> Hidden (hipHidden, no dynamic crosshair)
+PASS P13d Dragunov crosshair: zoomed with the scope overlay on -> Hidden
+PASS P13d Dragunov crosshair: a Settle profile (the AWP and AR-10 kind)
+PASS Dragunov ItemInfo: id 24, slot 0, position 8, clip 10, weight 20, 762nato, max 90
+PASS Dragunov: born in Semi, modes 1 (Semi only), speed penalty 40 (210 u/s)
+PASS Dragunov: weapon id 24, its own scope row, the dry-fire click path
+PASS Dragunov sustained fire: min 65, drop 5, stable 1.5 s (human)
+PASS Dragunov sustained fire: the HUD registry row ( 65, 5, 1.5, burst 5 ) equals the constructor values
+PASS Dragunov: SetTriggerMode refuses Full-Auto (2), Burst (4), 0 and 3, the mode stays Semi
+PASS Dragunov: the T key is refused as single-mode, the mode stays Semi, the latch is set
+PASS Dragunov: FallbackShootAnimLength of shoot1-2 is 1.033 s, the others 0
+PASS Dragunov Semi: Fire held 2 s -> exactly 1 round
+PASS Dragunov Semi: a click every 0.06 s for 1.2 s -> 4 to 5 rounds, each at least 0.25 s (+-1 frame) after the last
+PASS Dragunov zoom: the secondary attack zooms to FOV 40, the speed penalty is 100 (150 u/s)
+PASS Dragunov zoom: a second press 0.1 s later is ignored (0.3 s between toggles)
+PASS Dragunov: a zoomed shot keeps FOV 40, no resume flag (no drop-and-resume)
+PASS Dragunov zoom: the next press after 0.3 s zooms out, the penalty is 40 (210 u/s)
+PASS Dragunov reload with rounds missing: FOV 0, no resume
+PASS Dragunov tactical reload: the zoom does not come back; clip 5 -> 11 (10 + chambered), reserve 30 -> 24
+PASS Dragunov: no reload at 11, and the zoom stays
+PASS Dragunov Holster: zoom 0
+PASS Dragunov empty reload: clip 0 -> 10, reserve 30 -> 20
+PASS Dragunov reload at a full 10: clip 10 -> 11 (the chambered round), reserve 30 -> 29
+PASS Dragunov reload with a short reserve: clip 5 + 3 -> 8, reserve 0
+PASS Dragunov: the first shot kicks up 0.75 to 1.75 and sideways at most 0.75 (CS G3SG1)
+PASS Dragunov: the second shot adds up + punch.x * 0.25 (up 0.75 to 1.75)
+PASS Dragunov sustained fire: 10 shots 0.27 s apart go 95 ... 65 after the 7th and stay at the 65 % floor
+PASS Dragunov empty: no round fires, the dry click latches, the zoom stays
+PASS installed model: Dragunov shoot1-2 length 1.0333 s is within 1 ms of the fallback constant 1.0333

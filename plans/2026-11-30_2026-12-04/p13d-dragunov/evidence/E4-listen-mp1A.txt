@@ -1,0 +1,74 @@
+TFSPREAD server p=1 w=USP reset=deploy
+TFSPREAD client p=0 w=USP reset=deploy
+TFSCOPE viewmodel hidden=0
+TFSPREAD server p=2 w=USP reset=deploy
+TFSPREAD server p=1 w=USP reset=holster
+TFSPREAD server p=1 w=G3SG1 reset=deploy
+TFANIMSYNC from=0 to=4 side=client
+MPA host Dragunov: zoom and shots 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE baked w=dragunov tap=1.50 sigma=5.00 px at 1080 reticle=1 min_alpha_surround=1.000 min_alpha_reticle=1.000 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=50.898 side=client
+TFSPREAD client p=0 w=G3SG1 mode=pri tier=stand acc=0.996 shots=0 age=10.000 spread=0.0011 dx=0.00040 dy=-0.00047 speed=0.0 settle=1.000 sust=100.00
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=50.908 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.996 shots=0 age=10.000 spread=0.0011 dx=0.00040 dy=-0.00047 speed=0.0 settle=1.000 sust=100.00
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=51.328 side=client
+TFSPREAD client p=0 w=G3SG1 mode=pri tier=stand acc=0.922 shots=0 age=0.430 spread=0.0196 dx=-0.01639 dy=0.00599 speed=0.0 settle=0.300 sust=98.03
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=51.338 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.922 shots=0 age=0.430 spread=0.0196 dx=-0.01639 dy=0.00599 speed=0.0 settle=0.300 sust=98.03
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=51.758 side=client
+TFSPREAD client p=0 w=G3SG1 mode=pri tier=stand acc=0.914 shots=0 age=0.430 spread=0.0216 dx=-0.00622 dy=-0.01065 speed=0.0 settle=0.300 sust=96.06
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=51.768 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.914 shots=0 age=0.430 spread=0.0216 dx=-0.00622 dy=-0.01065 speed=0.0 settle=0.300 sust=96.06
+TFSPREAD server p=2 w=USP reset=holster
+TFSPREAD server p=2 w=G3SG1 reset=deploy
+TFSCOPE zoom=1 fov=40 side=server
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=59.398 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.996 shots=0 age=10.000 spread=0.0011 dx=-0.00035 dy=0.00016 speed=0.0 settle=1.000 sust=100.00
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=59.829 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.922 shots=0 age=0.431 spread=0.0196 dx=0.00107 dy=0.00980 speed=0.0 settle=0.301 sust=98.06
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=60.259 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.914 shots=0 age=0.430 spread=0.0216 dx=0.02023 dy=0.00705 speed=0.0 settle=0.300 sust=96.09
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=60.689 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.906 shots=0 age=0.430 spread=0.0235 dx=-0.00393 dy=0.01533 speed=0.0 settle=0.300 sust=94.12
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=61.119 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.898 shots=0 age=0.430 spread=0.0255 dx=0.01291 dy=-0.00972 speed=0.0 settle=0.300 sust=92.15
+TFTRIGGER switch-refused w=dragunov reason=animation side=server
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFRELOAD start clip=5 reserve=30 target=11 load=6
+TFSPREAD server p=2 w=G3SG1 reset=reload
+TFRELOAD done clip=11 reserve=24
+TFSCOPE zoom=1 fov=40 side=server
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=69.109 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.996 shots=0 age=7.991 spread=0.0011 dx=-0.00022 dy=0.00071 speed=0.0 settle=1.000 sust=100.00
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=69.539 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.922 shots=0 age=0.430 spread=0.0196 dx=-0.01112 dy=-0.00605 speed=0.0 settle=0.300 sust=98.03
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=69.969 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.914 shots=0 age=0.430 spread=0.0216 dx=-0.00828 dy=-0.00743 speed=0.0 settle=0.300 sust=96.06
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=70.399 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.906 shots=0 age=0.430 spread=0.0236 dx=-0.00675 dy=-0.00170 speed=0.0 settle=0.300 sust=94.09
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=70.829 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.898 shots=0 age=0.430 spread=0.0255 dx=-0.01010 dy=0.00167 speed=0.0 settle=0.300 sust=92.12
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=71.259 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.890 shots=0 age=0.430 spread=0.0275 dx=0.01029 dy=0.00128 speed=0.0 settle=0.300 sust=90.15
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=71.689 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.882 shots=0 age=0.430 spread=0.0295 dx=0.01914 dy=-0.01349 speed=0.0 settle=0.300 sust=88.18
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=72.119 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.874 shots=0 age=0.431 spread=0.0314 dx=-0.00969 dy=0.00235 speed=0.0 settle=0.301 sust=86.24
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=72.549 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.866 shots=0 age=0.430 spread=0.0334 dx=-0.01149 dy=-0.00701 speed=0.0 settle=0.300 sust=84.27
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=72.979 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.859 shots=0 age=0.430 spread=0.0354 dx=-0.00255 dy=0.02791 speed=0.0 settle=0.300 sust=82.30
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=73.409 side=server p=2
+TFSPREAD server p=2 w=G3SG1 mode=pri tier=stand acc=0.851 shots=0 age=0.430 spread=0.0373 dx=0.00244 dy=-0.01829 speed=0.0 settle=0.300 sust=80.33
+TFRELOADQ queued w=dragunov left=0.603 t=73.839 side=server p=2
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFRELOAD start clip=0 reserve=24 target=10 load=10
+TFSPREAD server p=2 w=G3SG1 reset=reload
+TFRELOADQ start w=dragunov late=0.001 clip=0 reserve=24 t=74.449 side=server p=2
+TFRELOAD done clip=10 reserve=14
+TFSPREAD server p=2 w=G3SG1 reset=holster
