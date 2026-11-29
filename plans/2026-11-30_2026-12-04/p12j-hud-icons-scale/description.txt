@@ -1,0 +1,183 @@
+P12j - HUD icons for HP and AC, and HUD panels that scale with the screen (requested by the human on 2026-11-29)
+
+Feature F12.10 (follow-up to F12.6, task P12f HUD corner panels, and F12.8, task P12h ammo panel icon). Goal: the P12
+section of goal.md. Approved in advance by the human on 2026-11-29 ("just do, I only care about the final result"),
+relayed by the main session. No questions were asked; every ambiguity below was settled by the product-owner and is
+marked ASSUMPTION (recommended option first, rejected options named).
+
+Depends on: P12f (HUD corner panels; merged, tf-base-29) and P12h (ammo panel icon; merged, tf-base-31, hl PR #42).
+No behavioural dependency on P12i (firing modes), but P12i is in development in game/primext at the time of writing
+and is expected to be tagged tf-base-32, so this task is delivered after P12i and its fork branch is cut from
+whatever tf-base tag is latest when the work starts (expected tf-base-32, giving tf-base-33). Game-code change (fork
+release) and the hl gitlink bump, in that order.
+Blocks: nothing.
+
+Requirement (human's words, lightly cleaned up):
+  "Draw the HP and AC information with icons instead of text. The icon must be aligned at the middle of each row.
+  Also, the information on a wide screen is too small. Draw the HP & AC information and the ammo information at a
+  size of 25% width and 25% height of the user's current screen size; that is the maximum size."
+
+Today (P12f + P12h as delivered, for reference):
+  - Bottom-left health panel: two rows, "AC 0" over "HP <health>", led by small text labels in a 5x7 code font, with
+    HL's fixed-pixel 12x16 digits. Box about 65x48 at 1920x1080 (rows 24 px each), 59x44 at 720, 71x52 at 1440.
+  - Bottom-right ammo panel: one row, the weapon's ammo-type icon (ink-centred via trimmed rects in weapon_*.txt)
+    then "clip / reserve" in the same 12x16 digits. The row height differs per weapon because the icon is drawn at
+    native size: at 1080, USP 24, Colt 29, AWP 31, M3 30 px. Box for the M3 106x30 at 1080. The weapon-name strip is
+    off (kDrawWeaponStrip=false).
+  - Margins from the screen corner: 11 / 16 / 21 px at 720 / 1080 / 1440 (about screen height / 67.5).
+  - Everything is drawn 1:1 with no scaling, so the panels keep almost the same pixel size on any screen and look
+    small on large screens.
+
+User stories:
+  - As a player, I read my health and armour from a health-cross icon and an armour icon instead of the "HP" and
+    "AC" text, so that the health panel matches the ammo panel and reads at a glance.
+  - As a player on a large or wide screen, the HUD panels grow with my screen so that they are as readable at 1440p,
+    ultrawide or 4K as at 1080p, but never take more than a quarter of the screen width or height.
+
+Terms:
+  - Health panel, ammo panel, row strip: as in P12f's description.txt.
+  - Row height R: the height of one row strip. After this task every row (AC, HP and the ammo row, for every weapon)
+    has the same height R.
+  - Ink: the visible (non-black / non-transparent) pixels of a sprite or digit. An icon "centred on its ink" has the
+    vertical centre of its visible pixels on the row centre, not the centre of its sprite cell (as P12h did for the
+    ammo icons).
+  - Caps: 25% of the current screen width and 25% of the current screen height.
+
+Assumptions (product-owner, pre-approved by the human's standing instruction):
+  A1. Which icons (ASSUMPTION, recommended): HL's existing HUD sprites already on the install, no new art. HP row:
+      the health cross ("cross" in sprites/hud.txt). AC row: the armour/suit icon ("suit_full" in sprites/hud.txt),
+      drawn whole as a static icon (it is a row label, not an armour gauge; AC is still the fixed placeholder 0 of
+      P12f A1). Both exist on the dev install in the 320 and 640 HUD sets (320hud2.spr, 640hud7.spr; checked by the
+      product-owner on 2026-11-29). Rejected: new or redrawn art; "suit_empty" (the outline HL shows at zero armour,
+      darker and less readable); a fill-by-armour gauge (armour is not wired). The "HP" and "AC" text labels are
+      removed and appear nowhere on the HUD.
+  A2. Icon placement: the icon takes the place of the text label at the left of its row, followed by the number. The
+      two icons share one column (their horizontal centres within 1 px of each other) and the HP and AC numbers start
+      at the same x. Each icon is centred on its ink vertically: its ink centre is within 1 px of the row strip
+      centre, the same rule P12h used for the ammo icons (how the ink offset is obtained is the architect's choice;
+      the Valve hud.txt on the install is not edited). The gap between icon and number is about R / 6.
+  A3. Reading "25% width, 25% height, maximum" (ASSUMPTION, recommended): the panels scale with the screen; 25% of
+      the screen width and 25% of the screen height are hard upper limits for each panel's box, not the target size.
+      Rejected: drawing each panel at exactly 25% x 25% (480x270 per panel at 1080, half the bottom of the screen, far
+      bigger than any HUD); scaling by width (ultrawide panels would be bigger than on a 16:9 screen of the same
+      height).
+  A4. Target size (ASSUMPTION, concrete numbers): the size is keyed to the screen height. Row height
+      R = round(screen height / 22.5), about 4.44% of the height (twice today's 24 px row at 1080). Inside a row:
+        - digits (and the " / " slash) about 2/3 R tall (within 10%);
+        - HP and AC icon ink height about the digit height (within 15%);
+        - ammo icons keep their relative sizes (one scale for all ammo icons, so the .45 ACP stays smaller than the
+          .338 Mag); their 24 px HUD cell is drawn at about 0.75 R; no icon's ink is taller than 0.8 R;
+        - the health panel is 2R tall (two rows), the ammo panel R tall (one row); widths follow the contents (the
+          P12f/P12h rule) and are given below as estimates the architect confirms.
+      Margins keep today's formula (about screen height / 67.5, which is R / 3), so they scale with the panels.
+      Concrete numbers at hud_scale 1 (R, heights and margins are requirements; ~ values are estimates):
+
+        Screen     | R  | digits | ammo cell | margin | health panel | ammo panel (widest, ~5.5R) | cap W x H
+        1280x720   | 32 | ~21    | 24        | 11     | ~90 x 64     | ~176 x 32                  | 320 x 180
+        1920x1080  | 48 | 32     | 36        | 16     | ~134 x 96    | ~264 x 48                  | 480 x 270
+        2560x1440  | 64 | ~43    | 48        | 21     | ~179 x 128   | ~352 x 64                  | 640 x 360
+        3440x1440  | 64 | ~43    | 48        | 21     | ~179 x 128   | ~352 x 64                  | 860 x 360
+        3840x2160  | 96 | 64     | 72        | 32     | ~269 x 192   | ~528 x 96                  | 960 x 540
+
+      Against today: health panel height 44 -> 64 at 720 (1.45x), 48 -> 96 at 1080 (2x), 52 -> 128 at 1440 (2.5x),
+      about 3x at 4K. The ultrawide panels are the same size as on 2560x1440 (same height). None of these sizes reaches
+      a cap at hud_scale 1, including 4:3 (1024x768: R 34, ammo ~187 wide, cap 256) and 640x480 (R 21, ammo ~116
+      wide, cap 160).
+  A5. One shared scale (ASSUMPTION, recommended): both panels use the same R, so their rows, digits and icons are the
+      same size and the panels look matched. If either panel would exceed a cap (for example with hud_scale 2, or a
+      wider read-out), the shared scale is reduced until both panels fit inside both caps; both panels shrink
+      together. Rejected: per-panel scales (mismatched digits between the two corners).
+  A6. Sharpness requirement (ASSUMPTION; the technique is the architect's choice). Allowed: integer scaling of the
+      sprites, filtered quads, higher-resolution digit and icon art from the existing 640 HUD set, TrueType
+      rendering, or a mix per resolution. Required at every listed resolution: no visibly blurry or smeared digits,
+      slash or icons; strokes of the same digit look the same width everywhere (no uneven nearest-neighbour doubling
+      from a non-integer factor); digit edges at 1080 look as crisp at 100% zoom as today's 1:1 digits. Judged on x4
+      crops of the digits and icons that the developer opens and describes (criterion 10). If a resolution cannot
+      meet it with the chosen technique, the evidence names it and the work goes back to the human through the
+      product-owner.
+  A7. Equal row heights (ASSUMPTION, recommended): the AC, HP and ammo rows all have height R, for every weapon; the
+      per-weapon ammo row heights of P12h (24/29/31/30 at 1080) go away. This supersedes P12h A3 (icon at native size,
+      row grows to fit).
+  A8. Kept as before: the soft-white text and icons (about 235/235/235, additive, HUD colour); the red rules (HP
+      number red at low health, with the health cross red with it; the AC row keeps P12f's colour; the ammo numbers and
+      ammo icon red only when the weapon is fully empty, "6 / 0" stays white); the grey gradient rounded box look (its
+      corner radius and padding scale with R); the corner placement (health bottom-left, ammo bottom-right); the
+      visibility rules (hidden while dead, spectating, at intermission, with hud_draw 0; no ammo panel without a
+      weapon); the clip-less layout (icon then reserve); the chambered round counted in the clip; the no-ammo-icon
+      fallback of P12h A5; the weapon-name strip staying off (kDrawWeaponStrip=false; scaling it is out of scope).
+  A9. Neighbours: the pick-up history and the secondary-ammo read-out keep their place relative to the panels and
+      move with the panel size, so they never overlap the bigger panels; the minimap (top-left), the weapon selection
+      and the crosshair are not overlapped either.
+  A10. hud_scale (ASSUMPTION, recommended): hud_scale at its default (0 or 1) gives the A4 sizes; a hud_scale above 1
+      multiplies the panel size, and the A5 caps still apply on top, so 25% x 25% stays the maximum whatever the
+      setting. Rejected: ignoring hud_scale (removes a player control that worked in P12f/P12h); letting hud_scale
+      break the caps (contradicts "that is the maximum size").
+  A11. The P12f and P12h tf_hud_selftest checks that pin today's exact geometry (box sizes, row heights, label
+      positions, the 12x16 digit cell, F12.6's "digits 50% to 70% of the P12a digit height") are replaced by the checks
+      of criterion 8. This change to existing tests is pre-approved by the human's standing instruction as the direct
+      consequence of the request (risk listed below).
+
+Acceptance criteria:
+  1. In single-player and multiplayer, the health panel shows the health cross followed by the health number in the
+     HP row and the armour icon followed by "0" in the AC row; the texts "HP" and "AC" (and "AMMO") appear nowhere on
+     the HUD.
+  2. Every icon (health cross, armour icon, each weapon's ammo icon) and every number has its ink centre within 1 px
+     of its row strip's vertical centre at 1280x720, 1920x1080, 2560x1440, 3440x1440 and 3840x2160 (self-test at all
+     five; measured on the screenshots of criterion 10).
+  3. At hud_scale 1, R equals round(screen height / 22.5) at the five resolutions (32, 48, 64, 64, 96); the health
+     panel is 2R tall and the ammo panel R tall (within 1 px), the same for every weapon (HK USP, Colt Python, AWP,
+     M3); digits and icons meet the A4 proportions.
+  4. Neither panel's box is ever wider than 25% of the screen width or taller than 25% of the screen height (rounded
+     down), at the five resolutions, at 1024x768 and 640x480, at hud_scale 1 and 2, and for the widest ammo read-out
+     ("100 / 100" or larger values in the self-test); when a cap binds, both panels shrink together (A5).
+  5. Both panels use the same row height and digit size at all times (self-test; visible in the screenshots).
+  6. The health panel's left and bottom edges and the ammo panel's right and bottom edges sit at the A4 margin
+     (within 1 px); the panels do not overlap each other, the minimap, the weapon selection, the pick-up history, the
+     secondary-ammo read-out or the crosshair, and never extend beyond the screen.
+  7. Colours as in A8: HP number and cross red at low health, white otherwise; ammo numbers and icon red only when the
+     weapon is fully empty ("0 / 0"), "6 / 0" white; icons tinted with the HUD colour like the numbers.
+  8. tf_hud_selftest passes with updated checks: R, panel heights, caps, shared scale, ink centring of all icons and
+     digits, icon column and number alignment in the health panel, icon left of the number with no overlap, margins,
+     no overlap, the clip-less layout and the no-icon fallback, at all five resolutions (plus 1024x768 and 640x480
+     for the caps, and hud_scale 2). The other existing self-tests (tf_weapons, tf_accuracy, tf_crosshair, tf_scope,
+     tf_minimap and P12i's tests) still pass unchanged.
+  9. Smoke runs in single-player and on a listen server with a second client show both scaled panels with their
+     icons and no Host_Error or Sys_Error; a release-build run shows the same.
+ 10. Evidence in this folder's evidence/: crops of both panels at 1280x720, 1920x1080, 2560x1440, 3440x1440
+     (ultrawide) and 3840x2160 if the machine can run it (if not, the evidence says why and the self-test covers it);
+     one per weapon at 1080; one at low health (red HP and cross); one fully empty weapon; one at hud_scale 2; and x4
+     crops of the digits and icons at each resolution for the sharpness check (A6). The developer opens and looks at
+     every image and records what each shows (icons present, no "HP"/"AC"/"AMMO" text, centred, sizes, sharp); an
+     image that was not looked at does not count. Measured panel sizes are recorded in a table against the A4
+     numbers.
+
+Edge cases:
+  - Health of 1, 2 or 3 digits and ammo values of 1, 2 and 3 digits on both sides of the " / ": the panel width
+    follows the contents, nothing overlaps, the caps hold.
+  - Resolution change while in game (video mode change or window resize): the panels re-scale at once, with no stale
+    size.
+  - Non-16:9 screens (4:3, 5:4, 21:9, 32:9): sizes follow the height; the width cap applies on narrow screens.
+  - hud_scale 2 or more at a small resolution: the A5/A10 caps shrink both panels together; they never invert, vanish
+    or spill outside the screen.
+  - HUD sprite missing on an install (cross, suit or an ammo icon): that icon is not drawn, its row still shows the
+    number inside the box with no error and no text label brought back (P12h A5 extended to the HP and AC icons).
+  - Low health while the AC row stays at 0: only the HP row turns red.
+  - Bright and dark backgrounds: the additive icons on the grey box stay readable, as accepted for the numbers.
+
+Out of scope:
+  - New or redrawn icons or digits from outside the existing HUD sets, wiring AC to real armour, an armour gauge, any
+    new player setting (beyond the existing hud_scale), scaling the weapon-name strip, the size of the weapon
+    selection, pick-up history and secondary-ammo read-out themselves (only their positions follow the panels), the
+    minimap, the crosshair, engine text, and engine changes.
+
+Existing tests and earlier decisions that change (risks, pre-approved by the standing instruction):
+  - tf_hud_selftest P12f/P12h checks that pin exact geometry: "box health x=16 y=1016 w=65 h=48" and its 720/1440
+    equivalents; the M3 ammo box exact at 720/1080/1440 ({1169,681,100,28}, 106x30, {2427,1387,112,32}); the USP
+    12/60 row width 118 and "clip-less 1080 box exact"; the per-weapon row heights and "live ammo icon 24xH" checks;
+    the AC/HP label checks (label centred in the strip, label left of the number, TextWidth / IsCovered for "AC" and
+    "HP"); the 12x16 digit cell against P12a's 20x24 (66.7%). Any other existing test change stops the work and goes
+    back to the human through the product-owner.
+  - F12.6 / P12f A4 "numbers visibly smaller than the P12a digits (50% to 70%)" is superseded: at 1080 the digits
+    become about 32 px, larger than P12a's 24 px. This follows the human's new "too small" request and is flagged to
+    the human.
+  - P12h A3 (ammo icon at native size, row grows to fit) is superseded by A4 and A7.

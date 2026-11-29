@@ -1225,6 +1225,7 @@ Terms used below:
 | F12.7 | AWP recoil and stance-based accuracy (anti-spam)     | Must   | P12g AWP recoil and accuracy | none in P12 (F11.15 and F10 as delivered) |
 | F12.8 | Ammo panel: ammo icon replaces the "AMMO" label      | Must   | P12h ammo panel icon         | F12.6 |
 | F12.9 | Firing modes (Semi / Full-Auto); no reload during the shoot animation, queued | Must | P12i firing modes | F12.7 (code), F12.4; after F12.8 in the queue |
+| F12.10 | HUD icons for HP and AC; panels scale with the screen (25 % caps) | Must | P12j HUD icons and scale | F12.6, F12.8; after F12.9 in the queue |
 
 Build order (OQ-G2): P12a and P12b in parallel (they share no behaviour; their fork releases still go out one after
 the other, each from the latest tag), then P12c, P12d, P12e strictly in sequence. P12d needs P12c so the M3 is born
@@ -1560,6 +1561,49 @@ refused, so that a Full-Auto weapon and a later mode-switch key build on one rul
   reload of an empty weapon moves to the end of the last-round animation and the AWP zoom does not resume while a
   reload is queued (product-owner readings A10 and A12, flagged for attention).
 
+### F12.10 — HUD icons for HP and AC; HUD panels scale with the screen, capped at 25 % (P12j)
+
+Follow-up to F12.6 and F12.8, requested by the human on 2026-11-29: "Draw the HP and AC information with icons
+instead of text. The icon must be aligned at the middle of each row. Also, the information on a wide screen is too
+small. Draw the HP & AC information and the ammo information at a size of 25% width and 25% height of the user's
+current screen size; that is the maximum size." Approved in advance ("just do"); the product-owner's assumptions A1 to
+A11 are in `p12j-hud-icons-scale/description.txt`. Delivered after P12i; the fork branch is cut from the latest
+tf-base tag when the work starts (expected tf-base-32, giving tf-base-33).
+
+**User stories.** As a player, I read health and armour from a health-cross icon and an armour icon instead of "HP"
+and "AC" text. As a player on a large or wide screen, the HUD panels grow with my screen but never take more than a
+quarter of its width or height.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the HUD is shown, then the HP row starts with HL's existing health cross and the AC row with HL's existing
+  armour (suit) icon, followed by the numbers; the texts "HP" and "AC" are not drawn; no new art.
+- Given 1280x720, 1920x1080, 2560x1440, 3440x1440 and 3840x2160, then every icon and number is ink-centred within
+  1 px of its row strip's centre.
+- Given hud_scale 1, then every row (AC, HP, the ammo row for every weapon) is R = round(screen height / 22.5) tall
+  (32 / 48 / 64 / 64 / 96 px at the five resolutions), the health panel 2R and the ammo panel R; digits about 2/3 R;
+  margins about screen height / 67.5; both panels share one scale.
+- Given any resolution, hud_scale or read-out width, then neither panel is wider than 25 % of the screen width or
+  taller than 25 % of its height; when a cap binds both panels shrink together.
+- Given the scaled digits, slash and icons, then none looks blurry or unevenly stroked at any listed resolution (the
+  architect chooses integer scaling, filtered quads, the 640 HUD art or TrueType); checked on x4 crops that the
+  developer opens and describes.
+- Given P12f/P12h behaviour, then the colours and red rules, the gradient box look, the corner placement, the
+  visibility rules, the clip-less layout and the no-icon fallback are kept, and the pick-up history and secondary-ammo
+  read-out move with the panel size without overlap.
+- Given the self-tests, then `tf_hud_selftest` passes with the updated checks and the other self-tests still pass;
+  SP and listen-server smoke runs show the scaled panels and no `Host_Error`.
+
+**Edge cases & error handling**
+- Resolution change in game re-scales at once; 4:3 and 32:9 screens follow the height, the width cap applies on
+  narrow screens; hud_scale 2 at a small resolution is capped; a missing HUD sprite drops only that icon.
+
+**Out of scope / assumptions**
+- New art, a real armour value or gauge, new settings, scaling the weapon-name strip (stays off), the minimap and the
+  crosshair.
+- Risks flagged to the human: the P12f/P12h `tf_hud_selftest` checks that pin exact geometry change (pre-approved);
+  F12.6's "numbers smaller than P12a" is superseded (digits become about 32 px at 1080, larger than P12a's 24 px);
+  P12h A3 (icon at native size, per-weapon row heights) is superseded by equal row heights.
+
 ### Open questions (P12)
 
 None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
@@ -1594,3 +1638,8 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   changes F12.4's M3 from hold-to-repeat to one shot per click (P12d design note R4) and every weapon's reload timing
   after a shot (F11.3, F11.9, F11.15, F12.4); flagged to the human as risks. Ordered after F12.7 and F12.8; expected
   tag tf-base-32.
+- 2026-11-29: F12.10 added (HUD icons for HP and AC and screen-relative panel size, task `p12j-hud-icons-scale/`), a
+  follow-up to F12.6 and F12.8 requested by the human; approved in advance ("just do, I only care about the final
+  result", relayed by the main session). It supersedes F12.6's "AC" / "HP" text labels and "numbers smaller than
+  P12a", and P12h A3 (native-size ammo icon, per-weapon row heights); it changes the P12f/P12h `tf_hud_selftest`
+  exact-geometry checks (flagged to the human as risks, pre-approved). Ordered after F12.9; expected tag tf-base-33.

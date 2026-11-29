@@ -449,6 +449,23 @@ pre-approved); the automatic-reload timing and the AWP zoom-resume rule (product
 (code: both change the AWP) and is queued after P12h; the fork branch is cut from the latest tf-base tag when work
 starts (expected tf-base-31, giving tf-base-32).
 
+**Follow-up added 2026-11-29: P12j HUD icons and scale (F12.10, `p12j-hud-icons-scale/`).** The human said, after
+P12h was merged (tf-base-31, hl PR #42): "Draw the HP and AC information with icons instead of text. The icon must
+be aligned at the middle of each row. Also, the information on a wide screen is too small. Draw the HP & AC
+information and the ammo information at a size of 25% width and 25% height of the user's current screen size; that
+is the maximum size." Approved in advance by the human on 2026-11-29 ("just do, I only care about the final
+result"), relayed by the main session. No new open questions: the product-owner's readings are recorded as
+assumptions A1 to A11 in the task's `description.txt` (HL's existing health cross and suit icon replace the "HP" and
+"AC" labels, ink-centred within 1 px like P12h; 25 % of screen width and height are hard caps, not the target; the
+size is keyed to screen height with every row R = round(height / 22.5), i.e. 32 / 48 / 64 / 64 / 96 px at 720p,
+1080p, 1440p, 3440x1440 and 4K, health panel 2R, ammo panel R, digits about 2/3 R, margins about height / 67.5;
+one shared scale for both panels, shrinking together if a cap binds; equal row heights for every weapon; no visibly
+blurry digits or icons, technique left to the architect; hud_scale above 1 multiplies within the caps; P12f/P12h
+colours, box, visibility and fallbacks kept). Risks flagged to the human: the P12f/P12h `tf_hud_selftest`
+exact-geometry checks change (pre-approved); F12.6's "make the number smaller" is reversed (digits about 32 px at
+1080 against P12a's 24 px). Depends on P12f and P12h; queued after P12i, with the fork branch cut from the latest
+tf-base tag when work starts (expected tf-base-32, giving tf-base-33).
+
 Requested by the human on 2026-11-29 (relayed by the coordinator, lightly cleaned up):
 
 > 1. HUD colour: "I don't like the color of the HUD. They are yellow (if I'm correct). I want to use white, or a
