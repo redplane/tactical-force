@@ -1,0 +1,15 @@
+tf_weapons_selftest: 421 passed, 0 failed
+tf_accuracy_selftest: 262 passed, 0 failed
+tf_scope_selftest: 117 passed, 0 failed
+tf_crosshair_selftest: 184 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 304 passed, 0 failed
+PASS P12y MakeSustained: burstDrop = drop when not given, else its own clamped value; the default row has burstDrop = drop 1
+PASS P12y: a shot with the normal drop (2) then one with the burst drop (4) -> 94
+PASS P12y FAMAS context: a three-round burst is three rounds of 4 points (100 -> 88; 94 in P12x, 97 in P12w, 99 in P12u)
+PASS P12y FAMAS context: the drop is 2 per shot and 4 per Burst round; min 70 and stable 1.5 s are the defaults
+PASS P12y FAMAS context: a burst cut short by an empty magazine costs only the 2 rounds fired (100 -> 92)
+PASS P12y FAMAS context: Full-Auto costs 2 points per round (1 round 98; every round of a held trigger 2)
+PASS P12y FAMAS context: a burst cut short after one round costs 4 points (100 -> 96)
+PASS P12y FAMAS burst: the spread of round 3 is greater than round 2, which is greater than round 1 (+0.004 each: 4 points x 0.10); rounds fired at 100, 96, 92 and the accuracy ends at 88
