@@ -1,0 +1,36 @@
+P12M_E9_USP 
+TFDROP weapon_hkusp clip=12 reserve-kept=100 (single-player: stays)
+tf_dev_armoury: player at (-1083.8 144 -43.9688) angles (0 0) ground=1
+TFARMOURY kept item=25 (USP) count=3 (ignored, quantity 1) at (-1043.8 144 -79.9688)
+tf_dev_armoury: item 25 count 3 -> kept
+TFCARRY new weapon_hkusp clip=12 reserve=100->100 carry=100 cap=100
+TFARMOURY take item=25 weapon=weapon_hkusp player=Player result=take-weapon left=0
+P12M_E7_M3 
+tf_dev_armoury: player at (-1174.76 144 -43.9688) angles (0 0) ground=1
+TFARMOURY kept item=11 (M3) count=1 (ignored, quantity 1) at (-1134.76 144 -79.9688)
+tf_dev_armoury: item 11 count 1 -> kept
+TFCARRY new weapon_m3 clip=8 reserve=0->32 carry=32 cap=64
+TFPICKUP weapon_m3 added, still holding weapon_hkusp (no auto-switch)
+TFARMOURY take item=11 weapon=weapon_m3 player=Player result=take-weapon left=0
+P12M_E8_DUP1 
+tf_dev_armoury: player at (-1264.76 144 -43.9688) angles (0 0) ground=1
+TFARMOURY kept item=11 (M3) count=5 (ignored, quantity 1) at (-1224.76 144 -79.9688)
+tf_dev_armoury: item 11 count 5 -> kept
+TFCARRY duplicate weapon_m3 clip=8 reserve=32->64 carry=32 cap=64
+TFARMOURY take item=11 weapon=weapon_m3 player=Player result=take-ammo left=0
+P12M_E8_DUP_CAP 
+tf_dev_armoury: player at (-1354.76 144 -43.9688) angles (0 0) ground=1
+TFARMOURY kept item=11 (M3) count=1 (ignored, quantity 1) at (-1314.76 144 -79.9688)
+tf_dev_armoury: item 11 count 1 -> kept
+TFARMOURY refused item=11 weapon=weapon_m3 player=Player reason=refuse-at-cap count=1
+TFARMOURY refused item=11 weapon=weapon_m3 player=Player reason=refuse-at-cap count=1
+P12M_SLOTFULL 
+tf_dev_armoury: player at (-1391.97 144 -43.9688) angles (0 0) ground=1
+TFARMOURY kept item=10 (AWP) count=1 (ignored, quantity 1) at (-1351.97 144 -79.9688)
+tf_dev_armoury: item 10 count 1 -> kept
+TFARMOURY refused item=10 weapon=weapon_awp player=Player reason=refuse-slot-full count=1
+TFARMOURY refused item=11 weapon=weapon_m3 player=Player reason=refuse-at-cap count=1
+P12M_DROP_CHECK 
+TFDROP weapon_m3 clip=8 reserve-kept=64 (single-player: stays)
+TFDROP weapon_hkusp clip=12 reserve-kept=100 (single-player: stays)
+P12M_DONE 
