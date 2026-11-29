@@ -1,0 +1,52 @@
+tf_weapons_selftest: 421 passed, 0 failed
+tf_accuracy_selftest: 260 passed, 0 failed
+tf_scope_selftest: 114 passed, 0 failed
+tf_crosshair_selftest: 184 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 297 passed, 0 failed
+PASS P12u defaults: min 70 %, drop 1 per shot, stable time 1.5 s (human 2026-11-30)
+PASS P12u: crouching recovers 20 % faster: 1.5 s -> 1.2 s
+PASS P12u AR-10: drop 5 per shot, min 70 and stable time 1.5 s (the defaults)
+PASS P12u: every other weapon (USP, AWP, unknown id) uses the defaults
+PASS P12u: 100 % accuracy adds exactly zero spread (above 100 clamps)
+PASS P12u: spread is maxSpread * loss: 70 % -> 0.03, 0 % -> 0.10 (below 0 clamps)
+PASS P12u: the spread is linear in the loss
+PASS P12u MakeSustained clamps min to [0,100], drop to [0,100], stable time to >= 0
+PASS P12u: a new state starts at 100 %
+PASS P12u AR-10: the first shot has no sustained spread, then 100 -> 95
+PASS P12u AR-10: -5 per shot down to the 70 % floor in six shots
+PASS P12u: the floor holds (a seventh shot stays at 70 %)
+PASS P12u: at the floor the next shot is 0.03 wider than a rested one, on top of the Settle spread
+PASS P12u: NextSpread without a Sustained argument ignores the term (existing callers unchanged)
+PASS P12u: min 100 % or drop 0 keeps 100 %
+PASS P12u default: 12 shots at 1 per shot -> 88 %
+PASS P12u default: the floor is 70 %
+PASS P12u: QuantizeSustained rounds to 0.01
+PASS P12u recovery: standing still, 0.75 s of 1.5 s -> 70 + 15 = 85 % (linear)
+PASS P12u recovery: the full range 70 -> 100 takes the stable time 1.5 s
+PASS P12u recovery: never above 100 %
+PASS P12u recovery: crouching, 1.2 s (0.8 x 1.5) restores the full range
+PASS P12u recovery: 0.6 s crouched 70 -> 85, standing 70 -> 82 (the crouch is 1.25 x as fast)
+PASS P12u recovery: moving pauses it, the value is kept
+PASS P12u recovery: 10 u/s and above, crouch-walking and the air all pause it
+PASS P12u recovery: below 10 u/s on the ground counts as still
+PASS P12u recovery: nothing runs in the first 0.3 s after a shot (0.25 s)
+PASS P12u recovery: only the part of a step beyond the hold counts (0.1 s of 0.15 s)
+PASS P12u: a value below the floor is lifted to it
+PASS P12u: stable time 0 recovers at once while still
+PASS P12u recovery: a non-positive step is ignored
+PASS P12u AR-10: eight shots 0.25 s apart, standing still: the accuracy is far below 100 % (never keeps it)
+PASS P12u AR-10: 1.9 s of rest (0.3 s hold + 1.5 s) restores it
+PASS P12u networking: sustained * 100 with the 0.004 bias survives the truncating delta encoder (client re-quantises to the server value)
+PASS P12u: the term is added on the Fixed (M3) and Pistol (USP) kinds as well
+PASS P12u: one ConsumeShot (one trigger pull, 8 M3 pellets) drops 1 point once
+PASS P12u contexts: the CBaseWeaponContext defaults (min 70, drop 1, stable 1.5) for the USP, AWP and M3 (no custom AWP value)
+PASS P12u contexts: the AR-10 drops 5 per shot, min 70 and stable time 1.5 s
+PASS P12u contexts: the HUD registry (SustainedFor) agrees with the context properties (AR-10 and USP)
+PASS P12u contexts: SetSustainedAccuracy clamps (min 100, drop 0, stable 0)
+PASS P12u contexts: SetSustainedAccuracy clamps (min 0, drop 100)
+PASS P12u AR-10 context: a new weapon starts at 100 %
+PASS P12u AR-10 context: a shot drops 5 points (100 -> 95)
+PASS P12u AR-10 context: thirteen shots, never below the 70 % floor
+PASS P12u FAMAS context: a three-round burst is one trigger pull: one drop of 1 point

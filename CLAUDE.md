@@ -31,6 +31,17 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   definitions in `content/tactical-force/tactical-force-cs.fgd`: the `armoury_entity` item list
   (the weapon's CS item index, labelled `weapon_<class> (CS <name>) [TF]`) and the header comment
   that lists the kept items. Keep the file's CRLF line endings.
+- **Sustained-fire accuracy (every weapon, always):** a weapon never keeps its accuracy under
+  sustained fire. `CBaseWeaponContext` (the shared base of `CBasePlayerWeapon`) has three properties:
+  min accuracy (percent, 0 to 100), accuracy drop (percentage points per trigger pull) and accuracy
+  stable time (seconds standing still to recover the whole range). Defaults for every weapon: drop 1
+  %, min accuracy 70 %, stable time 1.5 s (1.2 s crouched: crouching recovers 20 % faster); the AR-10
+  drops 5 % per shot. Every new weapon either uses the defaults or sets an override the human has
+  named (`SetSustainedAccuracy` in its constructor, constants in the weapon header, a row in
+  `tf_accuracy::SustainedFor`). Every sniper or marksman weapon sets all three explicitly: a sniper
+  never keeps its accuracy under sustained fire. The drop is applied once per trigger pull (M3 pellets
+  and FAMAS bursts count once); recovery is paused while moving. Details:
+  `game/primext/TACTICAL_FORCE.md`.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.

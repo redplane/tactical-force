@@ -30,6 +30,17 @@ binding. Never switch away from them without asking the human.
 - **New weapon → update the FGD:** every design that adds a weapon lists the change to
   `content/tactical-force/tactical-force-cs.fgd` (the `armoury_entity` item at the weapon's CS item
   index, labelled `weapon_<class> (CS <name>) [TF]`, plus the header comment of kept items).
+- **Sustained-fire accuracy (every weapon, always):** a weapon never keeps its accuracy under
+  sustained fire. `CBaseWeaponContext` (the shared base of `CBasePlayerWeapon`) has three properties:
+  min accuracy (percent, 0 to 100), accuracy drop (percentage points per trigger pull) and accuracy
+  stable time (seconds standing still to recover the whole range). Defaults for every weapon: drop 1
+  %, min accuracy 70 %, stable time 1.5 s (1.2 s crouched: crouching recovers 20 % faster); the AR-10
+  drops 5 % per shot. Every new weapon either uses the defaults or sets an override the human has
+  named (`SetSustainedAccuracy` in its constructor, constants in the weapon header, a row in
+  `tf_accuracy::SustainedFor`). Every sniper or marksman weapon sets all three explicitly: a sniper
+  never keeps its accuracy under sustained fire. The drop is applied once per trigger pull (M3 pellets
+  and FAMAS bursts count once); recovery is paused while moving. Details:
+  `game/primext/TACTICAL_FORCE.md`.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` and read everything relevant to the chosen stack
   (read-only; never commit inside it). Otherwise follow `CLAUDE.md`, the existing code, and the
