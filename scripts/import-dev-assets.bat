@@ -211,7 +211,7 @@ goto famas_done
 echo FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
 :famas_done
 
-rem ---- AUG A2 (P12r). The model download is a third-party Steyr AUG A2 set (no credits file); the sounds are from Counter Strike RED, the reticle from the high resolution scopes pack.
+rem ---- AUG A2 (P12r). The model download is a third-party Steyr AUG A2 set (no credits file); the main fire sound is the stock Counter-Strike aug-1.wav (human 2026-11-30, reverses OQ-R1), the other sounds are from Counter Strike RED, the reticle from the high resolution scopes pack.
 rem ALL-OR-NOTHING like the M3 and the FAMAS: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
 rem The five reload sounds are played by the v_ model itself from its baked path (weapons\aug_*.wav and the MAC-10 named weapons\mac10_boltpull.wav), kept under their original names.
 rem The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block and are not copied again (no two rows share a destination).
@@ -221,7 +221,7 @@ set M3OK=1
 call :check "%G%\v_aug.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
 call :check "%G%\p_aug.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
 call :check "%G%\w_aug.mdl" e1c90bad758e1aa240098c29e115ed4f780360cc0f6d83627d232437974c51da
-call :check "%R%\default\aug-1.wav" 62e06dd320e74972c771ef9c9b3f04bc4ba51c479ff4a5eb3d55c93e9b01736e
+call :check "%CS%\sound\weapons\aug-1.wav" 282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476
 call :check "%R%\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
 call :check "%R%\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
 call :check "%R%\aug_clipin.wav" 8b4a0b430750c8c2311fcd7414df19eede5933024c4a55e58f61bc98d8bdbe1b
@@ -236,7 +236,7 @@ if not "!M3OK!"=="1" goto aug_skipped
 call :row "%G%\v_aug.mdl" "models\weapons\aug-a2\v_aug-a2.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
 call :row "%G%\p_aug.mdl" "models\weapons\aug-a2\p_aug-a2.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
 call :row "%G%\w_aug.mdl" "models\weapons\aug-a2\w_aug-a2.mdl" e1c90bad758e1aa240098c29e115ed4f780360cc0f6d83627d232437974c51da
-call :row "%R%\default\aug-1.wav" "sound\weapons\aug-a2\aug-a2.wav" 62e06dd320e74972c771ef9c9b3f04bc4ba51c479ff4a5eb3d55c93e9b01736e
+call :row "%CS%\sound\weapons\aug-1.wav" "sound\weapons\aug-a2\aug-a2.wav" 282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476
 call :row "%R%\aug_boltpull.wav" "sound\weapons\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
 call :row "%R%\aug_boltslap.wav" "sound\weapons\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
 call :row "%R%\aug_clipin.wav" "sound\weapons\aug_clipin.wav" 8b4a0b430750c8c2311fcd7414df19eede5933024c4a55e58f61bc98d8bdbe1b

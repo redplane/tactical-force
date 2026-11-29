@@ -44,3 +44,7 @@ P12p requirement: a display pick-up prefers Full-Auto when supported).
 ## Database / environment
 
 No database. New variables (import script only, no secret): `TF_AUG_ADDON_DIR`, `TF_AUG_SOUND_DIR` (README table).
+
+## Follow-up (human, 2026-11-30): stock CS fire sound
+
+The human reversed OQ-R1: the main fire sound `sound/weapons/aug-a2/aug-a2.wav` now comes from the stock Counter-Strike install, `%CS_ROOT%\cstrike\sound\weapons\aug-1.wav` (SHA-256 `282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476`, PCM mono 22050 Hz 8-bit, data chunk inside the file), instead of the CS RED `weapons\default\aug-1.wav`. Only the import-script row and its `:check` change (the other AUG sounds stay on `TF_AUG_SOUND_DIR`); no game code references the source path, so the fork is untouched.

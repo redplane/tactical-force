@@ -394,3 +394,5 @@ committed. Conventions: CLAUDE.md asset layout (`models/weapons/aug-a2/{v,p,w}_a
 - **OQ-R6 — Weapon id 19** **RESOLVED (human, 2026-11-29): the recommended default.** (lowest free). Any free id 22-25, 27-29 works the same.
 - **OQ-R7 — `weapon_aug` alias:** **RESOLVED (human, 2026-11-29): the recommended default.** recommended none (no TF weapon has a CS alias). Alternative: link `weapon_aug` and add
   `aug` to `give`.
+
+> **Decision note (human, 2026-11-30):** OQ-R1 is reversed. The AUG A2 main fire sound is the stock Counter-Strike `cstrike\sound\weapons\aug-1.wav` (SHA-256 `282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476`), not the CS RED `weapons\default\aug-1.wav`. See `implementation-plan.md`.
