@@ -1,0 +1,50 @@
+# SP run (G3/G6/G10), grep of TFPLAYERMODEL/TFPANIM/TFRELOAD
+TFPLAYERMODEL spawn model=models/player/terror/terror.mdl seqs=111
+TFPLAYERMODEL key model=terror client=1
+TFPANIM ext=-->onehanded zoomed=0
+G3_FAMAS 
+TFPANIM ext=onehanded->ak47 zoomed=0
+TFRELOAD start clip=23 reserve=90 target=31 load=8
+G4_MOVE 
+G6_AWP 
+TFPANIM ext=ak47->rifle zoomed=1
+TFPANIM ext=rifle->ak47 zoomed=0
+TFPANIM ext=ak47->rifle zoomed=1
+TFRELOAD start clip=9 reserve=30 target=10 load=1
+TFPANIM ext=rifle->ak47 zoomed=0
+G6_AR10 
+TFPANIM ext=ak47->rifle zoomed=1
+TFPANIM ext=rifle->ak47 zoomed=0
+G10_KILL 
+# save/load
+TFPLAYERMODEL spawn model=models/player/terror/terror.mdl seqs=111
+TFPLAYERMODEL key model=terror client=1
+TFPANIM ext=-->onehanded zoomed=0
+TFPANIM ext=onehanded->ak47 zoomed=0
+Saving game to save/p12zsl.sav...
+G10_LOAD 
+Loading game from save/p12zsl.sav...
+Loading game from save/fy_dust_c11.HL1...
+TFPLAYERMODEL key model=terror client=1
+TFPANIM ext=-->ak47 zoomed=0
+TFPANIM ext=ak47->rifle zoomed=1
+G10_END 
+# G9 fallback (terror.mdl renamed away)
+TFPLAYERMODEL missing path=models/player/terror/terror.mdl fallback=models/player.mdl
+TFPLAYERMODEL spawn model=models/player.mdl seqs=77
+# listen server host / client B
+TFPLAYERMODEL spawn model=models/player/terror/terror.mdl seqs=111
+TFPLAYERMODEL key model=terror client=1
+TFPANIM ext=-->onehanded zoomed=0
+TFPLAYERMODEL spawn model=models/player/terror/terror.mdl seqs=111
+TFPLAYERMODEL key model=terror client=2
+TFPANIM ext=-->onehanded zoomed=0
+MP_A_BEGIN 
+TFPANIM ext=onehanded->ak47 zoomed=0
+TFPANIM ext=ak47->rifle zoomed=1
+TFPANIM ext=rifle->ak47 zoomed=0
+TFPANIM ext=onehanded->ak47 zoomed=0
+---
+MP_B_BEGIN 
+# G11 release smoke
+logcheck: engine log OK (0 warnings)

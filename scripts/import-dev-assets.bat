@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, the CS player model, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -18,8 +18,9 @@ rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_fama
 rem   TF_AUG_ADDON_DIR  the AUG A2 download folder (holds v_aug.mdl, p_aug.mdl, w_aug.mdl). Default: %USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons subfolder holds the AUG sounds). Default: the same folder as TF_FIREMODE_SOUND_DIR
 rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
+rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 108 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) and the AR-10 files (12) are each all-or-nothing.
+rem Exit codes: 0 all 109 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) and the AR-10 files (12) are each all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -39,6 +40,7 @@ if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\fam
 if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
+if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
 
 set COPIED=0
@@ -289,7 +291,12 @@ goto ar10_done
 echo AR-10 skipped: a source is missing or differs; no AR-10 file installed
 :ar10_done
 
-echo import-dev-assets: %COPIED% of 108 files copied to %DST%
+rem ---- The Counter-Strike player model (P12z): a single file, so no all-or-nothing group. Third-party (personal use, dev install only, never committed).
+rem The destination keeps CS's layout (models\player\terror\terror.mdl) because the engine's multiplayer rule draws models\player\<model key>\<model key>.mdl: a documented exception
+rem to the weapon-asset naming rule (it is not a weapon).
+call :row "%TF_PLAYER_MODEL_DIR%\terror.mdl" "models\player\terror\terror.mdl" 77429810fbee2efa2fa796871832ddfcbebf0eb7b6e9846f030309f1a8235fa0
+
+echo import-dev-assets: %COPIED% of 109 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
