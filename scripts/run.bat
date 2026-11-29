@@ -19,6 +19,7 @@ if not exist "%ROOT%\dist\%ARCH%\tactical-force\bin\server_amd64.dll" (echo Game
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\hk-usp\v_hk-usp.mdl" echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat). The HK USP will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\colt-python\v_colt-python.mdl" echo WARNING: Colt Python dev assets not imported (see scripts\import-dev-assets.bat). The Colt Python will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\awp\v_awp.mdl" echo WARNING: AWP dev assets not imported (see scripts\import-dev-assets.bat). The AWP will be invisible and silent.
+if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\m3\v_m3.mdl" echo WARNING: M3 dev assets not imported (see scripts\import-dev-assets.bat). The M3 will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\fy_dust_c11.bsp" echo NOTE: fy_dust_c11 not imported (see scripts\import-dev-assets.bat)
 set ARGS=
 :collect

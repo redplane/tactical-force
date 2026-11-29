@@ -1,0 +1,42 @@
+548:TFMAG new weapon_hkusp clip=12 reserve=0->60 mags=5 cap=100
+558:TFSPEED max=250 penalty=0 weapon=16
+589:TFGIVE player=1 code=m3 slot=0 action=Give
+590:TFMAG new weapon_m3 clip=8 reserve=0->40 mags=5 cap=40
+591:TFSPEED max=230 penalty=20 weapon=21
+595:P12D_E19_THIRDPERSON 
+601:TFSHOT fire m3 clip=7
+619:TFSHOT fire m3 clip=6
+630:P12D_E16A_SWITCH_TO_USP_MID_RELOAD 
+632:TFRELOAD m3 idle->start clip=6 reserve=40 interrupt=0 side=server
+634:TFRELOAD m3 start->insert clip=6 reserve=40 interrupt=0 side=server
+637:TFRELOAD m3 insert->insert clip=7 reserve=39 interrupt=0 side=server
+640:TFRELOAD m3 insert->idle clip=7 reserve=39 interrupt=0 side=server
+641:TFSPEED max=250 penalty=0 weapon=16
+645:P12D_E16A_BACK_TO_M3 
+646:TFSPEED max=230 penalty=20 weapon=21
+648:P12D_E16B_DROP_MID_RELOAD 
+650:TFRELOAD m3 idle->start clip=7 reserve=39 interrupt=0 side=server
+652:TFRELOAD m3 start->insert clip=7 reserve=39 interrupt=0 side=server
+655:TFRELOAD m3 insert->after clip=8 reserve=38 interrupt=0 side=server
+656:TFRELOAD m3 after->idle clip=8 reserve=38 interrupt=0 side=server
+657:TFDROP weapon_m3 clip=8 reserve=38 (single-player: stays)
+658:TFSPEED max=250 penalty=0 weapon=0
+659:P12D_E16D_GIVE_AWP_MID_RELOAD 
+660:TFGIVE player=1 code=m3 slot=0 action=Give
+661:TFMAG new weapon_m3 clip=8 reserve=0->40 mags=5 cap=40
+662:TFSPEED max=230 penalty=20 weapon=21
+665:TFSHOT fire m3 clip=7
+679:TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=server
+681:TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=server
+684:TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=server
+685:TFGIVE player=1 code=awp slot=0 action=DropThenGive
+686:TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=server
+687:TFDROP weapon_m3 clip=8 reserve=39 (single-player: stays)
+688:TFMAG new weapon_awp clip=10 reserve=0->30 mags=3 cap=30
+689:TFSPEED max=210 penalty=40 weapon=18 zoomed=0
+692:P12D_E20_GIVE_M3_OVER_AWP 
+693:TFGIVE player=1 code=m3 slot=0 action=DropThenGive
+694:TFDROP weapon_awp clip=10 reserve=30 (single-player: stays)
+695:TFMAG new weapon_m3 clip=8 reserve=0->40 mags=5 cap=40
+696:TFSPEED max=230 penalty=20 weapon=21
+699:P12D_END 
