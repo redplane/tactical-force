@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -14,8 +14,9 @@ rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites fold
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
+rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl, w_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 68 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13) are all-or-nothing.
+rem Exit codes: 0 all 82 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13) and the FAMAS files (14) are each all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -31,6 +32,7 @@ if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\hig
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
+if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 
 set COPIED=0
@@ -164,7 +166,46 @@ rem ---- P12o: the switch_fire_mode click. The source WAV declares a data chunk 
 rem So the import writes a REPAIRED COPY: identical bytes except the 4-byte data length (offset 54) = file size - 58. Both hashes are pinned. The source is only read.
 call :repair "%TF_FIREMODE_SOUND_DIR%\Hecate_boltup.wav" "sound\weapons\select-fire-mode.wav" 757f3fb19c29d559dc4e4dc6e9ad2d8108e245b5d97f297e8d2c1c2be6d17a74 f14f639f3c8f2654db97bc3d743748fd8d253631b87f513d95ac36344fe42849
 
-echo import-dev-assets: %COPIED% of 68 files copied to %DST%
+rem ---- FAMAS G2 (P12o-B). The download is a third-party FA-MAS G2 set (Credits.txt: model The Spork, skin Millenia, animations Ghost Ops, sounds Vunsunta, compile The End).
+rem ALL-OR-NOTHING like the M3: all 14 sources are checked (existence and SHA-256) first (the :check subroutine shares the M3OK flag), and only if all pass are the 14 files copied.
+rem The three reload sounds are played by the v_ model itself from its baked path (weapons\famas_*.wav), kept under their original names. Credits.txt is never copied.
+set F=%TF_FAMAS_ADDON_DIR%
+set M3OK=1
+call :check "%F%\v_famas.mdl" aa66dce2f56d01e774d57bde44798a10a4c713517e0e650d7ce7bed35f40a343
+call :check "%F%\p_famas.mdl" b385fd0956fbc9b33265a51f04aaf12a5021957c2775cf9dc3ffde1818da7e05
+call :check "%F%\w_famas.mdl" dd9ce3c9127d9d3aedb8c282c1154cf92a3eba28f66728fa8694250e6edcdfeb
+call :check "%F%\sound\famas-1.wav" 526cc4d5583449152cde56446e6b34db4e7d6ee6586370533db0c7144273bcaf
+call :check "%F%\sound\famas_magout.wav" 12f580d32fd26a6e3629697c5d307537eee1ae4588a433ad948390cd86fb9a25
+call :check "%F%\sound\famas_magin.wav" a2eaa5d9490f703e8be4192282cc014abd9972f818b6071fbd75dd955bdf1128
+call :check "%F%\sound\famas_boltpull.wav" 66f7290cb043829618597bb7cc3957c0ef2a770f76dcdd8065f382da67aed0f2
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud17.spr" 02e09b29df1e6f0b2c2173673a5393080cd62065bb94e3f411c82f95eb2e4aaa
+call :check "%CS%\sprites\640hud18.spr" d6cad1936c57d16063fc1e0dfe85f543f46ec20209b6ccafa787c8ca260e60ee
+call :check "%CS%\sprites\640hud7.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :check "%CS%\models\rshell.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f64878021d7d68da2b62ed2e61
+call :check "%CSV%\w_9mmarclip.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
+call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
+if not "!M3OK!"=="1" goto famas_skipped
+call :row "%F%\v_famas.mdl" "models\weapons\famas-g2\v_famas-g2.mdl" aa66dce2f56d01e774d57bde44798a10a4c713517e0e650d7ce7bed35f40a343
+call :row "%F%\p_famas.mdl" "models\weapons\famas-g2\p_famas-g2.mdl" b385fd0956fbc9b33265a51f04aaf12a5021957c2775cf9dc3ffde1818da7e05
+call :row "%F%\w_famas.mdl" "models\weapons\famas-g2\w_famas-g2.mdl" dd9ce3c9127d9d3aedb8c282c1154cf92a3eba28f66728fa8694250e6edcdfeb
+call :row "%F%\sound\famas-1.wav" "sound\weapons\famas-g2\famas-g2.wav" 526cc4d5583449152cde56446e6b34db4e7d6ee6586370533db0c7144273bcaf
+call :row "%F%\sound\famas_magout.wav" "sound\weapons\famas_magout.wav" 12f580d32fd26a6e3629697c5d307537eee1ae4588a433ad948390cd86fb9a25
+call :row "%F%\sound\famas_magin.wav" "sound\weapons\famas_magin.wav" a2eaa5d9490f703e8be4192282cc014abd9972f818b6071fbd75dd955bdf1128
+call :row "%F%\sound\famas_boltpull.wav" "sound\weapons\famas_boltpull.wav" 66f7290cb043829618597bb7cc3957c0ef2a770f76dcdd8065f382da67aed0f2
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\famas-g2\dryfire_famas-g2.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud17.spr" "sprites\weapons\famas-g2\select_famas-g2.spr" 02e09b29df1e6f0b2c2173673a5393080cd62065bb94e3f411c82f95eb2e4aaa
+call :row "%CS%\sprites\640hud18.spr" "sprites\weapons\famas-g2\select-active_famas-g2.spr" d6cad1936c57d16063fc1e0dfe85f543f46ec20209b6ccafa787c8ca260e60ee
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\556nato\hud_556nato.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :row "%CS%\models\rshell.mdl" "models\ammo\556nato\shell_556nato.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f64878021d7d68da2b62ed2e61
+call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\556nato\w_556nato.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
+call :row "%CSV%\w_9mmarclipt.mdl" "models\ammo\556nato\w_556natoT.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
+goto famas_done
+:famas_skipped
+echo FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
+:famas_done
+
+echo import-dev-assets: %COPIED% of 82 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

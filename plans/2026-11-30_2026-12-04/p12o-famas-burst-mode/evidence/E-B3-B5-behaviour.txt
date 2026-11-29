@@ -1,0 +1,538 @@
+TFANIMSYNC from=0 to=2 side=client
+BB B2 ammo/clip: start 
+BB B3 cycle FA to Burst to Semi to FA 
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFSOUND firemode mode=burst ent=1
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=client
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+TFSOUND firemode mode=semi ent=1
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=client
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+BB B3b refusals 
+BB fire-held 
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=18.230 side=client
+TFSHOT fire clip=29 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFTRIGGER switch-refused w=famas-g2 reason=fire-held side=client
+TFTRIGGER switch-refused w=famas-g2 reason=fire-held side=server
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=18.314 side=client
+TFSHOT fire clip=28 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=18.396 side=client
+TFSHOT fire clip=27 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=18.480 side=client
+TFSHOT fire clip=26 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+BB cycle (FA , 0.03 s after a shot) 
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=20.998 side=client
+TFSHOT fire clip=25 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFTRIGGER switch-refused w=famas-g2 reason=cycle side=client
+TFTRIGGER switch-refused w=famas-g2 reason=cycle side=server
+BB animation (FA , 0.2 s after a shot) 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=23.533 side=client
+TFSHOT fire clip=24 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFTRIGGER switch-refused w=famas-g2 reason=animation side=client
+TFTRIGGER switch-refused w=famas-g2 reason=animation side=server
+BB reload 
+TFRELOAD start clip=24 reserve=90 target=31 load=7
+TFTRIGGER switch-refused w=famas-g2 reason=reload side=client
+TFTRIGGER switch-refused w=famas-g2 reason=reload side=server
+TFRELOAD done clip=31 reserve=83
+BB deploy 
+TFANIMSYNC from=0 to=6 side=client
+TFANIMSYNC from=0 to=2 side=client
+TFTRIGGER switch-refused w=famas-g2 reason=deploy side=client
+TFTRIGGER switch-refused w=famas-g2 reason=deploy side=server
+BB mode is now Burst , mid-burst refusal 
+BB B4 Full-Auto hold 1 s 
+BB FA hold 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=37.726 side=client
+TFSHOT fire clip=30 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=37.810 side=client
+TFSHOT fire clip=29 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=37.893 side=client
+TFSHOT fire clip=28 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=37.977 side=client
+TFSHOT fire clip=27 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=38.060 side=client
+TFSHOT fire clip=26 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=38.143 side=client
+TFSHOT fire clip=25 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.227 side=client
+TFSHOT fire clip=24 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=38.310 side=client
+TFSHOT fire clip=23 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.393 side=client
+TFSHOT fire clip=22 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.477 side=client
+TFSHOT fire clip=21 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.561 side=client
+TFSHOT fire clip=20 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.644 side=client
+TFSHOT fire clip=19 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.728 side=client
+TFSHOT fire clip=18 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.812 side=client
+TFSHOT fire clip=17 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=38.895 side=client
+TFSHOT fire clip=16 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=38.977 side=client
+TFSHOT fire clip=15 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=39.045 side=client
+TFSHOT fire clip=14 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=39.144 side=client
+TFSHOT fire clip=13 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=39.212 side=client
+TFSHOT fire clip=12 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=39.297 side=client
+TFSHOT fire clip=11 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=39.380 side=client
+TFSHOT fire clip=10 mode=full-auto
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFRELOAD start clip=10 reserve=83 target=31 load=21
+TFRELOAD done clip=31 reserve=62
+BB set Semi 
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFSOUND firemode mode=burst ent=1
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=client
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+TFSOUND firemode mode=semi ent=1
+BB B4 Semi hold 1 s then 10 clicks 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=51.954 side=client
+TFSHOT fire clip=30 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=54.123 side=client
+TFSHOT fire clip=29 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=54.355 side=client
+TFSHOT fire clip=28 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=54.588 side=client
+TFSHOT fire clip=27 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=54.822 side=client
+TFSHOT fire clip=26 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=55.055 side=client
+TFSHOT fire clip=25 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=55.289 side=client
+TFSHOT fire clip=24 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=55.523 side=client
+TFSHOT fire clip=23 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=55.756 side=client
+TFSHOT fire clip=22 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=55.989 side=client
+TFSHOT fire clip=21 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=56.223 side=client
+TFSHOT fire clip=20 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFRELOAD start clip=20 reserve=62 target=31 load=11
+TFRELOAD done clip=31 reserve=51
+BB set Burst (Semi to Full-Auto to Burst) 
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=client
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFSOUND firemode mode=burst ent=1
+BB B4 Burst hold 1 s then 5 clicks 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=68.181 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=30 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=68.232 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=29 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.001 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=68.332 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=70.849 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=27 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=70.900 side=client
+TFBURST round w=famas-g2 left=1 late=0.001 side=client
+TFSHOT fire clip=26 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.001 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=71.000 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=25 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=72.050 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=24 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=72.100 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=23 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=72.201 side=client
+TFBURST round w=famas-g2 left=0 late=0.001 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=22 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=73.252 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=21 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=73.302 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=20 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=73.401 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=19 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=74.452 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=18 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=74.502 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=17 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=74.603 side=client
+TFBURST round w=famas-g2 left=0 late=0.001 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=16 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=75.654 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=15 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=75.705 side=client
+TFBURST round w=famas-g2 left=1 late=0.001 side=client
+TFSHOT fire clip=14 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.001 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=75.805 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=13 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFRELOAD start clip=13 reserve=51 target=31 load=18
+TFANIMSYNC from=0 to=1 side=client
+TFRELOAD done clip=31 reserve=33
+TFANIMSYNC from=1 to=0 side=client
+BB B3b mid-burst refusal (T 0.03 s after the pull) 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=83.522 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=30 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFTRIGGER switch-refused w=famas-g2 reason=burst side=client
+TFTRIGGER switch-refused w=famas-g2 reason=burst side=server
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=83.572 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=29 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=83.673 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+BB B5 R at +0.02 
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=85.553 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=27 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFRELOADQ queued w=famas-g2 left=0.970 t=85.583 side=client
+TFRELOADQ queued w=famas-g2 left=0.970 t=85.593 side=server p=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=85.603 side=client
+TFRELOADQ moved w=famas-g2 left=1.000 t=85.603 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=26 mode=burst
+TFRELOADQ moved w=famas-g2 left=1.000 t=85.613 side=server p=1
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=85.703 side=client
+TFRELOADQ moved w=famas-g2 left=1.000 t=85.703 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=25 mode=burst
+TFRELOADQ moved w=famas-g2 left=1.000 t=85.713 side=server p=1
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFRELOADQ start w=famas-g2 late=0.001 clip=25 reserve=33 t=86.711 side=client
+TFRELOAD start clip=25 reserve=33 target=31 load=6
+TFRELOADQ start w=famas-g2 late=0.001 clip=25 reserve=33 t=86.721 side=server p=1
+TFRELOAD done clip=31 reserve=27
+BB B5 holster at +0.07 (use usp) , back after 1 s 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=90.752 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=30 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=90.802 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=29 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFBURST end w=famas-g2 reason=holster side=server
+TFANIMSYNC from=3 to=6 side=client
+TFANIMSYNC from=6 to=2 side=client
+BB B5 empty: 2 Semi then 7 bursts then a pull on clip 2 
+TFRELOAD start clip=29 reserve=27 target=31 load=2
+TFRELOAD done clip=31 reserve=25
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=client
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+TFSOUND firemode mode=semi ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=98.857 side=client
+TFSHOT fire clip=30 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=99.077 side=client
+TFSHOT fire clip=29 mode=semi
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=client
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFSOUND firemode mode=burst ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=102.299 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=102.349 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=27 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=102.449 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=26 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=103.019 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=25 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=103.070 side=client
+TFBURST round w=famas-g2 left=1 late=0.001 side=client
+TFSHOT fire clip=24 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.001 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=103.170 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=23 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=103.740 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=22 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=103.790 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=21 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=103.890 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=20 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=104.460 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=19 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=104.510 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=18 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=104.610 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=17 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=105.180 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=16 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=105.230 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=15 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=105.330 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=14 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=105.901 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=13 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=105.951 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=12 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=106.051 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=11 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=106.621 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=10 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=106.671 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=9 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=106.772 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=8 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=107.342 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=7 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=107.392 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=6 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=107.492 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=5 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=108.062 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=4 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=108.112 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=3 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=108.212 side=client
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=2 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.000 side=server
+TFBURST done w=famas-g2 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+BB clip should be 2 now 
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=109.282 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=1 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=109.332 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=0 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFBURST end w=famas-g2 reason=empty side=client
+TFBURST end w=famas-g2 reason=empty side=server
+TFRELOADQ auto w=famas-g2  t=110.333 side=client
+TFRELOAD start clip=0 reserve=25 target=30 load=25
+TFRELOADQ auto w=famas-g2  t=110.343 side=server p=1
+BB B5 drop at +0.07 
+TFRELOAD done clip=25 reserve=0
+TFANIM shoot w=famas-g2 seq=4 len=1.0000 src=model t=116.337 side=client
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=24 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFANIM shoot w=famas-g2 seq=3 len=1.0000 src=model t=116.387 side=client
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=23 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFSOUND weapons/famas-g2/famas-g2.wav ent=1
+TFBURST end w=famas-g2 reason=holster side=server
+BB done 

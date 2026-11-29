@@ -1,0 +1,38 @@
+== cl_lw 1: client B vs host (TFTRIGGER/TFBURST/TFRELOADQ, normalised); only the two mid-burst holster cases differ (the client predicts one more round before the server's drop/kill takes effect)
+client 26 server 26
+--- client
++++ server
+@@ -23 +23 @@
+-TFBURST round w=famas-g2 left=1
++TFBURST end w=famas-g2 reason=holster
+@@ -26 +26 @@
+-TFBURST round w=famas-g2 left=1
++TFBURST end w=famas-g2 reason=holster
+
+== cl_lw 0 host (server only)
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFBURST round w=famas-g2 left=0 late=0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+== cl_lw 0 client B
+TFHUD firemode semi mode=1 bullets=1
+TFHUD firemode full-auto mode=2 bullets=2
+TFSOUND firemode mode=burst ent=2
+TFHUD firemode burst mode=4 bullets=3
+TFSOUND weapons/famas-g2/famas-g2.wav ent=2
+TFSOUND weapons/famas-g2/famas-g2.wav ent=2
+TFSOUND weapons/famas-g2/famas-g2.wav ent=2
+TFSOUND firemode mode=semi ent=2
+TFHUD firemode semi mode=1 bullets=1
+== host hears B (cl_lw 1)
+      4 TFSOUND firemode mode=burst ent=2
+      2 TFSOUND firemode mode=full-auto ent=2
+      2 TFSOUND firemode mode=semi ent=2
+     22 TFSOUND weapons/famas-g2/famas-g2.wav ent=2
+== Host_Error count
+logs/p12ob_mp1A.log:0
+logs/p12ob_mp1B.log:0
+logs/p12ob_mp0A.log:0
+logs/p12ob_mp0B.log:0
