@@ -31,6 +31,17 @@ binding. If something you need is not covered here, **stop and report it**.
   at its CS item index as `weapon_<class> (CS <name>) [TF]`, and update the header comment listing
   the kept items. Keep CRLF line endings (git-bash `sed -i` strips them; check with `file`). List
   the FGD change in `implementation-plan.md` and the PR.
+- **Sustained-fire accuracy (every weapon, always):** a weapon never keeps its accuracy under
+  sustained fire. `CBaseWeaponContext` (the shared base of `CBasePlayerWeapon`) has three properties:
+  min accuracy (percent, 0 to 100), accuracy drop (percentage points per trigger pull) and accuracy
+  stable time (seconds standing still to recover the whole range). Defaults for every weapon: drop 1
+  %, min accuracy 70 %, stable time 1.5 s (1.2 s crouched: crouching recovers 20 % faster); the AR-10
+  drops 5 % per shot. Every new weapon either uses the defaults or sets an override the human has
+  named (`SetSustainedAccuracy` in its constructor, constants in the weapon header, a row in
+  `tf_accuracy::SustainedFor`). Every sniper or marksman weapon sets all three explicitly: a sniper
+  never keeps its accuracy under sustained fire. The drop is applied once per trigger pull (M3 pellets
+  and FAMAS bursts count once); recovery is paused while moving. Details:
+  `game/primext/TACTICAL_FORCE.md`.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md`, the architect's design, and the existing code.
