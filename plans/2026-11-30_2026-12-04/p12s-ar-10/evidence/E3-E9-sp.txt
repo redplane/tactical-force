@@ -1,0 +1,374 @@
+TFSPEED max=250 penalty=0 weapon=16
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFSCOPE viewmodel hidden=0
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+BB E3 armoury 21 
+TFARMOURY kept item=21 (SG550) count=0 (ignored, quantity 1) at (-912 144 -79.9688)
+Warning: FS_LoadSound: couldn't load "materials/pstep_4"
+TFTRIGGER armoury-default w=ar-10 mode=semi default=semi
+TFCARRY new weapon_ar10 clip=30 reserve=0->90 carry=90 cap=180
+TFARMOURY take item=21 weapon=weapon_ar10 player=Player result=take-weapon left=0
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB E3 use weapon_ar10 
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFHUD ammo panel weapon_ar10 icon=18x18 digits 11x18
+TFMODELSOUND weapons/sbr_forearm.wav
+Warning: FS_LoadSound: couldn't load "weapons/sbr_forearm"
+BB E3 T refused 
+TFTRIGGER switch-refused w=ar-10 reason=single-mode side=client
+TFTRIGGER switch-refused w=ar-10 reason=single-mode side=server
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB E3 give ar-10 (already held) 
+TFTRIGGER drop w=ar-10 mode=semi player=1
+TFCARRY new weapon_ar10 clip=30 reserve=90->180 carry=90 cap=180
+TFMODELSOUND weapons/sbr_forearm.wav
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB E4 fire held 2 s 
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=13.066 side=client
+TFSHOT fire clip=29 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=13.076 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.896 shots=0 age=10.000 spread=0.0260 dx=0.01731 dy=0.01677 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+BB E4 clicks at max rate 
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=15.682 side=client
+TFSHOT fire clip=28 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=15.697 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.896 shots=0 age=2.616 spread=0.0260 dx=0.01415 dy=0.01605 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=16.047 side=client
+TFSHOT fire clip=27 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=16.057 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.856 shots=0 age=0.365 spread=0.0361 dx=0.00617 dy=0.03388 speed=0.0 settle=0.387
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=16.407 side=client
+TFSHOT fire clip=26 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=16.417 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.855 shots=0 age=0.360 spread=0.0362 dx=0.00434 dy=-0.01635 speed=0.0 settle=0.382
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=16.767 side=client
+TFSHOT fire clip=25 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=16.777 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.855 shots=0 age=0.360 spread=0.0362 dx=0.00348 dy=-0.02644 speed=0.0 settle=0.382
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=17.127 side=client
+TFSHOT fire clip=24 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=17.137 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.855 shots=0 age=0.360 spread=0.0362 dx=-0.02229 dy=0.00519 speed=0.0 settle=0.382
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=17.487 side=client
+TFSHOT fire clip=23 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=17.497 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.855 shots=0 age=0.360 spread=0.0362 dx=0.03114 dy=0.02531 speed=0.0 settle=0.382
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+BB E4b reload with rounds left 
+TFRELOAD start clip=23 reserve=180 target=31 load=8
+TFSPREAD server p=1 w=SG550 reset=reload
+TFMODELSOUND weapons/sbr_clipout.wav
+TFMODELSOUND weapons/sbr_clipin.wav
+TFMODELSOUND weapons/sbr_boltpull.wav
+TFRELOAD done clip=31 reserve=172
+BB E4b reload at 31 
+BB E4b empty the magazine 
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.063 side=client
+TFSHOT fire clip=30 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.073 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.896 shots=0 age=7.574 spread=0.0260 dx=-0.01348 dy=-0.00235 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.373 side=client
+TFSHOT fire clip=29 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.383 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00321 dy=-0.03475 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.683 side=client
+TFSHOT fire clip=28 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.693 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00732 dy=-0.00907 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=25.993 side=client
+TFSHOT fire clip=27 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.003 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.01855 dy=0.01855 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.303 side=client
+TFSHOT fire clip=26 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.313 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.01062 dy=-0.00268 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.613 side=client
+TFSHOT fire clip=25 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.623 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.01835 dy=0.00904 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.923 side=client
+TFSHOT fire clip=24 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=26.933 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.00952 dy=-0.02815 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=27.233 side=client
+TFSHOT fire clip=23 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=27.243 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.02121 dy=-0.00756 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=27.543 side=client
+TFSHOT fire clip=22 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=27.553 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.01272 dy=0.00459 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=27.853 side=client
+TFSHOT fire clip=21 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=27.863 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.03116 dy=0.01351 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=28.163 side=client
+TFSHOT fire clip=20 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=28.173 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00408 dy=0.00581 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=28.473 side=client
+TFSHOT fire clip=19 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=28.483 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00778 dy=0.02720 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=28.783 side=client
+TFSHOT fire clip=18 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=28.793 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.01241 dy=0.01668 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=29.093 side=client
+TFSHOT fire clip=17 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=29.103 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.01280 dy=0.02232 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=29.403 side=client
+TFSHOT fire clip=16 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=29.413 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.00077 dy=0.01730 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=29.713 side=client
+TFSHOT fire clip=15 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=29.723 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00480 dy=0.01314 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.023 side=client
+TFSHOT fire clip=14 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.033 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.02283 dy=0.00531 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.333 side=client
+TFSHOT fire clip=13 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.343 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00116 dy=0.01523 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.643 side=client
+TFSHOT fire clip=12 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.653 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.01669 dy=-0.01186 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.953 side=client
+TFSHOT fire clip=11 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=30.963 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00752 dy=-0.03065 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=31.263 side=client
+TFSHOT fire clip=10 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=31.273 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.00177 dy=-0.01634 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=31.573 side=client
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=31.583 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.00682 dy=-0.01192 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=31.883 side=client
+TFSHOT fire clip=8 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=31.893 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.01674 dy=-0.02792 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=32.193 side=client
+TFSHOT fire clip=7 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=32.203 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.00979 dy=-0.01672 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=32.503 side=client
+TFSHOT fire clip=6 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=32.513 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.00864 dy=-0.01413 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=32.813 side=client
+TFSHOT fire clip=5 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=32.823 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.01972 dy=-0.01847 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=33.123 side=client
+TFSHOT fire clip=4 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=33.133 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.311 spread=0.0371 dx=-0.02100 dy=-0.01144 speed=0.0 settle=0.330
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=33.433 side=client
+TFSHOT fire clip=3 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=33.443 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=-0.01715 dy=0.01091 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=33.743 side=client
+TFSHOT fire clip=2 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=33.753 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.03118 dy=-0.02267 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=34.053 side=client
+TFSHOT fire clip=1 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=34.063 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.00974 dy=0.02670 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=34.363 side=client
+TFSHOT fire clip=0 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=34.373 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.852 shots=0 age=0.310 spread=0.0371 dx=0.01499 dy=0.01821 speed=0.0 settle=0.329
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFSHOT dry click (clip 0) latch=1
+TFRELOAD start clip=0 reserve=172 target=30 load=30
+TFSPREAD server p=1 w=SG550 reset=reload
+BB E4b reload from empty 
+TFMODELSOUND weapons/sbr_clipout.wav
+TFMODELSOUND weapons/sbr_clipin.wav
+TFMODELSOUND weapons/sbr_boltpull.wav
+TFRELOAD done clip=30 reserve=142
+BB E6 spread: rested scoped , +0.25 s scoped , rested again , unscoped rested 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=20 zoomed=1
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=1
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE baked w=ar-10 tap=1.50 sigma=5.00 px at 1080 reticle=1 min_alpha_surround=1.000 min_alpha_reticle=0.251 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=42.784 side=client
+TFSHOT fire clip=29 zoomed=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=42.794 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=pri tier=stand acc=0.996 shots=0 age=8.420 spread=0.0010 dx=0.00023 dy=-0.00038 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=43.034 side=client
+TFSHOT fire clip=28 zoomed=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=43.044 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=pri tier=stand acc=0.947 shots=0 age=0.250 spread=0.0131 dx=0.00118 dy=-0.00760 speed=0.0 settle=0.265
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=45.284 side=client
+TFSHOT fire clip=27 zoomed=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=45.294 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=pri tier=stand acc=0.996 shots=0 age=2.250 spread=0.0010 dx=0.00042 dy=0.00038 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+TFSCOPE zoom=0 fov=0 side=client
+TFSCOPE zoom=0 fov=0 side=server
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=1
+TFSCOPE viewmodel hidden=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=48.164 side=client
+TFSHOT fire clip=26 zoomed=0
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=48.174 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=sec tier=stand acc=0.896 shots=0 age=2.881 spread=0.0260 dx=-0.00235 dy=-0.00381 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+BB E5 unzoomed screenshot (no crosshair) 
+BB E5 zoom 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=20 zoomed=1
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=1
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+BB E5 zoomed shot , kept 
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=50.463 side=client
+TFSHOT fire clip=25 zoomed=1
+TFANIM shoot w=ar-10 seq=1 len=0.8857 src=model t=50.473 side=server p=1
+TFSPREAD server p=1 w=SG550 mode=pri tier=stand acc=0.996 shots=0 age=2.293 spread=0.0010 dx=0.00037 dy=0.00005 speed=0.0 settle=1.000
+TFSHELL eject ent=1
+TFSOUND weapons/ar-10/ar-10.wav ent=1
+BB E5 zoom moving 
+BB E5 reload drops zoom 
+TFSCOPE zoom=0 (reload) fov=0 side=client
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFRELOAD start clip=25 reserve=142 target=31 load=6
+TFSPREAD server p=1 w=SG550 reset=reload
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFSCOPE viewmodel hidden=0
+TFMODELSOUND weapons/sbr_clipout.wav
+TFMODELSOUND weapons/sbr_clipin.wav
+TFMODELSOUND weapons/sbr_boltpull.wav
+TFRELOAD done clip=31 reserve=136
+BB E5 zoom again then holster 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=20 zoomed=1
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=1
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFTRIGGER drop w=hk-usp mode=semi player=1
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFSPREAD server p=1 w=SG550 reset=holster
+TFSPREAD server p=1 w=USP reset=deploy
+TFSPEED max=250 penalty=0 weapon=16
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFSCOPE viewmodel hidden=0
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+TFSPREAD server p=1 w=USP reset=holster
+TFSPREAD server p=1 w=SG550 reset=deploy
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFHUD ammo panel weapon_ar10 icon=18x18 digits 11x18
+TFMODELSOUND weapons/sbr_forearm.wav
+BB E5 zoom then die 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=20 zoomed=1
+TFSOUND weapons/ar-10/zoom_ar-10.wav ent=1
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFSPREAD server p=1 w=SG550 reset=holster
+TFSPREAD server p=1 w=SG550 reset=holster
+BB E6 spread: two scoped shots 0.25 s apart , one after rest , one unscoped 
+BB end 

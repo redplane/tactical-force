@@ -1,0 +1,85 @@
+P12s self-tests (dev build, tf-base-43 code)
+tf_weapons_selftest: 421 passed, 0 failed
+tf_accuracy_selftest: 224 passed, 0 failed
+tf_scope_selftest: 114 passed, 0 failed
+tf_crosshair_selftest: 184 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 138 passed, 0 failed
+tf_trigger_selftest: 288 passed, 0 failed
+
+P12s cases (AR-10) passed:
+PASS AR-10 constants: id 20, clip 30, give 30, carry 90, weight 20
+PASS AR-10 constants: cycle 0.25, FOV 40, reload 3.35, deploy 0.75, dry 0.2, penalties 40 / 100, chamber (30 + 1), ejects shells
+PASS AR-10 SpeedPenaltyFor: 210 u/s unzoomed, 150 u/s zoomed
+PASS AR-10 sequence enum: idle 0, shoot1-2 1-2, reload 3, draw 4 (the model order)
+PASS AR-10 fallback shoot animation 0.886 s (32 frames at 35 fps: ( 32 - 1 ) / 35)
+PASS AR-10 asset names follow the CLAUDE.md convention
+PASS AR-10 asset paths are shorter than MAX_QPATH 64
+PASS registry: ar-10 -> weapon_ar10, id 20, AR-10, Semi only, sniper rifle
+PASS registry: FindById 20 -> the AR-10
+PASS registry: weapon ids stay unique, the AR-10 id is in [16, 32)
+PASS DefaultCarryFor( AR-10 ) = 90, not above the 5.56 NATO carry limit
+PASS ForNewWeapon: AR-10 30 loaded + 90 reserve (no chambered round on a new weapon)
+PASS AR-10 chamber: reload target 31 with rounds left, 30 from empty, 31 stays 31
+PASS AR-10 chamber: RoundsToLoad 11 from 20, 30 from empty, 5 with only 5 in reserve
+PASS AR-10 chamber: CanReload false at 31, true at 30 with a reserve, false without a reserve
+PASS Bullet enum: the AR-10 bullet is appended (16), the older values keep their numbers
+PASS AR-10 damage at 0 / 500 / 1000 / 2000 / 3000 u: 70 / 68 / 67 / 64 / 62
+PASS AR-10 head shot x4 -> 280
+PASS armoury AR-10: primary free -> TakeWeapon, held -> TakeAmmo, at the cap -> RefuseAtCap, another primary -> RefuseSlotFull, none left -> Empty
+PASS armoury AR-10: a new AR-10 from a display starts in Semi (P12p, Semi-only rule)
+PASS AR-10 scope row: FOV 40, no crosshair unscoped, view model hidden, no resume after a shot, tap 1.5, zoom picks the tier, reticle and click paths, valid
+PASS AR-10 class rule: a sniper rifle shows no crosshair unscoped (P12q)
+PASS GetProfile ids 0..31 -> nullptr except 16 (USP), 17 (FAMAS G2), 18 (AWP), 19 (AUG A2), 20 (AR-10), 21 (M3) and 26 (Colt Python)
+PASS P12s GetProfile 20 -> the AR-10, Settle archetype
+PASS P12s AR-10 scoped right after a shot: standing 0.0175, ducking 0.014
+PASS P12s AR-10 scoped standing 0.25 s after a shot: 0.0131 (CS acc 0.7375)
+PASS P12s AR-10 scoped settled (0.943 s): standing 0.001, ducking 0.0008
+PASS P12s AR-10 scoped standing at 5 s: still 0.001
+PASS P12s AR-10 unscoped = scoped + 0.025 (standing and ducking, at five ages)
+PASS P12s AR-10 moving at 150 u/s or faster: 0.15 at every age (+ 0.025 unscoped)
+PASS P12s AR-10 air: 0.1575 at every age (TF deviation, OQ-S4), + 0.025 unscoped
+PASS P12s AR-10 80 u/s settled: the AWP movement blend (10 -> 150 u/s)
+PASS P12s AR-10 ResetState keeps the age (Settle: the clock survives holster, deploy and reload)
+PASS P12s AR-10 MarkRested: the next shot is the settled one
+PASS P12s AR-10 ConsumeShot( rested ): 0.001, then age 0 and the next spread 0.0175
+PASS P12s CsSniperPunch: punch ( 0, 0 ), up 1, side 0.5 -> ( -1, 0.5 )
+PASS P12s CsSniperPunch: punch ( -4, 1 ), up 1, side -0.5 -> ( -4 - ( 1 + -1 ), 0.5 )
+PASS P12s CsSniperPunch: punch ( -2, 0 ), up 0.75 -> -2.25
+PASS P12s CsSniperPunch: identical inputs give identical outputs (pure)
+PASS P12s AR-10 row: FOV 40, no crosshair unscoped, view model hidden zoomed, no resume after a shot, tap 1.5, zoomSelectsTier true
+PASS P12s AR-10 row: valid, with its own reticle and click sound
+PASS P12s AR-10: ToggleFov 0 -> 40 -> 0, 40 counts as zoomed
+PASS P12s AccuracyMode AR-10: zoomed -> Primary (scoped tiers), unzoomed -> Secondary, secondaryHeld ignored
+PASS P12s AR-10 SecondaryAttack: toggles 0 -> 40 -> 0 and sets the next secondary attack +0.3
+PASS P12s AR-10: a shot while zoomed keeps FOV 40 and resume 0
+PASS P12s AR-10: the cycle after a shot is 0.25 s
+PASS P12s AR-10: GetSpeedPenalty is 100 while zoomed (150 u/s)
+PASS P12s AR-10: GetSpeedPenalty is 40 while not zoomed (210 u/s)
+PASS P12s AR-10 Reload with rounds missing: FOV 0, resume 0
+PASS P12s AR-10 Holster: FOV 0
+PASS P12s AR-10 crosshair: not zoomed -> Hidden (hipHidden, no dynamic crosshair)
+PASS P12s AR-10 crosshair: zoomed with the scope overlay on -> Hidden
+PASS P12s AR-10 crosshair: a Settle profile (the AWP kind)
+PASS registry: HK USP, Colt Python, AWP, M3 and AR-10 support exactly Semi and default to Semi (the FAMAS and AUG rows are separate)
+PASS AR-10 ItemInfo: id 20, slot 0, position 5, clip 30, weight 20, 556nato, max 180
+PASS AR-10: born in Semi, modes 1 (Semi only), speed penalty 40 (210 u/s)
+PASS AR-10: weapon id 20, its own scope row, the dry-fire click path
+PASS AR-10: SetTriggerMode refuses Full-Auto (2), Burst (4), 0 and 3, the mode stays Semi
+PASS AR-10: the T key is refused as single-mode, the mode stays Semi, the latch is set
+PASS AR-10: FallbackShootAnimLength of shoot1-2 is 0.886 s, the others 0
+PASS AR-10 Semi: Fire held 2 s -> exactly 1 round
+PASS AR-10 Semi: a click every 0.06 s for 1.2 s -> 4 to 5 rounds, each at least 0.25 s (+-1 frame) after the last
+PASS AR-10 zoom: the secondary attack zooms to FOV 40, the speed penalty is 100 (150 u/s)
+PASS AR-10 zoom: a second press 0.1 s later is ignored (0.3 s between toggles)
+PASS AR-10: a zoomed shot keeps FOV 40, no resume flag (no drop-and-resume)
+PASS AR-10 zoom: the next press after 0.3 s zooms out, the penalty is 40 (210 u/s)
+PASS AR-10 reload with rounds missing: FOV 0, no resume
+PASS AR-10 tactical reload: the zoom does not come back; clip 20 -> 31 (30 + chambered), reserve 90 -> 79
+PASS AR-10: no reload at 31, and the zoom stays
+PASS AR-10 Holster: zoom 0
+PASS AR-10 empty reload: clip 0 -> 30, reserve 90 -> 60
+PASS AR-10: the first shot kicks up 0.75 to 1.25 and sideways at most 0.75 (CS SG550)
+PASS AR-10: the second shot adds up + punch.x * 0.25 (up 0.75 to 1.25)
+PASS AR-10 empty: no round fires, the dry click latches, the zoom stays
+PASS installed model: AR-10 shoot1-2 length 0.8857 s is within 1 ms of the fallback constant 0.8857
