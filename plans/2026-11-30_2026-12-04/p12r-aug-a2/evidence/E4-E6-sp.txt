@@ -1,0 +1,64 @@
+TFANIMSYNC from=1381126738 to=6 side=client
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFSCOPE viewmodel hidden=0
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+TFANIMSYNC from=0 to=2 side=client
+TFMODELSOUND weapons/aug_boltpull.wav
+BB tf_dev_trigger 
+TFTRIGGER state w=aug-a2 mode=full-auto mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB FA hold 
+BB T to semi 
+TFTRIGGER switch w=aug-a2 from=full-auto to=semi side=client
+TFTRIGGER switch w=aug-a2 from=full-auto to=semi side=server
+TFTRIGGER state w=aug-a2 mode=semi mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB semi hold 
+BB T to FA 
+TFTRIGGER switch w=aug-a2 from=semi to=full-auto side=client
+TFTRIGGER switch w=aug-a2 from=semi to=full-auto side=server
+BB zoom 
+TFSCOPE zoom=1 fov=55 side=client
+TFSCOPE zoom=1 fov=55 side=server
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE baked w=aug-a2 tap=1.50 sigma=5.00 px at 1080 reticle=1 min_alpha_surround=1.000 min_alpha_reticle=0.251 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+BB zoom FA hold 
+BB zoom moving 
+TFSCOPE blur steady=0 amount=0.067
+TFSCOPE overlay level=1 amount=0.13 floor=0.25
+TFSCOPE overlay level=2 amount=0.33 floor=0.25
+TFSCOPE overlay level=3 amount=0.53 floor=0.25
+TFSCOPE overlay level=4 amount=0.73 floor=0.25
+TFSCOPE overlay level=5 amount=0.93 floor=0.25
+TFSCOPE blur steady=1 amount=0.933
+TFSCOPE overlay level=4 amount=0.87 floor=0.25
+TFSCOPE overlay level=3 amount=0.67 floor=0.25
+TFSCOPE overlay level=2 amount=0.47 floor=0.25
+TFSCOPE overlay level=1 amount=0.27 floor=0.25
+TFSCOPE overlay level=0 amount=0.07 floor=0.25
+BB reload 
+TFSCOPE zoom=0 (reload) fov=0 side=client
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFSCOPE viewmodel hidden=0
+TFMODELSOUND weapons/mac10_boltpull.wav
+TFMODELSOUND weapons/aug_clipout.wav
+TFMODELSOUND weapons/aug_clipin.wav
+TFMODELSOUND weapons/aug_boltslap.wav
+TFMODELSOUND weapons/aug_boltpull.wav
+BB unzoomed screenshot with crosshair 
+BB zoom then holster 
+TFSCOPE zoom=1 fov=55 side=client
+TFSCOPE zoom=1 fov=55 side=server
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFTRIGGER drop w=hk-usp mode=semi player=1
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFANIMSYNC from=3 to=6 side=client
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFSCOPE viewmodel hidden=0
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+BB end 
