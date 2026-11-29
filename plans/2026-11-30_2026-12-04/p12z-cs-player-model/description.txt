@@ -1,0 +1,23 @@
+P12z — the Counter-Strike player model (terror.mdl) and CS rifle animation sets, with a scoped set while zoomed (requested by the human on 2026-11-30)
+
+NOTE: written by the architect, not by the product-owner. The human sent this requirement straight to the architect (no
+product-owner pass). This file only restates the human's words; it adds no scope. The product-owner may rewrite it.
+
+Requirement (human's words, in substance):
+  1. Use the Counter-Strike player model for the player. Source:
+     C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror\
+     (it contains only terror.mdl).
+  2. For every rifle, sniper rifles included, use the CS player-model sequences for holding an AK-47 for now:
+     ref_xxx_ak47, crouch_xxx_ak47 and so on ("couch" in the request means crouch_*). Standing, crouching, aim, shoot
+     and reload sequences all use the ak47 set.
+  3. While the player is zoomed/scoped, switch to the sequence set of a different rifle that looks right for aiming down
+     a scope; it should look realistic. Inspect the sequence list in terror.mdl and propose which set to use, with a
+     reason and the alternatives.
+
+Constraints relayed with the request:
+  - The model is a third-party asset: never committed; it reaches a dev install only through
+    scripts\import-dev-assets.bat. Personal use at home, so CS assets on a dev install are fine.
+  - Single-player and multiplayer. Game code in the game/primext fork; never edit the engine.
+  - The zoom switch hooks into the existing scoped-weapon framework (P12q; P12r AUG, P12s AR-10, the AWP).
+  - Pistols, knives, shotguns and SMGs: scope is rifles unless the human says otherwise (open question).
+  - Tests: in-game checks in SP and MP, including listen-server third-person observation.

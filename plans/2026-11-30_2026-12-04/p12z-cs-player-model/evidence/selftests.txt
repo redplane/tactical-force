@@ -1,0 +1,119 @@
+# tf_*_selftest summaries (dev build, SP fy_dust_c11)
+tf_weapons_selftest: 421 passed, 0 failed
+tf_accuracy_selftest: 262 passed, 0 failed
+tf_scope_selftest: 117 passed, 0 failed
+tf_crosshair_selftest: 184 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 304 passed, 0 failed
+tf_player_anim_selftest: 45 passed, 0 failed, 0 skipped
+
+(no FAIL/SKIP lines above = none)
+
+PASS the USP, Colt and AWP rows keep the CsPower falloff
+PASS armoury FAMAS: primary free -> TakeWeapon
+PASS armoury FAMAS: FAMAS held -> TakeAmmo
+PASS armoury FAMAS: reserve at 180 (6 magazines of 30) -> RefuseAtCap
+PASS armoury FAMAS: another primary held -> RefuseSlotFull
+PASS armoury FAMAS: nothing left -> Empty
+PASS armoury AUG: primary free -> TakeWeapon, AUG held -> TakeAmmo, at the cap -> RefuseAtCap, another primary -> RefuseSlotFull
+PASS armoury AUG: a new AUG from a display starts in Full-Auto (P12p)
+PASS armoury AR-10: primary free -> TakeWeapon, held -> TakeAmmo, at the cap -> RefuseAtCap, another primary -> RefuseSlotFull, none left -> Empty
+PASS armoury AR-10: a new AR-10 from a display starts in Semi (P12p, Semi-only rule)
+PASS AWP: 5 and 10 u/s equal the still value
+PASS AWP: 150, 200 and 250 u/s equal the moving value
+PASS USP, Colt Python and AWP keep the Spread crosshair model
+PASS the USP, Colt, AWP and M3 profiles are unchanged by the Rifle kind (spot values)
+PASS P12r AUG: Full-Auto and Semi give the same spread in every tier and at every shot count (CS has no full-auto penalty for the AUG)
+PASS P12u AR-10: drop 5 per shot, min 70 and stable time 1.5 s (the defaults)
+PASS P12u AR-10: the first shot has no sustained spread, then 100 -> 95
+PASS P12u AR-10: -5 per shot down to the 70 % floor in six shots
+PASS P12u AR-10: eight shots 0.25 s apart, standing still: the accuracy is far below 100 % (never keeps it)
+PASS P12u AR-10: 1.9 s of rest (0.3 s hold + 1.5 s) restores it
+PASS P12r AUG: ToggleFov 0 -> 55 -> 0, 55 counts as zoomed
+PASS P12r AccuracyMode AUG: the zoom is ignored (secondaryHeld decides, the non-scoped rule)
+PASS P12r AUG: a shot while zoomed keeps FOV 55 and resume 0 (no drop-and-resume)
+PASS P12r AUG: the cycle after a zoomed shot is 0.135 s
+PASS P12r AUG: the cycle after an unzoomed shot is 0.0825 s
+PASS P12s AR-10: ToggleFov 0 -> 40 -> 0, 40 counts as zoomed
+PASS P12s AccuracyMode AR-10: zoomed -> Primary (scoped tiers), unzoomed -> Secondary, secondaryHeld ignored
+PASS P12s AR-10: a shot while zoomed keeps FOV 40 and resume 0
+PASS P12s AR-10: the cycle after a shot is 0.25 s
+PASS P12s AR-10: GetSpeedPenalty is 100 while zoomed (150 u/s)
+PASS P12s AR-10: GetSpeedPenalty is 40 while not zoomed (210 u/s)
+PASS hudName of USP, Colt Python, AWP, M3
+PASS registry: HK USP, Colt Python, AWP, M3 and AR-10 support exactly Semi and default to Semi (the FAMAS and AUG rows are separate)
+PASS contexts: the registry row and the context agree on the supported mask and the default (USP, Colt, AWP, M3)
+PASS AWP: a second shot at the cycle moves the queued start to the end of its own animation
+PASS AWP: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS AWP: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS AWP: the automatic reload starts when the last-round animation ends (1.9143 s), not at the cycle time 1.450
+PASS AWP: with Fire held through the end there is no automatic reload until release
+PASS AWP: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS ArmouryMode: USP, Colt, AWP and M3 give Semi, the FAMAS and the AUG A2 give Full-Auto
+PASS FAMAS: born in Full-Auto, modes 7, burst of 3
+PASS FAMAS: SetTriggerMode accepts 1, 2 and 4
+PASS FAMAS: SetTriggerMode refuses 0, 3 and 8, the mode stays
+PASS FAMAS: FallbackShootAnimLength of shoot1-3 is 1.0 s, the others 0
+PASS FAMAS: no reload at 31 (full with the chambered round)
+PASS AUG: born in Full-Auto, modes 3 (Semi + Full-Auto), speed penalty 10
+PASS AUG: weapon id 19, its own scope row, the dry-fire click path
+PASS AUG: SetTriggerMode accepts 1 and 2
+PASS AUG: SetTriggerMode refuses Burst (4), 0, 3 and 8, the mode stays
+PASS AUG: the T cycle is Full-Auto -> Semi -> Full-Auto
+PASS AUG: FallbackShootAnimLength of shoot1-3 is 0.4 s, the others 0
+PASS AUG: the zoom stays through full-auto fire (FOV 55, no resume flag)
+PASS AUG: no reload at 31, and the zoom stays
+PASS AR-10: born in Semi, modes 1 (Semi only), speed penalty 40 (210 u/s)
+PASS AR-10: weapon id 20, its own scope row, the dry-fire click path
+PASS AR-10: SetTriggerMode refuses Full-Auto (2), Burst (4), 0 and 3, the mode stays Semi
+PASS AR-10: the T key is refused as single-mode, the mode stays Semi, the latch is set
+PASS AR-10: FallbackShootAnimLength of shoot1-2 is 0.886 s, the others 0
+PASS AR-10: a zoomed shot keeps FOV 40, no resume flag (no drop-and-resume)
+PASS AR-10: no reload at 31, and the zoom stays
+PASS AR-10: the first shot kicks up 0.75 to 1.25 and sideways at most 0.75 (CS SG550)
+PASS AR-10: the second shot adds up + punch.x * 0.25 (up 0.75 to 1.25)
+PASS ForClass( Rifle ) = { ak47, rifle, reload }
+PASS ForClass( MarksmanRifle ) = { ak47, rifle, reload }
+PASS ForClass( SniperRifle ) = { ak47, rifle, reload }
+PASS ForClass( Pistol ) and ( Shotgun ) = nullptr (they keep onehanded / shotgun)
+PASS ForClass( out of range ) = nullptr
+PASS registry: USP, Colt and M3 have no set
+PASS Resolve: no set -> the deploy extension (scoped or not)
+PASS Resolve: no set and no deploy extension -> empty string
+PASS Resolve: a set, not scoped -> ak47
+PASS Resolve: a set, scoped -> rifle
+PASS Resolve: a set with no scoped member, scoped -> the hip set
+PASS PickGait: ducking, 0 -> CrouchIdle, 0.1 -> CrouchMove
+PASS PickGait: standing, 0 -> Idle, 0.1 -> Walk
+PASS PickGait: 134.9 and 135 -> Walk
+PASS PickGait: 135.1 and 250 -> Run
+PASS PickGait: airborne 1 -> Jump, 2 -> LongJump (any speed)
+PASS PickGait: airborne wins while ducking
+PASS GaitActivity: the documented ACT_* of each gait
+PASS TorsoYawBlend( 0 ) = 128 (centre column)
+PASS TorsoYawBlend( +90 ) = 0, ( -90 ) = 255
+PASS TorsoYawBlend( +45 ) = 64, ( -45 ) = 191 (+-1)
+PASS TorsoYawBlend( +120 ) = 0 and ( -180 ) = 255 (clamped)
+PASS TorsoYawBlend( NaN ) = 128
+PASS AWP: FOV 0, no resume -> not aiming scoped, ak47 (deploy ext 'bow' ignored)
+PASS AWP: zoomed (FOV 40) -> aiming scoped, rifle
+PASS AWP: FOV 0 with the resume pending -> still aiming scoped (rifle)
+PASS AWP: Holster() -> FOV 0, resume 0, not aiming scoped, ak47
+PASS AR-10: FOV 0, no resume -> not aiming scoped, ak47 (deploy ext 'bow' ignored)
+PASS AR-10: zoomed (FOV 55) -> aiming scoped, rifle
+PASS AR-10: FOV 0 with the resume pending -> still aiming scoped (rifle)
+PASS AR-10: Holster() -> FOV 0, resume 0, not aiming scoped, ak47
+PASS AUG: FOV 0, no resume -> not aiming scoped, ak47 (deploy ext 'bow' ignored)
+PASS AUG: zoomed (FOV 55) -> aiming scoped, rifle
+PASS AUG: FOV 0 with the resume pending -> still aiming scoped (rifle)
+PASS AUG: Holster() -> FOV 0, resume 0, not aiming scoped, ak47
+PASS FAMAS: never scoped (even at FOV 40), ak47
+PASS USP, Colt and M3: their deploy extension is kept (onehanded, onehanded, shotgun)
+PASS pistol with no deploy extension -> empty string
+PASS an id with no registry row -> the deploy extension
+PASS terror.mdl: {ref,crouch} x {aim,shoot,reload} x {ak47,rifle} all exist
+PASS terror.mdl: {ref,crouch} x {aim,shoot} x {onehanded,shotgun} all exist
+PASS terror.mdl: the ak47 and rifle aim and shoot sequences have 9 blends
+PASS terror.mdl: every gait activity (idle, walk, run, crouchidle, crouch, hop, leap) finds a sequence
+PASS terror.mdl: there is no deep_idle (why the standing gait is idle1)
