@@ -1226,6 +1226,11 @@ Terms used below:
 | F12.8 | Ammo panel: ammo icon replaces the "AMMO" label      | Must   | P12h ammo panel icon         | F12.6 |
 | F12.9 | Firing modes (Semi / Full-Auto); no reload during the shoot animation, queued | Must | P12i firing modes | F12.7 (code), F12.4; after F12.8 in the queue |
 | F12.10 | HUD icons for HP and AC; panels scale with the screen (25 % caps) | Must | P12j HUD icons and scale | F12.6, F12.8; after F12.9 in the queue |
+| F12.13 | Firing mode kept on drop                          | Must   | P12p fire-mode drop and armoury default | F12.9, F12.5 (P12o-A/B, P12m and F11.4 as delivered) |
+| F12.14 | Armoury pick-up firing mode (Full-Auto > Semi > own default) | Must | P12p fire-mode drop and armoury default | F12.9, F12.5 (P12o-A/B, P12m as delivered) |
+| F12.15 | Scoped-weapon framework (every scope behaves like the AWP; only sniper rifles hide the crosshair) | Must | P12q scoped-weapon framework | F11.15, F12.7, F12.9; after F12.13/F12.14 in the queue |
+| F12.16 | AUG A2 marksman rifle (`weapon_auga2`)            | Must   | P12r AUG A2                  | F12.15, F12.14, F12.5 (P12o-B 5.56 NATO, P12m as delivered) |
+| F12.17 | AR-10 semi-automatic sniper rifle (`weapon_ar10`) | Must   | P12s AR-10                   | F12.16 (shared files), F12.15, F12.14, F12.7 |
 
 Build order (OQ-G2): P12a and P12b in parallel (they share no behaviour; their fork releases still go out one after
 the other, each from the latest tag), then P12c, P12d, P12e strictly in sequence. P12d needs P12c so the M3 is born
@@ -1604,6 +1609,92 @@ quarter of its width or height.
   F12.6's "numbers smaller than P12a" is superseded (digits become about 32 px at 1080, larger than P12a's 24 px);
   P12h A3 (icon at native size, per-weapon row heights) is superseded by equal row heights.
 
+### F12.13 and F12.14 — Firing mode kept on drop; armoury pick-up firing mode (P12p)
+
+Requested by the human on 2026-11-29 (relayed by the main session): "When a weapon is dropped, its current fire mode
+is kept; whoever picks it up gets the same fire mode it had when dropped." and "When picking a weapon up from an
+armoury entity, default to full-auto if the weapon supports multiple modes, otherwise semi-auto (priority: full auto >
+semi auto)." Written by the architect without a product-owner pass; scope approved by the human on 2026-11-29
+("approve all"). Full text in `p12p-fire-mode-drop-and-armoury-default/description.txt`. Expected tag tf-base-40.
+
+**User stories.** As a player, when I pick up a rifle someone dropped, it fires in the mode its owner left it in. As a
+player on a CS map, a rifle I take from an armoury display is ready for automatic fire when it has it.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given a G drop, an MP death drop or a give-replace drop, when anyone picks the box up (SP and MP, cl_lw 1 and 0),
+  then the weapon fires in the mode it had when dropped and the HUD indicator shows it at once (F12.13).
+- Given an SP save and load with the weapon lying in a box, then the mode is kept (F12.13).
+- Given a weapon taken new from an `armoury_entity`, then it starts in Full-Auto if supported, else Semi if supported,
+  else its own default; an ammo-only take changes nothing (F12.14).
+- Given give, the spawn loadout or a map-placed weapon entity, then the registry default mode is used (unchanged).
+- Self-tests pass; clean x64 build; SP and listen-server smoke runs logged; no `Host_Error`.
+
+### F12.15 — Scoped-weapon framework (P12q)
+
+Requested by the human on 2026-11-29: "Every scoped weapon behaves like the AWP when zoomed (blur, etc.)" and "Marksman
+rifles like the AUG show a crosshair when not zoomed. Among guns, only sniper rifles have no dynamic crosshair."; each
+scoped weapon has its own reticle sprite. The architect split this enabling task out of the AUG A2 / AR-10 request;
+scope approved by the human on 2026-11-29 ("approve all"). Full text in `p12q-scoped-weapon-framework/description.txt`.
+Expected tag tf-base-41.
+
+**User story.** As a player, every scope looks and feels the same (black surround, reticle, blur while moving, no gun
+model, no crosshair) whatever the scoped weapon, and only sniper rifles hide the crosshair when not zoomed.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given any scoped weapon, then the zoomed behaviour (overlay, reticle, overlay-only movement blur, hidden view model,
+  both crosshairs hidden, zoom click, zoom dropped on reload / holster / death, one zoom level) is shared and driven
+  by per-weapon data; the reticle sprite is per weapon.
+- Given every weapon's class (pistol, shotgun, rifle, marksman rifle, sniper rifle), then a self-test proves exactly
+  the sniper rifles hide the crosshair when not zoomed.
+- Given the AWP, then it behaves exactly as before (FOV, resume after a shot, blur, sounds, speed, accuracy, network).
+- Self-tests pass; clean x64 build; SP and listen-server AWP smoke runs logged; no `Host_Error`.
+
+### F12.16 — AUG A2 marksman rifle (P12r)
+
+Requested by the human on 2026-11-29: add `weapon_auga2` (Steyr AUG A2) from third-party model, sound and scope packs
+(dev install only), CS AUG zoom level with the AWP's scope look and behaviour, dynamic crosshair when not zoomed, Semi
+and Full-Auto, the CS armoury index of `weapon_aug` gives it. Scope approved by the human on 2026-11-29 ("approve
+all"), including the five existing self-test changes listed in its design. Full text in `p12r-aug-a2/description.txt`.
+Expected tag tf-base-42.
+
+**User story.** As a player I can take an AUG A2 (armoury on CS maps, or give), fire it in Semi or Full-Auto, and zoom
+into a scope that looks and behaves like the AWP's, with the crosshair visible when not zoomed.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given give or armoury item 7, then the player gets the AUG A2 in the primary slot with 30 loaded plus the 5.56 NATO
+  reserve; the armoury copy starts in Full-Auto (F12.14).
+- Given T while idle, then the mode switches Semi <-> Full-Auto and the HUD shows 1 / 2 bullets.
+- Given right click, then one zoom level at FOV 55 with the AWP's scope look and the AUG's own reticle; the zoom drops
+  on reload, weapon switch and death. Not zoomed, the dynamic crosshair is shown and reacts.
+- Given firing, then handling follows CS 1.6's AUG, with the deviations listed in the design.
+- Third-party assets reach the dev install only through `scripts\import-dev-assets.bat`, never committed; self-tests,
+  clean x64 build, SP and listen-server smoke runs pass with no `Host_Error`.
+
+### F12.17 — AR-10 semi-automatic sniper rifle (P12s)
+
+Requested by the human on 2026-11-29: add `weapon_ar10` from a third-party pack (dev install only) with its own scope
+sprite; a sniper rifle, Semi only, no dynamic crosshair, AWP-style scope; the CS armoury index of `weapon_sg550` gives
+it. The human added a round in the chamber (30 + 1). Scope approved by the human on 2026-11-29 ("approve all"),
+including the five existing self-test changes listed in its design. Full text in `p12s-ar-10/description.txt`.
+Expected tag tf-base-43.
+
+**User story.** As a player I can take an AR-10 (armoury or give) and use it as a semi-automatic sniper rifle whose
+scope looks and behaves like the AWP's.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given give or armoury item 21, then the player gets the AR-10 in the primary slot with 30 loaded and the reserve; it
+  fires Semi only (T refused, HUD 1 bullet).
+- Given a reload with rounds left, then it fills to 30 + 1; from empty, to 30.
+- Given not zoomed, then no crosshair; zoomed, the AWP overlay with the AR-10's own reticle, movement blur, hidden view
+  model and crosshairs, zoom click; the zoom drops on reload, switch and death.
+- Given firing, then handling follows CS 1.6's SG550, with the deviations listed in the design.
+- Third-party assets only through `scripts\import-dev-assets.bat`, never committed; self-tests, clean x64 build, SP
+  and listen-server smoke runs pass with no `Host_Error`.
+
+**Out of scope / assumptions (F12.13 to F12.17)**
+- New ammo types (both rifles use 5.56 NATO), new settings, a second zoom level for any scoped weapon.
+- Build order is strict: P12p, P12q, P12r, P12s, each a fork PR then an `hl` PR.
+
 ### Open questions (P12)
 
 None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
@@ -1643,3 +1734,8 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   result", relayed by the main session). It supersedes F12.6's "AC" / "HP" text labels and "numbers smaller than
   P12a", and P12h A3 (native-size ammo icon, per-weapon row heights); it changes the P12f/P12h `tf_hud_selftest`
   exact-geometry checks (flagged to the human as risks, pre-approved). Ordered after F12.9; expected tag tf-base-33.
+- 2026-11-29: F12.13 to F12.17 added (tasks `p12p-fire-mode-drop-and-armoury-default/`,
+  `p12q-scoped-weapon-framework/`, `p12r-aug-a2/`, `p12s-ar-10/`). The architect drafted the four `description.txt`
+  files without a product-owner pass; the human approved their scope on 2026-11-29 ("approve all", relayed by the
+  main session) and the DRAFT markers were lifted with the content unchanged. IDs F12.11 and F12.12 are reserved for
+  P12o (suggested in `p12o-famas-burst-mode/architecture-design.md`) and are not yet written up here.

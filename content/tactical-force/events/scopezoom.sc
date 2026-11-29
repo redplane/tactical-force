@@ -1,0 +1,1 @@
+// Scoped-weapon zoom click event (P12q, replaces awpzoom.sc). The handler is in the client DLL (CScopeZoomEvent, iparam1 = weapon id); this file only has to exist so multiplayer clients can validate the event resource.

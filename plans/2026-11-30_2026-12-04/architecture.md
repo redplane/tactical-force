@@ -336,3 +336,61 @@ Dependency direction is unchanged: pure tables and rules (`tf_ammo`, `tf_ballist
   (shotgun reload), `:2477-2860` (`CArmoury`); [CSC] adds `cl_dll/events/event_m3.cpp`, at the same pins.
 - **Recorded deviations from CS (P12d/P12e):** 6 pellets with a linear damage curve; the TF reload interrupt; carry 40;
   no M3 tracer; armouries refill only on a map restart; unmapped armoury items are removed.
+
+---
+
+# P12p-P12s — firing mode on drop and armoury, scoped-weapon framework, AUG A2, AR-10 (added 2026-11-29)
+
+Added by the architect on 2026-11-29 from the human's request (relayed by the main session; no product-owner pass). Each
+folder has a `description.txt` marked **DRAFT** for the product-owner or the human, and an `architecture-design.md`.
+`goal.md` and `features.md` are product-owner files and were not edited (suggested rows F12.13-F12.17).
+
+| Order | Task folder | Fork tag | Status |
+|---|---|---|---|
+| 1 | `p12p-fire-mode-drop-and-armoury-default/` | `tf-base-40` (from `tf-base-39`) | **ready, developer started 2026-11-29** (OQ-P1, OQ-P2 approved): requirement 3 already holds by construction (same weapon entity in the box); the task adds the evidence, pick-up/drop logs and a rule-R fix path; requirement 4 = pure `tf_trigger::ArmouryMode` (Full-Auto > Semi > own default) applied only in the armoury path; no existing test changes |
+| 2 | `p12q-scoped-weapon-framework/` | `tf-base-41` | **ready**: `CScopedWeaponContext` extracted from the AWP; `tf_scope` rows gain `zoomSelectsTier`, `reticleSprite`, `zoomSound`; per-weapon reticle cache; shared `events/scopezoom.sc` replaces `awpzoom.sc`; virtual `WriteNetExtra`/`ReadNetExtra` replaces the id chains (today a second scope row would `std::terminate` in `As<CAWPWeaponContext>()`); `WeaponClass` in the registry with the checked rule "only sniper rifles hide the crosshair unscoped"; AWP unchanged; no existing test changes |
+| 3 | `p12r-aug-a2/` | `tf-base-42` | **ready** (human 2026-11-29: the 5 existing self-test changes of §8.1 and OQ-R1..R7 at the defaults approved): `weapon_auga2` id 19, MarksmanRifle, Semi + Full-Auto (default FA), FOV 55, CS AUG handling (Rifle kind, CS kick), 5.56 NATO, armoury item 7 (4 of them on `fy_dust_c11`); import 82 → 96 |
+| 4 | `p12s-ar-10/` | `tf-base-43` | **ready** (human 2026-11-29: the 5 existing self-test changes of §8.1 approved; OQ-S3 = 30 + 1, the other OQ-S at the defaults): `weapon_ar10` id 20, SniperRifle, Semi only, 30 + 1 chambered round (human, 2026-11-29, OQ-S3), FOV 40 one level, CS SG550 handling (Settle kind reproduces the CS time-based accuracy exactly), 5.56 NATO, armoury item 21; import 96 → 108 |
+
+Order is strict: P12q needs P12p's tag only as a base (no code dependency), P12r needs P12q's framework and P12p's armoury
+rule, P12s shares P12r's files. Each is a fork PR (`tf/<slug>`) then an `hl` PR (`features/<slug>`) bumping the gitlink.
+
+## Module map (P12p-P12s, fork)
+
+| Module | Where | Role | Task |
+|---|---|---|---|
+| `tf_trigger::ArmouryMode` | `game_shared/weapons/tf_trigger_mode.h` | the mode of a weapon taken new from an armoury | P12p |
+| `CBasePlayer::TF_GiveNewItem( classname, armouryMode )` | `server/player.cpp` | sets the armoury mode between spawn and touch | P12p |
+| `tf_scope` (changed) | `game_shared/weapons/tf_scope.{h,cpp}` | rows + reticle, zoom sound, tier rule; `DecideZoomResume` moved from `awp` | P12q |
+| `CScopedWeaponContext` (new) | `game_shared/weapons/tf_scoped_weapon.{h,cpp}` | zoom toggle, drop on holster/reload, drop-and-resume, resume flag in `iuser3` | P12q |
+| `WeaponNetExtra` + virtual hooks | `game_shared/weapon_context.h` | weapon-owned `iuser3`/`fuser2`/`fuser3`, no id chains | P12q |
+| `WeaponClass` | `game_shared/weapons/tf_weapon_registry.{h,cpp}` | pistol, shotgun, rifle, marksman rifle, sniper rifle; `HidesHipCrosshair` | P12q |
+| `CScopeZoomEvent`, reticle cache | `client/events/scope_zoom_event.*`, `client/hud_sniper_scope.cpp`, `scope_math` | one zoom click for every scope; one reticle set per weapon | P12q |
+| `CAugA2WeaponContext`, `CAugA2`, AUG event | `game_shared/weapons/aug_a2.*`, `server/weapons/weapon_auga2.*`, `client/events/auga2_fire_event.*` | the AUG A2 | P12r |
+| `CAR10WeaponContext`, `CAR10`, AR-10 event, `tf_recoil::CsSniperPunch` | `game_shared/weapons/ar10.*`, `server/weapons/weapon_ar10.*`, `client/events/ar10_fire_event.*`, `tf_recoil` | the AR-10 | P12s |
+
+Dependency direction unchanged: pure tables/rules ← weapon contexts (now via `CScopedWeaponContext` for scoped weapons) ←
+server entities, client events, prediction ← HUD ← renderer hook.
+
+## Cross-cutting (P12p-P12s)
+
+- **IDs:** `weapon_auga2` = 19, `weapon_ar10` = 20 (lowest free in [16, 32); CS 8 and 13 are in the HL range). Bullets
+  `BULLET_PLAYER_556NATO_AUG` = 15 (32 dmg), `BULLET_PLAYER_556NATO_AR10` = 16 (70 dmg). No new ammo type (5.56 NATO,
+  P12o-B; OQ-S1). Armoury items 7 (AUG, retail CS) and 21 (SG550, ReGameDLL).
+- **Scoped weapons (P12q rule):** shared = overlay look, the row's reticle, overlay-only movement blur, view model hidden,
+  both crosshairs hidden, zoom click, one zoom level, zoom dropped on reload/holster/death. Per weapon = FOV, drop-and-resume
+  after a shot (AWP yes; AUG, AR-10 no, as CS), zoomed speed penalty (AWP, AR-10 yes; AUG no, as CS), whether the zoom
+  selects the accuracy tier (snipers yes; AUG no). OQ-Q1: this split was approved by the human on 2026-11-29 (OQ-Q2 black reticles and OQ-Q3 the AUG's own marksman-rifle class also approved).
+- **Crosshair rule:** only `WeaponClass::SniperRifle` hides the dynamic crosshair when not zoomed (AWP, AR-10); the AUG
+  (MarksmanRifle) shows it. Checked by a self-test over every registry row.
+- **Configuration:** new import-script env vars `TF_AUG_ADDON_DIR`, `TF_AUG_SOUND_DIR` (P12r), `TF_AR10_ADDON_DIR` (P12s);
+  `TF_SCOPE_ADDON_DIR` and `CS_ROOT` reused. No new cvars. No secrets.
+- **Assets:** AUG models (no licence file), CS RED AUG sounds, AR-10 pack (credits file, no licence), two reticles from the
+  high-resolution scopes pack, CS HUD sheets `640hud14/15`, CS `zoom.wav`/`dryfire_rifle.wav`: dev install only,
+  hash-pinned, all-or-nothing blocks; import 82 → 96 → 108 files. Every source WAV was checked: no truncated `data` chunk
+  (no repair needed). The AR-10 draw sound `sbr_forearm.wav` baked into its model is missing from the pack (OQ-S7).
+- **Existing tests:** P12p and P12q change none. P12r and P12s each need five existing self-test changes (mode-table row
+  count, profile-id exceptions, world-model guard, armoury counts and unmapped-item lists); listed in their §8.1 and
+  approved by the human on 2026-11-29.
+- **References:** [RGD] adds `wpn_shared/wpn_aug.cpp`, `wpn_shared/wpn_sg550.cpp`, `weapons.h:754-771, 1982-1994`,
+  `weapons.cpp:2485, 2501, 2664, 2678`; [CSC] adds `cl_dll/events/event_aug.cpp`, `event_sg550.cpp`; same pins.

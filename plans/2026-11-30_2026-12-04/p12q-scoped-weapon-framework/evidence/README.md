@@ -1,0 +1,4 @@
+P12q evidence (fork tf-base-41). E1 self-tests (dev build, TF_DEV_TESTS): weapons 367 (+10), scope 92 (+32), others unchanged, 0 failed.
+E2 SP AWP: zoom, shot (drop + resume), blur, reload drop, holster, death: same TFSCOPE/TFSOUND sequence as before; TFSOUND weapons/awp/zoom_awp.wav from the row; baked line carries w=awp.
+E3/E4 listen server, client B cl_lw 1 and cl_lw 0: AWP zoom/shot/resume/kick client and server agree; M3 reload interrupt=1 on both sides; FAMAS full-auto. cl_lw 0: zero TFANIMSYNC; cl_lw 1: 4 TFANIMSYNC on client B at weapon deploys (pre-existing deploy-animation sync lines, P12p had the same kind), none on zoom or shot.
+E5 release smoke-map: OK. Not verified: no second scoped weapon exists yet (AUG, AR-10 follow in P12r/P12s), so the 4-slot reticle cache eviction is covered by the PickReticleSlot self-test only.

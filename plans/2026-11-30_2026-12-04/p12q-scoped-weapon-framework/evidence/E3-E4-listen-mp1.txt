@@ -1,0 +1,40 @@
+== host (mp1)
+TFSCOPE zoom=1 fov=40 side=server
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSCOPE resume fov=40 side=server
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFSCOPE zoom=1 fov=40 side=server
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFRELOAD m3 idle->start clip=5 reserve=32 interrupt=0 side=server p=2
+TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 side=server p=2
+TFRELOAD m3 insert->after clip=6 reserve=31 interrupt=1 side=server p=2
+TFRELOAD m3 after->idle clip=6 reserve=31 interrupt=0 side=server p=2
+== client B (mp1)
+MPB_JOINED 
+TFANIMSYNC from=0 to=5 side=client
+MPB E3 zoom 
+TFSCOPE zoom=1 fov=40 side=client
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+MPB E3 shot (drop+resume) 
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFKICK client start pitch=-8.000 yaw=0.609 seed=3956
+TFSCOPE resume fov=40 side=client
+MPB E3 move 
+MPB E3 reload 
+TFSCOPE zoom=0 (reload) fov=0 side=client
+MPB E3 zoom then switch 
+TFSCOPE zoom=1 fov=40 side=client
+TFSOUND weapons/awp/zoom_awp.wav ent=2
+TFANIMSYNC from=0 to=6 side=client
+MPB E4 m3 shots 
+MPB E4 m3 reload interrupt 
+TFRELOAD m3 idle->start clip=5 reserve=32 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 side=client
+TFRELOAD m3 insert->after clip=6 reserve=31 interrupt=1 side=client
+TFRELOAD m3 after->idle clip=6 reserve=31 interrupt=0 side=client
+TFANIMSYNC from=0 to=2 side=client
+MPB E4 famas full-auto 
+TFANIMSYNC from=3 to=4 side=client
+MPB_END 

@@ -1,0 +1,42 @@
+P12r — weapon_auga2: the Steyr AUG A2 marksman rifle (requested by the human on 2026-11-29)
+
+Reviewed by the product-owner 2026-11-29; feature F12.16 "AUG A2". Scope approved by the human on 2026-11-29 ("approve all", relayed by the main session); the text was
+written by the architect without a product-owner pass and is kept as approved.
+
+Depends on (as merged): P12q (scoped-weapon framework, tf-base-41), P12p (armoury firing-mode rule, tf-base-40),
+P12o-B (5.56 NATO ammo, Rifle accuracy kind, CS KickBack), P12m (carry), P12e (armoury), P11o (AWP scope look).
+Game-code change in the fork (tf-base-42), then the hl PR (gitlink, content, import script).
+
+Requirement (human's words, in substance):
+  - Add weapon_auga2 (Steyr AUG A2). Model and resources:
+    C:\Users\Techbank Software\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
+  - Sounds: C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
+  - Scope sprite: ...\high_resolution_scopes_f1905\High resolution scopes\1main\sprites, copied and renamed to the
+    TF convention.
+  - Zoom with the same zoom level as Counter-Strike's AUG, but the scope is drawn like the AWP's; when zoomed it
+    behaves like the AWP (blur, etc.).
+  - A marksman rifle: it shows the dynamic crosshair when not zoomed.
+  - Fire modes: semi-auto and full-auto.
+  - armoury_entity: the CS armoury index of weapon_aug gives weapon_auga2.
+
+User story:
+  - As a player I can take an AUG A2 (from an armoury on CS maps or with give), fire it in Semi or Full-Auto, and
+    zoom into a scope that looks and behaves like the AWP's, with the crosshair visible when I am not zoomed.
+
+Acceptance criteria:
+  1. give aug-a2 / give weapon_auga2 and armoury item 7 give the AUG A2 (primary slot), 30 rounds loaded plus the
+     5.56 NATO reserve; the armoury copy starts in Full-Auto (P12p).
+  2. T switches Semi <-> Full-Auto (idle rule of P12o); the HUD indicator shows 1 / 2 bullets.
+  3. Right click toggles one zoom level, FOV 55 (CS AUG); the scope overlay, its own reticle (scope_aug from the pack),
+     the movement blur, the hidden view model and the hidden crosshairs are the AWP's; the zoom drops on reload,
+     weapon switch and death.
+  4. Not zoomed: the P10b dynamic crosshair is shown and reacts to shots and movement.
+  5. Handling follows CS 1.6's AUG (damage, spread, recoil, cycle 0.0825 s / 0.135 s zoomed, move speed), with the
+     deviations listed in the design.
+  6. All third-party assets reach the dev install only through scripts\import-dev-assets.bat (hash-pinned), never
+     committed.
+  7. Self-tests pass; clean x64 build; SP and listen-server (second client) smoke runs logged; no Host_Error.
+
+Change note (product-owner, 2026-11-29, approved by the human, "approve all", relayed by the main session): the
+DRAFT header was replaced with the review line and the feature ID(s). No requirement, user story, acceptance
+criterion or dependency was changed.
