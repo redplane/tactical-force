@@ -1,0 +1,17 @@
+tf_weapons_selftest: 421 passed, 0 failed
+tf_accuracy_selftest: 224 passed, 0 failed
+tf_scope_selftest: 114 passed, 0 failed
+tf_crosshair_selftest: 184 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+PASS weapon table: room for more than the six primary weapons of P12s
+PASS weapon table: pistol carried + AR-10 (slot 0, position 5): selecting the primary slot finds the AR-10
+PASS weapon table: the pistol is still found in the secondary slot
+PASS weapon table: the AR-10 stays registered at slot 0, position 5 (the HUD list draws it)
+PASS weapon table: pistol + AUG A2 (position 4): the primary slot finds the AUG A2
+PASS weapon table: the next weapon after position 4 is the AR-10 (position 5)
+PASS weapon table: nothing after the last position
+PASS weapon table: a lone weapon at any slot 0.. and any position 0..MAX_WEAPON_POSITIONS-1 is found by GetFirstPos
+PASS weapon table: every known weapon's ItemInfo slot and position fit the HUD table
+TFHUD weapon table positions=10 slots=5 known weapons=8
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 288 passed, 0 failed

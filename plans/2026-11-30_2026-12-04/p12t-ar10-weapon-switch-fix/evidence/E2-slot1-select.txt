@@ -1,0 +1,29 @@
+== BEFORE the fix (MAX_WEAPON_POSITIONS 5): pistol active, AR-10 carried, hud_fastswitch 1, 'slot1' then 'slot2' ==
+BB before slot1 
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB after slot1 
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB after slot2 
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+
+== AFTER the fix (MAX_WEAPON_POSITIONS 10) ==
+BB before slot1 
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFSPEED max=210 penalty=40 weapon=20 zoomed=0
+TFHUD ammo panel weapon_ar10 icon=18x18 digits 11x18
+TFMODELSOUND weapons/sbr_forearm.wav
+BB after slot1 
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFSPEED max=250 penalty=0 weapon=16
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFHUD ammo panel weapon_hkusp icon=20x14 digits 11x18
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+BB after slot2 
+TFTRIGGER state w=ar-10 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
