@@ -1,0 +1,400 @@
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFTRIGGER armoury-default w=mp7 mode=full-auto default=full-auto
+TFCARRY new weapon_mp7 clip=30 reserve=0->90 carry=90 cap=120
+TFARMOURY take item=0 weapon=weapon_mp7 player=Player result=take-weapon left=0
+TFPANIM ext=-->onehanded zoomed=0
+TFHUD ammo glyphs digits 8x14 (baked) slash 6x14
+TFHUD ammo panel weapon_hkusp icon=15x11 digits 8x14
+BB give p90 (drops the MP7 taken at the spawn) 
+TFTRIGGER drop w=mp7 mode=full-auto player=1
+TFCARRY new weapon_p90 clip=50 reserve=0->100 carry=100 cap=100
+TFPANIM ext=onehanded->carbine zoomed=0
+TFHUD ammo panel weapon_p90 icon=15x11 digits 8x14
+TFTRIGGER state w=p90 mode=full-auto mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB fire held 1 s Full-Auto 
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=7.973 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=7.983 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0090 dx=-0.00620 dy=0.00301 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.3 140.5 -20.2) start=(-933.4 141.9 -18.1) impact=(-896.0 143.5 -15.7) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.048 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.058 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=1 age=0.075 spread=0.0215 dx=0.00086 dy=0.00545 speed=0.0 sust=99.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.7 140.5 -20.1) start=(-933.8 142.2 -18.0) impact=(-896.0 144.1 -15.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.108 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.118 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=2 age=0.060 spread=0.0233 dx=-0.00168 dy=0.01838 speed=0.0 sust=98.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.6 142.1 -17.5) impact=(-896.0 143.9 -14.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.178 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.188 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=3 age=0.070 spread=0.0256 dx=0.01841 dy=0.01522 speed=0.0 sust=97.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.0) start=(-933.8 142.8 -17.6) impact=(-896.0 145.5 -14.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.238 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.248 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=4 age=0.060 spread=0.0284 dx=0.00522 dy=-0.00912 speed=0.0 sust=96.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.6 142.4 -18.5) impact=(-896.0 144.5 -16.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.308 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.318 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=5 age=0.070 spread=0.0317 dx=-0.01947 dy=0.02377 speed=0.0 sust=95.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 141.5 -17.1) impact=(-896.0 142.6 -13.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.378 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.388 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=6 age=0.070 spread=0.0355 dx=0.01470 dy=0.01757 speed=0.0 sust=94.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.8 -17.1) impact=(-896.0 145.5 -13.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.438 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.448 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=7 age=0.060 spread=0.0399 dx=-0.00404 dy=0.00896 speed=0.0 sust=93.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.7 142.2 -17.1) impact=(-896.0 144.2 -13.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.508 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.518 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=8 age=0.070 spread=0.0447 dx=0.01125 dy=0.00536 speed=0.0 sust=92.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.9 142.9 -16.8) impact=(-896.0 145.7 -12.9) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.568 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.578 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=9 age=0.060 spread=0.0501 dx=-0.03771 dy=-0.04208 speed=0.0 sust=91.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.6 141.2 -18.2) impact=(-896.0 142.0 -15.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.638 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.648 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=10 age=0.070 spread=0.0550 dx=0.03583 dy=-0.02288 speed=0.0 sust=90.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.9 143.6 -17.5) impact=(-896.0 147.2 -14.5) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.708 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=8.718 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=11 age=0.070 spread=0.0560 dx=0.01438 dy=-0.04252 speed=0.0 sust=89.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.7 142.6 -18.2) impact=(-896.0 145.0 -16.0) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.768 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.778 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=12 age=0.060 spread=0.0570 dx=0.01778 dy=0.00935 speed=0.0 sust=88.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.8 142.5 -16.3) impact=(-896.0 144.9 -11.7) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.838 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.848 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=13 age=0.070 spread=0.0580 dx=-0.03654 dy=0.01532 speed=0.0 sust=87.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.9 140.3 -16.1) impact=(-896.0 140.1 -11.4) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.898 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.908 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=14 age=0.060 spread=0.0590 dx=-0.00787 dy=-0.00869 speed=0.0 sust=86.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.6 -20.1) start=(-933.7 141.2 -16.9) impact=(-896.0 142.0 -13.1) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.968 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=8.978 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0600 dx=0.00280 dy=-0.01141 speed=0.0 sust=85.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.6 -20.1) start=(-933.8 141.6 -17.1) impact=(-896.0 142.9 -13.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFTRIGGER state w=p90 mode=full-auto mask=3 default=full-auto queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB T to Semi 
+TFTRIGGER switch w=p90 from=full-auto to=semi side=client
+TFTRIGGER switch w=p90 from=full-auto to=semi side=server
+TFSOUND firemode mode=semi ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=11.188 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=11.198 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=2.220 spread=0.0090 dx=0.00019 dy=0.00420 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.3 140.5 -20.2) start=(-933.5 142.1 -18.1) impact=(-896.0 144.0 -15.6) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+BB T to Full-Auto 
+TFTRIGGER switch w=p90 from=semi to=full-auto side=client
+TFTRIGGER switch w=p90 from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+BB tactical reload 
+TFRELOAD start clip=33 reserve=100 target=51 load=18
+TFSPREAD server p=1 w=P90 reset=reload
+TFRELOAD done clip=51 reserve=82
+BB reload at 51 
+BB empty the magazine 
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.349 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.359 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=0 age=10.000 spread=0.0090 dx=0.00275 dy=0.00249 speed=0.0 sust=100.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.3 140.5 -20.2) start=(-933.5 142.2 -18.2) impact=(-896.0 144.2 -15.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.419 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.429 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=1 age=0.070 spread=0.0215 dx=-0.00436 dy=-0.01778 speed=0.0 sust=99.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.7 142.0 -18.9) impact=(-896.0 143.7 -17.4) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.489 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.499 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=2 age=0.070 spread=0.0233 dx=-0.00396 dy=0.00079 speed=0.0 sust=98.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.7 142.0 -18.2) impact=(-896.0 143.7 -15.9) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.549 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.559 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=3 age=0.060 spread=0.0256 dx=-0.01031 dy=0.01702 speed=0.0 sust=97.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.6 141.8 -17.6) impact=(-896.0 143.2 -14.6) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.619 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.629 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=4 age=0.070 spread=0.0284 dx=0.01551 dy=0.02446 speed=0.0 sust=96.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.7 -17.2) impact=(-896.0 145.4 -13.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.679 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.689 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=5 age=0.061 spread=0.0317 dx=0.00414 dy=0.00088 speed=0.0 sust=95.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.7 142.3 -17.9) impact=(-896.0 144.5 -15.2) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.749 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.759 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=6 age=0.070 spread=0.0355 dx=-0.01565 dy=-0.00928 speed=0.0 sust=94.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.7 141.7 -18.0) impact=(-896.0 143.1 -15.6) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.819 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.829 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=7 age=0.070 spread=0.0399 dx=0.00258 dy=0.00517 speed=0.0 sust=93.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.4 -17.2) impact=(-896.0 144.7 -13.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.879 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=20.889 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=8 age=0.060 spread=0.0447 dx=0.00126 dy=0.01556 speed=0.0 sust=92.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.8 142.5 -16.4) impact=(-896.0 144.9 -12.1) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.949 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=20.959 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=9 age=0.070 spread=0.0501 dx=0.02144 dy=0.00855 speed=0.0 sust=91.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.0 143.3 -16.4) impact=(-896.0 146.7 -11.9) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.009 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.019 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=10 age=0.060 spread=0.0550 dx=0.01798 dy=-0.00389 speed=0.0 sust=90.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.8 143.4 -16.8) impact=(-896.0 146.8 -12.8) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.079 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.089 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=11 age=0.070 spread=0.0560 dx=-0.02016 dy=-0.02930 speed=0.0 sust=89.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.7 142.0 -17.8) impact=(-896.0 143.7 -15.0) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.149 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.159 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=12 age=0.070 spread=0.0570 dx=0.00395 dy=-0.02765 speed=0.0 sust=88.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.9 -17.7) impact=(-896.0 145.7 -14.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.209 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.219 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=13 age=0.060 spread=0.0580 dx=0.00754 dy=0.02622 speed=0.0 sust=87.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.9 143.0 -15.7) impact=(-896.0 145.9 -10.3) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.279 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.289 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=14 age=0.070 spread=0.0590 dx=0.02208 dy=0.04219 speed=0.0 sust=86.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.1 143.5 -15.2) impact=(-896.0 147.1 -9.2) offset=32.0 life=0.0065 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.339 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.349 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0600 dx=0.00392 dy=-0.02940 speed=0.0 sust=85.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.7 142.9 -17.7) impact=(-896.0 145.7 -14.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.409 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.419 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0610 dx=0.02286 dy=0.00127 speed=0.0 sust=84.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.9 143.6 -16.6) impact=(-896.0 147.2 -12.5) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.479 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.489 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0620 dx=-0.03519 dy=0.04484 speed=0.0 sust=83.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.0 141.4 -15.0) impact=(-896.0 142.5 -9.0) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.539 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.549 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0630 dx=-0.03517 dy=0.03033 speed=0.0 sust=82.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.9 141.4 -15.5) impact=(-896.0 142.5 -10.0) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.609 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.619 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0640 dx=-0.00040 dy=-0.00196 speed=0.0 sust=81.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.9 142.7 -16.8) impact=(-896.0 145.3 -12.8) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.669 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.679 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0650 dx=-0.01277 dy=0.00624 speed=0.0 sust=80.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.8 142.3 -16.4) impact=(-896.0 144.3 -12.0) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.739 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.749 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0660 dx=-0.00854 dy=0.02340 speed=0.0 sust=79.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.0 142.4 -15.8) impact=(-896.0 144.7 -10.7) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.809 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=21.819 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0670 dx=0.00894 dy=-0.03562 speed=0.0 sust=78.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 143.1 -18.0) impact=(-896.0 146.1 -15.5) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.869 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.879 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0680 dx=-0.02592 dy=0.02347 speed=0.0 sust=77.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.8 141.8 -15.8) impact=(-896.0 143.3 -10.6) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.939 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.949 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0690 dx=0.05264 dy=-0.00159 speed=0.0 sust=76.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.1 144.6 -16.8) impact=(-896.0 149.6 -12.7) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=21.999 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.009 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0700 dx=-0.00234 dy=0.05897 speed=0.0 sust=75.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-934.1 142.6 -14.5) impact=(-896.0 145.2 -7.7) offset=32.0 life=0.0065 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.069 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.079 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0710 dx=0.01017 dy=0.01590 speed=0.0 sust=74.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.0 143.1 -16.1) impact=(-896.0 146.2 -11.3) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.139 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.149 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0720 dx=-0.00698 dy=-0.01430 speed=0.0 sust=73.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.5 -17.2) impact=(-896.0 144.8 -13.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.199 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.209 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0730 dx=-0.03341 dy=0.00658 speed=0.0 sust=72.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.8 141.5 -16.4) impact=(-896.0 142.7 -11.9) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.269 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.279 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0740 dx=0.05722 dy=-0.01975 speed=0.0 sust=71.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.0 144.8 -17.4) impact=(-896.0 149.9 -14.2) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.329 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.339 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0750 dx=-0.01117 dy=-0.06568 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.6 142.3 -19.0) impact=(-896.0 144.4 -17.7) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.399 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.409 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=0.04665 dy=0.05124 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.3 144.4 -14.9) impact=(-896.0 149.1 -8.5) offset=32.0 life=0.0065 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.469 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.479 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=-0.00299 dy=0.00111 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.9 142.6 -16.6) impact=(-896.0 145.1 -12.5) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.529 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.539 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0750 dx=-0.06899 dy=-0.05419 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.6 140.2 -18.6) impact=(-896.0 139.8 -16.8) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.599 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.609 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=-0.02669 dy=-0.01618 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 141.8 -17.2) impact=(-896.0 143.2 -13.9) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.659 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.669 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0750 dx=-0.00075 dy=-0.01896 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.7 142.7 -17.3) impact=(-896.0 145.3 -14.0) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.729 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.739 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=-0.00370 dy=-0.00825 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.6 -17.0) impact=(-896.0 145.0 -13.3) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.799 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.809 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=-0.01401 dy=-0.02171 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-933.8 142.2 -17.5) impact=(-896.0 144.2 -14.4) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.859 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.869 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0750 dx=0.03614 dy=-0.00395 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-933.9 144.0 -16.8) impact=(-896.0 148.2 -12.8) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.929 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=22.939 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=0.02074 dy=0.03643 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.1 143.5 -15.4) impact=(-896.0 147.0 -9.7) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.989 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=22.999 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0750 dx=-0.05006 dy=-0.03717 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.2) start=(-933.6 140.4 -18.0) impact=(-896.0 140.3 -15.4) offset=32.0 life=0.0063 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=23.059 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=23.069 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=-0.01575 dy=0.05502 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.1 141.5 -14.7) impact=(-896.0 142.6 -8.2) offset=32.0 life=0.0064 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=23.129 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=23.139 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=0.04994 dy=0.04837 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.6 140.5 -20.1) start=(-934.2 143.6 -15.0) impact=(-896.0 147.3 -8.8) offset=32.0 life=0.0065 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=23.189 side=client
+TFANIM shoot w=p90 seq=4 len=0.7000 src=model t=23.199 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.060 spread=0.0750 dx=0.04628 dy=0.06308 speed=0.0 sust=70.00
+TFSHELL eject ent=1
+TFTRACER viewmodel shooter=1 eye=(-976.0 144.0 -16.0) muzzle=(-965.5 140.5 -20.1) start=(-934.2 143.3 -14.4) impact=(-896.0 146.7 -7.4) offset=32.0 life=0.0065 length=64.0 factor=0.1067 vmAge=1 wmAge=-1
+TFSOUND weapons/p90/p90.wav ent=1
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=23.259 side=client
+TFANIM shoot w=p90 seq=3 len=0.7000 src=model t=23.269 side=server p=1
+TFSPREAD server p=1 w=P90 mode=pri tier=stand acc=0.000 shots=15 age=0.070 spread=0.0750 dx=0.00207 dy=0.04396 speed=0.0 sust=70.00

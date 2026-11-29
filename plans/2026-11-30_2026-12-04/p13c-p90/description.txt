@@ -1,0 +1,29 @@
+P13c — the FN P90 submachine gun (requested by the human on 2026-11-30)
+
+Change note (developer, confirmation gate, 2026-11-30): the architect drafted this description (no product-owner pass). The human
+approved the task split and descriptions as drafted ("approves", 2026-11-30), with no changes, and does not want a product-owner
+review; every open point of the design was then resolved (design section 14). The DRAFT line was replaced by this note. No requirement,
+user story, acceptance criterion or dependency was changed.
+Feature ID: none yet (suggested F13.3 "FN P90").
+
+Depends on: P13b (tf-base-52: the SubmachineGun weapon class, the Shots-profile wiring and the same registry, armoury,
+self-test and import-script files land first), and on the same merged tasks as P13b.
+Game-code change in the fork (tf-base-53), then the hl PR (gitlink, FGD, sprites txt, import script).
+
+Requirement (human's words, 2026-11-30):
+  - "Add p90 into game too (resource at C:\Users\Techbank Software\Downloads\short_fuse_s_p90_on_iiopn_anims\models)"
+  - The request does not state the damage or armoury support. CLAUDE.md requires an FGD entry for every new weapon.
+
+User story:
+  - As a player I can use an FN P90, a 50-round submachine gun, taken with give or (if the human approves) from a CS
+    map's P90 display.
+
+Acceptance criteria (draft):
+  1. give <code> / give weapon_p90 give the P90 in the Primary slot with a full magazine and its DefaultCarry reserve.
+  2. If approved (OQ-P1): armoury_entity item 2 (CS ARMOURY_P90) gives the P90; on fy_dust_c11 the two item-2 displays
+     are kept.
+  3. Handling and damage follow the CS 1.6 P90 (ReGameDLL values cited in the design), if the human confirms (OQ-P2).
+  4. Sustained-fire accuracy: the defaults (drop 1 %, min 70 %, stable 1.5 s), unless the human names an override.
+  5. FGD: item 2 relabelled "weapon_p90 (CS P90) [TF]", header comment updated (CRLF kept).
+  6. Third-party assets only through scripts\import-dev-assets.bat (hash-pinned, all-or-nothing); never committed.
+  7. Self-tests pass; clean x64 build; SP and listen-server smoke runs logged; no Host_Error.
