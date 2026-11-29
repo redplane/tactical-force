@@ -1,0 +1,115 @@
+P12h — Ammo panel: the ammo-type icon replaces the "AMMO" label (requested by the human on 2026-11-29)
+
+Feature F12.8 (follow-up to F12.6, task P12f HUD corner panels). Goal: the P12 section of goal.md. Approved in advance
+by the human on 2026-11-29 ("just do, I only care about the final result"), relayed by the main session. No questions
+were asked; every ambiguity below was settled by the product-owner and is marked ASSUMPTION.
+
+Depends on: P12f (HUD corner panels; merged as tf-base-29, hl PR #40). No behavioural dependency on P12g (AWP recoil
+and accuracy), but P12g is in development in game/primext at the time of writing and will be tagged tf-base-30, so the
+fork branch for this task is cut from whatever tf-base tag is latest when the work starts (expected tf-base-30, giving
+tf-base-31), not from tf-base-29. Game-code change (fork release) and the hl gitlink bump, in that order.
+Blocks: nothing.
+
+Requirement (human's words):
+  "I don't want the text AMMO. Just display the icon of the ammo, that's enough."
+
+Today (P12f as delivered, for reference): the bottom-right ammo panel shows the weapon name and silhouette on top and,
+below them, the AMMO row: a small "AMMO" text label followed by "clip / reserve" (for example "8 / 40" for a fresh
+M3). P12f deliberately stopped drawing the ammo-type icon that each weapon's HUD data defines (the icon Half-Life
+draws beside the ammo count). The bottom-left health panel ("AC 0" / "HP 100") is not part of this request.
+
+User story:
+  - As a player, I see at a glance which ammo my weapon uses from its ammo icon at the start of the ammo row, without
+    a redundant "AMMO" word, so that the ammo panel is cleaner and tells me more.
+
+Terms:
+  - Ammo panel, AMMO row, row strip: as in P12f's description.txt.
+  - Ammo icon: the small ammo-type picture that the held weapon's existing HUD data already names for its primary ammo
+    (the same picture Half-Life-style HUDs draw beside the ammo count, and that P12f removed from the row).
+
+Current ammo types and their icons (checked by the product-owner on the dev install, 2026-11-29). Each weapon's HUD
+data names an icon under the convention's ammo folder, and each file is present on the dev install after
+scripts\import-dev-assets.bat (third-party assets, never committed):
+  - HK USP     -> .45 ACP   -> sprites/ammo/45acp/hud_45acp.spr     present
+  - Colt Python-> .357 Mag  -> sprites/ammo/357mag/hud_357mag.spr   present
+  - AWP        -> .338 Mag  -> sprites/ammo/338mag/hud_338mag.spr   present
+  - M3         -> 12 gauge  -> sprites/ammo/12gauge/hud_12gauge.spr present
+  Each HUD entry is a 24 x 24 cell of its sprite, the same for the low- and high-resolution HUD.
+
+Assumptions (product-owner, pre-approved by the human's standing instruction; the architect may refine sizes):
+  A1. Which icon: the ammo icon of the held weapon's primary ammo, from the weapon's existing HUD data (the list
+      above). No new art, no icon copied from the P12f reference screenshot.
+  A2. Placement: the icon takes the place of the "AMMO" label at the start (left) of the AMMO row, followed by the
+      unchanged "clip / reserve". The icon's vertical centre is within 1 px of the AMMO row strip's vertical centre,
+      the same rule P12f applies to its labels and numbers. The gap between the icon and the clip number is about the
+      gap P12f used between the label and the clip number.
+  A3. Size: the icon is drawn at its native size (24 x 24 cell) where it fits the row strip; if it does not fit at a
+      resolution, the row grows (or the icon is scaled down) so that the icon is fully inside the row strip and the
+      box. The panel keeps P12f's resolution scaling (margins, padding, rounded corners). Which way was taken is
+      recorded in the evidence.
+  A4. Colour: the icon is drawn like Half-Life's HUD sprites (additive), tinted with the HUD colour, soft white
+      (about 235/235/235), at the same brightness as the ammo numbers. When the ammo numbers turn red (weapon fully
+      empty: clip 0 and reserve 0, as in P12a/P12f) the icon turns red with them; otherwise it is soft white.
+  A5. Fallback: if the held weapon has no ammo icon (its HUD data names none, or the sprite file is missing on the
+      install), nothing is drawn in the icon's place: the row shows only "clip / reserve", the panel stays anchored to
+      the right margin and still contains its contents, and the "AMMO" text is not brought back. No error, no
+      placeholder square. With developer 2 a one-line note names the weapon that has no icon.
+  A6. What stays as it is: the weapon name and silhouette above the AMMO row, the "clip / reserve" format and its
+      " / " separator, the chambered round counted in the clip (USP "13 / 60"), the clip-less layout of P12f A8 (the
+      icon then leads the reserve number), the red / white colour rules, the box look, corner placement and margins,
+      the visibility rules (hidden while dead, spectating, at intermission, with hud_draw 0, and with no weapon), the
+      health panel, the secondary-ammo read-out and the pick-up history.
+  A7. The panel is as wide as its contents: replacing the label with the icon may change the panel width; the right
+      and bottom edges stay at the margin and nothing overlaps (P12f criteria 2 and 6 still hold).
+  A8. The P12f tf_hud_selftest checks that pin the "AMMO" label geometry (label centred in the AMMO strip, label left
+      of the numbers, the AMMO text width, the exact M3 / clip-less / USP ammo box sizes and row width) are replaced
+      by the matching icon checks. This change to existing tests is pre-approved by the human's standing
+      instruction as the direct consequence of the request (risk listed below).
+
+Acceptance criteria:
+  1. In single-player and multiplayer, with the HK USP, Colt Python, AWP or M3 held, the AMMO row shows that weapon's
+     ammo icon (A1 list) at its left, followed by "clip / reserve"; the text "AMMO" appears nowhere on the HUD.
+  2. The icon's vertical centre is within 1 px of the AMMO row strip's vertical centre at 1280x720, 1920x1080 and
+     2560x1440 (geometry self-test, and visible in the screenshots).
+  3. The icon is fully inside the AMMO row strip and the box, left of the clip number and not overlapping it, for
+     1, 2 and 3 digit values on both sides of the " / ", at all three resolutions.
+  4. The ammo panel's right and bottom edges stay at the P12f margin (within 1 px) at the three resolutions; it does
+     not overlap the health panel, the minimap, the weapon selection, the pick-up history or the secondary-ammo
+     read-out, and never extends beyond the screen.
+  5. The icon is soft white while the weapon has ammo, and red together with the numbers when the weapon is fully
+     empty ("0 / 0"); "6 / 0" (clip loaded, no reserve) stays soft white, icon included.
+  6. Switching weapons changes the icon at once (for example USP .45 ACP -> M3 12 gauge) and the panel stays
+     anchored to the right margin.
+  7. A weapon without an ammo icon (A5) shows the row without the icon and without the "AMMO" text, inside the box,
+     with no error (checked by the self-test; a live run is optional).
+  8. Unchanged from P12f: the weapon name and silhouette above the row, the health panel, the visibility rules and the
+     clip-less layout (icon then reserve number).
+  9. The HUD geometry self-test (tf_hud_selftest) passes with the updated ammo-panel checks: icon centre within 1 px
+     of the row centre at 720/1080/1440, icon inside the strip and the box, icon left of the clip with no overlap,
+     panel edges at the margin, the clip-less layout and the no-icon fallback. The other existing self-tests
+     (tf_weapons, tf_accuracy, tf_crosshair, tf_scope, tf_minimap) still pass.
+ 10. Smoke runs in single-player and on a listen server with a second client show the ammo panel with its icon and no
+     Host_Error or Sys_Error.
+ 11. Evidence in this folder's evidence/: one screenshot crop of the ammo panel per weapon (USP, Colt Python, AWP,
+     M3) at 1920x1080, plus one at 1280x720 and one at 2560x1440, plus one fully empty weapon (red icon and numbers).
+     The developer opens and looks at every screenshot and records in the evidence what each one shows (icon present,
+     right icon for the weapon, centred, no "AMMO" text); a screenshot that was not looked at does not count.
+
+Edge cases:
+  - Icon taller than the row strip at a small resolution or with hud_scale 2: A3 applies; the icon never spills out of
+    the box and the panel never inverts or vanishes.
+  - Ammo picked up while the weapon is held: the icon stays, only the numbers change.
+  - Sprite file missing on an install where the import was not run: A5 fallback, no crash.
+  - Dropping the last weapon: no ammo panel at all (P12f), so no stray icon.
+  - Bright and dark backgrounds: the additive icon on the grey box stays readable, as accepted for the numbers.
+
+Out of scope:
+  - New or redrawn ammo icons, icons for the health panel rows ("AC" / "HP" labels stay text), the secondary-ammo
+    read-out's own icon, any player setting to switch the label back, the weapon selection and pick-up history
+    layouts, and engine text.
+
+Existing tests that change (risk, pre-approved by the standing instruction): the P12f tf_hud_selftest ammo-panel
+checks that pin the "AMMO" label (A8), for example "ammo label, clip, slash, reserve centred in the AMMO strip",
+"ammo clip < slash < reserve, label left of the numbers", "TextWidth ... AMMO ...", "IsCovered AMMO ...", "M3 ammo box
+exact with and without the weapon strip at 720/1080/1440", "clip-less 1080 box exact" and "USP 13/60 of 100: ... row
+width 117". Any other existing test change stops the work and goes back to the human through the product-owner.
