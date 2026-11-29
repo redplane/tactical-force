@@ -1,0 +1,55 @@
+# E4: R tapped three times during the shoot animation (one queued, one start, one TFRELOAD start per weapon)
+## usp
+E4_usp_BEGIN 
+TFANIM shoot w=hk-usp seq=1 len=0.3667 src=model t=7.390 side=client
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=1 len=0.3667 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=hk-usp left=0.356 t=7.400 side=client
+TFRELOADQ queued w=hk-usp left=0.357 t=7.410 side=server p=1
+TFRELOADQ start w=hk-usp late=0.001 clip=11 reserve=60 t=7.760 side=client
+TFRELOAD start clip=11 reserve=60 target=13 load=2
+TFRELOADQ start w=hk-usp late=0.001 clip=11 reserve=60 t=7.770 side=server p=1
+TFRELOAD done clip=13 reserve=58
+E4_usp_END 
+## colt
+E4_colt_BEGIN 
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=7.390 side=client
+TFSHOT fire clip=5
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=colt-python left=0.732 t=7.400 side=client
+TFRELOADQ queued w=colt-python left=0.733 t=7.410 side=server p=1
+TFRELOADQ start w=colt-python late=0.001 clip=5 reserve=30 t=8.140 side=client
+TFRELOAD start clip=5 reserve=30 target=6 load=1
+TFRELOADQ start w=colt-python late=0.001 clip=5 reserve=30 t=8.150 side=server p=1
+TFRELOAD done clip=6 reserve=29
+E4_colt_END 
+## awp
+E4_awp_BEGIN 
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.390 side=client
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=7.400 side=client
+TFRELOADQ queued w=awp left=1.904 t=7.410 side=server p=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.310 side=client
+TFRELOAD start clip=9 reserve=30 target=10 load=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=9.320 side=server p=1
+TFRELOAD done clip=10 reserve=29
+E4_awp_END 
+## m3
+E4_m3_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.390 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=m3 left=1.045 t=7.400 side=client
+TFRELOADQ queued w=m3 left=1.046 t=7.410 side=server p=1
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=client
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=8.450 side=client
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=server p=1
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=8.460 side=server p=1
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=server p=1
+E4_m3_END 

@@ -1,0 +1,13 @@
+# E3 usp: shot, R one frame later (cfg: .tools/p12i/gen_sp.sh), host_framerate 0.01
+TFANIMSYNC from=0 to=6 side=client
+E3_usp_BEGIN 
+TFANIM shoot w=hk-usp seq=1 len=0.3667 src=model t=7.390 side=client
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=1 len=0.3667 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=hk-usp left=0.356 t=7.400 side=client
+TFRELOADQ queued w=hk-usp left=0.357 t=7.410 side=server p=1
+TFRELOADQ start w=hk-usp late=0.001 clip=11 reserve=60 t=7.760 side=client
+TFRELOAD start clip=11 reserve=60 target=13 load=2
+TFRELOADQ start w=hk-usp late=0.001 clip=11 reserve=60 t=7.770 side=server p=1
+TFRELOAD done clip=13 reserve=58
+E3_usp_END 

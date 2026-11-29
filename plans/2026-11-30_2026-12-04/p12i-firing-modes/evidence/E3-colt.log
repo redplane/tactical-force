@@ -1,0 +1,13 @@
+# E3 colt: shot, R one frame later (cfg: .tools/p12i/gen_sp.sh), host_framerate 0.01
+TFANIMSYNC from=0 to=5 side=client
+E3_colt_BEGIN 
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=7.390 side=client
+TFSHOT fire clip=5
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=colt-python left=0.732 t=7.400 side=client
+TFRELOADQ queued w=colt-python left=0.733 t=7.410 side=server p=1
+TFRELOADQ start w=colt-python late=0.001 clip=5 reserve=30 t=8.140 side=client
+TFRELOAD start clip=5 reserve=30 target=6 load=1
+TFRELOADQ start w=colt-python late=0.001 clip=5 reserve=30 t=8.150 side=server p=1
+TFRELOAD done clip=6 reserve=29
+E3_colt_END 

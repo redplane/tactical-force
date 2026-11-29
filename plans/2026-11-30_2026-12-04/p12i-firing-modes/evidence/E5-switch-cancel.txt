@@ -1,0 +1,53 @@
+# E5: shot, R, switch to the other weapon and back before the animation ends, then 3 s (the cancel is logged by the server: the weapon switch is a server command; the client reads the server state)
+## usp
+TFANIMSYNC from=0 to=5 side=client
+TFANIMSYNC from=5 to=6 side=client
+E5_usp_BEGIN 
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=7.690 side=client
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=7.700 side=server p=1
+TFRELOADQ queued w=hk-usp left=0.356 t=7.700 side=client
+TFRELOADQ queued w=hk-usp left=0.357 t=7.710 side=server p=1
+TFRELOADQ cancel w=hk-usp reason=holster t=7.710 side=server p=1
+TFANIMSYNC from=2 to=5 side=client
+TFANIMSYNC from=5 to=6 side=client
+E5_usp_SWITCHED_BACK_3S 
+E5_usp_END 
+## colt
+TFANIMSYNC from=0 to=5 side=client
+E5_colt_BEGIN 
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=7.690 side=client
+TFSHOT fire clip=5
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=7.700 side=server p=1
+TFRELOADQ queued w=colt-python left=0.732 t=7.700 side=client
+TFRELOADQ queued w=colt-python left=0.733 t=7.710 side=server p=1
+TFRELOADQ cancel w=colt-python reason=holster t=7.710 side=server p=1
+TFANIMSYNC from=1 to=5 side=client
+E5_colt_SWITCHED_BACK_3S 
+E5_colt_END 
+## awp
+TFANIMSYNC from=0 to=6 side=client
+TFANIMSYNC from=6 to=5 side=client
+E5_awp_BEGIN 
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=7.690 side=client
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=7.700 side=server p=1
+TFRELOADQ queued w=awp left=1.904 t=7.700 side=client
+TFRELOADQ queued w=awp left=1.904 t=7.710 side=server p=1
+TFRELOADQ cancel w=awp reason=holster t=7.710 side=server p=1
+TFANIMSYNC from=2 to=6 side=client
+TFANIMSYNC from=6 to=5 side=client
+E5_awp_SWITCHED_BACK_3S 
+E5_awp_END 
+## m3
+TFANIMSYNC from=0 to=6 side=client
+E5_m3_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.690 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.700 side=server p=1
+TFRELOADQ queued w=m3 left=1.045 t=7.700 side=client
+TFRELOADQ queued w=m3 left=1.046 t=7.710 side=server p=1
+TFRELOADQ cancel w=m3 reason=holster t=7.710 side=server p=1
+TFANIMSYNC from=1 to=6 side=client
+E5_m3_SWITCHED_BACK_3S 
+E5_m3_END 

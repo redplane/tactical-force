@@ -1,0 +1,140 @@
+# E1: x64 dev build (-DTF_DEV_TESTS) of tf-base-32 sources, every suite run in fy_dust_c11 (scripts: .tools/p12i/gen_e1.sh)
+tf_trigger_selftest: 128 passed, 0 failed
+tf_weapons_selftest: 320 passed, 0 failed
+tf_accuracy_selftest: 159 passed, 0 failed
+tf_scope_selftest: 60 passed, 0 failed
+tf_crosshair_selftest: 81 passed, 0 failed
+tf_hud_selftest: 105 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+
+# tf_trigger_selftest, every check
+PASS modes: Semi 1, Full-Auto 2, disjoint, known mask 3, none 0
+PASS IsSingleKnownMode: 0 F, 1 T, 2 T, 3 F, 4 F, 255 F
+PASS ModeName: none, semi, full-auto, invalid
+PASS IsValidDef: kSemiOnly, kLegacyAuto, {3,Semi}, {3,Full-Auto} are valid
+PASS IsValidDef: empty mask, default outside the mask, unknown bits are invalid
+PASS registry: every TF weapon row has a non-empty, known, valid mode mask that contains its default (4 rows)
+PASS registry: HK USP, Colt Python, AWP and M3 support exactly Semi and default to Semi
+PASS registry: FindById finds the AWP and the M3 and returns nullptr for id 5
+PASS contexts: the registry row and the context agree on the supported mask and the default (USP, Colt, AWP, M3)
+PASS contexts: a new weapon is in its default mode (Semi), has no shoot animation block and nothing queued
+PASS USP: Full-Auto is refused, the mode stays Semi
+PASS dev primary: inherits the USP, Semi
+PASS TrySet: accepted exactly when the request is one known flag inside the mask (4 combinations x 2 masks)
+PASS TrySet: a refused value leaves the current mode unchanged, an accepted one becomes current
+PASS TrySet: Semi-only refuses Full-Auto; the two-mode mask accepts Full-Auto and refuses 0 and 3
+PASS TrySet: after 2000 random sets on both masks the current mode is always one flag inside the mask
+PASS FromState: a supported value is kept, 0, 3, 4, 255 and -1 become the default (replaced = true)
+PASS context (Semi + Full-Auto mask): starts in the default, Semi
+PASS context: SetTriggerMode( Full-Auto ) is accepted and IsSemiAuto turns false
+PASS context: SetTriggerMode( 3 ) and ( 0 ) are refused, the mode is unchanged
+PASS context: ApplyTriggerModeState( 3 ) falls back to the default mode
+PASS context: ApplyTriggerModeState( 2 ) is taken
+PASS ShouldFire: fires only for a valid mode with Fire held, the cycle ended and no latch (24 combinations)
+PASS LatchAfterAttack: Semi latches, Full-Auto keeps what it had
+PASS release clears the latch (the existing P11c rule is unchanged)
+PASS Semi (cycle 0.875): Fire held 3 s gives exactly 1 shot
+PASS Semi: a click 0.5 s after a shot fires nothing, the next click after 0.875 s fires
+PASS Semi (cycle 0.875): ten clicks 0.2 s apart (0 to 1.8 s) give 2 shots, at 0 and 1.0 s, never sooner than the cycle
+PASS Semi: two presses of 100 frames each give 2 shots
+PASS Full-Auto (cycle 0.1): Fire held 1 s gives 10 or 11 shots
+PASS Full-Auto: 3 rounds, Fire held: 3 shots then exactly 1 dry click while held
+PASS Full-Auto: one more dry click per new press
+PASS Decide: all 16 input combinations match the rule
+PASS Due: less than 1 ms left is due (the CanAttack rule)
+PASS AutoReloadDue: needs an empty clip, no NOAUTORELOAD flag, the cycle over and the animation over
+PASS USP dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS USP dt=0.0100: R at L and one frame later starts in that frame
+PASS USP dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS USP dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS USP dt=0.0333: R at L and one frame later starts in that frame
+PASS USP dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS USP dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS USP dt=0.0033: R at L and one frame later starts in that frame
+PASS USP dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS USP: a second shot at the cycle moves the queued start to the end of its own animation
+PASS USP: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS USP: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS USP: the automatic reload starts when the last-round animation ends (0.3667 s), not at the cycle time 0.150
+PASS USP: with Fire held through the end there is no automatic reload until release
+PASS USP: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS Colt dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt dt=0.0100: R at L and one frame later starts in that frame
+PASS Colt dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS Colt dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt dt=0.0333: R at L and one frame later starts in that frame
+PASS Colt dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS Colt dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt dt=0.0033: R at L and one frame later starts in that frame
+PASS Colt dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS Colt: the cycle time is not shorter than the shoot animation (no second shot inside it)
+PASS Colt: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS Colt: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS Colt: the automatic reload starts when the last-round animation ends (0.7429 s), not at the cycle time 0.750
+PASS Colt: with Fire held through the end there is no automatic reload until release
+PASS Colt: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS Colt last round dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt last round dt=0.0100: R at L and one frame later starts in that frame
+PASS Colt last round dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS Colt last round dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt last round dt=0.0333: R at L and one frame later starts in that frame
+PASS Colt last round dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS Colt last round dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS Colt last round dt=0.0033: R at L and one frame later starts in that frame
+PASS Colt last round dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS Colt last round: the cycle time is not shorter than the shoot animation (no second shot inside it)
+PASS Colt last round: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS Colt last round: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS Colt last round: the automatic reload starts when the last-round animation ends (0.6500 s), not at the cycle time 0.750
+PASS Colt last round: with Fire held through the end there is no automatic reload until release
+PASS Colt last round: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS AWP dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS AWP dt=0.0100: R at L and one frame later starts in that frame
+PASS AWP dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS AWP dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS AWP dt=0.0333: R at L and one frame later starts in that frame
+PASS AWP dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS AWP dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS AWP dt=0.0033: R at L and one frame later starts in that frame
+PASS AWP dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS AWP: a second shot at the cycle moves the queued start to the end of its own animation
+PASS AWP: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS AWP: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS AWP: the automatic reload starts when the last-round animation ends (1.9143 s), not at the cycle time 1.450
+PASS AWP: with Fire held through the end there is no automatic reload until release
+PASS AWP: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS M3 dt=0.0100: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS M3 dt=0.0100: R at L and one frame later starts in that frame
+PASS M3 dt=0.0100: three taps give one reload, R held past the end gives one reload
+PASS M3 dt=0.0333: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS M3 dt=0.0333: R at L and one frame later starts in that frame
+PASS M3 dt=0.0333: three taps give one reload, R held past the end gives one reload
+PASS M3 dt=0.0033: R tapped at 0, L/2 and one frame before L is queued, not started, and starts within one frame of L
+PASS M3 dt=0.0033: R at L and one frame later starts in that frame
+PASS M3 dt=0.0033: three taps give one reload, R held past the end gives one reload
+PASS M3: a second shot at the cycle moves the queued start to the end of its own animation
+PASS M3: Holster (switch, drop, death) and holster-then-deploy cancel the queue: no reload, ever
+PASS M3: R right after a dry click reloads at once (a dry click blocks nothing)
+PASS M3: the automatic reload starts when the last-round animation ends (1.0556 s), not at the cycle time 0.875
+PASS M3: with Fire held through the end there is no automatic reload until release
+PASS M3: a queued reload that has nothing to do (full magazine, or no reserve) starts nothing and clears the queue
+PASS Semi: a held Fire (latched) does not fire again, so the queued reload starts at the end
+PASS a new shot while a reload is queued keeps the queue
+PASS DecideZoomResume: Wait when not pending or the cycle is not over, Wait while a reload is pending, Drop in a reload, else Resume (16 combinations)
+PASS DecideZoomResume: the zoom comes back at the end of the bolt unless a reload is queued or pending (no flash)
+PASS SequenceLength: 12 frames at 30 fps = 0.3667 s ( ( n - 1 ) / fps )
+PASS SequenceLength: a 1 frame sequence is 0
+PASS SequenceLength: fps 0, seq >= numseq and seq < 0 are unknown (-1)
+PASS SequenceLength: a null header is unknown (-1)
+PASS SequenceLength: a wrong ident is unknown (-1)
+PASS fallback constants: USP 0.3667 / 0.3667, Colt 0.7429 / 0.6500, AWP 1.9143, M3 1.0556
+PASS the Colt's cycle time is not shorter than its shoot animation
+PASS installed model: USP shoot1-3 length 0.3667 s is within 1 ms of the fallback constant 0.3667
+PASS installed model: USP shoot_empty length 0.3667 s is within 1 ms of the fallback constant 0.3667
+PASS installed model: Colt shoot1-2 length 0.7429 s is within 1 ms of the fallback constant 0.7429
+PASS installed model: Colt shoot_empty length 0.6500 s is within 1 ms of the fallback constant 0.6500
+PASS installed model: AWP awm_fire1-3 length 1.9143 s is within 1 ms of the fallback constant 1.9143
+PASS installed model: M3 shoot1-2 length 1.0556 s is within 1 ms of the fallback constant 1.0556
+PASS naming: tf_trigger::TriggerMode (how the trigger works) is a different type from tf_accuracy::FireMode (primary or secondary attack)
+tf_trigger_selftest: 128 passed, 0 failed
+total PASS lines of the 7 suites: 901, FAIL lines: 0

@@ -1,0 +1,127 @@
+# E8 M3: (a) Fire held 3 s, (b) clicks at 0 / 0.5 / 0.9 s, (c) shot + R + Fire held through 1.06 s, (d) shot + R, all released, (e) Fire during an insert, during after_reload, fresh click, (f) eight shots and the automatic reload
+## e8_ab
+E8A_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.420 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.430 side=server p=1
+E8A_DONE 
+E8B_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=13.450 side=client
+TFSHOT fire m3 clip=6 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=13.460 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=14.330 side=client
+TFSHOT fire m3 clip=5 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=14.340 side=server p=1
+E8B_DONE 
+E8_ab_END 
+## e8_cd
+E8C_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.390 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.400 side=server p=1
+TFRELOADQ queued w=m3 left=1.045 t=7.400 side=client
+TFRELOADQ queued w=m3 left=1.046 t=7.410 side=server p=1
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=client
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=8.450 side=client
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=server p=1
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=8.460 side=server p=1
+TFRELOAD m3 start->after clip=7 reserve=40 interrupt=1 side=client
+TFRELOAD m3 start->after clip=7 reserve=40 interrupt=1 side=server p=1
+TFRELOAD m3 after->idle clip=7 reserve=40 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=7 reserve=40 interrupt=0 side=server p=1
+E8C_DONE 
+E8D_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=13.610 side=client
+TFSHOT fire m3 clip=6 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=13.620 side=server p=1
+TFRELOADQ queued w=m3 left=1.045 t=13.620 side=client
+TFRELOADQ queued w=m3 left=1.046 t=13.630 side=server p=1
+TFRELOAD m3 idle->start clip=6 reserve=40 interrupt=0 side=client
+TFRELOADQ start w=m3 late=0.001 clip=6 reserve=40 t=14.670 side=client
+TFRELOAD m3 idle->start clip=6 reserve=40 interrupt=0 side=server p=1
+TFRELOADQ start w=m3 late=0.001 clip=6 reserve=40 t=14.680 side=server p=1
+TFRELOAD m3 start->insert clip=6 reserve=40 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=6 reserve=40 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=7 reserve=39 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=7 reserve=39 interrupt=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=38 interrupt=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=38 interrupt=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=38 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=38 interrupt=0 side=server p=1
+E8D_DONE 
+E8_cd_END 
+## e8_e
+E8E_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.390 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.400 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=8.400 side=client
+TFSHOT fire m3 clip=6 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=8.410 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=9.410 side=client
+TFSHOT fire m3 clip=5 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=9.420 side=server p=1
+TFRELOAD m3 idle->start clip=5 reserve=40 interrupt=0 side=client
+TFRELOAD m3 idle->start clip=5 reserve=40 interrupt=0 side=server p=1
+TFRELOAD m3 start->insert clip=5 reserve=40 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=5 reserve=40 interrupt=0 side=server p=1
+E8E_FIRE_IN_INSERT 
+TFRELOAD m3 insert->after clip=6 reserve=39 interrupt=1 side=client
+TFRELOAD m3 insert->after clip=6 reserve=39 interrupt=1 side=server p=1
+E8E_FIRE_IN_AFTER 
+TFRELOAD m3 after->idle clip=6 reserve=39 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=6 reserve=39 interrupt=0 side=server p=1
+E8E_FRESH_CLICK 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=15.210 side=client
+TFSHOT fire m3 clip=5 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=15.220 side=server p=1
+E8_e_END 
+## e8_f
+E8F_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.390 side=client
+TFSHOT fire m3 clip=7 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=7.400 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=8.500 side=client
+TFSHOT fire m3 clip=6 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=8.510 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=9.610 side=client
+TFSHOT fire m3 clip=5 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=9.620 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=10.720 side=client
+TFSHOT fire m3 clip=4 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=10.730 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=11.830 side=client
+TFSHOT fire m3 clip=3 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=11.840 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=12.940 side=client
+TFSHOT fire m3 clip=2 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=12.950 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=14.050 side=client
+TFSHOT fire m3 clip=1 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=14.060 side=server p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=15.160 side=client
+TFSHOT fire m3 clip=0 p=1
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=15.170 side=server p=1
+TFRELOAD m3 idle->start clip=0 reserve=40 interrupt=0 side=client
+TFRELOADQ auto w=m3  t=16.220 side=client
+TFRELOAD m3 idle->start clip=0 reserve=40 interrupt=0 side=server p=1
+TFRELOADQ auto w=m3  t=16.230 side=server p=1
+TFRELOAD m3 start->insert clip=0 reserve=40 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=0 reserve=40 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=1 reserve=39 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=1 reserve=39 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=2 reserve=38 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=2 reserve=38 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=3 reserve=37 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=3 reserve=37 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=4 reserve=36 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=4 reserve=36 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=5 reserve=35 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=5 reserve=35 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=6 reserve=34 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=6 reserve=34 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=7 reserve=33 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=7 reserve=33 interrupt=0 side=server p=1
+E8_f_END 
+TFRELOAD m3 insert->after clip=8 reserve=32 interrupt=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=32 interrupt=0 side=server p=1

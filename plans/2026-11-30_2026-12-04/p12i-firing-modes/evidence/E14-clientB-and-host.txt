@@ -1,0 +1,124 @@
+# E14 listen server (host = player 1, client B = player 2, cl_lw 1, cl_showerror 1, developer 2). B's client lines, then the host's lines for p=2
+## client B
+MPB_JOINED 
+E3_usp_BEGIN 
+TFANIMSYNC from=0 to=6 side=client
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=38.598 side=client
+TFRELOADQ queued w=hk-usp left=0.357 t=38.608 side=client
+TFRELOADQ start w=hk-usp late=0.001 clip=11 reserve=60 t=38.988 side=client
+E3_usp_END 
+E3_colt_BEGIN 
+TFANIMSYNC from=0 to=5 side=client
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=46.649 side=client
+TFRELOADQ queued w=colt-python left=0.733 t=46.659 side=client
+TFRELOADQ start w=colt-python late=0.001 clip=5 reserve=30 t=47.399 side=client
+E3_colt_END 
+E3_awp_BEGIN 
+TFANIMSYNC from=0 to=5 side=client
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=54.679 side=client
+TFRELOADQ queued w=awp left=1.904 t=54.689 side=client
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=56.579 side=client
+E3_awp_END 
+E3_m3_BEGIN 
+TFANIMSYNC from=4 to=6 side=client
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=62.709 side=client
+TFRELOADQ queued w=m3 left=1.046 t=62.719 side=client
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=client
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=63.769 side=client
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=client
+E3_m3_END 
+E5_usp_BEGIN 
+TFANIMSYNC from=4 to=5 side=client
+TFANIMSYNC from=5 to=6 side=client
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=70.999 side=client
+TFRELOADQ queued w=hk-usp left=0.357 t=71.009 side=client
+TFANIMSYNC from=2 to=5 side=client
+TFANIMSYNC from=5 to=6 side=client
+E5_usp_END 
+E5_colt_BEGIN 
+TFANIMSYNC from=0 to=5 side=client
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=78.959 side=client
+TFRELOADQ queued w=colt-python left=0.733 t=78.969 side=client
+TFANIMSYNC from=1 to=5 side=client
+E5_colt_END 
+E5_awp_BEGIN 
+TFANIMSYNC from=0 to=6 side=client
+TFANIMSYNC from=6 to=5 side=client
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=86.930 side=client
+TFRELOADQ queued w=awp left=1.904 t=86.940 side=client
+TFANIMSYNC from=1 to=6 side=client
+TFANIMSYNC from=6 to=5 side=client
+E5_awp_END 
+E5_m3_BEGIN 
+TFANIMSYNC from=0 to=6 side=client
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=94.860 side=client
+TFRELOADQ queued w=m3 left=1.046 t=94.870 side=client
+TFANIMSYNC from=1 to=6 side=client
+E5_m3_END 
+E8A_BEGIN 
+TFANIMSYNC from=0 to=6 side=client
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=102.520 side=client
+E8A_END 
+E8C_BEGIN 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=108.641 side=client
+TFRELOADQ queued w=m3 left=1.046 t=108.661 side=client
+TFRELOAD m3 idle->start clip=6 reserve=40 interrupt=0 side=client
+TFRELOADQ start w=m3 late=0.001 clip=6 reserve=40 t=109.721 side=client
+TFRELOAD m3 start->after clip=6 reserve=40 interrupt=1 side=client
+TFRELOAD m3 after->idle clip=6 reserve=40 interrupt=0 side=client
+E8C_END 
+MPB_END 
+
+## host, lines of B (p=2) and the host's own TFRELOAD/TFSHOT lines
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=38.615 side=server p=2
+TFRELOADQ queued w=hk-usp left=0.357 t=38.638 side=server p=2
+TFRELOAD start clip=11 reserve=60 target=13 load=2
+TFRELOADQ start w=hk-usp late=0.001 clip=11 reserve=60 t=38.988 side=server p=2
+TFRELOAD done clip=13 reserve=58
+TFSHOT fire clip=5
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=46.649 side=server p=2
+TFRELOADQ queued w=colt-python left=0.733 t=46.659 side=server p=2
+TFRELOAD start clip=5 reserve=30 target=6 load=1
+TFRELOADQ start w=colt-python late=0.001 clip=5 reserve=30 t=47.399 side=server p=2
+TFRELOAD done clip=6 reserve=29
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=54.669 side=server p=2
+TFRELOADQ queued w=awp left=1.904 t=54.679 side=server p=2
+TFRELOAD start clip=9 reserve=30 target=10 load=1
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=56.589 side=server p=2
+TFSHOT fire m3 clip=7 p=2
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=62.689 side=server p=2
+TFRELOADQ queued w=m3 left=1.046 t=62.699 side=server p=2
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=server p=2
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=63.749 side=server p=2
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=server p=2
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=server p=2
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=server p=2
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=71.009 side=server p=2
+TFRELOADQ queued w=hk-usp left=0.357 t=71.019 side=server p=2
+TFRELOADQ cancel w=hk-usp reason=holster t=71.119 side=server p=2
+TFSHOT fire clip=5
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=78.959 side=server p=2
+TFRELOADQ queued w=colt-python left=0.733 t=78.969 side=server p=2
+TFRELOADQ cancel w=colt-python reason=holster t=79.079 side=server p=2
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=86.910 side=server p=2
+TFRELOADQ queued w=awp left=1.904 t=86.920 side=server p=2
+TFRELOADQ cancel w=awp reason=holster t=87.000 side=server p=2
+TFSHOT fire m3 clip=7 p=2
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=94.860 side=server p=2
+TFRELOADQ queued w=m3 left=1.046 t=94.870 side=server p=2
+TFRELOADQ cancel w=m3 reason=holster t=94.960 side=server p=2
+TFSHOT fire m3 clip=7 p=2
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=102.510 side=server p=2
+TFSHOT fire m3 clip=6 p=2
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=108.641 side=server p=2
+TFRELOADQ queued w=m3 left=1.046 t=108.651 side=server p=2
+TFRELOAD m3 idle->start clip=6 reserve=40 interrupt=0 side=server p=2
+TFRELOADQ start w=m3 late=0.001 clip=6 reserve=40 t=109.701 side=server p=2
+TFRELOAD m3 start->after clip=6 reserve=40 interrupt=1 side=server p=2
+TFRELOAD m3 after->idle clip=6 reserve=40 interrupt=0 side=server p=2

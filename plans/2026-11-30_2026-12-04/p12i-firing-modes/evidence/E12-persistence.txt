@@ -1,0 +1,80 @@
+# E12 persistence: tf_dev_trigger, save/load, a held Fire after the load, R queued before a save then load
+## usp
+E12_usp_BEGIN 
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIMSYNC from=6 to=0 side=client
+E12_usp_AFTER_LOAD 
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIM shoot w=hk-usp seq=1 len=0.3667 src=model t=11.400 side=client
+TFSHOT fire clip=11
+E12_usp_HELD_DONE 
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=12.950 side=client
+TFSHOT fire clip=10
+TFRELOADQ queued w=hk-usp left=0.356 t=12.960 side=client
+TFANIMSYNC from=6619242 to=0 side=client
+E12_usp_QUEUED_LOAD_DONE 
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+E12_usp_END 
+## colt
+E12_colt_BEGIN 
+TFTRIGGER state w=colt-python mode=semi mask=1 default=semi queued=0
+TFANIMSYNC from=5 to=0 side=client
+E12_colt_AFTER_LOAD 
+TFTRIGGER state w=colt-python mode=semi mask=1 default=semi queued=0
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=11.400 side=client
+TFSHOT fire clip=5
+E12_colt_HELD_DONE 
+TFANIM shoot w=colt-python seq=1 len=0.7429 src=model t=12.950 side=client
+TFSHOT fire clip=4
+TFRELOADQ queued w=colt-python left=0.732 t=12.960 side=client
+TFANIMSYNC from=6619242 to=0 side=client
+E12_colt_QUEUED_LOAD_DONE 
+TFTRIGGER state w=colt-python mode=semi mask=1 default=semi queued=0
+E12_colt_END 
+## awp
+E12_awp_BEGIN 
+TFTRIGGER state w=awp mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIMSYNC from=5 to=0 side=client
+E12_awp_AFTER_LOAD 
+TFTRIGGER state w=awp mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=11.400 side=client
+TFSHOT fire clip=9 zoomed=0
+E12_awp_HELD_DONE 
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=12.950 side=client
+TFSHOT fire clip=8 zoomed=0
+TFRELOADQ queued w=awp left=1.904 t=12.960 side=client
+TFANIMSYNC from=5 to=0 side=client
+E12_awp_QUEUED_LOAD_DONE 
+TFTRIGGER state w=awp mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+E12_awp_END 
+## m3
+E12_m3_BEGIN 
+TFTRIGGER state w=m3 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIMSYNC from=6 to=0 side=client
+E12_m3_AFTER_LOAD 
+TFTRIGGER state w=m3 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=11.400 side=client
+TFSHOT fire m3 clip=7 p=1
+E12_m3_HELD_DONE 
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=12.950 side=client
+TFSHOT fire m3 clip=6 p=1
+TFRELOADQ queued w=m3 left=1.045 t=12.960 side=client
+TFANIMSYNC from=6 to=0 side=client
+E12_m3_QUEUED_LOAD_DONE 
+TFTRIGGER state w=m3 mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+E12_m3_END 
+## drop
+E12D_BEGIN 
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+E12D_AFTER_PICKUP 
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFANIM shoot w=hk-usp seq=1 len=0.3667 src=model t=13.290 side=client
+TFSHOT fire clip=11
+E12_drop_END 
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0

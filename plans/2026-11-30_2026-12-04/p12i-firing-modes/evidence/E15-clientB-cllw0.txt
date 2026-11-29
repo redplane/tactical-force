@@ -1,0 +1,23 @@
+# E15 client B with cl_lw 0 (no client prediction lines by design): host lines for p=2
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=38.672 side=server p=2
+TFRELOADQ queued w=awp left=1.904 t=38.686 side=server p=2
+TFRELOADQ start w=awp late=0.001 clip=9 reserve=30 t=40.622 side=server p=2
+TFANIM shoot w=m3 seq=1 len=1.0556 src=model t=49.972 side=server p=2
+TFRELOADQ queued w=m3 left=1.046 t=49.982 side=server p=2
+TFRELOAD m3 idle->start clip=7 reserve=40 interrupt=0 side=server p=2
+TFRELOADQ start w=m3 late=0.001 clip=7 reserve=40 t=51.052 side=server p=2
+TFRELOAD m3 start->insert clip=7 reserve=40 interrupt=0 side=server p=2
+TFRELOAD m3 insert->after clip=8 reserve=39 interrupt=0 side=server p=2
+TFRELOAD m3 after->idle clip=8 reserve=39 interrupt=0 side=server p=2
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=59.623 side=server p=2
+TFRELOADQ queued w=hk-usp left=0.357 t=59.633 side=server p=2
+TFRELOADQ cancel w=hk-usp reason=holster t=59.733 side=server p=2
+## client B
+MPB_JOINED 
+E3_awp_BEGIN 
+E3_awp_END 
+E3_m3_BEGIN 
+E3_m3_END 
+E5_usp_BEGIN 
+E5_usp_END 
+MPB_END 

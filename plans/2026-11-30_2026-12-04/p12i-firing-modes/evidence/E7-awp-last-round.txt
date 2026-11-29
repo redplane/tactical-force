@@ -1,0 +1,14 @@
+# E7 AWP last round fired scoped, no button: no TFSCOPE resume, TFRELOADQ auto at the end of the animation
+E7_BEGIN 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=21.590 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSHOT fire clip=0 zoomed=1
+TFANIM shoot w=awp seq=1 len=1.9143 src=model t=21.600 side=server p=1
+TFRELOADQ auto w=awp  t=23.510 side=client
+TFRELOAD start clip=0 reserve=30 target=10 load=10
+TFRELOADQ auto w=awp  t=23.520 side=server p=1
+TFRELOAD done clip=10 reserve=20
+E7_END 

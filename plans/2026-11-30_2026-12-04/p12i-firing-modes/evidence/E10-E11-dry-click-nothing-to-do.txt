@@ -1,0 +1,27 @@
+# E10 and E11: USP drained (6 x 12 rounds), dry click then ammo then R; a shot with no reserve, R, nothing at the due time; ammo then R at once
+DRAIN_END 
+E10_BEGIN 
+TFSHOT dry click (clip 0) latch=1
+TFRELOAD start clip=0 reserve=12 target=12 load=12
+TFRELOAD done clip=12 reserve=0
+E10_DONE 
+E11_BEGIN 
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=70.040 side=client
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=70.050 side=server p=1
+TFRELOADQ queued w=hk-usp left=0.356 t=70.050 side=client
+TFRELOADQ queued w=hk-usp left=0.357 t=70.060 side=server p=1
+TFRELOADQ nothing w=hk-usp late=0.001 clip=11 reserve=0 t=70.410 side=client
+TFRELOADQ nothing w=hk-usp late=0.001 clip=11 reserve=0 t=70.420 side=server p=1
+E11_AFTER_L 
+TFRELOAD start clip=11 reserve=12 target=13 load=2
+TFRELOAD done clip=13 reserve=10
+E11_DONE 
+E10_END 
+# the drain run's last round and automatic reloads
+TFANIM shoot w=hk-usp seq=4 len=0.3667 src=model t=13.000 side=client
+TFANIM shoot w=hk-usp seq=4 len=0.3667 src=model t=13.010 side=server p=1
+TFRELOADQ auto w=hk-usp  t=13.370 side=client
+TFRELOADQ auto w=hk-usp  t=13.380 side=server p=1
+TFANIM shoot w=hk-usp seq=4 len=0.3667 src=model t=22.420 side=client
+TFANIM shoot w=hk-usp seq=4 len=0.3667 src=model t=22.430 side=server p=1

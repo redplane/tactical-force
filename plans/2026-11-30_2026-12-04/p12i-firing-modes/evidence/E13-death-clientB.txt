@@ -1,0 +1,21 @@
+# E13 death in the listen server (B, cl_lw 1): AWP shot, R, kill 0.2 s later, respawn, a held Fire; the host's lines for p=2 and B's client lines
+TFSHOT fire clip=9 zoomed=0
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=38.883 side=server p=2
+TFRELOADQ queued w=awp left=1.904 t=38.900 side=server p=2
+TFRELOADQ cancel w=awp reason=holster t=39.130 side=server p=2
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+TFSHOT fire clip=11
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=45.710 side=server p=2
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+## client B
+TFANIMSYNC from=973412129 to=0 side=client
+E13_BEGIN 
+TFANIMSYNC from=0 to=5 side=client
+TFANIM shoot w=awp seq=2 len=1.9143 src=model t=38.900 side=client
+TFRELOADQ queued w=awp left=1.904 t=38.910 side=client
+E13_DEAD 
+TFANIMSYNC from=2 to=6 side=client
+E13_RESPAWNED 
+TFANIM shoot w=hk-usp seq=2 len=0.3667 src=model t=45.711 side=client
+E13_HELD_FIRE_DONE 
+E13_END 
