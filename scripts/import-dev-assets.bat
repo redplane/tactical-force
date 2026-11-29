@@ -13,8 +13,9 @@ rem   TF_M3_ADDON_DIR   the M3 download folder (holds v_m3.mdl, p_m3.mdl, w_m3.m
 rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites folder (scope_awp.spr). Default: %USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
+rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 67 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13) are all-or-nothing.
+rem Exit codes: 0 all 68 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13) are all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -30,6 +31,7 @@ if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\hig
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
+if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 
 set COPIED=0
 set MISMATCH=0
@@ -158,7 +160,11 @@ goto m3_done
 echo M3 skipped: a source is missing or differs; no M3 file installed
 :m3_done
 
-echo import-dev-assets: %COPIED% of 67 files copied to %DST%
+rem ---- P12o: the switch_fire_mode click. The source WAV declares a data chunk 77 bytes longer than the file (6631 vs 6554): the stock loader would read past the buffer.
+rem So the import writes a REPAIRED COPY: identical bytes except the 4-byte data length (offset 54) = file size - 58. Both hashes are pinned. The source is only read.
+call :repair "%TF_FIREMODE_SOUND_DIR%\Hecate_boltup.wav" "sound\weapons\select-fire-mode.wav" 757f3fb19c29d559dc4e4dc6e9ad2d8108e245b5d97f297e8d2c1c2be6d17a74 f14f639f3c8f2654db97bc3d743748fd8d253631b87f513d95ac36344fe42849
+
+echo import-dev-assets: %COPIED% of 68 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
@@ -201,4 +207,44 @@ if /i not "!H!"=="%~2" (
   set MISMATCH=1
   set M3OK=0
 )
+exit /b 0
+
+:repair
+rem %1 = source WAV, %2 = destination under %DST%, %3 = pinned SHA-256 of the source, %4 = pinned SHA-256 of the repaired copy.
+rem Paths go to PowerShell through environment variables (never on its command line). Nothing from the source folder is run.
+if not exist %1 (
+  echo MISSING source: %~1
+  set MISSING=1
+  exit /b 0
+)
+set H=
+for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile %1 SHA256 ^| findstr /v "CertUtil"') do if not defined H set H=%%H
+set H=!H: =!
+if /i not "!H!"=="%~3" (
+  echo HASH MISMATCH, skipped: %~1
+  set MISMATCH=1
+  exit /b 0
+)
+set "T=%DST%\%~2"
+for %%D in ("!T!") do set "DDIR=%%~dpD"
+if not exist "!DDIR!" mkdir "!DDIR!"
+set "TF_REPAIR_SRC=%~1"
+set "TF_REPAIR_DST=!T!"
+powershell -NoProfile -Command "$b=[IO.File]::ReadAllBytes($env:TF_REPAIR_SRC); if([Text.Encoding]::ASCII.GetString($b,50,4) -ne 'data'){exit 3}; $n=$b.Length-58; $b[54]=$n -band 255; $b[55]=($n -shr 8) -band 255; $b[56]=($n -shr 16) -band 255; $b[57]=($n -shr 24) -band 255; [IO.File]::WriteAllBytes($env:TF_REPAIR_DST,$b)"
+if errorlevel 1 (
+  echo REPAIR FAILED: %~1
+  set MISSING=1
+  exit /b 0
+)
+set H=
+for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile "!T!" SHA256 ^| findstr /v "CertUtil"') do if not defined H set H=%%H
+set H=!H: =!
+if /i not "!H!"=="%~4" (
+  echo HASH MISMATCH after the repair, removed: !T!
+  del "!T!"
+  set MISMATCH=1
+  exit /b 0
+)
+echo repaired the data length of %~nx1 into %~2 ^(source and output hashes match the pins^)
+set /a COPIED+=1
 exit /b 0

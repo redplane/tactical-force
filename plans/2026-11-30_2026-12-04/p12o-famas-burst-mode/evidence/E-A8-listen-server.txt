@@ -1,0 +1,20 @@
+== listen server, client B cl_lw 1 (host = server lines, B = client lines)
+TFTRIGGER switch-refused w=hk-usp reason=single-mode side=server
+TFTRIGGER switch-refused w=hk-usp reason=fire-held side=server
+TFTRIGGER switch-refused w=hk-usp reason=reload side=server
+B_idle_press 
+TFTRIGGER switch-refused w=hk-usp reason=single-mode side=client
+B_fireheld_press 
+TFTRIGGER switch-refused w=hk-usp reason=fire-held side=client
+B_reload_press 
+TFTRIGGER switch-refused w=hk-usp reason=reload side=client
+B_END 
+== listen server, client B cl_lw 0 (host = server lines, B = client lines)
+TFTRIGGER switch-refused w=hk-usp reason=single-mode side=server
+TFTRIGGER switch-refused w=hk-usp reason=fire-held side=server
+TFTRIGGER switch-refused w=hk-usp reason=reload side=server
+B_idle_press 
+B_fireheld_press 
+B_reload_press 
+B_END 
+Host_Error count: host/B cl_lw1 and cl_lw0 = 0
