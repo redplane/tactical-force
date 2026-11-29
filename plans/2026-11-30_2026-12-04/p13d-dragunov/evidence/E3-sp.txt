@@ -1,0 +1,173 @@
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFTRIGGER armoury-default w=mp7 mode=full-auto default=full-auto
+TFCARRY new weapon_mp7 clip=30 reserve=0->90 carry=90 cap=120
+TFARMOURY take item=0 weapon=weapon_mp7 player=Player result=take-weapon left=0
+TFSPEED max=250 penalty=0 weapon=16
+TFPANIM ext=-->onehanded zoomed=0
+TFSCOPE viewmodel hidden=0
+TFHUD ammo glyphs digits 8x14 (baked) slash 6x14
+TFHUD ammo panel weapon_hkusp icon=15x11 digits 8x14
+BB give dragunov (drops the MP7 taken at the spawn) 
+TFTRIGGER drop w=mp7 mode=full-auto player=1
+TFCARRY new weapon_dragunov clip=10 reserve=0->30 carry=30 cap=90
+TFSPEED max=210 penalty=40 weapon=24 zoomed=0
+TFPANIM ext=onehanded->ak47 zoomed=0
+TFHUD ammo panel weapon_dragunov icon=12x14 digits 8x14
+TFTRIGGER state w=dragunov mode=semi mask=1 default=semi queued=0
+TFTRIGGER state w=hk-usp mode=semi mask=1 default=semi queued=0
+BB unzoomed shot 
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=7.996 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=8.006 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.896 shots=0 age=10.000 spread=0.0261 dx=-0.01797 dy=0.00874 speed=0.0 settle=1.000 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+BB zoom 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=24 zoomed=1
+TFPANIM ext=ak47->rifle zoomed=1
+TFSOUND weapons/dragunov/zoom_dragunov.wav ent=1
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE baked w=dragunov tap=1.50 sigma=5.00 px at 1080 reticle=1 min_alpha_surround=1.000 min_alpha_reticle=1.000 floor=0.25
+TFSCOPE overlay level=0 amount=0.00 floor=0.25
+BB zoomed shots 0.3 s apart to the floor 
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=10.175 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=10.185 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.996 shots=0 age=2.176 spread=0.0011 dx=-0.00012 dy=0.00017 speed=0.0 settle=1.000 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=10.475 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=10.485 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.901 shots=0 age=0.300 spread=0.0248 dx=-0.00421 dy=0.00084 speed=0.0 settle=0.209 sust=95.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=10.775 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=10.785 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.881 shots=0 age=0.300 spread=0.0298 dx=-0.02052 dy=0.00998 speed=0.0 settle=0.209 sust=90.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.075 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.085 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.861 shots=0 age=0.300 spread=0.0348 dx=-0.01397 dy=-0.02139 speed=0.0 settle=0.209 sust=85.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.375 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.385 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.841 shots=0 age=0.300 spread=0.0398 dx=-0.03345 dy=0.01492 speed=0.0 settle=0.209 sust=80.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.676 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.686 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.821 shots=0 age=0.300 spread=0.0448 dx=0.00430 dy=-0.03272 speed=0.0 settle=0.209 sust=75.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.976 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=11.986 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.801 shots=0 age=0.300 spread=0.0498 dx=-0.01898 dy=0.02351 speed=0.0 settle=0.209 sust=70.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=12.276 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=12.286 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.781 shots=0 age=0.300 spread=0.0548 dx=-0.01462 dy=0.01757 speed=0.0 settle=0.209 sust=65.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+BB stand still recovery 
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=15.576 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=15.586 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=pri tier=stand acc=0.996 shots=0 age=3.300 spread=0.0011 dx=-0.00052 dy=-0.00019 speed=0.0 settle=1.000 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+BB T refused 
+TFTRIGGER switch-refused w=dragunov reason=animation side=client
+TFTRIGGER switch-refused w=dragunov reason=animation side=server
+TFSCOPE zoom=0 (reload) fov=0 side=client
+TFRELOADQ auto w=dragunov  t=16.616 side=client
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFRELOAD start clip=0 reserve=30 target=10 load=10
+TFPANIM ext=rifle->ak47 zoomed=0
+TFSPREAD server p=1 w=G3SG1 reset=reload
+TFRELOADQ auto w=dragunov  t=16.626 side=server p=1
+TFSPEED max=210 penalty=40 weapon=24 zoomed=0
+TFSCOPE viewmodel hidden=0
+BB tactical reload 
+TFRELOAD done clip=10 reserve=20
+BB empty the magazine 
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=22.136 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=22.146 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.896 shots=0 age=6.561 spread=0.0261 dx=0.01097 dy=0.01002 speed=0.0 settle=1.000 sust=100.00
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=22.446 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=22.456 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.802 shots=0 age=0.310 spread=0.0494 dx=0.00445 dy=-0.02862 speed=0.0 settle=0.216 sust=95.23
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=22.756 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=22.766 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.783 shots=0 age=0.310 spread=0.0542 dx=-0.04983 dy=-0.03914 speed=0.0 settle=0.216 sust=90.46
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=23.066 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=23.076 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.764 shots=0 age=0.310 spread=0.0589 dx=-0.00138 dy=0.02840 speed=0.0 settle=0.216 sust=85.69
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=23.381 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=23.391 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.746 shots=0 age=0.315 spread=0.0635 dx=0.04096 dy=0.03457 speed=0.0 settle=0.220 sust=81.04
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=23.691 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=23.701 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.727 shots=0 age=0.310 spread=0.0684 dx=0.02379 dy=0.00334 speed=0.0 settle=0.216 sust=76.27
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.001 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.011 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.707 shots=0 age=0.310 spread=0.0731 dx=0.00951 dy=0.03306 speed=0.0 settle=0.216 sust=71.50
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.311 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.321 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.688 shots=0 age=0.310 spread=0.0779 dx=-0.03751 dy=-0.04349 speed=0.0 settle=0.216 sust=66.73
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.621 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.631 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.682 shots=0 age=0.310 spread=0.0794 dx=-0.04221 dy=0.04019 speed=0.0 settle=0.216 sust=65.23
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.931 side=client
+TFANIM shoot w=dragunov seq=1 len=1.0333 src=model t=24.941 side=server p=1
+TFSPREAD server p=1 w=G3SG1 mode=sec tier=stand acc=0.682 shots=0 age=0.310 spread=0.0794 dx=-0.00769 dy=-0.01577 speed=0.0 settle=0.216 sust=65.23
+TFSHELL eject ent=1
+TFSOUND weapons/dragunov/dragunov.wav ent=1
+TFRELOADQ auto w=dragunov  t=25.971 side=client
+TFRELOAD start clip=0 reserve=20 target=10 load=10
+TFSPREAD server p=1 w=G3SG1 reset=reload
+TFRELOADQ auto w=dragunov  t=25.981 side=server p=1
+BB reload from empty 
+TFRELOAD done clip=10 reserve=10
+BB drop and armoury item 9 
+TFTRIGGER drop w=dragunov mode=semi player=1
+TFSPREAD server p=1 w=G3SG1 reset=holster
+TFSPEED max=250 penalty=0 weapon=0
+TFTRIGGER armoury-default w=dragunov mode=semi default=semi
+TFCARRY new weapon_dragunov clip=10 reserve=10->40 carry=30 cap=90
+TFSPREAD server p=1 w=G3SG1 reset=deploy
+TFARMOURY take item=9 weapon=weapon_dragunov player=Player result=take-weapon left=0
+TFSPEED max=210 penalty=40 weapon=24 zoomed=0
+BB zoom then die 
+TFSCOPE zoom=1 fov=40 side=client
+TFSCOPE zoom=1 fov=40 side=server
+TFSPEED max=150 penalty=100 weapon=24 zoomed=1
+TFPANIM ext=ak47->rifle zoomed=1
+TFSOUND weapons/dragunov/zoom_dragunov.wav ent=1
+TFSCOPE blur steady=1 amount=0.000
+TFSCOPE viewmodel hidden=1
+TFSCOPE zoom=0 (holster) fov=0 side=server
+TFSPREAD server p=1 w=G3SG1 reset=holster
+TFPANIM ext=rifle->ak47 zoomed=0
+TFSPREAD server p=1 w=G3SG1 reset=holster
+BB end 

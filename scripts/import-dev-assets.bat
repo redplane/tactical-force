@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, the CS player model, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test map fy_dust_c11) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -20,9 +20,10 @@ rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons
 rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
+rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model-1, Sounds). Default: %USERPROFILE%\Downloads\_3860-\DRAGUNOV
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 138 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) and the P90 files (15) are each all-or-nothing.
+rem Exit codes: 0 all 154 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -42,6 +43,7 @@ if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\fam
 if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
+if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
@@ -378,12 +380,58 @@ goto p90_done
 echo FN P90 skipped: a source is missing or differs; no P90 file installed
 :p90_done
 
+rem ---- Dragunov (P13d). The model download is the third-party "Sovet Dragunov" pack (the human chose Model-1; no credits or licence file, the p_ / w_ names are www.csexe.ru: personal use, dev install only,
+rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative: the CS g3sg1-1.wav). The reload sounds, the dry-fire and zoom clicks, the select icons, the 7.62 HUD icon and the shell are from the
+rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
+rem ALL-OR-NOTHING like the other weapon blocks: all 16 sources are checked (existence and SHA-256) first, only if all pass are the 16 files copied.
+rem The model plays three sounds from baked paths (weapons\g3sg1_clipout/clipin/boltpull.wav): the CS g3sg1_slide.wav is installed as g3sg1_boltpull.wav, the pack has none of them (OQ-D6).
+rem Model-1\w_g3sg1.mdl is a p_-type model (13 bones): it may float or tilt on the ground (R-1).
+set G=%TF_DRAGUNOV_ADDON_DIR%
+set M3OK=1
+call :check "%G%\Model-1\v_g3sg1.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
+call :check "%G%\Model-1\p_g3sg1.mdl" a2002d6229429447c1ac898530cee217d33b73b17e0aa18272b2a71fee91456a
+call :check "%G%\Model-1\w_g3sg1.mdl" 8b155434c7fe25f5364b6c395d69431c8789da554f1e742b7ded876407fdb2e6
+call :check "%G%\Sounds\g3sg1-1.wav" 348e66206513cc03d5ea4fe03acf94a12d2b3832408666336b32d0c2d5f09e44
+call :check "%CS%\sound\weapons\g3sg1_clipout.wav" 523128273afaa928c151f46fe3f9f8d36d01bdb1fbc4118a7d80b64dea1ad1db
+call :check "%CS%\sound\weapons\g3sg1_clipin.wav" 17fa44af450550c7d4a530c93c727559f99ba328d49c7e86fe7c4872460f1aa0
+call :check "%CS%\sound\weapons\g3sg1_slide.wav" d392bce4d2df7a5ea644669568fa3a140519d9da7daf2b438125204d4b4cb55a
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sound\weapons\zoom.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :check "%CS%\sprites\640hud2.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :check "%CS%\sprites\640hud5.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+call :check "%TF_SCOPE_ADDON_DIR%\scope_g3sg1.spr" 555f4705886b73fbe6dc6ebd2990237c8bbab3c202fc5e66181b8104b2e94c48
+call :check "%CS%\sprites\640hud7.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :check "%CS%\models\rshell.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f64878021d7d68da2b62ed2e61
+call :check "%CSV%\w_9mmarclip.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
+call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
+if not "!M3OK!"=="1" goto dragunov_skipped
+call :row "%G%\Model-1\v_g3sg1.mdl" "models\weapons\dragunov\v_dragunov.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
+call :row "%G%\Model-1\p_g3sg1.mdl" "models\weapons\dragunov\p_dragunov.mdl" a2002d6229429447c1ac898530cee217d33b73b17e0aa18272b2a71fee91456a
+call :row "%G%\Model-1\w_g3sg1.mdl" "models\weapons\dragunov\w_dragunov.mdl" 8b155434c7fe25f5364b6c395d69431c8789da554f1e742b7ded876407fdb2e6
+call :row "%G%\Sounds\g3sg1-1.wav" "sound\weapons\dragunov\dragunov.wav" 348e66206513cc03d5ea4fe03acf94a12d2b3832408666336b32d0c2d5f09e44
+call :row "%CS%\sound\weapons\g3sg1_clipout.wav" "sound\weapons\g3sg1_clipout.wav" 523128273afaa928c151f46fe3f9f8d36d01bdb1fbc4118a7d80b64dea1ad1db
+call :row "%CS%\sound\weapons\g3sg1_clipin.wav" "sound\weapons\g3sg1_clipin.wav" 17fa44af450550c7d4a530c93c727559f99ba328d49c7e86fe7c4872460f1aa0
+call :row "%CS%\sound\weapons\g3sg1_slide.wav" "sound\weapons\g3sg1_boltpull.wav" d392bce4d2df7a5ea644669568fa3a140519d9da7daf2b438125204d4b4cb55a
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\dragunov\dryfire_dragunov.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\dragunov\zoom_dragunov.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :row "%CS%\sprites\640hud2.spr" "sprites\weapons\dragunov\select_dragunov.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :row "%CS%\sprites\640hud5.spr" "sprites\weapons\dragunov\select-active_dragunov.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+call :row "%TF_SCOPE_ADDON_DIR%\scope_g3sg1.spr" "sprites\weapons\dragunov\scope_dragunov.spr" 555f4705886b73fbe6dc6ebd2990237c8bbab3c202fc5e66181b8104b2e94c48
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\762nato\hud_762nato.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :row "%CS%\models\rshell.mdl" "models\ammo\762nato\shell_762nato.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f64878021d7d68da2b62ed2e61
+call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\762nato\w_762nato.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
+call :row "%CSV%\w_9mmarclipt.mdl" "models\ammo\762nato\w_762natoT.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
+goto dragunov_done
+:dragunov_skipped
+echo Dragunov skipped: a source is missing or differs; no Dragunov file installed
+:dragunov_done
+
 rem ---- The Counter-Strike player model (P12z): a single file, so no all-or-nothing group. Third-party (personal use, dev install only, never committed).
 rem The destination keeps CS's layout (models\player\terror\terror.mdl) because the engine's multiplayer rule draws models\player\<model key>\<model key>.mdl: a documented exception
 rem to the weapon-asset naming rule (it is not a weapon).
 call :row "%TF_PLAYER_MODEL_DIR%\terror.mdl" "models\player\terror\terror.mdl" 77429810fbee2efa2fa796871832ddfcbebf0eb7b6e9846f030309f1a8235fa0
 
-echo import-dev-assets: %COPIED% of 138 files copied to %DST%
+echo import-dev-assets: %COPIED% of 154 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
