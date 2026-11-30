@@ -37,6 +37,7 @@ scripts\build-game.bat            REM PrimeXT DLLs + runtime data into dist\x64\
 scripts\build-tools.bat           REM map/model compilers into dist\x64\tactical-force\devkit (needed for maps)
 scripts\build-maps.bat            REM compile content\tactical-force-src\maps\*.map into dist (see docs\map-pipeline.md)
 scripts\run.bat x64 +map <map>    REM e.g. +map de_crossfire, or +r_sun_allowed 2 +map tf_lighttest
+scripts\dev-model-pad.bat 3100    REM dev smoke only (TF_DEV_TESTS build, P13n): stage 3100 placeholder models, then run with +tf_dev_model_pad 3100; "0" removes them
 ```
 
 Multiplayer on one PC: `scripts\run.bat x64 +maxplayers 4 +map <map>`, then start a second instance from

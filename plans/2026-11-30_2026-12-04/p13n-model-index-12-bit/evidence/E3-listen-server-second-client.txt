@@ -1,0 +1,63 @@
+# listen server (maxplayers 4, padded 3100): host log, then second client log
+TFPAD padded 3100 models: indices 10..3109
+TFNET server player=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFNET server player=2 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client ent=2 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+MPA awp 
+TFNET server player=1 weaponmodel=3121 models/weapons/awp/p_awp.mdl viewmodel=3119 models/weapons/awp/v_awp.mdl
+TFNET client viewmodel=3119 models/weapons/awp/v_awp.mdl
+TFNET client ent=1 weaponmodel=3121 models/weapons/awp/p_awp.mdl
+TFNET server player=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFBACK player=1 id=0->18 model=3121 models/weapons/awp/p_awp.mdl
+TFNET client viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFBACK draw player=1 slot=0 id=0->18 model=3121 models/weapons/awp/p_awp.mdl
+MPA m3 
+TFNET server player=1 weaponmodel=3126 models/weapons/m3/p_m3.mdl viewmodel=3124 models/weapons/m3/v_m3.mdl
+TFBACK player=1 id=18->0 model=0 -
+TFNET client viewmodel=3124 models/weapons/m3/v_m3.mdl
+TFNET client ent=1 weaponmodel=3126 models/weapons/m3/p_m3.mdl
+TFBACK draw player=1 slot=0 id=18->0 model=0 -
+TFNET server player=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFBACK player=1 id=0->21 model=3126 models/weapons/m3/p_m3.mdl
+TFNET client viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFBACK draw player=1 slot=0 id=0->21 model=3126 models/weapons/m3/p_m3.mdl
+MPA dragunov 
+TFNET server player=1 weaponmodel=3152 models/weapons/dragunov/p_dragunov.mdl viewmodel=3150 models/weapons/dragunov/v_dragunov.mdl
+TFBACK player=1 id=21->0 model=0 -
+TFNET client viewmodel=3150 models/weapons/dragunov/v_dragunov.mdl
+TFNET client ent=1 weaponmodel=3152 models/weapons/dragunov/p_dragunov.mdl
+TFBACK draw player=1 slot=0 id=21->0 model=0 -
+TFNET server player=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFBACK player=1 id=0->24 model=3152 models/weapons/dragunov/p_dragunov.mdl
+TFNET client viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFBACK draw player=1 slot=0 id=0->24 model=3152 models/weapons/dragunov/p_dragunov.mdl
+MPA END 
+
+# second client:
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFNET client ent=2 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFNET client viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+MPB_JOINED 
+TFNET client ent=1 weaponmodel=3121 models/weapons/awp/p_awp.mdl
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFBACK draw player=1 slot=0 id=0->18 model=3121 models/weapons/awp/p_awp.mdl
+TFNET client ent=1 weaponmodel=3126 models/weapons/m3/p_m3.mdl
+TFBACK draw player=1 slot=0 id=18->0 model=0 -
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFBACK draw player=1 slot=0 id=0->21 model=3126 models/weapons/m3/p_m3.mdl
+TFNET client ent=1 weaponmodel=3152 models/weapons/dragunov/p_dragunov.mdl
+TFBACK draw player=1 slot=0 id=21->0 model=0 -
+MPB shot 1 
+MPB shot 2 
+TFNET client ent=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl
+TFBACK draw player=1 slot=0 id=0->24 model=3152 models/weapons/dragunov/p_dragunov.mdl
+MPB shot 3 
+MPB shot 4 
+MPB shot 5 
+MPB shot 6 
+MPB END 

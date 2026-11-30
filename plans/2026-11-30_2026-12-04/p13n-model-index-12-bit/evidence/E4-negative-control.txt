@@ -1,0 +1,8 @@
+# negative control: dist delta.lst edited back to 10 bits (weaponmodel, viewmodel), padded 3100
+TFNET server player=1 weaponmodel=3112 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=3110 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET client viewmodel=1023 models/tfpad/1013.mdl
+TFNET client ent=1 weaponmodel=1023 models/tfpad/1013.mdl
+FAIL P13n delta: every model-index field is an unsigned DT_INTEGER of at least 12 bits at its pinned width (weaponmodel, viewmodel, weaponanim 12; modelindex 18)
+FAIL P13n delta: weaponmodel (both structs) and viewmodel are 12 bits
+tf_weapons_selftest: 633 passed, 2 failed
+TFNET server player=1 weaponmodel=3121 models/weapons/awp/p_awp.mdl viewmodel=3119 models/weapons/awp/v_awp.mdl
