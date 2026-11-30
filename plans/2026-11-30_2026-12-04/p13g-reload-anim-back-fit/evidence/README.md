@@ -9,3 +9,5 @@ E5 poses (E5-poses.txt; MP7, Dragunov, AR-10, pistol in hand): idle and run: med
 Against the design criteria: the reference-pose hug criteria (median <= 2, P90 <= 4) are met only by the M3 (and the P90's P90 = 4.0); the others are at median 2.2 to 3.3 and P90 4.0 to 6.2. The shown-pose criteria (median <= 3, P90 <= 6) hold standing and running for most weapons and fail crouched. NOT checked: head clip and arm clip per weapon in game (the solver checked them statically, 0 head and 0 arm vertices inside the box except the FAMAS 2, AUG 3 and AR-10 5 arm vertices); leg overlap crouched (R-4); view pitch -45 / +45; the lean angle in game.
 Screenshots: the MP7 and the Dragunov from behind and from the right in the reference pose: the guns lie on the right half of the back, muzzle up behind the right shoulder, stock toward the spine.
 E6 release build: `smoke-map.bat fy_dust_c11 60 --no-world-lights`: see the PR text.
+
+Follow-up (tf-base-58): the player framerate delta step (256) was first applied to entity_state_t in delta.lst; fixed to entity_state_player_t (fork PR #58).
