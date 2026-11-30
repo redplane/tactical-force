@@ -1,0 +1,74 @@
+P13q — anti-wallhack: the server does not send a player or an item to a client that cannot see it (2026-11-30)
+
+APPROVED by the human on 2026-11-30 ("accept all"): every open question (Q1 to Q10 of architecture-design.md) takes its
+recorded default. It lands after P13p (fork tag likely tf-base-67) and before P13r.
+
+REVISED AFTER HUMAN FEEDBACK (2026-11-30), NEEDS FRESH APPROVAL: the human said "it seems that when wallhack prevention is on,
+the lighting effect was affected". Q9 of the approved design (a hidden player's flashlight and shadow are not drawn) is withdrawn.
+The revised part is section 4.8 of architecture-design.md ("Lighting is not visibly affected") with the new open questions Q11 to
+Q15, acceptance criterion 8 below, and the matching tests and files. Everything else keeps the approval above.
+
+SECOND REVISION AND APPROVAL (2026-11-30), READY:
+  - The human removes the player flashlight entirely ("remove flashlight feature ... remove mp_flashlight too"), as its own task P13r.
+    The flashlight proxy is dropped from P13q (Q11 moot).
+  - The human answered "Allow shadow to be shown and muzzle flash": Q12 (shadow-only send, tf_anti_wallhack_shadows 1) and Q14 (a hidden
+    shooter's muzzle flash, sprite and light, rebuilt on the client from the gunfire event) are approved; the flash must show even though
+    today no third-person flash sprite exists (Q16, the m_flash1.mdl asset is missing; the light and smoke do show).
+  - The human then said "approve, just prevent the wallhack first. The light change I saw perhaps was about dynamic sun is off."
+    Everything in architecture-design.md is approved; Q13 keeps its default (sun shadows not covered); Q15 is answered (the dynamic sun,
+    r_sun_allowed 0, not P13q); Q16 keeps its default.
+  - Order: P13p (in progress, tf-base-66) -> P13q (tf-base-67) -> P13r (tf-base-68). P13q does not depend on P13r: while mp_flashlight
+    still exists, a hidden player's flashlight is simply not drawn for that viewer until P13r removes the feature.
+  STATUS: READY for the developer.
+
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-11-30, while approving P13p).
+No product-owner pass (P13i / P13o / P13p precedent). The defaults in architecture-design.md are the architect's proposal; the open
+questions there go to the human.
+Feature ID: none yet (suggested F13.12; P13o suggested F13.10, P13p F13.11).
+
+Depends on: P9 (radar, the existing line-of-sight rule), P13a (free-for-all only), P13e/P13m (the back weapon and the in-hand p_ model
+travel inside the player's own entity state), P11d/P12e (weaponbox, armoury_entity). Lands after P13o and P13p in the fork (P13o is
+expected to take tf-base-65, P13p tf-base-66; P13q then branches from the latest tf-base-N and tags tf-base-N+1, likely tf-base-67;
+P13r, the flashlight removal, follows),
+then the hl PR (gitlink, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "Remember not to send the model that user cannot see, I want to prevent wall hack when client uses his own model."
+  The server must not network an entity (other players, with their in-hand p_ model and back weapon; dropped weapons; map weapons and
+  items) to a client that cannot see it. A cheating client with a custom or transparent model, or a modified renderer, then has nothing
+  to draw through walls.
+
+User story:
+  - As a player in multiplayer, an opponent hidden behind a wall is not on my machine at all, so a wallhack shows me nothing; an
+    opponent who steps out from behind cover appears on my screen without a visible delay, and one who steps back behind it does not
+    vanish before he reaches the corner.
+
+Acceptance criteria (draft):
+  1. Multiplayer (deathmatch, free-for-all): a player, a dropped weapon (weaponbox), a map weapon (armoury_entity), a map-placed
+     weapon or item, an ammo box or a corpse that no line of sight from the client's view reaches (world and opaque brush entities
+     block; glass, grates, water and other transparent brushes do not) is not in that client's entity packet, even when it is inside
+     the client's PVS. The in-hand p_ model and the back weapon of a hidden player are therefore not sent either.
+  2. No late pop-in: the check looks ahead by the client's ping, its interpolation and the recheck interval, uses a margin around the
+     target, the viewer's own movement and a small sideways peek; an entity that goes out of sight is still sent for a short linger
+     time so the client's interpolated picture is not cut early.
+  3. Never culled: the client itself, brush entities (doors, lifts, func_wall: the client needs them for movement prediction),
+     NPCs, beams, sprites and every entity that is not a player or an item. Entities within a short radius of the viewer are
+     always sent. The HLTV proxy and the engine portal pass are unchanged (PVS only).
+  4. Server cvars: tf_anti_wallhack (default 1; no effect in single-player), tf_anti_wallhack_margin (tolerance in units),
+     tf_anti_wallhack_lead_max (look-ahead cap in seconds), tf_anti_wallhack_linger (seconds), tf_anti_wallhack_debug.
+     tf_anti_wallhack 0 restores today's behaviour (PVS only) live, without a map reload.
+  5. Bounded cost: results are cached per (client, entity) pair and rechecked on an interval; a per-frame trace budget never stalls
+     the server; when the budget runs out the entity is sent (fail open), never hidden.
+  6. Single-player is unchanged (the check never runs with one client). Sounds, gunfire events, the radar (already line-of-sight),
+     the scoreboard and death notices are unchanged (see the open questions).
+  7. No engine change, no delta.lst change, no user message change. Self-tests (pure visibility module) pass; clean x64 build;
+     logged single-player run and a listen server with a second client where a dev command shows the hidden player and a dropped
+     weapon behind a wall absent from the client's packet, present when in sight and with tf_anti_wallhack 0; screenshots of a
+     player stepping out of cover; no Host_Error.
+  8. (Revised twice, 2026-11-30; approved) Lighting is not visibly affected: what a client can see lit stays lit. A hidden player
+     whose shadow (from a shadow-casting dynamic light) falls where the client can see is sent "shadow only": the client draws his
+     shadow but not his model (tf_anti_wallhack_shadows 1). A hidden shooter's muzzle flash (light, smoke, and the sprite once its
+     model exists) is shown, rebuilt on the client from the gunfire event, with no extra leak. Light entities (env_dynlight, projected
+     lights) are never culled. A hidden player's flashlight (mp_flashlight 1 only) is not drawn until P13r removes the feature; sun
+     shadows are not covered. Screenshot pairs (tf_anti_wallhack 0 and 1, same spot) show the same lighting.
