@@ -1,0 +1,16 @@
+P13f - MP7 fire sound from Counter Strike RED, remove weapon_question, back weapon snug against the back (requested directly by the human on 2026-11-30)
+
+Change note (developer): this task was given directly by the human through the coordinator; there was no product-owner or architect pass. It is
+a small batch of three follow-ups, implemented straight away as the human asked.
+
+Requirement (human's words, 2026-11-30, verbatim):
+  1. "Tell developer to use Mp7 sound in C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN for mp7"
+  2. "Also, remove the weapon_question (I see it in give command)"
+  3. "the back weapon does not attach closely to player back, ask developer to check that"
+
+Acceptance criteria:
+  1. The MP7 fire sound is MP7-1.wav from that folder (hash-pinned in scripts\import-dev-assets.bat, new optional variable TF_MP7_SOUND_DIR,
+     the MP7 block stays all-or-nothing, nothing committed). Reload sounds: that folder has none, so the model's reload sounds stay as they are.
+  2. weapon_question is no longer a registered entity name and no longer appears in the give list.
+  3. Every primary weapon sits snug against the player's back, standing, crouching, running and jumping, without clipping into the body.
+  4. Self-tests pass; clean x64 build; smoke runs logged; no Host_Error.

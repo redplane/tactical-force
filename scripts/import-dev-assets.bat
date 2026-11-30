@@ -21,6 +21,7 @@ rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and 
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model-1, Sounds). Default: %USERPROFILE%\Downloads\_3860-\DRAGUNOV
+rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
 rem Exit codes: 0 all 154 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing.
@@ -44,6 +45,7 @@ if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_a
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
+if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN"
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
@@ -298,7 +300,7 @@ echo AR-10 skipped: a source is missing or differs; no AR-10 file installed
 :ar10_done
 
 rem ---- HK MP7 (P13b). The model download is the third-party "[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW" (a TMP-based MP-7 compiled to replace the Condition Zero MP5;
-rem credits.txt names its authors; no licence: personal use, dev install only, never committed or copied). The fire sound (the suppressed CS tmp-1.wav), the dry-fire click, the select
+rem credits.txt names its authors; no licence: personal use, dev install only, never committed or copied). The fire sound (MP7-1.wav from Counter Strike RED TFM_WPN, P13f), the dry-fire click, the select
 rem icons, the 4.6x30 HUD icon and the pistol shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the .45 ACP and the 5.56 NATO blocks).
 rem ALL-OR-NOTHING like the M3, the FAMAS, the AUG and the AR-10: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
 rem The three reload sounds are played by the v_ model itself from its baked path (weapons\mp5_*.wav), so the pack's tmp_*.wav are installed under those names (OQ-M7).
@@ -310,7 +312,7 @@ call :check "%G%\models\w_mp5.mdl" 279f6dae684f25bd16d1206efcee7a825c0458d5b4c53
 call :check "%G%\sound\tmp_clipout.wav" a7a7628f320cea685bd10295b3d57ba732a92faf34226671c951f110146b9483
 call :check "%G%\sound\tmp_clipin.wav" c1f583aee36d8f994ea7b7a82e744426899b273381139546bb66bc86faeeaaa2
 call :check "%G%\sound\tmp_slideback.wav" 6da35f8b1caf35da7654598995aea1541e20e3225fc1a8b988e247aa092aa575
-call :check "%CS%\sound\weapons\tmp-1.wav" ad639a5078516499cbccee2600b5ce084643e5aeeea336340862f6fcf5608d2a
+call :check "%TF_MP7_SOUND_DIR%\MP7-1.wav" 5d79edb13ce4a7039d1b0a09acf3f29116f9ba84d3720f6dd2184ee28f12aa88
 call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
 call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
 call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
@@ -325,7 +327,7 @@ call :row "%G%\models\w_mp5.mdl" "models\weapons\mp7\w_mp7.mdl" 279f6dae684f25bd
 call :row "%G%\sound\tmp_clipout.wav" "sound\weapons\mp5_clipout.wav" a7a7628f320cea685bd10295b3d57ba732a92faf34226671c951f110146b9483
 call :row "%G%\sound\tmp_clipin.wav" "sound\weapons\mp5_clipin.wav" c1f583aee36d8f994ea7b7a82e744426899b273381139546bb66bc86faeeaaa2
 call :row "%G%\sound\tmp_slideback.wav" "sound\weapons\mp5_slideback.wav" 6da35f8b1caf35da7654598995aea1541e20e3225fc1a8b988e247aa092aa575
-call :row "%CS%\sound\weapons\tmp-1.wav" "sound\weapons\mp7\mp7.wav" ad639a5078516499cbccee2600b5ce084643e5aeeea336340862f6fcf5608d2a
+call :row "%TF_MP7_SOUND_DIR%\MP7-1.wav" "sound\weapons\mp7\mp7.wav" 5d79edb13ce4a7039d1b0a09acf3f29116f9ba84d3720f6dd2184ee28f12aa88
 call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mp7\dryfire_mp7.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
 call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\mp7\select_mp7.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
 call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\mp7\select-active_mp7.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
