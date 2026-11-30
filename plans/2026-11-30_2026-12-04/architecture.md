@@ -465,3 +465,10 @@ Human (via the coordinator): bring the idea of the AMX Mod X plugin "Weapon Phys
 - **Fix:** `FireBullets` tests each pellet segment against a fixed shot box of every pushable item (`tf_item_push_server::ShotScan`); one capped push per item per pull (`min( damage * 2.5, 200 )` u/s); `SV_Physics_TFItemSlide` slides the item with player-style friction (at most 42.5 u after the last hit), damps at walls, falls off ledges. The bullet is not stopped by the item.
 - **Module:** pure `tf_item_push` in `game_shared/weapons` (plain `Vec3`). Cvars `tf_item_push`, `tf_item_push_scale`, `tf_item_push_maxspeed`; dev commands `tf_dev_itempush`, `tf_dev_itemaim`.
 - **Tests:** `TestItemPush` (36 checks); SP and listen-server smoke runs. No existing test changes; no FGD, back-weapon or sustained-accuracy change.
+
+# P13p — the p_ model is the world model (added 2026-11-30, given directly by the human)
+
+Human (via the coordinator): "use p_ model for w_ model. That means later, my game only contains: v_ and p_ models." Design: `p13p-p-model-as-world-model/architecture-design.md` (approved with every default, Q6 the eight `w_` self-test checks and Q7 the convention text). Fork branch `tf/p13p-p-model-as-world-model` from `tf-base-65`, lands as `tf-base-66` after the human approves the ground screenshots.
+- **Change:** the weaponbox, the armoury_entity and a map placed weapon use the weapon header's `<W>_P_MODEL`; no `w_` model is set or precached. A p_ model is posed for the hand, so the client lays it on the floor with a per-weapon `ground` row in `data/weapons/<class>.json` (applied to the studio root matrix and the cull box); the server tags the item with the weapon id in `entity_state_t::iuser2`.
+- **Module:** pure `tf_ground_weapon` (tag, rows, draw rule), client `tf_ground_fit` (the automatic row, the fallback) and `tf_ground_weapon_draw`.
+- **Tests:** 9 new self-test groups (63 checks); the eight `w_` checks assert the p_ model. Convention: `CLAUDE.md` and the agent wiring blocks (no `w_` model, add a ground row).
