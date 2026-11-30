@@ -33,7 +33,8 @@ git submodule update --init --recursive   # if you cloned without --recursive
 
 ```
 scripts\build-engine.bat x64      REM run from a plain cmd, without vcvars
-scripts\build-game.bat            REM PrimeXT DLLs + runtime data into dist\x64\tactical-force
+scripts\build-game.bat            REM PrimeXT DLLs + runtime data into dist\x64\tactical-force: the REAL game (no test commands)
+scripts\build-game.bat x64 test   REM the TEST game (self-tests, tf_test_*, tf_dev_*, debug cvars; "TEST BUILD" tag), see below
 scripts\build-tools.bat           REM map/model compilers into dist\x64\tactical-force\devkit (needed for maps)
 scripts\build-maps.bat            REM compile content\tactical-force-src\maps\*.map into dist (see docs\map-pipeline.md)
 scripts\run.bat x64 +map <map>    REM e.g. +map de_crossfire, or +r_sun_allowed 2 +map tf_lighttest
@@ -44,6 +45,14 @@ Multiplayer on one PC: `scripts\run.bat x64 +maxplayers 4 +map <map>`, then star
 a second copy of `dist\x64` with `-port 27016 +connect 127.0.0.1`.
 
 Everything is written to git-ignored folders (`dist\`, `.tools\`). Half-Life data is never copied into the repo.
+
+### Test build vs real game (P14e)
+
+`scripts\build-game.bat [x64]` builds the real game; `scripts\build-game.bat x64 test` (or `set TF_BUILD_KIND=test`) builds the test game
+(CMake option `TF_TEST_BUILD`, macro `TF_DEV_TESTS`) in its own CMake folder `.tools\build\primext-x64-test`, installed into the same
+`dist\x64\tactical-force`; the kind installed last is in `dist\x64\tactical-force\bin\BUILD_KIND.txt`. `run.bat` prints it, the game logs
+`TFBUILD kind=game|test`, and the test game draws a small "TEST BUILD" tag at the top right. The real game has no self-test, `tf_test_*`,
+`tf_dev_*` or debug cvar. `set TF_EXPECT_KIND=test` makes `run.bat` refuse a real build (used by evidence runs).
 
 ## Minimap
 
@@ -303,6 +312,8 @@ Tests run against throw-away folders only: `python -I -m unittest discover -s sc
 | `TF_MAP_FY_DUST_DIR` | The folder holding the downloaded `fy_dust_c11.bsp`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\fy_dust_c11` | `D:\assets\maps\fy_dust_c11` |
 | `TF_MAP_DUST2CZ_DIR` | The Counter Strike RED `cstrike` folder holding `maps\de_dust2_cz.bsp`, the WADs, `gfx\env` and `models\props`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike` | `D:\cs-red\cstrike` |
 | `TF_NAV_WAYPOINT_DIR` | The folder holding downloaded SyPB `.pwf` waypoint files (`de_dust2_cz.pwf`), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads` | `D:\downloads\SyPB_Waypoint\Waypoints` |
+| `TF_BUILD_KIND` | Which game `build-game.bat` builds when no kind argument is given: `game` (real) or `test` (P14e) | optional | `game` | `test` |
+| `TF_EXPECT_KIND` | `run.bat` refuses to start (exit 1) when the installed build kind (`bin\BUILD_KIND.txt`) differs; used by evidence runs | optional | not set | `test` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |
 | `PYTHON` | Python for the engine build (`build-engine.bat`) and for the map pipeline (`build-maps.bat`, `smoke-map.bat`) | optional | `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` | `C:\Python312\python.exe` |

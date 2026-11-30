@@ -1,0 +1,36 @@
+P14e — test build vs real game: one build switch decides whether test and debug commands exist (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: Q1 to Q8 at their defaults. STATUS: READY for the developer (lands before P14b).
+Feature ID: none yet (suggested F14.5).
+
+Depends on: nothing (it formalises the existing TF_DEV_TESTS macro). Lands BEFORE P14b: fork branch tf/p14e-test-build-flag from
+the latest tf-base-N (today tf-base-71), tag tf-base-N+1 (likely tf-base-72); P14b then stacks on P14a + P14e (likely tf-base-73),
+P14c tf-base-74, P14d tf-base-75. hl branch features/p14e-test-build-flag (build-game.bat, run.bat, CLAUDE.md, the agent wiring
+blocks, gitlink). P14a (assets only) does not need it.
+
+Requirement (the human's words, via the coordinator):
+  "the test commands are only available when we build test game, there must be a compile pragma or variable to decide whether this
+  is a test game or real game."
+Decided by the human (2026-12-01, relayed): a real (non-test) build ships no tf_nav_* commands; the core navigation API and the
+"TFNAV load" log line stay in all builds; evidence runs use the test build; P14b stacks on P14a + this task.
+
+User story:
+  - As the developer of the mod, I build either the real game (what I play) or a test game (self-tests, dev tuning tools, test
+    commands, debug drawing) with one switch, and the real game has none of the test commands at all.
+
+Acceptance criteria (draft):
+  1. One CMake option in the fork, TF_TEST_BUILD (OFF by default), defines the compile macro TF_DEV_TESTS (the macro 41 files
+     already use); a header game_shared/tf_build.h gives the macro and a constexpr bool tf_build::kTestBuild.
+  2. scripts\build-game.bat builds the real game by default; scripts\build-game.bat x64 test (or TF_BUILD_KIND=test) builds the test
+     game, in its own CMake build folder. The installed DLLs record their kind; run.bat prints it; the game logs one line at start
+     (TFBUILD kind=game|test).
+  3. Every self-test, tf_test_* and tf_dev_* command, the dev weapon weapon_tf_devprimary and the TF debug cvars / commands listed in
+     architecture-design.md exist only in the test build. Real-game settings (crosshair, minimap, radar, anti-wallhack, item push,
+     tracer, weapon stay time, ...) and the TF log lines exist in both.
+  4. A real build typed with any test command answers "Unknown command"; the test build passes every self-test as today.
+  5. CLAUDE.md and the three agent wiring blocks gain the convention line and the new build command.
+  6. Clean x64 build of both kinds; logged runs of both on fy_dust_c11 (single-player and a listen server with a second client); no
+     Host_Error.

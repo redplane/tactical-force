@@ -16,7 +16,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   `plans/2026-11-23_2026-11-27/primext-investigation.md`. Never edit the engine submodule.
 - **Game-code changes:** PR into `redplane/PrimeXT` (`tf/<slug>` branch from the latest `tf-base-N`
   tag), tag `tf-base-N+1`, then a PR in `hl` that bumps the `game/primext` gitlink.
-- **Build/run:** `scripts\build-engine.bat x64`, `scripts\build-game.bat`,
+- **Build/run:** `scripts\build-engine.bat x64`, `scripts\build-game.bat` (real game) or `scripts\build-game.bat x64 test` (test game),
   `scripts\run.bat x64 +map <map>`.
 - **Pull requests:** GitHub, merge commits, branch `features/<slug>`. Agents may merge their own PR
   once its tests pass; deleting repos or branches needs explicit human confirmation.
@@ -42,6 +42,11 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   never keeps its accuracy under sustained fire. The drop is applied once per shot: every round a
   burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot and 4 % per Burst-mode round, 12 % for a burst of 3, and the rounds of a burst spread wider; a per-mode drop is the `burstDrop` field of the weapon's sustained row), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
   `game/primext/TACTICAL_FORCE.md`.
+- **Test build vs real game:** `scripts\build-game.bat [x64]` builds the real game; `scripts\build-game.bat x64 test` (CMake
+  `TF_TEST_BUILD=ON`, macro `TF_DEV_TESTS`, `tf_build::kTestBuild`) builds the test game. Every self-test, `tf_test_*` / `tf_dev_*`
+  command, dev weapon, debug cvar and debug drawing is compiled only in the test build (`#ifdef TF_DEV_TESTS`; readers use
+  `tf_build::DebugLevel`); real-game settings, the game logic they exercise and the `TF...` log lines are in both. Evidence runs use
+  the test build (`TF_EXPECT_KIND=test`); every PR also gets a real-build smoke run.
 - **New Primary-slot weapon -> add a back-weapon data file:** a weapon in the Primary slot (HUD slot
   1) is drawn on the player's back with its **p_ model**, rigid on the `Bomb` bone, while it is not in hand
   (P13e, P13j, P13l). Every new Primary-slot weapon adds `content/tactical-force/data/weapons/<weapon class>.json`

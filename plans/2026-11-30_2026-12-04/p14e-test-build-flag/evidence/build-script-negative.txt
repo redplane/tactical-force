@@ -1,0 +1,23 @@
+== build-game.bat x64 foo
+exit=1
+usage: build-game.bat [x64] [game|test]   (or env TF_BUILD_KIND=game|test)
+== build-game.bat x86
+exit=1
+x86 is deferred: PrimeXT x86 has an intermittent startup hang (investigation P1 F3b). Use x64.
+== build-game.bat x64 game junk
+exit=0
+build-game: kind=game
+GAME x64 OK
+== TF_BUILD_KIND=bad
+exit=1
+usage: build-game.bat [x64] [game|test]   (or env TF_BUILD_KIND=game|test)
+== TF_BUILD_KIND=test build-game.bat x64 (no kind arg)
+exit=0
+build-game: kind=test
+GAME x64 OK
+BUILD_KIND.txt: test
+== TF_BUILD_KIND=test build-game.bat x64 game (argument wins)
+exit=0
+build-game: kind=game
+GAME x64 OK
+BUILD_KIND.txt: game

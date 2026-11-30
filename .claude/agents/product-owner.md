@@ -23,6 +23,11 @@ If a requirement conflicts with it, record that as an open question.
   `plans/2026-11-23_2026-11-27/primext-investigation.md`.
 - **Source layout:** `game/primext/` (game code), `content/tactical-force/` (mod content),
   `scripts/` (build/run).
+- **Test build vs real game:** `scripts\build-game.bat [x64]` builds the real game; `scripts\build-game.bat x64 test` (CMake
+  `TF_TEST_BUILD=ON`, macro `TF_DEV_TESTS`, `tf_build::kTestBuild`) builds the test game. Every self-test, `tf_test_*` / `tf_dev_*`
+  command, dev weapon, debug cvar and debug drawing is compiled only in the test build (`#ifdef TF_DEV_TESTS`; readers use
+  `tf_build::DebugLevel`); real-game settings, the game logic they exercise and the `TF...` log lines are in both. Evidence runs use
+  the test build (`TF_EXPECT_KIND=test`); every PR also gets a real-build smoke run.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md` and the existing code.
