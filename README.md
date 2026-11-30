@@ -65,7 +65,7 @@ The 14 Half-Life player weapons and their ammo pickups are gone from both DLLs. 
 loads normally: the game removes those entities on purpose at map load (and when `give` or `game_player_equip`
 asks for one), using an explicit list of removed classnames. With `developer 1` the console prints one line per
 map, `TF map filter: removed N Half-Life entities (...)`; `developer 2` also lists each entity. Wall tripmines,
-monster snarks and rocket turrets still work; NPCs drop no weapon. The player spawns with the HK USP (see below). The HEV suit is gone too (P11b): every player spawns with 100 HP, no armour and no HEV voice, and the HUD and flashlight need no suit.
+monster snarks and rocket turrets still work; NPCs drop no weapon. The player spawns with the HK USP (see below). The HEV suit is gone too (P11b): every player spawns with 100 HP, no armour and no HEV voice, and the HUD needs no suit.
 Details and how to extend the list: `game\primext\TACTICAL_FORCE.md`. A dev build (`-DTF_DEV_TESTS`) also has
 `tf_weapons_selftest`.
 
