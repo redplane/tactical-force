@@ -457,3 +457,11 @@ Human, about the risk at the end of P13m: "I need it to be fixed." The product-o
 - **Tests:** a pure reader test, a test on the real `delta.lst` (every model-index field in every struct is unsigned, at least 12 bits, and
   listed), pad and guard helper tests. Smoke: the dev cvar `tf_dev_model_pad` plus `scripts\dev-model-pad.bat` push the weapon models
   above index 3072; the server and client `TFNET` lines must match. No existing test changes.
+
+# P13o — a shot pushes a weapon lying on the ground (added 2026-11-30, given directly by the human)
+
+Human (via the coordinator): bring the idea of the AMX Mod X plugin "Weapon Physics" 2.1 into Tactical Force, "do not push them too far". Design: `p13o-weapon-shot-push/architecture-design.md` (approved with every default). Fork branch `tf/p13o-weapon-shot-push` from `tf-base-64`, lands as `tf-base-65`.
+- **Finding:** the engine never clips a trace against a `SOLID_TRIGGER` entity (`weaponbox`, `armoury_entity`), so a bullet passes through a weapon on the floor; and a grounded `MOVETYPE_TOSS` entity zeroes its horizontal velocity at once.
+- **Fix:** `FireBullets` tests each pellet segment against a fixed shot box of every pushable item (`tf_item_push_server::ShotScan`); one capped push per item per pull (`min( damage * 2.5, 200 )` u/s); `SV_Physics_TFItemSlide` slides the item with player-style friction (at most 42.5 u after the last hit), damps at walls, falls off ledges. The bullet is not stopped by the item.
+- **Module:** pure `tf_item_push` in `game_shared/weapons` (plain `Vec3`). Cvars `tf_item_push`, `tf_item_push_scale`, `tf_item_push_maxspeed`; dev commands `tf_dev_itempush`, `tf_dev_itemaim`.
+- **Tests:** `TestItemPush` (36 checks); SP and listen-server smoke runs. No existing test changes; no FGD, back-weapon or sustained-accuracy change.
