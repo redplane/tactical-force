@@ -1,0 +1,41 @@
+P13o — a shot pushes a weapon lying on the ground, a short distance (2026-11-30)
+
+APPROVED by the human on 2026-11-30 ("approve" to the coordinator; "Start work" given later that day): every open question
+(Q1 to Q8 of architecture-design.md) takes its recorded default. The task was renamed from P13j to P13o because another session
+took P13j to P13n in the meantime. The fork base is now tf-base-64 (P13n), not tf-base-59 or tf-base-60: the developer branches
+tf/p13o-weapon-shot-push from tf-base-64 (or the latest tf-base-N) and checks the design against that base.
+
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-11-30). No product-owner pass
+(P13i precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there go to the human.
+Feature ID: none yet (suggested F13.10; P13i suggested F13.9).
+
+Depends on: P11d (weaponbox, drop), P12e/P12m (armoury_entity, quantity 1, no respawn). Lands after P13i in the fork
+(tf-base-61 if P13i takes tf-base-60), then the hl PR (gitlink, evidence).
+
+Requirement (from the human, via the coordinator):
+  - Bring the logic of the AMX Mod X plugin "Weapon Physics" 2.1 (Nomexous, weaponphys.sma) into Tactical Force:
+    a weapon lying on the ground that is shot is pushed by the bullet.
+  - "Do not push them too far."
+  - Reference only: the plugin is third-party code and is not copied. Its func_pushable parts, its explosion push and its
+    "throw a dropped weapon forward" part are out of scope.
+
+User story:
+  - As a player, when I shoot a weapon lying on the floor, it jolts and slides a short, believable distance, and I can still
+    pick it up.
+
+Acceptance criteria (draft):
+  1. A hitscan shot (any Tactical Force weapon) that crosses a dropped weapon (weaponbox) or a visible armoury_entity pushes it
+     along the horizontal direction of the shot. The bullet still reaches what it was going to hit (the item is not cover).
+  2. The push is bounded: one shot (or one M3 pull, all pellets counted as one push) never makes an item slide more than
+     about 43 units (the default maximum speed 200 u/s with the default friction) after the last hit; a pistol round slides it
+     about 14 units. The numbers are constants and server cvars.
+  3. The item slides on the floor with friction and stops; it does not bounce on the floor, is damped at walls and falls off a
+     ledge.
+  4. A pushed item can be picked up while sliding and after it stops (P11d and P12e rules unchanged). A taken (hidden)
+     armoury is never pushed. A dropped weapon's expiry (tf_weapon_staytime) is unchanged. A dropped weapon still stops when it
+     lands (the P11d throw is unchanged).
+  5. Works in single-player and on a listen server with a second client (the second client sees the slide, smooth).
+  6. Sounds come from the dev install only (items/weapondrop1.wav, debris/metal6.wav); no Valve content is committed.
+  7. No engine change. Self-tests pass; clean x64 build; logged single-player and listen-server runs with screenshots;
+     no Host_Error.
