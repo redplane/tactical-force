@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test map fy_dust_c11) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -24,7 +24,9 @@ rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 157 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing.
+rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
+rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
+rem Exit codes: 0 all 172 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -38,6 +40,8 @@ if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_aw
 if "%TF_M3_ADDON_DIR%"=="" set TF_M3_ADDON_DIR=%USERPROFILE%\Downloads\benelli_super_90
 if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
+if "%TF_MAP_DUST2CZ_DIR%"=="" set "TF_MAP_DUST2CZ_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike"
+if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
@@ -437,7 +441,49 @@ rem The destination keeps CS's layout (models\player\terror\terror.mdl) because 
 rem to the weapon-asset naming rule (it is not a weapon).
 call :row "%TF_PLAYER_MODEL_DIR%\terror.mdl" "models\player\terror\terror.mdl" 77429810fbee2efa2fa796871832ddfcbebf0eb7b6e9846f030309f1a8235fa0
 
-echo import-dev-assets: %COPIED% of 157 files copied to %DST%
+rem ---- Test map de_dust2_cz (P14a): the Condition Zero Dust II. Original names kept (the map's wad and skyname keys and the props' entity keys require them).
+rem ALL-OR-NOTHING like the weapon blocks: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied (a BSP without its WAD is worse than none).
+rem Not imported (P14a Q4): the detail textures (not in the download), the CZ bot file de_dust2_cz.nav (SyPB waypoints are used), the overview and the briefing (the minimap is built from the BSP).
+rem czritual_standard.wad supplies no texture but is named in the map's wad key, so it is imported to match the map. halflife.wad (3 textures) is read from the Half-Life base.
+set D=%TF_MAP_DUST2CZ_DIR%
+set M3OK=1
+call :check "%D%\maps\de_dust2_cz.bsp" 06e1246e6481387fa996630c294fd2598986c5de832361081c4fc703b00f2f0c
+call :check "%D%\czde_dust.wad" 998663bb87745509fdad6b3351d5d826f4014035190f1b5b7e7aaeb6ed48cccb
+call :check "%D%\czritual_standard.wad" 9b9f86fea7d4a533c17c0b36989150c266d0b61f1e543eded3cf420aa8a9a0f1
+call :check "%D%\gfx\env\dustUP.tga" c5d1a0fb396d0ffc25ac4952d4edca54804b6391bb599a2b399dffefc9eb95df
+call :check "%D%\gfx\env\dustDN.tga" fbeea2b37b440aa44a8a000416067ec25c40f3382f858a6b2ae8625a98e8e4da
+call :check "%D%\gfx\env\dustLF.tga" 37907cc65755c0400fb1a9a1bf7613a57bb42fe52544295ce0de6b38c0a0de0c
+call :check "%D%\gfx\env\dustRT.tga" af83aecc911d9828c447a444e4f542f62f74705f470d2c140b3044985b4f82df
+call :check "%D%\gfx\env\dustFT.tga" a4472e9d849f67c9703baa146c2617583a476a38c434673ff2d2fbbba4eeb851
+call :check "%D%\gfx\env\dustBK.tga" 9fd47eac51e4c41dfaf7a4b40cdfc45724325a8ca424e5020f952d128aee1be7
+call :check "%D%\models\props\du_awn128x208.mdl" d47bcdcc5198cc1c8426ec107671d768f288d64eb84489c143891a1e21180f1c
+call :check "%D%\models\props\du_awn212x208.mdl" c658b9186f1b04de7f5eefbef46eaec8c27659db8d7c7715d838d01397f1ee7b
+call :check "%D%\models\props\du_awn236x208.mdl" e125ab86dd2e3e35da130836e46232c0f30fd3ab30766de7c5344b4e2421d951
+call :check "%D%\models\props\du_barl2.mdl" 31ba8066a868966bde9959b5be4bd79170147761445da5ff4a6ccd2d19d39f59
+if not "!M3OK!"=="1" goto d2cz_skipped
+call :row "%D%\maps\de_dust2_cz.bsp" "maps\de_dust2_cz.bsp" 06e1246e6481387fa996630c294fd2598986c5de832361081c4fc703b00f2f0c
+call :row "%D%\czde_dust.wad" "czde_dust.wad" 998663bb87745509fdad6b3351d5d826f4014035190f1b5b7e7aaeb6ed48cccb
+call :row "%D%\czritual_standard.wad" "czritual_standard.wad" 9b9f86fea7d4a533c17c0b36989150c266d0b61f1e543eded3cf420aa8a9a0f1
+call :row "%D%\gfx\env\dustUP.tga" "gfx\env\dustUP.tga" c5d1a0fb396d0ffc25ac4952d4edca54804b6391bb599a2b399dffefc9eb95df
+call :row "%D%\gfx\env\dustDN.tga" "gfx\env\dustDN.tga" fbeea2b37b440aa44a8a000416067ec25c40f3382f858a6b2ae8625a98e8e4da
+call :row "%D%\gfx\env\dustLF.tga" "gfx\env\dustLF.tga" 37907cc65755c0400fb1a9a1bf7613a57bb42fe52544295ce0de6b38c0a0de0c
+call :row "%D%\gfx\env\dustRT.tga" "gfx\env\dustRT.tga" af83aecc911d9828c447a444e4f542f62f74705f470d2c140b3044985b4f82df
+call :row "%D%\gfx\env\dustFT.tga" "gfx\env\dustFT.tga" a4472e9d849f67c9703baa146c2617583a476a38c434673ff2d2fbbba4eeb851
+call :row "%D%\gfx\env\dustBK.tga" "gfx\env\dustBK.tga" 9fd47eac51e4c41dfaf7a4b40cdfc45724325a8ca424e5020f952d128aee1be7
+call :row "%D%\models\props\du_awn128x208.mdl" "models\props\du_awn128x208.mdl" d47bcdcc5198cc1c8426ec107671d768f288d64eb84489c143891a1e21180f1c
+call :row "%D%\models\props\du_awn212x208.mdl" "models\props\du_awn212x208.mdl" c658b9186f1b04de7f5eefbef46eaec8c27659db8d7c7715d838d01397f1ee7b
+call :row "%D%\models\props\du_awn236x208.mdl" "models\props\du_awn236x208.mdl" e125ab86dd2e3e35da130836e46232c0f30fd3ab30766de7c5344b4e2421d951
+call :row "%D%\models\props\du_barl2.mdl" "models\props\du_barl2.mdl" 31ba8066a868966bde9959b5be4bd79170147761445da5ff4a6ccd2d19d39f59
+goto d2cz_done
+:d2cz_skipped
+echo de_dust2_cz skipped: a source is missing or differs; no de_dust2_cz map file installed
+:d2cz_done
+rem The SyPB waypoint file (Apache-2.0, github.com/CCNHsK-Dev/SyPB_Waypoint, Waypoints/de_dust2_cz.pwf) sits next to its map; its own unit so a missing download does not block the map.
+call :row "%TF_NAV_WAYPOINT_DIR%\de_dust2_cz.pwf" "maps\de_dust2_cz.pwf" 67888927203d89357ffddae28f33507b508a0aff5abc68c30d2052c5957bcb70
+rem The Counter-Strike decals.wad (Q2, decided by the human): it carries the bombsite decals {siteA / {siteB and all 222 Half-Life decal names. A game-folder decals.wad replaces the Half-Life one on EVERY map.
+call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6e6cafe9f1b1e5e6b3bf80850c
+
+echo import-dev-assets: %COPIED% of 172 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

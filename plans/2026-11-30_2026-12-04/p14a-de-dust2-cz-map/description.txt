@@ -1,0 +1,38 @@
+P14a — test map de_dust2_cz and its SyPB waypoint file reach a dev install (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: every question is decided (see architecture-design.md section 0). STATUS: READY for the developer.
+UPDATE 2026-12-01 (human decisions relayed by the coordinator): Q2 decided, the Counter-Strike decals.wad IS imported (it replaces
+the Half-Life decals.wad on every map; checked to contain every Half-Life decal name). Final round: the other questions are approved at their
+defaults; the waypoint file goes next to the map (maps\de_dust2_cz.pwf, P14b Q2 changed).
+Feature ID: none yet (suggested F14.1).
+
+Depends on: P11n (the import-dev-assets.bat map rows, the fy_dust_c11 precedent), P11l (minimal valve base read through -rodir).
+No fork change. hl branch features/p14a-de-dust2-cz-map. P14b (waypoint navigation) and P14c/P14d (the NPC) use this map and its
+waypoint file for their smoke runs.
+
+Requirement (the human's words, via the coordinator):
+  "I want to copy map de_dust2_cz (in C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\
+  cstrike\maps) with necessary resource so that the map could be loaded and playable, also get the sypb waypoint file for the map
+  from https://github.com/CCNHsK-Dev/SyPB"
+
+User story:
+  - As the developer of the mod, I run scripts\import-dev-assets.bat and then scripts\run.bat x64 +map de_dust2_cz, and the Condition
+    Zero Dust II loads with its textures, sky and props, in single-player and on a listen server, so I can test navigation and NPCs
+    on a large, well-known map.
+
+Acceptance criteria (draft):
+  1. scripts\import-dev-assets.bat copies, hash-pinned and all-or-nothing, the map, its texture WADs, its sky, its four prop models
+     and the SyPB waypoint file into dist\x64\tactical-force\ (list in architecture-design.md). Nothing is committed (the map and
+     the CS / CZ assets are Valve content; the waypoint file is third-party data, see the open question about committing it).
+     The Counter-Strike decals.wad is imported too (hash-pinned, its own unit), so the bombsite A / B markings show.
+  2. scripts\run.bat x64 +map de_dust2_cz loads the map in single-player with no missing world texture (no checkerboard), the dust
+     sky, the barrels and awnings drawn, and the player spawning at an info_player_start; no Host_Error.
+  3. A listen server (+maxplayers 4 +map de_dust2_cz) with a second client: both spawn at info_player_deathmatch points, walk, shoot,
+     pick up a weapon (give), no Host_Error.
+  4. The waypoint file lands next to the map at maps\de_dust2_cz.pwf (SyPB format "PODWAY!", version 7, 477 waypoints, map name de_dust2_cz).
+  5. The known cosmetic gaps are logged in the evidence and accepted (arrow / turn decals, detail textures; see the design).
+  6. run.bat prints a NOTE when de_dust2_cz is not imported (as for fy_dust_c11). The script's header, env list and file count are
+     updated.
