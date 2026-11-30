@@ -1,0 +1,27 @@
+E4 listen-server reload re-check (client B watching player A; the server line is TFPANIM reload start rate= duration=)
+--- cl_lw 1
+server reloads 10 client segments 10
+weapon 16 onehanded server rate=0.7407 dur=2.700 | client rates=[0.7383] dur=2.690 first-last, 2.722 by frames 0..252 (+0.022) seqs=ref_reload_onehanded rate-ok dur-ok
+weapon 16 onehanded server rate=0.7407 dur=2.700 swap=1 | client rates=[0.7383] dur=2.690 first-last, 2.733 by frames 1..252 (+0.033) seqs=ref_reload_onehanded>crouch_reload_onehanded rate-ok dur-ok
+weapon 16 onehanded server rate=0.7407 dur=2.700 swap=1 | client rates=[0.7383] dur=2.620 first-last, 2.716 by frames 4..250 (+0.016) seqs=crouch_reload_onehanded>ref_reload_onehanded rate-ok dur-ok
+weapon 22 mp5       server rate=0.5703 dur=2.630 | client rates=[0.5703] dur=2.460 first-last, 2.658 by frames 15..251 (+0.028) seqs=ref_reload_mp5 rate-ok dur-ok
+weapon 22 mp5       server rate=0.5703 dur=2.630 swap=1 | client rates=[0.5703] dur=2.581 first-last, 2.622 by frames 2..253 (-0.008) seqs=ref_reload_mp5>crouch_reload_mp5 rate-ok dur-ok
+weapon 22 mp5       server rate=0.5703 dur=2.630 swap=1 | client rates=[0.5703] dur=2.640 first-last, 2.661 by frames 1..254 (+0.031) seqs=crouch_reload_mp5>ref_reload_mp5 rate-ok dur-ok
+weapon 18 ak47      server rate=1.0345 dur=2.900 | client rates=[1.0312] dur=2.631 first-last, 2.917 by frames 22..252 (+0.017) seqs=crouch_reload_ak47 rate-ok dur-ok
+weapon 18 ak47      server rate=1.0345 dur=2.900 swap=1 | client rates=[1.0312] dur=2.898 first-last, 2.944 by frames 1..252 (+0.044) seqs=crouch_reload_ak47>ref_reload_ak47 rate-ok dur-ok
+weapon 21 shotgun   server rate=1.2500 dur=2.000 | client rates=[1.25, 1.2617] dur=1.990 first-last, 2.030 by frames 5..255 (+0.030) seqs=ref_reload_shotgun rate-ok dur-ok
+weapon 21 shotgun   server rate=1.0204 dur=2.450 | client rates=[1.0195, 1.4883] dur=2.000 first-last, 2.032 by frames 1..252 (-0.418) seqs=ref_reload_shotgun rate-ok DUR-OFF
+--- cl_lw 0
+server reloads 10 client segments 10
+weapon 16 onehanded server rate=0.7407 dur=2.700 | client rates=[0.7383] dur=2.690 first-last, 2.722 by frames 3..255 (+0.022) seqs=ref_reload_onehanded rate-ok dur-ok
+weapon 16 onehanded server rate=0.7407 dur=2.700 swap=1 | client rates=[0.7383] dur=2.341 first-last, 2.751 by frames 36..253 (+0.051) seqs=ref_reload_onehanded>crouch_reload_onehanded rate-ok DUR-OFF
+weapon 16 onehanded server rate=0.7407 dur=2.700 swap=1 | client rates=[0.7383] dur=2.490 first-last, 2.690 by frames 3..239 (-0.010) seqs=crouch_reload_onehanded>ref_reload_onehanded rate-ok dur-ok
+weapon 22 mp5       server rate=0.5703 dur=2.630 | client rates=[0.5703] dur=2.490 first-last, 2.602 by frames 10..254 (-0.028) seqs=ref_reload_mp5 rate-ok dur-ok
+weapon 22 mp5       server rate=0.5703 dur=2.630 swap=1 | client rates=[0.5703] dur=2.381 first-last, 2.640 by frames 3..233 (+0.010) seqs=ref_reload_mp5>crouch_reload_mp5 rate-ok dur-ok
+weapon 22 mp5       server rate=0.5703 dur=2.630 swap=1 | client rates=[0.5703] dur=2.590 first-last, 2.663 by frames 2..250 (+0.033) seqs=crouch_reload_mp5>ref_reload_mp5 rate-ok dur-ok
+weapon 18 ak47      server rate=1.0345 dur=2.900 | client rates=[1.0312] dur=2.492 first-last, 2.875 by frames 22..243 (-0.025) seqs=crouch_reload_ak47 rate-ok dur-ok
+weapon 18 ak47      server rate=1.0345 dur=2.900 swap=1 | client rates=[1.0312] dur=2.490 first-last, 2.860 by frames 26..248 (-0.040) seqs=ref_reload_ak47 rate-ok dur-ok
+weapon 21 shotgun   server rate=1.2500 dur=2.000 | client rates=[1.25, 1.2617] dur=1.990 first-last, 2.022 by frames 3..254 (+0.022) seqs=ref_reload_shotgun rate-ok dur-ok
+weapon 21 shotgun   server rate=1.0204 dur=2.450 | client rates=[1.0195, 1.4883] dur=1.991 first-last, 2.023 by frames 4..255 (-0.427) seqs=ref_reload_shotgun rate-ok DUR-OFF
+
+The last M3 row: the reload was interrupted by Fire, so the server retimed the pose (rate 1.0195 -> 1.4883) and it ended after 2.0 s, not the planned 2.45 s (the same as P13g).

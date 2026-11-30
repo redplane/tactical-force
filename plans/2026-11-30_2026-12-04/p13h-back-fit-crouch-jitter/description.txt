@@ -1,0 +1,28 @@
+P13h — back weapon snug in every pose; crouch-to-stand jitter; listen-server re-check of the reload gesture (2026-11-30)
+
+CHANGE NOTE (developer, 2026-11-30): the DRAFT line is replaced. Given directly by the human (relayed by the coordinator, 2026-11-30): the P13g back-fit follow-up ("Do it") and two bug reports
+(crouch to stand looks like lying down then standing; the player's legs jitter when shooting). The architect chose the defaults recorded in architecture-design.md (H1 to H8).
+Status at the time of this note: the animation fixes (H1, H2, H8) and the listen-server re-check are implemented and measured; the two-point back-weapon sling (H3, H4) is implemented with
+the committed in-client solver and torso-frame measurement, but it does NOT meet the section 3.4 criteria (measured numbers in evidence/). The fork PR is left open and unmerged for
+the architect's decision. Feature ID: none yet (suggested F13.8).
+
+Depends on (as merged): P13g (tf-base-57 and tf-base-58, hl #70 and #71, hl main 9481af6), P13e, P12z.
+Game-code change in the fork (tf-base-59), then the hl PR (gitlink, evidence, the solver tool if it is a script).
+
+Requirement (human's words, verbatim):
+  - "Do it" (the P13g back-fit follow-up: the gun floats when crouched and crouch-walking, dips into the body when jumping, the standing
+    gap is above the agreed limits, three rifles touch the right arm).
+  - "when I couch then stand, the animation is jitterred, it just like user is lying down then stand."
+
+User story:
+  - As a player I see every player's back weapon resting on the back whatever they do (stand, run, crouch, jump), and standing up from a
+    crouch looks like standing up, with no sinking or popping.
+
+Acceptance criteria (draft):
+  1. The back weapon meets the P13g whole-gun criteria (as revised in this task) in every shown pose, crouched and airborne included,
+     with no per-pose rows. No right-arm clip on any weapon.
+  2. The solver is committed and the measurement uses the torso frame (as P13g designed).
+  3. Crouch to stand and stand to crouch: the player model never sinks below the floor or floats, in single-player and for other players
+     on a listen server, with and without a reload, cl_lw 0 and 1 (logged per frame).
+  4. Listen server with a second client: the reload gesture of the other player has the right rate and duration after the delta fix.
+  5. No engine change. Self-tests pass; clean x64 build; logged smoke runs; no Host_Error.

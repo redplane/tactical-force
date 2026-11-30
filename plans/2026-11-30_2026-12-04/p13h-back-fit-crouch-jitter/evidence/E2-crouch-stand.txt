@@ -1,0 +1,15 @@
+E2 crouch / stand regression (tf_anim_debug 1). foot = lowest foot bone above the floor of the hull (5.4 to 5.6 is a standing or crouching skeleton on the floor); stair = drawn z - state z.
+--- single-player, local player (tf-base-56 with the log only vs P13h)
+== logs/base56_cs_sp.log frames 3628
+  case 1: hull changes 10, worst |foot - 5.6| over the 40 frames after each change (idle gaits) 63.99, frames beyond +-3: 170 of 400, worst |stair| 17.00, first-frame stair: 17.00,-17.00,17.00,-17.00
+  case 2: hull changes  6, worst |foot - 5.6| over the 40 frames after each change (idle gaits) 63.99, frames beyond +-3: 102 of 240, worst |stair| 17.00, first-frame stair: 17.00,-17.00,17.00,-17.00
+  case 3: hull changes  6, worst |foot - 5.6| over the 40 frames after each change (idle gaits) 63.99, frames beyond +-3: 68 of 193, worst |stair| 17.00, first-frame stair: 17.00,-17.00,17.00,-17.00
+== logs/p13h_cs_sp.log frames 3628
+  case 1: hull changes 10, worst |foot - 5.6| over the 40 frames after each change (idle gaits) 0.23, frames beyond +-3: 0 of 400, worst |stair| 0.00, first-frame stair: 0.00,0.00,0.00,0.00
+  case 2: hull changes  6, worst |foot - 5.6| over the 40 frames after each change (idle gaits) 0.23, frames beyond +-3: 0 of 240, worst |stair| 0.00, first-frame stair: 0.00,0.00,0.00,0.00
+  case 3: hull changes  6, worst |foot - 5.6| over the 40 frames after each change (idle gaits) 0.23, frames beyond +-3: 0 of 193, worst |stair| 0.00, first-frame stair: 0.00,0.00,0.00,0.00
+
+--- listen server, client B watching player A (cl_lw 1 and 0; tf-base-56 cl_lw 1)
+mpB_base56_lw1.log: remote player, hull changes 7, idle-gait frames within 40 frames after a change 70, beyond +-3 of foot 5.6: 17, worst |foot-5.6| 16.73, worst |stair| 12.42
+mpB_p13h_lw1.log: remote player, hull changes 8, idle-gait frames within 40 frames after a change 130, beyond +-3 of foot 5.6: 0, worst |foot-5.6| 0.23, worst |stair| 0.00
+mpB_p13h_lw0.log: remote player, hull changes 8, idle-gait frames within 40 frames after a change 144, beyond +-3 of foot 5.6: 0, worst |foot-5.6| 0.60, worst |stair| 0.00

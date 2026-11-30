@@ -1,0 +1,89 @@
+tf_weapons_selftest: 538 passed, 0 failed, 1 known-fail (P13i)
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 120 passed, 0 failed, 0 skipped, 17 known-fail (P13i)
+
+KNOWN-FAIL lines (verbatim; measured TFBACK fit values are in E5-solver-*.txt):
+KNOWN-FAIL P13i P13h sling rows: the FAMAS, AUG and AR-10 rows step the blade anchor off the right arm (bladeShift < 0)
+KNOWN-FAIL P13i P13h mp7: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h mp7: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h awp: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h awp: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h m3: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h m3: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h famas-g2: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h famas-g2: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h aug-a2: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h aug-a2: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h ar-10: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h ar-10: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h p90: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h p90: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h dragunov: the reference pose meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h dragunov: every shown pose (idle, walk x3, run x5, crouch, crouch-walk x3, jump x3) meets the section 3.4 criteria
+KNOWN-FAIL P13i P13h TestSlingLive: all eight primaries meet the reference and shown-pose criteria
+
+Other P13h checks:
+PASS P13h sling rows: every non-pistol registry weapon has a SlingRow (a new Primary-slot weapon adds one)
+PASS P13h sling rows: every value is finite
+PASS P13h sling rows: bladeShift in -6..0, slide within +-30, roll within +-360
+PASS P13h sling rows: no row for a pistol, id 0 or an unknown id
+PASS P13h sling rows: no weapon has two rows
+PASS P13h SlingRoot: rotating the pelvis bone 0, 15, -15 and 40 degrees against the spine bone (with and without the blade shift) keeps both anchors 0.5 from the gun's inner face
+PASS P13h SlingRoot: invalid anchors -> false (the Placement fallback)
+PASS P13h SlingRoot: invalid weapon axes -> false
+PASS P13h SlingRoot: the stock end sits at the stock anchor with and without flipLong; the muzzle points toward the blade anchor
+PASS P13h ShouldReset: a hull change in both directions resets the stair smoothing
+PASS P13h ShouldReset: EF_NOINTERP resets
+PASS P13h ShouldReset: airborne resets
+PASS P13h ShouldReset: a movetype that is not WALK (3) or STEP (4) resets
+PASS P13h ShouldReset: an unknown previous hull (-1) resets
+PASS P13h ShouldReset: no change, on the ground, WALK or STEP -> smoothing stays on (real stairs)
+PASS P13h OtherStanceReload: ref_reload_<ext> <-> crouch_reload_<ext> for onehanded, shotgun, ak47, mp5 and carbine
+PASS P13h OtherStanceReload: a name that is not a reload sequence -> false
+PASS P13h OtherStanceReload: an empty extension or an empty name -> false
+PASS P13h OtherStanceReload: null name, null buffer, size 0 -> false
+PASS P13h OtherStanceReload: a buffer that is too small -> false (exact fit is 'crouch_reload_ak47' + NUL = 19)
+PASS P13h OtherStanceReload: an exactly fitting buffer works
+PASS P13h terror.mdl: every ref_ / crouch_reload_<ext> pair exists
+PASS P13h terror.mdl: each reload pair has equal frame counts (the swap keeps the frame)
+PASS P13h BuildGaitWeights: the root and Bip01 Pelvis are gait bones
+PASS P13h BuildGaitWeights: thigh, calf, foot and toe are gait bones
+PASS P13h BuildGaitWeights: Bip01 Spine, a spine child and the head are upper-body bones
+PASS P13h BuildGaitWeights: a bone parented to the spine and listed after the toes (the Bomb case) is an upper-body bone
+PASS P13h BuildGaitWeights: (the old order-based loop gave the Bomb bone to the gait: why it is replaced)
+PASS P13h BuildGaitWeights: a pelvis child listed before the spine is a gait bone
+PASS P13h BuildGaitWeights: a skeleton without Bip01 Pelvis has no gait bones
+PASS P13h terror.mdl: the Bomb bone is an upper-body bone
+PASS P13h terror.mdl: the 8 leg bones (thigh, calf, foot, toe x 2) are gait bones
+PASS P13h terror.mdl: every bone except Bomb gets the same weight as the old order-based loop (nothing else moved)
+PASS P13h BlendWeights: a gait blend uses the gait weights
+PASS P13h BlendWeights: an upper-body blend on an entity with a gait uses exactly 1 - the gait weights
+PASS P13h BlendWeights: an upper-body blend on an entity without a gait keeps the default weights (unchanged)
+PASS P13h BlendWeights: a gait blend uses the gait weights whether or not the entity has a gait sequence now
+PASS P13h UpperWeights: gait + upper = 1 for every bone (a fading upper blend never touches a leg bone)
+PASS P13h terror.mdl: the reference pose (ref_aim_onehanded + idle1) poses with the shared CStudioBoneSetup
+PASS P13h FindSlingAnchors: the stock anchor is on Bip01 Pelvis
+PASS P13h FindSlingAnchors: the blade anchor is on Bip01 Spine2 or Spine3
+PASS P13h FindSlingAnchors: the stock anchor lies in T hip-7..hip and |R| <= 2
+PASS P13h FindSlingAnchors: the blade anchor lies in T shoulder-8..shoulder and R 4..9
+PASS P13h mp7: the p_ model has valid principal axes
+PASS P13h mp7: SolveSling is deterministic (the order check: identical rows)
+PASS P13h awp: the p_ model has valid principal axes
+PASS P13h awp: SolveSling is deterministic (the order check: identical rows)
+PASS P13h m3: the p_ model has valid principal axes
+PASS P13h m3: SolveSling is deterministic (the order check: identical rows)
+PASS P13h famas-g2: the p_ model has valid principal axes
+PASS P13h famas-g2: SolveSling is deterministic (the order check: identical rows)
+PASS P13h aug-a2: the p_ model has valid principal axes
+PASS P13h aug-a2: SolveSling is deterministic (the order check: identical rows)
+PASS P13h ar-10: the p_ model has valid principal axes
+PASS P13h ar-10: SolveSling is deterministic (the order check: identical rows)
+PASS P13h p90: the p_ model has valid principal axes
+PASS P13h p90: SolveSling is deterministic (the order check: identical rows)
+PASS P13h dragunov: the p_ model has valid principal axes
+PASS P13h dragunov: SolveSling is deterministic (the order check: identical rows)
