@@ -394,3 +394,196 @@ server entities, client events, prediction ← HUD ← renderer hook.
   approved by the human on 2026-11-29.
 - **References:** [RGD] adds `wpn_shared/wpn_aug.cpp`, `wpn_shared/wpn_sg550.cpp`, `weapons.h:754-771, 1982-1994`,
   `weapons.cpp:2485, 2501, 2664, 2678`; [CSC] adds `cl_dll/events/event_aug.cpp`, `event_sg550.cpp`; same pins.
+
+# P13b-P13e — HK MP7, FN P90, Dragunov, back weapon (added 2026-11-30)
+
+Request from the human on 2026-11-30, sent straight to the architect (no product-owner pass): the task folders and
+`description.txt` files are **DRAFTS** that need product-owner review and human approval. Item 1 was corrected the same day:
+the "mp5navy" is an **HK MP7**, and it still takes the armoury slot. Order and tags:
+
+| Task | Content | Depends on | Tag |
+|---|---|---|---|
+| P13b `p13b-mp7` | `weapon_mp7` (id 22), CS MP5 Navy damage 26 / 0.84, armoury item 0, new `SubmachineGun` class, ammo `46x30` (id 21) | P13a, P12z | tf-base-52 |
+| P13c `p13c-p90` | `weapon_p90` (id 23), CS P90 damage 21 / 0.885, armoury item 2 (OQ-P1), ammo `57mm` (id 22) | P13b | tf-base-53 |
+| P13d `p13d-dragunov` | `weapon_dragunov` (id 24 = CS G3SG1), CS G3SG1 damage 80 / 0.98, armoury item 9, sustained 65 / 5 / 1.5, ammo `762nato` (id 23), scope row | P13c, P12q, P12s, P12u | tf-base-54 |
+| P13e `p13e-back-weapon` | the w_ model of the carried, non-active primary on the player's back | P12z, P11d, (P13d for placement rows) | tf-base-55 |
+
+## Module map (P13, fork)
+
+| Module | Files | Role |
+|---|---|---|
+| `CMP7WeaponContext`, `CMP7`, MP7 event | `game_shared/weapons/mp7.*`, `server/weapons/weapon_mp7.*`, `client/events/mp7_fire_event.*` | the MP7 (Shots profile, CsKickBack, suppressed) |
+| `CP90WeaponContext`, `CP90`, P90 event | `game_shared/weapons/p90.*`, `server/weapons/weapon_p90.*`, `client/events/p90_fire_event.*` | the P90 |
+| `CDragunovWeaponContext`, `CDragunov`, event | `game_shared/weapons/dragunov.*`, `server/weapons/weapon_dragunov.*`, `client/events/dragunov_fire_event.*` | the Dragunov (`CScopedWeaponContext`, Settle profile, CsSniperPunch) |
+| `WeaponClass::SubmachineGun` | `tf_weapon_registry`, `tf_player_anim` (set with hip = deploy extension, reload pose) | SMG class: crosshair shown, CS `mp5` / `carbine` poses |
+| `tf_back_weapon` | `game_shared/weapons/tf_back_weapon.*` | pure rule (`Decide`) and placement table |
+| back-weapon client | `client/tf_back_weapon_draw.*`, hook in `client/render/gl_studio_draw.cpp` follow branch | one persistent follow entity per player slot, root = the parent's `Bomb` bone × placement |
+
+Data rows added per weapon (unchanged pattern): `tf_ammo`, `tf_ballistics`, `tf_accuracy` (profile, plus `SustainedFor` for the
+Dragunov), `tf_carry`, `tf_weapon_registry`, `tf_armoury` (appended rows), `tf_scope` (Dragunov), `tf_back_weapon` (P13e, one
+row per primary).
+
+## Cross-cutting (P13)
+
+- **IDs:** weapons 22, 23, 24 (24 = CS G3SG1; CS 19 and 30 are taken by the AUG and the dev primary). Ammo 21 `46x30`,
+  22 `57mm`, 23 `762nato`. Bullets 17, 18, 19 appended to `Bullet`. Armoury items 0, 2, 9 (retail CS items: fy_dust_c11 has
+  4 × item 0 and 2 × item 2, no item 9).
+- **Damage sources:** [RGD] ReGameDLL_CS `1f16a7f2` re-fetched and read 2026-11-30: MP5 Navy `weapons.h:596-597` 26 / 0.84,
+  P90 `weapons.h:1564-1565` 21 / 0.885, G3SG1 `weapons.h:1015-1016` 80 / 0.98. The armoury numbering is
+  `weapons.h:81-110` and the item rows are `weapons.cpp:2657-2686`.
+- **Sustained-fire rule:** MP7 and P90 use the defaults (1 / 70 / 1.5). The Dragunov sets all three explicitly: 65 / 5 / 1.5
+  (stable time = the AR-10's `AR10_ACCURACY_STABLE_TIME` 1.5 s), with a `SustainedFor` row.
+- **FGD:** items 0, 2 and 9 are relabelled `[TF]` and the header comment is updated; the file stays CRLF.
+- **Network:** P13e adds `iuser4` (5 bits) to `entity_state_player_t` in `game_dir/delta.lst`: the back weapon id. No other new
+  network field. The weapons reuse the `WriteNetExtra` pattern.
+- **Configuration:** import-script env vars `TF_MP7_ADDON_DIR`, `TF_P90_ADDON_DIR`, `TF_DRAGUNOV_ADDON_DIR`; client cvars
+  `tf_backweapon` (archived) and `tf_backweapon_debug`; dev-only `tf_dev_backweapon_ofs/ang/print`. No secrets.
+- **Assets** (third-party, dev install only, hash-pinned, all-or-nothing blocks, renamed to the code convention): MP7 pack (a
+  TMP-based CZ compile with internal names `*_tmp.mdl`; no fire sound; v_ attachments parked 200 units away, which is why it is
+  suppressed with no tracer, OQ-M6); P90 pack (all baked sounds present; 4.7 s fire sound); Dragunov Model-1 (w_ is a p_-type
+  model; no reload sounds; the baked `g3sg1_boltpull.wav` is missing from CS too). CS install: HUD sheets 640hud1/2/4/5/7/12/13,
+  `tmp-1.wav`, `g3sg1_clip*.wav`, `g3sg1_slide.wav`, `zoom.wav`, `dryfire_rifle.wav`, `pshell`/`rshell`. Scopes pack:
+  `scope_g3sg1.spr`.
+- **Existing tests:** P13b, P13c and P13d each change the registry, ammo and armoury count guards and the unmapped-item lists
+  (listed in each design's §8.1, BLOCKED until the human confirms). P13e changes none.
+- **Gaps for the human:** class names and codes (OQ-M1, OQ-D1), MP7 damage (OQ-M2), P90 armoury and damage (OQ-P1/P2), the
+  meaning of "accuracy the same as ar-10" (OQ-D2), suppressed MP7 (OQ-M6), the Dragunov zoom levels and reticle (OQ-D3/D4), and
+  back weapon scope (OQ-B1). Each was resolved at its recommended default on 2026-11-30 (see "Resolutions" below).
+- **CLAUDE.md convention (approved 2026-11-30, added by the developer in P13e):** "A new Primary-slot weapon adds a `tf_back_weapon` placement row."
+
+## Resolutions (P13, human 2026-11-30, "approves", relayed by the coordinator)
+
+Every P13 open question is resolved at the recommended default, as recorded in §14 of P13b-P13d and §13 of P13e. The approved
+answers are: `weapon_mp7` / item 0 / 26 / 0.84 / `46x30` / suppressed; P90 with armoury item 2 / 21 / 0.885 / the pack's fire
+sound; `weapon_dragunov` / item 9 / sustained 65-5-1.5 with the G3SG1 spread / FOV 40 / the 556 px reticle / 3.5 s / 10 + 1 (see the change below);
+back weapon on the primary slot only with `tf_backweapon` on by default. The existing self-test changes of each §8.1 are
+approved. The task split and the four `description.txt` files are approved, with no product-owner pass wanted. The CLAUDE.md
+convention "a new Primary-slot weapon adds a `tf_back_weapon` placement row" is approved and lands in the P13e PR (developer).
+All four tasks are **ready**: P13b, then P13c, then P13d, then P13e.
+
+Change (human, 2026-11-30, relayed by the coordinator; supersedes the approved OQ-D8): "For dragoonov, it has 10 bullets in clip
+with bullet in chamber support. All weapons I mention in this task support bullet in chamber". The Dragunov magazine is **10**,
+chambered **10 + 1**. Derived in P13d: default give 10, ammo box 10, DefaultCarry 30 (3 magazines); MaxCarry 90 (CS) unchanged,
+kept by the human ("keep 90", F-1 resolved, P13d §14). All three new weapons keep the chambered round: MP7 30 + 1, P90 50 + 1 (unchanged). No other
+value depended on the 20-round magazine.
+
+# P13g — reload poses and back-weapon fit (added 2026-11-30, given directly by the human)
+
+| Task | Content | Depends on | Tag |
+|---|---|---|---|
+| P13g `p13g-reload-anim-back-fit` | third-person reload pose for every weapon (pistols and M3 had none), timed to the reload; back weapons solved flat on the back from the meshes | P13f, P13e, P12z, P12d | tf-base-57 |
+
+Root causes (measured; details in the task design):
+- **Reload pose missing:** `DefaultReload` asks for `PLAYER_RELOAD` only when `tf_player_anim::ForClass` has a set, and the Pistol and
+  Shotgun classes have none. The M3's shell-by-shell reload never asks at all.
+- **Reload timing:** the pose plays at rate 1 and ends at the sequence end or the reload end, whichever comes first. A jump cuts it, and
+  the player `framerate` is networked with a 1/64 step.
+- **Back fit:** the P13f angle triples do not match PrimeXT's `matrix3x4( origin, angles )` convention, so every w_ model stands
+  edge-on: 9.8 to 43.7 units deep toward the back, against a 2.4 to 4.0-unit thickness (the MP7 sticks out about 10 units). The rows
+  were checked only by a bounding-box centre against a constant plane (x = -11, the lower-back value). The w_ boxes themselves equal
+  the meshes.
+
+Module map additions: `client/tf_back_fit.{h,cpp}` (pure: skinning, back-plane fit, gap measure, placement solve, `AxesOf`);
+`tf_player_anim` reload-rate maths and `HasReloadPose`; `tf_shotgun_reload::PlannedDuration`; the player reload-pose clock
+(`m_flTfReloadPoseEnd`).
+
+Cross-cutting: `game_dir/delta.lst` player `framerate` multiplier 64 → 256; `tf_backweapon_debug 4` and the dev command
+`tf_dev_backweapon_solve`. No existing self-test changes. Status: **ready** (defaults G1-G7 recorded in the design).
+
+Change to P13g (human, 2026-11-30, relayed by the coordinator): "as I inspect, the primary weapon (dragonoov, ...) was displayed diagonal, I
+want it to be attached straight vertically on the right of player model's back". The back weapon now hangs **vertically** on the
+**right half** of the back:
+- **Orientation:** flat on the back, long axis within 3° of the upper-back axis (Spine1 → Neck), **muzzle up**.
+- **Lateral:** centre max( 4.5, 0.5 + half-width ) u right of the spine, stepped toward the spine until the right arm clears, never below
+  2 u right.
+- **Vertical:** centre at mid-torso, bottom ≥ knee + 2 u, top ≤ head top + 4 u.
+- **Long axis:** taken from the mesh's in-plane principal axis, because several w_ models lie diagonally in their own plane.
+
+The gap, depth and contact criteria are kept (contact is counted between the hip and shoulder lines). New criteria: verticality and right
+half. Right-arm clip ≤ 0.5 u in every pose. A known limit: crouched thigh overlap ≤ 6.5 u for guns hanging past the hip. Details: P13g
+design §3.3, §10 G6 and G8-G11, §13. The reload part of P13g is unchanged.
+
+Second change to P13g (human, 2026-11-30, relayed by the coordinator): "the weapon is like floating at the back, the weapon's barrel must
+be leaned toward to player's head, it is not just point straight to the sky".
+- **Orientation:** the vertical axis is replaced by a **sling line** from the right hip (8 u right of the spine, hip line) to behind the
+  head (1.5 u right, 5 u above the neck): about 16° of lean, muzzle up behind the head or neck, flat on the back's tangent plane.
+- **Resting:** the gun is tilted and rolled so it rests on the back's most prominent points.
+- **Head:** it slides down the line until the head is clear in every shown pose.
+- **Floating explained:**
+  - The WIP vertical rows that the human saw touch at one point and stand 7 to 12 u off (median); the back itself is smooth to 1.3 u.
+  - The developer found the same rows order-dependent in game (one weapon solved alone is right, seven of eight in a sequence are wrong).
+  - Likely causes, with fixes in the design: the dev override cvars apply to every weapon; a model swap leaks the renderer instance; the
+    bone cache key has no model; the debug measurement shares statics.
+- **Criteria:** they now cover the whole gun (median ≤ 2 u, 90th percentile ≤ 4 u), use the skinned triangles, run in the poses the human
+  sees, and require one session with all eight weapons in three orders giving identical numbers.
+- Details: P13g design §3.3, §8, §10 (G6, G8, G9, G12), §13.
+
+Third change to P13g (human correction, 2026-11-30, relayed by the coordinator): "I was wrong about weapon direction, the stock of the weapon
+must lean toward to player's model butt, not barrel leans toward to head."
+- The back weapon now lies on the line from the **right shoulder blade** (muzzle up, behind the right shoulder) to the **buttocks near the
+  midline** (stock): about 16° from the torso axis, stock toward the spine.
+- Both anchors are the back's most prominent skin points (triangle surface), so the gun rests on them.
+- Long guns start just below the butt and overhang above the right shoulder by at most 4 u over the head top.
+- New checks: the right clavicle and upper arm at the muzzle end, the stock on the buttocks, and the crouched thighs (known limit R-4).
+- The floating diagnosis, the whole-gun criteria and the sequence-dependence fixes are unchanged. P13g design §3.3, §10 G6 / G8 / G9, §13.
+
+# P13h — back weapon snug in every pose, crouch-to-stand jitter, listen-server reload re-check (added 2026-11-30, given directly by the human)
+
+| Task | Content | Depends on | Tag |
+|---|---|---|---|
+| P13h `p13h-back-fit-crouch-jitter` | two-point sling on skin vertices (pelvis and upper back) recomputed per frame; stair-smoothing hull fix and duck snap; reload stance swap; committed in-client solver; listen-server reload re-check | P13g (tf-base-58), P13e, P12z | tf-base-59 |
+
+Root causes (details in the task design):
+- **Jitter ("lying down then stand"):** PrimeXT's upstream stair smoothing (`gl_studio_draw.cpp:370-400`) treats the 18-unit duck/unduck
+  origin step (= `stepsize`) as a stair. The standing skeleton is drawn up to 18 u low and rises at 100 u/s. Other players also get the
+  engine's origin interpolation of the step. This predates P13g; the check builds `tf-base-56` to confirm.
+  - Secondary: P13g keeps the crouched reload sequence after standing up.
+- **Back fit:** the gun is rigid on the Bomb bone (Spine2) while its stock contact is pelvis skin; the pelvis–spine bend (14.5° when
+  crouched) lifts or sinks the stock. The P13g fit was solved in the player frame instead of the torso frame, the solver was not
+  committed, and the arm step was not applied.
+
+Cross-cutting:
+- New client cvar `tf_anim_debug` (the per-frame stance and foot log) and the dev command `tf_dev_backweapon_solve`.
+- A one-frame `EF_NOINTERP` on a hull change.
+- `tf_back_weapon::SlingRow` alongside the kept `Placement` fallback.
+- No existing self-test changes. Status: **ready** (defaults H1-H7).
+
+P13h extension (human, 2026-11-30, relayed by the coordinator): "I also notice that when player shoots, the player's leg jittered".
+- **Root cause:** PrimeXT's sequence-transition blend (`gl_studio_draw.cpp` `BlendSequence`) applies the fading previous upper-body
+  sequence (aim / shoot) to all bones after the gait layer. For 0.2 s after every shot (and when the aim returns) the walking legs are
+  pulled toward the aim or shoot sequence's static legs.
+- **Remote players:** the shot's `EF_NOINTERP` also snaps a moving player's origin.
+- **Side finding:** the order-based gait mask animates the `Bomb` bone (the back-weapon anchor) with the gait.
+- **Fix H8:**
+  - an ancestry-based gait mask shared by both places;
+  - fading upper-body blends masked to non-gait bones on players;
+  - no `EF_NOINTERP` on shots or reload starts.
+- **Evidence:** the `tf_anim_debug 2` leg-bone log, and the `tf-base-56` comparison (expected to reproduce: upstream code, made visible
+  by `terror.mdl` in P12z).
+- The task stays **ready**.
+
+P13h change (human, 2026-11-30, relayed by the coordinator): "I accept to switch to p_ model".
+- The back weapon is now drawn with the weapon's **p_** model, the size seen in the hand. Five w_ models are 24 to 39 % larger.
+- The gun's axes come from a 3D principal-axes fit of the posed p_ mesh (replaces P13g G10). The w_ stays the floor and armoury model.
+- Developer changes in the P13h PR: `tf_back_weapon_draw.cpp` model path, `PrincipalAxes`, the self-test at
+  `tf_player_anim_selftest.cpp:661`; `CLAUDE.md` convention text "the p_ model" (plus the agent wiring blocks); TACTICAL_FORCE.md P13e and
+  P13g text; a change note on the P13e description.
+- P13h H9; still **ready**.
+
+# P13i — back-weapon fit rework (added 2026-11-30, given directly by the human)
+
+| Task | Content | Depends on | Tag |
+|---|---|---|---|
+| P13i `p13i-back-fit-rework` | per-frame rest on live skin probes (torso + clavicles), flat gun, muzzle target in the torso frame, pose-set solver, relaxed gap limits; walk/run hysteresis; client ALERT verbatim | P13h (tf-base-59) | tf-base-60 |
+
+Root causes (P13h evidence):
+- **Penetration at the blade:** the shoulder-blade skin moves with the arm bones, not the spine-bound anchor.
+- **Floating:** the guns were rolled onto their edge (depth 6 to 8 u).
+- **Arm clips:** the muzzle ended beside the shoulder, and the arm step had the wrong sign.
+- **Gap limits:** a rigid gun bridging the lumbar hollow cannot reach median 2 / P90 4. The new limits are median 3 / P90 6, with no
+  penetration, flat, arms, head and stock as hard checks.
+- **Leftovers:** a single 135 u/s gait threshold (now hysteresis 120 / 150); the client `ALERT` re-formatting its output (`%`
+  garbled).
+
+Status: **BLOCKED only on the human's confirmation of the existing self-test changes** (KNOWN-FAIL checks become real checks; `SlingRow`
+→ `SlingRow2`).

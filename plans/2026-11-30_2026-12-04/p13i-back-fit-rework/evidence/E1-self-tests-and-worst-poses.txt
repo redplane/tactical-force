@@ -1,0 +1,48 @@
+tf_weapons_selftest: 551 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 116 passed, 21 failed, 0 skipped
+
+TFBACK worst mp7: row { 6.0, -4.0, true, -10.0 } probes 74, worst P90 5.56 median 2.79 max 16.11 gapMin -0.09
+TFBACK worst awp: row { 8.0, 2.0, false, 5.0 } probes 149, worst P90 11.54 median 5.15 max 13.63 gapMin 1.29
+TFBACK worst m3: row { 6.0, -2.0, true, 0.0 } probes 138, worst P90 8.07 median 2.85 max 11.95 gapMin 0.80
+TFBACK worst famas-g2: row { 8.0, -2.0, true, -10.0 } probes 159, worst P90 8.43 median 4.05 max 12.18 gapMin 0.73
+TFBACK worst aug-a2: row { 8.0, 0.0, false, -10.0 } probes 159, worst P90 7.05 median 3.76 max 12.12 gapMin 0.88
+TFBACK worst ar-10: row { 6.0, 0.0, false, -10.0 } probes 164, worst P90 9.12 median 4.21 max 12.44 gapMin 0.59
+TFBACK worst p90: row { 5.5, 1.0, false, 0.0 } probes 144, worst P90 6.12 median 4.33 max 12.61 gapMin 0.69
+TFBACK worst dragunov: row { 8.0, 0.0, true, -10.0 } probes 156, worst P90 9.65 median 5.92 max 13.92 gapMin 1.48
+
+mp7: hard-fail poses 13 of 48, snug-fail poses 35 of 48
+awp: hard-fail poses 48 of 48, snug-fail poses 0 of 48
+m3: hard-fail poses 20 of 48, snug-fail poses 28 of 48
+famas-g2: hard-fail poses 4 of 48, snug-fail poses 44 of 48
+aug-a2: hard-fail poses 16 of 48, snug-fail poses 32 of 48
+ar-10: hard-fail poses 34 of 48, snug-fail poses 14 of 48
+p90: hard-fail poses 0 of 48, snug-fail poses 48 of 48
+dragunov: hard-fail poses 0 of 48, snug-fail poses 48 of 48
+
+FAIL P13i mp7: every pose of the set meets the hard criteria (no penetration, flat, arms, head, stock, muzzle, legs)
+FAIL P13i mp7: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i mp7: the committed row is the in-client solver's row (SolveSling2 on the pose set)
+FAIL P13i awp: every pose of the set meets the hard criteria (no penetration, flat, arms, head, stock, muzzle, legs)
+FAIL P13i awp: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i awp: the committed row is the in-client solver's row (SolveSling2 on the pose set)
+FAIL P13i m3: every pose of the set meets the hard criteria (no penetration, flat, arms, head, stock, muzzle, legs)
+FAIL P13i m3: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i m3: the committed row is the in-client solver's row (SolveSling2 on the pose set)
+FAIL P13i famas-g2: every pose of the set meets the hard criteria (no penetration, flat, arms, head, stock, muzzle, legs)
+FAIL P13i famas-g2: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i famas-g2: the committed row is the in-client solver's row (SolveSling2 on the pose set)
+FAIL P13i aug-a2: every pose of the set meets the hard criteria (no penetration, flat, arms, head, stock, muzzle, legs)
+FAIL P13i aug-a2: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i aug-a2: the committed row is the in-client solver's row (SolveSling2 on the pose set)
+FAIL P13i ar-10: every pose of the set meets the hard criteria (no penetration, flat, arms, head, stock, muzzle, legs)
+FAIL P13i ar-10: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i ar-10: the committed row is the in-client solver's row (SolveSling2 on the pose set)
+FAIL P13i p90: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i dragunov: every pose of the set meets the snug criteria (contacts 0.25 to 1.0, median <= 3, P90 <= 6, max <= 8)
+FAIL P13i TestSlingLive: all eight primaries meet the hard and snug criteria in every pose, with solver-written rows
