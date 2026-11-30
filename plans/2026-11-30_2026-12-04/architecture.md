@@ -472,3 +472,9 @@ Human (via the coordinator): "use p_ model for w_ model. That means later, my ga
 - **Change:** the weaponbox, the armoury_entity and a map placed weapon use the weapon header's `<W>_P_MODEL`; no `w_` model is set or precached. A p_ model is posed for the hand, so the client lays it on the floor with a per-weapon `ground` row in `data/weapons/<class>.json` (applied to the studio root matrix and the cull box); the server tags the item with the weapon id in `entity_state_t::iuser2`.
 - **Module:** pure `tf_ground_weapon` (tag, rows, draw rule), client `tf_ground_fit` (the automatic row, the fallback) and `tf_ground_weapon_draw`.
 - **Tests:** 9 new self-test groups (63 checks); the eight `w_` checks assert the p_ model. Convention: `CLAUDE.md` and the agent wiring blocks (no `w_` model, add a ground row).
+
+# P13q — anti-wallhack: the server does not send what the client cannot see (added 2026-11-30, given directly by the human)
+
+Human (via the coordinator): "Remember not to send the model that user cannot see, I want to prevent wall hack when client uses his own model." Design: `p13q-anti-wallhack-visibility/architecture-design.md` (approved, revised twice for lighting; the flashlight is removed by P13r). Fork branch `tf/p13q-anti-wallhack-visibility`, stacked on P13p, lands as `tf-base-67`.
+- **Change:** `AddToFullPack` asks `TF_Occlusion_Decide` for every (client, player or world item): a clear world trace from a viewer point (eye, look-ahead, sideways peek) to a target point (centre, head, swept corners) keeps it sent; cached per pair, budgeted, fail-open; lights are never culled. A hidden player whose shadow falls in sight is sent shadow-only (`renderfx 73`); a shooter the client does not draw still makes his muzzle flash.
+- **Tests:** `tf_occlusion_selftest` (54 checks), the listen-server evidence with `tf_dev_vis_dump` / `tf_test_vis`. No existing test changes.
