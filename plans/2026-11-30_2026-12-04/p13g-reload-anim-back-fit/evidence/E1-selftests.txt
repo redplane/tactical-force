@@ -1,0 +1,31 @@
+P13g self-tests (dev build)
+tf_weapons_selftest: 529 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 70 passed, 0 failed, 0 skipped
+
+PASS P13g PlannedDuration clip 0..7 x reserve 1..10 = 0.55 + min( 8 - clip, reserve ) x 0.45 + 1.0
+PASS P13g PlannedDuration: n is at least 1 (a full clip or no reserve never starts, but the value stays sane)
+PASS P13g Measure: a 3 unit plate 0.5 behind the wall -> gapMin 0.5, gapMax 3.5, depth 3, overlap 100 %
+PASS P13g Measure: a plate pushed 1.5 into the body -> gapMin -1.0 (negative = penetration)
+PASS P13g Measure: a tilted line -> depth 8, gapMin -3, gapMax 5
+PASS P13g Measure: no overlap with the body -> invalid, overlap 0, no NaN
+PASS P13g Measure: an empty body -> invalid
+PASS P13g HasReloadPose: true for all six classes (pistol and shotgun included)
+PASS P13g ForClass( Pistol ) and ( Shotgun ) are still nullptr (no AnimSet row)
+PASS P13g Resolve: a pistol keeps onehanded and the shotgun shotgun (the reload sequences are ref_/crouch_reload_<ext>)
+PASS P13g HasReloadPose: an unknown class has a pose too (no set -> true)
+PASS P13g SequenceSeconds( 61, 30 ) = 2.0, ( 76, 30 ) = 2.5, 0 for fewer than 2 frames or fps <= 0
+PASS P13g ReloadFramerate: every weapon row of the design table (+-1e-4)
+PASS P13g ReloadFramerate clamps at 0.1 and 10
+PASS P13g ReloadFramerate: 1 for a zero, negative, NaN or infinite input
+PASS P13g RetimeFramerate at frame 0 / 128 / 255 / 256 (the rest of the sequence scaled to the time left, clamped)
+PASS P13g RetimeFramerate: remaining <= 0 -> the maximum rate, NaN or no sequence -> 1
+PASS P13g simulation: the scaled gesture reaches the last frame within one step of the reload time (dt 1/100, 1/60, 1/30; every sequence and duration)
+PASS P13g M3 simulation: clip 0..7, reserve 1..10, Fire at any insert: the pose ends within 0.06 s of the end of after_reload (planned or retimed)
+PASS P13g terror.mdl: ref_ and crouch_reload_<ext> exist for onehanded, ak47, mp5, carbine and shotgun
+PASS P13g every weapon: the sequence length / rate equals the reload time (+-1 ms), and within 0.5 % with the 1/256 network step

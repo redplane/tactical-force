@@ -1,0 +1,31 @@
+P13g — third-person reload animations (pistols, shotgun, timing) and the back-weapon fit (requested by the human on 2026-11-30)
+
+Change note (developer, confirmation gate, 2026-11-30): the architect drafted this description (no product-owner pass). The human
+approved the task split and descriptions as drafted ("approves", 2026-11-30), with no changes, and does not want a product-owner
+review; every open point of the design was then resolved (design section 14). The DRAFT line was replaced by this note. No requirement,
+user story, acceptance criterion or dependency was changed. The human's later corrections (vertical on the right, then the stock leaning toward the butt) are recorded in design section 13.
+Feature ID: none yet (suggested F13.7 "Reload poses and back fit").
+
+Depends on (as merged): P13f (tf-base-56; the back-weapon rows), P13e (back weapon), P13b-P13d (MP7, P90, Dragunov), P12z
+(terror.mdl animation sets), P12d (M3 shell-by-shell reload), P12i (reload gate).
+Game-code change in the fork (tf-base-57, includes game_dir/delta.lst), then the hl PR (gitlink, evidence).
+
+Requirement (human's words, 2026-11-30, verbatim):
+  "Tell architect and developer to investigate and fix:
+   - When user reload pistol (HK USP, Colt python), player animation was not played (I inspected in thirdperson mode)
+   - Player reload animation must match reload time of weapon
+   - Back weapon (HK MP7 as I inspect) is still not attached closely to player's back"
+
+User story:
+  - As a player watching another player (or myself in third person), I see the reload gesture of every weapon, lasting exactly
+    as long as the reload, and the carried primary lies flat against the back.
+
+Acceptance criteria (draft):
+  1. A reload of the HK USP, the Colt Python and the M3 plays the third-person reload sequence (ref_/crouch_reload_onehanded,
+     ref_/crouch_reload_shotgun), as every rifle, sniper rifle and SMG already does.
+  2. For every weapon the third-person reload sequence ends when the reload ends (tactical and empty reloads alike; the M3's
+     shell-by-shell reload, including an interrupted or reserve-limited one), within one frame on the server and 0.5 % on clients.
+     A cancelled reload (switch, drop, death, give) returns to the aim pose at once.
+  3. Every primary on the back lies flat against the back: in the reference pose its contact gap is 0 to 1 unit with at most
+     0.5 unit of penetration, measured against the posed body and weapon meshes. The MP7 is checked first.
+  4. No engine change. Self-tests pass; clean x64 build; SP and listen-server smoke runs logged with screenshots; no Host_Error.
