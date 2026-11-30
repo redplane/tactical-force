@@ -41,13 +41,13 @@ binding. Never switch away from them without asking the human.
   never keeps its accuracy under sustained fire. The drop is applied once per shot: every round a
   burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot and 4 % per Burst-mode round, 12 % for a burst of 3, and the rounds of a burst spread wider; a per-mode drop is the `burstDrop` field of the weapon's sustained row), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
   `game/primext/TACTICAL_FORCE.md`.
-- **New Primary-slot weapon -> add a back-weapon placement row:** a weapon in the Primary slot (HUD slot
+- **New Primary-slot weapon -> add a back-weapon data file:** a weapon in the Primary slot (HUD slot
   1) is drawn on the player's back with its **p_ model**, rigid on the `Bomb` bone, while it is not in hand
-  (P13e, P13j). Every new Primary-slot weapon adds a `Placement` row to `tf_back_weapon`
-  (`game/primext/game_shared/weapons/tf_back_weapon.cpp`: weapon id, origin and angles in the `Bomb` frame,
-  keyed by back slot, slot 0 today), hand-tuned in game with `tf_dev_backweapon_id` / `_ofs` / `_ang` / `_print`
-  (`_start <code>` gives a starting row) and judged from screenshots (behind-right and right side, standing and crouched);
-  `TestBackWeapon` and `TestBackPenetration` fail without it. List the row in the plan and the PR.
+  (P13e, P13j, P13l). Every new Primary-slot weapon adds `content/tactical-force/data/weapons/<weapon class>.json`
+  (the file name is the weapon class, e.g. `weapon_mp7.json`) with a `backWeapon` slot 0 row (origin and angles in the `Bomb` frame,
+  schema in `game/primext/TACTICAL_FORCE.md`), hand-tuned in game with `tf_dev_backweapon_id` / `_ofs` / `_ang`, `tf_dev_backweapon_fit <code> save`
+  or `tf_dev_backweapon_print save` (`_start <code>` gives a starting row) and judged from screenshots (right side and behind-right, standing);
+  `TestBackWeapon`, `TestBackPenetration` and `TestWeaponDataFiles` fail without it. List the file in the plan and the PR.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` and read everything relevant to the chosen stack
   (read-only; never commit inside it). Otherwise follow `CLAUDE.md`, the existing code, and the

@@ -1,0 +1,27 @@
+P13l — per-weapon data files: the back-weapon placement moves to data/weapons/<weapon class>.json (2026-11-30)
+
+CHANGE NOTE (developer, 2026-11-30): the DRAFT line is replaced. Given directly by the human (relayed by the coordinator). The architect chose the defaults recorded in architecture-design.md. No existing test changes (design 5.1). Feature ID: none yet.
+Numbering: P13j and P13k are skipped because an untracked p13j-weapon-shot-push folder awaits the human's renumbering decision.
+
+Depends on: P13j2 (tf-base-61, the approved back-weapon rows). Game-code change in the fork (tf-base-62) and data plus docs in the hl PR.
+
+Requirement (human's words, verbatim):
+  "Move to data file instead of hard-coding. Consider creating a folder named data/weapons. Each weapon should be a json file, it must
+   be loaded when game start. The file must be the same name as weapon class"
+
+Scope:
+  - ONLY the back-weapon placement (the Placement rows, slot 0, slot 1 reserved) moves to the files.
+  - No damage, accuracy or other weapon data is migrated. The format leaves room for it later.
+
+User story:
+  - As a developer or modder I can change where a weapon hangs on the back by editing data/weapons/<class>.json (or saving it from the
+    dev fit command), with no rebuild.
+
+Acceptance criteria (draft):
+  1. data/weapons/weapon_<class>.json exists for all eight primaries. They load at game start, and the back weapons look exactly as in
+     tf-base-61 (the values are identical).
+  2. A missing or invalid file prints a clear console warning; that weapon is not drawn on the back; nothing crashes.
+  3. A reload command re-reads the files without a restart. In dev builds the fit and print commands can save a weapon's file.
+  4. Self-tests: the files match the tf-base-61 rows exactly; missing, invalid and unknown-key cases. The existing back tests still
+     pass.
+  5. TACTICAL_FORCE.md and the CLAUDE.md back-weapon convention are updated. Clean x64 build; no Host_Error.
