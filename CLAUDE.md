@@ -21,7 +21,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
 - **Pull requests:** GitHub, merge commits, branch `features/<slug>`. Agents may merge their own PR
   once its tests pass; deleting repos or branches needs explicit human confirmation.
 - **Never commit** Valve/Counter-Strike game content (maps, WADs, models) or large screenshots.
-- **Weapon assets:** models in `models/weapons/<code>/{v,p,w}_<code>.mdl` (related files such as
+- **Weapon assets:** models in `models/weapons/<code>/{v,p}_<code>.mdl` (a weapon has no `w_` model since P13p: its p_ model is also its world model; related files such as
   `T.mdl` keep the stem); main fire sound `sound/weapons/<code>/<code>.wav`, other sounds
   `<role>_<code>.wav` (a sound shared by every weapon: `sound/weapons/<role>.wav`); HUD sprites `sprites/weapons/<code>/<role>_<code>.spr`; ammo types the same
   under `ammo/<ammo>/`. In `v_`/`p_` models, attachment 0 is the muzzle and attachment 1 the shell
@@ -49,6 +49,11 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   schema in `game/primext/TACTICAL_FORCE.md`), hand-tuned in game with `tf_dev_backweapon_id` / `_ofs` / `_ang`, `tf_dev_backweapon_fit <code> save`
   or `tf_dev_backweapon_print save` (`_start <code>` gives a starting row) and judged from screenshots (right side and behind-right, standing);
   `TestBackWeapon`, `TestBackPenetration` and `TestWeaponDataFiles` fail without it. List the file in the plan and the PR. Its p_ model is the weapon header's `<W>_P_MODEL`, used by Precache, Deploy, `PlayerWeaponModel()` and the registry row; the client draws the server's model index, never a path.
+- **New weapon -> no `w_` model, add a ground row:** a weapon ships a v_ and a p_ model only. Its p_ model (`<W>_P_MODEL`) is also what it shows
+  lying in the world (its `Spawn`, the weaponbox and the armoury use it; no `PRECACHE_MODEL` of a `w_`). Every new weapon (pistols too) adds a
+  `ground` row (origin and angles in the item's frame) to `content/tactical-force/data/weapons/<weapon class>.json`, started with
+  `tf_dev_groundweapon_start <code> save` and hand-tuned on screenshots (standing view and close side view) with `tf_dev_groundweapon_id` / `_ofs` /
+  `_ang` and `tf_dev_groundweapon_print save`; `TestGroundDataFiles` and `TestGroundModelSingleSource` fail without it. List the file in the plan and the PR.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.

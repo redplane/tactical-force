@@ -1,0 +1,44 @@
+P13p — the p_ model is the world model: a weapon lying on the ground shows its p_ model (2026-11-30)
+
+APPROVED by the human on 2026-11-30 ("Yes to all"): every open question (Q1 to Q10 of architecture-design.md) takes its
+recorded default, including Q6 (the eight existing self-test checks change) and Q7 (the convention text in CLAUDE.md and the agent
+wiring blocks is applied in this task's PR). The human also asked, in the same message, that the server not send models the player
+cannot see (anti-wallhack). That is a separate task (P13q), not part of P13p.
+
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-11-30). No product-owner pass
+(P13i / P13o precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there go to the human.
+Feature ID: none yet (suggested F13.11; P13i suggested F13.9, P13o F13.10).
+
+Depends on: P11d (weaponbox, drop), P12e/P12m (armoury_entity), P13l (data/weapons/<class>.json), P13m (<W>_P_MODEL, one source of the
+p_ path; the client draws the server's model index). Lands after P13o in the fork (P13o is expected to take tf-base-65; P13p then branches
+from tf-base-65 and tags tf-base-66), then the hl PR (gitlink, data files, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "use p_ model for w_ model. That means later, my game only contains: v_ and p_ models."
+  Every weapon's world model (a dropped weapon `weaponbox`, a map weapon `armoury_entity`, and anything else that draws a w_ model)
+  uses the weapon's p_ model instead, so the game ships only v_ and p_ weapon models.
+
+User story:
+  - As a player, a weapon lying on the floor (dropped, or on a map) looks like the same gun I see in other players' hands, lying flat
+    on its side on the floor, and I can still walk over it to pick it up.
+  - As the developer of the mod, a new weapon needs only a v_ and a p_ model.
+
+Acceptance criteria (draft):
+  1. No game code sets or precaches a weapon w_ model (models/weapons/<code>/w_<code>.mdl): the weapon's own Spawn, the weaponbox
+     (G drop, multiplayer death drop, give swap) and the armoury_entity all use the weapon header's <W>_P_MODEL, the same single source
+     as Precache, Deploy, PlayerWeaponModel() and the registry row (P13m).
+  2. A p_ model is posed for the hand (it draws the gun 44 to 61 units above its origin, up to 68 units to the side). On the ground the
+     client draws it with a per-weapon "ground" row (origin and angles in the item's frame) so the gun lies on its side on the floor,
+     centred on the item's origin. Each of the 10 weapons (pistols included) has a ground row in data/weapons/<weapon class>.json,
+     hand-tuned in game and judged on screenshots (standing view and close side view).
+  3. A weapon whose ground row is missing or invalid still lies on the floor (an automatic row computed from its p_ mesh) and prints one
+     warning; it never floats at hand height, vanishes or crashes.
+  4. Picking up, dropping, the slot rules, armoury rules, tf_weapon_staytime and the P13o shot push are unchanged. A shot at the visible
+     gun still hits the P13o shot box (the gun is centred on the item's origin).
+  5. The gun in the hand and the gun on the back are unchanged (P13e/P13j/P13m).
+  6. Single-player and a listen server with a second client: both see the same guns on the floor. No engine change, no delta.lst change.
+  7. The w_ files stay on the dev install for now (unused); removing them from scripts\import-dev-assets.bat and the dev install is a
+     follow-up task ("later"). No third-party asset is committed.
+  8. Self-tests pass; clean x64 build; logged single-player and listen-server runs with screenshots of all 10 weapons on the floor;
+     no Host_Error.
