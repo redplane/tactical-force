@@ -1,0 +1,40 @@
+TFDATA loaded 9 files, 0 problems
+TFDATA reloaded 9 files, 0 problems
+tf_weapons_selftest: 566 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 126 passed, 0 failed, 0 skipped
+PASS P13l Parse: a valid file gives its slot 0 row (the decimals equal the float literals)
+PASS P13l Parse: unknown keys at the top level, in backWeapon and in a slot are ignored
+PASS P13l Parse: a slot 1 row is accepted
+PASS P13l Parse: version 2 is read for the known keys and flagged newerVersion
+PASS P13l Parse: version 0 and a missing version are errors
+PASS P13l Parse: the class must equal the weapon class (case-insensitive)
+PASS P13l Parse: not JSON, a truncated buffer, an empty file and a non-object give an error (with the offset)
+PASS P13l Parse: backWeapon missing, slots not an array and slots empty are errors
+PASS P13l Parse: no slot 0, a duplicate slot and slot 2 are errors
+PASS P13l Parse: an origin with 2 or 4 numbers, a string, 1e9, exactly +-200 or not an array is an error with its reason
+PASS P13l Parse: angles outside +-360, with 2 or 4 numbers or a string are an error with their reason
+PASS P13l Parse: the range limits are inclusive for angles, exclusive for origins; a cut buffer is an error, not a crash
+PASS P13l the installed data/weapons files load with no problem (tf_weapondata_reload)
+PASS P13l the eight weapons' slot 0 rows equal the tf-base-61 constants bit for bit (no visual change)
+PASS P13l weapon_tf_devprimary.json equals the default row
+PASS P13l a missing file: the warning names the file and the weapon is not drawn
+PASS P13l a deleted file warns (missing) and does not crash; the same file loaded before it was deleted
+PASS P13l tf_weapondata_reload: 0 problems and the rows are still there
+PASS P13l SaveBackRow: the saved file parses back to the same slot 0 row and keeps the slot 1 row
+PASS P13l SaveBackRow: unknown keys (top level, backWeapon, slot object) are preserved
+PASS P13l SaveBackRow: a new file is written with version, class and slot 0
+PASS P13l SaveBackRow: the temporary file is removed
+
+Missing file run (weapon_p90.json moved away, tf_weapondata_reload, give p90, 0 Host_Error):
+Warning: TFDATA data/weapons/weapon_p90.json: missing; weapon_p90 is not drawn on the back
+TFDATA loaded 8 files, 1 problems
+Warning: TFDATA data/weapons/weapon_p90.json: missing; weapon_p90 is not drawn on the back
+TFDATA reloaded 8 files, 1 problems
+Warning: TFDATA data/weapons/weapon_p90.json: missing; weapon_p90 is not drawn on the back
+TFDATA reloaded 8 files, 1 problems
