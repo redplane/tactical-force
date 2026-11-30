@@ -1,0 +1,44 @@
+# listen server (maxplayers 4) host log, then second client log (real network delta of weaponanim)
+MPA awp 
+TFBACK player=1 id=0->18 model=21 models/weapons/awp/p_awp.mdl
+MPA m3 
+TFBACK player=1 id=18->0 model=0 -
+TFBACK player=1 id=0->21 model=26 models/weapons/m3/p_m3.mdl
+MPA famas-g2 
+TFBACK player=1 id=21->0 model=0 -
+TFBACK player=1 id=0->17 model=31 models/weapons/famas-g2/p_famas-g2.mdl
+MPA aug-a2 
+TFBACK player=1 id=17->0 model=0 -
+TFBACK player=1 id=0->19 model=36 models/weapons/aug-a2/p_aug-a2.mdl
+MPA ar-10 
+TFBACK player=1 id=19->0 model=0 -
+TFBACK player=1 id=0->20 model=39 models/weapons/ar-10/p_ar-10.mdl
+MPA mp7 
+TFBACK player=1 id=20->0 model=0 -
+TFBACK player=1 id=0->22 model=42 models/weapons/mp7/p_mp7.mdl
+MPA p90 
+TFBACK player=1 id=22->0 model=0 -
+TFBACK player=1 id=0->23 model=47 models/weapons/p90/p_p90.mdl
+MPA dragunov 
+TFBACK player=1 id=23->0 model=0 -
+TFBACK player=1 id=0->24 model=52 models/weapons/dragunov/p_dragunov.mdl
+MPA END 
+
+# second client:
+MPB_JOINED 
+TFBACK draw player=1 slot=0 id=0->18 model=21 models/weapons/awp/p_awp.mdl
+TFBACK draw player=1 slot=0 id=18->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->21 model=26 models/weapons/m3/p_m3.mdl
+TFBACK draw player=1 slot=0 id=21->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->17 model=31 models/weapons/famas-g2/p_famas-g2.mdl
+TFBACK draw player=1 slot=0 id=17->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->19 model=36 models/weapons/aug-a2/p_aug-a2.mdl
+TFBACK draw player=1 slot=0 id=19->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->20 model=39 models/weapons/ar-10/p_ar-10.mdl
+TFBACK draw player=1 slot=0 id=20->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->22 model=42 models/weapons/mp7/p_mp7.mdl
+TFBACK draw player=1 slot=0 id=22->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->23 model=47 models/weapons/p90/p_p90.mdl
+TFBACK draw player=1 slot=0 id=23->0 model=0 -
+TFBACK draw player=1 slot=0 id=0->24 model=52 models/weapons/dragunov/p_dragunov.mdl
+MPB END 

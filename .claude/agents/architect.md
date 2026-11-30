@@ -47,7 +47,7 @@ binding. Never switch away from them without asking the human.
   (the file name is the weapon class, e.g. `weapon_mp7.json`) with a `backWeapon` slot 0 row (origin and angles in the `Bomb` frame,
   schema in `game/primext/TACTICAL_FORCE.md`), hand-tuned in game with `tf_dev_backweapon_id` / `_ofs` / `_ang`, `tf_dev_backweapon_fit <code> save`
   or `tf_dev_backweapon_print save` (`_start <code>` gives a starting row) and judged from screenshots (right side and behind-right, standing);
-  `TestBackWeapon`, `TestBackPenetration` and `TestWeaponDataFiles` fail without it. List the file in the plan and the PR.
+  `TestBackWeapon`, `TestBackPenetration` and `TestWeaponDataFiles` fail without it. List the file in the plan and the PR. Its p_ model is the weapon header's `<W>_P_MODEL`, used by Precache, Deploy, `PlayerWeaponModel()` and the registry row; the client draws the server's model index, never a path.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` and read everything relevant to the chosen stack
   (read-only; never commit inside it). Otherwise follow `CLAUDE.md`, the existing code, and the

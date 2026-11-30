@@ -1,0 +1,36 @@
+P13m — the back weapon is drawn with the exact model the server precached (2026-11-30)
+
+DRAFT written by the architect: given directly by the human (relayed by the coordinator). The human skipped the product-owner step
+("keep working, I only care about the final result"). The product-owner may reword it; the requirement line below is verbatim.
+Numbering: P13k is skipped, and the untracked p13j-weapon-shot-push folder awaits the human's renumbering decision.
+
+Depends on: P13l (tf-base-62, PrimeXT PR #63, hl PR #76). Game-code change in the fork (tf-base-63); delta.lst is in the fork (game_dir);
+docs plus the gitlink bump in the hl PR.
+
+Requirement (human's words, verbatim):
+  "I want client to precache the exact model on the server."
+
+Interpretation (architect, recorded in architecture-design.md section 2.1): the client draws a player's back weapon with the model
+that the server precached for that weapon. It takes that model by the server's model index, not by a path the client builds itself.
+The client never loads a back-weapon model on its own. If the server did not precache the model, or the client could not load it,
+the back weapon is not drawn and the client warns once. It never crashes.
+
+User story:
+  - As a player in single-player or multiplayer, the weapon on another player's back (and on mine in third person) is the same
+    model the server gave that weapon. The client cannot show a different model, even when the two DLLs disagree or the weapon's
+    model changes.
+
+Acceptance criteria (draft):
+  1. The server sends each player's back-weapon model index with the weapon id. The index is the one the server's own precache
+     list holds for that weapon's p_ model. The client draws the model at that index from the engine's model table. No
+     back-weapon path is built on the client to draw.
+  2. The server gets the p_ model from the weapon itself: one constant per weapon, used by the weapon's Precache, its Deploy (the
+     in-hand p_ model) and the back weapon.
+  3. A model the server did not precache, or the client could not load or that is not a studio model: the client warns once per
+     map and does not draw it. The server warns once per map and sends index 0. No crash, no Host_Error, no per-frame console spam.
+  4. No visual change: all eight primaries look on the back exactly as in tf-base-62. This holds on a listen server and on a
+     second client.
+  5. Self-tests cover the draw decision (every branch), the warn-once flags, the server index cache, the single source of the p_
+     path for every registry weapon, and the delta.lst field width. Existing self-tests are unchanged and still pass.
+  6. TACTICAL_FORCE.md describes the new network contract. Clean x64 build. A logged smoke run (single-player map, listen
+     server with a second client): the server and client log lines show the same model index and path, with no Host_Error.
