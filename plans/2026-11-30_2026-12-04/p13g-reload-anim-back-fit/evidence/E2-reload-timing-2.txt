@@ -1,0 +1,66 @@
+BB hk-usp empty 
+TFPANIM reload start seq=21 seconds=2.000 rate=0.7407 duration=2.700 weapon=16 p=1
+TFPANIM reload end why=done t=2.702 weapon=16 p=1
+BB mp7 tactical 
+TFPANIM reload start seq=41 seconds=1.500 rate=0.5703 duration=2.630 weapon=22 p=1
+TFPANIM reload end why=done t=2.634 weapon=22 p=1
+BB mp7 empty 
+TFPANIM reload start seq=41 seconds=1.500 rate=0.5703 duration=2.630 weapon=22 p=1
+TFPANIM reload end why=done t=2.631 weapon=22 p=1
+BB p90 tactical 
+TFPANIM reload start seq=15 seconds=2.000 rate=0.5882 duration=3.400 weapon=23 p=1
+TFPANIM reload end why=done t=3.402 weapon=23 p=1
+BB p90 empty 
+TFPANIM reload start seq=15 seconds=2.000 rate=0.5882 duration=3.400 weapon=23 p=1
+TFPANIM reload end why=done t=3.401 weapon=23 p=1
+BB dragunov tactical 
+TFPANIM reload start seq=82 seconds=3.000 rate=0.8571 duration=3.500 weapon=24 p=1
+TFPANIM reload end why=done t=3.505 weapon=24 p=1
+BB dragunov empty 
+TFPANIM reload start seq=82 seconds=3.000 rate=0.8571 duration=3.500 weapon=24 p=1
+TFPANIM reload end why=done t=3.503 weapon=24 p=1
+BB m3 full 
+TFRELOAD m3 idle->start clip=7 reserve=32 interrupt=0 side=client
+TFPANIM reload start seq=47 seconds=2.500 rate=1.2500 duration=2.000 weapon=21 p=1
+TFRELOAD m3 idle->start clip=7 reserve=32 interrupt=0 side=server p=1
+TFRELOAD m3 start->insert clip=7 reserve=32 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=7 reserve=32 interrupt=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=31 interrupt=0 side=client
+TFPANIM reload retime frame=126.8 remaining=1.000 rate=1.2618 p=1
+TFRELOAD m3 insert->after clip=8 reserve=31 interrupt=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=31 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=31 interrupt=0 side=server p=1
+TFPANIM reload end why=done t=2.001 weapon=21 p=1
+BB m3 interrupted by fire 
+TFRELOAD m3 idle->start clip=6 reserve=31 interrupt=0 side=client
+TFPANIM reload start seq=47 seconds=2.500 rate=1.0204 duration=2.450 weapon=21 p=1
+TFRELOAD m3 idle->start clip=6 reserve=31 interrupt=0 side=server p=1
+TFRELOAD m3 start->insert clip=6 reserve=31 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=6 reserve=31 interrupt=0 side=server p=1
+TFRELOAD m3 insert->after clip=7 reserve=30 interrupt=1 side=client
+TFPANIM reload retime frame=103.5 remaining=1.000 rate=1.4897 p=1
+TFRELOAD m3 insert->after clip=7 reserve=30 interrupt=1 side=server p=1
+TFRELOAD m3 after->idle clip=7 reserve=30 interrupt=0 side=client
+TFRELOAD m3 after->idle clip=7 reserve=30 interrupt=0 side=server p=1
+TFPANIM reload end why=done t=2.001 weapon=21 p=1
+BB m3 crouched reload 
+TFRELOAD m3 idle->start clip=6 reserve=30 interrupt=0 side=client
+TFPANIM reload start seq=44 seconds=2.500 rate=1.0204 duration=2.450 weapon=21 p=1
+TFRELOAD m3 idle->start clip=6 reserve=30 interrupt=0 side=server p=1
+TFRELOAD m3 start->insert clip=6 reserve=30 interrupt=0 side=client
+TFRELOAD m3 start->insert clip=6 reserve=30 interrupt=0 side=server p=1
+TFRELOAD m3 insert->insert clip=7 reserve=29 interrupt=0 side=client
+TFRELOAD m3 insert->insert clip=7 reserve=29 interrupt=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=28 interrupt=0 side=client
+TFPANIM reload retime frame=151.0 remaining=1.000 rate=1.0256 p=1
+TFRELOAD m3 insert->after clip=8 reserve=28 interrupt=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=28 interrupt=0 side=client
+TFPANIM reload end why=done t=2.460 weapon=21 p=1
+TFRELOAD m3 after->idle clip=8 reserve=28 interrupt=0 side=server p=1
+BB switch during reload 
+TFPANIM reload start seq=21 seconds=2.000 rate=0.7407 duration=2.700 weapon=16 p=1
+TFPANIM reload end why=cancel t=1.018 weapon=16 p=1
+BB jump during reload 
+TFPANIM reload start seq=21 seconds=2.000 rate=0.7407 duration=2.700 weapon=16 p=1
+TFPANIM reload end why=done t=2.701 weapon=16 p=1
+BB end 
