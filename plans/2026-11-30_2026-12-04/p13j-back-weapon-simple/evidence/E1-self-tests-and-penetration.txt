@@ -1,0 +1,76 @@
+tf_weapons_selftest: 544 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 110 passed, 0 failed, 0 skipped
+
+PASS P13j AssignBackSlots: the one carried primary goes to slot 0, slot 1 stays empty
+PASS P13j AssignBackSlots: the primary in the hand is not shown (both slots empty)
+PASS P13j AssignBackSlots: even two carried primaries fill only slot 0 today
+PASS P13j AssignBackSlots: invalid ids are refused
+PASS P13j AssignBackSlots: no carried weapons -> both slots empty
+PASS P13j BackSlotId: slot 0 is the networked id, slot 1 is unused (0)
+PASS P13j PlacementFor( weapon, slot 1 ): no row, falls back to the slot 0 row (harmless)
+PASS P13j the render tag round-trips the weapon id and the slot (default slot 0)
+PASS P13i PickGaitHysteresis: below 120 walk (also after a run)
+PASS P13i PickGaitHysteresis: above 150 run
+PASS P13i PickGaitHysteresis: between 120 and 150 the previous gait stays (137: walk stays walk, run stays run)
+PASS P13i PickGaitHysteresis: the thresholds are exclusive (120 leaves the run, 150 does not enter it)
+PASS P13i PickGaitHysteresis: standing still is Idle; ducking is CrouchIdle / CrouchMove as PickGait
+PASS P13i PickGaitHysteresis: airborne wins as in PickGait
+PASS P13i PickGaitHysteresis: a steady speed near 137 never flips in 1000 calls (walk stays walk, run stays run)
+PASS P13i ALERT: a message with %d, %s and % in its text prints verbatim (console level)
+PASS P13i ALERT: the warning and error levels print their text verbatim too
+PASS P13j mp7: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j awp: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j m3: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j famas-g2: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j aug-a2: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j ar-10: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j p90: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j dragunov: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+PASS P13j TestBackPenetration: all eight primaries, five poses, no visible penetration
+
+TFBACK pen mp7 idle: torso 1.20 head 18.52 rightArm 16.59 ok
+TFBACK pen mp7 run: torso 1.19 head 99.00 rightArm 16.18 ok
+TFBACK pen mp7 crouch: torso 5.86 head 13.54 rightArm 29.68 ok
+TFBACK pen mp7 crouch-walk: torso 6.27 head 13.87 rightArm 99.00 ok
+TFBACK pen mp7 jump: torso 1.22 head 16.85 rightArm 16.71 ok
+TFBACK pen awp idle: torso 1.68 head 99.00 rightArm 18.30 ok
+TFBACK pen awp run: torso 1.65 head 99.00 rightArm 18.76 ok
+TFBACK pen awp crouch: torso 2.84 head 15.40 rightArm 99.00 ok
+TFBACK pen awp crouch-walk: torso 6.34 head 15.63 rightArm 99.00 ok
+TFBACK pen awp jump: torso 1.80 head 19.16 rightArm 19.45 ok
+TFBACK pen m3 idle: torso 0.68 head 99.00 rightArm 19.10 ok
+TFBACK pen m3 run: torso 0.83 head 99.00 rightArm 17.86 ok
+TFBACK pen m3 crouch: torso 1.45 head 14.52 rightArm 99.00 ok
+TFBACK pen m3 crouch-walk: torso 1.64 head 14.93 rightArm 99.00 ok
+TFBACK pen m3 jump: torso 0.86 head 22.52 rightArm 18.71 ok
+TFBACK pen famas-g2 idle: torso 0.82 head 99.00 rightArm 17.52 ok
+TFBACK pen famas-g2 run: torso 0.85 head 99.00 rightArm 17.79 ok
+TFBACK pen famas-g2 crouch: torso 1.82 head 14.41 rightArm 31.33 ok
+TFBACK pen famas-g2 crouch-walk: torso 2.02 head 15.07 rightArm 99.00 ok
+TFBACK pen famas-g2 jump: torso 0.76 head 24.48 rightArm 18.71 ok
+TFBACK pen aug-a2 idle: torso 1.34 head 99.00 rightArm 18.26 ok
+TFBACK pen aug-a2 run: torso 1.37 head 99.00 rightArm 18.54 ok
+TFBACK pen aug-a2 crouch: torso 2.26 head 15.92 rightArm 99.00 ok
+TFBACK pen aug-a2 crouch-walk: torso 2.47 head 16.75 rightArm 99.00 ok
+TFBACK pen aug-a2 jump: torso 1.38 head 19.19 rightArm 18.91 ok
+TFBACK pen ar-10 idle: torso 0.34 head 99.00 rightArm 16.55 ok
+TFBACK pen ar-10 run: torso 0.36 head 99.00 rightArm 17.21 ok
+TFBACK pen ar-10 crouch: torso 3.34 head 13.42 rightArm 30.51 ok
+TFBACK pen ar-10 crouch-walk: torso 3.26 head 13.76 rightArm 32.76 ok
+TFBACK pen ar-10 jump: torso 0.42 head 99.00 rightArm 16.52 ok
+TFBACK pen p90 idle: torso 1.23 head 99.00 rightArm 17.44 ok
+TFBACK pen p90 run: torso 1.34 head 99.00 rightArm 18.96 ok
+TFBACK pen p90 crouch: torso 7.70 head 14.31 rightArm 99.00 ok
+TFBACK pen p90 crouch-walk: torso 7.99 head 15.11 rightArm 99.00 ok
+TFBACK pen p90 jump: torso 1.48 head 21.52 rightArm 18.03 ok
+TFBACK pen dragunov idle: torso 0.76 head 99.00 rightArm 17.89 ok
+TFBACK pen dragunov run: torso 0.84 head 99.00 rightArm 18.17 ok
+TFBACK pen dragunov crouch: torso 1.85 head 14.80 rightArm 99.00 ok
+TFBACK pen dragunov crouch-walk: torso 2.00 head 15.46 rightArm 99.00 ok
+TFBACK pen dragunov jump: torso 0.78 head 99.00 rightArm 30.20 ok

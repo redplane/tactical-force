@@ -42,10 +42,12 @@ binding. Never switch away from them without asking the human.
   burst fires counts (a FAMAS burst of 3 is 3 drops; the FAMAS drops 2 % per shot and 4 % per Burst-mode round, 12 % for a burst of 3, and the rounds of a burst spread wider; a per-mode drop is the `burstDrop` field of the weapon's sustained row), a multi-pellet shotgun pull is one shot; recovery is paused while moving. Details:
   `game/primext/TACTICAL_FORCE.md`.
 - **New Primary-slot weapon -> add a back-weapon placement row:** a weapon in the Primary slot (HUD slot
-  1) is drawn on the player's back with its **p_ model** while it is not in hand (P13e, P13h). Every new Primary-slot weapon adds a
-  `SlingRow` to `tf_back_weapon` (`game/primext/game_shared/weapons/tf_back_weapon.cpp`: blade shift, slide, flip,
-  roll), solved with `tf_dev_backweapon_solve` on `terror.mdl` (the Placement row stays as the fallback);
-  `TestSlingRows` and `TestBackWeapon` fail without them. List the rows in the plan and the PR.
+  1) is drawn on the player's back with its **p_ model**, rigid on the `Bomb` bone, while it is not in hand
+  (P13e, P13j). Every new Primary-slot weapon adds a `Placement` row to `tf_back_weapon`
+  (`game/primext/game_shared/weapons/tf_back_weapon.cpp`: weapon id, origin and angles in the `Bomb` frame,
+  keyed by back slot, slot 0 today), hand-tuned in game with `tf_dev_backweapon_id` / `_ofs` / `_ang` / `_print`
+  (`_start <code>` gives a starting row) and judged from screenshots (behind-right and right side, standing and crouched);
+  `TestBackWeapon` and `TestBackPenetration` fail without it. List the row in the plan and the PR.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` and read everything relevant to the chosen stack
   (read-only; never commit inside it). Otherwise follow `CLAUDE.md`, the existing code, and the
