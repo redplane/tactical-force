@@ -1,0 +1,43 @@
+P14b — common waypoint navigation: SyPB waypoints, abilities, path search and a path follower for NPCs and, later, bots (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: every question is decided (see architecture-design.md section 0). STATUS: READY for the developer, AMENDED 2026-12-01 for the test-build rule (P14e, own task, lands first): test and debug
+commands of this task exist only in the test build; the fork tags shift by one. The amendment was approved on 2026-12-01 (with P14e).
+UPDATE 2026-12-01 (human decisions relayed by the coordinator): Q1 decided, porting SyPB's GPL-3.0 code is acceptable (personal,
+non-commercial project): the shared engine-free navigation module ports SyPB's waypoint loader, A* search, nearest-waypoint search,
+reach / wayzone / stuck logic (list in architecture-design.md Q1), credited in NOTICE. Q6 (crouch cost x3) and Q9 (10 s per-agent
+avoid after 1 failure; map-wide block for the ability set after 2 failures, until map change) were approved after an explanation. Final round: Q2 changed (the waypoint file lives next to the map, maps/<map>.pwf); the other questions are approved at their defaults.
+Feature ID: none yet (suggested F14.2).
+
+Depends on: P14a (de_dust2_cz and maps/de_dust2_cz.pwf for the smoke runs; the code itself does not need the map). Fork branch
+tf/p14b-waypoint-navigation from the latest tf-base-N (today tf-base-71), tag tf-base-N+1 (likely tf-base-72), then the hl PR
+(gitlink, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "In SyPB repository, I want to bring the BOT feature to my game. For now, focus on navigation and waypoint calculation. Design the
+  common navigation feature because later, I want it to be used by NPC and BOT."
+  "... instead of using hlsdk source code, I want to use sypb navigation. ... the npc must find a way to reach to target by foot."
+
+User story:
+  - As the developer of the mod, the server loads the SyPB waypoint file of the current map and can compute a path between any two
+    points for an agent that has a given set of abilities (walk, run, crouch, jump, swim, ladder, drop), so an NPC that cannot jump
+    or swim only gets paths it can walk, and a future bot gets paths that use every move it can make.
+  - As the developer, I can see the waypoints, their links and a computed path in game, and read a coverage report per ability set.
+
+Acceptance criteria (draft):
+  1. On map start the server reads maps/<map>.pwf (the waypoint file sits next to its map) (SyPB "PODWAY!" version 7). A wrong magic, version, size or map name is
+     refused with one TFNAV log line; a map without a file runs normally (navigation reports "not loaded").
+  2. A pure navigation module (no engine calls, compiled into both DLLs; partly ported from SyPB, credited in NOTICE) holds the graph, the ability rules, an A* path search and a
+     path follower. The server adapter adds what needs the engine: the floor point of each waypoint, the water test, the nearest
+     reachable waypoint, the walkability that agents learn at run time, a per-frame search budget, the debug display.
+  3. Abilities are a bit mask (walk, run, crouch-move, jump, swim, ladder, drop). The search never uses a crouch waypoint without
+     crouch-move, a jump link without jump, a ladder waypoint without ladder, a waypoint in water without swim. Lift waypoints are
+     never used (no lift support yet).
+  4. The follower tells its agent where to go next, at what move style, when it has arrived, and when it is stuck (it then re-plans
+     around the blocked link). It does not move anything itself: the NPC (P14c) and a future bot each adapt it to their movement.
+  5. Dev tools: tf_nav_show (waypoints and links near the host), tf_nav_info (counts and reachable coverage per ability set),
+     tf_nav_path <from> <to> [mask] (logs and draws a path), tf_nav_nearest. Self-test tf_nav_selftest (pure module) passes.
+  6. No engine change, no delta.lst change, no network change, no HL node graph (.nod / info_node) use. Clean x64 build; logged
+     single-player and listen-server runs on de_dust2_cz with the coverage report and path screenshots; no Host_Error.

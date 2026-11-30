@@ -490,3 +490,79 @@ Human (via the coordinator): "remove flashlight feature, it is useless (keep the
 Human (via the coordinator): "I don't see the muzzle flash. My own gun, first person." Design: `p13t-first-person-muzzle-flash/architecture-design.md` (approved: the Counter-Strike sprites imported through `import-dev-assets.bat`, every flash in one code path, a size per weapon class with pistols smallest). Fork branch `tf/p13t-first-person-muzzle-flash` from `tf-base-68` (P13r went first), lands as `tf-base-69`. P13s (third-person flash, backlog) builds on it.
 - **Finding:** PrimeXT drew the flash as `models/m_flash1.mdl`, which no install has, so the sprite never showed. `HUD_MuzzleFlash` now draws `muzzleflash1..3.spr` (option picks the sprite, weapon class the size). The first-person flash sits at the drawn barrel tip (farthest skinned vertex), because attachment 0 is not on the tip in several third-party v_ models.
 - **Tests:** `TestMuzzleFlash` (8 checks), per-weapon first-person screenshots for the human to approve the sizes.
+
+# P14 — de_dust2_cz, waypoint navigation and the human NPC (added 2026-12-01, given directly by the human; approved 2026-12-01)
+
+Human (via the coordinator): copy `de_dust2_cz` from Counter Strike RED with what it needs and get its SyPB waypoint; bring SyPB's
+navigation and waypoint calculation into the game as a **common** feature for NPCs now and bots later; a `CNpcHuman` class with an
+`ability` bit mask; the Opposing Force Black Ops model, bare-handed, holding a random SMG or sniper p_ model, foot-only (no jump or
+swim animation), dropping its weapon on death; for testing, NPCs spawn on the player spawn class the rules do not use; guns only
+(grenades later). No product-owner pass (P13i / P13o / P13p / P13q precedent): the four `description.txt` files are architect drafts.
+
+| Task | Folder | Repo / tag | Depends on | Status |
+|---|---|---|---|---|
+| P14a map + waypoint import | `p14a-de-dust2-cz-map/` | hl only | P11n | READY (CS `decals.wad` imported; waypoint at `maps/de_dust2_cz.pwf`) |
+| P14b common waypoint navigation | `p14b-waypoint-navigation/` | fork `tf-base-72`, hl | P14a (smoke only) | READY (ports SyPB code; reads `maps/<map>.pwf`) |
+| P14c CNpcBase / CNpcHuman + Black Ops NPC, patrol, death drop | `p14c-npc-human-blackops/` | fork `tf-base-73`, hl | P14b | READY (NPCs not culled by the anti-wallhack) |
+| P14d NPC gun combat | `p14d-npc-gun-combat/` | fork `tf-base-74`, hl | P14c | READY |
+| P14e test build vs real game (lands before P14b) | `p14e-test-build-flag/` | fork `tf-base-72`, hl | none | READY (approved 2026-12-01); P14b-P14d amendments approved, tags shift: P14b `tf-base-73`, P14c `tf-base-74`, P14d `tf-base-75` |
+
+## Findings that shape the design
+
+- **SyPB code vs data:** `CCNHsK-Dev/SyPB` (GPL-3.0) holds the bot code and no waypoints; waypoints are in `CCNHsK-Dev/SyPB_Waypoint`
+  (Apache-2.0). `Waypoints/de_dust2_cz.pwf` exists (477 waypoints, `PODWAY!` v7, official) and equals the copy in the human's Downloads.
+  With jump links and crouch waypoints removed, 419 of 442 waypoints form one strongly connected component: a foot-only NPC covers the map.
+- **The SyPB format is small and documented in P14b 2.1** (80-byte header, 204-byte records, 8 links per node). TF reads it in a shared pure
+  module that ports SyPB's loader, A*, nearest-waypoint and follower logic (P14b Q1, decided 2026-12-01: porting GPL-3.0 code is
+  acceptable); NOTICE credits SyPB.
+- **HL monster movement can be reused:** making `CBaseMonster::BuildRoute` / `FRefreshRoute` virtual lets a monster take P14b paths for
+  every HL move task while keeping `WALK_MOVE` locomotion (18 u steps, no ledge drop, matches foot-only).
+- **The PrimeXT renderer already merges `weaponmodel` onto any studio entity** by bone name; every TF p_ model and the Black Ops model
+  share `Bip01 R Hand`, so the NPC holds the player's p_ model with no client change.
+- **Spawn classes:** deathmatch uses `info_player_deathmatch`, single-player `info_player_start` (`EntSelectSpawnPoint`, `gameinfo.txt`);
+  the NPC test source takes the other one.
+
+## Module map (P14, fork)
+
+| Layer | Module | Role |
+|---|---|---|
+| pure (both DLLs) | `game_shared/nav/tf_nav_types`, `tf_nav_pwf`, `tf_nav_graph`, `tf_nav_search`, `tf_nav_follow` | abilities, SyPB parser, graph and ability rules, A*, path follower (agent-agnostic) |
+| server | `server/nav/tf_nav_world`, `tf_nav_debug` | load per map, floor / water derivation, nearest reachable node, learned walkability, search budget, debug draw, cvars, commands |
+| pure (both DLLs) | `game_shared/npc/tf_npc_types`, `tf_npc_loadout`, `tf_npc_spawn_rule`, `tf_npc_weapon`, `tf_npc_aim`, `tf_npc_team` | NPC type rows (model, abilities, animation set), weapon pick from the registry, test spawn class, NPC weapon specs and combat styles |
+| server | `server/npc/npc_base` (`CNpcBase`: team, max health), `npc_human` (`CNpcHuman`), `npc_blackops` (`npc_blackops`), `tf_npc_spawner` | every NPC's team and health, the human NPC (ability, nav adapter, combat, death drop), the Black Ops type, the spawn-point source strategy |
+| server | `server/tf_bullets` | the player's bullet loop extracted so NPCs fire through the same damage path |
+| client | `tf_nav_selftest`, `tf_npc_selftest` | pure self-tests |
+
+Agents meet navigation only through `tf_nav::AbilityMask`, `tf_nav_world::FindPath` and `tf_nav::PathFollower`. A future bot
+(fake client, P14b 4.7) is a second adapter turning `Steer` into a user command; nothing in the core knows about monsters.
+
+## Extensibility
+
+- Ability rules are one table (`Graph::NodeAllowed` / `LinkAllowed`); an agent is a mask plus an adapter.
+- NPC types are rows (`tf_npc_types`), weapons join through the registry `WeaponClass` plus a `tf_npc_weapon` row, spawn points through
+  `INpcSpawnSource` (a dedicated `info_tf_npc_spawn` later), grenades through the reserved `CheckRangeAttack2` / strategy slot.
+- A second waypoint format would be a second parser filling the same `Graph`.
+
+## Cross-cutting (P14)
+
+- **Test build vs real game (P14e, added 2026-12-01):** CMake option `TF_TEST_BUILD` (default OFF) defines the existing macro
+  `TF_DEV_TESTS`; `scriptsuild-game.bat x64 test` builds the test game. Every P14 self-test, `tf_nav_*` command / cvar, `tf_npc_spawn`
+  / `_killall` / `_info` / `_debug`, `tf_npc_attack` and the debug drawing are test-build only; the navigation API, the NPCs and the
+  `TFNAV load` / `TFNPC` level-0 lines are in both builds. Evidence runs use the test build.
+
+- **Assets:** the map, its WADs, sky and props, the SyPB waypoint and the Black Ops model reach a dev install only through
+  `scripts\import-dev-assets.bat` (pinned SHA-256, all-or-nothing groups); nothing is committed (P14a Q1 offers committing the waypoint).
+  New dev-install folder: `models/npc/<code>/`; a SyPB waypoint sits next to its map (`maps/<map>.pwf`).
+- **Anti-wallhack (P13q):** NPCs are **not** culled (human, 2026-12-01: only if free; it is not: about 12.8 k extra traces/s for 4 NPCs
+  x 4 players and a shared trace budget with the players' culling). A weapon an NPC drops is culled as an item, as before.
+- **Sustained-fire accuracy:** NPC-held weapons use the weapon's own `SustainedFor` row through the same pure functions as players; no
+  NPC exception.
+- **No engine change, no `delta.lst` change, no new user message.** Logs: `TFNAV`, `TFNPC`. Self-tests: `tf_nav_selftest`,
+  `tf_npc_selftest`.
+- **FGD:** no weapon is added, so the FGD rule does not apply; `npc_blackops` enters the FGD with the later spawn-point entity task.
+
+## Gaps recorded for the human
+
+All questions were decided by the human on 2026-12-01 (each design's section 0). Changed from the proposals: P14b Q2 (waypoint next
+to the map, `maps/<map>.pwf`), P14c Q12 (no anti-wallhack culling of NPCs). Additions: CS `decals.wad`, SMG chance, max health,
+team on `CNpcBase`, min / max accuracy, reserve ammo. All four tasks are READY; order P14a -> P14b -> P14c -> P14d.
