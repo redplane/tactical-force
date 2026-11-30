@@ -1,0 +1,36 @@
+P13s — third-person muzzle flash: other players' shots show a muzzle-flash sprite (2026-11-30)
+
+BACKLOG, not designed yet. Given directly by the human (relayed by the coordinator, 2026-11-30), as the answer to P13q's
+open question Q16: "Later task is OK, you can pick muzzle sprite from Counter Strike folder that I provided before."
+No product-owner pass. The architect drafts architecture-design.md when this task is picked up.
+
+NOTE (2026-11-30, architect): the sprite source is now settled by P13t (approved). P13t imports the Counter-Strike sprites from
+C:\Games\Counter-Strike Half-Life Edition\cstrike\sprites (muzzleflash1..3.spr; muzzleflash4.spr is unused by CS) to
+sprites/weapons/muzzleflash1..3.spr and makes HUD_MuzzleFlash draw them for every flash, first and third person, with a size per
+weapon class. Third-person shooters therefore already get a sprite at terror.mdl's attachment 0 once P13t lands. P13s is left with:
+placing the third-person flash at the p_ model's muzzle (attachment 0 of the p_), tuning tf_muzzle_flash::kThirdPersonFactor, and
+checking P13q's hidden-shooter flash. The Counter Strike RED folder named below is no longer the source.
+
+Depends on: P13q (anti-wallhack: it rebuilds a hidden shooter's muzzle flash from the gunfire event; the sprite must then
+appear for hidden and visible shooters alike).
+
+Problem (found while designing P13q):
+  - terror.mdl's shoot sequences fire studio event 5001 (muzzle flash), but models/m_flash1.mdl is in neither the dev install
+    nor D:\Games\valve, so no player sees another player's muzzle-flash sprite today (only the light and smoke).
+
+Requirement:
+  - Every shot by another player shows a muzzle-flash sprite at that weapon's muzzle (p_ model attachment 0), for every
+    weapon, in single player and multiplayer, consistent with P13q's rebuilt flash for hidden shooters.
+
+Asset source (the human's Counter-Strike folder, third-party: reaches a dev install only via scripts\import-dev-assets.bat,
+never committed):
+  C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sprites\
+    muzzleflash.spr, muzzleflash1.spr .. muzzleflash4.spr
+  (valve\sprites\ in the same folder has muzzleflash1..3.spr). There is no m_flash*.mdl there; the architect decides whether
+  the sprites replace the 5001 model path or a client-side sprite effect is drawn instead.
+
+Draft acceptance criteria (to be refined by the architect):
+  1. A second client sees a muzzle-flash sprite at the shooter's p_ muzzle for each of the 10 weapons.
+  2. A hidden shooter (P13q) whose flash position is in sight shows the same sprite; nothing new about the shooter is networked.
+  3. The sprites are imported by scripts\import-dev-assets.bat (new rows) and not committed.
+  4. No Host_Error; existing self-tests still pass.

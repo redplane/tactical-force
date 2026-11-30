@@ -24,7 +24,7 @@ rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
-rem Exit codes: 0 all 154 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing.
+rem Exit codes: 0 all 157 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing.
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -124,6 +124,10 @@ call :row "%CS%\sprites\640hud5.spr" "sprites\weapons\awp\select-active_awp.spr"
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\338mag\hud_338mag.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 rem the scope reticle (P11o, human change 2026-11-29): scope_awp.spr of the third-party "High resolution scopes" pack, folder 1main\sprites (a 556x556 cross reticle with a worn look)
 call :row "%TF_SCOPE_ADDON_DIR%\scope_awp.spr" "sprites\weapons\awp\scope_awp.spr" 065577cb795fbe55eb6b04f7ef4158b90cfbcc53eb2e1be57692d0228b46bbea
+rem the muzzle flash sprites (P13t): the Counter-Strike muzzleflash1..3.spr (the CS engine loads only these three; muzzleflash4.spr is never used), shared by every weapon
+call :row "%CS%\sprites\muzzleflash1.spr" "sprites\weapons\muzzleflash1.spr" 401813604b4888956b880658e22466be9837697b19d635ed0d150e9e0ffb0371
+call :row "%CS%\sprites\muzzleflash2.spr" "sprites\weapons\muzzleflash2.spr" 8d5de8592cd691bd4d228f2922208acfe33d20870406a48863dbb1a3c1bc9693
+call :row "%CS%\sprites\muzzleflash3.spr" "sprites\weapons\muzzleflash3.spr" 1240366a4701811cd63eaaa6f4cfadf6619408a9d77995c382f5ae8ae0bd7be5
 rem the big rifle shell (belongs to the ammo type) and the ammo pick-up model pair (the HL rifle magazine from CS own valve folder, renamed together)
 call :row "%CS%\models\rshell_big.mdl" "models\ammo\338mag\shell_338mag.mdl" 280daa1089d1a2740cc7f250da7b0628bafd2710a14ae060956fd43406a99510
 call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\338mag\w_338mag.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
@@ -433,7 +437,7 @@ rem The destination keeps CS's layout (models\player\terror\terror.mdl) because 
 rem to the weapon-asset naming rule (it is not a weapon).
 call :row "%TF_PLAYER_MODEL_DIR%\terror.mdl" "models\player\terror\terror.mdl" 77429810fbee2efa2fa796871832ddfcbebf0eb7b6e9846f030309f1a8235fa0
 
-echo import-dev-assets: %COPIED% of 154 files copied to %DST%
+echo import-dev-assets: %COPIED% of 157 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

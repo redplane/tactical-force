@@ -1,0 +1,50 @@
+P13t — first-person muzzle flash: my own gun shows a muzzle flash when I fire (2026-11-30)
+
+APPROVED by the human on 2026-11-30. READY. The answers to the open questions of architecture-design.md:
+  1. Sprites: the Counter-Strike muzzle-flash sprites from C:\Games\Counter-Strike Half-Life Edition\cstrike\sprites, not the Half-Life
+     ones. Third-party: imported by 3 new rows in scripts\import-dev-assets.bat to sprites/weapons/muzzleflash1..3.spr, never committed.
+     CS maps the 5001 option to sprite (option % 10) % 3 through the engine's R_MuzzleFlash and loads only muzzleflash1..3;
+     muzzleflash4.spr is unused by CS and is not imported.
+  2. Every flash, first person and third person, in one code path.
+  3. Size: "Muzzle flash of pistol is smaller than rifle and sniper." A size per weapon class (pistols small; SMGs, the shotgun, rifles
+     and snipers larger), with a per-weapon override, tuned on screenshots.
+  4 to 6: approved at the defaults (keep the light and smoke; drop the m_flash1.mdl precache; order P13p, P13q, P13t, P13r, P13s).
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-11-30): "I don't see the muzzle
+flash. My own gun, first person." No product-owner pass (P13i / P13o / P13p / P13q / P13r precedent). The defaults in
+architecture-design.md are the architect's proposal; the open questions there go to the human.
+Feature ID: none yet (suggested F13.14).
+
+Depends on: P11c..P13d (the 10 weapons and their v_ models), P11e (the muzzle is attachment 0 of the v_ model, mirrored by P11g).
+Related: P13q (rebuilds a hidden shooter's flash through the same HUD_MuzzleFlash), P13s (backlog: third-person flash sprite).
+Proposed order: P13p (in progress) -> P13q -> P13t -> P13r; P13s after P13t (it reuses P13t's sprite flash).
+
+Problem (diagnosed on tf-base-64, the dist\x64 install the human plays):
+  - Every v_ model fires studio event 5001 (muzzle flash) at frame 0 of its shoot sequences, with Counter-Strike options
+    (USP 24, Colt 33, M3 15, MP7 11, P90 22, FAMAS 11, AUG 51, AR-10 22, AWP 51, Dragunov 22).
+  - PrimeXT's handler (HUD_StudioEvent -> HUD_MuzzleFlash, client/entity.cpp) draws the flash as a studio model,
+    models/m_flash1.mdl, which is not in Tactical Force or in the Half-Life install: engine.log says "Error: Could not load model
+    models/m_flash1.mdl from disk" (seen since the P1 spike, filed as log noise), and HUD_MuzzleFlash returns without drawing.
+    Only the short dynamic light and the gun smoke remain, which are easy to miss.
+  - The Half-Life sprites sprites/muzzleflash1..3.spr (in D:\Games\valve, read through -rodir) are never used: they belong to
+    the engine's R_MuzzleFlash path, which PrimeXT replaced. The flash sprite has never shown in Tactical Force.
+  - P13p and P13q change nothing here (P13q never culls the local player's own view model).
+
+Requirement:
+  - When I fire any of the 10 weapons in first person, a muzzle-flash sprite shows at the drawn barrel tip for the shot, like
+    Counter-Strike, together with the existing light and smoke.
+
+Acceptance criteria (draft):
+  1. Each of the 10 weapons, first person, single-player and on a listen server: every shot (each round of a FAMAS burst, each M3
+     pull) shows one flash sprite at the barrel tip of the drawn (mirrored) gun, for about one frame, drawn over the gun and not
+     hidden by it; the light and smoke still show.
+  2. The sprite follows the weapon's own 5001 option with the Counter-Strike rule (sprite = (option % 10) % 3, one of the three
+     imported CS sprites); the size follows the weapon's class (pistols smaller than SMGs, the shotgun, rifles and snipers), judged on
+     screenshots.
+  3. It stays at the barrel tip with cl_viewmodel_fov 90 and another value (for example 70), standing and crouched, moving and
+     turning; no flash while scoped with the view model hidden (AWP, Dragunov, AR-10, AUG); no flash on a dry fire.
+  4. No "Could not load model models/m_flash1.mdl" error any more (the precache goes); third-person shooters get the same sprite
+     path at their model's attachment (refined later by P13s).
+  5. No asset is committed (the CS sprites reach a dev install only through scripts\import-dev-assets.bat); no engine change; no
+     delta.lst change.
+     Clean x64 build, existing self-tests pass, a logged run with first-person screenshots per weapon, no Host_Error.
