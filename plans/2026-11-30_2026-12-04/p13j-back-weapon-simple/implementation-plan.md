@@ -27,3 +27,8 @@ Existing tests removed (confirmed by the human's simplification): `TestSlingLive
 ## Rows
 
 Starting rows from `tf_dev_backweapon_start`, moved outward until the worst penetration gap was >= -0.3 in all five poses, then judged on screenshots (behind-right and right side, standing and crouched): see `evidence/E3-rows.txt`. Screenshots are not committed (paths in the PR).
+
+## Follow-up P13j2 (tf-base-61): the guns stood off the back
+
+Human: "the space between player back and weapon real model is big, the back weapon does not lean toward players back". The P13j rows had been moved outward until no pose penetrated (nearest gaps 0.3 to 1.7 u, but the flat side was not against the back: mean gaps up to 6 u).
+Fix: `tf_dev_backweapon_fit <code> [gap]` (dev) turns each gun's thin axis parallel to the back's normal under it and moves it in to a nearest gap of 0.5 u (P90: 0.85, so its crouch sink stays within -1.0), in the standing idle reference pose. Self-tests: standing idle nearest gap 0 to 1.0 u and flat side within 10 degrees (the 10 u ceiling is gone); the mean gap over the torso-overlapping part is printed as information; the other poses keep `gapMin >= -1.0`. Result: nearest gaps 0.16 to 0.68, flat side 0.2 to 3.1 degrees, mean gaps 2.7 to 5.6 u (a straight gun on a curved back). `evidence/F1`, `F2`. Screenshots (not committed): right-side and behind-right standing per weapon, before/after for the MP7 and AWP.
