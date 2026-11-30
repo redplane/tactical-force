@@ -97,3 +97,6 @@ Checks (logs in `evidence/`; private installs `.tools\p13q`, `dist\x64` untouche
 - Item 4: `TFVIS` summaries per client per second, for example `traces=1325 cachehits=1575 budgethits=0` with 2 players and about 1000 items (budget hits 0).
 - Item 6 (lighting, `mpA2.txt`): `tf_test_dynlight 512` near client 2 adds the shadow traces (41 to 44 traces per hidden pair against 32), but no shadow point of the test spot fell in the host's sight (the map geometry), so the live `ShadowOnly` send and the screenshot pairs of the lighting were **not** exercised; the decision and the draw skip are code-only. A hidden shooter's muzzle flash is made on the client (`TFFLASH remote ent=2 type=10 ...` for each of 8 shots of client 2 fired while the host did not draw him).
 - Not done: screenshot pairs for the lighting (item 6), a measured pop-in check while stepping out from a corner, and a release-build multiplayer run (the release build compiles and is the same code without the dev commands).
+
+## Merge (2026-11-30)
+P13p was approved and merged (`tf-base-66`). The human allowed merging P13q once its tests pass: fork PR #68 retargeted to master and merged, tag `tf-base-67` (`b8d678e`); the gitlink of this PR is bumped to it.
