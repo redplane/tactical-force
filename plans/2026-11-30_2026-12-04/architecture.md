@@ -394,3 +394,15 @@ server entities, client events, prediction ← HUD ← renderer hook.
   approved by the human on 2026-11-29.
 - **References:** [RGD] adds `wpn_shared/wpn_aug.cpp`, `wpn_shared/wpn_sg550.cpp`, `weapons.h:754-771, 1982-1994`,
   `weapons.cpp:2485, 2501, 2664, 2678`; [CSC] adds `cl_dll/events/event_aug.cpp`, `event_sg550.cpp`; same pins.
+
+# P13j — simple back weapon (added 2026-11-30, given directly by the human; replaces P13i)
+
+P13i missed its measured criteria and is not merged. The human accepted stopping the measured-criteria approach.
+- **P13j (`p13j-back-weapon-simple`, tf-base-60):** the p_ model rigid on the `Bomb` bone (upper body since tf-base-59) with one
+  hand-tuned `Placement` row per weapon: right side, muzzle up behind the right shoulder, stock toward the buttocks, flat.
+- **The only hard check:** `TestBackPenetration`, `gapMin` ≥ −1.0 u against torso, head and right arm in idle, run, crouch,
+  crouch-walk and jump. The look is judged on screenshots.
+- **Removed:** the two-point sling, `SlingRow`, the solver and KNOWN-FAIL.
+- **Kept as tuning aids:** the id-scoped dev offset cvars, plus new `print` and `start` commands.
+- **Carried over from P13i:** the walk/run hysteresis and the client `ALERT` `"%s"` fix.
+- `CLAUDE.md`'s convention goes back to the simple `Placement` row (developer, in the PR).

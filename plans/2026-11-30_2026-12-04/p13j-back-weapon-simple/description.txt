@@ -1,0 +1,25 @@
+P13j — simple back weapon (CS:S style rigid rows), cleanup, and two carried-over fixes (2026-11-30)
+
+CHANGE NOTE (developer, 2026-11-30): the DRAFT paragraph is replaced. Given directly by the human (relayed by the coordinator): P13i did not meet its measured criteria and is not merged;
+the human accepted stopping the measured-criteria approach and simplifying like CS:S. Gate record: the human confirmed the simplification, which covers removing TestSlingLive, TestSlingRows,
+CheckKnownFail and the code they test (design 5.1). Added by the human, verbatim: "just prepare that in future, we can have 2 primary weapons": the structure for two back slots is in
+(rows keyed by weapon and slot, two back entities per player, AssignBackSlots); only slot 0 is used and no network field was added. Feature ID: none yet (suggested F13.10).
+
+Depends on: P13h (tf-base-59). Replaces P13i (fork PR #60 and hl PR #73 are closed unmerged; closing is the developer's step, and
+deleting the branch needs human confirmation). Game-code change in the fork (tf-base-60), then the hl PR.
+
+Requirement (substance, from the human via the coordinator):
+  - The p_ model hangs rigidly on one upper-body bone with a hand-tuned row per weapon: on the right side of the back, muzzle up behind
+    the right shoulder, stock leaning toward the buttocks, flat.
+  - No measured fit criteria. The only hard check is no visible penetration of the body, head or right arm in idle, run, crouch,
+    crouch-walk and jump. The human judges the look from screenshots.
+  - Remove the complex machinery (two-point sling, SlingRow, the solver, KNOWN-FAIL), keeping only small tuning aids.
+  - Keep the walk/run hysteresis and the client ALERT fix from P13i.
+
+Acceptance criteria (draft):
+  1. Each primary shows on the back per the description above.
+  2. The self-test reports gapMin >= -1.0 u against torso, head and right arm in the five poses for all eight.
+  3. Screenshots per weapon: from behind and from the right side, standing and crouched.
+  4. The removed code is gone; no KNOWN-FAIL left; CLAUDE.md's convention describes the simple row.
+  5. No walk/run flicker; console lines with % print correctly.
+  6. Clean x64 build; self-tests pass; no Host_Error.
