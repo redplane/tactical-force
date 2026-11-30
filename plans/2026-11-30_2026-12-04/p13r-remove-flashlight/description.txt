@@ -1,0 +1,41 @@
+P13r — remove the player flashlight (2026-11-30)
+
+APPROVED by the human on 2026-11-30 ("Do it"): every open question (Q1 to Q4 of architecture-design.md) takes its recorded
+default. Order: after P13q (fork tag likely tf-base-68).
+
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-11-30, during the P13q lighting
+revision). No product-owner pass (P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's
+proposal; the open questions there go to the human.
+Feature ID: none yet (suggested F13.13; P13q suggested F13.12).
+
+Depends on: P11b (the flashlight was freed from the HEV suit), P12a (HUD colour). Order set by the human (2026-11-30): P13p (in
+progress, tf-base-66) -> P13q (anti-wallhack, tf-base-67) -> P13r (tf-base-68; tf-base-69 if P13t, the first-person muzzle flash,
+is approved to go first), then the hl PR (gitlink, content and doc changes,
+evidence). P13q does not depend on P13r. Approval of this draft is pending with the human.
+
+Requirement (the human's words, via the coordinator):
+  "remove flashlight feature, it is useless (keep the flashlight in engine), I just don't want player to be able to use flashlight,
+  remove mp_flashlight too."
+  A player can never turn on a flashlight, in single-player or multiplayer. The game code's flashlight goes: the impulse 100 toggle,
+  the mp_flashlight cvar and its checks, the flashlight HUD and battery, EF_DIMLIGHT on the player, the flashlight sounds and the
+  client code that draws a player's flashlight. The engine stays untouched, including its own flashlight support. Map lights and
+  other dynamic lights stay.
+
+User story:
+  - As a player, there is no flashlight: the F key (or impulse 100) does nothing, there is no flashlight icon or battery on the HUD,
+    and the Controls and Create Server menus no longer offer a flashlight.
+
+Acceptance criteria (draft):
+  1. impulse 100 (the default F key, an old config's bind, or typed in the console) does nothing in single-player and multiplayer:
+     no light, no sound, no HUD change, no error, no console spam.
+  2. No game code sets EF_DIMLIGHT on a player; the server also never sends EF_DIMLIGHT in a player's entity state, so neither the
+     PrimeXT renderer nor the engine's own flashlight code ever draws a player flashlight.
+  3. The mp_flashlight cvar no longer exists (typing it gives the engine's "unknown command"), and the Create Server menu has no
+     Flashlight option. FAllowFlashlight is gone from the game rules.
+  4. The flashlight HUD element, the Flashlight and FlashBat user messages, the battery logic and the flashlight sound precache are
+     removed. The Controls menu no longer lists "Flashlight", and F is unbound in the default key layout.
+  5. A single-player save made before P13r with the flashlight on loads with the flashlight off; a save without it loads unchanged.
+  6. Map lights, env_dynlight, projected lights, muzzle lights and every other light are unchanged.
+  7. No engine change, no delta.lst change. Clean x64 build; existing self-tests pass; logged single-player and listen-server runs
+     (second client) showing F / impulse 100 does nothing and no Host_Error; README.md and TACTICAL_FORCE.md updated.
