@@ -1,0 +1,43 @@
+PASS P13m draw: everything valid -> None
+PASS P13m draw: weapon id 0, -1 and 32 -> NoWeapon (even with a valid index)
+PASS P13m draw: model index 0, -1 and 4096 -> NoModelIndex
+PASS P13m draw: model index 4095 (the boundary) -> None
+PASS P13m draw: model index 1 -> None
+PASS P13m draw: no placement -> NoPlacement
+PASS P13m draw: model not loaded -> ModelNotLoaded
+PASS P13m draw: loaded but not a studio model -> NotStudio
+PASS P13m draw order: id 0 with index 0 -> NoWeapon (first)
+PASS P13m draw order: index 0 before placement and model
+PASS P13m draw order: placement before the model checks
+PASS P13m draw order: not loaded before not studio
+PASS P13m draw: DrawSkipName is non-empty for every value and empty out of range
+PASS P13m once: First is true once, then false
+PASS P13m once: different keys are independent
+PASS P13m once: out-of-range keys are false every time
+PASS P13m once: Reset makes First true again
+PASS P13m cache: the first Resolve calls the resolver once and returns its value
+PASS P13m cache: a repeat does not call the resolver again
+PASS P13m cache: a miss returns 0 and is newly missing the first time
+PASS P13m cache: a miss is cached (no second resolve, not newly missing)
+PASS P13m cache: a different path for the same id resolves again (the swap case)
+PASS P13m cache: Reset resolves again
+PASS P13m cache: id 0 / 32, null, empty, 64+ character path or no resolver -> 0 without calling the resolver
+PASS P13m cache: a 63 character path is accepted
+PASS P13m cache: a resolver result above 4095 is stored as 0
+PASS P13m cache: a negative resolver result is stored as 0
+PASS P13m cache: 4095 is a valid result
+PASS P13m source: one context per registry weapon (a new weapon must be added here)
+PASS P13m source: every registry row's playerModel is models/weapons/<code>/p_<code>.mdl
+PASS P13m source: every weapon context's PlayerWeaponModel() equals its registry row's playerModel
+PASS P13m source: the base context has no p_ model (nullptr)
+PASS P13m delta: delta.lst has an entity_state_player_t block
+PASS P13m delta: weaponanim is a DT_INTEGER of at least 12 bits in entity_state_player_t
+PASS P13m delta: playerclass is still 5 bits
+tf_weapons_selftest: 601 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 126 passed, 0 failed, 0 skipped

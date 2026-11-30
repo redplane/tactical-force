@@ -406,3 +406,54 @@ P13i missed its measured criteria and is not merged. The human accepted stopping
 - **Kept as tuning aids:** the id-scoped dev offset cvars, plus new `print` and `start` commands.
 - **Carried over from P13i:** the walk/run hysteresis and the client `ALERT` `"%s"` fix.
 - `CLAUDE.md`'s convention goes back to the simple `Placement` row (developer, in the PR).
+
+# P13l — per-weapon data files (added 2026-11-30, given directly by the human)
+
+Human: "Move to data file instead of hard-coding. Consider creating a folder named data/weapons. Each weapon should be a json file, it must
+be loaded when game start. The file must be the same name as weapon class". P13j/P13k are skipped (the `p13j-weapon-shot-push` folder
+awaits renumbering).
+- **Files:** `content/tactical-force/data/weapons/<weapon class>.json` (committed in hl; copied to dist by the existing build step).
+- **Schema v1:** `{ version, class, backWeapon: { slots: [ { slot, origin[3], angles[3] } ] } }`. Unknown keys are ignored; newer
+  versions are read with a warning.
+- **Only the back-weapon placement moves.** The values are identical to tf-base-61.
+- **Loading:** the client loads the files at `HUD_Init` with RapidJSON (already in PrimeXT's vcpkg set; added to the client feature),
+  through the engine filesystem (`fs::`). The server is untouched.
+- **Missing or invalid file:** a warning, and that weapon is not drawn on the back.
+- **Commands:** `tf_weapondata_reload` in all builds; the dev fit and print commands can `save` a weapon's file.
+- New self-tests; no existing test changes. Lands as tf-base-62.
+
+# P13m — the back weapon uses the server's precached model (added 2026-11-30, given directly by the human)
+
+Human: "I want client to precache the exact model on the server." The product-owner step was skipped. P13k is skipped, and the
+`p13j-weapon-shot-push` folder awaits renumbering. Lands as tf-base-63.
+- **Finding:** the client built the back-weapon path itself (`models/weapons/<code>/p_<code>.mdl`) and looked it up with
+  `CL_LoadModel`. In stock FWGS that call is a name search of the server's precache list (`cl.models[]`) and never loads a model, so
+  the risk was a client-built name that could drift from the server's string. The in-hand p_ model already travels as a server
+  model index (`weaponmodel`).
+- **Interpretation:** the client draws exactly the model the server precached, chosen by the server's model index.
+- **Network:** `playerclass` (5 bits) still carries the weapon id, which selects the placement row. The new
+  `entity_state_t::weaponanim` (12 bits = FWGS `MAX_MODEL_BITS`) in `entity_state_player_t` carries the back model's index. 0 = none.
+- **One source:** a `<W>_P_MODEL` constant in each weapon header, used by Precache, Deploy, the new
+  `CBaseWeaponContext::PlayerWeaponModel()` and the registry's `playerModel` field. The server reads it from the weapon instance and
+  resolves it once per map with a pure `tf_back_weapon::ModelIndexCache`. That avoids the per-call `pfnModelIndex` error spam and
+  the linear scan.
+- **Client:** `IEngineStudio.GetModelByIndex( index )` and the pure `DecideDraw` rule. A missing or unloaded model, or one that is
+  not a studio model, is warned once per map and not drawn. The JSON data files stay placement-only, with no model path.
+- New self-tests; no existing test changes.
+
+# P13n — every networked model index carries the full FWGS range (added 2026-11-30, given directly by the human)
+
+Human, about the risk at the end of P13m: "I need it to be fixed." The product-owner step was skipped. Stacked on P13m: fork branch
+`tf/p13n-model-index-12-bit` from `tf-base-63`, lands as `tf-base-64`. Design: `p13n-model-index-12-bit/architecture-design.md`.
+- **Finding:** three `delta.lst` model-index fields are 10 bits: `weaponmodel` (in-hand p_ model; `entity_state_t` and
+  `entity_state_player_t`) and `clientdata_t::viewmodel` (first-person v_ model). FWGS allows 4096 models (`MAX_MODEL_BITS` 12). The engine
+  **clamps** an oversize value (`Delta_ClampIntegerField`), so an index above 1023 is sent as 1023: the wrong model is drawn, a change
+  between two high indices is never sent, and a non-studio model at 1023 makes the client renderer read a NULL studio header (likely crash).
+  `modelindex` (18 bits), P13m's `weaponanim` (12) and all game-code storage and messages (`int`, `short`, `WRITE_SHORT`) are already wide enough.
+- **Fix:** the three fields go to 12 bits. The server sends its tables to every client (`svc_deltatable`), so both ends always agree; no
+  protocol change. Cost: +2 bits per weapon change per receiver, 0 in steady state (deltas are sent only on change).
+- **Hardening:** the renderer treats a weapon model that is not a loaded studio model as none (`TF_IsStudioModel`).
+- **Module:** pure `tf_net_models` in `game_shared/weapons` (a `delta.lst` field reader, the list of model-index fields, `kModelIndexBits`).
+- **Tests:** a pure reader test, a test on the real `delta.lst` (every model-index field in every struct is unsigned, at least 12 bits, and
+  listed), pad and guard helper tests. Smoke: the dev cvar `tf_dev_model_pad` plus `scripts\dev-model-pad.bat` push the weapon models
+  above index 3072; the server and client `TFNET` lines must match. No existing test changes.
