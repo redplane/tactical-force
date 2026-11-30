@@ -1,10 +1,10 @@
-# P13h evidence (fork `tf/p13h-back-fit-crouch-jitter`, from tf-base-58; NOT merged, NOT tagged)
+# P13h evidence (fork `tf/p13h-back-fit-crouch-jitter`, from tf-base-58; merged as tf-base-59 with the back-fit criteria unmet (human decision 2026-11-30); back fit continues in P13i)
 
 Dev build (`TF_DEV_TESTS`) for self-tests and runs, map `tf_lighttest`; the tf-base-56 baseline is a worktree build of tf-base-56 plus the `tf_anim_debug` log only (no fix). Screenshots were looked at, not committed.
 
 | File | What |
 |---|---|
-| E1-self-tests.txt | Self-test summaries and every P13h check, failures verbatim. Accuracy 300, scope 127, crosshair 197, minimap 48, hud 147, trigger 380: 0 failed. Weapons 538 passed, **1 failed** (`TestSlingRows`: the FAMAS, AUG and AR-10 rows do not step the blade anchor off the arm: the solver found no such shift). Player_anim 120 passed, **17 failed** (all in `TestSlingLive`, the section 3.4 criteria). |
+| E1-self-tests.txt | Self-test summaries and every P13h check, failures verbatim. Accuracy 300, scope 127, crosshair 197, minimap 48, hud 147, trigger 380: 0 failed. Weapons 538 passed, 1 known-fail (P13i) (`TestSlingRows`: the FAMAS, AUG and AR-10 rows do not step the blade anchor off the arm: the solver found no such shift). Player_anim 120 passed, 17 known-fail (P13i) (all in `TestSlingLive`, the section 3.4 criteria). |
 | E2-crouch-stand.txt | Crouch -> stand regression. **Reproduces at tf-base-56** (stair +-17, foot up to 64 off, 170 of 400 frames beyond +-3 after a hull change). P13h: stair 0, foot within 0.23 of the floor height, 0 frames beyond +-3, for the local player in single-player and for a remote player on a listen server (cl_lw 1 and 0). |
 | E3-shot-leg-jitter.txt | Shots, single-player and listen server. tf-base-56: leg spikes up to 84 u per gait frame, 52 spike frames in the matrix, up to 14 per weapon on a remote player, remote origin snaps up to 20.8 u. P13h: <= 6.1 u per gait frame in every shot window (the same as no shots), 5 spike frames in the matrix, remote leg spikes 1 to 2 per run. |
 | E4-listen-reload.txt | Listen-server reload re-check after the delta fix: the observer's `framerate` equals the server rate within 1/256 and the pose lasts the reload time (by frame coverage within +0.05 s) for USP, MP7, AWP and M3, standing, crouch-then-stand and stand-then-crouch, cl_lw 1 and 0; the stance swap keeps the frame. |

@@ -1,7 +1,7 @@
 # P13h - implementation plan (developer, 2026-11-30)
 
 Authorised by the human ("Do it", relayed by the coordinator); no plan-approval stop. `description.txt`: the DRAFT paragraph was replaced by a change note.
-Fork branch `tf/p13h-back-fit-crouch-jitter` from `tf-base-58`, PR into `master`, tag `tf-base-59` (NOT done: the PR is left open, see the report); hl branch `features/p13h-back-fit-crouch-jitter`.
+Fork branch `tf/p13h-back-fit-crouch-jitter` from `tf-base-58`, PR into `master`, tag `tf-base-59`; hl branch `features/p13h-back-fit-crouch-jitter`.
 
 ## Changes (fork `game/primext`)
 
@@ -26,8 +26,12 @@ No `delta.lst`, no engine, no FGD change (no new weapon). No database, no enviro
 - **EF_NOINTERP never reached the clients from `PostThink`** (the P13g reload-start flag and every shot flag too): `SV_PrepWorldFrame` clears it before the frame is sent, and usercmds (so `PostThink`) run before it. The hull-change snap is therefore set in `StartFrame`.
 - **A remote player's origin is interpolated by the engine over the lerp window** so the 18-unit step arrives over several frames even with the snap; the stair smoothing is held off 0.3 s after a hull change.
 - **`CBaseBoneSetup::GetAnimSourceData` reads `RI->currentmodel` and the renderer's `m_pStudioHeader`**, and a player is drawn with `IEngineStudio.SetupPlayerModel( index )`, a different `model_t` from `parent->model` (whose animation data read as garbage). Posing outside the draw path must set both.
-- **Measured against the architect's criteria, the two-point sling does NOT meet section 3.4** (details in `evidence/`). It is a large improvement when crouched (P13g: median 5 to 7, P90 9 to 14), but the reference-pose gaps (median 1.3 to 3.1, P90 2.9 to 5.7, blade-contact gap down to -0.95), the crouched `gapMin` (down to -2.7), and the right-arm clip (up to 1.9) stay outside the limits. Not merged; reported.
+- **Measured against the architect's criteria, the two-point sling does NOT meet section 3.4** (details in `evidence/`). It is a large improvement when crouched (P13g: median 5 to 7, P90 9 to 14), but the reference-pose gaps (median 1.3 to 3.1, P90 2.9 to 5.7, blade-contact gap down to -0.95), the crouched `gapMin` (down to -2.7), and the right-arm clip (up to 1.9) stay outside the limits. Reported; the human then approved merging with the criteria unmet (2026-11-30), the back fit moves to P13i.
 
 ## Tests
 
 Existing tests: none changed. New: see the table above (self-test commands `tf_player_anim_selftest`, `tf_weapons_selftest`). Regression runs: `tf_anim_debug 2` logs, tf-base-56 (worktree build with the log only) vs P13h, single-player third person and a listen server with a second client, `cl_lw 0` and `cl_lw 1`.
+
+## Known failures (human decision: merge now, fix the back fit in P13i)
+
+The 17 `TestSlingLive` checks and the `TestSlingRows` FAMAS/AUG/AR-10 `bladeShift < 0` check are reported as `KNOWN-FAIL P13i <name>` through `CheckKnownFail` (in both self-test files), keep the measured values in the output (`TFBACK fit`), and are counted as `known-fail`, not `failed`. P13i removes `CheckKnownFail`. Open for P13i: the unmet section 3.4 criteria, the `PickGait` 135 u/s walk/run flip, the garbled P13g `TFBACK tri` ALERT line (`%%` followed by letters).
