@@ -1,0 +1,42 @@
+PASS P13n reader: weaponmodel is Ok, 12 bits, unsigned, multiplier 1.0
+PASS P13n reader: the same field name in two structs returns each struct's own width
+PASS P13n reader: struct names match as whole tokens (custom_entity_state_t is not entity_state_t)
+PASS P13n reader: a missing struct is NoStruct
+PASS P13n reader: a missing field is NoField
+PASS P13n reader: null text or zero length is NoStruct
+PASS P13n reader: null names are NoStruct
+PASS P13n reader: DT_FLOAT, DT_SHORT, DT_TIMEWINDOW_8 and DT_BYTE are NotInteger
+PASS P13n reader: DT_SIGNED | DT_INTEGER in either order is Ok and signed
+PASS P13n reader: 0, 33 and a non-number are BadBits
+PASS P13n reader: 1 and 32 bits are Ok
+PASS P13n reader: a field defined twice in one struct is Duplicate
+PASS P13n reader: a commented line and a trailing comment are ignored
+PASS P13n reader: CRLF, tabs, a missing trailing comma and DEFINE_DELTA_POST parse
+PASS P13n reader: no spaces and a fractional multiplier parse
+PASS P13n reader: truncated text (no closing brace, cut mid-field) is safe; the cut field is NoField
+PASS P13n reader: len cuts the text (no read past len)
+PASS P13n reader: a malformed definition (too few parts, no parenthesis, empty name, other keyword) is skipped
+PASS P13n reader: ForEachField visits every field in file order and returns the count
+PASS P13n reader: a null visitor only counts; null text counts 0
+PASS P13n reader: modelindex, weaponmodel, viewmodel and the player's weaponanim are model-index fields
+PASS P13n reader: clientdata_t weaponanim, sequence and null arguments are not model-index fields
+PASS P13n reader: MaxUnsigned of 10, 12, 32, 1, 0 and 33
+PASS P13n reader: FieldStatusName is non-empty for every value and empty out of range
+PASS P13n delta: every model-index field is an unsigned DT_INTEGER of at least 12 bits at its pinned width (weaponmodel, viewmodel, weaponanim 12; modelindex 18)
+PASS P13n delta: weaponmodel (both structs) and viewmodel are 12 bits
+PASS P13n delta: every model-index field in delta.lst is listed in kModelIndexFields (so its width is checked)
+PASS P13n pad: ClampPad -5 = 0, 0 = 0, 3100 = 3100, 99999 = 3300, 12.7 = 12
+PASS P13n pad: ClampPad of NaN is 0
+PASS P13n pad: PadModelName 0 and 3299
+PASS P13n pad: PadModelName refuses -1, 3300, a short buffer, null and size 0, and leaves the buffer empty
+PASS P13n guard: a null model is not a studio model
+PASS P13n guard: a sprite, a brush, an alias and a bad model are not studio models
+PASS P13n guard: a studio model is
+tf_weapons_selftest: 635 passed, 0 failed
+tf_accuracy_selftest: 300 passed, 0 failed
+tf_scope_selftest: 127 passed, 0 failed
+tf_crosshair_selftest: 197 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_trigger_selftest: 380 passed, 0 failed
+tf_player_anim_selftest: 126 passed, 0 failed, 0 skipped

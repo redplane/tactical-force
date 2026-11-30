@@ -1,0 +1,41 @@
+P13n - every networked model index carries the full FWGS range (0..4095) (2026-11-30)
+
+DRAFT written by the architect: given directly by the human (relayed by the coordinator). The human skipped the product-owner step
+and wants the final result. The product-owner may reword it; the requirement line below is verbatim.
+Numbering: P13k is skipped, and the untracked p13j-weapon-shot-push folder awaits the human's renumbering decision.
+
+Depends on: P13m (tf-base-63, fork branch tf/p13m-back-weapon-server-model, in progress). Stacked on it: fork branch
+tf/p13n-model-index-12-bit from tf-base-63, lands as tf-base-64. delta.lst is in the fork (game_dir); docs, the dev padding script
+and the gitlink bump are in the hl PR.
+
+Requirement (human's words, verbatim, about the risk reported at the end of P13m: the in-hand `weaponmodel` delta field is only
+10 bits, so an in-hand p_ model is drawn correctly only while its precache index is 1023 or lower, although FWGS allows 4096 models):
+  "I need it to be fixed."
+
+What the architect found (details in architecture-design.md section 2):
+  - Two networked model indices are 10 bits in game_dir/delta.lst: `weaponmodel` (the in-hand p_ model, in entity_state_t and
+    entity_state_player_t) and `viewmodel` (the first-person v_ model, in clientdata_t).
+  - The engine does not cut the high bits: it CLAMPS. Any index above 1023 is sent as 1023, so the player sees whatever model sits
+    at index 1023 (a wrong weapon, a sprite or a map brush model). If that model is not a studio model, the client renderer reads a
+    NULL studio header: a likely client crash.
+  - All the other model-index fields (modelindex 18 bits, P13m's weaponanim 12 bits) and the game code (int / short storage, short
+    user-message fields) already carry 0..4095.
+
+User story:
+  - As a player on any map, however many models the map and the mod precache (up to the engine's 4096), the weapon in my hands
+    (first person) and in every player's hands (third person, other players) is the right model, and the game never draws a wrong
+    model or crashes because a model index was too large.
+
+Acceptance criteria (draft):
+  1. In game_dir/delta.lst, `weaponmodel` (entity_state_t, entity_state_player_t) and `viewmodel` (clientdata_t) are unsigned
+     DT_INTEGER fields of 12 bits (FWGS MAX_MODEL_BITS). Every other model-index field stays at 12 bits or more.
+  2. A self-test reads the delta.lst the engine loads and fails if any model-index field, in any struct, is narrower than 12 bits,
+     is signed, or is missing. A second, pure self-test covers every branch of the delta.lst reader.
+  3. The client renderer never dereferences a NULL studio header for a weapon model: a weapon model index that names a non-studio
+     or unloaded model is treated as "no weapon model" (hardening; no visual change for valid models).
+  4. A logged smoke run with the model list padded so the weapon models sit above index 3072 (dev cvar plus a dev staging script):
+     single-player and a listen server with a second client; the server and client log lines show the same in-hand p_, v_ and
+     back-weapon indices (all above 3072) and paths; screenshots show the right weapon models; no Host_Error, no crash.
+  5. No change for normal play: the same smoke with no padding looks exactly as in tf-base-63. Existing self-tests are unchanged and
+     still pass.
+  6. TACTICAL_FORCE.md documents the model-index widths and the padding smoke. Clean x64 build.
