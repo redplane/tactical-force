@@ -168,3 +168,8 @@ Data file `weapon_xm1014.json` (backWeapon slot 0 and ground), hand-tuned on scr
   The auto-fit rows (`tf_dev_backweapon_fit`) were compared too but left the butt hanging out lower, so they were not used.
 - `tf_weapons_selftest` 774/0 and `tf_player_anim_selftest` 126/0 (TestWeaponDataFiles, TestBackWeapon, TestBackPenetration inside; TestBackPenetration does not cover the XM1014, not edited).
 - Screenshots: `evidence/back-fit-2/xm1014_back2_{right,behind_right}_{standing,crouched}.jpg`.
+
+## 11. Back row: the PR #99 row restored (2026-12-01)
+
+The human compared both sets and chose the PR #99 row ("Set A was correct") over the PR #100 row. `weapon_xm1014.json` backWeapon slot 0 is back to `[-16.0, -42.3, -52.7] / [35.0, 32.2, -60.4]`
+(byte-identical row to PR #99; the ground row is untouched, no further tuning, no new screenshots: `evidence/back-fit/` shows this row). The `back-fit-2` crops are kept as a record of the rejected row.
