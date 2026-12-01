@@ -758,3 +758,256 @@ None beyond the decided stack: client and server game code only; Windows x64; SP
 - [x] Q8 answered by the human on 2026-12-02 ("I choose a", relayed by the coordinator).
 - [x] Task description (`p14p-no-weapon-selection-hud/description.txt`) approved by the human on 2026-12-02 ("approve", relayed
   by the coordinator).
+
+## P14q addition — player-model NPC base (CBaseNpcPlayer) and the zombie NPC (CBaseNpcPlayerZombie) (2026-12-02)
+
+Status: **APPROVED by the human on 2026-12-02** ("About the rest, I approve. Focus on coding, when everything finalize,
+I will verify."). Open questions: **19 of 19 resolved** (Q18 and Q19 answered one by one, Q1 to Q17 at the proposed
+defaults; the class tree and the player visuals are decided below). The human waived the intermediate approval gates
+(feature list, task descriptions) for this feature. Features: F14.17 and F14.18 in `features.md`. Tasks, in build
+order: `p14q-npc-shared-base/` (P14q), then `p14r-npc-player-zombie/` (P14r).
+
+Requested by the human on 2026-12-02 (verbatim, relayed by the coordinator):
+
+> "Create a class named CBaseNpcPlayer which inherits CBaseNpc (if possible), create a CBaseNpcPlayerZombie which will
+> use player model (zombie model could be found here: C:\Users\Techbank Software\Downloads\ZP-Special-Final-main\ZP-Special-Final-main\models\player).
+> This type of npc will have movement like player (or Bot), but it is not counted as a BOT. For CBaseNpcPlayerZombie, it
+> will be like a player with a knife, does melee attack, there will be a primary damage and secondary damage. I want to
+> use the waypoint navigation of SyPB and zombie will use that to navigate to player. Same as the previous npc, this
+> type of npc will have team too (by default -1). There must be a mission for this type of npc: Idle (look around and
+> if it sees player, it runs and attack), Hunt (go through map and hunt players), Patrol (go around where it spawn and
+> attack players in range). Zombie cannot use weapon, it just attacks by its bare hands."
+
+### Goal
+
+Add a second family of NPCs that look and move like players: a common base for NPCs that use a Counter-Strike-style
+player model and player-like movement, and on top of it a zombie that fights with its bare hands. The zombie finds
+players with the SyPB waypoint navigation already in the game (P14b), runs at them and hits them with a quick primary
+blow or a stronger secondary blow, and follows one of three missions: wait and look around (Idle), roam the map hunting
+players (Hunt), or patrol near its spawn point (Patrol). It has a team like the Black Ops NPC (default -1), never
+uses or drops a weapon, and is an NPC, not a bot or a player. The outcome is a melee enemy that pressures players
+differently from the gun-carrying Black Ops and that later player-model NPC types can reuse.
+
+### Already decided (human, 2026-12-02, relayed by the coordinator)
+
+- **Class tree.** `CBaseNpcPlayer` inherits from the NPC base class, which the human calls "CbaseNpc" and which is
+  `CNpcBase` in the code (`game/primext/server/npc/npc_base.h`). It does **not** inherit from `CNpcHuman`.
+  `CBaseNpcPlayerZombie` derives from `CBaseNpcPlayer`. The names `CBaseNpcPlayer` and `CBaseNpcPlayerZombie` are the
+  human's and are kept. The architect carries this tree into the design unchanged.
+- **A player-model NPC is drawn and dressed like a player** (human, 2026-12-02, verbatim: "CbaseNpcPlayer is using
+  player model, so it is like a bot, but it is not counted as a bot, so the setting for players like p_ model, back
+  weapon is still apply to it."). Every player-visual rule applies to `CBaseNpcPlayer` exactly as to a player:
+  - the weapon in its hand is drawn with that weapon's p_ model (the weapon header's `<W>_P_MODEL`, the server's model
+    index, P13m / P13p), as for a player;
+  - it carries at most one weapon, held in hand. Back-weapon drawing is **not** supported for it in this task (human,
+    2026-12-02, verbatim: "For now, no need to support back weapon for this type of npc because it will only hold 1
+    weapon."); a back weapon on `CBaseNpcPlayer` is a possible later task;
+  - the CS player-model animation sets per weapon class, including the scoped set while zoomed (P12z), and the
+    third-person muzzle flash at the p_ model's muzzle (P13s / P13t) apply to it when it holds a weapon.
+  Where these rules are wired to players only today, the architect extends them to `CBaseNpcPlayer`; the player
+  behaviour does not change.
+  Consequence for the zombie: it holds no weapon (bare hands), so it draws no p_ model, but `CBaseNpcPlayer` supports
+  a weapon in hand drawn with its p_ model for future player-model NPC types, and a self-test or a test-build check
+  shows a `CBaseNpcPlayer` with a weapon drawn in hand.
+  Consistent with Q15 below (not a bot). Two player-visual points are still open: Q18 (anti-wallhack culling) and Q19
+  (which model).
+
+### What exists today (checked in the code, 2026-12-02)
+
+- The common NPC base `CNpcBase` (derives `CBaseMonster`) holds the team (-1 = no team), max health (default 100), the
+  mission bit mask, the corpse handling and the P14o "body rests on the floor" settle (`SettleCorpse`,
+  `BodyRestClearance`). So a class derived from `CNpcBase` inherits the floor rule. `CNpcHuman` derives from it and adds
+  the gun-carrying behaviour (weapon, accuracy, ammunition, reloads, obstacle shooting), the tf_nav ability mask and the
+  waypoint path following; `CNpcBlackOps` (`npc_blackops`) is the only NPC type.
+- Missions today (P14f, shared by every NPC): Hunt (find and kill an enemy), Patrol (walk the whole map along the
+  waypoints), Defend (stay within a radius, default 512 units, of the spawn point). There is no Idle mission; with no bit
+  set an NPC guards its spot.
+- Team rules today (P14d): every living player is an enemy of every NPC; two NPCs are allies only when they share a
+  team of 0 or more. So two NPCs of team -1 fight each other.
+- Half-Life's own `monster_zombie` (class `CZombie`) is still in the code, though not in the minimal dev install.
+- The zombie download holds one model, `models/player/zombie/zombie.mdl`: a Counter-Strike player model (24 bones,
+  111 sequences: idle, walk, run, crouch, jump, swim, the per-weapon aim/shoot pairs including `ref_aim_knife`,
+  `ref_shoot_knife`, `crouch_aim_knife`, `crouch_shoot_knife`, flinches, and the CS death sequences). There is one
+  knife attack sequence, not two, and no ladder sequence. The download also has zombie pain, death, idle ("brains",
+  "madness") and fall sounds under `sound/zombie_plague/`, a zombie view model (unused here) and no attack sounds. It is
+  third-party and is never committed.
+
+### Scope & assumptions
+
+In scope:
+- The player-model NPC base `CBaseNpcPlayer`, shared by every future player-model NPC: CS player model animation (legs
+  and upper body), player-like movement (Q3), waypoint navigation, team, mission, death and the body-on-the-floor rule.
+- The zombie NPC `CBaseNpcPlayerZombie`: bare-handed melee with a primary and a secondary attack, no weapon ever held,
+  used or dropped, the three missions Idle, Hunt and Patrol, navigation by the P14b waypoints, team default -1.
+- A way to place zombies on a map and to spawn them for tests (Q14), single-player and multiplayer.
+- Self-tests and evidence in the test build, a real-build smoke run (project rule).
+
+Out of scope (assumptions; correct me if wrong):
+- Zombie Plague game modes: infection (a killed player turning into a zombie), rounds, special zombie classes,
+  nemesis, knock-back, night vision, zombie view model for players. The zombie is an NPC only; players never become
+  zombies.
+- A player choosing the zombie model for himself.
+- A back weapon on `CBaseNpcPlayer` (it carries at most one weapon, held in hand; human, 2026-12-02). Possible later
+  task.
+- Bots (fake clients). Nothing in this task creates a client slot.
+- Changing how the Black Ops NPC behaves, except where a shared rule is extended (Idle mission, Q11; zombie team rule,
+  Q10).
+- Any engine change (stock Xash3D FWGS) and committing any third-party file.
+
+### Constraints that affect the stack
+
+- The model is a Counter-Strike player model. Players' legs and upper body are animated separately (a gait sequence
+  plus an upper-body sequence, with aim blending); NPCs today play one whole-body sequence. Making the zombie look like
+  a moving player may need the client to draw this NPC the way it draws players. The architect decides how; the product
+  requirement is only how it must look (Q4).
+- Several things the zombie needs live in `CNpcHuman` today, not in `CNpcBase` (the ability mask, the waypoint path
+  following, the mission behaviour). Since `CBaseNpcPlayer` must not derive from `CNpcHuman`, the architect has to make
+  them reachable from `CBaseNpcPlayer` (for example by moving shared, non-gun parts down into `CNpcBase`) without
+  changing the Black Ops behaviour (Q2).
+- The model and sounds are a third-party download (personal use, dev install only, never committed), brought in by
+  `scripts\import-dev-assets.bat`.
+- Every human NPC's corpse must rest on the floor (CLAUDE.md, decided 2026-12-01).
+- Windows x64; single-player and multiplayer (listen server with a second client).
+
+### Open questions
+
+Each question has a proposed default marked **(rec.)**. "Accept all" takes every (rec.).
+
+Base class and model:
+- [x] **Q1 — Body on the floor.** Does the zombie count as a human NPC for the rule "the body rests on the floor"
+  **(rec.: yes)**? The settle already lives in `CNpcBase`, so `CBaseNpcPlayer` inherits it and neither it nor the
+  zombie overrides it; the zombie task shows side screenshots of zombie bodies killed on flat ground, stairs, a ledge
+  edge and a ramp, standing and crouched.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** yes. The zombie counts as a human NPC for the floor rule; it inherits the settle from `CNpcBase` and neither `CBaseNpcPlayer` nor the zombie overrides it; side screenshots on flat ground, stairs, a ledge edge and a ramp, standing and crouched.
+- [x] **Q2 — Human-NPC rules that live in `CNpcHuman`.** Rules and abilities that every human-like NPC should share but
+  that sit in `CNpcHuman` today (the ability mask, waypoint path following and its grounding while moving, the mission
+  behaviour, hearing combat sounds) reach `CBaseNpcPlayer` by being moved down into `CNpcBase` (or a shared helper),
+  so the Black Ops and the zombie use one copy and the Black Ops behaves exactly as before **(rec.)**. Alternative:
+  `CBaseNpcPlayer` gets its own copy. Gun-only parts (weapon, accuracy, ammunition, reloads, shooting obstacles) stay in
+  `CNpcHuman`.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** the shared, non-gun parts of `CNpcHuman` (ability mask, waypoint path following and its grounding while moving, mission behaviour, hearing combat sounds) move down into `CNpcBase` or a shared helper; one copy serves the Black Ops and the zombie, and the Black Ops behaves exactly as before. Weapon, accuracy, ammunition, reloads and shooting obstacles stay in `CNpcHuman`.
+- [x] **Q3 — "Movement like a player".** *Partly informed by the player-visuals decision ("it is like a bot"): it must
+  look like a player moving; how it physically moves is still open.* (a) NPC movement along the waypoints at player
+  speeds, with the player's moves the model can show: walk, run, crouch-walk, jump (jump links and gaps), drop down
+  from ledges; swimming and ladders only if Q5 says so; on screen it is animated like a player (Q4), so a watcher sees
+  player-like motion **(rec.)**; (b) the real player physics (acceleration, friction, air control, step-up, bunny-hop)
+  run on the NPC, as a bot would move. (b) matches "like a bot" most literally but is much bigger and riskier; (a) is
+  recommended because the visible result is the same at normal play distances.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** (a) NPC movement along the waypoints at player speeds (walk, run, crouch-walk, jump, drop; swim per Q5), animated like a player (Q4). Not the real player physics.
+- [x] **Q4 — Animation look.** *Partly informed by the player-visuals decision: the p_ model in hand and the per-weapon
+  animation sets follow the player rules, with no back weapon (decided above); the zombie draws no p_ model. Still open: how the bare-handed
+  zombie is posed.* A `CBaseNpcPlayer` is animated the way a player model is: legs (gait) play idle / walk / run /
+  crouch / jump to match its movement, the upper body plays the pose of what it holds with aim blending up and down
+  at its target, and an attack or reload plays on the upper body without stopping the legs; the same player animation
+  rules (P12z sets) are used, not a separate NPC copy **(rec.)**. The bare-handed zombie uses the model's knife set:
+  `ref_aim_knife` / `crouch_aim_knife` as its pose and the only knife attack sequence (`ref_shoot_knife`,
+  `crouch_shoot_knife` when crouched) for both attacks **(rec.)**.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** as proposed: animated the way a player model is (gait legs, upper-body pose with aim blending, attacks and reloads on the upper body without stopping the legs), using the same player animation rules (P12z sets), not a separate NPC copy; the zombie uses the knife set (`ref_aim_knife` / `crouch_aim_knife`, `ref_shoot_knife` / `crouch_shoot_knife` for both attacks); no back weapon (decided above).
+- [x] **Q5 — Ladders and water.** Abilities: walk, run, crouch-move, jump, drop, swim; ladders not used (it routes
+  around them, as the Black Ops does) **(rec.)**? Or also climb ladders with the run sequence, as CS players appear
+  to?
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** abilities walk, run, crouch-move, jump, drop, swim; no ladders (it routes around them).
+- [x] **Q6 — Asset paths.** The model goes to `models/npc/zombie/zombie.mdl` (P14c NPC convention, CLAUDE.md) through
+  `import-dev-assets.bat`, never committed; "uses a player model" means the CS player model type, not the
+  `models/player/` folder **(rec.)**. Sounds: pain and death from the download (`zombie_pain1..5`, `zombie_die1..5`),
+  idle/alert from `zombie_brains1..2` / `zombie_madness1`, attack swing and hit sounds from the local Counter-Strike
+  install's knife sounds; all dev install only, kept at their original paths unless the architect needs to rename
+  **(rec.)**. Or name other sounds.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** model at `models/npc/zombie/zombie.mdl` through `import-dev-assets.bat`, never committed; pain, death and idle/alert sounds from the download, swing and hit sounds from the local Counter-Strike install's knife sounds; dev install only, original paths unless the architect needs to rename.
+
+Zombie stats and attacks:
+- [x] **Q7 — Primary and secondary attack.** CS knife values: primary (slash) 15 HP, reach 48 units, one every 0.4 s;
+  secondary (stab) 65 HP, reach 32 units, one every 1.1 s **(rec.)**. Damage is flat wherever it lands (no head or
+  limb multiplier) **(rec.)**. Which one it uses: the secondary when the target is within its reach and the secondary
+  is ready, with a 1-in-3 chance per attack decision, otherwise the primary **(rec.)**. Give your own values or rule if
+  you prefer (for example always primary, secondary only from behind).
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** primary 15 HP, reach 48 units, every 0.4 s; secondary 65 HP, reach 32 units, every 1.1 s; flat damage (no hit-zone multiplier); the secondary when the target is within its reach and it is ready, with a 1-in-3 chance per attack decision, otherwise the primary.
+- [x] **Q8 — Health, speed, reaction, damage taken.** Max health 100 (the `CNpcBase` property, overridable by a map
+  keyvalue) **(rec.)**; run 250 units/s (a CS player holding a knife), walk 120 units/s like players **(rec.)**; same
+  sight range, field of view and reaction time as the Black Ops **(rec.)**; it takes damage from players, other NPCs
+  and the world (falls, explosions, drowning) with the player body-part multipliers, like the Black Ops **(rec.)**.
+  Zombies in Zombie Plague are much tougher (a few thousand HP) and faster; say so if you want that.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** 100 HP (map keyvalue override), run 250 units/s, walk 120 units/s, Black Ops sight range, field of view and reaction time, damage taken like the Black Ops (player hit-group multipliers). No Zombie Plague toughness.
+- [x] **Q9 — Obstacles.** The Black Ops shoots breakables that block its path (P14g). The zombie hits a breakable that
+  blocks its path with its primary attack until it breaks, and gives up and re-plans after the same time limit
+  **(rec.)**? Or it never attacks obstacles and only re-plans around them.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** it hits a breakable blocking its path with the primary attack until it breaks, and gives up and re-plans after the P14g time limit.
+
+Team:
+- [x] **Q10 — Who fights whom.** Default team -1, as asked. Under today's rules two team -1 NPCs are enemies, so
+  zombies would attack each other and the Black Ops. Proposed: zombies never attack other zombies, whatever their
+  team; a zombie attacks every living player and every non-zombie NPC that is not on its team (team >= 0), and the
+  Black Ops shoot zombies **(rec.)**. Alternatives: (b) keep today's rule as is (zombies of team -1 also attack each
+  other); (c) zombies attack players only and NPCs ignore zombies.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** zombies never attack other zombies, whatever their team; a zombie attacks every living player and every non-zombie NPC not on its team (team >= 0); the Black Ops shoot zombies. Default team -1.
+
+Missions:
+- [x] **Q11 — How the three missions map onto the existing ones.** The words differ from P14f: the human's "Patrol (go
+  around where it spawns)" is P14f's Defend, and P14f's Patrol walks the whole map. Proposed: keep one shared mission
+  bit mask for every NPC; add a new **Idle** bit (usable by every NPC type, Black Ops included); for the zombie,
+  Hunt = P14f Hunt (it roams the map along the waypoints when no player is reachable), Patrol = P14f Defend (walks
+  around its spawn point); the zombie's map keyvalue and test command accept the names idle / hunt / patrol with
+  this meaning **(rec.)**. Alternative: rename the shared missions everywhere (Patrol -> Roam, Defend -> Patrol), which
+  changes Black Ops keyvalues already in use.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** one shared mission bit mask; a new Idle bit usable by every NPC type (Black Ops included); for the zombie Hunt = P14f Hunt (roams when no player is reachable) and Patrol = P14f Defend; the zombie's keyvalue and test command accept idle / hunt / patrol with this meaning. No existing mission is renamed.
+- [x] **Q12 — Default mission.** A zombie with no mission set hunts (Hunt) **(rec.)**, or idles, or patrols?
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** Hunt.
+- [x] **Q13 — Mission details.**
+  - Idle: stands where it spawned, turns to look in a new random direction every 3 to 6 s, plays an idle sound now and
+    then; when it sees a player (or hears gunfire close by, as the Black Ops does) it runs at him and attacks; when it
+    loses him it searches the last seen spot for a short time, then walks back to its spot and idles again
+    **(rec.)**.
+  - Hunt: the P14f hunt rules (picks the enemy with the lowest path cost, goes to an approximate position, re-plans
+    every 5 s); it never gives up on a player while one is alive and reachable **(rec.)**.
+  - Patrol: walks between waypoints within 512 units of its spawn point (the P14f Defend radius, settable by a
+    keyvalue); attacks a player who comes within sight inside that area, chases at most to the area edge plus
+    128 units, then walks back **(rec.)**.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** as proposed (Idle: look around every 3 to 6 s, charge on sight or close gunfire, search, return; Hunt: P14f rules, never gives up while a player is reachable; Patrol: within 512 units of spawn, leash = radius + 128 units, walk back).
+
+Spawning, multiplayer, evidence:
+- [x] **Q14 — Spawning.** A map entity `npc_zombie` with keyvalues team, mission, health and patrol radius, plus an FGD
+  entry in `content/tactical-force/tactical-force-cs.fgd` **(rec.)**. Test build: the existing test spawner gains a
+  setting for how many zombies to spawn (default 0 so today's Black Ops runs do not change) and the existing
+  `tf_npc_*` test commands work on zombies **(rec.)**. Respawn and count follow the Black Ops test spawner rules
+  (no respawn by default) **(rec.)**.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** map entity `npc_zombie` (team, mission, health, patrol radius, model keyvalues) with an FGD entry; test spawner zombie count (default 0); `tf_npc_*` test commands work on zombies; no respawn by default.
+- [x] **Q15 — "Not counted as a bot".** The zombie is a server entity, not a client: it takes no player slot, is not on
+  the scoreboard, not in the player count or the server browser, does not trigger "player joined/left" messages, and
+  killing it gives no frag (as P14c Q13 for the Black Ops) **(rec.)**. Should killing a zombie give a frag instead?
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** not a client: no slot, not on the scoreboard, not in the player count or server browser, no join/leave messages, no frag for killing it.
+- [x] **Q16 — Corpse and drops.** It drops nothing on death (no weapon, no ammo) **(rec.)**; its body follows the same
+  removal rules as the Black Ops corpse (P14h) **(rec.)**.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** drops nothing; corpse removal as the Black Ops (P14h).
+- [x] **Q17 — Evidence.** Test build: self-tests for the class tree, attack choice and damage, the team rule and the
+  three missions; logged runs on de_dust2_cz of each mission (an idle zombie reacting to a player, a hunter reaching
+  a standing player, a patroller staying near its spawn), screenshots of a zombie running, attacking (both attacks),
+  and dead on the floor seen from the side (flat, stairs, ledge, ramp; standing and crouched); a listen server with a
+  second client; a Black Ops regression run (unchanged behaviour after Q2); a real-build smoke run; no Host_Error
+  **(rec.)**. Add anything you want to see.
+  **Answer (human, 2026-12-02, "About the rest, I approve"):** as proposed (self-tests, logged mission runs on de_dust2_cz, screenshots of running, both attacks and side views of bodies on the floor, listen server with a second client, Black Ops regression run, real-build smoke run, no Host_Error).
+
+Player visuals (follow-ups to the player-visuals decision):
+- [x] **Q18 — Anti-wallhack culling.** Players are culled by the anti-wallhack (P13q: the server does not send a player
+  the client cannot see), but NPCs are never culled (P14c Q12, chosen to save about 12.8 k traces/s). Does
+  `CBaseNpcPlayer` follow the player rule (culled, its in-hand weapon with it) because it is "like a player"
+  **(rec.)**, sharing the players' trace budget, or stay never-culled like the Black Ops?
+  **Answer (human, 2026-12-02, verbatim: "No need to prevent wallhack for npc."):** `CBaseNpcPlayer` (and the zombie) is
+  never culled by the P13q anti-wallhack visibility rule, the same as the Black Ops NPCs (P14c Q12); its in-hand weapon
+  is never culled either.
+- [x] **Q19 — Which model.** Each `CBaseNpcPlayer` type names its own player model (the zombie: `zombie.mdl`); a type that
+  names none uses the player's model (`terror.mdl`, P12z); a map keyvalue can override the model per entity **(rec.)**?
+  Or every `CBaseNpcPlayer` type always uses its own fixed model with no override.
+  **Answer (human, 2026-12-02, verbatim: "For now, just use zombie.mdl. Map setting can override the model per
+  entity."):** for now the only `CBaseNpcPlayer` model is `zombie.mdl` (`models/npc/zombie/zombie.mdl` unless Q6 says
+  otherwise); no per-type model naming and no `terror.mdl` fallback in this task. A map keyvalue can override the model
+  per entity.
+
+### Approval
+
+- [x] Class tree decided by the human on 2026-12-02 (see "Already decided").
+- [x] Player visuals (p_ model in hand, no back weapon, the other player-visual rules) decided by the human on 2026-12-02 (see
+  "Already decided").
+- [x] Open questions Q1 to Q19 answered by the human (Q18, Q19 individually; Q1 to Q17 at the proposed defaults,
+  2026-12-02).
+- [x] This section approved by the human on 2026-12-02; the intermediate approval gates (feature list, task
+  descriptions) are waived for this feature; the human verifies the finished work.

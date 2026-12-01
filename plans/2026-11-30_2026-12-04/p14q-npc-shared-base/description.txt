@@ -1,0 +1,69 @@
+P14q — Shared NPC base: the non-gun NPC behaviour moves to CNpcBase, and a new Idle mission (2026-12-02)
+
+Feature ID: F14.17 (features.md, "P14 — Player-model NPCs and the zombie"). Written by the product owner from the human's requirement
+of 2026-12-02 and the approved goal.md section "P14q addition" (Q2, Q11, Q13). STATUS: APPROVED by the human on 2026-12-02 ("About
+the rest, I approve. Focus on coding, when everything finalize, I will verify."); the human waived the task-description approval gate
+for this feature. READY for the architect.
+
+Depends on: the delivered NPC tasks P14b (waypoint navigation), P14c (CNpcBase, CNpcHuman, Black Ops, test spawner), P14d (combat,
+team), P14e (test build), P14f (missions), P14g (obstacle breaking), P14h (corpse removal), P14n (grounding), P14o (corpse on the
+floor). Next: P14r (CBaseNpcPlayer and the zombie) depends on this task.
+
+Requirement (the human's words, 2026-12-02, the parts this task serves):
+  "Create a class named CBaseNpcPlayer which inherits CBaseNpc (if possible) ... There must be a mission for this type of npc: Idle
+  (look around and if it sees player, it runs and attack), Hunt (go through map and hunt players), Patrol (go around where it spawn
+  and attack players in range)."
+  Decided: CBaseNpcPlayer derives from CNpcBase, not from CNpcHuman. So what a non-gun NPC needs from CNpcHuman today must reach
+  CNpcBase first (goal.md Q2), and the Idle mission is new (goal.md Q11).
+
+User story:
+  - As the team building NPC types, I want the behaviour every human-like NPC shares to live in the common NPC base, so that a new
+    NPC type that is not a gunman (the zombie, P14r) gets it without a copy, and the Black Ops keeps behaving exactly as before.
+  - As a mapper or tester, I want an Idle mission so an NPC can wait at its spot, look around and charge whoever it sees.
+
+Decisions (human, 2026-12-02):
+  Q2   The shared, non-gun parts of CNpcHuman move down into CNpcBase (or a shared helper used by it): the ability mask, waypoint path
+       following and its grounding while moving, the mission behaviour (goal with no enemy, leash), hearing combat sounds. One copy
+       serves every NPC type. Weapon, accuracy, ammunition, reloads and shooting obstacles stay in CNpcHuman.
+  Q11  One shared mission bit mask for every NPC; a new Idle bit, usable by every NPC type (Black Ops included). No existing mission
+       is renamed and existing mission values keep their meaning.
+  Q13  Idle: stands where it spawned, turns to look in a new random direction every 3 to 6 s, plays an idle sound now and then if
+       its type has one; when it sees a player (or hears gunfire close by) it goes after him and fights; when it loses him it
+       searches the last seen spot for a short time, then walks back to its spot and idles again.
+
+Acceptance criteria:
+  1. The ability mask (with its map keyvalue "ability"), waypoint path following with its grounding while moving, the mission
+     behaviour and the hearing rules are available to every CNpcBase type, in one copy; a CNpcBase type that carries no weapon can
+     use them without any gun code. Weapon, accuracy, ammunition, reloads and shooting obstacles stay with CNpcHuman.
+  2. The Black Ops behaves exactly as before: the same scenarios on de_dust2_cz before and after (each existing mission and the
+     test spawner default) show the same paths, speeds, combat, obstacle breaking, corpse resting on the floor and removal, and
+     weapon drop; every existing self-test passes unchanged (a test may move with the code it tests, never be weakened).
+  3. The body-on-the-floor rule stays in CNpcBase and still applies to every NPC; death-on-the-floor side screenshots of a Black Ops
+     killed on flat ground, stairs, a ledge edge and a ramp, standing and crouched (project rule: this task touches movement and
+     grounding).
+  4. A new Idle mission bit, accepted by name ("idle") and by its bit in the "mission" map keyvalue, the test spawner's mission
+     setting and the test-build mission command; shown in tf_npc_info; saved and restored in single-player.
+  5. An NPC with only Idle stays at its spawn spot and looks around (a new random direction every 3 to 6 s); on seeing a player, or
+     hearing gunfire close by, it goes after him and fights; after losing him it searches the last seen spot for a short time,
+     then walks back to its spot and idles again.
+  6. Idle combined with other bits has one defined behaviour per combination, documented next to the P14f combination table and
+     covered by a self-test; with Defend, the idle spot is the Defend anchor.
+  7. Test build only (P14e): the Idle self-test group and any new drawing or command. Real build: the Idle mission works from the map
+     keyvalue and the setting; test commands answer "Unknown command".
+  8. Clean x64 builds of both kinds; self-tests pass; logged runs on de_dust2_cz of a Black Ops with each existing mission (regression)
+     and with Idle; a listen server with a second client; a real-build smoke run; no Host_Error. Builds and runs happen in a separate
+     git worktree with its own dist, never in D:\big-projects\hl\dist\x64, and the agent never kills a xash3d.exe it did not start.
+
+Edge cases:
+  - An Idle NPC spawned off the waypoints: it idles where it stands and still fights; it never errors.
+  - An Idle NPC that cannot path back to its spot after a fight: it idles where it is (one log line).
+  - An Idle NPC that sees a player it cannot reach: it faces him and holds its spot (the Black Ops may shoot from there).
+  - Saved games from before this task load with their missions unchanged.
+  - Unknown mission bits stay kept and ignored, as in P14f.
+
+Out of scope:
+  - Any change to the Black Ops behaviour other than gaining the Idle mission.
+  - CBaseNpcPlayer and the zombie (P14r).
+  - Engine changes.
+
+Open questions: none.
