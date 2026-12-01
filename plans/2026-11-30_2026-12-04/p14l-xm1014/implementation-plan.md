@@ -159,3 +159,12 @@ Data file `weapon_xm1014.json` (backWeapon slot 0 and ground), hand-tuned on scr
   eight older primaries, not the XM1014, so the XM1014 gap is judged by eye only.
 - After-screenshots (small JPEGs): `evidence/back-fit/xm1014_back_right_standing.jpg`, `xm1014_back_behind_right_standing.jpg`, `xm1014_back_right_crouched.jpg`,
   `xm1014_back_behind_right_crouched.jpg`, and the M3 reference `m3_reference_right_standing.jpg`, `m3_reference_behind_right_standing.jpg`.
+
+## 10. Back-row retune 2 (2026-12-01, human: "Xm1014 must stick closer to user's back")
+
+- backWeapon slot 0: `[-16.0, -42.3, -52.7] / [35.0, 32.2, -60.4]` -> `[-10.0, -39.0, -52.7] / [45.0, 32.2, -60.4]`. Ground row unchanged.
+- The pitch 35 -> 45 lays the gun flat along the back on the diagonal (like the M3), the origin shift (3 units toward the body, 6 along the gun) tucks the butt in at the hip; from behind-right the
+  butt tip is now only just past the hip outline, standing and crouched (crouched it lies across the back). Chosen by eye from ~30 live variants (`tf_dev_backweapon_id 25` / `_ofs` / `_ang` on a second client).
+  The auto-fit rows (`tf_dev_backweapon_fit`) were compared too but left the butt hanging out lower, so they were not used.
+- `tf_weapons_selftest` 774/0 and `tf_player_anim_selftest` 126/0 (TestWeaponDataFiles, TestBackWeapon, TestBackPenetration inside; TestBackPenetration does not cover the XM1014, not edited).
+- Screenshots: `evidence/back-fit-2/xm1014_back2_{right,behind_right}_{standing,crouched}.jpg`.
