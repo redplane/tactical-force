@@ -2,20 +2,20 @@
 rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
-rem (models\weapons\<code>\{v,p,w}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
+rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
 rem the pinned value below. It never writes to, renames in or deletes from the source folders and runs nothing from them.
 rem Rule: no two rows may have the same destination (a later row would silently overwrite the earlier file).
 rem Env (all optional):
 rem   TF_USP_ADDON_DIR  the addon's czero_addon folder (the unsilenced version). Default: %USERPROFILE%\Downloads\01_usp_compact\czero_addon
 rem   TF_COLT_ADDON_DIR the Colt Python download's cstrike folder. Default: %USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 rem   TF_AWP_ADDON_DIR  the AWP download folder (holds models and sound subfolders). Default: %USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
-rem   TF_M3_ADDON_DIR   the M3 download folder (holds v_m3.mdl, p_m3.mdl, w_m3.mdl and the sounds subfolder). Default: %USERPROFILE%\Downloads\benelli_super_90
+rem   TF_M3_ADDON_DIR   the M3 download folder (holds v_m3.mdl, p_m3.mdl and the sounds subfolder). Default: %USERPROFILE%\Downloads\benelli_super_90
 rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites folder (scope_awp.spr). Default: %USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
-rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl, w_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
-rem   TF_AUG_ADDON_DIR  the AUG A2 download folder (holds v_aug.mdl, p_aug.mdl, w_aug.mdl). Default: %USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
+rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
+rem   TF_AUG_ADDON_DIR  the AUG A2 download folder (holds v_aug.mdl, p_aug.mdl). Default: %USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons subfolder holds the AUG sounds). Default: the same folder as TF_FIREMODE_SOUND_DIR
 rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
@@ -27,7 +27,7 @@ rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Defa
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
-rem Exit codes: 0 all 173 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 163 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -68,7 +68,6 @@ if not exist "%AMMO%\w_9mmclip.mdl" set AMMO=%CS_ROOT%\valve\models
 
 call :row "%A%\Models\v_p228.mdl" "models\weapons\hk-usp\v_hk-usp.mdl" e6733ec53ed5e5ff1c7d926ffabaab783e867295c72a7782d1149a00895b8f68
 call :row "%A%\Models\p_p228.mdl" "models\weapons\hk-usp\p_hk-usp.mdl" 17860df959a08b88d23ab5f7453214a8b0e5ec9c35b4b9c69e6b51f781186a13
-call :row "%A%\Models\w_p228.mdl" "models\weapons\hk-usp\w_hk-usp.mdl" a91164faf458d2b57ae787b0b6a8e8ad82ff4b8eaa47cb61cb77826f7de5d476
 rem the five sounds are played by the addon model itself, from this baked path
 call :row "%U%\clipin.wav" "sound\weapons\CustomOffensive\usp_compact\clipin.wav" 1ac308714470746ccaee9010701c4f9dddfc3466d34498c3b5779dc83e48b732
 call :row "%U%\clipout.wav" "sound\weapons\CustomOffensive\usp_compact\clipout.wav" 867bca580935fe1f66e785a70c7ae94471dbfef07b79db20148234f7585eca67
@@ -92,7 +91,6 @@ set HLV=%HL_ROOT%\valve
 if not exist "%HLV%\models\w_357ammobox.mdl" set HLV=%CS_ROOT%\valve
 call :row "%C%\models\v_deagle.mdl" "models\weapons\colt-python\v_colt-python.mdl" c8d3bc1583b99d2012a0c57d3de763e3218c050c2fc7389b254f6cc4169732b1
 call :row "%C%\models\p_deagle.mdl" "models\weapons\colt-python\p_colt-python.mdl" b41bae4f3ed616f13b6eccc829a4defb6ba7c960809b970592a596542f859d00
-call :row "%C%\models\w_deagle.mdl" "models\weapons\colt-python\w_colt-python.mdl" de63c437c3c68d1cfa609904feb7a3759c73f4e51371d274c080532a13777e98
 rem the two fire sounds (the event picks one at random); in this download the two files are byte-identical
 call :row "%C%\sound\weapons\deagle-1.wav" "sound\weapons\colt-python\colt-python.wav" 43f6c57f694fd332c4e83da11d40f9201ab0cdaf794b8a74ace3e4ac9bead1f7
 call :row "%C%\sound\weapons\deagle-2.wav" "sound\weapons\colt-python\fire2_colt-python.wav" 43f6c57f694fd332c4e83da11d40f9201ab0cdaf794b8a74ace3e4ac9bead1f7
@@ -112,7 +110,6 @@ set W=%TF_AWP_ADDON_DIR%
 set CSV=%CS_ROOT%\valve\models
 call :row "%W%\models\v_awp.mdl" "models\weapons\awp\v_awp.mdl" aaf25ce44c9d4af02c5cc0341a12f6312e15623397ba8869b0f32429c21ff6d2
 call :row "%W%\models\p_awp.mdl" "models\weapons\awp\p_awp.mdl" 66a2080a38c1325a0acf70c0d8f7056672ec0ad50db48c6b012dc2f05a52d754
-call :row "%W%\models\w_awp.mdl" "models\weapons\awp\w_awp.mdl" ecd62ba9f2afc4731adb60883785a3ef6f7321272976c15ce630a540104eec63
 rem the main fire sound (the model does not play it; the fire event does)
 call :row "%W%\sound\weapons\awp1.wav" "sound\weapons\awp\awp.wav" 2aad2f733c842847e1c723734e72d77e285178304000620507267897d9eae2f1
 rem the five sounds the v_ model plays itself, from this baked path (kept under their original names, OQ-W12)
@@ -149,12 +146,11 @@ call :row "%CS%\gfx\env\bluert.tga" "gfx\env\bluert.tga" 65011f382aba0b59a926bae
 call :row "%CS%\gfx\env\blueup.tga" "gfx\env\blueup.tga" 7feade919622dca601b48cf9f4ae22f22f17c8cbd5c3ab4784c56c98741a7c58
 
 rem ---- M3 (P12d). The download is a third-party Benelli Super 90 set; the files are renamed to the weapon-code convention. ALL-OR-NOTHING:
-rem every one of the 13 sources is checked (existence and SHA-256) first, and only if all pass are the 13 files copied, so a half-complete M3 is never installed.
+rem every one of the 12 sources is checked (existence and SHA-256) first, and only if all pass are the 12 files copied, so a half-complete M3 is never installed.
 set M=%TF_M3_ADDON_DIR%
 set M3OK=1
 call :check "%M%\v_m3.mdl" e52ad80809d6768e18d1649cfeba920e542d41b669b12c3bf48c2083cdbaf42c
 call :check "%M%\p_m3.mdl" 610c4e58215388913d1b739a2f1c7c3283b73dd2a87e9904a950cd912b0f7eff
-call :check "%M%\w_m3.mdl" 70d3252e30bfa1023a3cdb6f91f1fc268df13ee8d8ce94d21890cd193af6e5a9
 call :check "%M%\sounds\m3-1.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
 call :check "%M%\sounds\m3_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
 call :check "%CS%\sound\weapons\m3_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
@@ -168,7 +164,6 @@ call :check "%CSV%\w_shotboxt.mdl" 4b0fd668234ffc79e9a5681008bf841f050c2fb816145
 if not "!M3OK!"=="1" goto m3_skipped
 call :row "%M%\v_m3.mdl" "models\weapons\m3\v_m3.mdl" e52ad80809d6768e18d1649cfeba920e542d41b669b12c3bf48c2083cdbaf42c
 call :row "%M%\p_m3.mdl" "models\weapons\m3\p_m3.mdl" 610c4e58215388913d1b739a2f1c7c3283b73dd2a87e9904a950cd912b0f7eff
-call :row "%M%\w_m3.mdl" "models\weapons\m3\w_m3.mdl" 70d3252e30bfa1023a3cdb6f91f1fc268df13ee8d8ce94d21890cd193af6e5a9
 rem the main fire sound (the model does not play it; the fire event does)
 call :row "%M%\sounds\m3-1.wav" "sound\weapons\m3\m3.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
 rem the two sounds the v_ model plays itself, from this baked path (kept under their original names, OQ-M2); m3_insertshell.wav is not in the download
@@ -193,13 +188,12 @@ rem So the import writes a REPAIRED COPY: identical bytes except the 4-byte data
 call :repair "%TF_FIREMODE_SOUND_DIR%\Hecate_boltup.wav" "sound\weapons\select-fire-mode.wav" 757f3fb19c29d559dc4e4dc6e9ad2d8108e245b5d97f297e8d2c1c2be6d17a74 f14f639f3c8f2654db97bc3d743748fd8d253631b87f513d95ac36344fe42849
 
 rem ---- FAMAS G2 (P12o-B). The download is a third-party FA-MAS G2 set (Credits.txt: model The Spork, skin Millenia, animations Ghost Ops, sounds Vunsunta, compile The End).
-rem ALL-OR-NOTHING like the M3: all 14 sources are checked (existence and SHA-256) first (the :check subroutine shares the M3OK flag), and only if all pass are the 14 files copied.
+rem ALL-OR-NOTHING like the M3: all 13 sources are checked (existence and SHA-256) first (the :check subroutine shares the M3OK flag), and only if all pass are the 13 files copied.
 rem The three reload sounds are played by the v_ model itself from its baked path (weapons\famas_*.wav), kept under their original names. Credits.txt is never copied.
 set F=%TF_FAMAS_ADDON_DIR%
 set M3OK=1
 call :check "%F%\v_famas.mdl" aa66dce2f56d01e774d57bde44798a10a4c713517e0e650d7ce7bed35f40a343
 call :check "%F%\p_famas.mdl" b385fd0956fbc9b33265a51f04aaf12a5021957c2775cf9dc3ffde1818da7e05
-call :check "%F%\w_famas.mdl" dd9ce3c9127d9d3aedb8c282c1154cf92a3eba28f66728fa8694250e6edcdfeb
 call :check "%F%\sound\famas-1.wav" 526cc4d5583449152cde56446e6b34db4e7d6ee6586370533db0c7144273bcaf
 call :check "%F%\sound\famas_magout.wav" 12f580d32fd26a6e3629697c5d307537eee1ae4588a433ad948390cd86fb9a25
 call :check "%F%\sound\famas_magin.wav" a2eaa5d9490f703e8be4192282cc014abd9972f818b6071fbd75dd955bdf1128
@@ -214,7 +208,6 @@ call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d
 if not "!M3OK!"=="1" goto famas_skipped
 call :row "%F%\v_famas.mdl" "models\weapons\famas-g2\v_famas-g2.mdl" aa66dce2f56d01e774d57bde44798a10a4c713517e0e650d7ce7bed35f40a343
 call :row "%F%\p_famas.mdl" "models\weapons\famas-g2\p_famas-g2.mdl" b385fd0956fbc9b33265a51f04aaf12a5021957c2775cf9dc3ffde1818da7e05
-call :row "%F%\w_famas.mdl" "models\weapons\famas-g2\w_famas-g2.mdl" dd9ce3c9127d9d3aedb8c282c1154cf92a3eba28f66728fa8694250e6edcdfeb
 call :row "%F%\sound\famas-1.wav" "sound\weapons\famas-g2\famas-g2.wav" 526cc4d5583449152cde56446e6b34db4e7d6ee6586370533db0c7144273bcaf
 call :row "%F%\sound\famas_magout.wav" "sound\weapons\famas_magout.wav" 12f580d32fd26a6e3629697c5d307537eee1ae4588a433ad948390cd86fb9a25
 call :row "%F%\sound\famas_magin.wav" "sound\weapons\famas_magin.wav" a2eaa5d9490f703e8be4192282cc014abd9972f818b6071fbd75dd955bdf1128
@@ -232,7 +225,7 @@ echo FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
 :famas_done
 
 rem ---- AUG A2 (P12r). The model download is a third-party Steyr AUG A2 set (no credits file); the main fire sound is the stock Counter-Strike aug-1.wav (human 2026-11-30, reverses OQ-R1), the other sounds are from Counter Strike RED, the reticle from the high resolution scopes pack.
-rem ALL-OR-NOTHING like the M3 and the FAMAS: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
+rem ALL-OR-NOTHING like the M3 and the FAMAS: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied.
 rem The five reload sounds are played by the v_ model itself from its baked path (weapons\aug_*.wav and the MAC-10 named weapons\mac10_boltpull.wav), kept under their original names.
 rem The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block and are not copied again (no two rows share a destination).
 set G=%TF_AUG_ADDON_DIR%
@@ -240,7 +233,6 @@ set R=%TF_AUG_SOUND_DIR%\weapons
 set M3OK=1
 call :check "%G%\v_aug.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
 call :check "%G%\p_aug.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
-call :check "%G%\w_aug.mdl" e1c90bad758e1aa240098c29e115ed4f780360cc0f6d83627d232437974c51da
 call :check "%CS%\sound\weapons\aug-1.wav" 282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476
 call :check "%R%\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
 call :check "%R%\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
@@ -255,7 +247,6 @@ call :check "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" 70af7b63a45c0bbefbebdd6dee2d4e1
 if not "!M3OK!"=="1" goto aug_skipped
 call :row "%G%\v_aug.mdl" "models\weapons\aug-a2\v_aug-a2.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
 call :row "%G%\p_aug.mdl" "models\weapons\aug-a2\p_aug-a2.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
-call :row "%G%\w_aug.mdl" "models\weapons\aug-a2\w_aug-a2.mdl" e1c90bad758e1aa240098c29e115ed4f780360cc0f6d83627d232437974c51da
 call :row "%CS%\sound\weapons\aug-1.wav" "sound\weapons\aug-a2\aug-a2.wav" 282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476
 call :row "%R%\aug_boltpull.wav" "sound\weapons\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
 call :row "%R%\aug_boltslap.wav" "sound\weapons\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
@@ -274,14 +265,13 @@ echo AUG A2 skipped: a source is missing or differs; no AUG A2 file installed
 
 rem ---- AR-10 (P12s). The model download is the third-party "AR-10 Ultra Pack" (SG550 replacement; Creidts.txt names its authors; no licence: personal use, dev install only, never committed
 rem or copied); the dry-fire click, zoom click and select icons are from the Counter-Strike install, the reticle from the high resolution scopes pack.
-rem ALL-OR-NOTHING like the M3, the FAMAS and the AUG: all 12 sources are checked (existence and SHA-256) first, only if all pass are the 12 files copied.
+rem ALL-OR-NOTHING like the M3, the FAMAS and the AUG: all 11 sources are checked (existence and SHA-256) first, only if all pass are the 11 files copied.
 rem The three reload sounds are played by the v_ model itself from its baked path (weapons\sbr_*.wav), kept under their original names. sg550-2.wav (identical to sg550-1.wav) and the
 rem pack's weapons\sbr_forearm.wav (the draw sound, not in the pack) are not installed. The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block.
 set G=%TF_AR10_ADDON_DIR%
 set M3OK=1
 call :check "%G%\models\v_sg550.mdl" 8ec4913fb34932c9c26b24a9ebe80f5d3a27e9202daec67ba92e52ebac3f3377
 call :check "%G%\models\p_sg550.mdl" aae8b7f327ac9811be24d1f26600d824b6b5ae7a7f435cfcf8a019f23ad5fb6a
-call :check "%G%\models\w_sg550.mdl" 8b165ccbce32a57382e725fad28da948c38260a0b66d140a6f11945df943b401
 call :check "%G%\sound\weapons\sg550-1.wav" 4517881096a4465d06a3ea1a13ee5d2f197482fc84367393046e8d78d00f8d86
 call :check "%G%\sound\weapons\sbr_clipout.wav" c52e73afdbf5394cfe9ecb8863715baa56832f2818996b5fc202cef0889d8045
 call :check "%G%\sound\weapons\sbr_clipin.wav" 018ae7ba36527e1dc60cdf3497f1e76e360c093c15523235a9e4b9499f5f0c70
@@ -294,7 +284,6 @@ call :check "%TF_SCOPE_ADDON_DIR%\scope_sg550.spr" 3e07b69da23643b4693988473d89f
 if not "!M3OK!"=="1" goto ar10_skipped
 call :row "%G%\models\v_sg550.mdl" "models\weapons\ar-10\v_ar-10.mdl" 8ec4913fb34932c9c26b24a9ebe80f5d3a27e9202daec67ba92e52ebac3f3377
 call :row "%G%\models\p_sg550.mdl" "models\weapons\ar-10\p_ar-10.mdl" aae8b7f327ac9811be24d1f26600d824b6b5ae7a7f435cfcf8a019f23ad5fb6a
-call :row "%G%\models\w_sg550.mdl" "models\weapons\ar-10\w_ar-10.mdl" 8b165ccbce32a57382e725fad28da948c38260a0b66d140a6f11945df943b401
 call :row "%G%\sound\weapons\sg550-1.wav" "sound\weapons\ar-10\ar-10.wav" 4517881096a4465d06a3ea1a13ee5d2f197482fc84367393046e8d78d00f8d86
 call :row "%G%\sound\weapons\sbr_clipout.wav" "sound\weapons\sbr_clipout.wav" c52e73afdbf5394cfe9ecb8863715baa56832f2818996b5fc202cef0889d8045
 call :row "%G%\sound\weapons\sbr_clipin.wav" "sound\weapons\sbr_clipin.wav" 018ae7ba36527e1dc60cdf3497f1e76e360c093c15523235a9e4b9499f5f0c70
@@ -312,13 +301,12 @@ echo AR-10 skipped: a source is missing or differs; no AR-10 file installed
 rem ---- HK MP7 (P13b). The model download is the third-party "[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW" (a TMP-based MP-7 compiled to replace the Condition Zero MP5;
 rem credits.txt names its authors; no licence: personal use, dev install only, never committed or copied). The fire sound (MP7-1.wav from Counter Strike RED TFM_WPN, P13f), the dry-fire click, the select
 rem icons, the 4.6x30 HUD icon and the pistol shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the .45 ACP and the 5.56 NATO blocks).
-rem ALL-OR-NOTHING like the M3, the FAMAS, the AUG and the AR-10: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
+rem ALL-OR-NOTHING like the M3, the FAMAS, the AUG and the AR-10: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied.
 rem The three reload sounds are played by the v_ model itself from its baked path (weapons\mp5_*.wav), so the pack's tmp_*.wav are installed under those names (OQ-M7).
 set G=%TF_MP7_ADDON_DIR%
 set M3OK=1
 call :check "%G%\models\v_mp5.mdl" f5b48d5e8806a636a77d9c3a50eebc3ae0741353709cde62d386e8b9596163eb
 call :check "%G%\models\p_mp5.mdl" abbc962ddd329651101657ddc9d0cbaa0366a5ef39764ba3e6b6d40b1c131dd5
-call :check "%G%\models\w_mp5.mdl" 279f6dae684f25bd16d1206efcee7a825c0458d5b4c533ad9a332da172b1d0f3
 call :check "%G%\sound\tmp_clipout.wav" a7a7628f320cea685bd10295b3d57ba732a92faf34226671c951f110146b9483
 call :check "%G%\sound\tmp_clipin.wav" c1f583aee36d8f994ea7b7a82e744426899b273381139546bb66bc86faeeaaa2
 call :check "%G%\sound\tmp_slideback.wav" 6da35f8b1caf35da7654598995aea1541e20e3225fc1a8b988e247aa092aa575
@@ -333,7 +321,6 @@ call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d
 if not "!M3OK!"=="1" goto mp7_skipped
 call :row "%G%\models\v_mp5.mdl" "models\weapons\mp7\v_mp7.mdl" f5b48d5e8806a636a77d9c3a50eebc3ae0741353709cde62d386e8b9596163eb
 call :row "%G%\models\p_mp5.mdl" "models\weapons\mp7\p_mp7.mdl" abbc962ddd329651101657ddc9d0cbaa0366a5ef39764ba3e6b6d40b1c131dd5
-call :row "%G%\models\w_mp5.mdl" "models\weapons\mp7\w_mp7.mdl" 279f6dae684f25bd16d1206efcee7a825c0458d5b4c533ad9a332da172b1d0f3
 call :row "%G%\sound\tmp_clipout.wav" "sound\weapons\mp5_clipout.wav" a7a7628f320cea685bd10295b3d57ba732a92faf34226671c951f110146b9483
 call :row "%G%\sound\tmp_clipin.wav" "sound\weapons\mp5_clipin.wav" c1f583aee36d8f994ea7b7a82e744426899b273381139546bb66bc86faeeaaa2
 call :row "%G%\sound\tmp_slideback.wav" "sound\weapons\mp5_slideback.wav" 6da35f8b1caf35da7654598995aea1541e20e3225fc1a8b988e247aa092aa575
@@ -352,13 +339,12 @@ echo HK MP7 skipped: a source is missing or differs; no MP7 file installed
 
 rem ---- FN P90 (P13c). The model download is the third-party "Short Fuse's P90 on IIopn anims" (no credits or licence file: personal use, dev install only, never committed or copied).
 rem The dry-fire click, the select icons, the 5.7x28 HUD icon and the shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the MP7 block).
-rem ALL-OR-NOTHING like the other weapon blocks: all 15 sources are checked (existence and SHA-256) first, only if all pass are the 15 files copied.
+rem ALL-OR-NOTHING like the other weapon blocks: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
 rem The four reload / draw sounds are played by the v_ model itself from its baked path (weapons\p90_*.wav), so they keep their names. The pack's p90-1.wav (4.7 s) is the fire sound (OQ-P3).
 set G=%TF_P90_ADDON_DIR%
 set M3OK=1
 call :check "%G%\models\v_p90.mdl" bb273dbadfcc0be33d3a008dff14c2b24cc2e8ff4f922ba718d519fa963b4926
 call :check "%G%\models\p_p90.mdl" 401a14f8ff4da981f132bf12da8c992c0fad035888eb99cef7326aa80703cecc
-call :check "%G%\models\w_p90.mdl" 840c4844b90767b88d8d1f83cfd2f015df1ca215d8084dbd8315fac5ea5f925e
 call :check "%G%\sound\weapons\p90-1.wav" 95c114efafc82ccfba59998988e6f16625cf40e534f371130477a43be2ef77a5
 call :check "%G%\sound\weapons\p90_cliprelease.wav" 33603d5d2b7bf90eb9da0d4b2b3ae76c84661739af995c7192c27b2817f98808
 call :check "%G%\sound\weapons\p90_clipout.wav" a5b90befd039c7d0aae9c1f54d348bc0881facb56fdbe69b2b7471f8aae8f34d
@@ -374,7 +360,6 @@ call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d
 if not "!M3OK!"=="1" goto p90_skipped
 call :row "%G%\models\v_p90.mdl" "models\weapons\p90\v_p90.mdl" bb273dbadfcc0be33d3a008dff14c2b24cc2e8ff4f922ba718d519fa963b4926
 call :row "%G%\models\p_p90.mdl" "models\weapons\p90\p_p90.mdl" 401a14f8ff4da981f132bf12da8c992c0fad035888eb99cef7326aa80703cecc
-call :row "%G%\models\w_p90.mdl" "models\weapons\p90\w_p90.mdl" 840c4844b90767b88d8d1f83cfd2f015df1ca215d8084dbd8315fac5ea5f925e
 call :row "%G%\sound\weapons\p90-1.wav" "sound\weapons\p90\p90.wav" 95c114efafc82ccfba59998988e6f16625cf40e534f371130477a43be2ef77a5
 call :row "%G%\sound\weapons\p90_cliprelease.wav" "sound\weapons\p90_cliprelease.wav" 33603d5d2b7bf90eb9da0d4b2b3ae76c84661739af995c7192c27b2817f98808
 call :row "%G%\sound\weapons\p90_clipout.wav" "sound\weapons\p90_clipout.wav" a5b90befd039c7d0aae9c1f54d348bc0881facb56fdbe69b2b7471f8aae8f34d
@@ -395,14 +380,12 @@ echo FN P90 skipped: a source is missing or differs; no P90 file installed
 rem ---- Dragunov (P13d). The model download is the third-party "Sovet Dragunov" pack (the human chose Model-1; no credits or licence file, the p_ / w_ names are www.csexe.ru: personal use, dev install only,
 rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative: the CS g3sg1-1.wav). The reload sounds, the dry-fire and zoom clicks, the select icons, the 7.62 HUD icon and the shell are from the
 rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
-rem ALL-OR-NOTHING like the other weapon blocks: all 16 sources are checked (existence and SHA-256) first, only if all pass are the 16 files copied.
+rem ALL-OR-NOTHING like the other weapon blocks: all 15 sources are checked (existence and SHA-256) first, only if all pass are the 15 files copied.
 rem The model plays three sounds from baked paths (weapons\g3sg1_clipout/clipin/boltpull.wav): the CS g3sg1_slide.wav is installed as g3sg1_boltpull.wav, the pack has none of them (OQ-D6).
-rem Model-1\w_g3sg1.mdl is a p_-type model (13 bones): it may float or tilt on the ground (R-1).
 set G=%TF_DRAGUNOV_ADDON_DIR%
 set M3OK=1
 call :check "%G%\Model-1\v_g3sg1.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
 call :check "%G%\Model-1\p_g3sg1.mdl" a2002d6229429447c1ac898530cee217d33b73b17e0aa18272b2a71fee91456a
-call :check "%G%\Model-1\w_g3sg1.mdl" 8b155434c7fe25f5364b6c395d69431c8789da554f1e742b7ded876407fdb2e6
 call :check "%G%\Sounds\g3sg1-1.wav" 348e66206513cc03d5ea4fe03acf94a12d2b3832408666336b32d0c2d5f09e44
 call :check "%CS%\sound\weapons\g3sg1_clipout.wav" 523128273afaa928c151f46fe3f9f8d36d01bdb1fbc4118a7d80b64dea1ad1db
 call :check "%CS%\sound\weapons\g3sg1_clipin.wav" 17fa44af450550c7d4a530c93c727559f99ba328d49c7e86fe7c4872460f1aa0
@@ -419,7 +402,6 @@ call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d
 if not "!M3OK!"=="1" goto dragunov_skipped
 call :row "%G%\Model-1\v_g3sg1.mdl" "models\weapons\dragunov\v_dragunov.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
 call :row "%G%\Model-1\p_g3sg1.mdl" "models\weapons\dragunov\p_dragunov.mdl" a2002d6229429447c1ac898530cee217d33b73b17e0aa18272b2a71fee91456a
-call :row "%G%\Model-1\w_g3sg1.mdl" "models\weapons\dragunov\w_dragunov.mdl" 8b155434c7fe25f5364b6c395d69431c8789da554f1e742b7ded876407fdb2e6
 call :row "%G%\Sounds\g3sg1-1.wav" "sound\weapons\dragunov\dragunov.wav" 348e66206513cc03d5ea4fe03acf94a12d2b3832408666336b32d0c2d5f09e44
 call :row "%CS%\sound\weapons\g3sg1_clipout.wav" "sound\weapons\g3sg1_clipout.wav" 523128273afaa928c151f46fe3f9f8d36d01bdb1fbc4118a7d80b64dea1ad1db
 call :row "%CS%\sound\weapons\g3sg1_clipin.wav" "sound\weapons\g3sg1_clipin.wav" 17fa44af450550c7d4a530c93c727559f99ba328d49c7e86fe7c4872460f1aa0
@@ -487,7 +469,7 @@ call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
 call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
 
-echo import-dev-assets: %COPIED% of 173 files copied to %DST%
+echo import-dev-assets: %COPIED% of 163 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
