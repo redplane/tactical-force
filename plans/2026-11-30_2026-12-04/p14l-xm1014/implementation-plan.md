@@ -147,3 +147,15 @@ Data file `weapon_xm1014.json` (backWeapon slot 0 and ground), hand-tuned on scr
   (`tf_accuracy_selftest.cpp`), the Range-crosshair profile count 1 -> 2 (`tf_accuracy_selftest.cpp`), the one-context-per-registry-weapon list (`tf_weapons_selftest.cpp`). (2) Code touch points not in the
   design (accepted): `MuzzleFlashType`, `UTIL_PrecacheOtherWeapon`, the prediction `case`. (3) after_reload is 1.2 s (`FrameLength` is (frames-1)/fps), not 1.233 s.
 - **Skipped:** the interrupt-by-fire shot in the real build; hand tuning of the two rows beyond the automatic ones; the `tf_dev_itemview` multi-angle review.
+
+## 9. Back-row retune (2026-12-01, human: "it like floating in the air, make it lean toward to player's back")
+
+- `weapon_xm1014.json` backWeapon slot 0 changed from the starting row `[-9.2, -16.0, -66.3] / [20.1, 31.9, -39.9]` (stood off the body) to `[-16.0, -42.3, -52.7] / [35.0, 32.2, -60.4]`.
+  The ground row is unchanged.
+- Method: a 125-point grid of offsets around the old row through `tf_dev_backweapon_fit` (flat side parallel to the back) found rows that touch the torso; six of them and six hand
+  variants were drawn live on a second client (`tf_dev_backweapon_id 25` + `_ofs` / `_ang`) and compared with the M3 row by eye. The chosen row lies diagonally against the back like the M3
+  (butt at the hip, muzzle at the shoulder blade, not above the head), right side and behind-right, standing and crouched (crouched it lies across the back, no visible clipping).
+- Checks: `tf_weapons_selftest` 774/0 and `tf_player_anim_selftest` 126/0 pass (TestWeaponDataFiles, TestBackWeapon, TestBackPenetration are inside them). Note: TestBackPenetration iterates the
+  eight older primaries, not the XM1014, so the XM1014 gap is judged by eye only.
+- After-screenshots (small JPEGs): `evidence/back-fit/xm1014_back_right_standing.jpg`, `xm1014_back_behind_right_standing.jpg`, `xm1014_back_right_crouched.jpg`,
+  `xm1014_back_behind_right_crouched.jpg`, and the M3 reference `m3_reference_right_standing.jpg`, `m3_reference_behind_right_standing.jpg`.
