@@ -1,0 +1,34 @@
+PASS P14p slot: blocked (dead, observing, hidden or nothing carried) -> None/Blocked
+PASS P14p slot: slot -1 -> BadSlot
+PASS P14p slot: slot == slotCount -> BadSlot
+PASS P14p slot: blocked wins over a bad slot
+PASS P14p slot: an empty slot -> None/Empty
+PASS P14p slot: count 0 -> Empty
+PASS P14p slot: a single weapon not in hand -> Select
+PASS P14p slot: a single weapon in hand -> None/AlreadyActive
+PASS P14p slot: nothing in hand (id 0) -> Select
+PASS P14p slot: three weapons, hand in another slot -> the lowest pos (id 10)
+PASS P14p slot: three weapons, the first in hand -> the second (Cycle)
+PASS P14p slot: three weapons, the second in hand -> the third
+PASS P14p slot: three weapons, the last in hand -> wraps to the first
+PASS P14p slot: unsorted input gives the same decision as sorted input
+PASS P14p slot: two weapons, the first in hand -> the second
+PASS P14p slot: two weapons, the second in hand -> the first (two presses swap back and forth)
+PASS P14p slot: ReasonName for the six reasons
+PASS P14p slot: ReasonName out of range is empty
+PASS P14p allow: nothing in hand -> allowed
+PASS P14p allow: the weapon already in hand -> refused
+PASS P14p allow: another weapon and the one in hand can be put away -> allowed
+PASS P14p allow: another weapon but the one in hand cannot be put away -> refused
+PASS P14p empty: one context per registry weapon (a new weapon must be added here)
+PASS P14p empty: every TF weapon's GetItemInfo sets ITEM_FLAG_SELECTONEMPTY (a new weapon must set it)
+PASS P14p empty: the USP with clip 0 and no reserve can be deployed (Q3)
+PASS P14p empty: without the flag the old rule stays (empty and no reserve refused, with reserve allowed)
+PASS P14p cvar: the old weapon-menu fast-switch cvar is not registered
+PASS P14p keys: gfx/shell/kb_act.lst and kb_def.lst load
+PASS P14p keys: the Controls list has no Previous/Next weapon rows
+PASS P14p keys: the default layout binds nothing to invprev / invnext
+PASS P14p keys: slot1..slot5 are still listed and bound
+PASS P14p keys: lastinv (Q) is still listed and bound
+tf_weapons_selftest: 821 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed

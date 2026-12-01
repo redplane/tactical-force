@@ -1,0 +1,75 @@
+P14p — no weapon selection HUD; number keys switch at once; hud_fastswitch removed (2026-12-02)
+
+Feature ID: F14.16 (features.md, P14 section). Written by the product owner from the human's requirement (2026-12-01) and the
+architect's draft acceptance criteria. Open questions Q1 to Q7 approved by the human on 2026-12-02 ("approve all", relayed by the
+coordinator); Q8 answered by the human on 2026-12-02 ("I choose a"). STATUS: APPROVED by the human on 2026-12-02 ("approve", relayed by the coordinator); READY for the architect.
+
+Depends on: P11d (weapon drop and slots), P12t (AR-10 weapon switch fix: slot positions). Independent of the P14 NPC tasks.
+
+Requirement (the human's words, in substance):
+  "I don't want to have a weapon selection HUD (the one that relates to hud_fastswitch). That means I cannot scroll the mouse wheel
+  to change weapon, and when the key 1, 2 or 3 is pressed, the weapon is switched immediately/automatically (if it can be
+  switched)." Follow-up: "I want to remove the hud_fastswitch command as well."
+
+User story:
+  - As a player, I want a number key to put that slot's weapon in my hands in one press, and the mouse wheel and the weapon menu to
+    stay out of my way, so that changing weapon is fast and never opens a menu by accident.
+
+Decisions (human, 2026-12-02):
+  Q1  A slot holding several weapons cycles among them on repeated presses (CS-style), wrapping; if it wraps back to the weapon in
+      hand, nothing happens.
+  Q2  No HUD click sound on a switch; the weapon's deploy is the feedback.
+  Q3  A weapon with an empty magazine and no reserve is still selectable by its key (CS behaviour).
+  Q4  "If it can be switched" is enforced by the server too: selecting a weapon by slot gets the same "can the current weapon be put
+      away" check that the last-weapon swap (Q) already has, in the server and in client prediction alike.
+  Q5  Q (lastinv) stays the quick switch, unchanged.
+  Q6  The mouse wheel is simply inert: no zoom or other action.
+  Q7  The one-time "Unknown command hud_fastswitch" console line on the first launch with an old config.cfg is accepted; no dummy
+      command to silence it.
+  Q8  "Previous weapon" and "Next weapon" are removed from the Controls menu, and their default binds (mouse wheel up, mouse wheel
+      down, [ and ]) are removed from the default key layout, as P13r did for the flashlight. A player's existing binds are not
+      rewritten.
+
+Acceptance criteria:
+  1. The Half-Life slot/bucket weapon selection menu is never drawn, in any situation (alive, dead, observing, SP, MP).
+  2. Next/previous weapon (invnext / invprev; the mouse wheel by default) never changes or previews a weapon: it does nothing and
+     prints no error, even with an old config that binds it. The player's own binds are not rewritten.
+  3. slot1..slotN switch straight to the weapon in that slot in one press: no menu, no confirm click, no switch sound (Q2), and the
+     fire button is not swallowed (the next attack press fires).
+  4. A slot holding several weapons cycles among them on repeated presses in slot order, wrapping; wrapping back to the weapon in
+     hand does nothing (Q1).
+  5. Nothing happens (no menu, no sound, no error) when: the slot is empty; the slot's only weapon is already in hand; the player is
+     dead or observing; the weapon HUD is hidden; or the current weapon refuses to be put away. The last case is also refused by the
+     server when the select command arrives directly (Q4), and client prediction agrees with the server (no visible flicker).
+  6. A weapon with an empty magazine and no reserve is still selected by its key (Q3).
+  7. While a HUD text menu is open, the number keys still go to that menu.
+  8. Q (lastinv) still swaps to the previous weapon, unchanged (Q5).
+  9. The weapon and ammo pick-up history still draws.
+ 10. All of the above hold in single-player and on a listen server with a second client, with client prediction on (cl_lw 1); no
+     Host_Error.
+ 11. The hud_fastswitch cvar no longer exists: it is not registered and not read; a search for "fastswitch" in game/primext and
+     content/ finds nothing. The engine and the menu do not know it, so it is gone completely (typing it gives the engine's
+     unknown-command line, Q7).
+ 12. The Controls menu no longer lists "Previous weapon" or "Next weapon", and the default key layout no longer binds the mouse wheel,
+     [ or ] to them (Q8); a player's existing binds (config.cfg) are not rewritten.
+ 13. Clean x64 builds of both kinds (real game and test game); existing self-tests pass; logged SP and listen-server runs showing
+     criteria 2 to 8; a real-build smoke run.
+
+Edge cases:
+  - Old config.cfg that sets hud_fastswitch and binds the wheel: one accepted console line (Q7), the wheel does nothing, nothing
+    else breaks.
+  - Slot key pressed while a switch is already in progress, during a reload, or during the last-shot animation: either the switch
+    happens or, if the weapon refuses to be put away, nothing happens; never a half switch or a stuck weapon.
+  - Slot number beyond the last weapon slot: nothing happens.
+  - Client prediction off (cl_lw 0): same behaviour.
+  - A second weapon picked up into the slot of the weapon in hand: the next press of that slot's key selects it (cycling, Q1).
+
+Out of scope:
+  - Any new weapon-change UI, and any action on the mouse wheel (Q6).
+  - Engine changes.
+
+Open questions: none.
+
+Change notes:
+  - 2026-12-02 (product owner): Q8 answered by the human ("I choose a", relayed by the coordinator); recorded under Decisions and as
+    acceptance criterion 12 (the build/test criterion is now 13); the open-question section is closed.

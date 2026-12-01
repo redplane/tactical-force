@@ -1739,3 +1739,56 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   files without a product-owner pass; the human approved their scope on 2026-11-29 ("approve all", relayed by the
   main session) and the DRAFT markers were lifted with the content unchanged. IDs F12.11 and F12.12 are reserved for
   P12o (suggested in `p12o-famas-burst-mode/architecture-design.md`) and are not yet written up here.
+
+## P14 — Weapon selection without a menu
+
+### F14.16 — No weapon selection HUD; number keys switch at once; hud_fastswitch removed (P14p)
+
+Requested by the human on 2026-12-01; open questions Q1 to Q7 approved on 2026-12-02 ("approve all", relayed by the
+coordinator); Q8 answered "a" on 2026-12-02 (see `goal.md`, P14p addition). Task description approved by the human on
+2026-12-02 ("approve"). Full text in `p14p-no-weapon-selection-hud/description.txt`.
+(IDs F14.1 to F14.14 are the suggested IDs in the P14a to P14n task folders; F14.15 is left for P14o, which has no
+feature write-up.)
+
+**User story.** As a player, I want a number key to put that slot's weapon in my hands in one press, and the mouse
+wheel and the weapon menu to stay out of my way, so that changing weapon is fast and never opens a menu by accident.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given any situation, then the Half-Life slot/bucket weapon menu is never drawn.
+- Given next/previous weapon (mouse wheel, or an old config's bind), when pressed, then no weapon changes or is
+  previewed, no error is printed, and the player's binds are not rewritten.
+- Given a slot holding a weapon that is not in hand, when its number key is pressed, then that weapon is deployed in one
+  press: no menu, no confirm click, no switch sound, and the fire button is not swallowed.
+- Given a slot holding several weapons, when its key is pressed repeatedly, then the weapons cycle in slot order and
+  wrap; wrapping back to the weapon in hand does nothing.
+- Given an empty slot, the slot's only weapon already in hand, a dead or observing player, a hidden weapon HUD, or a
+  current weapon that refuses to be put away, then nothing happens (no menu, sound or error); the server enforces the
+  last case too.
+- Given a weapon with an empty magazine and no reserve, then its key still selects it.
+- Given an open HUD text menu, then the number keys still go to the menu.
+- Given Q (lastinv), then it still swaps to the previous weapon; the pick-up history still draws.
+- Given single-player and a listen server with a second client (prediction on), then all of the above hold, with no
+  `Host_Error`.
+- Given the Controls menu and the default key layout, then "Previous weapon" / "Next weapon" are not listed and the mouse
+  wheel, `[` and `]` are not bound to them by default; a player's existing binds are not rewritten (Q8).
+- Given the finished build, then `hud_fastswitch` is not registered or read, and a search for "fastswitch" in
+  `game/primext` and `content/` finds nothing.
+
+**Edge cases.** Old config.cfg with `hud_fastswitch` and wheel binds (one accepted console line, Q7); a slot key pressed
+while a switch is in progress, during a reload or during the last-shot animation; slot numbers beyond the last slot;
+prediction off (cl_lw 0).
+
+**Out of scope.** Any new selection UI; a mouse-wheel action (zoom or other); engine changes.
+
+**Priority.** Must. Depends on P11d (weapon slots) and P12t (slot positions); independent of the NPC tasks.
+
+**Open questions.** None (Q8 answered 2026-12-02: the Controls entries and default binds for next/previous weapon are
+removed, as P13r did for the flashlight).
+
+### Change log (P14)
+
+- 2026-12-02: F14.16 added (task `p14p-no-weapon-selection-hud/`) from the human's requirement of 2026-12-01 and the
+  architect's draft acceptance criteria; Q1 to Q7 approved by the human ("approve all"). Q8 raised by the product owner,
+  pending.
+- 2026-12-02: Q8 answered by the human ("I choose a"): "Previous weapon" / "Next weapon" leave the Controls menu and the
+  default key layout; acceptance criterion added to F14.16.
