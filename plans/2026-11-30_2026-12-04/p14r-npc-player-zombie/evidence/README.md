@@ -10,7 +10,7 @@ Runs: `scripts\run.bat x64 +map <map> +exec <cfg>` (cfgs in `cfg/`, 1600x900 win
 |---|---|---|
 | 1 | Class tree | `selftests.txt`: `tf_npc_server_selftest` 8 passed (zombie is a `CBaseNpcPlayerZombie`, `CBaseNpcPlayer`, `CNpcBase`, not a `CNpcHuman`; `npc_blackops` still a `CNpcHuman`; `npc_dev_player`), two compile-time `static_assert`s |
 | 2 | Animated like a player | `shots/zombie_stands_next_to_player.jpg` (zombie and player standing side by side, both on the floor), `zombie_side_stand.jpg`, `zombie_side_crouch.jpg`, `zombie_runs_at_player.jpg` (run gait), `zombie_strikes_player_1/2.jpg`, `zombie_strike_side.jpg` (the swing plays on the upper body while the legs are in the run gait); logs `TFNPC panim` (gait 1 idle, 3 walk, 4 run, 2 crouch idle, 6 jump; `blend0` aim pitch) |
-| 3 | Hand weapon, muzzle flash, none on the zombie | `shots/devplayer_mp7_in_hand.jpg`, `devplayer_awp_fire_flash.jpg`, `devplayer_usp_fire_flash.jpg` (p_ model in hand, class animation set, third-person muzzle flash); `tf_npc_spawn type=zombie mp7` -> `TFNPC spawn refused: a zombie never holds a weapon (mp7)` (`cfg/p14r_weapon.cfg`); `zombie_*` shots show empty hands |
+| 3 | Hand weapon, muzzle flash, none on the zombie | `shots/devplayer_mp7_in_hand.jpg`, `devplayer_*_side_flash.jpg`, `devplayer_*_front_flash.jpg`, `compare_*_npc_vs_player.jpg` (p_ model in hand, class animation set, third-person muzzle flash); `tf_npc_spawn type=zombie mp7` -> `TFNPC spawn refused: a zombie never holds a weapon (mp7)` (`cfg/p14r_weapon.cfg`); `zombie_*` shots show empty hands |
 | 4 | Movement | `log-excerpts.txt`: `TFNPC crouch on/off`, `jump`, `drop`, `landed`; a hunter crossing de_dust2_cz (3500 u) to a still player and striking it at t = 30 s (`dbg4`); 93 strikes at the crouch passage and 9 at the jump in `cfg/p14r_nav2.cfg`; no ladder: the row has no ladder bit, the map has `ladder=0`. **Swim: not shown** (de_dust2_cz and fy_dust_c11 have no water, see open issues) |
 | 5 | Attacks | `melee-stats.txt`: 379 strikes, primary 15 HP, secondary 65 HP, never more than 45 u (primary) / 30 u (secondary) away, 0.40 s between primaries, 1.20 s between secondaries (one swing at a time: after a secondary the next primary is 0.4 s later), the secondary on 19 % of the strikes within 32 u (a one-in-three roll per decision, taken only when the secondary is ready); pure rules in `TestNpcMelee` |
 | 6 | Teams | `TestNpcFaction` (every cell of the table); 375 strikes at the host and none at a zombie in every multi-zombie run; `cfg/p14r_team2.cfg`: Black Ops shoot a zombie (`TFNPC shot ... hit=npc_zombie`, the zombie dies); `cfg/p14r_team4.cfg`: zombie strikes a Black Ops (secondary 100 -> 35, then primaries, killed) |
@@ -28,15 +28,30 @@ Runs: `scripts\run.bat x64 +map <map> +exec <cfg>` (cfgs in `cfg/`, 1600x900 win
 - `zombie_stands_next_to_player.jpg`: a zombie (left) beside the player model of the host (third person, from behind): both stand on the floor, the zombie's origin is its hull centre.
 - `zombie_side_stand.jpg`, `zombie_side_crouch.jpg`: side view (`tf_npc_camside`), standing and crouched (`tf_dev_npc_crouch 1`; the duck hull, the feet on the floor).
 - `zombie_runs_at_player.jpg`: a hunting zombie running at the player. `zombie_strikes_player_1/2.jpg`, `zombie_strike_side.jpg`: the primary / secondary swing on the player (the host is in god mode).
-- `devplayer_*`: `npc_dev_player` holding an MP7 (aim pose), an AWP (fire, muzzle flash) and an HK USP (fire, muzzle flash).
+- `devplayer_*`, `compare_*`: `npc_dev_player` holding an MP7 and an AWP, firing; the flash at the p_ model muzzle (follow-up).
 - `death_flat_alive_before.jpg`, `death_flat_lying.jpg`: the same zombie before and after the kill, lying flat on the floor. `blackops_death_flat_lying.jpg`: the Black Ops, unchanged.
 - `mp_scoreboard_two_players.jpg`: the scoreboard of the listen server: two players, no zombie, no Black Ops.
-- `death_stairs_standing.jpg`, `death_ledge_edge_standing.jpg`, `death_ramp_standing.jpg`, `death_stairs_crouched.jpg`, `death_ledge_edge_crouched.jpg`, `death_ramp_crouched.jpg`: bodies on the stairs, at the ledge edge and on the ramp (standing zombie, and the zombie ducked with
+- `death_ledge_edge_standing.jpg`, `death_ramp_standing.jpg`, `death_stairs_crouched_side_level_a/b.jpg`: bodies on the stairs, at the ledge edge and on the ramp (standing zombie, and the zombie ducked with
   `tf_dev_npc_crouch 1`, the `crouch_die` sequence); a body across steps rests on the highest step under it and cannot touch every step. The flat standing case is `death_flat_lying.jpg`; the mid-jump case is in the table (`midjump`).
+
+
+## Follow-up (tf-base-93, after review of the first screenshots)
+
+- **Muzzle flash at the p_ model's muzzle.** The 5001 flash of a drawn shooter that holds a weapon (a player or a player-model NPC) was placed at attachment 0 of the PLAYER model, which on `zombie.mdl` is the right hand (bone 14), so it appeared at the hip / hand.
+  `HUD_StudioEvent` now takes the weapon's muzzle (attachment 0 of the p_ model, `R_StudioGetWeaponMuzzle`, already used by the tracers) for 5001 / 5011 / 5021 / 5031 and the dynamic light. The AWP was drawn in the NPC's hands before too; the first screenshot only showed it from too far.
+  New shots (`cfg/p14r_cam.cfg`, `cfg/p14r_cmp.cfg`): `devplayer_awp_side_flash.jpg`, `devplayer_awp_front_flash.jpg`, `devplayer_mp7_side_flash.jpg`, `devplayer_mp7_front_flash.jpg`, and `compare_awp_npc_vs_player.jpg` / `compare_mp7_npc_vs_player.jpg`
+  (NPC from the side, front and behind while firing; bottom right: the real player model of the host holding the same weapon next to the NPC, third person from behind). The single-player third-person camera cannot be moved around the host, so the player
+  reference is the rear view only; the host and the NPC use the same p_ model, the same hand bone and the same animation set.
+- **Corpse first seen after its death drawn standing: fixed (client).** Cause found with `tf_npc_ground_debug 3`: the corpse's first draw fell inside the 0.2 s fade of the previous gait sequence (gait idle -> none); the bone cache stored that
+  blended pose, and a body frozen on its last frame never recomputed it (the cache compares sequence, frame, blending and gait, not the time). `CheckBoneCache` now never keeps a pose that includes a fading blend.
+  The 4-of-4 repro (`cfg/p14r_death_flat2.cfg`, case A) now lies flat: `shots/death_flat_first_corpse_lying.jpg`.
+- **Scoreboard.** `mp_scoreboard_two_players.jpg` was a wrong file (another shot); recaptured with `+showscores` on the listen server with 3 zombies spawned (`cfg/p14r_mpA.cfg`): full shot and `mp_scoreboard_zoom.jpg` (two players, no NPC).
+- **Stairs, crouched, level with the step:** `death_stairs_crouched_side_level_a.jpg`, `_b.jpg` (`cfg/p14r_stairs.cfg`): the body lies on the top of the stair block. The ambiguous low-camera shots (stairs standing, ledge edge crouched, ramp crouched) were removed.
+- **Swim:** no map with water in the dev install; not shown, no map was built.
 
 ## Observations (honest limits, open issues)
 
-1. **A corpse first seen after its death can be drawn standing.** In `cfg/p14r_death.cfg` / `p14r_death_flat2.cfg` the very first zombie of a session (killed 110 u from a camera that then teleports to it with `tf_npc_camcorpse`) is drawn
+1. **(Fixed in the follow-up, see above.) A corpse first seen after its death could be drawn standing.** In `cfg/p14r_death.cfg` / `p14r_death_flat2.cfg` the very first zombie of a session (killed 110 u from a camera that then teleports to it with `tf_npc_camcorpse`) is drawn
    in the first frame of its death animation (standing) in 4 of 4 runs, while the log says the body is dead and settled (`gap 0.0`) and the renderer's bounds are those of a lying body. Every later corpse, and a corpse watched dying
    (`cfg/p14r_death_flat3.cfg`: camera beside it before the kill), lies flat. Tried: `EF_NOINTERP` at the end of the death animation (no effect, removed). Not found. The test spawner creates the first zombie after the map has loaded, so the engine logs `late precache of models/npc/zombie/zombie.mdl`
    for it (a map-placed zombie is precached with the map); that is the one thing that differs for the first zombie, but the flat3 run (also a late-precached first zombie, watched dying) is fine. Needs a look at the client.
