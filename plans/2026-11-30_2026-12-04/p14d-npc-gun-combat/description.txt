@@ -1,0 +1,49 @@
+P14d — the human NPC fights with its gun: sees and hears players, chases along waypoints, fires with the weapon's own accuracy (sustained-fire rule included), reloads (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: every question is decided (see architecture-design.md section 0). STATUS: READY for the developer, AMENDED 2026-12-01 for the test-build rule (P14e, own task, lands first): test and debug
+commands of this task exist only in the test build; the fork tags shift by one. The amendment was approved on 2026-12-01 (with P14e).
+UPDATE 2026-12-01 (human decisions relayed by the coordinator): decided Q1 (an integer team property on the NPC base class CNpcBase,
+-1 = no team; same-team NPCs never attack each other), Q4 and Q5 (SMG stops to fire 3-6 round bursts within 1 200 u with 0.25-0.5 s
+pauses; sniper stops, crouches, single shots, moves only without line of sight), Q7 (min-accuracy and max-accuracy properties in
+percent: 100 % straight at the target, 0 % up to 45 degrees off, the weapon spread and sustained-fire rule on top), Q8 (a
+reserve-ammo property, -1 = unlimited). New open questions: Q15 (players count as "no team" for NPCs), Q16 (accuracy rises from min
+to max with aim-in time, deviation drawn per shot), Q17 (an NPC out of ammunition stops attacking). Final round: Q15, Q16, Q17 accepted;
+the other questions are approved at their defaults.
+Feature ID: none yet (suggested F14.4).
+
+Depends on: P14c (CNpcHuman, the Black Ops NPC, its weapon and animation set), P14b (navigation), P10a/P12u/P12w (tf_accuracy profiles
+and the sustained-fire rule), P11c (tf_ballistics bullet damage), P13o (a shot pushes a weapon on the ground). Fork branch
+tf/p14d-npc-gun-combat from P14c's tag (likely tf-base-73), tag tf-base-N+1 (likely tf-base-74); then the hl PR (gitlink, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "For now, this NPC can only use gun, when we implement Grenade, it can use grenade too"
+  (with the P14c requirement: a Black Ops NPC with a random submachine gun or sniper rifle, navigating by foot on SyPB waypoints.)
+
+User story:
+  - As a player in single-player or on a listen server, the Black Ops soldiers notice me when I come into view or fire near them,
+    run along the map's waypoints to get a shot at me, stop and fire their submachine guns in short bursts or take single sniper
+    shots, reload when empty, and lose accuracy when they hold the trigger, exactly as I do with the same weapon.
+
+Acceptance criteria (draft):
+  1. Every NPC has a team (property on the NPC base class, -1 = no team). NPCs on the same team never attack or damage each other;
+     NPCs of different teams, and no-team NPCs, fight each other; every living player is an enemy of every NPC (players count as no
+     team for now, Q15). It sees within its view cone and range and hears combat sounds.
+  2. Seeing a player it attacks with its only weapon (no melee, no grenade: the grenade attack is left as an extension point for the
+     future grenade task). An SMG holder chases by waypoints until in range, then stops and fires bursts; a sniper stops where it can
+     see the target, settles, and fires single shots at the weapon's cycle time.
+  3. Every shot uses the weapon's damage, range falloff and bullet type and the same accuracy model as a player holding it
+     (tf_accuracy profile and sustained-fire row: drop per shot, minimum accuracy, recovery while still), on top of the NPC's own
+     aim error: the NPC has min-accuracy and max-accuracy properties (percent; 100 % aims straight at the target, 0 % up to 45 degrees
+     off in any direction), its current accuracy rising from min to max while it keeps the target in its view cone. Even at 100 % the
+     weapon still loses accuracy under sustained fire.
+  4. The magazine empties and the NPC reloads (weapon reload time, the model's reload animation) from its reserve-ammo property
+     (default -1 = unlimited); with a limited reserve that runs dry it stops attacking; the weapon it drops on death keeps the rounds
+     left in the magazine (not the reserve).
+  5. When the target is lost the NPC runs to the last known position by waypoints, searches, then goes back to patrol.
+  6. Fire sound, muzzle light and (for weapons with tracers) a tracer show the shot to every client that can hear / see it; the
+     NPC itself is always sent to clients (P14c Q12: no anti-wallhack culling for NPCs).
+  7. Clean x64 build; self-tests pass; logged single-player and listen-server runs on de_dust2_cz with an SMG NPC and a sniper NPC
+     engaging, the TFNPC shot log showing the accuracy drop and recovery, a reload, a chase by waypoints; no Host_Error.

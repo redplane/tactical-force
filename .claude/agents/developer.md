@@ -69,7 +69,7 @@ binding. If something you need is not covered here, **stop and report it**.
 - **Database diagram:** not applicable (no database).
 - **Build / run / test commands (x64; the scripts call vcvars themselves):**
   `scripts\build-engine.bat x64`, `scripts\build-game.bat` (real game) or `scripts\build-game.bat x64 test` (test game), `scripts\build-tools.bat` (map/model
-  compilers), `scripts\run.bat x64 +map <map>` (listen server: add `+maxplayers 4`). There is no
+  compilers), `scripts\run.bat x64 +map <map>` (listen server: add `+maxplayers 4`). `run.bat` opens a 1600x900 window by default (`TF_WINDOW_SIZE=WxH` overrides it): always launch with it. There is no
   automated test suite yet: a task's tests are a clean x64 build plus a logged smoke run
   (single-player map, listen server with a second client, no `Host_Error`). No lint step.
 - **Pull requests:** GitHub, `gh pr create --base <base>` in `redplane/tactical-force` or

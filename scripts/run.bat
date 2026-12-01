@@ -4,6 +4,7 @@ rem Usage: scripts\run.bat [x64] [extra engine args, e.g. +map de_crossfire  or 
 rem Half-Life data is read (read-only) from %HL_ROOT%\valve; default HL_ROOT is D:\Games.
 rem x86 is deferred (investigation P1 F3b).
 rem Env: TF_EXPECT_KIND=game|test  refuse to run (exit 1) when the installed build kind (bin\BUILD_KIND.txt, P14e) differs.
+rem      TF_WINDOW_SIZE=WxH         the window size (default 1600x900, windowed; the engine flags -width / -height).
 setlocal
 rem Resolve paths BEFORE any shift: shift also moves %0.
 for %%I in ("%~dp0..") do set ROOT=%%~fI
@@ -38,5 +39,11 @@ shift
 goto collect
 
 :launch
+if "%TF_WINDOW_SIZE%"=="" set TF_WINDOW_SIZE=1600x900
+set WINW=
+set WINH=
+for /f "tokens=1,2 delims=xX" %%A in ("%TF_WINDOW_SIZE%") do (set WINW=%%A& set WINH=%%B)
+if "%WINW%"=="" (echo run: TF_WINDOW_SIZE must be WxH, for example 1600x900 & exit /b 1)
+if "%WINH%"=="" (echo run: TF_WINDOW_SIZE must be WxH, for example 1600x900 & exit /b 1)
 cd /d "%ROOT%\dist\%ARCH%" || exit /b 1
-start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed%ARGS%
+start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%ARGS%
