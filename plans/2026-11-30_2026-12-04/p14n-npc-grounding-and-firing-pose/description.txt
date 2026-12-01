@@ -1,0 +1,33 @@
+P14n — the Black Ops NPC looks grounded (no hovering run, no float on stairs and slopes) and keeps its legs straight while it fires (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass (the human
+approved architect drafts for P14h to P14m on 2026-12-01; this draft follows the same rule and awaits his approval).
+Feature ID: none yet (suggested F14.14).
+
+Depends on: P14c (CNpcHuman, the Black Ops model and its animation rows), P14d (aiming, bursts, reload, the sniper crouch), P14e (test
+build), P14f (the "NPC floating report", which changed no code). Fork branch tf/p14n-npc-grounding-and-firing-pose from the latest
+tf-base-N at the time (planned tf-base-86, after P14m), tag tf-base-N+1; hl branch features/p14n-npc-grounding-and-firing-pose (gitlink,
+plan, evidence). Overlap: none with P14j (client/render/gl_studio_*.cpp are read, not changed).
+
+Requirement (the human's words, via the coordinator):
+  1. "Why does the NPC still float on the ground? I thought it was fixed."
+  2. "When the NPC shoots, the legs don't seem to be straight."
+
+User story:
+  - As a player, the NPCs I fight look planted on the ground when they stand, walk, run and take stairs or ramps, and stand on straight
+    legs when they shoot, so they read as soldiers, not as figures sliding in the air.
+
+Acceptance criteria (draft; the look is judged by the human from screenshots, no measured-fit criterion):
+  1. Running: the run animation no longer plays as a slow-motion sprint; its playback rate has a floor (the value tuned by eye from side-on
+     screenshots, a type-row constant), accepting a little foot slide.
+  2. Stairs and slopes: the drawn NPC follows the floor under its centre (a client-side, draw-only offset of at most one stair step,
+     smoothed); its hitbox and server position do not change.
+  3. Contact: a soft dark contact shadow under each NPC on the ground (client, draw-only), so the feet read as touching the floor.
+  4. Firing standing: the legs play a straight standing pose (a legs layer under the firing upper body); the upper body, the aim and the
+     muzzle keep the current firing sequence. The same legs layer holds during the standing reload.
+  5. The sniper keeps kneeling to fire (P14d) unless the human decides otherwise (design question).
+  6. Test build: the tuning settings, a TFNPC debug line with the drawn offset and the legs layer, self-test groups for the pure rules.
+  7. Clean x64 builds of both kinds; self-tests pass; side-on foot-level screenshots and eye-level screenshots on de_dust2_cz and on
+     fy_dust_c11 (standing, walking, running, stairs, a ramp, firing with an SMG, firing with a sniper rifle, reloading), before and after,
+     approved by the human; a listen server with a second client (the second client sees the same); a real-build smoke run; no
+     Host_Error. Developer rules of P14f section 8 apply (own worktree and dist, never D:\big-projects\hl\dist\x64, stop only own PIDs).

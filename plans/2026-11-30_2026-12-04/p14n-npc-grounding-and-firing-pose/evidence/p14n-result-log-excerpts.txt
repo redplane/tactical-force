@@ -1,0 +1,47 @@
+== self-tests (test build, after rebase on tf-base-85)
+tf_accuracy_selftest: 312 passed, 0 failed
+tf_crosshair_selftest: 202 passed, 0 failed
+tf_hud_selftest: 147 passed, 0 failed
+tf_minimap_selftest: 48 passed, 0 failed
+tf_nav_selftest: 143 passed, 0 failed
+tf_npc_selftest: 274 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 126 passed, 0 failed, 0 skipped
+tf_scope_selftest: 127 passed, 0 failed
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 448 passed, 0 failed
+tf_weapons_selftest: 789 passed, 0 failed
+
+== real-build smoke (de_dust2_cz, 6 s of NPC patrol, no Host_Error)
+0
+5
+
+== firing / reload / run rate (r1)
+      1 seq=1 gait=0
+     14 seq=16 gait=7
+      1 seq=17 gait=7
+      6 seq=21 gait=0
+      1 seq=31 gait=0
+      2 seq=36 gait=0
+      3 seq=7 gait=0
+      1 seq=8 gait=0
+      1 act=4 ideal=4 seq=1 frame=149.8 framerate=0.70 groundspeed=519.4
+      1 act=4 ideal=4 seq=1 frame=231.9 framerate=0.70 groundspeed=519.4
+      1 act=4 ideal=4 seq=1 frame=241.7 framerate=0.70 groundspeed=519.4
+
+== listen server, second client (mpA): client TFNPCDRAW gait values
+    174 gait=7
+0
+
+== stairs: gap 16 hanging NPC, snap 0 vs 1 (c1)
+     21 gap=16.0 offset=-16.0 target=-16.0
+     14 gap=16.0 offset=0.0 target=0.0
+
+== aim pitch (z1, z2, r2)
+TFNPC pitch idx=30 pitch=-30.0 blend=212 controller=255
+TFNPC pitch idx=30 pitch=30.0 blend=42 controller=0
+TFNPC pitch idx=30 pitch=0.0 blend=127 controller=127
+TFNPC pitch idx=44 pitch=-17.8 blend=177 controller=203
+TFNPC pitch idx=44 pitch=45.0 blend=0 controller=0
+TFNPC pitch idx=44 pitch=-17.8 blend=177 controller=203
+TFNPC pitch idx=44 pitch=45.0 blend=0 controller=0
