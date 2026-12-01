@@ -1,0 +1,18 @@
+Obstacle breaking on tf_breaktest (P14g map; test build).
+
+before (tf-base-90) trial 40: TFNPC breaktrial start n=40 chance=30 | TFNPC breaktrial done n=40 decisions=40 breaks=11 share=27.5 timeouts=0
+after commit 1 trial 40: TFNPC breaktrial start n=40 chance=30 | TFNPC breaktrial done n=40 decisions=40 breaks=14 share=35.0 timeouts=0
+after commit 2 trial 40: TFNPC breaktrial start n=40 chance=30 | TFNPC breaktrial done n=40 decisions=40 breaks=14 share=35.0 timeouts=0
+
+--- before whole run (chance 100)
+TFNPC break idx=17 roll obstacle=10 clearcost=3790 breakcost=883 chance=100 roll=32.0 result=break
+TFNPC break idx=17 obstacle=10 class=func_breakable health=60 reason=shortcut result=start dist=390
+TFNPC break idx=17 obstacle=10 reason=shortcut health=0 shots=1 result=broken
+--- after commit 1 whole run
+TFNPC break idx=17 roll obstacle=10 clearcost=3235 breakcost=1437 chance=100 roll=50.1 result=break
+TFNPC break idx=17 obstacle=10 class=func_breakable health=60 reason=shortcut result=start dist=390
+TFNPC break idx=17 obstacle=10 reason=shortcut health=0 shots=3 result=broken
+--- after commit 2 whole run
+TFNPC break idx=17 roll obstacle=10 clearcost=3687 breakcost=1333 chance=100 roll=40.6 result=break
+TFNPC break idx=17 obstacle=10 class=func_breakable health=60 reason=shortcut result=start dist=390
+TFNPC break idx=17 obstacle=10 reason=shortcut health=0 shots=1 result=broken

@@ -1,0 +1,13 @@
+Death on the floor (project rule): p14q_death.cfg / p14q_death2.cfg on de_dust2_cz, test build. Each NPC is placed (tf_npc_place), killed with tf_npc_killall; log TFNPC corpse settled.
+gap = origin minus the floor straight below (0 = the box rests on the floor); lowbone = lowest bone above the floor; restafter = clearance of the lowest-clearance bone after the P14o rest move (0 = touching the step / ramp / floor).
+Cells: gap / lowbone / restafter. before = tf-base-90, after1 = commit 1 (pure moves), after2 = commit 2 (Idle). crouch = AWP sniper killed while kneeling (TfEngage at the kill, tf_npc_info shown in the logs).
+
+case             before                   after1                   after2                   crouch state at kill (before / after1 / after2)
+flat_stand       0.0 / 3.7 / 0.2          0.0 / 3.7 / 0.2          0.0 / 3.7 / 0.2          
+stairs_stand     0.0 / 2.7 / 0.0          0.0 / -0.4 / 0.0         0.0 / 0.5 / 0.0          
+edge_stand       0.0 / 17.0 / -18.5       0.0 / 0.5 / 0.0          0.0 / 0.5 / 0.0          
+ramp_stand       -0.0 / 3.7 / -0.1        -0.0 / 6.4 / 0.0         -0.0 / 1.0 / 0.0         
+flat_crouch      0.0 / 3.7 / 0.2          0.0 / 3.7 / 0.2          0.0 / 3.7 / 0.2          ('combat', 'TfEngage') / ('combat', 'TfEngage') / ('combat', 'TfEngage')
+stairs_crouch    0.0 / 0.5 / 0.0          0.0 / 0.5 / 0.0          0.0 / 0.5 / 0.0          ('combat', 'TfEngage') / ('combat', 'TfEngage') / ('combat', 'TfEngage')
+edge_crouch      0.0 / 18.7 / -16.8       0.0 / 0.5 / 0.0          0.0 / 0.5 / 0.0          ('idle', 'TfGuard') / ('combat', 'TfEngage') / ('combat', 'TfEngage')
+ramp_crouch      -0.0 / 5.2 / 0.0         -0.0 / 1.9 / 0.0         -0.0 / 1.9 / 0.0         ('combat', 'TfEngage') / ('combat', 'TfGuardTurn') / ('combat', 'TfEngage')

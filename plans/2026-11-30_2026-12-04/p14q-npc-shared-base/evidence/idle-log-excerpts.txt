@@ -1,0 +1,148 @@
+IDLE phase A (host hidden, 60 s, mission idle, de_dust2_cz): 14 look directions
+  yaw sequence: [271, 338, 259, 306, 100, 250, 127, 76, 248, 330, 64, 178, 127, 314]
+  hold time next= (s): min 3.0 max 5.4 ; turn between successive directions (degrees, shortest arc): min 47 max 173 (expected 45..180 from the yaw it faced, which the log does not show while it is still turning)
+
+--- p14q_idle1: phase B (host far, visible, then hidden): sequence of schedules and info lines
+IDLE_PHASE_B_charge_then_hide 
+TFNPC sched idx=41 idle state=1 enemy=none dist=0 see=0
+TFNPC sched idx=41 chase state=2 enemy=player dist=1191 see=0
+TFNPC sched idx=41 engage state=2 enemy=player dist=1191 see=1
+IDLE_PHASE_B_host_hidden 
+TFNPC info idx=41 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=9 goal=0 state=combat sched=TfEngage clip=30 reserve=-1 origin=280 -800 0 mission=idle idlegoal=idle target=0 anchor=280,-800,0 r
+TFNPC info: 1 NPCs (tf_npc=1 count=4 respawn=0)
+TFNPC sched idx=41 search state=2 enemy=player dist=2392 see=0
+TFNPC sched idx=41 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=41 dist=1179 anchor=280 -800 0
+TFNPC sched idx=41 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=41 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=9 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=286 -800 0 mission=idle idlegoal=idle target=0 anchor=280,-800,0 r=51
+TFNPC info: 1 NPCs (tf_npc=1 count=4 respawn=0)
+TFNPC info idx=41 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=9 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=286 -800 0 mission=idle idlegoal=idle target=0 anchor=280,-800,0 r=51
+TFNPC info: 1 NPCs (tf_npc=1 count=4 respawn=0)
+IDLE_PHASE_C_displaced 
+TFNPC sched idx=41 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=41 dist=1280 anchor=280 -800 0
+TFNPC sched idx=41 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=41 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=9 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=278 -800 0 mission=idle idlegoal=idle target=0 anchor=280,-800,0 r=51
+TFNPC info: 1 NPCs (tf_npc=1 count=4 respawn=0)
+TFNPC info idx=41 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=9 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=278 -800 0 mission=idle idlegoal=idle target=0 anchor=280,-800,0 r=51
+TFNPC info: 1 NPCs (tf_npc=1 count=4 respawn=0)
+IDLE_PHASE_end 
+
+--- p14q_idle2: mission idle|defend (36), radius 300
+IDLEDEF_PHASE_spawn 
+TFNPC sched idx=53 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=53 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=5 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=-219 -800 55 mission=defend|idle idlegoal=idle target=0 anchor=-220,-
+IDLEDEF_PHASE_host_in_view 
+TFNPC sched idx=53 chase state=2 enemy=player dist=689 see=0
+TFNPC leash idx=53 goal clamped to node 374
+TFNPC sched idx=53 engage state=2 enemy=player dist=432 see=1
+TFNPC sched idx=53 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=53 dist=285 anchor=-220 -800 55
+TFNPC sched idx=53 investigate state=3 enemy=none dist=0 see=0
+TFNPC sched idx=53 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=53 dist=285 anchor=-220 -800 55
+TFNPC info idx=53 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=376 goal=-1 state=idle sched=TfIdleReturn clip=19 reserve=-1 origin=-261 -782 65 mission=defend|idle idlegoal=return target=0 anc
+TFNPC sched idx=53 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=53 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=5 goal=-1 state=idle sched=TfIdle clip=19 reserve=-1 origin=-225 -798 56 mission=defend|idle idlegoal=idle target=0 anchor=-220,-
+TFNPC info idx=53 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=5 goal=-1 state=idle sched=TfIdle clip=19 reserve=-1 origin=-225 -798 56 mission=defend|idle idlegoal=idle target=0 anchor=-220,-
+IDLEDEF_PHASE_host_far 
+TFNPC info idx=53 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=5 goal=-1 state=idle sched=TfIdle clip=19 reserve=-1 origin=-225 -798 56 mission=defend|idle idlegoal=idle target=0 anchor=-220,-
+IDLEDEF_PHASE_end 
+
+--- p14q_idle3 on fy_dust_c11 (no waypoints): off the waypoints, cannot path back, no path to the enemy
+TFNAV load map=fy_dust_c11 result=missing
+TFNPC spawn skipped: no waypoints
+OFFWP_PHASE_A_spawn_and_fight 
+TFNPC sched idx=48 idle state=1 enemy=none dist=0 see=0
+TFNPC sched idx=48 chase state=2 enemy=player dist=70 see=0
+TFNPC chase idx=48 no path: facing it for 3 s
+TFNPC sched idx=48 engage state=2 enemy=player dist=70 see=1
+TFNPC sched idx=48 idle state=1 enemy=none dist=0 see=0
+TFNPC sched idx=48 investigate state=3 enemy=none dist=0 see=0
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=alert sched=TfInvestigate clip=29 reserve=-1 origin=-916 144 -80 mission=idle idlegoal=idle target=0 anchor=-916
+OFFWP_PHASE_B_displaced_return 
+TFNPC place idx=48 feet=-1316 144 -80.0 yaw=0
+TFNPC sched idx=48 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=48 dist=400 anchor=-916 144 -80
+TFNPC sched idx=48 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=idle sched=TfIdle clip=29 reserve=-1 origin=-912 152 -80 mission=idle idlegoal=idle target=0 anchor=-916,144,-80
+TFNPC place idx=48 feet=-916 -256 -64.0 yaw=0
+TFNPC sched idx=48 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=48 dist=400 anchor=-916 144 -80
+TFNPC sched idx=48 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=idle sched=TfIdle clip=29 reserve=-1 origin=-916 151 -80 mission=idle idlegoal=idle target=0 anchor=-916,144,-80
+OFFWP_PHASE_B2_cannot_path_back 
+TFNPC sched idx=48 idle_return state=1 enemy=none dist=0 see=0
+TFNPC return idx=48 dist=4847 anchor=-916 144 -80
+TFNPC return idx=48 dist=4847 anchor=-916 144 -80
+TFNPC idle idx=48 return failed: idling here dist=4847
+TFNPC sched idx=48 idle state=1 enemy=none dist=0 see=0
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=idle sched=TfIdle clip=29 reserve=-1 origin=3000 3000 3000 mission=idle idlegoal=idle target=0 anchor=-916,144,-
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=idle sched=TfIdle clip=29 reserve=-1 origin=3000 3000 3000 mission=idle idlegoal=idle target=0 anchor=-916,144,-
+OFFWP_PHASE_C_unreachable_host 
+TFNPC place idx=48 feet=-916 144 -80.0 yaw=0
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=idle sched=TfIdle clip=29 reserve=-1 origin=-916 144 -80 mission=idle idlegoal=idle target=0 anchor=-916,144,-80
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=-1 goal=-1 state=idle sched=TfIdle clip=29 reserve=-1 origin=-916 144 -80 mission=idle idlegoal=idle target=0 anchor=-916,144,-80
+OFFWP_PHASE_end 
+
+--- p14q_idlesave: single-player save and load with an Idle NPC
+IDLESAVE_INFO_BEFORE_SAVE 
+TFNPC info idx=53 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=373 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=-620 -800 128 mission=idle idlegoal=idle target=0 anchor=-620,-800,
+Saving game to save/p14q_idle.sav...
+IDLESAVE_SAVED 
+IDLESAVE_KILLED 
+TFNPC info idx=53 type=npc_blackops weapon=none ability=walk|run health=50/5 team=1 dead=1 patrolling=0 node=373 goal=-1 state=dead sched=Die clip=30 reserve=-1 origin=-620 -800 128 mission=idle idlegoal=idle target=0 anchor=-620,-800,128 r
+Loading game from save/p14q_idle.sav...
+IDLESAVE_LOADED 
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=373 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=-620 -800 128 mission=idle idlegoal=idle target=0 anchor=-620,-800,
+IDLESAVE_20S_AFTER_LOAD 
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=373 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=-620 -800 128 mission=idle idlegoal=idle target=0 anchor=-620,-800,
+
+--- listen server (+maxplayers 4) with a second client, test build, Idle NPCs + Black Ops
+client connected at 0.92 sec
+MP_HOST_BEGIN 
+players :  1 active (4 max)
+TFNPC spawn idx=48 type=blackops weapon=mp7 ability=walk|run health=100 team=1 head=2 node=374 wmodel=87 acc=60-97 reserve=-1
+TFNPC spawn idx=49 type=blackops weapon=mp7 ability=walk|run health=100 team=1 head=2 node=375 wmodel=87 acc=60-97 reserve=-1
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=374 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=-455 -704 114 mission=idle idlegoal=idle target=0 anchor=-456,-704,
+TFNPC info idx=49 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=375 goal=-1 state=idle sched=TfIdle clip=30 reserve=-1 origin=-415 -704 104 mission=idle idlegoal=idle target=0 anchor=-416,-704,
+TFNPC info idx=48 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=0 node=374 goal=-1 state=alert sched=TfInvestigate clip=5 reserve=-1 origin=-482 -692 120 mission=idle idlegoal=idle target=0 anchor=-45
+TFNPC info idx=49 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=375 goal=374 state=idle sched=TfIdle clip=30 reserve=-1 origin=-354 -697 88 mission=idle idlegoal=idle target=0 anchor=-416,-704,
+MP_HOST_END 
+players :  2 active (4 max)
+
+--- real build (TF_EXPECT_KIND=game), +set tf_npc_test_mission 32, 80 s
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFNPC spawn idx=30 type=blackops weapon=ar-10 ability=walk|run health=100 team=1 head=2 node=0 wmodel=85 acc=60-97 reserve=-1
+TFNPC spawn idx=40 type=blackops weapon=awp ability=walk|run health=100 team=1 head=1 node=373 wmodel=71 acc=60-97 reserve=-1
+TFNPC spawn idx=41 type=blackops weapon=mp7 ability=walk|run health=100 team=1 head=0 node=372 wmodel=87 acc=60-97 reserve=-1
+TFNPC spawn idx=44 type=blackops weapon=mp7 ability=walk|run health=100 team=1 head=0 node=374 wmodel=87 acc=60-97 reserve=-1
+TFNPC spawn pass source=player-spawn-swap class=info_player_deathmatch spots=20 free=20 wanted=4 spawned=4
+REAL_BEGIN 
+"tf_npc_test_mission" is "32"
+Unknown command: tf_npc_info
+Unknown command: tf_npc_mission
+Unknown command: tf_npc_selftest
+REAL_END 
+
+--- real build, +set tf_npc_test_mission 3 (contrast)
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+REAL_BEGIN 
+"tf_npc_test_mission" is "3"
+Unknown command: tf_npc_info
+Unknown command: tf_npc_mission
+Unknown command: tf_npc_selftest
+TFSHOT hit player hitgroup=8 distance=294 damage=23
+TFSHOT hit player hitgroup=8 distance=292 damage=23
+TFSHOT hit player hitgroup=1 distance=330 damage=23
+REAL_END 
+
+--- real build listen server with a second client
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+client connected at 0.61 sec
+players :  1 active (4 max)
+players :  2 active (4 max)
+

@@ -1,0 +1,30 @@
+Black Ops regression, scenario p14q_reg.cfg on de_dust2_cz (test build, tf_npc_debug 1, host god, 4 default NPCs, 60 s per mission section, 4 NPCs).
+Each cell: before (tf-base-90) / after commit 1 (pure moves) / after commit 2 (Idle). Random choices (seeded from the clock) differ from run to run: compare shape, not equality.
+
+metric              default         hunt            patrol          defend          all7            guard           kill            trial           
+corpse:armed        0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           4/4/4           0/0/0           
+corpse:removed      0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           4/4/4           0/0/0           
+corpse:settled      0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           4/4/4           0/0/0           
+death               0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           4/4/4           0/0/0           
+goal:guard          0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           4/4/4           0/0/0           0/0/0           
+goal:hunt           4/4/4           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+goal:patrol         3/4/4           4/4/4           4/4/4           0/0/0           0/0/0           0/0/0           0/0/0           15/14/14        
+goal:patrol_area    0/0/0           0/0/0           0/0/0           0/0/0           3/2/3           0/0/0           0/0/0           0/0/0           
+goal:wander         0/0/0           0/0/0           0/0/0           3/2/3           0/0/0           0/0/0           0/0/0           0/0/0           
+hitplayer           2/2/2           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+hunt:held           52/37/22        0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+hunt:pick           64/48/30        0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+return              0/0/0           0/0/0           0/0/0           45/67/28        39/76/37        0/0/0           0/0/0           0/0/0           
+sched:chase         1/1/1           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+sched:engage        1/1/1           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+sched:guard         0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           4/4/4           0/0/0           0/0/0           
+sched:hunt          4/4/4           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+sched:investigate   2/1/1           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+sched:patrol        3/5/5           2/0/0           0/0/0           0/0/0           3/2/3           0/0/0           0/0/0           15/14/14        
+sched:return        0/0/0           0/0/0           0/0/0           3/4/4           0/0/0           0/0/0           0/0/0           0/0/0           
+sched:wander        0/0/0           0/0/0           0/0/0           3/2/3           0/0/0           0/0/0           0/0/0           0/0/0           
+shot                6/11/10         0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+spawn               0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           15/14/14        
+speed_mean:run      278/275/275     0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           0/0/0           
+speed_mean:walk     126/121/119     116/116/118     121/123/119     118/116/125     110/121/119     0/120/0         0/0/0           120/124/120     
+stuck               4/12/12         6/0/0           0/0/8           1/4/4           4/2/8           0/0/0           0/0/0           0/0/0           
