@@ -1,7 +1,7 @@
 # P14j implementation plan: studio additive (and masked) embedded textures
 
-STATUS: PLAN, waiting for the human's approval. Developer plan, 2026-12-01. Contract: `description.txt` + `architecture-design.md`
-(APPROVED 2026-12-01, Q1 every model, Q2 masked too). No code is written yet.
+STATUS: IMPLEMENTED (plan approved by the human 2026-12-01, Q-A and Q-B at their defaults). Result in section 7. Developer plan, 2026-12-01. Contract: `description.txt` + `architecture-design.md`
+(APPROVED 2026-12-01, Q1 every model, Q2 masked too). 
 
 ## 1. Branch / PR plan and workspace
 
@@ -76,3 +76,33 @@ Screenshots are cropped or downscaled and size-checked before commit; no Valve o
 - Q-B: if FWGS reports no alpha for embedded masked textures, add the shader palette test (untestable on screen) or document the gap? **Document the gap, ask before adding shader code.**
 
 No contradiction found in `description.txt`.
+
+## 7. Result (2026-12-01)
+
+Fork PR redplane/PrimeXT#83 (merge commit c1918823), tag **tf-base-82**; hl gitlink = tf-base-82.
+
+**Deviations from the plan (all small)**
+- **Embedded masked textures: no change.** The existing code already alpha-tests a `STUDIO_NF_MASKED` mesh without `STUDIO_NF_HAS_ALPHA` (`DrawSingleMesh`: `GL_AlphaTest( GL_TRUE )`, the solid path). Setting `HAS_ALPHA` would have moved it into the sorted alpha-blend path (worse, not GoldSrc). So `LoadStudioMaterials` only sets the new flag for embedded additive textures; `Classify` still returns `AlphaTest` for a masked mesh without alpha (rule, self-test, documented). No installed model has one, so nothing to check on screen (Q-B gap documented, no shader workaround added).
+- Bit `1<<22` of the material flags was unused anywhere in the fork (grep of client, engine, common, game_shared), so `STUDIO_NF_TF_ADDITIVE_BLEND = (1<<22)` in `engine/studio.h`.
+- `Classify( additive/masked, alpha, a2c )` for alpha + a2c returns `Opaque` (as the design table: that case is drawn in the solid pass with alpha-to-coverage today).
+- `tf_dev_npc_head` added (Q-A): server cvar in `tf_npc_spawner.cpp`, test build only (`ForcedHead()` returns -1 in the real game).
+- The test-build `TestStudioBlendBlackops` strips the `.bmp` of the model's texture names (they are stored as `Laser_beam.bmp`).
+
+**Files (fork):** new `client/render/tf_studio_blend.h`, `client/tf_studio_blend_selftest.cpp` (+ `client/CMakeLists.txt`, registered in `hud_sniper_scope.cpp` next to the scope self-test); changed `engine/studio.h` (flag), `client/render/gl_studio_init.cpp`, `client/render/gl_studio_draw.cpp`, `game_dir/glsl/forward/scene_studio_fp.glsl`, `server/npc/npc_human.cpp`, `server/npc/tf_npc_spawner.{h,cpp}`, `TACTICAL_FORCE.md`. No FGD, back-weapon or ground file (no weapon).
+
+**Tests**
+- `tf_studio_blend_selftest` (test build): 19 passed, 0 failed, 0 skipped (`evidence/selftest-testbuild-engine.log`).
+- Clean x64 builds of both kinds (`build-game.bat x64 test` and `x64`), no new warnings in the touched files.
+- Listen server with a second client (`+maxplayers 4`, second instance `-rodir D:/Games`): test build `evidence/mp-test-host-engine.log`, real build `evidence/smoke-real-mp-host-engine.log`; both log `2 active (4 max)`, 0 `Host_Error`.
+- Real-build single-player smoke (`evidence/smoke-real-sp-engine.log`): `TFBUILD kind=game`, NPCs spawn, `tf_studio_blend_selftest`, `tf_dev_npc_head` and `tf_npc_info` answer `Unknown command`, 0 `Host_Error`. The only `Error:` lines (missing `sound/materials/pstep_*.wav`, unhandled `u_Color`/`u_ProjectionMatrix` uniforms, `Monster ... stuck in wall` from the close-up spawns) are old, also present before this change.
+
+**Screenshots (evidence/screenshots, JPEG, left = before = tf-base-81 renderer with the same test helpers, right = after; test build, `gl_renderer 1`, de_dust2_cz, 1600x900 crop 800x450 each side)**
+- `01` laser dark close, `02` laser dark farther, `03` laser bright close, `04` laser bright farther, `05` laser against the sky close: the beam is a solid dark-edged line before and a translucent red glow after (on the bright sky it is a faint pink line, as in the model viewer; on the dark wall it fades into the wall).
+- `06`/`07` head 02 goggles front and side: the lens was an opaque dark disc, the eyes now show through the glass.
+- `08`/`09` head 03 lens front and side: the red beam block was solid and is now a translucent glow; the red lens dots glow.
+- `10` unchanged check (MP7 view model, AWP view model, third-person player model; before | after): identical.
+- The pairs compare the same spot, but the NPC head turn differs a little between runs (idle look direction), so the laser angle differs between the two columns; this is not part of the change. "Before" is a build of the same source with the three renderer files reverted, so both columns have `tf_dev_npc_head`.
+- Not done: a dedicated screenshot of the beam hidden behind a wall and of "no shadow". The depth test stays enabled (the beam in `01`/`02` ends at the wall it hits), and the shadow and light passes return before the mesh is added (code review only).
+- `evidence/mkcfg.py`, `p14j_run.cfg`, `p14j_u.cfg` are the scripted-run generators and configs.
+
+**Cleanup state:** no branch or worktree deleted; the worktree `D:\big-projects\hl-p14j` keeps its own `dist\x64`; only my own xash3d PIDs were stopped; `D:\big-projects\hl` and its `dist\x64` were not touched.
