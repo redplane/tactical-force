@@ -79,7 +79,7 @@ None.
 ## 8. Result (implemented 2026-12-01)
 
 Fork: branch `tf/p14i-last-shot-animation` from `tf-base-80`, one code commit (58687dc), fork PR #82 (merge commit), tag **tf-base-81** (merge commit `dca7276`, the hl gitlink).
-All builds and runs in `D:ig-projects\hl-p14i` with its own `distd`; `D:ig-projects\hl\distd` was not touched; each run stopped only the PID it started (`.tools/run1.sh`, `.tools/mp.sh`).
+All builds and runs in the worktree `D:ig-projects\hl-p14i` with its own `distd`; `D:ig-projects\hl\distd` was not touched; each run stopped only the PID it started (`.tools/run1.sh`, `.tools/mp.sh`).
 
 Implemented as planned (section 2). Deviations, all small:
 - The self-test hold check uses a magazine with **no reserve ammo**: an empty weapon with reserve ammo reloads by itself when the shoot animation ends (`tf_reload_gate::AutoReloadDue`, unchanged, so the pose is held "until the reload"). With no ammo at all the pose stays. The first test run failed 4 checks on exactly this (reserve 60 started the auto reload); the test was fixed, not the rule.
