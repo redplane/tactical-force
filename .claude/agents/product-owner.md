@@ -29,6 +29,7 @@ If a requirement conflicts with it, record that as an open question.
   `tf_build::DebugLevel`); real-game settings, the game logic they exercise and the `TF...` log lines are in both. Evidence runs use
   the test build (`TF_EXPECT_KIND=test`); every PR also gets a real-build smoke run.
 - **NPC assets:** models in `models/npc/<code>/<code>.mdl` (P14c; like `models/weapons/<code>/`, e.g. `models/npc/blackops/blackops.mdl`); a third-party NPC model reaches a dev install only via `scripts/import-dev-assets.bat` and is never committed.
+- **NPC death -> the body lies on the ground (every human NPC, always):** when a human NPC dies, its body must end up resting on the floor beneath it: never hanging in the air (killed on stairs, a ledge edge, a ramp, mid-jump or mid-fall, or over a drop), never sunk into the floor, standing and crouched alike. The rule lives in the shared human-NPC base so every human NPC type inherits it; a new NPC type never overrides it. Every NPC task that touches death, movement, animation or grounding shows death-on-the-floor evidence (screenshots from the side) and keeps its self-test passing. Decided by the human 2026-12-01.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md` and the existing code.
