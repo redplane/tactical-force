@@ -1,6 +1,6 @@
 # P14m implementation plan: Glock 17 pistol (weapon_glock17) and the 9mm ammo type
 
-STATUS: IMPLEMENTED, NOT MERGED (plan approved 2026-12-01 with Q-A to Q-D; one more existing test needs confirmation, section 8) (developer, 2026-12-01). Read at fork tag `tf-base-84` (a3d3852a, P14l merged). Result in section 8.
+STATUS: IMPLEMENTED AND MERGED (plan approved 2026-12-01 with Q-A to Q-D; the ById edit confirmed later, section 9) (developer, 2026-12-01). Read at fork tag `tf-base-84` (a3d3852a, P14l merged). Result in section 8.
 
 ## 0. Questions for the human (existing-test edits NOT in design section 8.2, found by reading the code at tf-base-84)
 
@@ -145,3 +145,7 @@ Data file `weapon_glock17.json` with a `ground` row only (Secondary slot, no `ba
   Screenshots (not committed), `.tools\p14m-shots\` in the worktree `D:\big-projects\hl-p14m`: `ground_standing_view.png` (standing view, 90 u, 30 deg), `ground_close_side_view_a.png` (close side view, 28 u, 20 deg, yaw 90), `ground_close_side_view_b.png` (28 u, yaw 0), `ground_side_view_opposite.png` (yaw 180), `ground_top_view.png` (85 deg from above).
 - **Deviations / notes:** (1) the entity-filter counts and Range-crosshair count were not touched (not affected). (2) `MuzzleFlashType` needed no case: the default 10 is the pistol flash (a self-test asserts it). (3) The first Glock sustained clicks at 0.33 s each do not drop `sust` below 100 while standing, as for the USP (recovery 20 points/s outpaces 1 point per pull). (4) A first attempt to clear old screenshots with a wildcard `rm` was refused by the safety check, so old shots stay in the dist `scrshots` folder; nothing else was affected. (5) Two stray build logs and engine logs live in the git-ignored `.tools/`.
 - **Skipped:** the `tf_dev_itemview` multi-angle review beyond the five screenshots; a back-weapon check (Secondary slot, no `backWeapon` row); merging both PRs, tagging `tf-base-85` and re-pointing the gitlink (waiting on the blocker above and on the screenshot approval).
+## 9. Final (2026-12-01)
+
+- The human approved the ground row ("Glock17 ground ok") and the `tf_weapons_selftest.cpp` ById edit (24 -> 25 in `others[]` and its message). After it, test build self-tests: tf_weapons 789/0, tf_accuracy 312/0, tf_crosshair 202/0, tf_hud 147/0, tf_scope 127/0, tf_player_anim 126/0, tf_nav 143/0, tf_npc 243/0, tf_occlusion 54/0, tf_trigger 448/0, tf_studio_blend 19/0, tf_minimap 48/0 (`evidence/sp-testbuild-engine.log`).
+- tf-base-85 did not exist when I merged, so fork PR #86 was merged (merge commit 1ca18c59) and tagged `tf-base-85`. The hl gitlink points at it. origin/main (the P14l back-row PRs) was merged into this branch, no conflicts.
