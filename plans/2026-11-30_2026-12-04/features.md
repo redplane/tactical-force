@@ -1792,3 +1792,97 @@ removed, as P13r did for the flashlight).
   pending.
 - 2026-12-02: Q8 answered by the human ("I choose a"): "Previous weapon" / "Next weapon" leave the Controls menu and the
   default key layout; acceptance criterion added to F14.16.
+
+## P14 — Player-model NPCs and the zombie (P14q, P14r)
+
+Requested by the human on 2026-12-02; goal, decisions and the 19 answered questions in `goal.md`, "P14q addition". The
+goal was approved on 2026-12-02 ("About the rest, I approve. Focus on coding, when everything finalize, I will
+verify."), and the human waived the intermediate approval gates (feature list, task descriptions) for these features.
+Full text in `p14q-npc-shared-base/description.txt` and `p14r-npc-player-zombie/description.txt`.
+
+**Priority & sequencing.** Both Must. Build order: F14.17 (P14q) first, then F14.18 (P14r). P14r depends on P14q;
+P14q depends on the delivered NPC tasks (P14b, P14c, P14d, P14f, P14g, P14h, P14n, P14o). Neither touches P14p.
+
+### F14.17 — Shared NPC base: the non-gun NPC behaviour moves to CNpcBase, and a new Idle mission (P14q)
+
+**User story.** As the team building NPC types, I want the behaviour every human-like NPC shares (abilities, waypoint
+movement and grounding, missions, hearing) to live in the common NPC base, so that a new NPC type that is not a
+gunman (the zombie) gets it without copying it, and the Black Ops keeps behaving exactly as before. As a mapper, I
+want an Idle mission so an NPC can wait at its spot, look around and charge whoever it sees.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the code, then the ability mask, waypoint path following with its grounding while moving, the mission
+  behaviour (goal with no enemy, leash) and the hearing rules are available to every `CNpcBase` type, in one copy;
+  weapon, accuracy, ammunition, reloads and shooting obstacles stay with the gun-carrying human NPC (`CNpcHuman`).
+- Given a Black Ops NPC with each existing mission (Hunt, Patrol, Defend and their combinations), when the before and
+  after builds run the same scenarios on de_dust2_cz, then it behaves the same: paths, speeds, combat, corpse on the
+  floor, drops; every existing self-test passes unchanged.
+- Given an NPC with the new Idle mission, then it stays at its spawn spot and turns to look in a new random direction
+  every 3 to 6 s; when it sees a player (or hears gunfire close by) it goes after him and fights; when it loses him it
+  searches the last seen spot for a short time, then walks back to its spot and idles again.
+- Given the mission keyvalue, spawner setting and test command, then "idle" is accepted by name and by its bit, shown
+  in `tf_npc_info`, and saved in single-player; existing mission values keep their meaning.
+- Given the test build and the real build, then the usual split holds (test commands, drawing and self-tests only in
+  the test build); clean x64 builds of both kinds; a real-build smoke run.
+
+**Edge cases.** Idle combined with other bits (each combination has one defined, tested behaviour, documented with the
+P14f combination table; the idle spot is the Defend anchor when both are set); an Idle NPC spawned off the waypoints; an Idle NPC that cannot path back to its spot (it
+idles where it is); saved and reloaded games with old mission values.
+
+**Out of scope.** Any change to Black Ops behaviour beyond gaining the Idle mission; the zombie (F14.18).
+
+**Open questions.** None.
+
+### F14.18 — CBaseNpcPlayer and the zombie NPC (CBaseNpcPlayerZombie, npc_zombie) (P14r)
+
+**User story.** As a player, I want zombies that look and move like players, find me through the map's waypoints and
+attack me with their bare hands, so that I face a fast melee threat that plays differently from the gun-carrying
+Black Ops. As a mapper, I place a zombie and choose its team, mission (Idle, Hunt, Patrol), health, patrol radius and
+model. As the team, I want a player-model NPC base that later player-model NPC types reuse.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the code, then `CBaseNpcPlayer` derives from `CNpcBase` (not `CNpcHuman`) and `CBaseNpcPlayerZombie` derives
+  from `CBaseNpcPlayer`; the map classname of the zombie is `npc_zombie`.
+- Given a `CBaseNpcPlayer`, then it is drawn like a player: animated like a player model (legs follow the movement, the
+  upper body holds its pose and aims up and down, attacks play on the upper body without stopping the legs); a weapon
+  in its hand is drawn with that weapon's p_ model, uses the player animation set for that weapon class and shows the
+  third-person muzzle flash; it carries at most one weapon and draws no back weapon.
+- Given a zombie, then it holds no weapon, draws nothing in its hands, uses the model's knife pose and knife attack
+  sequence, and drops nothing on death.
+- Given a zombie, then it moves along the P14b waypoints at player speeds (run 250, walk 120 units/s) with walk, run,
+  crouch-walk, jump, drop and swim, never uses ladders, and its body rests on the floor when it dies (flat ground,
+  stairs, ledge edge, ramp; standing and crouched).
+- Given a zombie in reach of an enemy, then it attacks with the primary (15 HP, reach 48 units, every 0.4 s) or, when
+  the target is within 32 units and the secondary is ready, with a 1-in-3 chance, the secondary (65 HP, every 1.1 s);
+  the damage is flat wherever it lands.
+- Given teams, then a zombie's default team is -1; zombies never attack zombies; a zombie attacks every living player
+  and every non-zombie NPC not on its team (team >= 0); the Black Ops shoot zombies.
+- Given each mission, then Idle, Hunt (the default) and Patrol (P14f Defend around its spawn, 512 units, leash +128)
+  behave as in `goal.md` Q13.
+- Given a breakable blocking its path, then the zombie hits it with the primary attack until it breaks, or gives up
+  and re-plans after the P14g time limit.
+- Given the server, then a zombie is not a client: no player slot, not on the scoreboard, not in the player count or
+  server browser, no join/leave message, no frag for killing it; it is never culled by the anti-wallhack.
+- Given a map, then `npc_zombie` takes team, mission, health (default 100), patrol radius and model keyvalues (default
+  model `models/npc/zombie/zombie.mdl`) and is in the FGD; the model and sounds reach a dev install only through
+  `import-dev-assets.bat` and are never committed.
+- Given the test build, then the test spawner can spawn zombies (count setting, default 0) and the `tf_npc_*` test
+  commands work on them; self-tests and evidence as in the task description; single-player and a listen server with
+  a second client; real-build smoke run; no Host_Error.
+
+**Edge cases.** A zombie with no reachable player (Hunt roams); a zombie spawned off the waypoints or in water; a
+target on a ladder or out of reach above it; a player killed mid-attack; two zombies on the same target; a zombie
+killed mid-jump or mid-fall; a model override pointing at a missing file (falls back to the default model, one log
+line); a map without waypoints (no zombie spawns from the test spawner, as for the Black Ops).
+
+**Out of scope.** Zombie Plague modes (infection, rounds, special classes, knock-back, night vision); players playing
+as the zombie; bots; a back weapon on `CBaseNpcPlayer`; a second `CBaseNpcPlayer` type; per-type model naming and a
+`terror.mdl` fallback; ladders; engine changes.
+
+**Open questions.** None.
+
+### Change log (P14q, P14r)
+
+- 2026-12-02: F14.17 (task `p14q-npc-shared-base/`) and F14.18 (task `p14r-npc-player-zombie/`) added from the human's
+  requirement of 2026-12-02 and the approved `goal.md` P14q section (Q18, Q19 answered individually, Q1 to Q17 at
+  the proposed defaults; intermediate approval gates waived by the human).
