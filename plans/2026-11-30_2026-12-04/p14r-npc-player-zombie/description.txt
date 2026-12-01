@@ -1,0 +1,119 @@
+P14r — CBaseNpcPlayer and the zombie NPC (CBaseNpcPlayerZombie, npc_zombie) (2026-12-02)
+
+Feature ID: F14.18 (features.md, "P14 — Player-model NPCs and the zombie"). Written by the product owner from the human's requirement
+of 2026-12-02 and the approved goal.md section "P14q addition" (every question answered). STATUS: APPROVED by the human on 2026-12-02
+("About the rest, I approve. Focus on coding, when everything finalize, I will verify."); the human waived the task-description
+approval gate for this feature. READY for the architect.
+
+Depends on: P14q (shared NPC base and the Idle mission; must land first). Through it: P14b, P14c, P14d, P14e, P14f, P14g, P14h, P14n,
+P14o; P12z (CS player model animation sets), P13m / P13p (the weapon's p_ model, server model index), P13s / P13t (third-person muzzle
+flash), P13q (anti-wallhack: NPCs never culled).
+
+Requirement (the human's words, 2026-12-02, verbatim):
+  "Create a class named CBaseNpcPlayer which inherits CBaseNpc (if possible), create a CBaseNpcPlayerZombie which will use player model
+  (zombie model could be found here: C:\Users\Techbank Software\Downloads\ZP-Special-Final-main\ZP-Special-Final-main\models\player).
+  This type of npc will have movement like player (or Bot), but it is not counted as a BOT. For CBaseNpcPlayerZombie, it will be like a
+  player with a knife, does melee attack, there will be a primary damage and secondary damage. I want to use the waypoint navigation of
+  SyPB and zombie will use that to navigate to player. Same as the previous npc, this type of npc will have team too (by default -1).
+  There must be a mission for this type of npc: Idle (look around and if it sees player, it runs and attack), Hunt (go through map and
+  hunt players), Patrol (go around where it spawn and attack players in range). Zombie cannot use weapon, it just attacks by its bare
+  hands."
+  Follow-ups (verbatim): "CbaseNpcPlayer is using player model, so it is like a bot, but it is not counted as a bot, so the setting for
+  players like p_ model, back weapon is still apply to it." / "For now, no need to support back weapon for this type of npc because it
+  will only hold 1 weapon." / "For now, just use zombie.mdl. Map setting can override the model per entity." / "No need to prevent
+  wallhack for npc."
+
+User story:
+  - As a player, I meet zombies that look and move like players, find me through the map's waypoints and attack me with their bare
+    hands, a fast melee threat unlike the gun-carrying Black Ops.
+  - As a mapper, I place a zombie and choose its team, mission (idle, hunt, patrol), health, patrol radius and model.
+  - As the team, I get a player-model NPC base that later player-model NPC types reuse.
+
+Decisions (human, 2026-12-02; goal.md "P14q addition"):
+  Class tree  CBaseNpcPlayer derives from CNpcBase (not CNpcHuman); CBaseNpcPlayerZombie derives from CBaseNpcPlayer. Names as given.
+  Visuals     A CBaseNpcPlayer is drawn like a player: a weapon in its hand is drawn with the weapon's p_ model (<W>_P_MODEL, the server's
+              model index), uses the player animation set of that weapon class (P12z) and shows the third-person muzzle flash
+              (P13s / P13t). It carries at most one weapon, held in hand; no back weapon (out of scope).
+  Q1   The zombie counts as a human NPC for the body-on-the-floor rule; inherited from CNpcBase, never overridden.
+  Q3   Movement: along the P14b waypoints at player speeds, animated like a player; not the real player physics.
+  Q4   Animation: like a player model (legs follow the movement, upper body holds the pose with aim blending up and down, attacks and
+       reloads on the upper body without stopping the legs), using the same player animation rules, not a separate NPC copy. The
+       zombie uses the knife set: ref_aim_knife / crouch_aim_knife as its pose, ref_shoot_knife / crouch_shoot_knife for both attacks.
+  Q5   Abilities: walk, run, crouch-move, jump, drop, swim. No ladders (it routes around them).
+  Q6   Model models/npc/zombie/zombie.mdl via scripts\import-dev-assets.bat, never committed. Sounds: pain (zombie_pain1..5), death
+       (zombie_die1..5), idle/alert (zombie_brains1..2, zombie_madness1) from the download; swing and hit from the local Counter-Strike
+       install's knife sounds; dev install only; original paths unless the architect needs to rename.
+  Q7   Primary 15 HP, reach 48 units, every 0.4 s. Secondary 65 HP, reach 32 units, every 1.1 s. Flat damage wherever it lands. The
+       secondary when the target is within its reach and it is ready, with a 1-in-3 chance per attack decision, else the primary.
+  Q8   Max health 100 (keyvalue override); run 250 units/s, walk 120 units/s; Black Ops sight range, field of view and reaction time;
+       takes damage like the Black Ops (player hit-group multipliers). No Zombie Plague toughness.
+  Q9   A breakable blocking its path: hit with the primary attack until it breaks; give up and re-plan after the P14g time limit.
+  Q10  Default team -1. Zombies never attack zombies, whatever their team. A zombie attacks every living player and every non-zombie NPC
+       not on its team (team >= 0). The Black Ops shoot zombies.
+  Q11  Zombie missions: idle = the P14q Idle mission; hunt = P14f Hunt (roams the map when no player is reachable); patrol = P14f
+       Defend (around its spawn). The zombie's keyvalue and the test command accept idle / hunt / patrol with this meaning.
+  Q12  Default mission: hunt.
+  Q13  Hunt: the P14f hunt rules; never gives up while a player is alive and reachable. Patrol: between waypoints within 512 units of
+       its spawn (keyvalue), attacks a player seen inside the area, chases at most to the edge plus 128 units, then walks back.
+  Q14  Map entity npc_zombie with keyvalues team, mission, health, patrol radius and model; an FGD entry. Test build: the test spawner
+       gets a zombie count (default 0); the tf_npc_* test commands work on zombies; no respawn by default.
+  Q15  Not a bot or a client: no player slot, not on the scoreboard, not in the player count or server browser, no join/leave
+       messages, no frag for killing it.
+  Q16  Drops nothing on death; corpse removal as the Black Ops (P14h).
+  Q18  Never culled by the anti-wallhack (as the Black Ops), nor the weapon in its hand.
+  Q19  For now the only model is zombie.mdl; a map keyvalue can override the model per entity. No per-type model naming, no terror.mdl
+       fallback.
+
+Acceptance criteria:
+  1. CBaseNpcPlayer derives from CNpcBase and CBaseNpcPlayerZombie from CBaseNpcPlayer; the zombie's classname is npc_zombie. A
+     self-test checks the class tree.
+  2. A CBaseNpcPlayer is animated like a player model (Q4): on screenshots a running, a walking, a crouch-walking and a jumping zombie
+     look like a player doing the same, its upper body aims up and down at its target, and an attack does not stop its legs.
+  3. A CBaseNpcPlayer given a weapon (test build) draws it in hand with the weapon's p_ model, uses that weapon class's player
+     animation set and shows the third-person muzzle flash when it fires; it never draws a back weapon. The zombie holds no weapon,
+     draws nothing in its hands, and never picks up or uses a weapon.
+  4. Movement: along the P14b waypoints at run 250 / walk 120 units/s, with walk, run, crouch-walk, jump (jump links and gaps), drop and
+     swim; it never takes a ladder link. A hunting zombie reaches a player standing still anywhere on de_dust2_cz reachable that way.
+  5. Attacks (Q7): primary 15 HP within 48 units at most every 0.4 s; secondary 65 HP within 32 units at most every 1.1 s, chosen
+     with a 1-in-3 chance when in reach and ready; flat damage; self-tests for the choice rule, reach, rates and damage; logged hits
+     on a player show both values.
+  6. Team (Q10): default -1; zombies never attack or damage each other on purpose; a zombie attacks living players and non-zombie NPCs
+     not on its team; the Black Ops shoot zombies; a self-test covers the relationship table.
+  7. Missions (Q11 to Q13): idle, hunt (default) and patrol behave as decided; shown in tf_npc_info; logged runs on de_dust2_cz show an
+     idle zombie reacting to a player, a hunter reaching a standing player, a patroller staying within its area and walking back.
+  8. Obstacles (Q9): a zombie blocked by a breakable hits it with the primary attack until it breaks, or re-plans after the P14g limit.
+  9. Health and damage taken (Q8): 100 HP by default (keyvalue override), hurt by players, NPCs and the world with player hit-group
+     multipliers; pain and death sounds play.
+ 10. Death (Q1, Q16): its body rests on the floor beneath it, never hanging or sunk: side screenshots of zombies killed on flat ground,
+     stairs, a ledge edge, a ramp and mid-jump, standing and crouched; it drops nothing; the corpse is removed as the Black Ops corpse.
+ 11. Not a bot (Q15): with zombies on a listen server, the scoreboard, player count and server browser show only real players; no
+     join/leave messages; killing a zombie changes no frag count. Never culled by the anti-wallhack (Q18).
+ 12. Map and assets (Q6, Q14, Q19): npc_zombie takes team, mission, health, patrol radius and model keyvalues (model default
+     models/npc/zombie/zombie.mdl) and is listed in content/tactical-force/tactical-force-cs.fgd (CRLF kept); scripts\import-dev-assets.bat
+     brings the model and sounds to a dev install; nothing third-party is committed.
+ 13. Test build only (P14e): the zombie count setting of the test spawner (default 0, so existing Black Ops runs do not change), the
+     tf_npc_* commands on zombies, a way to give a CBaseNpcPlayer a weapon for criterion 3, self-tests. Real build: npc_zombie from a
+     map works; test commands answer "Unknown command".
+ 14. Clean x64 builds of both kinds; self-tests pass (the P14q ones too); single-player and a listen server with a second client; a
+     Black Ops regression run with zombies present; a real-build smoke run; no Host_Error. Builds and runs happen in a separate git
+     worktree with its own dist, never in D:\big-projects\hl\dist\x64, and the agent never kills a xash3d.exe it did not start.
+
+Edge cases:
+  - No reachable player: a hunter roams the map along the waypoints; it never stands frozen.
+  - Spawned off the waypoints or in water: it reaches the nearest usable waypoint or stays and fights; no error.
+  - Target on a ladder or above it out of reach: it waits at the nearest reachable point facing him, then re-plans.
+  - Target dies mid-attack: the attack does no further damage; the zombie picks its next goal.
+  - Several zombies on one target: each attacks; they do not damage each other on purpose.
+  - Killed mid-jump, mid-fall, on stairs, over a drop: the body ends on the floor (criterion 10).
+  - A model keyvalue pointing at a missing file: the default model is used and one log line names the missing file.
+  - A map without waypoints: the test spawner spawns no zombie (as for the Black Ops); a map-placed zombie stands and fights where it is.
+  - Single-player save and load with zombies alive and dead.
+
+Out of scope:
+  - Zombie Plague game modes: infection, rounds, special zombie classes, knock-back, night vision, a zombie view model for players.
+  - Players playing as the zombie or choosing its model.
+  - Bots (fake clients).
+  - A back weapon on CBaseNpcPlayer; a second CBaseNpcPlayer type; per-type model naming and a terror.mdl fallback; ladders.
+  - Engine changes; committing any third-party file.
+
+Open questions: none.

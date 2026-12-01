@@ -4,6 +4,7 @@
 // and every item Tactical Force gives is marked "[TF]". Items 0 HK MP7, 2 FN P90, 7 AUG A2, 9 Dragunov, 10 AWP, 11 M3, 12 XM1014, 20 FAMAS G2,
 // 21 AR-10, 24 Glock 17, 25 HK USP and 29 Colt Python are kept on a map; every other item is removed at map load
 // (see game/primext/TACTICAL_FORCE.md, "armoury_entity on Counter-Strike maps").
+// Tactical Force adds npc_zombie (P14r, models/npc/zombie/zombie.mdl from a dev install).
 // ------------------------------------------------------------------------------
 // Counter-Strike game definition file (.fgd) 
 // Version 0.7.9.3c
@@ -2028,6 +2029,15 @@
 @PointClass base(Targetname, Target) color(128 255 128) iconsprite("sprites/CS/MultiSource.spr") = multisource : "Multisource" 
 [
 	globalstate(string) : "Global State Master"
+]
+
+@PointClass base(Targetname, Angles) size(-16 -16 -36, 16 16 36) color(200 40 40) studio("models/npc/zombie/zombie.mdl") = npc_zombie : "Zombie NPC [TF]"
+[
+	team(integer) : "Team (-1 = none; 0 reads as none)" : -1
+	mission(string) : "Mission (idle, hunt, patrol)" : "hunt"
+	health(integer) : "Health" : 100
+	patrol_radius(integer) : "Patrol radius (128-4096)" : 512
+	model(studio) : "Model override" : ""
 ]
 
 @PointClass base(Targetname, Angles) size(16 16 16) color(247 181 82) iconsprite("sprites/CS/PathCorner.spr") = path_corner : "Moving platform stop"
