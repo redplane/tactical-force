@@ -688,3 +688,73 @@ armoury_entity (requirement 4):
 ## Approval
 
 - [x] Approved by the human on 2026-11-29 ("accept all", relayed by the coordinator).
+
+## P14p addition — no weapon selection HUD, number keys switch at once (2026-12-02)
+
+Status: **Q1 to Q8 answered by the human on 2026-12-02 (Q1 to Q7 "approve all", Q8 "I choose a"; relayed by the
+coordinator).** Open questions: **8 of 8 resolved.** Task description APPROVED by the human on 2026-12-02 ("approve"). Feature: F14.16 in `features.md`. Task: `p14p-no-weapon-selection-hud/`.
+
+Requested by the human on 2026-12-01 (in substance):
+
+> "I don't want to have a weapon selection HUD (the one that relates to hud_fastswitch). That means I cannot scroll
+> the mouse wheel to change weapon, and when the key 1, 2 or 3 is pressed, the weapon is switched
+> immediately/automatically (if it can be switched)." Follow-up: "I want to remove the hud_fastswitch command as well."
+
+### Goal
+
+Weapon changes work as in Counter-Strike with no on-screen weapon menu: a number key puts the weapon of that slot in the
+player's hands in one press, the mouse wheel does nothing, and the Half-Life slot/bucket selection menu and its
+`hud_fastswitch` setting are gone. The outcome is a faster, uncluttered weapon change that cannot be opened by accident
+in a fight.
+
+### Scope & assumptions
+
+In scope:
+- The Half-Life weapon selection menu (slot/bucket list) is never drawn.
+- Next/previous weapon (mouse wheel by default) is inert: no switch, no preview, no error, even with an old config that
+  binds it. The player's own binds are not rewritten.
+- slot1..slotN switch directly; repeated presses on a slot holding several weapons cycle among them (Q1).
+- "If it can be switched": nothing happens when the slot is empty, its weapon is already in hand, the player is dead or
+  observing, the weapon HUD is hidden, or the current weapon refuses to be put away; the server enforces this too (Q4).
+- `hud_fastswitch` is removed completely.
+- Unchanged: lastinv (Q), HUD text menus taking the number keys, the weapon/ammo pick-up history.
+- Single-player and multiplayer (listen server with a second client), client prediction on.
+
+Out of scope:
+- Any new weapon-change UI, zoom or other action on the mouse wheel (Q6).
+- Engine changes (the engine does not know `hud_fastswitch`).
+
+### Constraints that affect the stack
+
+None beyond the decided stack: client and server game code only; Windows x64; SP and MP.
+
+### Open questions
+
+- [x] **Q1 — Several weapons in one slot.** **Answer:** repeated presses cycle among them (CS-style), wrapping; if the
+  cycle wraps back to the weapon already in hand, nothing happens.
+- [x] **Q2 — Switch sound.** **Answer:** no HUD click sound (wpn_hudon / wpn_moveselect removed); the weapon's deploy is
+  the feedback.
+- [x] **Q3 — Empty weapon.** **Answer:** a weapon with an empty magazine and no reserve is still selectable by its key
+  (CS behaviour).
+- [x] **Q4 — "If it can be switched".** **Answer:** the server's weapon select and client prediction gain the same
+  "can the current weapon be put away" check that the last-weapon swap already has, so the rule is enforced
+  server-side.
+- [x] **Q5 — Quick switch.** **Answer:** Q (lastinv) stays the quick switch, unchanged.
+- [x] **Q6 — Mouse wheel.** **Answer:** simply inert; no zoom or other action.
+- [x] **Q7 — Old config warning.** **Answer:** the one-time `Unknown command "hud_fastswitch"` console line on the
+  first launch with an old config.cfg is accepted; no dummy command to silence it.
+- [x] **Q8 — Controls menu and default key layout.** The Controls menu still lists "Previous weapon" and "Next weapon",
+  and the default key layout binds the mouse wheel and `[` / `]` to them. Once they do nothing, should they (a) be
+  removed from the Controls list and unbound in the default layout, as P13r did for the flashlight **(rec.)**, or
+  (b) stay as they are? Either way, a player's existing binds are not rewritten.
+  **Answer (2026-12-02, "I choose a"):** (a) "Previous weapon" / "Next weapon" are removed from the Controls list and
+  their default binds (mouse wheel up/down, `[` and `]`) are removed from the default key layout; a player's existing
+  binds are not rewritten.
+
+### Approval
+
+- [x] Q1 to Q7 and the acceptance criteria approved by the human on 2026-12-02 ("approve all", relayed by the
+  coordinator).
+- [x] Q8 answered by the human on 2026-12-02 ("I choose a", relayed by the coordinator).
+- [x] Task description (`p14p-no-weapon-selection-hud/description.txt`) approved by the human on 2026-12-02 ("approve", relayed
+  by the coordinator).

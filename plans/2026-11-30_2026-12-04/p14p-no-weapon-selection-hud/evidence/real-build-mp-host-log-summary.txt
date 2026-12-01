@@ -1,0 +1,49 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFANIMSYNC from=0 to=6 side=client
+P14P_MP_A_LW1 
+P14P_MP_PASS_BEGIN 
+TFSLOT slot=1 action=select reason=select weapon=weapon_mp7
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFSLOT slot=1 action=select reason=select weapon=weapon_mp7
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFSLOT slot=2 action=none reason=already-active weapon=-
+TFSLOT slot=3 action=none reason=empty weapon=-
+TFSLOT slot=4 action=none reason=empty weapon=-
+TFSLOT slot=6 action=none reason=bad-slot weapon=-
+TFANIMSYNC from=0 to=2 side=client
+TFGIVE player=2 code=mp7 slot=0 action=Give
+TFGIVE player=2 code=hk-usp slot=1 action=DropThenGive
+TFSLOT slot=1 action=none reason=already-active weapon=-
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+TFSLOT slot=1 action=select reason=select weapon=weapon_mp7
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+P14P_MP_PASS_END 
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+P14P_MP_A_LW0 
+P14P_MP_PASS_BEGIN 
+TFSLOT slot=1 action=none reason=already-active weapon=-
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFSLOT slot=1 action=select reason=select weapon=weapon_mp7
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFSLOT slot=2 action=none reason=already-active weapon=-
+TFSLOT slot=3 action=none reason=empty weapon=-
+TFSLOT slot=4 action=none reason=empty weapon=-
+TFSLOT slot=6 action=none reason=bad-slot weapon=-
+TFSLOT slot=1 action=none reason=already-active weapon=-
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+TFSLOT slot=1 action=select reason=select weapon=weapon_mp7
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+P14P_MP_PASS_END 
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+TFNET server player=2 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFNET server player=2 weaponmodel=34 models/weapons/mp7/p_mp7.mdl viewmodel=33 models/weapons/mp7/v_mp7.mdl
+P14P_MP_A_DONE 
