@@ -1,6 +1,6 @@
 # P14k implementation plan: remove the remaining weapon w_ models
 
-STATUS: PLAN, waiting for the human's approval (developer, 2026-12-01). Contract: `description.txt`, `architecture-design.md` (APPROVED,
+STATUS: IMPLEMENTED (plan approved 2026-12-01) (developer, 2026-12-01). Contract: `description.txt`, `architecture-design.md` (APPROVED,
 questions Q1 to Q3). Human approvals of 2026-12-01 apply: Q9 (remove the 9 self-test operands, existing-test change confirmed), Q10 (the human
 deletes the 10 files from his own dist), Q11 (ammo pick-up `w_<ammo>.mdl` and the HL item models stay).
 
@@ -76,3 +76,42 @@ The PR description repeats it. Old saves with a pre-P13p weaponbox or armoury sh
 ## 5. Open points
 
 None blocking. Note: the architect's section 0 numbers the questions Q1 to Q3 while the coordinator's relay calls them Q9 to Q11; same content.
+
+## 6. Result (implemented 2026-12-01)
+
+STATUS: IMPLEMENTED. Fork PR redplane/PrimeXT#84 merged, tag `tf-base-83` (9c4b9c54). Evidence in `evidence/`.
+
+- **Fork:** `client/tf_weapons_selftest.cpp` 9 checks lost their weapon `"w"` operand (3 `sizeof`, 6 `strcmp`); the `TF_AMMO_MODEL` checks and the P13p
+  "no weapon w_ precached" check are untouched. `TACTICAL_FORCE.md`: line 637 rewritten, install counts (Dragunov 15, MP7 13, P90 14, M3 block 12) and the
+  pack-`w_` note removed.
+- **hl:** `scripts/import-dev-assets.bat` 10 rows and 7 checks removed, header and block counts updated (total 163); `README.md` env rows and block counts
+  (also the stale "copies 172 files" is now 163; the M3, AR-10, MP7, P90 rows). CRLF kept (checked with `file`).
+- **Worktree dist:** the 10 `w_` files deleted (`evidence/del-worktree.log`); `import-dev-assets.bat x64` then printed `162 of 163 files copied`, exit 6, the one
+  skip being the known hash mismatch of the user-edited `fy_dust_c11.bsp`; no `w_<code>.mdl` was recreated (`evidence/import.log`, `evidence/greps.log`).
+- **Self-tests (test build, de_dust2_cz, `evidence/sp-testbuild-engine.log`):** tf_weapons_selftest 760 passed 0 failed; tf_accuracy 300; tf_crosshair 197; tf_hud 147;
+  tf_scope 127; tf_player_anim 126 (0 skipped); tf_nav 143; tf_npc 243; tf_occlusion 54; tf_trigger 421; tf_studio_blend 19; tf_minimap 48. All 0 failed.
+- **SP run (test build):** all 10 weapons given and dropped: `TFGROUND box=... models/weapons/<code>/p_<code>.mdl` for every one; `tf_dev_armoury` items 0, 2, 7, 9, 10,
+  11, 20, 21, 25, 29 each logged `TFGROUND armoury=... p_<code>.mdl`; no missing-model line, no `Host_Error`.
+- **Listen server (test build)** with a second client (`evidence/mp-test-host-engine.log`): `players : 2 active (4 max)`, a P90 dropped and a Colt armoury shown as p_ models,
+  0 `Host_Error`.
+- **Real build** (`evidence/smoke-real-sp-engine.log`, `smoke-real-mp-host-engine.log`): `TFBUILD kind=game`, `tf_weapons_selftest` and `tf_dev_armoury` unknown,
+  the 10 weapons given and dropped, listen server with a second client (2 active), 0 `Host_Error`.
+- **Greps (`evidence/greps.log`):** no weapon `"w"` operand and no `models/weapons/<code>/w_` path in the fork or the script; the only `w_` PRECACHE/SET are the HL items;
+  the 16 ammo `w_` script rows remain.
+- **Not verified:** a dropped weapon picked up again by walking over it is not asserted in the log (the run only gives and drops); pick-up code is unchanged.
+  The 54-file and 66/67-file historical totals in `TACTICAL_FORCE.md` (lines 341, 371) are phase snapshots; line 371 was adjusted, 341 left.
+
+### Command for the human (D:\big-projects\hl\dist\x64, run by you only)
+
+```bat
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\hk-usp\w_hk-usp.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\colt-python\w_colt-python.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\awp\w_awp.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\m3\w_m3.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\famas-g2\w_famas-g2.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\aug-a2\w_aug-a2.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\ar-10\w_ar-10.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\mp7\w_mp7.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\p90\w_p90.mdl"
+del "D:\big-projects\hl\dist\x64\tactical-force\models\weapons\dragunov\w_dragunov.mdl"
+```
