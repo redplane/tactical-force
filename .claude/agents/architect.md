@@ -58,6 +58,7 @@ binding. Never switch away from them without asking the human.
   `ground` row (origin and angles in the item's frame) to `content/tactical-force/data/weapons/<weapon class>.json`, started with
   `tf_dev_groundweapon_start <code> save` and hand-tuned on screenshots (standing view and close side view) with `tf_dev_groundweapon_id` / `_ofs` /
   `_ang` and `tf_dev_groundweapon_print save`; `TestGroundDataFiles` and `TestGroundModelSingleSource` fail without it. List the file in the plan and the PR.
+- **NPC assets:** models in `models/npc/<code>/<code>.mdl` (P14c; like `models/weapons/<code>/`, e.g. `models/npc/blackops/blackops.mdl`); a third-party NPC model reaches a dev install only via `scripts/import-dev-assets.bat` and is never committed.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` and read everything relevant to the chosen stack
   (read-only; never commit inside it). Otherwise follow `CLAUDE.md`, the existing code, and the

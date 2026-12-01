@@ -26,7 +26,8 @@ rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike play
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
-rem Exit codes: 0 all 172 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
+rem Exit codes: 0 all 173 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (13), the FAMAS files (14) the AUG A2 files (14) the AR-10 files (12) the MP7 files (14) the P90 files (15) and the Dragunov files (16) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -42,6 +43,7 @@ if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\hig
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%TF_MAP_DUST2CZ_DIR%"=="" set "TF_MAP_DUST2CZ_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike"
 if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
+if "%TF_BLACKOPS_MODEL_DIR%"=="" set "TF_BLACKOPS_MODEL_DIR=%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models"
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
@@ -482,8 +484,10 @@ rem The SyPB waypoint file (Apache-2.0, github.com/CCNHsK-Dev/SyPB_Waypoint, Way
 call :row "%TF_NAV_WAYPOINT_DIR%\de_dust2_cz.pwf" "maps\de_dust2_cz.pwf" 67888927203d89357ffddae28f33507b508a0aff5abc68c30d2052c5957bcb70
 rem The Counter-Strike decals.wad (Q2, decided by the human): it carries the bombsite decals {siteA / {siteB and all 222 Half-Life decal names. A game-folder decals.wad replaces the Half-Life one on EVERY map.
 call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6e6cafe9f1b1e5e6b3bf80850c
+rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
+call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
 
-echo import-dev-assets: %COPIED% of 172 files copied to %DST%
+echo import-dev-assets: %COPIED% of 173 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

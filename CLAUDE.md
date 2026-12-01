@@ -27,6 +27,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   under `ammo/<ammo>/`. In `v_`/`p_` models, attachment 0 is the muzzle and attachment 1 the shell
   ejection. Third-party assets reach a dev install only via
   `scripts\import-dev-assets.bat` and are never committed.
+- **NPC assets:** models in `models/npc/<code>/<code>.mdl` (P14c; like `models/weapons/<code>/`, e.g. `models/npc/blackops/blackops.mdl`); a third-party NPC model reaches a dev install only via `scripts/import-dev-assets.bat` and is never committed.
 - **New weapon → update the FGD:** every task that adds a weapon must also update the level-editor
   definitions in `content/tactical-force/tactical-force-cs.fgd`: the `armoury_entity` item list
   (the weapon's CS item index, labelled `weapon_<class> (CS <name>) [TF]`) and the header comment

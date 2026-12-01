@@ -29,6 +29,7 @@ if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\awp\v_awp.mdl" ec
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\m3\v_m3.mdl" echo WARNING: M3 dev assets not imported (see scripts\import-dev-assets.bat). The M3 will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\fy_dust_c11.bsp" echo NOTE: fy_dust_c11 not imported (see scripts\import-dev-assets.bat)
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\de_dust2_cz.bsp" echo NOTE: de_dust2_cz not imported (see scripts\import-dev-assets.bat)
+if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\npc\blackops\blackops.mdl" echo NOTE: the Black Ops NPC model is not imported, NPCs will not spawn (see scripts\import-dev-assets.bat)
 set ARGS=
 :collect
 if "%~1"=="" goto launch

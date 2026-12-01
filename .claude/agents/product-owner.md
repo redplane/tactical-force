@@ -28,6 +28,7 @@ If a requirement conflicts with it, record that as an open question.
   command, dev weapon, debug cvar and debug drawing is compiled only in the test build (`#ifdef TF_DEV_TESTS`; readers use
   `tf_build::DebugLevel`); real-game settings, the game logic they exercise and the `TF...` log lines are in both. Evidence runs use
   the test build (`TF_EXPECT_KIND=test`); every PR also gets a real-build smoke run.
+- **NPC assets:** models in `models/npc/<code>/<code>.mdl` (P14c; like `models/weapons/<code>/`, e.g. `models/npc/blackops/blackops.mdl`); a third-party NPC model reaches a dev install only via `scripts/import-dev-assets.bat` and is never committed.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md` and the existing code.
