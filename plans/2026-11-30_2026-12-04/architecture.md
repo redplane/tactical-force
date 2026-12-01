@@ -506,6 +506,7 @@ swim animation), dropping its weapon on death; for testing, NPCs spawn on the pl
 | P14c CNpcBase / CNpcHuman + Black Ops NPC, patrol, death drop | `p14c-npc-human-blackops/` | fork `tf-base-73`, hl | P14b | READY (NPCs not culled by the anti-wallhack) |
 | P14d NPC gun combat | `p14d-npc-gun-combat/` | fork `tf-base-74`, hl | P14c | READY |
 | P14e test build vs real game (lands before P14b) | `p14e-test-build-flag/` | fork `tf-base-72`, hl | none | READY (approved 2026-12-01); P14b-P14d amendments approved, tags shift: P14b `tf-base-73`, P14c `tf-base-74`, P14d `tf-base-75` |
+| P14f NPC mission (Hunt, Patrol, Defend bit mask on `CNpcBase`) | `p14f-npc-mission/` | fork `tf-base-78`, hl | P14b-P14e (as built `tf-base-77`) | READY (approved 2026-12-01, Q1-Q10 at defaults) |
 
 ## Findings that shape the design
 

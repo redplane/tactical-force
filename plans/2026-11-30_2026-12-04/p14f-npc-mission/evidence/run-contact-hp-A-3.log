@@ -1,0 +1,28 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFNPC spawn idx=30 type=blackops weapon=dragunov ability=walk|run health=100 team=1 head=1 node=3 wmodel=95 acc=60-97 reserve=-1
+TFNPC spawn idx=40 type=blackops weapon=ar-10 ability=walk|run health=100 team=1 head=0 node=372 wmodel=85 acc=60-97 reserve=-1
+TFNPC spawn idx=41 type=blackops weapon=awp ability=walk|run health=100 team=1 head=2 node=2 wmodel=71 acc=60-97 reserve=-1
+TFNPC spawn idx=44 type=blackops weapon=mp7 ability=walk|run health=100 team=1 head=0 node=373 wmodel=87 acc=60-97 reserve=-1
+TFNPC spawn pass source=player-spawn-swap class=info_player_deathmatch spots=20 free=20 wanted=4 spawned=4
+TFNPC mission idx=30 mission=hunt|patrol goal=patrol since=0.2
+TFNPC mission idx=40 mission=hunt|patrol goal=patrol since=0.2
+TFNPC mission idx=41 mission=hunt|patrol goal=patrol since=0.2
+TFNPC mission idx=44 mission=hunt|patrol goal=patrol since=0.2
+TFNPC mission idx=30 patrol or wander ends: hunt starts (since=20.2)
+TFNPC mission idx=30 mission=hunt|patrol goal=hunt since=20.2
+TFNPC hunt idx=30 target=1 cost=2234 from=126 node=0 goal=213 dist=1445
+TFNPC mission idx=40 patrol or wander ends: hunt starts (since=20.2)
+TFNPC mission idx=40 mission=hunt|patrol goal=hunt since=20.2
+TFNPC hunt idx=40 target=1 cost=1914 from=394 node=0 goal=213 dist=1300
+TFNPC mission idx=44 patrol or wander ends: hunt starts (since=20.2)
+TFNPC mission idx=44 mission=hunt|patrol goal=hunt since=20.2
+TFNPC hunt idx=44 target=1 cost=1493 from=234 node=0 goal=0 dist=1101
+TFNPC hunt idx=30 target=1 (held) cost=1595 from=118 node=0 goal=212 dist=1294
+TFNPC hitplayer t=28.16 idx=44 player=1
+TFNPC hitplayer t=28.46 idx=44 player=1
+TFNPC hitplayer t=29.06 idx=44 player=1
+TFNPC hitplayer t=29.16 idx=44 player=1
+TFNPC hitplayer t=29.26 idx=44 player=1
+TFNPC hitplayer t=30.06 idx=44 player=1
+TFNPC hitplayer t=30.26 idx=44 player=1

@@ -1,0 +1,32 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFNPC spawn idx=30 type=blackops weapon=ar-10 ability=walk|run health=100 team=1 head=0 node=373 wmodel=85 acc=60-97 reserve=-1
+TFNPC spawn idx=40 type=blackops weapon=p90 ability=walk|run health=100 team=1 head=2 node=3 wmodel=91 acc=60-97 reserve=-1
+TFNPC spawn idx=41 type=blackops weapon=ar-10 ability=walk|run health=100 team=1 head=0 node=1 wmodel=85 acc=60-97 reserve=-1
+TFNPC spawn idx=44 type=blackops weapon=p90 ability=walk|run health=100 team=1 head=0 node=0 wmodel=91 acc=60-97 reserve=-1
+TFNPC spawn pass source=player-spawn-swap class=info_player_deathmatch spots=20 free=20 wanted=4 spawned=4
+TFNPC mission idx=30 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=30 target=1 cost=4690 from=373 node=330 goal=299 dist=3300
+TFNPC mission idx=40 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=40 target=1 cost=4661 from=3 node=330 goal=329 dist=3461
+TFNPC mission idx=41 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=41 target=1 cost=4920 from=1 node=330 goal=333 dist=3539
+TFNPC mission idx=44 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=44 target=1 cost=4936 from=0 node=330 goal=348 dist=3448
+TFNPC hunt idx=30 target=1 (held) cost=4176 from=377 node=330 goal=333 dist=3176
+TFNPC hunt idx=40 target=1 (held) cost=3876 from=378 node=330 goal=333 dist=3105
+TFNPC hunt idx=41 target=1 (held) cost=4283 from=6 node=330 goal=85 dist=3335
+TFNPC hunt idx=44 target=1 (held) cost=4304 from=376 node=330 goal=332 dist=3249
+TFNPC hunt idx=40 target=1 (held) cost=3211 from=119 node=330 goal=349 dist=2407
+TFNPC hunt idx=41 target=1 (held) cost=3672 from=12 node=330 goal=84 dist=2831
+TFNPC hitplayer t=14.27 idx=40 player=1
+TFNPC hitplayer t=14.77 idx=40 player=1
+TFNPC hitplayer t=15.27 idx=40 player=1
+TFNPC hitplayer t=15.47 idx=40 player=1
+TFNPC hitplayer t=15.57 idx=40 player=1
+TFNPC hitplayer t=15.67 idx=40 player=1
+TFNPC hitplayer t=15.77 idx=40 player=1
+TFNPC hitplayer t=16.37 idx=40 player=1
+TFNPC hitplayer t=16.57 idx=40 player=1
+TFNPC hitplayer t=16.57 idx=41 player=1
+TFNPC hitplayer t=16.67 idx=40 player=1

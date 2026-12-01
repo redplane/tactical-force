@@ -1,0 +1,25 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFNPC spawn idx=30 type=blackops weapon=p90 ability=walk|run health=100 team=1 head=1 node=374 wmodel=91 acc=60-97 reserve=-1
+TFNPC spawn idx=40 type=blackops weapon=p90 ability=walk|run health=100 team=1 head=1 node=2 wmodel=91 acc=60-97 reserve=-1
+TFNPC spawn idx=41 type=blackops weapon=p90 ability=walk|run health=100 team=1 head=2 node=372 wmodel=91 acc=60-97 reserve=-1
+TFNPC spawn idx=44 type=blackops weapon=mp7 ability=walk|run health=100 team=1 head=1 node=374 wmodel=87 acc=60-97 reserve=-1
+TFNPC spawn pass source=player-spawn-swap class=info_player_deathmatch spots=20 free=20 wanted=4 spawned=4
+TFNPC mission idx=30 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=30 target=1 cost=4562 from=374 node=330 goal=327 dist=3251
+TFNPC mission idx=40 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=40 target=1 cost=4790 from=2 node=330 goal=329 dist=3484
+TFNPC mission idx=41 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=41 target=1 cost=4819 from=372 node=330 goal=348 dist=3327
+TFNPC mission idx=44 mission=hunt goal=hunt since=0.2
+TFNPC hunt idx=44 target=1 cost=4562 from=374 node=330 goal=85 dist=3275
+TFNPC hunt idx=30 target=1 (held) cost=3876 from=378 node=330 goal=330 dist=3051
+TFNPC hunt idx=40 target=1 (held) cost=4155 from=7 node=330 goal=349 dist=3313
+TFNPC hunt idx=41 target=1 (held) cost=4176 from=377 node=330 goal=87 dist=3180
+TFNPC hunt idx=30 target=1 (held) cost=3080 from=120 node=330 goal=348 dist=2348
+TFNPC hunt idx=40 target=1 (held) cost=3672 from=12 node=330 goal=298 dist=2891
+TFNPC hunt idx=41 target=1 (held) cost=3341 from=118 node=330 goal=475 dist=2616
+TFNPC hitplayer t=14.77 idx=40 player=1
+TFNPC hitplayer t=14.87 idx=40 player=1
+TFNPC hitplayer t=15.07 idx=41 player=1
+TFNPC hitplayer t=15.27 idx=41 player=1
