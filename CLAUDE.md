@@ -18,6 +18,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   tag), tag `tf-base-N+1`, then a PR in `hl` that bumps the `game/primext` gitlink.
 - **Build/run:** `scripts\build-engine.bat x64`, `scripts\build-game.bat` (real game) or `scripts\build-game.bat x64 test` (test game),
   `scripts\run.bat x64 +map <map>`.
+- **Game window:** `scripts\run.bat` opens the game windowed at **1600x900** by default (`TF_WINDOW_SIZE=WxH` overrides it); launch the game with `run.bat`, not by hand, so evidence runs and screenshots use the same larger window.
 - **Pull requests:** GitHub, merge commits, branch `features/<slug>`. Agents may merge their own PR
   once its tests pass; deleting repos or branches needs explicit human confirmation.
 - **Never commit** Valve/Counter-Strike game content (maps, WADs, models) or large screenshots.

@@ -37,6 +37,7 @@ If a requirement conflicts with it, record that as an open question.
   per task with `description.txt`, `architecture-design.md`, `implementation-plan.md`. If the prompt
   names an external system (ClickUp, Google Doc, Jira, …), use it instead, with the matching helper
   under `guidelines/basics/guidelines/tools/` when available.
+- **Game window:** `scripts\run.bat` opens the game windowed at 1600x900 by default (`TF_WINDOW_SIZE=WxH` overrides it); launch with it so evidence runs use the same window.
 - **Pull requests:** GitHub (`gh`), in `redplane/tactical-force` or `redplane/PrimeXT`.
 
 # Security — never expose secrets (NON-NEGOTIABLE)
