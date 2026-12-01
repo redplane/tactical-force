@@ -1,0 +1,19 @@
+Old save (made with the tf-base-90 test build, p14q_oldsave.cfg: de_dust2_cz, 4 default NPCs hunting, save p14q_old) loaded by the commit 1 build (p14q_oldload.cfg).
+
+--- at the save (tf-base-90):
+TFNPC info idx=30 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=213 goal=348 state=idle sched=TfPatrol mission=hunt|patrol idlegoal=patrol target=0 ancho
+TFNPC info idx=40 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=127 goal=130 state=idle sched=TfPatrol mission=hunt|patrol idlegoal=patrol target=0 ancho
+TFNPC info idx=41 type=npc_blackops weapon=p90 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=377 goal=444 state=idle sched=TfPatrol mission=hunt|patrol idlegoal=patrol target=0 ancho
+TFNPC info idx=44 type=npc_blackops weapon=dragunov ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=372 goal=393 state=idle sched=TfPatrol mission=hunt|patrol idlegoal=patrol target=0 
+--- OLDLOAD_INFO_AFTER_LOAD (commit 1 build):
+TFNPC info idx=25 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=377 goal=331 state=idle sched=TfHunt origin=-76 -696 19 mission=hunt|patrol idlegoal=hunt target=1 anchor=-736,-704,128
+TFNPC info idx=35 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=133 goal=329 state=idle sched=TfHunt origin=-383 1213 -111 mission=hunt|patrol idlegoal=hunt target=1 anchor=-448,-704,
+TFNPC info idx=36 type=npc_blackops weapon=p90 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=120 goal=85 state=idle sched=TfHunt origin=297 142 0 mission=hunt|patrol idlegoal=hunt target=1 anchor=-1024,-896,128 r
+TFNPC info idx=39 type=npc_blackops weapon=dragunov ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=12 goal=85 state=idle sched=TfHunt origin=212 -472 0 mission=hunt|patrol idlegoal=hunt target=1 anchor=-448,-800,1
+--- OLDLOAD_INFO_20S_LATER (commit 1 build):
+TFNPC info idx=25 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=102 goal=298 state=idle sched=TfHunt origin=-186 738 0 mission=hunt|patrol idlegoal=hunt target=1 anchor=-736,-704,128 
+TFNPC info idx=35 type=npc_blackops weapon=mp7 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=101 goal=299 state=idle sched=TfFail origin=-182 905 0 mission=hunt|patrol idlegoal=hunt target=1 anchor=-448,-704,112 
+TFNPC info idx=36 type=npc_blackops weapon=p90 ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=380 goal=328 state=idle sched=TfHunt origin=-323 666 0 mission=hunt|patrol idlegoal=hunt target=1 anchor=-1024,-896,128
+TFNPC info idx=39 type=npc_blackops weapon=dragunov ability=walk|run health=100/100 team=1 dead=0 patrolling=1 node=100 goal=331 state=idle sched=TfFail origin=-181 1034 0 mission=hunt|patrol idlegoal=hunt target=1 anchor=-448,-80
+
+Result: the NPCs keep mission=hunt|patrol, ability=walk|run (the CNpcBase::Restore fix-up: the moved field is not in the old CNpcHuman block), and hunt and walk (patrolling=1, sched=TfHunt) 20 s after the load.
