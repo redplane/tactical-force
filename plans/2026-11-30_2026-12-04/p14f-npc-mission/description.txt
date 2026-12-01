@@ -1,0 +1,43 @@
+P14f — NPC mission: a bit-mask property on the NPC base class (Hunt, Patrol, Defend) that decides where an NPC goes and how it behaves (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: Q1 to Q10 at their defaults. STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.6).
+
+Depends on: P14b (navigation, tf-base-73), P14c (CNpcBase, CNpcHuman, the test spawner), P14d (combat, chase / search / investigate,
+as built up to tf-base-77), P14e (test build). Fork branch tf/p14f-npc-mission from tf-base-77, tag tf-base-78; hl branch
+features/p14f-npc-mission (gitlink, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "Create a property in npc base class which holds mission for npc (bitwise operator). The mission could be: Find and kill enemy,
+  Patrolling, Defend (move around for a short distance but near where it spawns). The mission will decide the npc path finding and
+  behavior."
+  Context: in real-build runs of about 3 minutes with 16 NPCs no NPC reached a standing player; NPCs only meet players by chance
+  (random patrol goals).
+
+User story:
+  - As a player, NPCs sent to hunt come and find me even when I stand still somewhere; patrolling NPCs walk the map; defending NPCs
+    stay near their post and fight whoever comes close, without being lured away.
+  - As a mapper or tester, I set an NPC's mission with a bit mask (map keyvalue, spawner setting, test command) and see it in
+    tf_npc_info.
+
+Acceptance criteria (draft):
+  1. CNpcBase has a mission property, a bit mask: Hunt (find and kill an enemy), Patrol, Defend (stay within a radius of an anchor,
+     by default its spawn point). Map keyvalue "mission" (number or names like "hunt|patrol"), plus "defend_radius" and "hunt_after";
+     saved in single-player. Unused bits are reserved for later missions (escort, hold an area) and ignored today.
+  2. The mission decides what the NPC does when it has no enemy (its path goal) and how far combat may take it (its leash). The
+     combinations and the "no bit" case behave as defined in architecture-design.md section 4.2.
+  3. Hunt finds a living enemy it has not seen: it picks the enemy with the lowest path cost from where it stands, runs a P14b path
+     toward an approximate position of that enemy, re-plans every few seconds, and fights on contact. A hunter reaches a player who
+     stands still anywhere on de_dust2_cz reachable on foot.
+  4. Defend keeps the NPC inside its area: short walks near the anchor, chases and searches stop at the edge of the area, and an NPC
+     outside its area walks back.
+  5. The test spawner gives its NPCs a mission from a server setting (default Hunt | Patrol); bots and future NPC types use the same
+     pure mission rules.
+  6. Test build only (P14e): a command to set an NPC's mission, the mission and goal in tf_npc_info, drawing of the defend area and
+     the hunt target, the self-test groups. Real build: the missions work, the test commands answer "Unknown command".
+  7. Clean x64 builds of both kinds; self-tests pass; logged runs on de_dust2_cz for each mission and a time-to-first-contact
+     measurement; listen server with a second client; no Host_Error. Builds and runs happen in a separate git worktree with its own
+     dist, never in D:\big-projects\hl\dist\x64 (the human plays from it), and the agent never kills a xash3d.exe it did not start.
