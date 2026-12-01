@@ -582,7 +582,7 @@ architect drafts (no product-owner pass, P14a-P14g precedent) and all six design
 | P14j PrimeXT renderer: additive and masked embedded textures | `p14j-studio-additive-textures/` | fork `tf-base-82`, hl gitlink | none | READY |
 | P14k remove the remaining weapon `w_` files and references | `p14k-remove-weapon-w-models/` | fork `tf-base-83`, hl (import script, README) | P13p | READY (test change and deletion confirmed) |
 | P14l XM1014 (`weapon_xm1014`) | `p14l-xm1014/` | fork `tf-base-84`, hl | P14i, P14k | DONE (fork tf-base-84; back and ground rows await the human screenshot approval) |
-| P14m Glock 17 (`weapon_glock17`) and the 9 mm ammo | `p14m-glock17/` | fork `tf-base-85`, hl | P14i, P14k, P14l | READY (existing-test changes confirmed) |
+| P14m Glock 17 (`weapon_glock17`) and the 9 mm ammo | `p14m-glock17/` | fork `tf-base-85`, hl | P14i, P14k, P14l | IMPLEMENTED (fork PR #86 open, not merged: one more existing test awaits the human; ground row awaits the screenshot approval) |
 | P14n NPC grounding (run rate, stairs and slopes, contact shadow) and straight legs while firing | `p14n-npc-grounding-and-firing-pose/` | fork `tf-base-86` (cut from `tf-base-85`), hl gitlink | P14c, P14d, P14e, P14f | DONE (fork tf-base-86; plan, results and screenshots in the task folder) |
 
 ## Answers recorded (human, 2026-12-01)

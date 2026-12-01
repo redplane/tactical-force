@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -21,6 +21,7 @@ rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and 
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 rem   TF_XM1014_ADDON_DIR the XM1014 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
+rem   TF_GLOCK17_ADDON_DIR the Glock 17 download's "Glock 17" folder (holds models and sound). Default: %USERPROFILE%\Downloads\115_glock17\Glock 17
 rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model-1, Sounds). Default: %USERPROFILE%\Downloads\_3860-\DRAGUNOV
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
@@ -28,7 +29,7 @@ rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Defa
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
-rem Exit codes: 0 all 172 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 186 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -52,6 +53,7 @@ if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_a
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
+if "%TF_GLOCK17_ADDON_DIR%"=="" set "TF_GLOCK17_ADDON_DIR=%USERPROFILE%\Downloads\115_glock17\Glock 17"
 if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
 if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN"
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
@@ -409,6 +411,47 @@ goto xm1014_done
 echo XM1014 skipped: a source is missing or differs; no XM1014 file installed
 :xm1014_done
 
+rem ---- Glock 17 (P14m). The download is the third-party "115_glock17" pack, its "Glock 17" folder (Credits.txt: models, skins and UV maps Kimono; animations Gooseman (ported by Valve), Strykerwolf (ported by Edisleado / Miesteron),
+rem Hav0c (ported by Fisher); sounds Vunsunta; compile Anti-Death. No licence: personal use, dev install only, never committed or copied). Only the default models\v_glock18.mdl and p_glock18.mdl and the sounds are used
+rem (not the Alternate Animations, the Alternate Textures, the w_ model or glock18-2.wav). The dry-fire click, the select icons, the 9mm HUD icon, the shell and the 9mm pick-up pair are from the Counter-Strike install and the Half-Life base (as the USP block).
+rem ALL-OR-NOTHING like the other weapon blocks: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
+rem The v_ model plays four sounds from baked paths (weapons\Glock17\Magout, Magin, Slidepull, Sliderelease .wav; the folder keeps its capital G), so they keep their names.
+set G=%TF_GLOCK17_ADDON_DIR%
+set M3OK=1
+call :check "%G%\models\v_glock18.mdl" e31b379c4e5a57fb15d5cc07c4a4ca6b25d8318899e8b3e59f4172427ae7ae16
+call :check "%G%\models\p_glock18.mdl" 31880b73ef3c131ed1c87022900af194decc17bc1129d2723d199f2697470c29
+call :check "%G%\sound\weapons\glock18-1.wav" 51c053ad6bfe9d38de98ed63905be2c1956bd3963e3a78ceb3e12cb351ccff03
+call :check "%G%\sound\weapons\Glock17\Magout.wav" 4927c97880388cdf4782f422fcfcdf978d0a7c2033b16c18a78e594bdc07ff1a
+call :check "%G%\sound\weapons\Glock17\Magin.wav" e1bbbde0930eb217e3b7c8410b076566f51c2e324dbad87b151baf482f9f5197
+call :check "%G%\sound\weapons\Glock17\Slidepull.wav" 352f1c87cee3fa0746ce73399c9ea2710ff9c98df52ef30d4aa9e4aef60a571b
+call :check "%G%\sound\weapons\Glock17\Sliderelease.wav" cfbb1a164ef671ef9c7fddd7c78faac87a5ec53e07dbcd0e95ef4f3da47692a7
+call :check "%CS%\sound\weapons\dryfire_pistol.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :check "%CS%\sprites\640hud7.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :check "%CS%\models\pshell.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
+call :check "%AMMO%\w_9mmclip.mdl" 2afde7ef1e3d987d203f517715dedc482768cc666c964a617990326734ee00e1
+call :check "%AMMO%\w_9mmclipt.mdl" 18ce87d7f1e23f69f479a99a2e5c49ee5ea95e2712ade3b4c6496fbc172bae3d
+if not "!M3OK!"=="1" goto glock17_skipped
+call :row "%G%\models\v_glock18.mdl" "models\weapons\glock17\v_glock17.mdl" e31b379c4e5a57fb15d5cc07c4a4ca6b25d8318899e8b3e59f4172427ae7ae16
+call :row "%G%\models\p_glock18.mdl" "models\weapons\glock17\p_glock17.mdl" 31880b73ef3c131ed1c87022900af194decc17bc1129d2723d199f2697470c29
+call :row "%G%\sound\weapons\glock18-1.wav" "sound\weapons\glock17\glock17.wav" 51c053ad6bfe9d38de98ed63905be2c1956bd3963e3a78ceb3e12cb351ccff03
+call :row "%G%\sound\weapons\Glock17\Magout.wav" "sound\weapons\Glock17\Magout.wav" 4927c97880388cdf4782f422fcfcdf978d0a7c2033b16c18a78e594bdc07ff1a
+call :row "%G%\sound\weapons\Glock17\Magin.wav" "sound\weapons\Glock17\Magin.wav" e1bbbde0930eb217e3b7c8410b076566f51c2e324dbad87b151baf482f9f5197
+call :row "%G%\sound\weapons\Glock17\Slidepull.wav" "sound\weapons\Glock17\Slidepull.wav" 352f1c87cee3fa0746ce73399c9ea2710ff9c98df52ef30d4aa9e4aef60a571b
+call :row "%G%\sound\weapons\Glock17\Sliderelease.wav" "sound\weapons\Glock17\Sliderelease.wav" cfbb1a164ef671ef9c7fddd7c78faac87a5ec53e07dbcd0e95ef4f3da47692a7
+call :row "%CS%\sound\weapons\dryfire_pistol.wav" "sound\weapons\glock17\dryfire_glock17.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\glock17\select_glock17.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\glock17\select-active_glock17.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\9mm\hud_9mm.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :row "%CS%\models\pshell.mdl" "models\ammo\9mm\shell_9mm.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
+call :row "%AMMO%\w_9mmclip.mdl" "models\ammo\9mm\w_9mm.mdl" 2afde7ef1e3d987d203f517715dedc482768cc666c964a617990326734ee00e1
+call :row "%AMMO%\w_9mmclipt.mdl" "models\ammo\9mm\w_9mmT.mdl" 18ce87d7f1e23f69f479a99a2e5c49ee5ea95e2712ade3b4c6496fbc172bae3d
+goto glock17_done
+:glock17_skipped
+echo Glock 17 skipped: a source is missing or differs; no Glock 17 file installed
+:glock17_done
+
 rem ---- Dragunov (P13d). The model download is the third-party "Sovet Dragunov" pack (the human chose Model-1; no credits or licence file, the p_ / w_ names are www.csexe.ru: personal use, dev install only,
 rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative: the CS g3sg1-1.wav). The reload sounds, the dry-fire and zoom clicks, the select icons, the 7.62 HUD icon and the shell are from the
 rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
@@ -501,7 +544,7 @@ call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
 call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
 
-echo import-dev-assets: %COPIED% of 172 files copied to %DST%
+echo import-dev-assets: %COPIED% of 186 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
