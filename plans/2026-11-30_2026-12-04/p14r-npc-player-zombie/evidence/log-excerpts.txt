@@ -1,0 +1,155 @@
+=== spawn line, a zombie (p14r_melee.log)
+TFNPC spawn idx=30 type=zombie model=models/npc/zombie/zombie.mdl ability=walk|run|crouch|jump|swim|drop health=100 team=-1 mission=hunt node=242 weapon=0 wmodel=0
+
+=== model keyvalue pointing at a missing file, map entity keyvalues (real build smoke, p14r_real.log)
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+Warning: Unknown command "s_refgain"
+Warning: Unknown command "s_refdelay"
+Warning: Unknown command "s_occfactor"
+Warning: Unknown command "s_verbwet"
+Warning: Unknown command "s_distance"
+Warning: Unknown command "sv_language"
+
+=== primary and secondary strikes on the host (p14r_melee.log): 0.4 s between primaries, secondary 65 HP (god mode: hp stays 100)
+TFNPC melee t=7.97 idx=30 target=1 attack=primary dmg=15 dist=13 hp=100->100
+TFNPC melee t=8.56 idx=30 target=1 attack=primary dmg=15 dist=34 hp=100->100
+TFNPC melee t=9.01 idx=30 target=1 attack=primary dmg=15 dist=30 hp=100->100
+TFNPC melee t=9.41 idx=30 target=1 attack=secondary dmg=65 dist=30 hp=100->100
+TFNPC melee t=11.06 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=11.46 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=11.86 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=12.32 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=12.72 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=13.12 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=13.52 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+TFNPC melee t=13.92 idx=30 target=1 attack=primary dmg=15 dist=45 hp=100->100
+
+=== a hunter crossing the whole map to a still player, 3500 u (dbg4.log, tf_npc_debug 3 run: first strikes t=30 s)
+TFNPC hunt idx=30 target=1 cost=0 from=242 node=242 goal=240 dist=30
+TFNPC hunt idx=30 target=1 (held) cost=5141 from=313 node=242 goal=192 dist=3075
+TFNPC hunt idx=30 target=1 (held) cost=3988 from=304 node=242 goal=191 dist=3027
+TFNPC hunt idx=30 target=1 cost=2701 from=287 node=242 goal=391 dist=2139
+TFNPC hunt idx=30 target=1 (held) cost=1497 from=252 node=242 goal=391 dist=1205
+TFNPC melee t=30.31 idx=30 target=1 attack=primary dmg=15 dist=32 hp=100->85
+TFNPC melee t=30.71 idx=30 target=1 attack=secondary dmg=65 dist=22 hp=85->20
+
+=== crouch links: the zombie ducks for a crouch node and stands again (nav5.log)
+TFNPC crouch idx=30 on origin=-913 1313 -94
+TFNPC crouch idx=40 on origin=-928 1338 -94
+TFNPC crouch idx=40 off origin=-917 1330 -76
+TFNPC crouch idx=40 on origin=-1036 1368 -94
+TFNPC crouch idx=40 off origin=-945 1302 -76
+TFNPC crouch idx=30 off origin=-916 1304 -76
+
+=== jump and drop links, flown by velocity (nav5.log)
+TFNPC jump idx=41 from=-1489 -239 128 to=-1511 -114 96 vel=-27 162 268
+TFNPC landed idx=41 feet=-1504 -156 160
+TFNPC jump idx=41 from=-1504 -156 160 to=-1511 -114 96 vel=-10 59 268
+TFNPC landed idx=41 feet=-1511 -114 160
+TFNPC jump idx=41 from=-1511 -114 160 to=-1511 -114 96 vel=-9 59 268
+TFNPC landed idx=41 feet=-1510 -115 160
+TFNPC jump idx=40 from=-190 1416 0 to=-241 1439 32 vel=-99 45 268
+TFNPC landed idx=40 feet=-248 1431 32
+TFNPC drop idx=40 from=-248 1431 32 to=-320 1433 -32 vel=-179 6 0
+TFNPC landed idx=40 feet=-263 1431 32
+TFNPC drop idx=40 from=-263 1431 32 to=-320 1433 -32 vel=-141 4 0
+TFNPC landed idx=40 feet=-322 1430 -32
+TFNPC drop idx=40 from=-322 1430 -32 to=-444 1405 -128 vel=-245 -51 0
+TFNPC landed idx=40 feet=-340 1427 -32
+
+=== jump up 49 u then 44 u onto crates toward a still player (p14r_jump.log)
+TFNPC jump idx=30 from=782 2359 -54 to=699 2355 0 vel=-143 -7 324
+TFNPC landed idx=30 feet=781 2359 -52
+TFNPC jump idx=30 from=781 2359 -52 to=699 2355 0 vel=-143 -7 320
+TFNPC landed idx=30 feet=690 2355 0
+TFNPC jump idx=30 from=690 2355 0 to=621 2365 40 vel=-130 19 288
+TFNPC melee t=9.24 idx=30 target=1 attack=primary dmg=15 dist=35 hp=100->100
+TFNPC melee t=9.78 idx=30 target=1 attack=primary dmg=15 dist=15 hp=100->100
+TFNPC melee t=10.18 idx=30 target=1 attack=primary dmg=15 dist=15 hp=100->100
+
+=== walls: the zombie slides along a wall corner (nav5.log, count of stock "Failed to move" lines: nav3 build before the sliding walk 210, nav5 after 35)
+npc_zombie Failed to move (1)!
+npc_zombie Failed to move (1)!
+
+=== idle mission: looks around, sees the host, charges, strikes (p14r_mission.log phase idle)
+PHASE_idle
+TFNPC mission idx=30 mission=idle goal=idle since=0.1
+TFNPC sched idx=30 idle state=1 enemy=none dist=0 see=0
+TFNPC idlelook idx=30 yaw=280 next=4.5
+TFNPC idlelook idx=30 yaw=168 next=3.7
+TFNPC sched idx=30 chase state=2 enemy=player dist=30 see=0
+TFNPC melee t=13.03 idx=30 target=1 attack=secondary dmg=65 dist=13 hp=100->100
+TFNPC melee t=13.43 idx=30 target=1 attack=primary dmg=15 dist=13 hp=100->100
+TFNPC melee t=13.83 idx=30 target=1 attack=primary dmg=15 dist=13 hp=100->100
+TFNPC melee t=14.23 idx=30 target=1 attack=primary dmg=15 dist=13 hp=100->100
+
+=== patrol mission: wanders inside its area, chases the host, loses him, goes back to wander (p14r_mission.log)
+PHASE_patrol_attack
+TFNPC sched idx=40 wander state=1 enemy=none dist=0 see=0
+TFNPC sched idx=40 chase state=2 enemy=player dist=30 see=0
+TFNPC info idx=40 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=1 node=242 goal=242 state=combat sched=TfMelee clip=-1 reserve=-1 origin=-1638 527 53 mission=patrol idl
+PHASE_patrol_host_leaves
+TFNPC sched idx=40 search state=2 enemy=player dist=3701 see=0
+TFNPC sched idx=40 wander state=1 enemy=none dist=0 see=0
+TFNPC info idx=40 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=0 node=394 goal=-1 state=idle sched=TfWander clip=-1 reserve=-1 origin=-1737 143 36 mission=patrol idleg
+TFNPC info idx=40 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=0 node=392 goal=-1 state=idle sched=TfWander clip=-1 reserve=-1 origin=-1686 383 36 mission=patrol idleg
+PHASE_patrol_from_far
+
+=== patrol mission, teleported 2300 u away from its area: walks back (p14r_mission.log)
+TFNPC path idx=30 from=242 to=242 nodes=1 cost=0
+TFNPC info idx=30 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=1 node=242 goal=242 state=combat sched=TfMelee clip=-1 reserve=-1 origin=-1638 527 53 mission=idle idleg
+TFNPC wander idx=40 from=242 goal=192
+TFNPC path idx=40 from=242 to=192 nodes=2 cost=146
+TFNPC path idx=40 from=242 to=242 nodes=1 cost=0
+TFNPC wander idx=40 from=242 goal=241
+TFNPC wander idx=40 from=241 goal=392
+TFNPC wander idx=40 from=392 goal=394
+
+=== obstacle (tf_breaktest, tf_npc_break_chance 100): hits a func_breakable with the primary attack until it breaks (p14r_brk.log)
+TFNPC break idx=17 roll obstacle=10 clearcost=3687 breakcost=1695 chance=100 roll=13.2 result=break
+TFNPC break idx=18 roll obstacle=10 clearcost=3607 breakcost=1615 chance=100 roll=58.0 result=break
+TFNPC break idx=17 obstacle=10 class=func_breakable health=60 reason=shortcut result=start dist=57
+TFNPC break idx=18 obstacle=10 class=func_breakable health=60 reason=shortcut result=start dist=65
+TFNPC break idx=17 obstacle=10 reason=shortcut health=0 shots=2 result=broken
+TFNPC break idx=18 obstacle=10 reason=shortcut health=0 shots=2 result=broken
+
+=== Black Ops shoot a zombie (team rule), zombie strikes a Black Ops (p14r_team2.log, p14r_team4.log)
+TFNPC shot t=11.25 idx=30 weapon=mp7 clip=27 reserve=-1 acc=78.5 cone=9.67 spread=0.0207 sustained=97.00 dist=197 hit=npc_zombie gun=-710 -867 183 rel=55
+TFNPC shot t=11.45 idx=30 weapon=mp7 clip=25 reserve=-1 acc=82.2 cone=8.01 spread=0.0249 sustained=95.00 dist=210 hit=npc_zombie gun=-714 -865 187 rel=59
+TFNPC melee t=11.64 idx=41 target=30 attack=secondary dmg=65 dist=27 hp=100->35
+TFNPC melee t=12.04 idx=41 target=30 attack=primary dmg=15 dist=27 hp=35->20
+TFNPC melee t=12.44 idx=41 target=30 attack=primary dmg=15 dist=27 hp=20->5
+TFNPC melee t=12.84 idx=41 target=30 attack=secondary dmg=65 dist=27 hp=5->-60
+
+=== save and load with a dead zombie and two living ones (p14r_save.log)
+SAVE_SPAWN_DEAD
+SAVE_SPAWN_ALIVE
+SAVE_INFO_BEFORE
+TFNPC info idx=30 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=50/5 team=-1 dead=1 patrolling=0 node=-1 goal=-1 state=dead sched=Die clip=-1 reserve=-1 origin=-1638 527 70 mission=idle idlegoal=idle ta
+TFNPC info idx=40 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=0 node=242 goal=-1 state=idle sched=TfWander clip=-1 reserve=-1 origin=-1638 527 53 mission=patrol idleg
+TFNPC info idx=41 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=0 node=242 goal=-1 state=idle sched=TfIdle clip=-1 reserve=-1 origin=-1638 527 53 mission=idle idlegoal=
+SAVE_SAVED
+SAVE_KILLED
+TFNPC info idx=30 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=50/5 team=-1 dead=1 patrolling=0 node=-1 goal=-1 state=dead sched=Die clip=-1 reserve=-1 origin=-1638 527 70 mission=idle idlegoal=idle ta
+TFNPC info idx=40 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=50/5 team=-1 dead=1 patrolling=0 node=-1 goal=-1 state=dead sched=Die clip=-1 reserve=-1 origin=-1638 527 71 mission=patrol idlegoal=wande
+TFNPC info idx=41 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=50/5 team=-1 dead=1 patrolling=0 node=-1 goal=-1 state=dead sched=Die clip=-1 reserve=-1 origin=-1638 527 57 mission=idle idlegoal=idle ta
+SAVE_LOADED
+TFNPC info idx=25 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=50/5 team=-1 dead=1 patrolling=0 node=-1 goal=-1 state=dead sched=none clip=-1 reserve=-1 origin=-1638 527 70 mission=idle idlegoal=none t
+TFNPC info idx=35 type=npc_zombie weapon=none ability=walk|run|crouch|jump|swim|drop health=100/100 team=-1 dead=0 patrolling=0 node=242 goal=-1 state=idle sched=TfWander clip=-1 reserve=-1 origin=-1638 527 53 mission=patrol idleg
+
+=== listen server with a second client: 2 players, zombies and Black Ops present (p14r_mp.log)
+client connected at 0.57 sec
+TFNPC spawn idx=33 type=blackops weapon=awp ability=walk|run health=100 team=1 head=2 node=330 wmodel=71 acc=60-97 reserve=-1
+TFNPC spawn idx=43 type=blackops weapon=dragunov ability=walk|run health=100 team=1 head=1 node=327 wmodel=95 acc=60-97 reserve=-1
+TFNPC spawn idx=44 type=zombie model=models/npc/zombie/zombie.mdl ability=walk|run|crouch|jump|swim|drop health=100 team=-1 mission=hunt node=334 weapon=0 wmodel=0
+TFNPC spawn idx=47 type=zombie model=models/npc/zombie/zombie.mdl ability=walk|run|crouch|jump|swim|drop health=100 team=-1 mission=hunt node=328 weapon=0 wmodel=0
+TFNPC spawn idx=48 type=zombie model=models/npc/zombie/zombie.mdl ability=walk|run|crouch|jump|swim|drop health=100 team=-1 mission=hunt node=300 weapon=0 wmodel=0
+MP_HOST_BEGIN
+players :  1 active (4 max)
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 00:28    0    0
+MP_HOST_MID
+players :  2 active (4 max)
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 01:07    0    0
+# 2 "Player (1)" 2 c4e5f8d6c2520a633e42508f7c725016   0 00:21   26    0 127.0.0.1:49179
+MP_HOST_END

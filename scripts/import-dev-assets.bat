@@ -29,7 +29,8 @@ rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Defa
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
-rem Exit codes: 0 all 186 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
+rem Exit codes: 0 all 208 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -46,6 +47,7 @@ if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_
 if "%TF_MAP_DUST2CZ_DIR%"=="" set "TF_MAP_DUST2CZ_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike"
 if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
 if "%TF_BLACKOPS_MODEL_DIR%"=="" set "TF_BLACKOPS_MODEL_DIR=%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models"
+if "%TF_ZOMBIE_DIR%"=="" set "TF_ZOMBIE_DIR=%USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main"
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
@@ -543,8 +545,32 @@ rem The Counter-Strike decals.wad (Q2, decided by the human): it carries the bom
 call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6e6cafe9f1b1e5e6b3bf80850c
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
 call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
+rem P14r: the zombie (P14r, Zombie Plague download: the player model and the pain / death / idle sounds; the knife swing and hit sounds come from the Counter-Strike install), models\npc\zombie and sound\npc\zombie. Plain rows: each file on its own.
+set "ZS=%TF_ZOMBIE_DIR%\sound\zombie_plague"
+call :row "%TF_ZOMBIE_DIR%\models\player\zombie\zombie.mdl" "models\npc\zombie\zombie.mdl" e1b2a27420db72c6b37f23f699544c69f032c14d2e8eb05fd56f2544d37c43c4
+call :row "%ZS%\zombie_pain1.wav" "sound\npc\zombie\zombie_pain1.wav" e435d2b9904c0b05d680609b40e9ed5f69aa4e67005630dcb5fbba558e6f5ac7
+call :row "%ZS%\zombie_pain2.wav" "sound\npc\zombie\zombie_pain2.wav" 516d0e26d6f9efc3cd160337557483dd8ce89e75cfb85900f518d723aac1f357
+call :row "%ZS%\zombie_pain3.wav" "sound\npc\zombie\zombie_pain3.wav" e09eb401433d17498b0b7055ccdf4f265f26d39457a93e5ecadb6bfc43a56e10
+call :row "%ZS%\zombie_pain4.wav" "sound\npc\zombie\zombie_pain4.wav" 29baf330a22c25aa5523d9132ee46e77ece7868616d05daac91686d88c81c570
+call :row "%ZS%\zombie_pain5.wav" "sound\npc\zombie\zombie_pain5.wav" ea469ae74d92dafe6f4da1c19be86994f8e3360882d102c4086dfb6ee477b7d4
+call :row "%ZS%\zombie_die1.wav" "sound\npc\zombie\zombie_die1.wav" 318ccc618231f6792a3513d80b83c55aa0d3292b9e6fc2020964a1950303da44
+call :row "%ZS%\zombie_die2.wav" "sound\npc\zombie\zombie_die2.wav" a72845f93a0fdfb7b0eafddbd2e6fca98b09582a099c83f177dcc5162b8c4c46
+call :row "%ZS%\zombie_die3.wav" "sound\npc\zombie\zombie_die3.wav" 1b2ae085f497b7e801a4bfc18d2b61ab7afa6a5e44530d25b5f1793bc55b734d
+call :row "%ZS%\zombie_die4.wav" "sound\npc\zombie\zombie_die4.wav" 60cd1690f269e5f1536a08bbe2d282a39f33441a5edf00c84e58939254fe4df9
+call :row "%ZS%\zombie_die5.wav" "sound\npc\zombie\zombie_die5.wav" 88ec9be5e12f559a176b83508a97587c52494fa5752a5bac17ed33ca1a4430b3
+call :row "%ZS%\zombie_brains1.wav" "sound\npc\zombie\zombie_brains1.wav" 109a5ab0bae94081e29dcbe580b8b1784ce41f1b7b0aeeb1ce7051448817f2a7
+call :row "%ZS%\zombie_brains2.wav" "sound\npc\zombie\zombie_brains2.wav" 95e459ab23f802259fc237c73fed6aa2da66578d14374b728f80bb5a16c4c9e8
+call :row "%ZS%\zombie_madness1.wav" "sound\npc\zombie\zombie_madness1.wav" b9bd5367dd76b175e3848622378d30f2b3c41ee8565d9c26f82689e73e31ca43
+call :row "%CS%\sound\weapons\knife_slash1.wav" "sound\npc\zombie\knife_slash1.wav" 40b8adb712883d3895890578b249d5e2334f3d5816cd958f2933c36a454f7149
+call :row "%CS%\sound\weapons\knife_slash2.wav" "sound\npc\zombie\knife_slash2.wav" d757123a07a381749034c03d305e946a129e8acac315210babbd1271e8d36818
+call :row "%CS%\sound\weapons\knife_hit1.wav" "sound\npc\zombie\knife_hit1.wav" b719152bff78b8a13ae12110308be3c2747d1f836fe18de64c34945126c722fa
+call :row "%CS%\sound\weapons\knife_hit2.wav" "sound\npc\zombie\knife_hit2.wav" 7c61fe404910abbc2a007865606fb34ee265deb1c7391c00ad9c5291acc10c0c
+call :row "%CS%\sound\weapons\knife_hit3.wav" "sound\npc\zombie\knife_hit3.wav" 16cef29b959affed7f56a69ce09306d17638d36a96d2e1f0e6fe66c9a17376ec
+call :row "%CS%\sound\weapons\knife_hit4.wav" "sound\npc\zombie\knife_hit4.wav" 49aab2b56de7e926bb6a4312fbfc94ff2479bdfe216eb1187c1f7693614e73ec
+call :row "%CS%\sound\weapons\knife_stab.wav" "sound\npc\zombie\knife_stab.wav" 84b8e8acd0e311a59c526bd41f6948139a8922c0d5a3e4eaf10a6ecd29ccb562
+call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwall1.wav" 8f04f1a580f13c21b02b8beaa8de9894ba69d9ee70e87fbb1197f011d556d82a
 
-echo import-dev-assets: %COPIED% of 186 files copied to %DST%
+echo import-dev-assets: %COPIED% of 208 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
