@@ -1,0 +1,42 @@
+P14l — the XM1014 semi-automatic shotgun (weapon_xm1014, CS armoury item 12) (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(the human approved architect drafts for P14h to P14m on 2026-12-01). Answers in architecture-design.md section 0.
+APPROVED by the human on 2026-12-01: every design question answered (architecture-design.md section 0). STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.12).
+
+Depends on: P14i (last-shot rule; the XM1014 has no last-shot sequence), P14k (the import script and self-test files it edits),
+P12d (M3: pellets, shell-by-shell reload, 12-gauge ammo), P13l / P13p (data file with backWeapon and ground rows), P13t (muzzle flash
+size by weapon class), P12u (sustained-fire accuracy). Fork branch tf/p14l-xm1014 from tf-base-83, tag tf-base-84; hl branch
+features/p14l-xm1014 (gitlink, FGD, sprites txt, event script, data file, import block).
+
+Requirement (the human's words, via the coordinator):
+  "New weapon weapon_xm1014 (auto shotgun). Source assets: C:\Users\Techbank Software\Downloads\xm1014_iiopn_xaxaxaxa (contains models/
+  and sound/)." Follow every new-weapon convention in CLAUDE.md.
+  Answers (2026-12-01): code xm1014, class weapon_xm1014, HUD "XM1014"; the default sustained-fire accuracy (drop 1 %, min 70 %, stable
+  1.5 s); the CS XM1014 values (7 rounds, 6 pellets, cone 0.0725, 0.25 s cycle, semi-automatic, shell-by-shell reload) in the Primary
+  slot; fire sound the pack's xm1014-1.wav only; the draw sound de_deploy.wav from the CS install; NPCs do not carry it.
+  Final answers (2026-12-01): the XM1014 fires faster, so each pellet does LESS than the M3: pellet damage = floor(0.8 x the TF M3
+  pellet damage) = floor(0.8 x 15) = 12, on the M3's falloff curve; 32 reserve shells, no chambered round; the existing self-test
+  count changes are approved; the design is approved.
+
+User story:
+  - As a player I pick up an XM1014 from a CS map's XM1014 display (or with give) and fire it as fast as I pull the trigger, loading
+    it shell by shell like the M3.
+
+Acceptance criteria (draft):
+  1. give xm1014 / give weapon_xm1014 and armoury_entity item 12 give the XM1014 in the Primary slot (HUD slot 1, position 9) with 7
+     shells loaded and its default reserve of 12-gauge.
+  2. CS XM1014 values (ReGameDLL, cited in the design): 7 rounds, 6 pellets per shot, cone 0.0725, 0.25 s cycle, semi-automatic,
+     shell-by-shell reload (start, insert, after-reload) interruptible by fire, CS punch. One trigger pull is one sustained-fire shot.
+     Pellet damage 12 (human: floor(0.8 x the M3's 15)) on the M3's curve: 12 to 15 m, linear to 1 at 50 m, 1 to 3000 u, none beyond.
+  3. Sustained-fire accuracy: the defaults (no SustainedFor row).
+  4. Last shot (P14i): the model has no last-shot sequence, so the last round plays the normal shoot animation.
+  5. Assets: models/weapons/xm1014/{v,p}_xm1014.mdl (no w_), sound/weapons/xm1014/xm1014.wav, the model's baked sounds at their baked
+     paths, HUD sprites under sprites/weapons/xm1014/, all through scripts\import-dev-assets.bat (hash-pinned, all-or-nothing); never
+     committed.
+  6. content/tactical-force/data/weapons/weapon_xm1014.json with a backWeapon slot 0 row and a ground row, hand-tuned on screenshots
+     (back: right side and behind-right, standing; ground: standing view and close side view) and approved by the human.
+  7. FGD: item 12 relabelled "weapon_xm1014 (CS XM1014) [TF]", header comment lists item 12 among the kept items (CRLF kept).
+  8. Clean x64 builds of both kinds; self-tests pass (new groups, and the existing count checks the design lists, confirmed by the human);
+     SP and listen-server runs logged; real-build smoke run; no Host_Error. Developer rules of P14f section 8 apply.

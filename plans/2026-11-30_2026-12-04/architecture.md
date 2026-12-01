@@ -568,3 +568,51 @@ Agents meet navigation only through `tf_nav::AbilityMask`, `tf_nav_world::FindPa
 All questions were decided by the human on 2026-12-01 (each design's section 0). Changed from the proposals: P14b Q2 (waypoint next
 to the map, `maps/<map>.pwf`), P14c Q12 (no anti-wallhack culling of NPCs). Additions: CS `decals.wad`, SMG chance, max health,
 team on `CNpcBase`, min / max accuracy, reserve ammo. All four tasks are READY; order P14a -> P14b -> P14c -> P14d.
+
+# P14h-P14m — six requests given directly by the human (added 2026-12-01; designed and approved 2026-12-01)
+
+Six requests reached the architect directly (relayed by the coordinator). The human answered every question on 2026-12-01 and approved
+architect drafts (no product-owner pass, P14a-P14g precedent) and all six designs. Each task folder holds an architect-draft
+`description.txt` and an approved `architecture-design.md`. Nothing is blocked.
+
+| Task | Folder | Repo / tag (in landing order) | Depends on | Status |
+|---|---|---|---|---|
+| P14h NPC corpse vanishes 15 s after the death animation ends | `p14h-npc-corpse-removal/` | fork `tf-base-80`, hl gitlink | P14c (as built `tf-base-79`) | READY (approved 2026-12-01) |
+| P14i last-shot animation rule for every weapon | `p14i-last-shot-animation/` | fork `tf-base-81`, hl gitlink | none | READY |
+| P14j PrimeXT renderer: additive and masked embedded textures | `p14j-studio-additive-textures/` | fork `tf-base-82`, hl gitlink | none | READY |
+| P14k remove the remaining weapon `w_` files and references | `p14k-remove-weapon-w-models/` | fork `tf-base-83`, hl (import script, README) | P13p | READY (test change and deletion confirmed) |
+| P14l XM1014 (`weapon_xm1014`) | `p14l-xm1014/` | fork `tf-base-84`, hl | P14i, P14k | READY (existing-test changes confirmed) |
+| P14m Glock 17 (`weapon_glock17`) and the 9 mm ammo | `p14m-glock17/` | fork `tf-base-85`, hl | P14i, P14k, P14l | READY (existing-test changes confirmed) |
+
+## Answers recorded (human, 2026-12-01)
+
+- Changed from the architect's defaults:
+  - P14h: the corpse count starts when the death animation ends.
+  - P14l Q6: the XM1014 fires faster, so each pellet does less than the M3: floor(0.8 x the M3's 15) = **12** per pellet, on the M3's
+    falloff curve (12 to 15 m, linear to 1 at 50 m, 1 to 3000 u, nothing beyond).
+  - P14m: 17 rounds; base damage **28** (CS Glock 18 25 + 10 % = 27.5, set to the whole number 28); base damage stays an integer for
+    every weapon. Semi only, Secondary slot.
+- Confirmed: removing the 9 `w_` self-test checks (P14k); the human deletes the 10 `w_` files from his own `dist\x64` with a printed
+  command (agents never touch it); every existing-test change of P14l and P14m (registry count, the armoury counts, the unmapped-items
+  loop, the ammo checks at `tf_weapons_selftest.cpp:519-520`, and the entity-filter counts if `ammo_9mm` enters that table).
+- At the defaults: the corpse vanishes at once, setting `tf_npc_corpse_time` (15, 0 = keep), the dropped weapon stays, a 5 s failsafe
+  when the death animation never ends; USP and Colt last-shot treated as working, weapons without a last-shot sequence play the normal
+  shoot animation, the last-shot pose is held while empty, no new convention line; the renderer fix applies to every model and covers
+  masked textures too; ammo `w_` models stay; codes `xm1014` / `glock17`; default sustained-fire accuracy for both; XM1014 CS handling
+  in the Primary slot, 32 reserve, no chambered round, `xm1014-1.wav`, `de_deploy.wav` from CS; Glock 17 + 1 chambered, 51 reserve,
+  default animation set and embedded texture, the pack's `glock18-1.wav`; 9 mm max carry 120, box 30; NPCs carry neither weapon.
+
+## Findings (summary; details in each design)
+
+- **P14h:** `TASK_DIE` ends with `SetThink( NULL )` and fades only `SF_MONSTER_FADECORPSE` or owned monsters, so `CNpcBase` arms its own
+  removal think when `TASK_DIE` sets `DEAD_DEAD` (saved `FIELD_TIME`, setting `tf_npc_corpse_time`).
+- **P14i:** only the USP (`shoot_empty` 4) and Colt (`shoot_empty` 3) v_ models have a last-shot sequence, and both already play it; the
+  Glock 17 has `Fire_Empty` (6); the XM1014 and the eight other weapons have none. The rule moves into `CBaseWeaponContext` with a registry
+  field `lastShotAnim`, and a test-build self-test compares it with the installed v_ models.
+- **P14j:** PrimeXT's studio renderer treats an additive (or masked) texture as translucent only with `STUDIO_NF_HAS_ALPHA`, which only an
+  external HQ texture gets; embedded Half-Life textures are drawn opaque. Upstream PrimeXT master has the same logic (no fix to backport).
+  Fixed in fork client code, engine untouched. Only the Black Ops model uses the flags today.
+- **P14k:** 10 import rows, 7 hash checks, 9 self-test operands, README and `TACTICAL_FORCE.md` lines; the ammo `w_` models stay.
+- **P14l / P14m:** weapon ids 25 and 27; after them only 28 and 29 are free in the 5-bit `m_iId`, and the Primary HUD slot is full (10 of
+  10) after the XM1014. A later weapon needs a fork `delta.lst` widening of `m_iId` and a HUD change (no engine change). CS armoury items
+  12 and 24; 9 mm is ammo id 24.

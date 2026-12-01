@@ -1,0 +1,42 @@
+P14m — the Glock 17 pistol (weapon_glock17, CS armoury item 24) and the 9 mm ammo type (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(the human approved architect drafts for P14h to P14m on 2026-12-01). Answers in architecture-design.md section 0.
+APPROVED by the human on 2026-12-01: every design question answered (architecture-design.md section 0). STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.13).
+
+Depends on: P14i (last-shot rule: the Glock plays Fire_Empty), P14k and P14l (the same registry, armoury, ammo, self-test and import
+files; lands after P14l), P11c (HK USP: the pistol pattern), P13p (ground row), P12u. Fork branch tf/p14m-glock17 from tf-base-84, tag
+tf-base-85; hl branch features/p14m-glock17 (gitlink, FGD, sprites txt, event script, data file, import block).
+
+Requirement (the human's words, via the coordinator):
+  "New weapon weapon_glock17 (pistol). Source assets: C:\Users\Techbank Software\Downloads\115_glock17\Glock 17 (contains models/, sound/,
+  Alternate Animations/, Alternate Textures/, Pictures/ and Credits.txt)." Follow every new-weapon convention in CLAUDE.md.
+  Answers (2026-12-01): code glock17, class weapon_glock17, HUD "GLOCK 17"; 17 rounds per magazine; damage = the CS Glock 18 damage
+  + 10 % (25 -> 27.5; if damage must be a whole number, ask instead of rounding); semi-automatic only, no burst; Secondary slot; the
+  default sustained-fire accuracy; the default animation set and the embedded texture (no alternates); the pack's glock18-1.wav as the
+  fire sound; a new 9 mm ammo type, max carry 120, box 30; NPCs do not carry it.
+  Final answers (2026-12-01): base damage 28 (a whole number, option c; base damage stays an integer for every weapon); a chambered
+  round (17 + 1); a new Glock brings 51 reserve rounds; the existing self-test changes are approved; the design is approved.
+
+User story:
+  - As a player I pick up a Glock 17 from a CS map's Glock display (or with give), fire it one round per pull, and see the slide lock
+    back on the last round.
+
+Acceptance criteria (draft):
+  1. give glock17 / give weapon_glock17 and armoury_entity item 24 give the Glock 17 in the Secondary slot (HUD slot 2, position 2)
+     with 17 rounds loaded and its default reserve of 9 mm.
+  2. CS Glock 18 semi-automatic values (ReGameDLL, cited in the design) except: magazine 17 (+ 1 chambered), base damage 28 (the CS 25 +
+     10 % = 27.5, set to the whole number 28 by the human). No burst mode; the Fire_Burst sequences are never played.
+  3. New ammo type 9mm (9x19mm): max carry 120, box 30, ammo_9mm pick-up entity with its own (ammo, not weapon) pick-up model.
+  4. Sustained-fire accuracy: the defaults (no SustainedFor row).
+  5. Last shot (P14i): the last round plays Fire_Empty and the slide stays back until reload or switch.
+  6. Assets: models/weapons/glock17/{v,p}_glock17.mdl from the pack's models/ folder (no w_, no alternate animation or texture),
+     sound/weapons/glock17/glock17.wav, the model's baked sounds at weapons/Glock17/*.wav, HUD sprites, all through
+     scripts\import-dev-assets.bat (hash-pinned, all-or-nothing); never committed. The pack's credits (Credits.txt) are recorded in the
+     import block comment and TACTICAL_FORCE.md.
+  7. content/tactical-force/data/weapons/weapon_glock17.json with a ground row (no backWeapon row: not a Primary-slot weapon), hand-tuned
+     on screenshots (standing view and close side view) and approved by the human.
+  8. FGD: item 24 added as "weapon_glock17 (CS Glock 18) [TF]", header comment updated (CRLF kept).
+  9. Clean x64 builds of both kinds; self-tests pass (new groups, and the existing count checks the design lists, confirmed by the human);
+     SP and listen-server runs logged; real-build smoke run; no Host_Error. Developer rules of P14f section 8 apply.

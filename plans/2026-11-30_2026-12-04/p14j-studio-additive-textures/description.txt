@@ -1,0 +1,37 @@
+P14j — the PrimeXT studio renderer draws additive model textures additively (the NPC's laser beam) (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(the human approved architect drafts for P14h to P14m on 2026-12-01). Answers in architecture-design.md section 0.
+APPROVED by the human on 2026-12-01: every design question answered (architecture-design.md section 0). STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.10).
+
+Depends on: P14c (the Black Ops NPC model models/npc/blackops/blackops.mdl), P14e (test build). Fork branch
+tf/p14j-studio-additive-textures from tf-base-81 (P14i), tag tf-base-82; hl branch features/p14j-studio-additive-textures.
+
+Requirement (the human's words, via the coordinator):
+  "The NPC model has a laser beam. In a model viewer it is a little transparent, but in game it renders solid. The model was made for
+  original Half-Life, and we run PrimeXT. Find out whether code can fix this, for example by honouring the texture's render flags
+  (additive, masked or transparent) in the PrimeXT studio renderer. The engine submodule is never edited."
+  Answer (2026-12-01): fix it in the renderer for every model (GoldSrc additive look), judged on screenshots.
+
+Finding (architect, 2026-12-01): the laser textures (Laser_beam, Laserfront, on head 01) carry the studio flag ADDITIVE. PrimeXT's
+studio renderer (fork client code, client/render) sends an additive mesh to the translucent pass only when its texture also has an
+alpha channel, which an embedded 8-bit Half-Life texture never has, so the mesh is drawn opaque. The engine is not involved.
+
+User story:
+  - As a player, an NPC's laser beam, goggle glass and night-vision lens glow and let the scene show through, as in the Half-Life model
+    viewer, instead of looking like solid plastic.
+
+Acceptance criteria (draft):
+  1. In the PrimeXT renderer (gl_renderer 1), a studio mesh whose texture has STUDIO_NF_ADDITIVE and no alpha channel is drawn in the
+     translucent pass with additive blending (black adds nothing, bright adds light), no depth write, no shadow, fullbright when the
+     texture says so. Embedded masked (STUDIO_NF_MASKED) textures, which have the same gap, are alpha-tested (palette index 255
+     transparent), as in GoldSrc.
+  2. Textures that already have an alpha channel (external HQ textures) keep their current path.
+  3. Applies to every studio model: the Black Ops laser (head 01), glass (head 02), night-vision lens and dot (head 03); no other
+     installed TF model has an additive texture (checked 2026-12-01). View models and player models are unchanged.
+  4. gl_renderer 0 (the engine renderer) is out of scope (it already draws additive textures).
+  5. Test build: a pure draw-class rule (opaque / masked / alpha-blend / additive from the flags) with a self-test group.
+  6. Clean x64 builds of both kinds; self-tests pass; screenshots of NPCs with heads 01, 02 and 03 (laser against a bright and a dark
+     wall) for the human to approve; listen server with a second client; real-build smoke run; no Host_Error. Developer rules of P14f
+     section 8 apply.

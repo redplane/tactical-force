@@ -1,0 +1,39 @@
+P14i — the last round plays the view model's last-shot animation: one rule for every weapon (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(the human approved architect drafts for P14h to P14m on 2026-12-01). Answers in architecture-design.md section 0.
+APPROVED by the human on 2026-12-01: every design question answered (architecture-design.md section 0). STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.9).
+
+Depends on: P12i (shoot animation length read from the model), P11c / P11i (the USP and Colt already play shoot_empty), P14e (test
+build). Fork branch tf/p14i-last-shot-animation from tf-base-80 (P14h), tag tf-base-81; hl branch features/p14i-last-shot-animation.
+P14l (XM1014) and P14m (Glock 17) build on it.
+
+Requirement (the human's words, via the coordinator):
+  "When a weapon fires its last round, play the model's last-shot animation (for example shoot_empty / shootlast, depending on the
+  model's sequence names). This is very important, especially for pistols. Check every existing weapon's v_ model for such a
+  sequence, and decide how a weapon without one behaves."
+  Answers (2026-12-01): the USP and Colt (which already do it) are treated as working; a weapon without a last-shot sequence plays its
+  normal shoot animation; after the last shot the weapon holds the last frame (slide back) until reload or switch, with no idle.
+
+Findings (architect, installed v_ models, 2026-12-01):
+  - With a last-shot sequence: HK USP (shoot_empty, sequence 4) and Colt Python (shoot_empty, sequence 3), both already played.
+  - Without: AR-10, AUG A2, AWP, Dragunov, FAMAS G2, M3, MP7, P90. New weapons: XM1014 none (P14l), Glock 17 Fire_Empty (P14m).
+
+User story:
+  - As a player, when my pistol fires its last round I see the slide lock back (the model's last-shot animation) and it stays back
+    until I reload, so I know the magazine is empty without looking at the HUD.
+
+Acceptance criteria (draft):
+  1. A shared rule in the weapon base (CBaseWeaponContext): each weapon names its last-shot sequence or none. The shot that leaves the
+     magazine at 0 plays the last-shot sequence, identically on the predicting client and the server (the fire event carries it).
+  2. A weapon without one plays its normal (random) shoot animation, nothing else.
+  3. A weapon with one plays no idle animation while its magazine is empty (it holds the last frame until reload, switch or drop).
+     A redeployed empty weapon plays its normal draw (no model has a draw-empty sequence).
+  4. The USP and Colt move onto the shared rule with no change in behaviour.
+  5. Test build: a pure name lookup (case-insensitive shoot_empty, shootlast, shoot_last, fire_empty, fire_last, lastshot) and a
+     self-test that compares every weapon's declared last-shot sequence with its installed v_ model (SKIP when not installed), so a
+     weapon that ignores a last-shot sequence its model has fails.
+  6. Clean x64 builds of both kinds; self-tests pass; in-game screenshots of the USP and Colt after the last round (slide back, still
+     back 3 s later), TFANIM logs showing the last-shot sequence on client and server, a listen-server run with a second client; real-build
+     smoke run; no Host_Error. Developer rules of P14f section 8 apply.
