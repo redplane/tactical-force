@@ -2,6 +2,7 @@
 rem Compile Tactical Force maps with the PrimeXT tools (pxcsg, pxbsp, pxvis, pxrad) and publish them to dist\x64.
 rem Usage: scripts\build-maps.bat [-fast] [map ...]
 rem   map    base name(s) under content\tactical-force-src\maps\ (no extension). Default: every *.map there.
+rem          A <map>.pwf (SyPB waypoints) next to the source is copied next to the .bsp (P14g).
 rem   -fast  iteration quality: pxvis -fast, pxrad without -extra. Default: final quality.
 rem Env (optional): PYTHON  Python 3 (default %LOCALAPPDATA%\Programs\Python\Python314\python.exe).
 rem Needs the compilers: run scripts\build-tools.bat first. x64 only.
@@ -67,6 +68,8 @@ if "%FAST%"=="1" ("%DEV%\pxrad.exe" -dev 2 "%M%" || exit /b 7) else ("%DEV%\pxra
 "%PYTHON%" "%ROOT%\scripts\maps\logcheck.py" compile "%M%.log" || exit /b 9
 if not exist "%ROOT%\dist\x64\%GAMEDIR%\maps" mkdir "%ROOT%\dist\x64\%GAMEDIR%\maps"
 copy /y "%M%.bsp" "%ROOT%\dist\x64\%GAMEDIR%\maps\" >nul || exit /b 4
+rem P14g: a waypoint file (SyPB .pwf) next to the map source is published next to the .bsp
+if exist "%SRCMAPS%\%1.pwf" copy /y "%SRCMAPS%\%1.pwf" "%ROOT%\dist\x64\%GAMEDIR%\maps\" >nul || exit /b 4
 xcopy /e /i /y /q "%STG%\textures" "%ROOT%\dist\x64\%GAMEDIR%\textures" >nul || exit /b 4
 if exist "%STG%\gfx\env" xcopy /e /i /y /q "%STG%\gfx\env" "%ROOT%\dist\x64\%GAMEDIR%\gfx\env" >nul || exit /b 4
 echo log: %M%.log

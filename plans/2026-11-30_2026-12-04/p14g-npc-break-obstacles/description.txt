@@ -1,0 +1,41 @@
+P14g — NPCs break a func_breakable in their way: always when it is the only way to the target, about 30 % of the time when it is a shortcut (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: Q1 to Q12 at their defaults. STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.7).
+
+Depends on: P14b (navigation: links, A*, learned walkability, HullProbe), P14c/P14d (CNpcHuman, firing with the weapon's accuracy
+model, ammunition, reload), P14e (test build), P14f (missions and their goals, as built at tf-base-78). Fork branch
+tf/p14g-npc-break-obstacles from tf-base-78, tag tf-base-79; hl branch features/p14g-npc-break-obstacles (gitlink, the generated test
+map source and its waypoint file, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "If there is a func_breakable on npc's way, let the npc attack to destroy it if there is no way to reach the target. Otherwise, npc
+  will have about 30% [chance to] destroy that func_breakable to make the way."
+
+User story:
+  - As a player hiding behind a breakable crate or window, an NPC that has no other way to me shoots it to pieces and comes through;
+    when there is a way around, it sometimes (about one time in three) shoots its way through instead of walking around.
+
+Acceptance criteria (draft):
+  1. The navigation layer knows which waypoint links are blocked only by a breakable (scanned at map load, and learned when an NPC
+     gets stuck against one). Such a link is "passable after breaking", not permanently blocked; once the breakable is destroyed the
+     link is open for every agent.
+  2. When an NPC's target (its hunt target, chase / search / investigate goal, patrol or wander goal, or its anchor when returning)
+     can be reached only through a breakable, the NPC always attacks the breakable. When a detour exists but the route through the
+     breakable is shorter, the NPC breaks it with a 30 % chance (a server setting), rolled once per breakable per goal.
+  3. Only real obstacles qualify: a func_breakable (or a breakable func_pushable) that is not trigger-only, takes damage, is not
+     unbreakable glass and is not too strong (server setting). An explosive one is shot only from outside its blast radius with no
+     teammate inside it. A defending NPC breaks only obstacles inside its area.
+  4. The NPC shoots with its current gun, exactly as in combat (weapon damage and spread, the sustained-fire rule, magazine, reserve,
+     reload), aims at a visible point of the obstacle, stops when it breaks, and gives up after a time limit (the link is then avoided
+     by that NPC). A visible enemy always takes priority. No melee, no grenades (later).
+  5. Test build only (P14e): log lines, a command listing breakable-blocked links, their colour in tf_nav_show, the self-test groups.
+  6. A generated test map of our own (no Valve content) with a breakable-only route and a breakable shortcut, plus its waypoint file;
+     de_dust2_cz has no qualifying breakable (its ten func_breakable crates are trigger-only bomb targets).
+  7. Clean x64 builds of both kinds; self-tests pass; logged runs on the test map (always-break case, shortcut chance measured over
+     many trials, give-up, explosive, defend area, save / load, listen server with a second client) and a real-build smoke run; no
+     Host_Error. Developer rules of P14f section 8 apply (own worktree and dist, never D:\big-projects\hl\dist\x64, stop only own PIDs,
+     second instance with PowerShell Start-Process, never "cmd //c start" from Git Bash).
