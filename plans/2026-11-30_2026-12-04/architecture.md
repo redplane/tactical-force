@@ -581,7 +581,7 @@ architect drafts (no product-owner pass, P14a-P14g precedent) and all six design
 | P14i last-shot animation rule for every weapon | `p14i-last-shot-animation/` | fork `tf-base-81`, hl gitlink | none | READY |
 | P14j PrimeXT renderer: additive and masked embedded textures | `p14j-studio-additive-textures/` | fork `tf-base-82`, hl gitlink | none | READY |
 | P14k remove the remaining weapon `w_` files and references | `p14k-remove-weapon-w-models/` | fork `tf-base-83`, hl (import script, README) | P13p | READY (test change and deletion confirmed) |
-| P14l XM1014 (`weapon_xm1014`) | `p14l-xm1014/` | fork `tf-base-84`, hl | P14i, P14k | READY (existing-test changes confirmed) |
+| P14l XM1014 (`weapon_xm1014`) | `p14l-xm1014/` | fork `tf-base-84`, hl | P14i, P14k | DONE (fork tf-base-84; back and ground rows await the human screenshot approval) |
 | P14m Glock 17 (`weapon_glock17`) and the 9 mm ammo | `p14m-glock17/` | fork `tf-base-85`, hl | P14i, P14k, P14l | READY (existing-test changes confirmed) |
 
 ## Answers recorded (human, 2026-12-01)

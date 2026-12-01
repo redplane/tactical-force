@@ -20,6 +20,7 @@ rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons
 rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
+rem   TF_XM1014_ADDON_DIR the XM1014 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model-1, Sounds). Default: %USERPROFILE%\Downloads\_3860-\DRAGUNOV
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
@@ -27,7 +28,7 @@ rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Defa
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
-rem Exit codes: 0 all 163 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 172 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -50,6 +51,7 @@ if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\fam
 if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
+if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
 if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN"
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
@@ -377,6 +379,36 @@ goto p90_done
 echo FN P90 skipped: a source is missing or differs; no P90 file installed
 :p90_done
 
+rem ---- XM1014 (P14l). The download is the third-party "xm1014_iiopn_xaxaxaxa" pack (no credits or licence file: personal use, dev install only, never committed or copied). Its w_xm1014.mdl and the second fire sound xm1014-2.wav are not used.
+rem The draw sound de_deploy.wav, the dry-fire click and the select icons are from the Counter-Strike install; the 12-gauge HUD icon, shell and pick-up model come from the M3 block (install the M3 files too).
+rem ALL-OR-NOTHING like the other weapon blocks: all 9 sources are checked (existence and SHA-256) first, only if all pass are the 9 files copied.
+rem The v_ model plays three sounds from baked paths (weapons\xm1014_insertshell.wav, weapons\xm_cock.wav, weapons\de_deploy.wav), so they keep their names.
+set G=%TF_XM1014_ADDON_DIR%
+set M3OK=1
+call :check "%G%\models\v_xm1014.mdl" 624b5b53e041e5d52decb591e9426a248b55ec3c87bff9f103f8872b0884c144
+call :check "%G%\models\p_xm1014.mdl" 3315470bc5af815adf05d7baab9357649a1c006e60800047cae496047be90ded
+call :check "%G%\sound\weapons\xm1014-1.wav" ca2f11e22f89108ae79b3f4b13081662132f3d48b7e2a49ff9cec76a53f79d35
+call :check "%G%\sound\weapons\xm1014_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :check "%G%\sound\weapons\xm_cock.wav" 60e367b2407c7649a1b0b4ac2e54f5c469e97800c92857f78b9a5c783c4e7951
+call :check "%CS%\sound\weapons\de_deploy.wav" ee25642d00d071694c0ef8a89e75eb524ec90a79df8908df76911435571b6884
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud12.spr" 0439f6755839efd2dd2048f1a747a2da38bf805e167de198fc76b7332e5bf2a5
+call :check "%CS%\sprites\640hud13.spr" 185f6b23b6a69bf744498bacff8752a2b0726fcc6ed3af4e7ecc13a893637d6a
+if not "!M3OK!"=="1" goto xm1014_skipped
+call :row "%G%\models\v_xm1014.mdl" "models\weapons\xm1014\v_xm1014.mdl" 624b5b53e041e5d52decb591e9426a248b55ec3c87bff9f103f8872b0884c144
+call :row "%G%\models\p_xm1014.mdl" "models\weapons\xm1014\p_xm1014.mdl" 3315470bc5af815adf05d7baab9357649a1c006e60800047cae496047be90ded
+call :row "%G%\sound\weapons\xm1014-1.wav" "sound\weapons\xm1014\xm1014.wav" ca2f11e22f89108ae79b3f4b13081662132f3d48b7e2a49ff9cec76a53f79d35
+call :row "%G%\sound\weapons\xm1014_insertshell.wav" "sound\weapons\xm1014_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :row "%G%\sound\weapons\xm_cock.wav" "sound\weapons\xm_cock.wav" 60e367b2407c7649a1b0b4ac2e54f5c469e97800c92857f78b9a5c783c4e7951
+call :row "%CS%\sound\weapons\de_deploy.wav" "sound\weapons\de_deploy.wav" ee25642d00d071694c0ef8a89e75eb524ec90a79df8908df76911435571b6884
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\xm1014\dryfire_xm1014.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud12.spr" "sprites\weapons\xm1014\select_xm1014.spr" 0439f6755839efd2dd2048f1a747a2da38bf805e167de198fc76b7332e5bf2a5
+call :row "%CS%\sprites\640hud13.spr" "sprites\weapons\xm1014\select-active_xm1014.spr" 185f6b23b6a69bf744498bacff8752a2b0726fcc6ed3af4e7ecc13a893637d6a
+goto xm1014_done
+:xm1014_skipped
+echo XM1014 skipped: a source is missing or differs; no XM1014 file installed
+:xm1014_done
+
 rem ---- Dragunov (P13d). The model download is the third-party "Sovet Dragunov" pack (the human chose Model-1; no credits or licence file, the p_ / w_ names are www.csexe.ru: personal use, dev install only,
 rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative: the CS g3sg1-1.wav). The reload sounds, the dry-fire and zoom clicks, the select icons, the 7.62 HUD icon and the shell are from the
 rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
@@ -469,7 +501,7 @@ call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
 call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
 
-echo import-dev-assets: %COPIED% of 163 files copied to %DST%
+echo import-dev-assets: %COPIED% of 172 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
