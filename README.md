@@ -286,6 +286,10 @@ Never touched: `gfx`, `resource`, the WADs, `maps`, `sound\common`, `sound\playe
 
 Tests run against throw-away folders only: `python -I -m unittest discover -s scripts\assets\tests`.
 
+## Black Ops NPCs (P14c)
+
+On a map that has waypoints (`de_dust2_cz`) four Black Ops soldiers (the Opposing Force Male Assassin, bare-handed, each holding a random SMG or sniper p_ model) spawn at the player spawn points the rules do not use (single-player: `info_player_deathmatch`; multiplayer: `info_player_start`), walk the map along the waypoints (walk and run only: they never jump or swim) and drop their weapon when they die. They do not attack yet (P14d). Server settings (both builds): `tf_npc` (1), `tf_npc_test_count` (4, 0 to 16), `tf_npc_test_respawn` (0 = never; seconds). The test build adds `tf_npc_spawn [count] [weapon-code]`, `tf_npc_killall`, `tf_npc_info`, `tf_npc_debug` and the client `tf_npc_selftest`. The model comes from a third-party download (`TF_BLACKOPS_MODEL_DIR`) through `scripts\import-dev-assets.bat` and is never committed; without it no NPC spawns and `run.bat` notes it. The player's top speed is now 225 minus a weight penalty per weapon (5.714 u/s per kg; the AWP 7 kg gives 185). Details: `game\primext\TACTICAL_FORCE.md`.
+
 ## Environment Variables
 
 | Name | Purpose | Required | Default | Example |
@@ -312,6 +316,7 @@ Tests run against throw-away folders only: `python -I -m unittest discover -s sc
 | `TF_MAP_FY_DUST_DIR` | The folder holding the downloaded `fy_dust_c11.bsp`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\fy_dust_c11` | `D:\assets\maps\fy_dust_c11` |
 | `TF_MAP_DUST2CZ_DIR` | The Counter Strike RED `cstrike` folder holding `maps\de_dust2_cz.bsp`, the WADs, `gfx\env` and `models\props`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike` | `D:\cs-red\cstrike` |
 | `TF_NAV_WAYPOINT_DIR` | The folder holding downloaded SyPB `.pwf` waypoint files (`de_dust2_cz.pwf`), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads` | `D:\downloads\SyPB_Waypoint\Waypoints` |
+| `TF_BLACKOPS_MODEL_DIR` | The folder holding `massn.mdl` (the CBG Male Assassins HQ model, P14c), read by `import-dev-assets.bat` into `models\npc\blackops\blackops.mdl` | optional | `%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models` | `D:\dl\massn` |
 | `TF_BUILD_KIND` | Which game `build-game.bat` builds when no kind argument is given: `game` (real) or `test` (P14e) | optional | `game` | `test` |
 | `TF_EXPECT_KIND` | `run.bat` refuses to start (exit 1) when the installed build kind (`bin\BUILD_KIND.txt`) differs; used by evidence runs | optional | not set | `test` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |

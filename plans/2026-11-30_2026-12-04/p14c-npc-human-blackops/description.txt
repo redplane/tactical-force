@@ -1,0 +1,58 @@
+P14c — CNpcHuman with abilities and the Black Ops NPC: spawn, bare-handed model holding a random SMG or sniper p_ model, patrol by waypoints, die and drop the weapon (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q precedent). The defaults in architecture-design.md are the architect's proposal; the open questions there
+go to the human.
+APPROVED by the human on 2026-12-01: every question is decided (see architecture-design.md section 0). STATUS: READY for the developer, AMENDED 2026-12-01 for the test-build rule (P14e, own task, lands first): test and debug
+commands of this task exist only in the test build; the fork tags shift by one. The amendment was approved on 2026-12-01 (with P14e).
+UPDATE 2026-12-01 (human decisions relayed by the coordinator): decided Q2 (models/npc/blackops/blackops.mdl, convention noted for
+CLAUDE.md), Q3 (4 NPCs, no respawn, only on maps with waypoints), Q4 (random SMG or sniper, AUG A2 excluded) plus an SMG-chance
+property (default 50 %), Q7 (walk and run speeds the same as a player holding the same weapon), Q9 (a max-health property, default
+100; player hit-group multipliers), Q13 (no frags). The team property the human asked for in P14d lives on a new common NPC base
+class CNpcBase (CNpcHuman derives from it). Final round: Q12 changed (NPCs are NOT culled by the anti-wallhack: it would add about 12.8 k traces/s for 4 NPCs
+and 4 players and share the players' trace budget, for little gain); the other questions are approved at their defaults.
+Feature ID: none yet (suggested F14.3).
+
+Depends on: P14b (navigation core and server adapter), P14a (de_dust2_cz and its waypoint file for the runs), P13m/P13p (the weapon
+header's <W>_P_MODEL, one source of the p_ model; the p_ model is the world model), P11d/P12m (weaponbox, a dropped weapon carries its
+clip only), P13q (anti-wallhack: NPCs stay never-culled), P12q (weapon classes in the registry). Fork branch tf/p14c-npc-human-blackops from the tag
+P14b creates (likely tf-base-72), tag tf-base-N+1 (likely tf-base-73); then the hl PR (gitlink, import row, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "I have models of Male Black Ops Assassin from Half-Life: Opposing Force, instead of using hlsdk source code, I want to use sypb
+  navigation. There is no animation for jumping or swimming, so the npc must find a way to reach to target by foot. Remember to define
+  a class for this type of npc, it could be CNpcHuman that will have a property named ability which will be a bitwise operator,
+  whether user can run, can walk, can jump, can swim, ... The npc model comes with sniper rifle and mp5, I don't want that, I want to
+  use that model bare hand and equip it with random submachine weapon or any sniper weapon (re-use p model the user uses). Once that
+  npc dies, it will drop the weapon it holds"
+  "For now, for testing purpose, use info_player_start (or death_match) depends on what entity is used for creating player in Half
+  life, choose the other one and spawn this npc. Note that later, we will use another entity to mark the spawn point of this type of
+  npc."
+
+User story:
+  - As a player on de_dust2_cz, I see a few Black Ops soldiers who spawned at the spawn points players do not use, each holding a
+    submachine gun or a sniper rifle in his bare hands (the same gun model other players hold), walking around the map along the
+    waypoints and never trying to jump or swim; when I kill one, he falls and his gun drops so I can pick it up.
+
+Acceptance criteria (draft):
+  1. A common base class CNpcBase (server, every NPC type) derives from CBaseMonster and has a team property (integer, -1 = no
+     team; used by P14d) and a max-health property (default 100). A class CNpcHuman derives from CNpcBase and has an ability property: a bit mask of tf_nav abilities (walk, run,
+     crouch-move, jump, swim, ladder, drop), with HasAbility / SetAbility and a map keyvalue "ability". Its paths come from P14b with
+     that mask only; it never uses the HL node graph.
+  2. The Black Ops NPC (CNpcBlackOps, classname npc_blackops) uses the Opposing Force Male Assassin model imported by
+     import-dev-assets.bat (never committed), the weapons body group set to blank (bare hands), abilities walk | run only.
+  3. Each NPC is given one weapon at spawn: a submachine gun with the NPC's SMG-chance property (default 50 %), otherwise a sniper
+     rifle, then a random weapon of that class from the registry (today SMG: MP7, P90; sniper: AWP, AR-10, Dragunov; the AUG A2 is a
+     marksman rifle and is excluded), drawn in his hand with that weapon's p_ model (the registry's <W>_P_MODEL, the server's model index).
+  4. Test spawning: in single-player the player uses info_player_start, so the NPCs use info_player_deathmatch points; in multiplayer
+     the players use info_player_deathmatch, so the NPCs use info_player_start points. The choice is a replaceable spawn-point
+     source, so a dedicated NPC spawn entity can replace it later without touching the NPC.
+  4b. It walks and runs at the same speeds as a player holding the same weapon (run = the weapon's top speed, walk = the walk-key
+     speed, 120 u/s today).
+  5. The NPC patrols: it picks a reachable waypoint, walks there along the computed path, waits, picks another. It reaches B site
+     from the T or CT side on de_dust2_cz without jumping; when a link cannot be walked it reports it, re-plans and goes on.
+  6. The NPC takes damage and dies with the model's death animations; on death its weapon drops in a weaponbox (its loaded rounds
+     only, like a player's death drop) and can be picked up.
+  7. The anti-wallhack does not cull NPCs (they are always sent, no extra trace cost); the weapon an NPC drops is culled as an item.
+  8. Clean x64 build; self-tests pass; logged single-player and listen-server runs on de_dust2_cz with screenshots of NPCs holding
+     each weapon, a patrol path (tf_nav_show), a death and a picked-up drop; no Host_Error.
