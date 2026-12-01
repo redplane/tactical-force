@@ -29,6 +29,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   ejection. Third-party assets reach a dev install only via
   `scripts\import-dev-assets.bat` and are never committed.
 - **NPC assets:** models in `models/npc/<code>/<code>.mdl` (P14c; like `models/weapons/<code>/`, e.g. `models/npc/blackops/blackops.mdl`); a third-party NPC model reaches a dev install only via `scripts/import-dev-assets.bat` and is never committed.
+- **NPC death -> the body lies on the ground (every human NPC, always):** when a human NPC dies, its body must end up resting on the floor beneath it: never hanging in the air (killed on stairs, a ledge edge, a ramp, mid-jump or mid-fall, or over a drop), never sunk into the floor, standing and crouched alike. The rule lives in the shared human-NPC base so every human NPC type inherits it; a new NPC type never overrides it. Every NPC task that touches death, movement, animation or grounding shows death-on-the-floor evidence (screenshots from the side) and keeps its self-test passing. Decided by the human 2026-12-01.
 - **New weapon → update the FGD:** every task that adds a weapon must also update the level-editor
   definitions in `content/tactical-force/tactical-force-cs.fgd`: the `armoury_entity` item list
   (the weapon's CS item index, labelled `weapon_<class> (CS <name>) [TF]`) and the header comment

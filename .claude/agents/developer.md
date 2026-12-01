@@ -60,6 +60,7 @@ binding. If something you need is not covered here, **stop and report it**.
   `tf_dev_groundweapon_start <code> save` and hand-tuned on screenshots (standing view and close side view) with `tf_dev_groundweapon_id` / `_ofs` /
   `_ang` and `tf_dev_groundweapon_print save`; `TestGroundDataFiles` and `TestGroundModelSingleSource` fail without it. List the file in the plan and the PR.
 - **NPC assets:** models in `models/npc/<code>/<code>.mdl` (P14c; like `models/weapons/<code>/`, e.g. `models/npc/blackops/blackops.mdl`); a third-party NPC model reaches a dev install only via `scripts/import-dev-assets.bat` and is never committed.
+- **NPC death -> the body lies on the ground (every human NPC, always):** when a human NPC dies, its body must end up resting on the floor beneath it: never hanging in the air (killed on stairs, a ledge edge, a ramp, mid-jump or mid-fall, or over a drop), never sunk into the floor, standing and crouched alike. The rule lives in the shared human-NPC base so every human NPC type inherits it; a new NPC type never overrides it. Every NPC task that touches death, movement, animation or grounding shows death-on-the-floor evidence (screenshots from the side) and keeps its self-test passing. Decided by the human 2026-12-01.
 - **Guidelines (the rubric):** none installed. If `guidelines/basics` exists, start at
   `guidelines/basics/guidelines/index.md` (read-only; never commit inside it). Otherwise follow
   `CLAUDE.md`, the architect's design, and the existing code.
