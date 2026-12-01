@@ -1,0 +1,37 @@
+P14k — remove the remaining weapon w_ models: import rows, self-test checks, docs and dev-install files (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(the human approved architect drafts for P14h to P14m on 2026-12-01). This is the follow-up P13p promised (P13p design Q4).
+Answers in architecture-design.md section 0.
+APPROVED by the human on 2026-12-01: every design question answered (architecture-design.md section 0). STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.11).
+
+Depends on: P13p (the p_ model is the world model; no code loads a weapon w_ model since tf-base-66). Fork branch
+tf/p14k-remove-weapon-w-models from tf-base-82 (P14j), tag tf-base-83; hl branch features/p14k-remove-weapon-w-models (import script,
+README, plan, gitlink).
+
+Requirement (the human's words, via the coordinator):
+  "Since P13p, the p_ model is also the world model, so remove any remaining w_ model files, references, precaches, import entries and
+  docs."
+  Answers (2026-12-01): the 9 existing self-test checks that assert a weapon w_ path are removed (human confirmation given); the human
+  deletes the 10 w_ files from his own dist\x64 with a command the task prints (agents never touch it); the ammo pick-up
+  models models/ammo/<ammo>/w_<ammo>.mdl stay (they are not weapons).
+
+User story:
+  - As the maintainer, the dev install and the import script hold only what the game loads: a weapon has a v_ and a p_ model, nothing
+    else.
+
+Acceptance criteria (draft):
+  1. scripts\import-dev-assets.bat no longer checks or copies any models\weapons\<code>\w_<code>.mdl (10 rows, 7 all-or-nothing checks);
+     its header (the file total, the per-block counts, the folder notes naming w_ files) and the README env rows match.
+  2. No weapon w_ path in the fork: the "w" operand of the 9 asset-path self-test checks is removed (confirmed by the human); no
+     PRECACHE_MODEL or SET_MODEL of a weapon w_ model exists (already true; checked by a grep in the evidence).
+  3. TACTICAL_FORCE.md and any doc that says the w_ files "stay on the dev installs" are updated; the convention text (CLAUDE.md, agent
+     wiring) already says "no w_ model" and is unchanged.
+  4. The developer deletes the 10 files only in its own worktree dist; the plan and the PR print the exact command for the human's
+     D:\big-projects\hl\dist\x64 (10 named files, nothing else).
+  5. Out of scope: the ammo pick-up w_ models, the Half-Life item models (w_medkit, w_grenade, ...), the w_ files inside the third-party
+     download folders (never touched).
+  6. Clean x64 builds of both kinds; self-tests pass; import-dev-assets.bat run into the worktree dist reports the new total with no
+     mismatch; SP and listen-server smoke runs with every weapon dropped and picked up (each shows its p_ model on the floor); no
+     Host_Error. Developer rules of P14f section 8 apply.

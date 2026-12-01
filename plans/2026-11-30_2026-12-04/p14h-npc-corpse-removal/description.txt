@@ -1,0 +1,32 @@
+P14h — an NPC's corpse disappears 15 seconds after its death animation ends (2026-12-01)
+
+DRAFT, written by the architect. Given directly by the human (relayed by the coordinator, 2026-12-01). No product-owner pass
+(P13i / P13o / P13p / P13q / P14 precedent; the human approved architect drafts for P14h to P14m on 2026-12-01). The human answered
+the design questions on 2026-12-01 (architecture-design.md section 0).
+APPROVED by the human on 2026-12-01: every design question answered (architecture-design.md section 0). STATUS: READY for the developer.
+Feature ID: none yet (suggested F14.8).
+
+Depends on: P14c (CNpcBase / CNpcHuman, death drop), P14e (test build), as built at tf-base-79 (P14g). Fork branch
+tf/p14h-npc-corpse-removal from tf-base-79, tag tf-base-80; hl branch features/p14h-npc-corpse-removal (gitlink, plan, evidence).
+
+Requirement (the human's words, via the coordinator):
+  "An NPC's corpse should disappear 15 seconds after it dies."
+  Answers (2026-12-01): the 15 s count starts when the death animation ENDS; the corpse vanishes at once (no fade); a server
+  setting, default 15, 0 keeps corpses; the weapon the NPC dropped stays.
+
+User story:
+  - As a player, the bodies of the NPCs I kill do not pile up: each one lies still for 15 seconds after it falls, then is gone.
+
+Acceptance criteria (draft):
+  1. Every Tactical Force NPC (CNpcBase and its subclasses) is removed from the world 15 s after its death animation has finished
+     (the moment the HL schedule marks it DEAD_DEAD). It vanishes at once, with no fade.
+  2. Server setting tf_npc_corpse_time (seconds, both builds, default 15, clamped to 0..3600); 0 = corpses stay (the old behaviour).
+     The value is read when the death animation ends.
+  3. A gibbed NPC is removed as before. The weapon the NPC dropped (P14c weaponbox) is not touched.
+  4. Single-player save / load keeps the remaining time (a corpse saved 5 s after its animation ended vanishes 10 s after the load).
+  5. If the death animation never finishes (a scripted sequence, a stuck schedule), the count starts at the latest 5 s after death.
+  6. One TFNPC log line when a corpse is removed (both builds, as the other TFNPC lines); a pure helper with a self-test group in
+     the test build.
+  7. Clean x64 builds of both kinds; self-tests pass; logged runs (SP: kill an NPC, corpse gone 15 s after it lands; tf_npc_corpse_time 0
+     keeps it; save / load mid-count; listen server with a second client sees the removal); real-build smoke run; no Host_Error.
+     Developer rules of P14f section 8 apply (own worktree and dist, never D:\big-projects\hl\dist\x64, stop only own PIDs).
