@@ -41,3 +41,38 @@ None. No new environment variables.
 Per the design (3.2): `fy_dust_c11`, devplayer NPC with the AUG (stand / crouch / fire, `tf_npc_camside`) and the player in third person for the real scoped path;
 three holds (today `ak47`/`rifle`, CS `carbine`, hybrid `carbine`/`rifle`), standing and crouched, side and front; side-by-side sheets with the recommendation.
 Built and run only in the own worktree `D:\big-projects\hl-p14x` (own `dist`); the user's `dist\x64` is untouched.
+
+---
+
+# Phase 2 (2026-12-02): the AUG A2 is held `carbine` unscoped and `rifle` scoped (the human's pick C2)
+
+Gates waived; the human's pick also confirms the existing-test changes below. The FAMAS and every other weapon keep their hold.
+
+## Changes
+
+Fork branch `tf/p14x-aug-hold-phase2` from `tf-base-108`, merged, tagged `tf-base-109` (tags re-fetched right before tagging).
+
+| File | Change |
+|---|---|
+| `game_shared/weapons/tf_player_anim.cpp` | new `kMarksmanSet = { "carbine", "rifle", true }`; the `MarksmanRifle` class row uses it (the AUG A2 is the only marksman rifle; Rifle and SniperRifle keep `kRifleSet`). |
+| `game_shared/weapons/aug_a2.h` | `AUGA2_HOLD_EXT` = `"carbine"` (the registry `holdExt`, so the NPC hold follows through `ExtensionFor`). |
+| `TACTICAL_FORCE.md` | the class table: `MarksmanRifle` row `carbine` / `rifle`. |
+
+The reload pose follows the hip hold: `{ref,crouch}_reload_carbine` (exists in `terror.mdl`, the P90 uses it); the 3.3 s scaling is unchanged.
+
+## Test cases / existing tests touched (confirmed by the human's pick)
+
+- `client/tf_player_anim_selftest.cpp`: `TestClassRows` MarksmanRifle = `{ carbine, rifle, reload }`; `CheckScoped` gets a `hip` parameter (default `ak47`; the AUG passes `carbine`), so the AUG's unscoped and holstered checks expect `carbine`; `TestReloadRateLive` AUG sequence name `carbine`; `TestDevHold` (my P14x Phase 1 test): the AUG with no override is `carbine`, and the override row now uses `ak47` as the visible difference.
+- `client/tf_npc_selftest.cpp`: the registry-vs-literal list row `aug-a2` = `carbine`.
+- `TestHoldExtRegistry` (P14w) holds unchanged: it compares the registry with `AUGA2_HOLD_EXT` and the NPC rule with the player's resolved extension.
+- Full test-build self-test run, real-build smoke run, `TFPANIM` log line on the real scoped path (`ext=carbine->rifle zoomed=1`).
+
+No FGD, data file, accuracy row, database or environment change.
+
+## Phase 2 results (2026-12-02)
+
+- Fork PR redplane/PrimeXT#110 merged (merge `8242343a`), tag `tf-base-109`; the hl gitlink is bumped to it.
+- Test build, all client self-tests run in one listen-server session: player_anim 153, npc 377, weapons 882, accuracy 333, trigger 504, scope 127, crosshair 211, hud 163, minimap 101, nav 145, occlusion 54, studio_blend 19: 0 failed.
+- Evidence `evidence/p2-1-aug-hold-sheet.jpg` (devplayer NPC with the AUG, side view, `tf_npc_camside`): unscoped standing and crouched = `carbine` (the default now); scoped standing and crouched forced with `tf_dev_hold aug-a2 rifle`, as in Phase 1 (the unscoped crouched frame caught the NPC turning slightly toward the camera).
+- Real build (`TF_EXPECT_KIND=game`): single-player `fy_dust_c11` with `give weapon_auga2`, zoom on and off: `TFPANIM ext=onehanded->carbine zoomed=0`, `ext=carbine->rifle zoomed=1`, `ext=rifle->carbine zoomed=0`; a `+maxplayers 4` listen-server start: no `Host_Error`, no crash. (No second client was connected.)
+- Note: `TestBackPenetration` crashes the renderer when run while the map is still loading (Host_ClientBegin); run the self-tests a few hundred frames after the map starts. Not caused by this change.
