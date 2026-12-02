@@ -1730,6 +1730,38 @@ without the tick marks on its rim, so that it is readable over any background an
 - The minimap bake and its colours, zoom/size/rotation settings, marker shapes and colours, the HP/Ammo panels, any new
   player setting.
 
+### F12.19 — Radar: bomb-site letter centred in its circle (P14t)
+
+Follow-up to F9 (minimap), F12.2 and F12.18, requested by the human on 2026-12-02: "About bomb site A and B. Remove
+the arrow next to it. Also the text A and B must be displayed at the center of circle." The human then narrowed it:
+"So keep the arrow, just center the letter." Full text (decisions D1 to D5) in
+`p14t-radar-bombsite-markers/description.txt`. Depends on P9, P12b and P14s; independent of the P14 NPC tasks. A fork
+PR from the latest tf-base tag, then the `hl` gitlink bump.
+
+**User story.** As a player, I see each bomb site on the radar as a circle with its letter exactly in the middle, so
+that the sites look tidy and are quick to read.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given bomb sites A and B on the radar (inside or rim-pinned, rotating or north-up), then each visible letter is
+  centred in its circle within 0.5 px per axis at 1600x900, 1280x720 and 1920x1080, computed from the real HUD-font
+  glyph with no hard-coded nudge.
+- Given an info_tf_objective badge with any letter, then it is centred the same way.
+- Given the HUD font cannot be read, then the letter is centred on its character cell and a TFMINIMAP log line says so.
+- Given a marker more than 96 units above or below the player, then its height arrow is drawn exactly as before, bomb
+  sites included; no other up/down cue is added.
+- Given the radar, then letter size and colour and everything else on it are unchanged.
+- Given the test build, then tf_minimap_selftest passes with a new centring check and every existing check; the real
+  build has no new checks. Evidence: before/after screenshots and enlarged badge crops (test and real build, SP and a
+  listen server with a second client), no Host_Error.
+
+**Edge cases & error handling**
+- Rim-pinned bomb sites, more than two objectives or letters other than A/B, hud_fontscale other than 1, a resolution
+  change mid-game, gl_renderer 0 / tf_minimap 0 / intermission (radar hidden as today).
+
+**Out of scope / assumptions**
+- Removing or changing the height arrow; marker shapes, sizes and colours; the letter font, size and colour; the radar
+  bake, zoom, size, rotation; the P14s border and background; any new player setting.
+
 ### Open questions (P12)
 
 None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
@@ -1778,6 +1810,11 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   F9, F12.2 and F12.6 requested by the human; the architect drafted `description.txt` and the human approved all its
   proposed defaults ("accept suggestion"); the product-owner folded them in as decisions D1 to D7 and confirmed it.
   It supersedes P9's rim ticks, dark outline and light-blue rim line, and the radar's see-through background.
+- 2026-12-02: F12.19 added (bomb-site letter centred in its circle, task `p14t-radar-bombsite-markers/`), a follow-up
+  to F9, F12.2 and F12.18 requested by the human. The architect drafted `description.txt` with the height arrow
+  removed from bomb sites; the human then changed scope ("So keep the arrow, just center the letter."), and the
+  product-owner rewrote it to letter centring only (decisions D1 to D5) and confirmed it. The height arrow stays for
+  every marker type.
 
 ## P14 — Weapon selection without a menu
 
