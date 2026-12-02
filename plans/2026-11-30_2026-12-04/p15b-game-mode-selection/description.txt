@@ -1,0 +1,36 @@
+P15b — game-mode parameter; the rules are picked from the map-name prefix when it is not set (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it.
+
+Feature ID: F15.2 (features.md, "P15 — Bomb defuse game mode").
+Depends on: nothing new (P13a: no team play; the rules today are single-player or free-for-all deathmatch).
+
+Requirement (the human's request, item 3, as relayed):
+  "Game-mode parameter. At game start there is a `mode` parameter, undefined by default. When it is undefined, the game rules are
+  picked from the map-name prefix: `de_` means bomb defuse. Propose how it is set (cvar, command line, or both) and the rest of the
+  prefix table."
+
+Constraints relayed with it: SP/MP parity (say how bomb defuse behaves in SP); test-only code behind TF_DEV_TESTS; evidence on the test
+build plus a real-build smoke run per PR.
+
+Answers (the human, 2026-12-03, relayed by the coordinator): Q-B1 the server cvar tf_mode; Q-B2 the prefix table as proposed.
+From the answer to P15f Q-F1: bomb-defuse rounds run in multiplayer only (a human-decided exception to SP/MP parity); a de_ map in
+single-player uses the classic rules, with a log line.
+
+Added requirement (the human, 2026-12-03, as relayed): "when the active game mode is NOT bomb defuse, remove every bomb-site entity at
+map start, and make sure the radar never draws a bomb zone.
+ - Scope: any map running a mode other than bomb defuse. That includes classic on fy_/aim_ and other maps, cs_/as_/es_ falling back to
+   classic, and a de_ map in single-player (the multiplayer-only fallback from P15b).
+ - Entities: remove func_bomb_target and info_bomb_target, plus anything similar. The human doesn't remember the exact names; check
+   ReGameDLL_CS for the full set, e.g. func_buyzone is a separate question, so list it but don't remove it unless it is bomb-related.
+ - Timing: entities are removed when the game starts. Decide where: on spawn/KeyValue, or right after the rules are resolved. It must
+   happen after the mode is known, and the removal must also hold when tf_mode changes and the map restarts.
+ - Radar: it must not draw bomb zones or bomb-site markers in non-bomb-defuse modes. Check the P14s/P14u radar code and P15i for any
+   bomb-site drawing, and gate it on the mode on both server and client. Never send bomb-site data to clients outside bomb defuse.
+ - Tests: in a non-bomb-defuse mode on a map with bomb targets, no bomb-target entities remain after start and the radar draws or
+   receives no bomb-site entries. In bomb defuse they are kept. Cover single-player and multiplayer."
+The architect placed it in P15b (section 3.5): it depends only on the resolved mode, which P15b produces.
+
+Status: see architecture-design.md (READY).
