@@ -1,0 +1,77 @@
+P14t — Radar: bomb-site letter centred in its circle (requested by the human on 2026-12-02)
+
+Feature ID: F12.19 (HUD follow-up to F9 minimap, F12.2 P12b and F12.18 P14s).
+STATUS: CONFIRMED by the product-owner on 2026-12-02. Drafted by the architect from the human's first request; the
+human then narrowed the scope ("So keep the arrow, just center the letter."), and the product-owner rewrote this text
+to that scope and folded the decisions in as D1 to D5.
+
+Depends on: P9 (minimap), P12b (no rim labels), P14s (radar opaque background and grey border; fork tag tf-base-102,
+hl PR #119). Independent of the P14 NPC tasks. Game-code change (fork release from the latest tf-base tag) and the hl
+gitlink bump, in that order.
+
+Requirement (the human's words, 2026-12-02):
+  First: "About bomb site A and B. Remove the arrow next to it. Also the text A and B must be displayed at the center
+  of circle."
+  Then (supersedes the arrow part): "So keep the arrow, just center the letter."
+
+Terms:
+  - Radar: the circular HUD minimap in the top-left corner.
+  - Bomb-site marker (objective badge): the yellow ring with a dark fill and a yellow letter (A, B, ...) the radar draws
+    for each objective of the map (func_bomb_target, info_bomb_target, info_tf_objective).
+  - Height arrow (height chevron): the small white triangle drawn just right of a radar marker when the marker is more
+    than 96 units above (pointing up) or below (pointing down) the player. It is drawn for every marker type: bomb
+    sites, teammates and spotted enemies.
+  - Centred: the visible letter (its inked pixels, not the font's character cell) has its centre on the centre of the
+    circle, horizontally and vertically.
+
+User story:
+  - As a player, I see each bomb site on the radar as a circle with its letter exactly in the middle, so that the sites
+    look tidy and are quick to read.
+
+Decisions (the human, 2026-12-02):
+  D1. The height arrow stays for every marker type, bomb sites included. It is not removed or changed (same shape,
+      place and 96-unit threshold).
+  D2. No other up/down cue is added for bomb sites.
+  D3. Letter size and colour are unchanged (the HUD font at its current size, yellow 255/200/50).
+  D4. "Centred" tolerance: the visible letter's centre is within 0.5 px of the circle's centre on each axis, at
+      1600x900, 1280x720 and 1920x1080, with no hard-coded pixel nudge.
+  D5. info_tf_objective badges (any letter) get the same centring as bomb sites.
+
+Acceptance criteria:
+  1. Given a map with bomb sites A and B, when the radar shows them (inside the radar or pinned to its rim, rotating or
+     north-up mode), then each letter is centred in its circle horizontally and vertically, measured on the visible
+     letter pixels, within 0.5 px per axis, at the default 1600x900 window and at 1280x720 and 1920x1080.
+  2. Given an info_tf_objective badge with any letter, then its letter is centred the same way (D5).
+  3. Given the centring, then it is computed from the real glyph of the HUD font the engine uses (its inked pixels),
+     not from a fixed pixel nudge; if that font cannot be read, the letter is centred on its character cell and a
+     TFMINIMAP log line says so (the letter never disappears and nothing crashes).
+  4. Given a bomb site more than 96 units above or below the player, then its height arrow is drawn exactly as before
+     (D1); teammates and spotted enemies keep their height arrow unchanged too.
+  5. Everything else on the radar is unchanged: circle size and colours, letter size and colour (D3), marker positions
+     and rim pinning, height arrows, teammates, enemies, player arrow, view cone, P14s background and border, zoom,
+     rotation, placement. No new up/down cue (D2).
+  6. Test build: tf_minimap_selftest passes, including a new check for the glyph centring; every existing check still
+     passes unchanged. None of the new checks exists in the real build.
+  7. Evidence from run.bat sessions (1600x900 default window; TF_WINDOW_SIZE for the other sizes): screenshots in the
+     test build AND the real build showing A and B, rotating and north-up, with the player on the same level and on a
+     different level (arrow still shown), before (tf-base-102) vs after side by side, enlarged crops of each badge with
+     the measured letter-centre offset, and 1280x720 / 1920x1080 crops. A single-player run and a listen server with a
+     second client (+maxplayers 4) show no Host_Error.
+
+Edge cases:
+  - A bomb site pinned to the rim: letter centred, arrow as before.
+  - A map with more than two objectives or an info_tf_objective label other than A/B: the same centring for that letter.
+  - hud_fontscale other than 1 or a font with different padding: centring still follows the real glyph.
+  - A resolution change mid-game: the glyph data is reloaded with the HUD, the letter stays centred.
+  - gl_renderer 0 / tf_minimap 0 / intermission: the radar is hidden as today.
+
+Out of scope:
+  - Removing or changing the height arrow on any marker; any new up/down cue.
+  - Marker shapes, sizes and colours; the letter font, size and colour; the radar bake, zoom, size, rotation; the P14s
+    border and background; any new player setting.
+
+Existing tests that change: none expected. If one needs a change, the work stops and goes back to the human.
+
+Change note (product-owner, 2026-12-02): rewritten from the architect's draft after the human changed scope ("So keep
+the arrow, just center the letter."). Dropped the arrow-removal criteria and the Q1 to Q5 open questions; the answers
+are now decisions D1 to D5. Status set to CONFIRMED.
