@@ -1695,6 +1695,41 @@ scope looks and behaves like the AWP's.
 - New ammo types (both rifles use 5.56 NATO), new settings, a second zoom level for any scoped weapon.
 - Build order is strict: P12p, P12q, P12r, P12s, each a fork PR then an `hl` PR.
 
+### F12.18 — Radar: opaque background, thicker grey-gradient border, no rim ticks (P14s)
+
+Follow-up to F9 (minimap), F12.2 and F12.6, requested by the human on 2026-12-02: "I want to have a background color
+for radar, that means it will not be transparent. I want the border of radar be thicker and the color of border should
+be a gradient grey (same as HP & Ammo). Remove the tick symbol from radar." The human approved every proposed default
+on 2026-12-02 ("accept suggestion"). Full text (decisions D1 to D7) in `p14s-radar-background-border/description.txt`.
+Depends on P9, P12b and the P12a/P12f/P12k HUD gradient; independent of the P14 NPC tasks. A fork PR from the latest
+tf-base tag, then the `hl` gitlink bump.
+
+**User story.** As a player, I see a solid, clearly framed radar with the same grey styling as my HP and Ammo panels,
+without the tick marks on its rim, so that it is readable over any background and matches the rest of the HUD.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the radar is shown, in rotating or north-up mode, with any tf_minimap_alpha (0.2 to 1), then nothing behind it
+  shows through the disc or its border; empty, void and outside-the-map areas are solid RGB 10/15/23.
+- Given 1080 screen lines, then the border is a single ring 10 px wide, scaled by screen height (8 px at 1600x900),
+  never under 4 px, fully opaque, anti-aliased; it replaces both the old dark outline and the light-blue rim line.
+- Given the border, then it runs from grey 96 at its top to grey 32 at its bottom, computed by the same shared gradient
+  code as the HP/Ammo panels.
+- Given either mode, then none of the 24 rim ticks is drawn; the arrow, view cone, teammates, enemies, objective
+  badges, rim-pinned markers (inside the border), chevrons, zoom, rotation, placement and visibility rules are unchanged.
+- Given tf_minimap_alpha, then it still exists (default 0.9) and fades only the map picture over the solid background.
+- Given the test build, then tf_dev_radar_border and tf_dev_radar_bg tune the width and background live; neither exists
+  in the real build; tf_minimap_selftest and tf_hud_selftest pass with the new checks and every existing check.
+- Given run.bat sessions at 1600x900 (test and real build, SP and a listen server with a second client), then the
+  screenshots listed in the description show the result and there is no Host_Error.
+
+**Edge cases & error handling**
+- Small screens (4 px minimum, radar stays on screen), tf_minimap_size 128 and 480, a resolution change mid-game,
+  gl_renderer 0 (radar hidden as today).
+
+**Out of scope / assumptions**
+- The minimap bake and its colours, zoom/size/rotation settings, marker shapes and colours, the HP/Ammo panels, any new
+  player setting.
+
 ### Open questions (P12)
 
 None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
@@ -1739,6 +1774,10 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   files without a product-owner pass; the human approved their scope on 2026-11-29 ("approve all", relayed by the
   main session) and the DRAFT markers were lifted with the content unchanged. IDs F12.11 and F12.12 are reserved for
   P12o (suggested in `p12o-famas-burst-mode/architecture-design.md`) and are not yet written up here.
+- 2026-12-02: F12.18 added (radar background, border and ticks, task `p14s-radar-background-border/`), a follow-up to
+  F9, F12.2 and F12.6 requested by the human; the architect drafted `description.txt` and the human approved all its
+  proposed defaults ("accept suggestion"); the product-owner folded them in as decisions D1 to D7 and confirmed it.
+  It supersedes P9's rim ticks, dark outline and light-blue rim line, and the radar's see-through background.
 
 ## P14 — Weapon selection without a menu
 
