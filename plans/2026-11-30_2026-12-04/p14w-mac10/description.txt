@@ -1,0 +1,61 @@
+P14w — the MAC-10 sub-machine gun (weapon_mac10, CS armoury item 3) (2026-12-02)
+
+Feature ID: F14.20 (features.md, "P14 — AK-47, MAC-10 and the AUG A2 hold check").
+Written by the product owner from the human's requirement of 2026-12-02 and the approved goal.md section "P14v / P14w addition"
+(Q1 to Q13 answered 2026-12-02: every recommendation approved except Q8, the AK-47 drops 2 % per shot). STATUS: APPROVED by the human
+on 2026-12-02; the feature-list and task-description gates are waived (as for P14q); the human verifies the finished work. READY for
+the architect.
+
+Depends on: P14v (the same registry, armoury, ammo, self-test and import files; lands after P14v). Through it: P14k, P14i, P13l / P13p,
+P13t, P12u, P12c, P12z, P11d; P11c (HK USP: the .45 ACP ammo type).
+
+Requirement (the human's words, 2026-12-02, verbatim):
+  "I want to bring the ak47 to this game (resource found at: C:\Users\Techbank Software\Downloads\avto_kalash_47\Avto_Kalash_47).
+  Bring mac10 (model located at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\1_CSCZ\czero_addon), sound located
+  at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\SOUNDS\czero_addon\sound
+  In addition, tell architect that the mp7 will be held like tmp in Counter strike, mac10 is similar, for now, mp7 is held like MP5.
+  Check aug a2 too."
+
+Architect notes from the human (2026-12-02, verbatim): "tell architect that the mp7 will be held like tmp in Counter strike, mac10 is
+similar, for now, mp7 is held like MP5. Check aug a2 too."
+  1. The MP7 will eventually be held like the TMP in Counter-Strike (one-handed SMG hold); for now the MP7 stays held like the MP5
+     (no MP7 change in this round).
+  2. The MAC-10 is held similarly (TMP-like, one-handed SMG hold).
+  3. Check the AUG A2's hold too (today "ak47" with the Rifle set; CS uses "carbine"): the architect checks it and reports / proposes.
+  (For this task: note 2. The MAC-10 uses the CS one-handed TMP / MAC-10 hold; the architect reports if the player model lacks it.
+  Note 1: the MP7 is NOT changed in this task. Note 3 is task P14x.)
+
+Answers (goal.md, 2026-12-02): code mac10, class weapon_mac10, HUD "MAC-10"; Primary slot position 11; the CS MAC-10 values; Full-Auto
+only; no chambered round (open bolt); the existing .45 ACP shared with the HK USP (max carry 100, box 12); reserve per the P12c rule;
+the default sustained-fire accuracy; the normal-sling 1_CSCZ model (not the suppressor-stock variant); fire sound the pack's
+mac10-1.wav, the pack's other sounds at the paths the model asks for; FGD item 3; NPCs do not carry it.
+
+User story:
+  - As a player I pick up a MAC-10 from a CS map's MAC-10 display (or with give) and spray it one-handed at close range.
+
+Acceptance criteria:
+  1. give mac10 / give weapon_mac10 and armoury_entity item 3 give the MAC-10 in the Primary slot (HUD slot 1, position 11) with 30
+     rounds loaded and the P12c default reserve of .45 ACP.
+  2. CS MAC-10 values (ReGameDLL, cited in the design): 30 rounds, base damage 29, 0.07 s between shots, CS spread, recoil and range
+     modifier; Full-Auto only (no mode switch); no chambered round (30 after every reload).
+  3. Ammo: the existing .45 ACP shared with the HK USP; no new ammo type.
+  4. Sustained-fire accuracy: the defaults (drop 1 %, min 70 %, stable 1.5 s / 1.2 s crouched; no SustainedFor row).
+  5. Last shot (P14i): the rule applies to whatever sequences the model has (the design states which).
+  6. Third person: the CS one-handed TMP / MAC-10 hold (the human's note 2); the MP7's hold does not change (note 1).
+  7. Assets: models/weapons/mac10/{v,p}_mac10.mdl from ...\m10new2\normal-sling\V_models\1_CSCZ\czero_addon\models (no w_),
+     sound/weapons/mac10/mac10.wav (the pack's mac10-1.wav), the pack's other sounds (bolt pull, clip in / out, dry fire, holster) at the
+     paths the model asks for, HUD sprites under sprites/weapons/mac10/, all through scripts\import-dev-assets.bat (hash-pinned,
+     all-or-nothing); never committed.
+  8. content/tactical-force/data/weapons/weapon_mac10.json with a backWeapon slot 0 row and a ground row, hand-tuned on screenshots
+     (back: right side and behind-right, standing; ground: standing view and close side view) and approved by the human.
+  9. FGD: item 3 relabelled "weapon_mac10 (CS MAC-10) [TF]", the header comment lists item 3 among the kept items (CRLF kept).
+  10. Clean x64 builds of both kinds; self-tests pass (new groups, and the existing count checks the design lists, confirmed by the
+     human); SP and listen-server runs logged; real-build smoke run; no Host_Error. Developer rules of P14f section 8 apply.
+
+Edge cases:
+  - Carrying a USP and a MAC-10: both draw on one .45 ACP reserve; reloading one leaves the other's magazine alone.
+  - Reload from empty and from a partial magazine (never 30 + 1).
+  - Picking up a MAC-10 while holding another Primary weapon (the P11d slot rule).
+  - A pack sound missing at import: the import fails as a whole.
+
+Out of scope: NPCs carrying it; the suppressor-stock variant; a Semi mode; the w_ model; buy menu; any MP7 change.

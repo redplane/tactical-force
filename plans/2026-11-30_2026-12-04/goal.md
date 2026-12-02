@@ -1011,3 +1011,108 @@ Player visuals (follow-ups to the player-visuals decision):
   2026-12-02).
 - [x] This section approved by the human on 2026-12-02; the intermediate approval gates (feature list, task
   descriptions) are waived for this feature; the human verifies the finished work.
+
+## P14v / P14w addition — AK-47 and MAC-10 (2026-12-02)
+
+Requirement (the human's words, 2026-12-02, relayed by the coordinator):
+
+> "I want to bring the ak47 to this game (resource found at: C:\Users\Techbank Software\Downloads\avto_kalash_47\Avto_Kalash_47).
+> Bring mac10 (model located at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\1_CSCZ\czero_addon), sound
+> located at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\SOUNDS\czero_addon\sound
+> In addition, tell architect that the mp7 will be held like tmp in Counter strike, mac10 is similar, for now, mp7 is held like MP5.
+> Check aug a2 too."
+
+Status: **13 of 13 resolved.** Approved by the human on 2026-12-02.
+
+### Goal
+
+Two more Counter-Strike weapons in Tactical Force: the AK-47 assault rifle (task P14v) and the MAC-10 sub-machine gun (task P14w),
+each following every new-weapon convention in CLAUDE.md, so that a player can pick them up from a CS map's AK-47 / MAC-10 display
+(armoury_entity) or with `give`, and use them in single-player and multiplayer. The human also asked for a check of the AUG A2's
+third-person hold.
+
+### Architect notes from the human (verbatim intent, carry into the task descriptions)
+
+1. The MP7 will eventually be held like the TMP in Counter-Strike (one-handed SMG hold); **for now the MP7 stays held like the MP5**
+   (no MP7 change in this round).
+2. The MAC-10 is held similarly (TMP-like, one-handed SMG hold).
+3. Check the AUG A2's hold too (today it deploys the "ak47" hold with the Rifle set; CS 1.6 uses "carbine" for the AUG): the architect
+   checks it and reports / proposes.
+
+### What exists today (checked 2026-12-02)
+
+- AK-47 pack: `models/{v,p,w}_ak47.mdl`, readme, pictures. **No sounds.** The CS install (`CS_ROOT`, `cstrike\sound\weapons`) has
+  `ak47-1.wav`, `ak47-2.wav`, `ak47_boltpull.wav`, `ak47_clipin.wav`, `ak47_clipout.wav`; Counter Strike RED has the same three reload
+  sounds plus `ak47_draw.wav`.
+- MAC-10 (normal-sling, 1_CSCZ): `models/{v,p,w}_mac10.mdl`; sounds `mac10-1.wav`, `mac10_boltpull.wav`, `mac10_clipin.wav`,
+  `mac10_clipout.wav`, `dryfire_pistol.wav`, `holster-1.wav`. A suppressor-stock variant in the same download is not used.
+- No `w_` model is used (P13p / P14k); third-party files reach a dev install only through `scripts\import-dev-assets.bat`, never committed.
+- Primary-slot positions in use: 0 dev primary, 1 AWP, 2 M3, 3 FAMAS, 4 AUG, 5 AR-10, 6 MP7, 7 P90, 8 Dragunov, 9 XM1014.
+- Ammo types: .45 ACP exists (HK USP: max carry 100, box 12); 7.62 NATO exists (Dragunov: max carry 90, box 10); no 7.62x39mm.
+- FGD armoury items: 3 (MAC-10) and 4 (AK-47) are currently removed at map load.
+- Third-person holds: MP7 "mp5" (SMG set), P90 "carbine", AUG A2 "ak47" (Rifle set), pistols "onehanded". CS 1.6: AK-47 "ak47",
+  TMP and MAC-10 "onehanded", AUG "carbine".
+
+### Scope & assumptions
+
+- In: weapon_ak47 and weapon_mac10 (code, class, HUD name, stats, ammo, sustained-fire accuracy, last-shot rule P14i, assets via the
+  import script, FGD armoury item, back-weapon and ground rows in their data file, self-tests, evidence runs, real-build smoke run);
+  the AUG A2 hold check (report and proposal).
+- Out: any MP7 hold change (human: "for now, mp7 is held like MP5"); the MAC-10 suppressor-stock variant; NPCs carrying either weapon
+  (unless Q12 says otherwise); buy menu; the `w_` models.
+
+### Constraints that affect the stack
+
+- None new: both are ordinary PrimeXT weapons on the decided stack; Windows x64, SP and MP.
+
+### Open questions
+
+- [x] **Q1 — Names.** AK-47: code `ak47`, class `weapon_ak47`, HUD "AK-47"; MAC-10: code `mac10`, class `weapon_mac10`, HUD "MAC-10"
+  **(rec.)**?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: AK-47 code `ak47`, class `weapon_ak47`, HUD "AK-47"; MAC-10 code `mac10`, class `weapon_mac10`, HUD "MAC-10".
+- [x] **Q2 — AK-47 sounds (the pack has none).** Fire sound `ak47-1.wav` from the CS install (`CS_ROOT`), placed at
+  `sound/weapons/ak47/ak47.wav`; the model's baked reload sounds (clip out / in, bolt pull) from the CS install at their baked paths
+  **(rec.)**. Or another source (Counter Strike RED, a different download)? Is a draw sound wanted (RED has `ak47_draw.wav`)?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: fire sound `ak47-1.wav` from the CS install at `sound/weapons/ak47/ak47.wav`; the baked reload sounds from the CS install at their baked paths; no other source, no extra draw sound.
+- [x] **Q3 — MAC-10 sounds.** Fire sound: the pack's `mac10-1.wav` (at `sound/weapons/mac10/mac10.wav`); the pack's other sounds
+  (bolt pull, clip in / out, dry fire, holster) at the paths the model asks for **(rec.)**?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: the pack's `mac10-1.wav` at `sound/weapons/mac10/mac10.wav`; the pack's other sounds at the paths the model asks for.
+- [x] **Q4 — HUD slot.** Both in the Primary slot, as in CS: AK-47 position 10, MAC-10 position 11 **(rec.)**. Each then also needs a
+  back-weapon (`backWeapon` slot 0) row and a ground row in its data file, hand-tuned on screenshots and approved by you.
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: both Primary; AK-47 position 10, MAC-10 position 11; each with a backWeapon slot 0 row and a ground row, hand-tuned on screenshots and approved by the human.
+- [x] **Q5 — AK-47 stats.** The CS AK-47 values: 30 rounds, base damage 36, 0.0955 s between shots, CS spread and recoil, CS range
+  modifier **(rec.)**. Firing modes: Full-Auto only as in CS **(rec.)**, or Semi + Full-Auto (selectable, P12i)?
+  Chambered round (30 + 1, a closed-bolt rifle) **(rec.)** or not?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: the CS AK-47 values (30 rounds, base damage 36, 0.0955 s, CS spread, recoil and range modifier); Full-Auto only; a chambered round (30 + 1).
+- [x] **Q6 — AK-47 ammo.** A new ammo type 7.62x39mm (`ammo_762x39`), max carry 180 (2 x the CS 90, the P12m pattern), box 30
+  **(rec.)**; or share the existing 7.62 NATO of the Dragunov (max carry 90, box 10)? How much reserve does a new AK-47 bring
+  (rec.: the P12c default-magazine rule)?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: a new ammo type 7.62x39mm (`ammo_762x39`), max carry 180, box 30; reserve per the P12c default-magazine rule.
+- [x] **Q7 — MAC-10 stats and ammo.** The CS MAC-10 values: 30 rounds, base damage 29, 0.07 s between shots, Full-Auto only, CS spread
+  and recoil and range modifier; ammo the existing .45 ACP shared with the HK USP (max carry 100, box 12) **(rec.)**. No chambered
+  round (the MAC-10 fires from an open bolt) **(rec.)**? Reserve per the P12c rule **(rec.)**?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: the CS MAC-10 values (30 rounds, base damage 29, 0.07 s, Full-Auto only, CS spread, recoil and range modifier); the existing .45 ACP shared with the HK USP; no chambered round (open bolt); reserve per the P12c rule.
+- [x] **Q8 — Sustained-fire accuracy.** Both use the defaults (drop 1 % per shot, min 70 %, stable 1.5 s / 1.2 s crouched; no
+  SustainedFor row) **(rec.)**, or does either get a named override (as the AR-10's 5 %)?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** **changed:** the AK-47 drops **2 % per shot** (a named override; min accuracy 70 % and stable time 1.5 s / 1.2 s crouched stay at the defaults). The MAC-10 uses all three defaults (no SustainedFor row).
+- [x] **Q9 — Third-person holds.** AK-47: "ak47" with the Rifle set, as in CS **(rec.)**. MAC-10: the CS one-handed SMG hold of the TMP
+  / MAC-10 (your note 2) **(rec.)**; the architect checks the player model offers it and reports if not. MP7 unchanged (your note 1).
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: AK-47 "ak47" with the Rifle set; MAC-10 the CS one-handed TMP / MAC-10 hold (the architect reports if the player model lacks it); MP7 unchanged.
+- [x] **Q10 — The AUG A2 check.** A separate small task P14x "AUG A2 third-person hold check": the architect compares today's hold
+  ("ak47") with CS ("carbine") on screenshots and proposes; nothing changes until you approve **(rec.)**. Or only a note in the AK-47
+  task?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: a separate small task P14x "AUG A2 third-person hold check"; the architect compares and proposes on screenshots; nothing changes until the human approves.
+- [x] **Q11 — FGD.** armoury item 4 relabelled "weapon_ak47 (CS AK-47) [TF]", item 3 "weapon_mac10 (CS MAC-10) [TF]", both added to the
+  header's kept-items list **(rec.)**?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: item 4 "weapon_ak47 (CS AK-47) [TF]", item 3 "weapon_mac10 (CS MAC-10) [TF]", both added to the header's kept-items list (CRLF kept).
+- [x] **Q12 — NPCs.** Neither weapon is carried by NPCs in this round **(rec.)**?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: neither weapon is carried by NPCs in this round.
+- [x] **Q13 — Flow and order.** Order: P14v AK-47, then P14w MAC-10 (same registry / import / self-test files), then P14x AUG check
+  (independent, can run in parallel) **(rec.)**. Same approval flow as P14q: the feature-list and task-description gates are waived
+  and you verify the finished work **(rec.)**, or review each step?
+  **Answer (human, 2026-12-02, relayed by the coordinator: every recommended answer approved, one change at Q8):** as recommended: order P14v AK-47, P14w MAC-10, P14x AUG check (independent, may run in parallel); the feature-list and task-description gates are waived as for P14q; the human verifies the finished work.
+
+### Approval
+
+- [x] Open questions Q1 to Q13 answered by the human on 2026-12-02 (all as recommended except Q8: AK-47 drop 2 %).
+- [x] This section approved by the human on 2026-12-02; the feature-list and task-description gates are waived (as for P14q); the human verifies the finished work.
