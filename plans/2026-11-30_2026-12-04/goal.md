@@ -1116,3 +1116,29 @@ third-person hold.
 
 - [x] Open questions Q1 to Q13 answered by the human on 2026-12-02 (all as recommended except Q8: AK-47 drop 2 %).
 - [x] This section approved by the human on 2026-12-02; the feature-list and task-description gates are waived (as for P14q); the human verifies the finished work.
+
+## P14y addition — XM1014 back-weapon re-tune (2026-12-02)
+
+### Goal
+
+The XM1014's back-weapon row (`content/tactical-force/data/weapons/weapon_xm1014.json`, `backWeapon` slot 0) makes the shotgun on
+the player's back sink into the body in two poses: crouch-walk (torso -3.07) and jump (torso -1.60, head 7.10); the
+TestBackPenetration limit is -1.0. P14v found this when it tried to add `xm1014` to the test's Primary-weapon code list and left it
+out. Re-tune the row so the XM1014 looks right on the back and no longer penetrates, then add `xm1014` to the test list so it stays
+right.
+
+### Scope and assumptions
+
+- In: a hand-tuned XM1014 `backWeapon` row, made with the dev tools named in CLAUDE.md (`tf_dev_backweapon_*`) and judged from
+  screenshots (right side and behind-right, standing), compared side by side with the old row and with the M3 as a reference;
+  `xm1014` added to the TestBackPenetration code list, and the test passes.
+- Out: any other weapon's row or behaviour; the XM1014's ground row; the back-weapon drawing code; the test's limit.
+
+### Open questions
+
+None. The human said yes to this separate task on 2026-12-02 and approved the requirement, scope and acceptance.
+
+### Approval
+
+- [x] This section approved by the human on 2026-12-02; the feature-list and task-description gates are waived (as for P14q); the
+  human verifies the finished work.
