@@ -1,0 +1,11 @@
+P14z2 - a dropped weapon is not picked up again at once by the player who dropped it
+
+Bug (human, 2026-12-02, found while testing P14z): a player drops the weapon in hand with G / `drop` while standing at or in front of a
+weaponbox they dropped a moment before (drop the AK-47, then the USP). The weapon just dropped is picked up again at once, the drop does
+nothing visible and the player never ends up empty-handed. Single-player and multiplayer.
+
+Acceptance:
+1. Two drops in a row at the same spot leave both boxes on the ground and the player empty-handed.
+2. The player who dropped a box cannot take it back for a short time; every other player can take it at once; the dropper can after the delay.
+3. Every drop path has it: G / drop, the give-replace swap drop, the death drop.
+4. One implementation for single-player and multiplayer; tests and evidence in both, the broken case and the normal single drop.
