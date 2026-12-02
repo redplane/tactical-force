@@ -1,0 +1,80 @@
+P14s — Radar: opaque background, thicker grey-gradient border, no rim ticks (requested by the human on 2026-12-02)
+
+Feature ID: F12.18 (HUD follow-up to F9 minimap, F12.2 P12b and F12.6 P12f; entry in features.md). Drafted by the
+architect at the coordinator's request from the human's requirement of 2026-12-02; the human approved every proposed
+default on 2026-12-02 ("accept suggestion"). STATUS: CONFIRMED by the product-owner on 2026-12-02; no open questions.
+
+Depends on: P9 (minimap), P12b (no rim labels), P12a / P12f / P12k (HUD gradient grey box: hud_style::RowGrey, kTopGrey,
+kBottomGrey). Independent of the P14 NPC tasks. Game-code change (fork release from the latest tf-base tag, tf-base-101
+today) and the hl gitlink bump, in that order.
+
+Requirement (the human's words, 2026-12-02):
+  "I want to have a background color for radar, that means it will not be transparent. I want the border of radar be
+  thicker and the color of border should be a gradient grey (same as HP & Ammo). Remove the tick symbol from radar."
+
+Terms:
+  - Radar: the circular HUD minimap in the top-left corner (client/hud_minimap.cpp).
+  - Gradient grey: the vertical grey gradient of the HP (health) and Ammo corner panels: grey 96 at the top to grey 32 at
+    the bottom (hud_style::kTopGrey / kBottomGrey, hud_style::RowGrey).
+  - Rim ticks: the 24 short radial lines drawn on the inside of the radar rim every 15 degrees (4 longer major ticks at
+    0/90/180/270, 20 shorter minor ticks); they rotate with the map in rotating mode.
+
+User story:
+  - As a player, I see a solid, clearly framed radar with the same grey styling as my HP and Ammo panels, without the
+    tick marks on its rim, so that it is readable over any background and matches the rest of the HUD.
+
+Decisions (approved by the human on 2026-12-02, "accept suggestion"; formerly assumptions A1 to A6):
+  D1. "The tick symbol" means the rim ticks (all 24); only those are removed. The player arrow, the view cone, teammate
+      dots, enemy diamonds, objective badges and height chevrons stay.
+  D2. Background: one solid colour filling the whole disc behind the map image, fully opaque (alpha 255), colour
+      RGB 10/15/23 (the radar's existing "void" colour), so empty areas look as today, only solid.
+  D3. Border: one grey ring around the disc replaces both today's dark outline and the light-blue inner rim line. Width
+      10 px at 1080 screen lines, scaled by screen height (8 px at the default 1600x900 window), never less than 4 px.
+      Fully opaque. Coloured with the HP/Ammo panel gradient: grey 96 at the top of the ring to grey 32 at the bottom,
+      linear in screen height.
+  D4. The gradient comes from the same shared code the HP/Ammo panels use (one shared function), not a copy.
+  D5. tf_minimap_alpha stays (default 0.9); it only fades the map picture over the solid background, so the radar is
+      opaque whatever its value.
+  D6. The map area (disc radius, zoom, rotation) is unchanged; the radar grows outward by the extra border width and
+      keeps its 16 px margin from the screen corner.
+  D7. Test build only: two tuning commands/cvars, tf_dev_radar_border (border width) and tf_dev_radar_bg (background
+      colour), for adjusting by eye; they do not exist in the real game, which uses D2 and D3.
+
+Acceptance criteria:
+  1. Nothing behind the radar (world, sky, models, HUD) shows through any part of the radar disc or its border, in
+     rotating and north-up modes, with any tf_minimap_alpha value (0.2 to 1), including where the radar shows void,
+     an upper level or the area outside the map.
+  2. The border is a single ring, visibly thicker than before (D3 width at 1600x900, 1280x720 and 1920x1080), with
+     smooth (anti-aliased) edges.
+  3. The border colour runs from grey 96 at its top to grey 32 at its bottom, the same values as the HP/Ammo panels, and
+     is computed by the shared hud_style gradient function (no second copy of the constants or the formula).
+  4. No rim tick is drawn in either mode.
+  5. Everything else is unchanged: map image, rotation, zoom, player arrow, view cone, teammates, spotted enemies,
+     objective badges, rim-pinned markers (they stay inside the border, never under it), height chevrons, top-left
+     placement, hidden at intermission and with tf_minimap 0; no N/E/S/W letters (P12b).
+  6. Test build: tf_dev_radar_border and tf_dev_radar_bg change the border width and background colour live; neither
+     exists in the real build.
+  7. Test build: tf_minimap_selftest and tf_hud_selftest pass, including the new border-width, layout, gradient and
+     background checks; every existing check still passes unchanged.
+  8. Evidence from run.bat sessions at the default 1600x900 window: screenshots in the test build AND the real build,
+     rotating and north-up, over a bright and a dark background, one where the radar shows void / outside-the-map area,
+     and one framing the radar and the HP panel together so the gradients can be compared. A listen server with a second
+     client (+maxplayers 4) and the single-player run show no Host_Error.
+
+Edge cases:
+  - Very small screens: the border never goes below 4 px and the radar never leaves the screen.
+  - tf_minimap_size at its limits (128 and 480): border and background follow the disc.
+  - A resolution change mid-game: the border width and its profile texture follow the new size.
+  - gl_renderer 0: the radar is hidden as today.
+
+Out of scope:
+  - The minimap bake and its colours (compose shader), zoom, size and rotation settings, marker shapes and colours,
+    the HP/Ammo panels themselves, any new player setting.
+
+Existing tests that change: none expected (the existing RowGrey checks must keep passing after RowGrey is re-expressed
+through the shared gradient function). If one needs a change, the work stops and goes back to the human.
+
+Change note (product-owner, 2026-12-02): the architect drafted this file; the product-owner reviewed it and folded in the
+human's 2026-12-02 approval of all proposed defaults ("accept suggestion"): assumptions A1 to A6 became decisions D1 to
+D6, D7 (test-build-only tf_dev_radar_border / tf_dev_radar_bg) and acceptance criterion 6 were added, criteria 6 and 7
+were renumbered 7 and 8, and the status was set to confirmed. Feature F12.18 added to features.md.

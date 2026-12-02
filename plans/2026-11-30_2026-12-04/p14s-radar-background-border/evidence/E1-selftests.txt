@@ -1,0 +1,23 @@
+# P14s self-test evidence (test build, tf-base-101 + P14s, run.bat-equivalent launch 1600x900)
+734:tf_minimap_selftest: 59 passed, 0 failed
+888:tf_hud_selftest: 151 passed, 0 failed
+
+# new P14s checks
+PASS BorderWidth 720/900/1080/1440 -> 7/8/10/13
+PASS BorderWidth never below the 4 px minimum
+PASS BorderWidth at 900 is thicker than the old 5 px outline
+PASS Diameter cvar 0 at 900 -> 0.24 * 900 = 216
+PASS Diameter bounded 128..480, passes 300
+PASS Layout: ring radii, cx == cy, 16 px margin kept, on screen (720/900/1080/1440 x 128/default/480)
+PASS Layout: the largest pinned marker (objective) ends inside the ring
+PASS BorderGreyAt 96 at the ring top, 64 middle, 32 bottom
+PASS BorderGreyAt monotonic down the ring
+PASS BorderGreyAt equals hud_style::GradientGrey (shared code)
+PASS Radar background opaque, RGB 10/15/23
+PASS GradientGrey 0 -> 96, 1 -> 32, 0.5 -> 64
+PASS GradientGrey clamps t to [0, 1]
+PASS GradientGrey monotonic non-increasing over 101 samples
+PASS RowGrey == clamp( round( GradientGrey )) for heights 1, 2, 40, 108, 1080
+
+# any FAIL lines:
+0
