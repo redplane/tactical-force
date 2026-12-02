@@ -32,6 +32,11 @@ Decisions (the human, 2026-12-02):
   D3. Ring opacity: 45 %. The radar background disc stays fully opaque (P14s unchanged there).
   D4. Ring width: 25 % thinner than P14s, i.e. 7.5 px at 1080 screen lines, scaled by screen height (about 6 px at
       1600x900). The architect sets the exact rounding and the minimum width.
+      Change (the human, 2026-12-02, after the first build at 7.5 px): "Make the border thickness lighter, I think the thickness should be about 3px"
+      (shipped as 3.6 px at 1080 lines, hl PR #121, tf-base-104); then, after trying 4 px live: "Looks good to me, merge code"
+      (hl PR #122, tf-base-105). Final rule: 4.8 px at 1080 screen lines, scaled by screen height and rounded half
+      up, i.e. 3 / 4 / 5 / 6 px at 720 / 900 / 1080 / 1440 lines (4 px in the default 1600x900 window); minimum
+      2 px. Grey 200 -> 128 and 45 % opacity unchanged.
   D5. Gradient shape: a plain vertical linear gradient; no outline, bevel or inner shadow.
   D6. Test build only: a tuning cvar for the ring's top grey, bottom grey, opacity and width, to try values live and
       judge them by eye; absent in the real game.
@@ -40,7 +45,9 @@ Decisions (the human, 2026-12-02):
 Supersedes (P14s / F12.18, for the ring only):
   - "same grey as the HP/Ammo panels" (96 -> 32)  ->  200 -> 128 (D2);
   - "fully opaque"                                 ->  45 % opacity (D3);
-  - "10 px at 1080 lines (8 px at 1600x900)"       ->  7.5 px at 1080 lines (about 6 px at 1600x900) (D4).
+  - "10 px at 1080 lines (8 px at 1600x900)"       ->  4.8 px at 1080 lines, rounded half up (4 px at 1600x900),
+                                                       minimum 2 px (D4 as changed 2026-12-02; first 7.5 px, then
+                                                       3.6 px).
   Every other P14s and P14t criterion still holds.
 
 Acceptance criteria:
@@ -50,6 +57,9 @@ Acceptance criteria:
      the radar background disc stays fully opaque and nothing shows through the disc.
   3. Given 1080 screen lines, then the ring is 7.5 px wide (rounding as the architect sets), scaled by screen height,
      about 6 px at 1600x900, never under the architect's minimum; edges stay anti-aliased.
+     Changed 2026-12-02 (D4): given 720 / 900 / 1080 / 1440 screen lines, then the ring is 3 / 4 / 5 / 6 px wide
+     (4.8 px at 1080 lines, scaled by screen height, rounded half up; 4 px in the default 1600x900 window), never
+     under 2 px; edges stay anti-aliased.
   4. Given the ring, then it is a plain vertical gradient with no outline, bevel or inner shadow.
   5. Given the HP and Ammo panels, then they look exactly as before (96 -> 32, 60 % opacity).
   6. Given the radar, then background colour, map picture, markers, letters (P14t centring), rim-pinned markers inside
@@ -78,3 +88,9 @@ Out of scope:
 Change note (product-owner, 2026-12-02): rewritten from the architect's draft after the human chose the mock-up
 (grey 200 -> 128, 45 % opacity, ring 25 % thinner). Assumptions A1 to A6 and the open questions became decisions
 D1 to D7; added the opacity and width changes and the superseded P14s ring criteria. Status set to CONFIRMED.
+
+Change note (product-owner, 2026-12-02): ring width changed by the human after trying it live. First
+"Make the border thickness lighter, I think the thickness should be about 3px" (shipped as 3.6 px at 1080 lines, hl PR #121,
+tf-base-104), then, after trying 4 px: "Looks good to me, merge code" (hl PR #122, tf-base-105). D4, the Supersedes block and
+criterion 3 now carry the final rule: 4.8 px at 1080 lines, scaled by screen height, rounded half up (3/4/5/6 px at
+720/900/1080/1440 lines, 4 px at 1600x900), minimum 2 px. The earlier 7.5 px values are kept above as history.
