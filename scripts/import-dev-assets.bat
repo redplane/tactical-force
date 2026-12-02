@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, AK-47, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, AK-47, MAC-10, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -23,6 +23,7 @@ rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapo
 rem   TF_XM1014_ADDON_DIR the XM1014 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 rem   TF_GLOCK17_ADDON_DIR the Glock 17 download's "Glock 17" folder (holds models and sound). Default: %USERPROFILE%\Downloads\115_glock17\Glock 17
 rem   TF_AK47_ADDON_DIR   the AK-47 download's Avto_Kalash_47 folder (holds models\v_ak47.mdl and p_ak47.mdl; the pack has no sounds, those come from CS_ROOT). Default: %USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47
+rem   TF_MAC10_ADDON_DIR  the MAC-10 download's normal-sling\V_models folder (holds 1_CSCZ\czero_addon\models and SOUNDS\czero_addon\sound\weapons). Default: %USERPROFILE%\Downloads\m10new2\normal-sling\V_models
 rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model-1, Sounds). Default: %USERPROFILE%\Downloads\_3860-\DRAGUNOV
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
@@ -31,7 +32,7 @@ rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_d
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
-rem Exit codes: 0 all 221 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 232 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13) and the Dragunov files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -58,6 +59,7 @@ if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_f
 if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 if "%TF_GLOCK17_ADDON_DIR%"=="" set "TF_GLOCK17_ADDON_DIR=%USERPROFILE%\Downloads\115_glock17\Glock 17"
 if "%TF_AK47_ADDON_DIR%"=="" set "TF_AK47_ADDON_DIR=%USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47"
+if "%TF_MAC10_ADDON_DIR%"=="" set "TF_MAC10_ADDON_DIR=%USERPROFILE%\Downloads\m10new2\normal-sling\V_models"
 if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
 if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN"
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
@@ -495,6 +497,42 @@ goto ak47_done
 echo AK-47 skipped: a source is missing or differs; no AK-47 file installed
 :ak47_done
 
+rem ---- MAC-10 (P14w). The download is the third-party "m10new2" pack, its normal-sling\V_models folder (INFO.txt: Ritual Ent., Valve Soft., Ja_To_On_098 / Ja_Exe / Gaben_WT; no licence: personal use, dev install only,
+rem never committed or copied). Only the 1_CSCZ (Condition Zero) textures are used, the human's choice; the other texture folders, addon_P_and_W_models, w_mac10.mdl and the whole suppresor-stock tree are not (the v_ model also holds the
+rem suppressor-stock sequences 6-11, never played). The v_ model plays four sounds from baked paths (weapons\mac10_clipout, mac10_clipin, holster-1 and dryfire_pistol .wav, kept under their names). It also plays weapons\mac10_boltpull.wav,
+rem which the AUG A2 block above installs (the same file name; Q-W1 A of the P14w design: the MAC-10 plays that file, no row here, no model patch): the AUG A2 block must be installed too.
+rem The dry-fire click (the CS dryfire_rifle), the select icons (640hud14 / 640hud15) and the .45 ACP shell (the CS pshell) are from the Counter-Strike install; the .45 ACP HUD icon and the pick-up pair belong to the USP block.
+rem ALL-OR-NOTHING like the other weapon blocks: all 11 sources are checked (existence and SHA-256) first, only if all pass are the 11 files copied.
+set G=%TF_MAC10_ADDON_DIR%
+set M3OK=1
+call :check "%G%\1_CSCZ\czero_addon\models\v_mac10.mdl" a17e2b75de9be121b9b4ae72a5cb0d5a797bc2dc9f274adc5274e01c79b9537b
+call :check "%G%\1_CSCZ\czero_addon\models\p_mac10.mdl" f75b49c43fa93d9d5f688ee709882fbb06c57bf35b211f712948728b4bd580c0
+call :check "%G%\SOUNDS\czero_addon\sound\weapons\mac10-1.wav" d88d12d396385668937544afed913c55a80596753613e3b18f0b1dd193a10781
+call :check "%G%\SOUNDS\czero_addon\sound\weapons\mac10_clipout.wav" b9610f261cc26c9d68c26d62c153e28a5ae24dbcade42639287678b70135ddcc
+call :check "%G%\SOUNDS\czero_addon\sound\weapons\mac10_clipin.wav" c9b471955b103458f7b49c05fd922edcf6378c34dcf53a2d75b34f3c3b8b9cdf
+call :check "%G%\SOUNDS\czero_addon\sound\weapons\holster-1.wav" 87cdde62dc5222308bde6a653f72ce6c2755be15baeb334c9276ee759a86e98e
+call :check "%G%\SOUNDS\czero_addon\sound\weapons\dryfire_pistol.wav" 4654d350ab73509d5cb61c0065cdab18aa6095aba9a6369fe88c6f51e342d827
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :check "%CS%\models\pshell.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
+if not "!M3OK!"=="1" goto mac10_skipped
+call :row "%G%\1_CSCZ\czero_addon\models\v_mac10.mdl" "models\weapons\mac10\v_mac10.mdl" a17e2b75de9be121b9b4ae72a5cb0d5a797bc2dc9f274adc5274e01c79b9537b
+call :row "%G%\1_CSCZ\czero_addon\models\p_mac10.mdl" "models\weapons\mac10\p_mac10.mdl" f75b49c43fa93d9d5f688ee709882fbb06c57bf35b211f712948728b4bd580c0
+call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10-1.wav" "sound\weapons\mac10\mac10.wav" d88d12d396385668937544afed913c55a80596753613e3b18f0b1dd193a10781
+call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10_clipout.wav" "sound\weapons\mac10_clipout.wav" b9610f261cc26c9d68c26d62c153e28a5ae24dbcade42639287678b70135ddcc
+call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10_clipin.wav" "sound\weapons\mac10_clipin.wav" c9b471955b103458f7b49c05fd922edcf6378c34dcf53a2d75b34f3c3b8b9cdf
+call :row "%G%\SOUNDS\czero_addon\sound\weapons\holster-1.wav" "sound\weapons\holster-1.wav" 87cdde62dc5222308bde6a653f72ce6c2755be15baeb334c9276ee759a86e98e
+call :row "%G%\SOUNDS\czero_addon\sound\weapons\dryfire_pistol.wav" "sound\weapons\dryfire_pistol.wav" 4654d350ab73509d5cb61c0065cdab18aa6095aba9a6369fe88c6f51e342d827
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mac10\dryfire_mac10.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\mac10\select_mac10.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\mac10\select-active_mac10.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :row "%CS%\models\pshell.mdl" "models\ammo\45acp\shell_45acp.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
+goto mac10_done
+:mac10_skipped
+echo MAC-10 skipped: a source is missing or differs; no MAC-10 file installed
+:mac10_done
+
 rem ---- Dragunov (P13d). The model download is the third-party "Sovet Dragunov" pack (the human chose Model-1; no credits or licence file, the p_ / w_ names are www.csexe.ru: personal use, dev install only,
 rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative: the CS g3sg1-1.wav). The reload sounds, the dry-fire and zoom clicks, the select icons, the 7.62 HUD icon and the shell are from the
 rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
@@ -611,7 +649,7 @@ call :row "%CS%\sound\weapons\knife_hit4.wav" "sound\npc\zombie\knife_hit4.wav" 
 call :row "%CS%\sound\weapons\knife_stab.wav" "sound\npc\zombie\knife_stab.wav" 84b8e8acd0e311a59c526bd41f6948139a8922c0d5a3e4eaf10a6ecd29ccb562
 call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwall1.wav" 8f04f1a580f13c21b02b8beaa8de9894ba69d9ee70e87fbb1197f011d556d82a
 
-echo import-dev-assets: %COPIED% of 221 files copied to %DST%
+echo import-dev-assets: %COPIED% of 232 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
