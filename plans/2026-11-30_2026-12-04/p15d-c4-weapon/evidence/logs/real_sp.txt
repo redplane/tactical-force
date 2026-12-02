@@ -1,0 +1,11 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+P15D_REAL_SP_BEGIN 
+TFGIVE player=1 code=c4 slot=4 action=Give
+TFDROP weapon_c4 dropped, now holding weapon_hkusp
+TFGROUND box=29 weapon=32 model=112 models/weapons/c4/p_c4.mdl tag=0x2020
+TFDROP weapon_c4 clip=-1 reserve-kept=0 (single-player: stays)
+TFDROP box taken: weapon_c4 by Player
+TFC4 carrier body=1 player=1
+TFC4 carrier body=0 player=1
+P15D_REAL_SP_END 

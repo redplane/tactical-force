@@ -5,6 +5,8 @@
 // 21 AR-10, 24 Glock 17, 25 HK USP and 29 Colt Python are kept on a map; every other item is removed at map load
 // (see game/primext/TACTICAL_FORCE.md, "armoury_entity on Counter-Strike maps").
 // Tactical Force adds npc_zombie (P14r, models/npc/zombie/zombie.mdl from a dev install).
+// weapon_c4 (P15d) is the C4: Counter-Strike has no armoury item for it, so it is not in the armoury_entity list. An unnamed weapon_c4 is a C4 lying on the floor (a pick-up for a Rebel in bomb defuse,
+// removed outside bomb defuse); a named one (a pre-planted bomb) is not supported and is removed at spawn.
 // ------------------------------------------------------------------------------
 // Counter-Strike game definition file (.fgd) 
 // Version 0.7.9.3c
@@ -2930,7 +2932,7 @@
 // If these fields are given targetnames for something that cannot be
 // triggered(has no entity), it WILL have unwanted effects.
 //
-@PointClass iconsprite("sprites/CS/Armoury.spr") base(Targetname, Appearflags, Angles, Targetx, RenderFields) = weapon_c4 : "C4 Plastique Bomb"
+@PointClass iconsprite("sprites/CS/Armoury.spr") base(Targetname, Appearflags, Angles, Targetx, RenderFields) = weapon_c4 : "C4 Plastique Bomb [TF] (unnamed: a C4 on the floor; named pre-planted bombs are not supported)"
 [
 detonatedelay(string) : "C4 Detonate Delay" : "20"
 detonatetarget(string) : "Trigger When Detonated"
