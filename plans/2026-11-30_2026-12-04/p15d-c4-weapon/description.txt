@@ -1,0 +1,31 @@
+P15d — the C4 weapon (weapon_c4, as in Counter-Strike): the carried item, its assets, slot, drop and pick-up (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it. The architect split the human's items 1 and 5: this task is the weapon as an item; planting, the
+planted bomb, the timer, defusing and the explosion are P15e; rounds are P15f.
+
+Feature ID: F15.4 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15b (mode strategy), P15c (teams: only Rebels carry it). Through them P13a, P12z, P14k / P13p (no w_ models), P13l (weapon
+data files), P13q (anti-wallhack), P14v risk R1 (no free weapon id: the delta.lst widening).
+
+Requirement (the human's request, item 5, as relayed):
+  "C4 weapon (as in CS). Model source: C:\Users\Techbank Software\Downloads\this_cannot_be_god_until_you_relea\original drop. Sound
+  source: C:\Users\Techbank Software\Downloads\this_cannot_be_god_until_you_relea\sounder. Inspect what is there and map it to the
+  weapon asset layout (models/weapons/c4/{v,p}_c4.mdl, sounds under sound/weapons/c4/, HUD sprites). Import through
+  import-dev-assets.bat only. Apply every new-weapon rule in CLAUDE.md:
+   - FGD armoury entry (CS item index for C4, if any; otherwise note it).
+   - No w_ model, and a ground row in content/tactical-force/data/weapons/weapon_c4.json.
+   - Back weapon only if it is in the Primary slot (it shouldn't be; CS puts C4 in slot 5).
+   - The sustained-accuracy rule. C4 doesn't fire, so state explicitly how it is exempt or handled.
+   - A planted bomb is a world entity. Check that it fits the anti-wallhack culling (P13q)."
+
+Constraints relayed with it: never commit Valve/CS content; visual items (the C4 ground row) are tuned by eye and approved from
+screenshots; test-only code behind TF_DEV_TESTS; SP/MP parity.
+
+Answers (the human, 2026-12-03, relayed by the coordinator): Q-D1 the planted bomb uses the p_c4 model with its ground row, like every
+other weapon, no w_c4; Q-D2 widen m_iId to 6 bits, C4 id 32; Q-D3 an unnamed map weapon_c4 is a pickup.
+New requirement (2026-12-03, see P15e / P15i): Special Force never receive the bomb's position (dropped or planted) unless a
+Special Force player can see it.
+
+Status: see architecture-design.md (READY after P15c).

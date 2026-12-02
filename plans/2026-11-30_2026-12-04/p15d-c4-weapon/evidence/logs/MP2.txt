@@ -1,0 +1,55 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFTEAM change player=2 from=sf to=rebel reason=command killed=1
+TFGROUND box=43 weapon=16 model=64 models/weapons/hk-usp/p_hk-usp.mdl tag=0x2010
+TFDROP weapon_hkusp clip=12 reserve-kept=100 staytime=300 (0 = never)
+TFDROP death: 1 weapon(s) dropped
+P15D_MP_BEGIN 
+TFTEAM spawn player=2 team=rebel class=info_player_deathmatch origin=(-640 -896 192)
+TFGIVE player=2 code=c4 slot=4 action=Give
+TFC4 carrier body=1 player=2
+TFGIVE player=2 code=ak47 slot=0 action=Give
+TFC4 carrier body=0 player=2
+TFDROP weapon_c4 dropped, now holding weapon_ak47
+TFGROUND box=49 weapon=32 model=112 models/weapons/c4/p_c4.mdl tag=0x2020
+TFDROP weapon_c4 clip=-1 reserve-kept=0 staytime=300 (0 = never)
+P15D_SF_TEST 
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFGROUND box=44 weapon=16 model=64 models/weapons/hk-usp/p_hk-usp.mdl tag=0x2010
+TFDROP weapon_hkusp clip=12 reserve-kept=100 staytime=300 (0 = never)
+TFDROP death: 1 weapon(s) dropped
+TFTEAM spawn player=1 team=sf class=info_player_start origin=(160 2464 -88)
+TFC4 pickup refused: player=1 team=sf (only a Rebel carries the C4)
+TFC4 pickup refused: player=1 team=sf (only a Rebel carries the C4)
+TFC4 pickup refused: player=1 team=sf (only a Rebel carries the C4)
+TFC4 pickup refused: player=1 team=sf (only a Rebel carries the C4)
+P15D_SF_DONE 
+TFTEAM change player=1 from=sf to=rebel reason=command killed=1
+TFGROUND box=50 weapon=16 model=64 models/weapons/hk-usp/p_hk-usp.mdl tag=0x2010
+TFDROP weapon_hkusp clip=12 reserve-kept=100 staytime=300 (0 = never)
+TFDROP death: 1 weapon(s) dropped
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-544 -800 176)
+TFDROP box taken: weapon_c4 by Player
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFC4 carrier body=1 player=1
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+P15D_REBEL_PICKUP 
+TFC4 carrier body=0 player=1
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+P15D_DEATH 
+TFGROUND box=49 weapon=16 model=64 models/weapons/hk-usp/p_hk-usp.mdl tag=0x2010
+TFDROP weapon_hkusp clip=12 reserve-kept=100 staytime=300 (0 = never)
+TFGROUND box=52 weapon=32 model=112 models/weapons/c4/p_c4.mdl tag=0x2020
+TFDROP weapon_c4 clip=-1 reserve-kept=0 staytime=300 (0 = never)
+TFDROP death: 2 weapon(s) dropped
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-448 -704 160)
+P15D_MP_END 
