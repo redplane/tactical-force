@@ -1,0 +1,101 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFMARK t=48.28 player=2 KC_BEGIN
+K_BEGIN 
+TFMARK t=56.28 player=1 K_BEGIN
+K_REFUSE_SITE 
+TFMARK t=71.28 player=1 K_REFUSE_SITE
+TFBOMB plant refused why=no-site player=1
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+K_RELEASE 
+TFMARK t=77.78 player=1 K_RELEASE
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMB plant cancel why=released player=1
+K_LEFTZONE 
+TFMARK t=80.28 player=1 K_LEFTZONE
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFBOMB plant cancel why=left-zone player=1
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+K_JUMP 
+TFMARK t=84.28 player=1 K_JUMP
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMB plant cancel why=airborne player=1
+K_HOLSTER 
+TFMARK t=87.78 player=1 K_HOLSTER
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMB plant cancel why=holstered player=1
+TFC4 carrier body=1 player=1
+TFC4 carrier body=0 player=1
+K_PLANT 
+TFMARK t=92.78 player=1 K_PLANT
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMB planted player=1 site=13 timer=45 at=-1536 2680 36
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=1
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 36)
+TFBOMBVIS entity client=1 team=1 kind=planted sent at=(-1536 2680 35)
+TFBOMB client state=1 elapsed=0.0 timer=45
+TFBOMBVIS entity client=2 team=2 kind=planted sent at=(-1536 2680 33)
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFMARK t=103.25 player=2 KC_USE1
+TFBOMB use player=2 team=2 act=start
+TFBOMB sound snd=6 sentTo=2
+TFBOMB defuse start player=2 left=37.5
+TFSPEED max=1 penalty=5.14286 weapon=16
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB defuse cancel why=released player=2
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFMARK t=108.26 player=2 KC_USE2
+TFBOMB use player=2 team=2 act=start
+TFBOMB sound snd=6 sentTo=2
+TFBOMB defuse start player=2 left=32.5
+TFSPEED max=1 penalty=5.14286 weapon=16
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB defuse cancel why=airborne player=2
+TFBOMB use player=2 team=2 act=refuse-ground
+TFBOMB defuse refused why=airborne player=2
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB blink sentToMask=0x6
+TFBOMB sound snd=6 sentTo=2
+TFBOMB defuse start player=2 left=28.3
+TFSPEED max=1 penalty=5.14286 weapon=16
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB blink sentToMask=0x6
+TFMARK t=114.56 player=2 KC_USE_TO_END
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB defused player=2 left=18.3
+TFBOMB sound snd=7 sentTo=2
+TFMODE bomb defused defuser=2
+TFBOMB client state=2 elapsed=26.7 timer=45
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+K_END 

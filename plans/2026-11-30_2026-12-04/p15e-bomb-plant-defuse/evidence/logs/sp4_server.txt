@@ -1,0 +1,63 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+SP4_BEGIN 
+TFBOMB plant start player=1 site=11
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMB planted player=1 site=11 timer=10 at=-1536 2680 36
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=1
+TFBOMBVIS entity client=1 team=1 kind=planted sent at=(-1536 2680 35)
+TFBOMB client state=1 elapsed=0.0 timer=10
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB blast victim=1 team=1 dist=28 health=1000->505
+TFBOMB exploded damage=500 radius=1750 hurt=1 killed=0
+TFMODE bomb exploded
+TFBOMB client state=3 elapsed=10.0 timer=10
+SP4_EXPLODED 
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFTEAM spawn player=1 team=sf class=info_player_start origin=(256 2464 -88)
+TFBOMB planted player=0 site=11 timer=20 at=-1536 2680 0
+TFBOMB sound snd=5 sentTo=0
+TFMODE bomb planted planter=0
+TFBOMBVIS entity client=1 team=2 kind=planted withheld at=(-1536 2680 0)
+TFBOMB client state=1 elapsed=0.0 timer=20
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMBVIS entity client=1 team=2 kind=planted sent at=(-1536 2680 0)
+TFBOMB blink sentToMask=0x2
+TFBOMB use player=1 team=2 act=start
+TFBOMB sound snd=6 sentTo=1
+TFBOMB defuse start player=1 left=16.9
+TFSPEED max=1 penalty=5.14286 weapon=16
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB blink sentToMask=0x2
+SP4_DEFUSING 
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB defused player=1 left=6.9
+TFBOMB sound snd=7 sentTo=1
+TFMODE bomb defused defuser=1
+TFBOMB client state=2 elapsed=13.0 timer=20
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+TFBOMB use player=1 team=2 act=refuse-not-armed
+SP4_END 

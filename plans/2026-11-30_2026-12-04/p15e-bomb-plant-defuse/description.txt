@@ -1,0 +1,33 @@
+P15e — bomb sites, planting the C4, the planted bomb's timer, defusing (with and without a kit) and the explosion (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it. The architect split the human's item 1: this task is the bomb itself; round end, restart and win
+conditions are P15f.
+
+Feature ID: F15.5 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15d (weapon_c4), P15c (teams), P15b (mode strategy).
+
+Requirement (the human's request, item 1, as relayed):
+  "Bomb defuse game mode from Counter-Strike. Base it on the Counter-Strike source code. Look for a local copy first (for example a
+  ReGameDLL_CS / CS 1.6 SDK checkout anywhere on D:\ or under C:\Users\Techbank Software\Downloads). If there is none, say which public
+  reference you used (ReGameDLL_CS CHalfLifeMultiplay / CGrenade C4 logic, func_bomb_target, info_bomb_target, round logic, win
+  conditions). Cover planting, the timer, defusing (with and without a kit, if in scope), explosion and round end. Raise scope questions
+  such as buy menu, money and round restart as open questions rather than deciding them yourself."
+And from item 5: "A planted bomb is a world entity. Check that it fits the anti-wallhack culling (P13q)."
+
+Constraints relayed with it: SP/MP parity (say how bomb defuse behaves in SP); test-only code behind TF_DEV_TESTS; evidence on the test
+build plus a real-build smoke run per PR.
+
+Answers (the human, 2026-12-03, relayed by the coordinator): Q-D1 the planted bomb uses p_c4 with its ground row; Q-F1 bomb-defuse
+rounds run in multiplayer only (a human-decided exception to SP/MP parity); Q-F4 no defuse kit for now, defusing always takes the
+no-kit time; Q-F6 no voices.
+
+New requirement (the human, 2026-12-03, relayed): "Rebels always see where the bomb is on the map (radar), including the planted bomb.
+Special Force see the bomb only while at least one Special Force player can actually see it. Again this includes the planted bomb.
+Also decide and state how the carried and dropped bomb behave for each team. Make it fit the anti-wallhack rule (P13q, never send hidden
+positions). Rebels may be sent the bomb position at all times. Special Force clients must never receive it unless a teammate has line of
+sight, and this applies to entity culling, radar messages and any blink/beep entity data. Re-check the earlier 'beeps reach everyone'
+note against this." This task owns the rule and every non-radar path (entity, sounds, blink); the radar display is P15i.
+
+Status: see architecture-design.md (READY after P15d).

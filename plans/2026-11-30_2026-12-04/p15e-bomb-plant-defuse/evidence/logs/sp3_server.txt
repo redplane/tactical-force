@@ -1,0 +1,18 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=setting map=fy_dust_c11 setting="de"
+TFBOMB map bombradius=500
+TFBOMB map key buying=3 ignored (there is no buy menu)
+TFBOMB map has no bomb target
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(976 -144 -12)
+SP3_BEGIN 
+TFBOMB plant refused why=no-site player=1
+TFBOMB planted player=0 site=0 timer=45 at=976 -144 -44
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=0
+TFBOMBVIS entity client=1 team=1 kind=planted sent at=(976 -144 -45)
+TFBOMB client state=1 elapsed=0.0 timer=45
+TFBOMB blink sentToMask=0x2
+SP3_END 

@@ -1,0 +1,21 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+SP1_BEGIN 
+TFBOMB plant refused why=not-bomb-defuse player=1
+TFBOMB dev plant refused: not bomb defuse
+TFBOMB dev plant refused: not bomb defuse
+PASS tf_test_bomb tf_planted_c4 is a registered class
+PASS tf_test_bomb the planted bomb is bomb kind 2
+PASS tf_test_bomb the planted bomb is an occlusion item (culled by line of sight)
+PASS tf_test_bomb it carries the C4 ground tag
+PASS tf_test_bomb it is held-Use
+PASS tf_test_bomb mp_c4timer is clamped
+PASS tf_test_bomb the bomb radius is in range
+PASS tf_test_bomb info_bomb_target is a registered class
+PASS tf_test_bomb a player 200 u from an info_bomb_target is in its zone
+PASS tf_test_bomb 300 u away is out of the zone
+PASS tf_test_bomb the zone distance is 3D / Euclidean (254.6 u is in)
+tf_test_bomb: 11 passed, 0 failed
+SP1_END 

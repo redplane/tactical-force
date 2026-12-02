@@ -1,0 +1,74 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFMARK t=47.19 player=2 C2_BEGIN
+P15E_BEGIN 
+TFMARK t=54.72 player=1 P15E_BEGIN
+P15E_PLANT_START 
+TFMARK t=75.22 player=1 P15E_PLANT_START
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+TFMARK t=78.01 player=2 C2_SHOT_PLANTING_A
+TFBOMB planted player=1 site=13 timer=45 at=-1536 2680 36
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=1
+TFBOMBVIS entity client=1 team=1 kind=planted sent at=(-1536 2680 35)
+TFBOMB client state=1 elapsed=0.0 timer=45
+TFBOMBVIS entity client=2 team=2 kind=planted withheld at=(-1536 2680 33)
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 33)
+TFBOMBVIS entity client=2 team=2 kind=planted sent at=(-1536 2680 27)
+P15E_PLANT_DONE 
+TFMARK t=78.97 player=2 C2_SHOT_PLANTING_B
+TFMARK t=80.04 player=2 C2_SHOT_PLANTING_C
+TFBOMB blink sentToMask=0x6
+P15E_SHOT_PLANTED_FAR 
+TFMARK t=80.44 player=1 P15E_SHOT_PLANTED_FAR
+TFBOMB blink sentToMask=0x6
+P15E_SHOT_PLANTED_CLOSE 
+TFMARK t=82.61 player=1 P15E_SHOT_PLANTED_CLOSE
+TFBOMB blink sentToMask=0x6
+P15E_SHOT_PLANTED_SIDE 
+TFMARK t=85.22 player=1 P15E_SHOT_PLANTED_SIDE
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFMARK t=89.73 player=2 C2_USE_DOWN
+TFBOMB use player=2 team=2 act=start
+TFBOMB sound snd=6 sentTo=2
+TFBOMB defuse start player=2 left=33.5
+TFSPEED max=1 penalty=5.14286 weapon=16
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+P15E_SHOT_DEFUSING_A 
+TFMARK t=89.96 player=1 P15E_SHOT_DEFUSING_A
+TFBOMB blink sentToMask=0x6
+TFMARK t=91.71 player=2 C2_SHOT_DEFUSING_A
+P15E_SHOT_DEFUSING_B 
+TFMARK t=92.11 player=1 P15E_SHOT_DEFUSING_B
+TFBOMB blink sentToMask=0x6
+TFMARK t=93.72 player=2 C2_SHOT_DEFUSING_B
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB defused player=2 left=23.5
+TFBOMB sound snd=7 sentTo=2
+TFMODE bomb defused defuser=2
+TFBOMB client state=2 elapsed=21.5 timer=45
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+P15E_SHOT_DEFUSED_CLOSE 
+TFMARK t=103.54 player=1 P15E_SHOT_DEFUSED_CLOSE
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFMARK t=104.99 player=2 C2_SHOT_DEFUSED_A
+P15E_SHOT_DEFUSED_SIDE 
+TFMARK t=106.20 player=1 P15E_SHOT_DEFUSED_SIDE
+TFMARK t=106.50 player=2 C2_SHOT_DEFUSED_B
+P15E_END 
