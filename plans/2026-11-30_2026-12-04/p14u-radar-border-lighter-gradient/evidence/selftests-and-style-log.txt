@@ -1,0 +1,37 @@
+== BEFORE (tf-base-103 test build) ==
+TFMINIMAP style diameter=216 border=8 ringInner=107.0 ringOuter=115.0 centre=132.0 bg=10,15,23 screen=1600x900
+tf_minimap_selftest: 91 passed, 0 failed
+tf_hud_selftest: 151 passed, 0 failed
+
+== AFTER (P14u test build) ==
+TFMINIMAP style diameter=216 border=3 ringInner=108.0 ringOuter=111.0 centre=127.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+tf_minimap_selftest: 100 passed, 0 failed
+tf_hud_selftest: 155 passed, 0 failed
+FAIL lines: 0
+
+== other resolutions ==
+TFMINIMAP style diameter=173 border=2 ringInner=86.4 ringOuter=88.4 centre=104.4 bg=10,15,23 grey=200..128 alpha=45 screen=1280x720
+TFMINIMAP style diameter=259 border=4 ringInner=129.6 ringOuter=133.6 centre=149.6 bg=10,15,23 grey=200..128 alpha=45 screen=1920x1080
+
+== tf_dev_radar_grey cases (test build): abc / 200 / '300 -5 999' / '200 128 70' / '10 20' / empty; style line only re-logs when the parsed value changes ==
+TFMINIMAP style grey=200..128 alpha=45 screen=1600x900
+CASE_[abc] 
+CASE_[200] 
+CASE_[300 -5 999] 
+TFMINIMAP style grey=255..0 alpha=100 screen=1600x900
+CASE_[200 128 70] 
+TFMINIMAP style grey=200..128 alpha=70 screen=1600x900
+CASE_[10 20] 
+TFMINIMAP style grey=10..20 alpha=45 screen=1600x900
+CASE_[] 
+TFMINIMAP style grey=200..128 alpha=45 screen=1600x900
+Host_Error/Sys_Error: 0
+
+== live tuning (test build) ==
+TFMINIMAP style border=3 ringInner=108.0 ringOuter=111.0 centre=127.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+TFMINIMAP style border=3 ringInner=108.0 ringOuter=111.0 centre=127.0 bg=10,15,23 grey=200..128 alpha=60 screen=1600x900
+TFMINIMAP style border=2 ringInner=108.0 ringOuter=110.0 centre=126.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+TFMINIMAP style border=4 ringInner=108.0 ringOuter=112.0 centre=128.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+TFMINIMAP style border=6 ringInner=108.0 ringOuter=114.0 centre=130.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+TFMINIMAP style border=6 ringInner=108.0 ringOuter=114.0 centre=130.0 bg=10,15,23 grey=200..128 alpha=100 screen=1600x900
+TFMINIMAP style border=3 ringInner=108.0 ringOuter=111.0 centre=127.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900

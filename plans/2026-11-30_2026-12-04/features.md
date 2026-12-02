@@ -1762,6 +1762,38 @@ that the sites look tidy and are quick to read.
 - Removing or changing the height arrow; marker shapes, sizes and colours; the letter font, size and colour; the radar
   bake, zoom, size, rotation; the P14s border and background; any new player setting.
 
+### F12.20 — Radar: lighter, thinner, semi-transparent grey-gradient border (P14u)
+
+Follow-up to F9 (minimap), F12.18 and F12.19, requested by the human on 2026-12-02: "About the radar border color, I
+want the gradient color to be lighter like CS:GO", then after mock-ups: "I want the color to be lighter (more
+transparent) and the border should be a bit thinner by 25%"; the human picked the grey 200 -> 128, 45 % opacity
+mock-up. Full text (decisions D1 to D7) in `p14u-radar-border-lighter-gradient/description.txt`. Depends on P14s and
+P14t; independent of the P14 NPC tasks. A fork PR from the latest tf-base tag, then the `hl` gitlink bump.
+
+**User story.** As a player, I see the radar framed by a light, slim, semi-transparent grey ring, so that the radar
+reads as a clean, light-edged instrument without a heavy dark frame.
+
+**Acceptance criteria** (full list in the task's `description.txt`)
+- Given the radar in rotating or north-up mode, then its ring runs from grey 200 at the top to grey 128 at the bottom,
+  a plain vertical linear gradient with no outline, at 1600x900, 1280x720 and 1920x1080.
+- Given the ring, then it is drawn at 45 % opacity; the background disc stays fully opaque.
+- Given 1080 screen lines, then the ring is 7.5 px wide, scaled by screen height (about 6 px at 1600x900), never under
+  the architect's minimum, anti-aliased.
+- Given the HP and Ammo panels, then they are unchanged (96 -> 32, 60 % opacity); everything else on the radar is
+  unchanged.
+- Given the test build, then one tuning cvar changes the ring's greys, opacity and width live and is absent in the real
+  build; tf_minimap_selftest and tf_hud_selftest pass with the ring checks updated (approved by the human).
+- Given run.bat sessions at 1600x900 (test and real build, SP and a listen server with a second client), then
+  before/after screenshots judged by eye against the chosen mock-up show the result and there is no Host_Error.
+
+**Edge cases & error handling**
+- Bright backgrounds (the human decides on any further change), small screens (minimum width), tf_minimap_size 128 and
+  480, a resolution change mid-game, bad tuning-cvar input (ignored or clamped), radar hidden cases as today.
+
+**Out of scope / assumptions**
+- The HP/Ammo panels, the background disc, the map bake, markers and letters, any new player setting, any CS:GO
+  asset ("like CS:GO" is a look reference only).
+
 ### Open questions (P12)
 
 None. OQ-G1 to OQ-R6 in `goal.md` were answered by the human on 2026-11-29 ("accept all"). Two product-owner
@@ -1815,6 +1847,11 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   removed from bomb sites; the human then changed scope ("So keep the arrow, just center the letter."), and the
   product-owner rewrote it to letter centring only (decisions D1 to D5) and confirmed it. The height arrow stays for
   every marker type.
+- 2026-12-02: F12.20 added (lighter, thinner, semi-transparent radar ring, task
+  `p14u-radar-border-lighter-gradient/`), a follow-up to F9, F12.18 and F12.19 requested by the human. The architect
+  drafted `description.txt`; the human chose the mock-up (grey 200 -> 128, 45 % opacity, 25 % thinner), and the
+  product-owner folded the choices in as decisions D1 to D7 and confirmed it. For the ring only it supersedes F12.18's
+  "same grey as the HP/Ammo panels", "fully opaque" and "10 px at 1080 lines"; the HP/Ammo panels are unchanged.
 
 ## P14 — Weapon selection without a menu
 
