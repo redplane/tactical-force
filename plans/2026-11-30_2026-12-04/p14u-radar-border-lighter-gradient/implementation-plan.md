@@ -107,3 +107,10 @@ and 45 % are unchanged. The mock-up (about 6 px) is judged for grey and opacity 
 - The 45 % alpha was cut by a stale `GL_ALPHA_TEST` (func 0.5), see `evidence/README.md`; fixed client-side with `Tri_AlphaTest`.
 - The opaque disc's polygon edge showed stair-steps once the ring no longer overlapped it, so the design's fallback 1 px background skirt (4.4) is in.
 - Self-test counts: `tf_minimap_selftest` 100 passed, `tf_hud_selftest` 155 passed.
+
+## Change note 2 (2026-12-02, the human tried 4 px live)
+
+The human tried `tf_dev_radar_border 4` in the tf-base-104 test build and said "Looks good to me, merge code". `kBorderAt1080` 3.6 -> **4.8**
+(round half up: 720 -> 3, 900 -> 4, 1080 -> 5, 1440 -> 6), minimum stays 2 px. Feather rule rechecked: at 4 px the 1.2 px feather applies
+(2.8 px of body); the 40 % cap only matters below 3 px. Supersedes the 3 px width of the first change note; grey 200 -> 128 and 45 % unchanged.
+Self-test: `tf_minimap_selftest` 101 passed, `tf_hud_selftest` 155 passed. Evidence: `evidence/E8-default-4px-test-and-real.png`. Fork tag tf-base-105.
