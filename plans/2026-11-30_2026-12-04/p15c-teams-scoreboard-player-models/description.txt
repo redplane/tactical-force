@@ -1,0 +1,24 @@
+P15c — bomb defuse teams (Special Force, Rebel), team spawns, the team scoreboard and the sas / terror player models (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it.
+
+Feature ID: F15.3 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15b (game-mode strategy). Through it: P13a (team play removed), P12z (terror.mdl for every player), P13e / P13j / P13l
+(back weapon on the Bomb bone).
+
+Requirement (the human's request, item 4, as relayed):
+  "Bomb-defuse scoreboard. In bomb defuse, the scoreboard shows two teams named Special Force (the CS Counter-Terrorists) and Rebel (the
+  CS Terrorists). Rebels use the CS terror player model and Special Force uses the CS sas model. Source:
+  C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas (terror is
+  presumably beside it in models\player\terror; check). These are third-party assets: they reach a dev install only through
+  scripts\import-dev-assets.bat and are never committed. Decide the in-mod path following the asset conventions in CLAUDE.md."
+
+Constraints relayed with it: SP/MP parity; never commit Valve/CS content; visual items (scoreboard look) are tuned by eye and approved
+from screenshots; test-only code behind TF_DEV_TESTS.
+
+Answers (the human, 2026-12-03, relayed by the coordinator): Q-C1 the Tab scoreboard; Q-C2 auto-assign plus jointeam, switching
+mid-round kills you; Q-C3 friendly fire off. Bomb defuse (and so the teams) runs in multiplayer only (answer to P15f Q-F1).
+
+Status: see architecture-design.md (READY after P15b).
