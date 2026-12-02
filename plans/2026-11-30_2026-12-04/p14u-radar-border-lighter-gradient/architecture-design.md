@@ -283,3 +283,10 @@ these values; everything else (grey 200 -> 128, 45 %, inner edge fixed, no outli
 Developer finding (2026-12-02): section 2.1 assumed the texture alpha always reaches the blend. In the HUD pass `GL_ALPHA_TEST` is on with a
 stale `glAlphaFunc( GL_GREATER, 0.5 )` (left by masked studio textures), so alpha under 50 % is discarded. The client switches the alpha test off for the
 ring through an off-screen one-pixel `SPR_DrawAdditive` and back on through `SPR_Draw`; no engine change. The section 4.4 anti-aliasing skirt fallback was needed and is in.
+
+## Change note 2 (2026-12-02, the human tried 4 px live)
+
+The human tried `tf_dev_radar_border 4` in the tf-base-104 test build and said "Looks good to me, merge code". `kBorderAt1080` 3.6 -> **4.8**
+(round half up: 720 -> 3, 900 -> 4, 1080 -> 5, 1440 -> 6), minimum stays 2 px. Feather rule rechecked: at 4 px the 1.2 px feather applies
+(2.8 px of body); the 40 % cap only matters below 3 px. Supersedes the 3 px width of the first change note; grey 200 -> 128 and 45 % unchanged.
+Self-test: `tf_minimap_selftest` 101 passed, `tf_hud_selftest` 155 passed. Evidence: `evidence/E8-default-4px-test-and-real.png`. Fork tag tf-base-105.
