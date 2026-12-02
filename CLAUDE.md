@@ -62,6 +62,7 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
   `ground` row (origin and angles in the item's frame) to `content/tactical-force/data/weapons/<weapon class>.json`, started with
   `tf_dev_groundweapon_start <code> save` and hand-tuned on screenshots (standing view and close side view) with `tf_dev_groundweapon_id` / `_ofs` /
   `_ang` and `tf_dev_groundweapon_print save`; `TestGroundDataFiles` and `TestGroundModelSingleSource` fail without it. List the file in the plan and the PR.
+- **Single-player and multiplayer behave the same (every gameplay rule, always):** SP and MP run different game-rules classes (`CHalfLifeRules` / `CHalfLifeMultiplay`), and stock Half-Life leaves many SP hooks as stubs (until P14z, SP `GetNextBestWeapon` returned FALSE, so dropping the primary left the player empty-handed instead of selecting the secondary). A gameplay behaviour is implemented once in shared code (or identically in both rules classes, never only in one), and its acceptance criteria, design test plan, self-tests and evidence runs cover it in **both** SP and MP, including the non-trivial case (e.g. dropping while another weapon is carried, not only dropping the last one). Decided by the human 2026-12-02.
 - **Guidelines:** none installed. If the shared guidelines submodule is added
   (`git submodule add <redplane/knowledge url> guidelines/basics`), follow
   `guidelines/basics/guidelines/index.md` and never commit inside `guidelines/basics`.
