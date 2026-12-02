@@ -1,0 +1,64 @@
+P14v — the AK-47 assault rifle (weapon_ak47, CS armoury item 4) and the 7.62x39mm ammo type (2026-12-02)
+
+Feature ID: F14.19 (features.md, "P14 — AK-47, MAC-10 and the AUG A2 hold check").
+Written by the product owner from the human's requirement of 2026-12-02 and the approved goal.md section "P14v / P14w addition"
+(Q1 to Q13 answered 2026-12-02: every recommendation approved except Q8, the AK-47 drops 2 % per shot). STATUS: APPROVED by the human
+on 2026-12-02; the feature-list and task-description gates are waived (as for P14q); the human verifies the finished work. READY for
+the architect.
+
+Depends on: P14m (the last weapon task: same registry, armoury, ammo, self-test and import files), P14l, P14k (no w_ model, import
+script), P14i (last-shot rule), P13l / P13p (data file with backWeapon and ground rows), P13t (muzzle flash by weapon class), P12u
+(sustained-fire accuracy), P12c / P12m (default magazines, max carry), P12i (firing modes), P12z (CS player model hold sets), P11d
+(slot rule), P11f (chambered round).
+
+Requirement (the human's words, 2026-12-02, verbatim):
+  "I want to bring the ak47 to this game (resource found at: C:\Users\Techbank Software\Downloads\avto_kalash_47\Avto_Kalash_47).
+  Bring mac10 (model located at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\1_CSCZ\czero_addon), sound located
+  at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\SOUNDS\czero_addon\sound
+  In addition, tell architect that the mp7 will be held like tmp in Counter strike, mac10 is similar, for now, mp7 is held like MP5.
+  Check aug a2 too."
+
+Architect notes from the human (2026-12-02, verbatim): "tell architect that the mp7 will be held like tmp in Counter strike, mac10 is
+similar, for now, mp7 is held like MP5. Check aug a2 too."
+  1. The MP7 will eventually be held like the TMP in Counter-Strike (one-handed SMG hold); for now the MP7 stays held like the MP5
+     (no MP7 change in this round).
+  2. The MAC-10 is held similarly (TMP-like, one-handed SMG hold).
+  3. Check the AUG A2's hold too (today "ak47" with the Rifle set; CS uses "carbine"): the architect checks it and reports / proposes.
+  (Note 3 is task P14x; notes 1 and 2 concern P14w. For this task: the AK-47 uses the CS "ak47" hold with the Rifle set.)
+
+Answers (goal.md, 2026-12-02): code ak47, class weapon_ak47, HUD "AK-47"; Primary slot position 10; the CS AK-47 values; Full-Auto only;
+chambered round (30 + 1); new ammo type 7.62x39mm (ammo_762x39), max carry 180, box 30; reserve per the P12c rule; sustained-fire
+override: drop 2 % per shot, min accuracy 70 % and stable time 1.5 s / 1.2 s crouched at the defaults; sounds from the CS install
+(the pack has none): fire sound ak47-1.wav, the baked reload sounds at their baked paths; FGD item 4; NPCs do not carry it.
+
+User story:
+  - As a player I pick up an AK-47 from a CS map's AK-47 display (or with give) and fire it full-auto, accepting that it loses accuracy
+    faster than other rifles under sustained fire.
+
+Acceptance criteria:
+  1. give ak47 / give weapon_ak47 and armoury_entity item 4 give the AK-47 in the Primary slot (HUD slot 1, position 10) with 30 + 1
+     rounds loaded and the P12c default reserve of 7.62x39mm.
+  2. CS AK-47 values (ReGameDLL, cited in the design): 30 rounds, base damage 36, 0.0955 s between shots, CS spread, recoil and range
+     modifier; Full-Auto only (no mode switch). Chambered round: 30 + 1 after a reload with a round in the chamber, 30 from empty.
+  3. New ammo type 7.62x39mm: max carry 180, box 30, ammo_762x39 pick-up entity with its own (ammo, not weapon) pick-up model; used by
+     no other weapon.
+  4. Sustained-fire accuracy: drop 2 % per shot (a named override, set the way CLAUDE.md describes), min accuracy 70 %, stable time
+     1.5 s (1.2 s crouched); recovery paused while moving.
+  5. Last shot (P14i): the rule applies to whatever sequences the model has (the design states which).
+  6. Third person: the CS "ak47" hold with the Rifle set.
+  7. Assets: models/weapons/ak47/{v,p}_ak47.mdl from the pack (no w_), sound/weapons/ak47/ak47.wav (the CS install's ak47-1.wav), the
+     model's baked sounds from the CS install at their baked paths, HUD sprites under sprites/weapons/ak47/, all through
+     scripts\import-dev-assets.bat (hash-pinned, all-or-nothing); never committed.
+  8. content/tactical-force/data/weapons/weapon_ak47.json with a backWeapon slot 0 row and a ground row, hand-tuned on screenshots
+     (back: right side and behind-right, standing; ground: standing view and close side view) and approved by the human.
+  9. FGD: item 4 relabelled "weapon_ak47 (CS AK-47) [TF]", the header comment lists item 4 among the kept items (CRLF kept).
+  10. Clean x64 builds of both kinds; self-tests pass (new groups, and the existing count checks the design lists, confirmed by the
+     human); SP and listen-server runs logged; real-build smoke run; no Host_Error. Developer rules of P14f section 8 apply.
+
+Edge cases:
+  - Picking up an AK-47 while holding another Primary weapon (the P11d slot rule).
+  - A 7.62x39mm box picked up without an AK-47; max carry reached.
+  - Drop and pick up keeps the loaded count (and the chambered round).
+  - A CS sound file missing at import: the import fails as a whole, nothing half-copied.
+
+Out of scope: NPCs carrying it; a Semi mode; the w_ model; buy menu; any change to other weapons' holds.

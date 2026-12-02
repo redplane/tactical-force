@@ -2007,3 +2007,95 @@ as the zombie; bots; a back weapon on `CBaseNpcPlayer`; a second `CBaseNpcPlayer
 - 2026-12-02: F14.17 (task `p14q-npc-shared-base/`) and F14.18 (task `p14r-npc-player-zombie/`) added from the human's
   requirement of 2026-12-02 and the approved `goal.md` P14q section (Q18, Q19 answered individually, Q1 to Q17 at
   the proposed defaults; intermediate approval gates waived by the human).
+
+## P14 — AK-47, MAC-10 and the AUG A2 hold check (P14v, P14w, P14x)
+
+Source: the human's requirement of 2026-12-02 and the approved `goal.md` section "P14v / P14w addition" (Q1 to Q13 answered
+2026-12-02, all as recommended except Q8: the AK-47 drops 2 % per shot). The feature-list and task-description gates are waived
+(as for P14q); the human verifies the finished work.
+
+Architect notes from the human (verbatim: "tell architect that the mp7 will be held like tmp in Counter strike, mac10 is similar,
+for now, mp7 is held like MP5. Check aug a2 too."):
+1. The MP7 will eventually be held like the TMP in Counter-Strike (one-handed SMG hold); for now the MP7 stays held like the MP5
+   (no MP7 change in this round).
+2. The MAC-10 is held similarly (TMP-like, one-handed SMG hold).
+3. Check the AUG A2's hold too (today "ak47" with the Rifle set; CS uses "carbine"): the architect checks it and reports / proposes.
+
+Priority and order: F14.19 Must (P14v), F14.20 Must (P14w, after P14v: same registry, ammo, import and self-test files), F14.21
+Should (P14x, independent, may run in parallel).
+
+### F14.19 — AK-47 assault rifle (weapon_ak47, CS armoury item 4) and the 7.62x39mm ammo type (P14v)
+
+**User story.** As a player I pick up an AK-47 from a CS map's AK-47 display (or with give) and fire it full-auto, accepting that it
+loses accuracy faster than other rifles under sustained fire.
+
+**Acceptance criteria.**
+- Given `give ak47` / `give weapon_ak47` or armoury_entity item 4, then the player gets the AK-47 (HUD "AK-47") in the Primary slot
+  (HUD slot 1, position 10) with 30 + 1 rounds (a chambered round) and the P12c default reserve of 7.62x39mm.
+- Given the AK-47, then it uses the CS AK-47 values (30 rounds, base damage 36, 0.0955 s between shots, CS spread, recoil and range
+  modifier) and fires Full-Auto only (no mode switch).
+- Given the new ammo type 7.62x39mm, then its max carry is 180, a box (`ammo_762x39`) gives 30, and no other weapon uses it.
+- Given sustained fire, then the AK-47 drops 2 % accuracy per shot (named override), min accuracy 70 %, stable time 1.5 s (1.2 s
+  crouched), recovery paused while moving.
+- Given the last round, then the P14i last-shot rule applies to whatever sequences the model has.
+- Given a dev install, then `models/weapons/ak47/{v,p}_ak47.mdl` (no w_), `sound/weapons/ak47/ak47.wav` (the CS install's
+  `ak47-1.wav`), the baked reload sounds from the CS install at their baked paths, and HUD sprites arrive only through
+  `scripts\import-dev-assets.bat` (hash-pinned, all-or-nothing) and are never committed.
+- Given third person, then the player holds it with the CS "ak47" hold and the Rifle set.
+- Given `content/tactical-force/data/weapons/weapon_ak47.json`, then it has a backWeapon slot 0 row (screenshots: right side and
+  behind-right, standing) and a ground row (screenshots: standing view and close side view), approved by the human.
+- Given the FGD, then item 4 reads "weapon_ak47 (CS AK-47) [TF]" and the header lists item 4 among the kept items (CRLF kept).
+- Given both build kinds, then clean x64 builds, self-tests pass, SP and listen-server runs are logged, a real-build smoke run passes,
+  no Host_Error.
+
+**Edge cases.** Picking up an AK-47 while holding another Primary (the P11d slot rule); a 7.62x39mm box picked up without an AK-47;
+max carry reached; reload with a chambered round (30 + 1) and from empty (30); drop and pick up keeps the loaded count; a missing CS
+sound file (the import fails as a whole, not half-done).
+
+**Out of scope.** NPCs carrying it; Semi mode; the w_ model; buy menu.
+
+### F14.20 — MAC-10 sub-machine gun (weapon_mac10, CS armoury item 3) (P14w)
+
+**User story.** As a player I pick up a MAC-10 from a CS map's MAC-10 display (or with give) and spray it one-handed at close range.
+
+**Acceptance criteria.**
+- Given `give mac10` / `give weapon_mac10` or armoury_entity item 3, then the player gets the MAC-10 (HUD "MAC-10") in the Primary slot
+  (HUD slot 1, position 11) with 30 rounds (no chambered round: open bolt) and the P12c default reserve of .45 ACP.
+- Given the MAC-10, then it uses the CS MAC-10 values (30 rounds, base damage 29, 0.07 s between shots, CS spread, recoil and range
+  modifier), Full-Auto only, and shares .45 ACP (max carry 100, box 12) with the HK USP.
+- Given sustained fire, then the defaults apply (drop 1 %, min 70 %, stable 1.5 s / 1.2 s crouched; no SustainedFor row).
+- Given the last round, then the P14i last-shot rule applies to whatever sequences the model has.
+- Given a dev install, then `models/weapons/mac10/{v,p}_mac10.mdl` from the normal-sling 1_CSCZ folder (no w_, not the
+  suppressor-stock variant), `sound/weapons/mac10/mac10.wav` (the pack's `mac10-1.wav`), the pack's other sounds at the paths the model
+  asks for, and HUD sprites arrive only through `scripts\import-dev-assets.bat` and are never committed.
+- Given third person, then the player holds it with the CS one-handed TMP / MAC-10 hold (the architect reports if the player model
+  lacks it); the MP7's hold does not change.
+- Given `content/tactical-force/data/weapons/weapon_mac10.json`, then it has a backWeapon slot 0 row and a ground row, hand-tuned on
+  screenshots and approved by the human.
+- Given the FGD, then item 3 reads "weapon_mac10 (CS MAC-10) [TF]" and the header lists item 3 among the kept items (CRLF kept).
+- Given both build kinds, then clean x64 builds, self-tests pass, SP and listen-server runs logged, real-build smoke run, no Host_Error.
+
+**Edge cases.** Carrying a USP and a MAC-10 (both draw on one .45 ACP reserve; reloading one leaves the other's magazine alone);
+reload from empty and from a partial magazine (no +1); the P11d slot rule; a missing pack sound (the import fails as a whole).
+
+**Out of scope.** NPCs carrying it; the suppressor-stock variant; Semi mode; the w_ model; any MP7 change.
+
+### F14.21 — AUG A2 third-person hold check (P14x)
+
+**User story.** As the human I want to know whether the AUG A2 is held right in third person, compared with Counter-Strike, before
+deciding whether to change it.
+
+**Acceptance criteria.**
+- Given the AUG A2 today ("ak47" hold, Rifle set) and the CS hold ("carbine"), then the architect shows both on screenshots (third
+  person, standing and crouched, idle and firing) and proposes keep or change, with the reason.
+- Given the proposal, then nothing in the game changes until the human approves; if the human approves a change, it is made in this
+  task with a real-build smoke run and screenshots of the result.
+
+**Edge cases.** The scoped stance (the AUG's scoped hold) checked as well; the back-weapon drawing unaffected.
+
+**Out of scope.** Any other weapon's hold (the MP7 stays as the MP5).
+
+### Change log (P14v, P14w, P14x)
+
+- 2026-12-02: F14.19 (task `p14v-ak47/`), F14.20 (task `p14w-mac10/`) and F14.21 (task `p14x-aug-a2-hold-check/`) added from the
+  human's requirement of 2026-12-02 and the approved `goal.md` section "P14v / P14w addition".
