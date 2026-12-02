@@ -1,0 +1,54 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+R_BEGIN 
+TFBOMB plant refused why=no-site player=1 at=(-832 -800 164)
+R_REFUSED_OUTSIDE 
+R_PLANT 
+TFBOMB plant start player=1 site=13
+TFBOMB planted player=1 site=13 timer=45 at=-1478 2695 36
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=1
+TFBOMB client state=1 elapsed=0.0 timer=45
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x2
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB use player=2 team=2 act=start
+TFBOMB sound snd=6 sentTo=2
+TFBOMB defuse start player=2 left=33.7
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB defused player=2 left=23.7
+TFBOMB sound snd=7 sentTo=2
+TFMODE bomb defused defuser=2
+TFBOMB client state=2 elapsed=21.3 timer=45
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+TFBOMB use player=2 team=2 act=refuse-not-armed
+R_END 

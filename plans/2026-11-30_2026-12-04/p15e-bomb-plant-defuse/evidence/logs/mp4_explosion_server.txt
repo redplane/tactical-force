@@ -1,0 +1,62 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+R_InitRenderAPI: initailized extended RenderAPI ver. 37
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFMARK t=45.73 player=2 XC_BEGIN
+X_BEGIN 
+TFMARK t=53.86 player=1 X_BEGIN
+X_PLANT1 
+TFMARK t=74.73 player=1 X_PLANT1
+TFBOMB plant start player=1 site=13
+TFSPEED max=1 penalty=0 weapon=32
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+TFBOMB planted player=1 site=13 timer=10 at=-1536 2680 36
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=1
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 36)
+TFBOMBVIS entity client=1 team=1 kind=planted sent at=(-1536 2680 35)
+TFBOMBVIS entity client=2 team=2 kind=planted sent at=(-1536 2680 35)
+TFBOMB client state=1 elapsed=0.0 timer=10
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+X_H_SHOT0 
+TFBOMB blast victim=1 team=1 dist=206 health=1000->552
+TFBOMB blast victim=2 team=2 dist=206 health=1000->550
+TFBOMB exploded damage=500 radius=1750 hurt=2 killed=0
+TFMODE bomb exploded
+TFBOMB client state=3 elapsed=10.0 timer=10
+TFBOMBVIS sf=0 why=hidden kind=planted at=(0 0 0)
+X_H_SHOT1 
+X_H_SHOT2 
+X_H_SHOT3 
+X_PLANT2 
+TFMARK t=97.54 player=1 X_PLANT2
+TFBOMB planted player=0 site=13 timer=10 at=-1536 2680 0
+TFBOMB sound snd=5 sentTo=1
+TFMODE bomb planted planter=0
+TFBOMBVIS sf=1 why=seen kind=planted at=(-1536 2680 0)
+TFBOMB client state=1 elapsed=0.0 timer=10
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+TFBOMB blink sentToMask=0x6
+X_H2_SHOT0 
+TFBOMB blast victim=1 team=1 dist=206 health=331->0 dead
+TFBOMB blast victim=2 team=2 dist=203 health=501->52
+TFBOMB exploded damage=500 radius=1750 hurt=1 killed=1
+TFMODE bomb exploded
+TFBOMB client state=3 elapsed=10.0 timer=10
+TFBOMBVIS sf=0 why=hidden kind=planted at=(0 0 0)
+X_H2_SHOT1 
+X_H2_SHOT2 
+X_H2_SHOT3 
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFMARK t=115.60 player=2 XC_END
+X_END 
