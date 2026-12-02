@@ -1,0 +1,45 @@
+P14x — AUG A2 third-person hold check (2026-12-02)
+
+Feature ID: F14.21 (features.md, "P14 — AK-47, MAC-10 and the AUG A2 hold check").
+Written by the product owner from the human's requirement of 2026-12-02 and the approved goal.md section "P14v / P14w addition"
+(Q10: a separate small task). STATUS: APPROVED by the human on 2026-12-02; the feature-list and task-description gates are waived (as
+for P14q); the human verifies the finished work. READY for the architect.
+
+Depends on: none in this round (independent of P14v / P14w; may run in parallel). Background: P12r (AUG A2), P12q (scoped weapons),
+P12z (CS player model hold sets), P13e / P13j (back weapon).
+
+Requirement (the human's words, 2026-12-02, verbatim):
+  "I want to bring the ak47 to this game (resource found at: C:\Users\Techbank Software\Downloads\avto_kalash_47\Avto_Kalash_47).
+  Bring mac10 (model located at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\1_CSCZ\czero_addon), sound located
+  at: C:\Users\Techbank Software\Downloads\m10new2\normal-sling\V_models\SOUNDS\czero_addon\sound
+  In addition, tell architect that the mp7 will be held like tmp in Counter strike, mac10 is similar, for now, mp7 is held like MP5.
+  Check aug a2 too."
+
+Architect notes from the human (2026-12-02, verbatim): "tell architect that the mp7 will be held like tmp in Counter strike, mac10 is
+similar, for now, mp7 is held like MP5. Check aug a2 too."
+  1. The MP7 will eventually be held like the TMP in Counter-Strike (one-handed SMG hold); for now the MP7 stays held like the MP5
+     (no MP7 change in this round).
+  2. The MAC-10 is held similarly (TMP-like, one-handed SMG hold).
+  3. Check the AUG A2's hold too (today "ak47" with the Rifle set; CS uses "carbine"): the architect checks it and reports / proposes.
+  (For this task: note 3. Notes 1 and 2 are context; the MP7 is NOT changed here.)
+
+Answer (goal.md Q10, 2026-12-02): a separate small task; the architect compares today's hold with the CS hold on screenshots and
+proposes; nothing changes until the human approves.
+
+User story:
+  - As the human I want to know whether the AUG A2 is held right in third person, compared with Counter-Strike, before deciding whether
+    to change it.
+
+Acceptance criteria:
+  1. The architect reports today's AUG A2 hold ("ak47" with the Rifle set: hip ak47, scoped rifle) next to the CS AUG hold ("carbine"),
+     with third-person screenshots of each (standing and crouched, idle and firing, scoped and unscoped), and proposes keep or change
+     with the reason.
+  2. Nothing in the game changes until the human approves the proposal.
+  3. If the human approves a change, it is made in this task: screenshots of the result, self-tests pass, a real-build smoke run, no
+     Host_Error; the AUG's back-weapon drawing and every other weapon's hold stay unchanged.
+
+Edge cases:
+  - The scoped stance is checked as well as the hip stance.
+  - A hold the player model does not offer is reported, not faked.
+
+Out of scope: any other weapon's hold (the MP7 stays held like the MP5); AUG stats, sounds or models.
