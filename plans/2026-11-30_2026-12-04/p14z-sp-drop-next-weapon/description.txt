@@ -1,0 +1,15 @@
+P14z - single-player: dropping the weapon in hand selects the next weapon
+
+Bug (human, 2026-12-02): in single-player, dropping the primary weapon (G) does not auto-select the secondary or any other
+weapon; the player is left empty-handed. Multiplayer works.
+
+Root cause: CBasePlayer::TF_DropItem calls g_pGameRules->GetNextBestWeapon. CHalfLifeMultiplay implements it (next weapon by weight);
+CHalfLifeRules (single-player) kept the stock HL stub "return FALSE". P11d criterion 3 required the switch, but its single-player
+evidence only dropped the last weapon.
+
+Acceptance:
+1. Dropping the weapon in hand selects the next best carried weapon in single-player exactly as in multiplayer (AK-47 + USP, drop the AK-47: the USP is in hand).
+2. Dropping the last weapon leaves nothing in hand and the HUD hidden, in both modes.
+3. One implementation serves both rules classes (CGameRules); no second copy.
+4. A self-test covers single-player and multiplayer.
+5. The other callers (player.cpp give-replace, RetireWeapon, UTIL_GetNextBestWeapon) behave the same in both modes.
