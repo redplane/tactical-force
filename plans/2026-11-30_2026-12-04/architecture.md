@@ -530,8 +530,8 @@ swim animation), dropping its weapon on death; for testing, NPCs spawn on the pl
 |---|---|---|
 | pure (both DLLs) | `game_shared/nav/tf_nav_types`, `tf_nav_pwf`, `tf_nav_graph`, `tf_nav_search`, `tf_nav_follow` | abilities, SyPB parser, graph and ability rules, A*, path follower (agent-agnostic) |
 | server | `server/nav/tf_nav_world`, `tf_nav_debug` | load per map, floor / water derivation, nearest reachable node, learned walkability, search budget, debug draw, cvars, commands |
-| pure (both DLLs) | `game_shared/npc/tf_npc_types`, `tf_npc_loadout`, `tf_npc_spawn_rule`, `tf_npc_weapon`, `tf_npc_aim`, `tf_npc_team` | NPC type rows (model, abilities, animation set), weapon pick from the registry, test spawn class, NPC weapon specs and combat styles |
-| server | `server/npc/npc_base` (`CNpcBase`: team, max health), `npc_human` (`CNpcHuman`), `npc_blackops` (`npc_blackops`), `tf_npc_spawner` | every NPC's team and health, the human NPC (ability, nav adapter, combat, death drop), the Black Ops type, the spawn-point source strategy |
+| pure (both DLLs) | `game_shared/npc/tf_npc_types`, `tf_npc_loadout`, `tf_npc_weapon`, `tf_npc_aim`, `tf_npc_team` | NPC type rows (model, abilities, animation set), weapon pick from the registry, NPC weapon specs and combat styles (`tf_npc_spawn_rule`, the test spawn class, was removed by P15a) |
+| server | `server/npc/npc_base` (`CNpcBase`: team, max health), `npc_human` (`CNpcHuman`), `npc_blackops` (`npc_blackops`), `tf_npc_spawner` | every NPC's team and health, the human NPC (ability, nav adapter, combat, death drop), the Black Ops type, the test-build spawn command (the spawn-point source strategy `INpcSpawnSource` was removed by P15a: no NPC spawns at player spawn points) |
 | server | `server/tf_bullets` | the player's bullet loop extracted so NPCs fire through the same damage path |
 | client | `tf_nav_selftest`, `tf_npc_selftest` | pure self-tests |
 
@@ -542,13 +542,13 @@ Agents meet navigation only through `tf_nav::AbilityMask`, `tf_nav_world::FindPa
 
 - Ability rules are one table (`Graph::NodeAllowed` / `LinkAllowed`); an agent is a mask plus an adapter.
 - NPC types are rows (`tf_npc_types`), weapons join through the registry `WeaponClass` plus a `tf_npc_weapon` row, spawn points through
-  `INpcSpawnSource` (a dedicated `info_tf_npc_spawn` later), grenades through the reserved `CheckRangeAttack2` / strategy slot.
+  `INpcSpawnSource` (removed by P15a; a dedicated `info_tf_npc_spawn` may come later), grenades through the reserved `CheckRangeAttack2` / strategy slot.
 - A second waypoint format would be a second parser filling the same `Graph`.
 
 ## Cross-cutting (P14)
 
 - **Test build vs real game (P14e, added 2026-12-01):** CMake option `TF_TEST_BUILD` (default OFF) defines the existing macro
-  `TF_DEV_TESTS`; `scriptsuild-game.bat x64 test` builds the test game. Every P14 self-test, `tf_nav_*` command / cvar, `tf_npc_spawn`
+  `TF_DEV_TESTS`; `scriptsuild-game.bat x64 test` builds the test game. Every P14 self-test, `tf_nav_*` command / cvar, `tf_dev_npc_spawn` (P15a; was `tf_npc_spawn`)
   / `_killall` / `_info` / `_debug`, `tf_npc_attack` and the debug drawing are test-build only; the navigation API, the NPCs and the
   `TFNAV load` / `TFNPC` level-0 lines are in both builds. Evidence runs use the test build.
 

@@ -1,0 +1,21 @@
+P15a — no human NPC spawns at player spawn points; Black Ops NPCs only through a test-build console command (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it.
+
+Feature ID: F15.1 (features.md, "P15 — Bomb defuse game mode").
+Depends on: nothing new (P14c, P14e, P14q, P14r already merged).
+
+Requirement (the human's request, item 2, as relayed):
+  "No human NPC spawns at player spawn points. Stop spawning human NPCs at info_player_start / info_player_deathmatch (the human
+  doesn't remember which one; find where the code does it now). For now, spawning a Black Ops NPC happens only through a console
+  command, in the test build only (#ifdef TF_DEV_TESTS, tf_dev_* naming)."
+
+Constraints relayed with it: SP/MP parity; test-only code behind TF_DEV_TESTS; evidence runs on the test build and a real-build smoke
+run per PR; agents build and run in a worktree / separate dist, never the user's dist\x64.
+
+Answers (the human, 2026-12-03, relayed by the coordinator): Q-A1 delete TestSpawnRule; Q-A2 rename to tf_dev_npc_spawn with a
+tf_npc_spawn alias.
+
+Status: see architecture-design.md (READY).
