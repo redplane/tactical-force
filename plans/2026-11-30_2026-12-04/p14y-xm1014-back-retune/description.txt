@@ -1,0 +1,34 @@
+P14y — XM1014 back-weapon re-tune (2026-12-02)
+
+Feature ID: F14.22 (features.md, "P14 — XM1014 back-weapon re-tune (P14y)").
+Written by the product owner from the P14v report and the approved goal.md section "P14y addition". STATUS: APPROVED by the human on
+2026-12-02 (requirement, scope and acceptance); the feature-list and task-description gates are waived (as for P14q); the human
+verifies the finished work. READY for the architect.
+
+Depends on: P14v (it found the problem and left xm1014 out of the test list), P14l (the XM1014 and its data file), P13l / P13j / P13e
+(back weapon and data files).
+
+Background (the P14v report):
+  - Adding xm1014 to the TestBackPenetration Primary-weapon code list failed: the XM1014's backWeapon row penetrates the body in
+    crouch-walk (torso -3.07) and jump (torso -1.60, head 7.10). The limit is -1.0.
+  - P14v therefore left xm1014 out of the list. On 2026-12-02 the human said yes to this separate task to re-tune it.
+
+User story:
+  - As a player I see the XM1014 on another player's back (or my own in third person) resting on the body, never sinking into it,
+    whether the player stands, crouch-walks or jumps.
+
+Acceptance criteria:
+  1. The backWeapon slot 0 row in content/tactical-force/data/weapons/weapon_xm1014.json is re-tuned with the dev tools named in
+     CLAUDE.md (tf_dev_backweapon_id / _ofs / _ang, tf_dev_backweapon_fit xm1014 save or tf_dev_backweapon_print save) and judged from
+     screenshots: right side and behind-right, standing, shown side by side with the old row and with the M3 as a reference. The human
+     approves the new row.
+  2. xm1014 is added to the TestBackPenetration Primary-weapon code list, and the test passes in every pose it checks (crouch-walk
+     and jump included) within the existing limit (-1.0).
+  3. Clean x64 builds of both kinds; every self-test passes (TestBackWeapon, TestBackPenetration, TestWeaponDataFiles included);
+     real-build smoke run; no Host_Error. The plan and the PR list weapon_xm1014.json.
+
+Edge cases:
+  - The fix for crouch-walk and jump must not make the standing look worse (judged on the screenshots).
+  - The row is fixed by tuning, not by loosening the test or its limit.
+
+Out of scope: any other weapon's row or behaviour; the XM1014's ground row; the back-weapon drawing code; the test's limit.

@@ -2099,3 +2099,33 @@ deciding whether to change it.
 
 - 2026-12-02: F14.19 (task `p14v-ak47/`), F14.20 (task `p14w-mac10/`) and F14.21 (task `p14x-aug-a2-hold-check/`) added from the
   human's requirement of 2026-12-02 and the approved `goal.md` section "P14v / P14w addition".
+
+## P14 — XM1014 back-weapon re-tune (P14y)
+
+Source: the P14v report (adding `xm1014` to the TestBackPenetration code list failed: crouch-walk torso -3.07, jump torso -1.60 and
+head 7.10, limit -1.0) and the human's yes of 2026-12-02 to a separate task; `goal.md` section "P14y addition". The feature-list and
+task-description gates are waived (as for P14q); the human verifies the finished work.
+
+Priority and order: F14.22 Should (P14y). Depends on P14v (which left `xm1014` out of the test list); independent of P14w and P14x.
+
+### F14.22 — XM1014 back-weapon re-tune (P14y)
+
+**User story.** As a player I see the XM1014 on another player's back (or my own in third person) resting on the body, never sinking
+into it, whether the player stands, crouch-walks or jumps.
+
+**Acceptance criteria.**
+- Given the re-tuned `backWeapon` slot 0 row in `content/tactical-force/data/weapons/weapon_xm1014.json`, then screenshots (right side
+  and behind-right, standing) show it side by side with the old row and with the M3 as a reference, and the human approves it.
+- Given `xm1014` in the TestBackPenetration Primary-weapon code list, then the test passes in every pose it checks (crouch-walk and
+  jump included), within the existing limit (-1.0).
+- Given both build kinds, then clean x64 builds, every self-test passes (TestBackWeapon, TestBackPenetration, TestWeaponDataFiles
+  included), and a real-build smoke run passes with no Host_Error.
+
+**Edge cases.** The fix for crouch-walk and jump must not make the standing look worse (judged on the screenshots); the row is tuned
+with the dev tools, not by loosening the test.
+
+**Out of scope.** Any other weapon's row or behaviour; the XM1014's ground row; the back-weapon drawing code; the test's limit.
+
+### Change log (P14y)
+
+- 2026-12-02: F14.22 (task `p14y-xm1014-back-retune/`) added from the P14v report and the approved `goal.md` section "P14y addition".
