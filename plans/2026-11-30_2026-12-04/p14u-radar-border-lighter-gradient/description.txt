@@ -1,0 +1,80 @@
+P14u — Radar: lighter, thinner, semi-transparent grey-gradient border (requested by the human on 2026-12-02)
+
+Feature ID: F12.20 (HUD follow-up to F9 minimap, F12.18 P14s and F12.19 P14t).
+STATUS: CONFIRMED by the product-owner on 2026-12-02. Drafted by the architect; the human chose the final look from
+the mock-ups on 2026-12-02, and the product-owner rewrote this text with those choices as decisions D1 to D7.
+
+Depends on: P14s (radar opaque background and grey-gradient ring; fork tag tf-base-102, hl PR #119), P14t (bomb-site
+letter centred; tf-base-103, hl PR #120), P12a / P12f / P12k (HUD panel gradient shared by the HP/Ammo panels).
+Independent of the P14 NPC tasks. Game-code change (fork release from the latest tf-base tag) and the hl gitlink
+bump, in that order.
+
+Requirement (the human's words, 2026-12-02):
+  - "About the radar border color, I want the gradient color to be lighter like CS:GO".
+  - After seeing mock-ups: "I want the color to be lighter (more transparent) and the border should be a bit thinner
+    by 25%".
+  - The human then picked the mock-up with the grey 200 -> 128 ring at 45 % opacity, 25 % thinner.
+
+Terms:
+  - Radar: the circular HUD minimap in the top-left corner.
+  - Radar border (ring): the single ring around the radar disc added by P14s.
+  - Ramp: the two end greys of a vertical linear gradient (top grey, bottom grey, 0..255).
+  - "Like CS:GO": a look reference only (a light, silvery, see-through rim). No CS:GO asset, texture or colour table
+    is copied.
+
+User story:
+  - As a player, I see the radar framed by a light, slim, semi-transparent grey ring, so that the radar reads as a
+    clean, light-edged instrument without a heavy dark frame.
+
+Decisions (the human, 2026-12-02):
+  D1. Only the radar ring changes. The HP and Ammo panels keep their look (grey 96 -> 32 ramp, 60 % opacity).
+  D2. Ring ramp: grey 200 at the top of the ring to grey 128 at the bottom.
+  D3. Ring opacity: 45 %. The radar background disc stays fully opaque (P14s unchanged there).
+  D4. Ring width: 25 % thinner than P14s, i.e. 7.5 px at 1080 screen lines, scaled by screen height (about 6 px at
+      1600x900). The architect sets the exact rounding and the minimum width.
+  D5. Gradient shape: a plain vertical linear gradient; no outline, bevel or inner shadow.
+  D6. Test build only: a tuning cvar for the ring's top grey, bottom grey, opacity and width, to try values live and
+      judge them by eye; absent in the real game.
+  D7. Existing radar self-test checks that pin the old ring look may change (approved by the human).
+
+Supersedes (P14s / F12.18, for the ring only):
+  - "same grey as the HP/Ammo panels" (96 -> 32)  ->  200 -> 128 (D2);
+  - "fully opaque"                                 ->  45 % opacity (D3);
+  - "10 px at 1080 lines (8 px at 1600x900)"       ->  7.5 px at 1080 lines (about 6 px at 1600x900) (D4).
+  Every other P14s and P14t criterion still holds.
+
+Acceptance criteria:
+  1. Given the radar is shown, in rotating or north-up mode, then its ring runs from grey 200 at its top to grey 128
+     at its bottom, linear top to bottom, at 1600x900, 1280x720 and 1920x1080.
+  2. Given the ring, then it is drawn at 45 % opacity: what lies behind the ring (outside the disc) shows through it;
+     the radar background disc stays fully opaque and nothing shows through the disc.
+  3. Given 1080 screen lines, then the ring is 7.5 px wide (rounding as the architect sets), scaled by screen height,
+     about 6 px at 1600x900, never under the architect's minimum; edges stay anti-aliased.
+  4. Given the ring, then it is a plain vertical gradient with no outline, bevel or inner shadow.
+  5. Given the HP and Ammo panels, then they look exactly as before (96 -> 32, 60 % opacity).
+  6. Given the radar, then background colour, map picture, markers, letters (P14t centring), rim-pinned markers inside
+     the ring, layout, placement and visibility rules are unchanged.
+  7. Given the test build, then the tuning cvar changes the ring's top grey, bottom grey, opacity and width live;
+     clearing it restores the decided values; it does not exist in the real build.
+  8. Given the test build, then tf_minimap_selftest and tf_hud_selftest pass, with the ring checks updated to the new
+     ramp, opacity and width (D7) and every other existing check unchanged.
+  9. Evidence: screenshots from scripts\run.bat at the default 1600x900 window, in the test build AND the real build,
+     before (tf-base-103) and after, rotating and north-up, over a bright and a dark background, one frame with the
+     radar and the HP panel together; judged by eye against the chosen mock-up. Single-player and a listen server
+     with a second client (+maxplayers 4) show no Host_Error.
+
+Edge cases:
+  - Bright backgrounds (sky, sand): the light, see-through ring may read weakly; if so, the human decides on any
+    change (no outline is added by the developer).
+  - Small screens: the width never drops below the minimum and the radar stays on screen.
+  - tf_minimap_size at its limits (128 and 480), a resolution change mid-game: the ring follows as today.
+  - Tuning cvar with bad input (too few numbers, letters, out-of-range values): ignored or clamped, never a crash.
+  - gl_renderer 0 / tf_minimap 0 / intermission: radar hidden as today.
+
+Out of scope:
+  - The HP/Ammo panels, the background disc colour and opacity, the map bake, markers, letters, any new player
+    setting, any CS:GO asset.
+
+Change note (product-owner, 2026-12-02): rewritten from the architect's draft after the human chose the mock-up
+(grey 200 -> 128, 45 % opacity, ring 25 % thinner). Assumptions A1 to A6 and the open questions became decisions
+D1 to D7; added the opacity and width changes and the superseded P14s ring criteria. Status set to CONFIRMED.

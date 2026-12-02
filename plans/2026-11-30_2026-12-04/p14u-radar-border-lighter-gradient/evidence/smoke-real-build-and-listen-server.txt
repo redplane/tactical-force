@@ -1,0 +1,21 @@
+REAL build (BUILD_KIND game):
+TFMINIMAP style diameter=216 border=3 ringInner=108.0 ringOuter=111.0 centre=127.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+Unknown command: tf_minimap_selftest
+tf_dev_* cvars in the real build:
+Unknown command: tf_dev_radar_grey
+Unknown command: tf_dev_radar_border
+Host_Error/Sys_Error real single-player: 0
+
+Listen server (+maxplayers 4) with a second client:
+-- u_testmp
+players :  1 active (4 max)
+players :  2 active (4 max)
+Host_Error/Sys_Error: 0
+second xash3d process present: 2 processes
+-- u_realmp
+players :  1 active (4 max)
+players :  2 active (4 max)
+Host_Error/Sys_Error: 0
+second xash3d process present: 2 processes
+
+single-player test build (main cfg) Host_Error/Sys_Error: 0
