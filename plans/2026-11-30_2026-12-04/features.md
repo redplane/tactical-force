@@ -1779,6 +1779,10 @@ reads as a clean, light-edged instrument without a heavy dark frame.
 - Given the ring, then it is drawn at 45 % opacity; the background disc stays fully opaque.
 - Given 1080 screen lines, then the ring is 7.5 px wide, scaled by screen height (about 6 px at 1600x900), never under
   the architect's minimum, anti-aliased.
+  *Changed 2026-12-02 by the human after trying it live:* "Make the border thickness lighter, I think the thickness should be about 3px" (shipped
+  as 3.6 px at 1080 lines), then, after trying 4 px: "Looks good to me, merge code". Final rule: 4.8 px at 1080 lines, scaled by
+  screen height and rounded half up, i.e. 3 / 4 / 5 / 6 px at 720 / 900 / 1080 / 1440 lines (4 px in the default
+  1600x900 window), minimum 2 px; grey 200 -> 128 and 45 % opacity unchanged.
 - Given the HP and Ammo panels, then they are unchanged (96 -> 32, 60 % opacity); everything else on the radar is
   unchanged.
 - Given the test build, then one tuning cvar changes the ring's greys, opacity and width live and is absent in the real
@@ -1852,6 +1856,10 @@ P9, so "stays" means no change) and OQ-D5 (F11.4's dropped-weapon ammo rule is u
   drafted `description.txt`; the human chose the mock-up (grey 200 -> 128, 45 % opacity, 25 % thinner), and the
   product-owner folded the choices in as decisions D1 to D7 and confirmed it. For the ring only it supersedes F12.18's
   "same grey as the HP/Ammo panels", "fully opaque" and "10 px at 1080 lines"; the HP/Ammo panels are unchanged.
+- 2026-12-02: F12.20 ring width changed by the human after trying it live (7.5 px, then 3.6 px, then 4 px:
+  "Looks good to me, merge code"): final rule 4.8 px at 1080 lines, scaled by screen height, rounded half up (4 px at 1600x900),
+  minimum 2 px; shipped in hl PRs #121 and #122 (tf-base-105). D4 and criterion 3 of
+  `p14u-radar-border-lighter-gradient/description.txt` carry dated change notes.
 
 ## P14 — Weapon selection without a menu
 
