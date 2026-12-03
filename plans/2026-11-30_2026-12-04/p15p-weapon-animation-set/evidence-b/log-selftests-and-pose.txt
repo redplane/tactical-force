@@ -1,0 +1,39 @@
+1:================================================================================
+4:================================================================================
+566:TFWPOSE ground item=10 weapon=16 empty=0 seq=0
+659:===SELFTESTS 
+721:PASS P15p pose: (idle, idle_empty) -> loaded 0, empty 1
+722:PASS P15p pose: idle_empty at index 3 -> 3 when empty, 0 loaded
+723:PASS P15p pose: a model without idle_empty shows sequence 0 in both states (every weapon not migrated)
+724:PASS P15p pose: labels found case-insensitively
+725:PASS P15p pose: a null header -> 0
+726:PASS P15p pose: installed USP p_ model -> idle 0, idle_empty 1
+727:PASS P15p pose: installed AK-47 p_ model (not migrated) -> 0 in both states
+728:PASS P15p pose: PackPoseBits 4 combinations
+729:PASS P15p pose: playerclass carrier round trip for every back id 0..31 x 4 pose combinations, value < 256
+730:PASS P15p pose: the back weapon render tag does not clash with the pose bits
+731:PASS P15p pose: delta.lst sends the player's playerclass with 8 bits
+732:PASS P15p pose render: a player with the hand-empty bit shows idle_empty
+733:PASS P15p pose render: a loaded player shows idle
+734:PASS P15p pose render: a model without idle_empty shows 0 even with the bit set
+735:PASS P15p pose render: an NPC (not a player) keeps sequence 0 with the bit set
+736:PASS P15p pose render: a back weapon follows the back bit only (the hand bit does not change it)
+737:PASS P15p pose render: a back weapon whose model has no idle_empty shows 0
+738:tf_weapon_anim_selftest: 78 passed, 0 failed
+1406:tf_trigger_selftest: 666 passed, 0 failed
+2343:tf_weapons_selftest: 909 passed, 0 failed
+2683:tf_accuracy_selftest: 339 passed, 0 failed
+2998:tf_player_anim_selftest: 177 passed, 0 failed, 0 skipped
+3164:tf_hud_selftest: 163 passed, 0 failed
+3376:tf_crosshair_selftest: 211 passed, 0 failed
+3509:tf_scope_selftest: 132 passed, 0 failed
+3564:tf_occlusion_selftest: 54 passed, 0 failed
+3942:tf_bot_selftest: 377 passed, 0 failed
+4018:tf_mode_selftest: 75 passed, 0 failed
+4312:tf_bomb_selftest: 288 passed, 0 failed
+4459:tf_nav_selftest: 145 passed, 0 failed
+4495:tf_corpse_selftest: 35 passed, 0 failed
+4868:tf_npc_selftest: 372 passed, 0 failed
+4869:===SELFTESTS-DONE 
+4889:================================================================================
+4892:================================================================================
