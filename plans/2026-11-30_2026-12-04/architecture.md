@@ -725,4 +725,4 @@ latest `tf-base-N`) plus an hl gitlink bump. Independent of P15a-P15i; P15j land
 
 | Task | Folder | Status |
 |---|---|---|
-| P15o bots: A bot players, B perception and combat, C the mission (multiplayer only; single-player refuses bots and uses NPCs) | `p15o-sypb-bots/` | phase A implemented (fork `tf-base-127`, `implementation-plan-a.md`); B and C pending |
+| P15o bots: A bot players, B perception and combat, C the mission (multiplayer only; single-player refuses bots and uses NPCs) | `p15o-sypb-bots/` | phase A implemented (fork `tf-base-127`); B implemented (`tf-base-128`, `129`, aim fix `130`); C implemented (`implementation-plan-c.md`, fork `tf-base-131` when merged) |

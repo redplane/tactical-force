@@ -1,0 +1,168 @@
+== C1 mission, 9 rounds (p15o_c1.cfg: de_dust2_cz, quota 8, mp_roundtime 2, mp_freezetime 5, host SF god/notarget), final build
+TFBOT plan weights=0.70,0.30 recent=-1,-1
+TFBOT plan team=rebel site=A by=3 carrier=1
+TFBOT plant start slot=5 site=A
+TFBOT plan planted site=A recent=0,-1
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=1 score=1-0 t=74.3
+TFBOT plan weights=0.58,0.42 recent=0,-1
+TFBOT plan team=rebel site=B by=3 carrier=5
+TFBOT rotate slot=4 site=B
+TFROUND end winner=sf why=target-saved round=2 score=1-1 t=120.0
+TFBOT plan weights=0.54,0.46 recent=0,-1
+TFBOT plan team=rebel site=B by=3 carrier=9
+TFBOT rotate slot=4 site=B
+TFBOT plant start slot=3 site=B
+TFBOT plan team=rebel site=A by=3 carrier=3 (2+ more Special Force at the planned site)
+TFBOT plan planted site=B recent=1,0
+TFBOT defuse start slot=6 left=0.0
+TFMODE bomb defused defuser=6
+TFROUND end winner=sf why=bomb-defused round=3 score=1-2 t=78.0
+TFBOT plan weights=0.70,0.30 recent=1,0
+TFBOT plan team=rebel site=A by=3 carrier=9
+TFBOT plant start slot=9 site=A
+TFBOT plan planted site=A recent=0,1
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=4 score=2-2 t=82.9
+TFBOT plan weights=0.70,0.30 recent=0,1
+TFBOT plan team=rebel site=A by=3 carrier=7
+TFBOT plant start slot=7 site=A
+TFBOT plan planted site=A recent=0,0
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=5 score=3-2 t=71.4
+TFBOT plan weights=0.41,0.59 recent=0,0
+TFBOT plan team=rebel site=B by=3 carrier=5
+TFBOT rotate slot=4 site=B
+TFBOT plant start slot=5 site=B
+TFBOT plan planted site=B recent=1,0
+TFBOT defuse start slot=6 left=0.0
+TFMODE bomb defused defuser=6
+TFROUND end winner=sf why=bomb-defused round=6 score=3-3 t=79.4
+TFBOT plan weights=0.70,0.30 recent=1,0
+TFBOT plan team=rebel site=A by=3 carrier=7
+TFBOT plant start slot=7 site=A
+TFBOT plan planted site=A recent=0,1
+TFBOT defuse start slot=2 left=0.0
+TFMODE bomb defused defuser=2
+TFROUND end winner=sf why=bomb-defused round=7 score=3-4 t=67.2
+TFBOT plan weights=0.70,0.30 recent=0,1
+TFBOT plan team=rebel site=A by=3 carrier=7
+TFBOT plant start slot=7 site=A
+TFBOT plan planted site=A recent=0,0
+TFBOT defuse start slot=8 left=0.0
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=8 score=4-4 t=80.5
+TFBOT plan weights=0.39,0.61 recent=0,0
+TFBOT plan team=rebel site=A by=3 carrier=7
+TFBOT plant start slot=7 site=A
+TFBOT plan planted site=A recent=0,0
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=9 score=5-4 t=70.6
+
+-- no mission task during Freeze or after a round ended (count of TFBOT plant/defuse/mission/break lines between TFROUND end and TFROUND live, role=none excluded):
+0
+
+== C2 defuse (p15o_c2.cfg earlier build, bomb planted by tf_dev_bomb_plant a, c4timer 150) and the C2 screenshot run
+TFBOT bombknow slot=2 kind=carried source=server
+TFBOT bombknow slot=3 kind=carried source=server
+TFBOT bombknow slot=4 kind=carried source=server
+TFBOT bombknow slot=5 kind=carried source=server
+TFBOT bombknow slot=2 kind=carried source=server
+TFBOT bombknow slot=3 kind=carried source=server
+TFBOT bombknow slot=4 kind=carried source=server
+TFBOT bombknow slot=5 kind=carried source=server
+TFMODE bomb planted planter=0
+TFBOT defuse start slot=2 left=0.0
+TFBOT defuse start slot=3 left=0.0
+
+== C3 dropped C4
+TFBOT mission slot=2 role=fetch site=-
+TFBOT mission slot=2 role=carry site=A
+TFBOT mission slot=4 role=fetch site=-
+TFBOT mission slot=4 role=carry site=A
+TFBOT plant start slot=4 site=A
+TFMODE bomb planted planter=4
+
+== C4 derived sites (+tf_bot_sites_nogoals 1)
+TFBOT sites map=de_dust2_cz count=2 A=16 (derived) B=10 (derived)
+TFBOT plan team=rebel site=B by=2 carrier=0
+TFBOT plan team=rebel site=A by=2 carrier=2 (new carrier is nearer)
+TFBOT plant start slot=2 site=A
+TFMODE bomb planted planter=2
+
+== DestroyBreakable (tf_breaktest)
+TFBOT break slot=2 ent=13 start
+TFBOT break slot=2 result=broken
+
+== A2 single-player refuses bots
+a2-final.log:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+a2-final.log:TFBOT add refused why=singleplayer
+a2-final.log:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+a2-final.log:TFBOT add refused why=singleplayer
+a2-final.log:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+a2-final.log:TFBOT add refused why=singleplayer
+a2-final.log:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+a2-final.log:TFBOT add refused why=singleplayer
+a2-final.log:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+a2-final.log:tf_bot_list: 0 bot(s)
+a2-final.log:TFBOT add refused why=singleplayer
+a2-final.log:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+
+== B1 line-of-sight fire (lenient)
+===B1 wall: the host is behind a wall from the bot 
+TFKNOWS slot=2 ent=1 source=server pos=(-1174 -497 164) age=0.07 first=0.00
+===B1 sound behind the wall: the host fires 
+TFKNOWS slot=2 ent=1 source=server pos=(-1174 -497 164) age=0.03 first=0.00
+===B1 clear line: the host steps out into the bot ' s view 
+TFKNOWS slot=2 ent=1 source=server pos=(-1174 -497 164) age=0.12 first=0.00
+TFKNOWS slot=2 ent=1 source=seen pos=(-360 -935 136) age=0.05 first=13.23
+TFBOT fire slot=2 target=1 seen-for=0.23 reaction=0.22 source=seen dist=494
+===B1 notarget host 
+TFKNOWS slot=2 ent=1 source=last-seen pos=(-360 -935 136) age=1.75 first=13.23
+TFKNOWS slot=2 ent=1 source=last-seen pos=(-360 -935 136) age=3.42 first=13.23
+
+== B1 human-client culling (tf_dev_vis_dump): packet entries with player=1; the hidden bot (ent=2) count:
+TFVISCL packet=50837912 ent=1 model=models/player/terror/terror.mdl player=1 renderfx=0
+0
+
+== B3 in bomb defuse (p15o_b3bomb*.cfg): TFCORPSE cam lines (body origin, floorBelow)
+TFCORPSE cam body=(-1452 1858 36) floorBelow=0 class=bodyque movetype=6 cam=(-1344 1948 38)
+TFCORPSE cam body=(-1452 1858 36) floorBelow=0 class=bodyque movetype=6 cam=(-1426 1828 38)
+TFCORPSE cam body=(-1452 1858 36) floorBelow=0 class=bodyque movetype=6 cam=(-1542 1966 38)
+TFCORPSE cam body=(-1452 1858 36) floorBelow=0 class=bodyque movetype=6 cam=(-1559 1768 38)
+TFCORPSE cam body=(-1525 2510 36) floorBelow=0 class=bodyque movetype=6 cam=(-1385 2510 38)
+TFCORPSE cam body=(-1525 2510 36) floorBelow=0 class=bodyque movetype=6 cam=(-1665 2510 38)
+TFCORPSE cam body=(-736 -704 164) floorBelow=128 class=bodyque movetype=6 cam=(-596 -704 166)
+TFCORPSE cam body=(-736 -704 164) floorBelow=128 class=bodyque movetype=6 cam=(-876 -704 166)
+TFCORPSE cam body=(310 1642 52) floorBelow=16 class=bodyque movetype=6 cam=(270 1642 54)
+TFCORPSE cam body=(310 1642 52) floorBelow=16 class=bodyque movetype=6 cam=(450 1642 54)
+
+== self-tests (test build)
+tf_bot_selftest: 308 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_trigger_selftest: 673 passed, 0 failed
+tf_scope_selftest: 132 passed, 0 failed
+tf_weapons_selftest: 909 passed, 0 failed
+tf_accuracy_selftest: 339 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_hud_selftest: 163 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 177 passed, 0 failed, 0 skipped
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+tf_mode_selftest: 75 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+
+== real-build smoke (kind=game): two rounds with a plant
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFBOT sites map=de_dust2_cz count=2 A=3 (pwf) B=2 (pwf)
+TFROUND end winner=rebel why=sf-eliminated round=1 score=1-0 t=58.7
+TFBOT plant start slot=3 site=A
+TFMODE bomb planted planter=3
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=2 score=2-0 t=73.3
+Host_Error lines: 0
+unknown test commands in the real build: Unknown command: tf_bot_selftest Unknown command: tf_dev_bot_info 
