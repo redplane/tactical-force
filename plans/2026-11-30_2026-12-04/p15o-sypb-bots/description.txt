@@ -24,3 +24,16 @@ The human accepted every default of architecture-design.md section 0 on 2026-12-
 
 Acceptance criteria and evidence: architecture-design.md sections 10 and 14, per phase. Project rules apply: SP/MP parity, death on the floor,
 sustained-fire accuracy, test-only code under TF_DEV_TESTS, engine submodule untouched.
+
+Later human decisions (2026-12-03):
+- No anti-wallhack limits for bots ("I want to lenient to bot, no need to anti wallhack", Q-B12). Bots may know enemy and bomb positions;
+  human clients keep the P13q / P15i culling.
+- Q-B13: no general wallbang. A bot that saw an enemy just before he went behind cover may keep firing at him for a short window, only
+  through what bullets can pass (breakables, glass: Q-B14). A bot with a low magazine switches weapon or takes cover to reload.
+- Phase D, bot classes: Shotgunner (M3, XM1014), Rifleman (AK-47, FAMAS G2, AUG A2), Sniper (AWP, Dragunov, AR-10) and Sub-machine
+  gunner (MP7, P90, MAC-10). Each bot draws a preference p in 40-70 % at creation. Each new round in round-based modes, its old primary
+  is stripped and it gets a random primary: with chance p from its class, otherwise another primary. Classes are balanced per team.
+  Bots do not pick up floor weapons ("Next round, bot will receive a random weapons, so no"); the C4 fetch is unchanged.
+- A bot walking over a dropped weapon picks it up like a human ("Bot is a fake player, so yes, he will pick up the weapon the same way
+  as human"); bots only stop steering toward items.
+- Bots have unlimited reserve (backpack) ammo; the magazine still has to be reloaded. Humans are unaffected.
