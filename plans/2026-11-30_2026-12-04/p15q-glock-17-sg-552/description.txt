@@ -1,0 +1,24 @@
+P15q — Glock 17 and SG 552 on the human's right-handed models (2026-12-04)
+
+Requirement (the human's words, verbatim, 2026-12-04):
+  "In D:\big-projects\tactical-force\skins, I have sg552, glock17, bring these model to the game, rename glock17 to glock-17 and sg-552 (model file name).
+  Same to usp, they are right handed model. SG552 is similar to Counter strike, but it does not have scope, so there is no Zoom function, it has bullet in chamber support too
+  I only care about the final result, do it then report to me by sending screenshot to my phone"
+
+Done (no approval gates, at the human's request; game code tf-base-135, redplane/PrimeXT PR #136):
+  - Glock 17: asset code glock-17 (models/weapons/glock-17/{v,p}_glock-17.mdl), the human's right-handed models, the named 11-animation set (as the USP, P15p). Class weapon_glock17 unchanged.
+  - SG 552: new weapon_sg552 (code sg-552, id 33), CS SG 552 values without the scope (no zoom), 30 + 1 chambered round, 5.56 NATO, Semi + Full-Auto (born Full-Auto),
+    default sustained-fire accuracy, armoury item 5 (FGD updated), back-weapon and ground rows (data/weapons/weapon_sg552.json), Primary position 12.
+  - Back weapon id widened to 6 bits (playerclass bits 0-5 id, 6-7 pose bits; 8 bits in delta.lst).
+  - scripts\import-dev-assets.bat: ":skin <code> [skins name]" (glock-17 glock17, sg-552 sg552), SG 552 sound/icon block (7 files), 258 files.
+
+Choices made without asking (say if any should change):
+  - SG 552 trigger modes Semi + Full-Auto, born Full-Auto (as the AK-47 and MAC-10 since P15j; CS has Full-Auto only).
+  - SG 552 held with the rifle ("ak47") player animation set like every TF rifle; bots may pick it as a Rifleman primary.
+  - The skins folder is not touched: it keeps build_glock17 / build_sg552; the install uses glock-17 / sg-552.
+
+Known gap (needs the human's model): p_sg552 has no Bip01 skeleton (only a "gun" bone), unlike p_glock17 and p_hk-usp, so the engine cannot put it in a player's
+hand: in third person the SG 552 in hand is invisible. Back and ground are drawn with rigid rows and are fine. Re-exporting p_sg552 with the player skeleton fixes it, no code change.
+
+Evidence: evidence/ (self-tests 4066 passed 0 failed; SP and MP play logs: reload 31 / empty 30, holster before switch, drop selects the pistol, Glock 18 after reload;
+real-build SP and MP smoke; screenshots: SG 552 on the back next to the AK-47 reference, first person SG 552 and Glock 17).
