@@ -1,0 +1,102 @@
+================================================================================
+================================================================================
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM set w=hk-usp model=read missing=none side=client t=2.541
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=2.541
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===REAL tests are not compiled in 
+TFSWITCH instant from=hk-usp to=ak47 side=server p=1
+Unknown command: tf_weapon_anim_selftest
+Unknown command: tf_test_weaponanim
+TFANIMSYNC from=0 to=2 side=client
+===REAL switch to the USP (instant from the AK) and back 
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=client t=12.699
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=13.266
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=client t=16.021
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=ak47 len=0.4333 side=server p=1
+TFSWITCH complete from=hk-usp to=ak47 side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=client t=17.703
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=18.269
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=18.286
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===REAL twelve shots and dry fire 
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=19.371
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=19.740
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=20.171
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=20.537
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=20.554
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=20.971
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=21.338
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=21.772
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=22.139
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=22.572
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=22.939
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=23.373
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=23.741
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=24.174
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=24.540
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=24.559
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=24.974
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=25.342
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=25.775
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=26.142
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=26.158
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=26.575
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=26.943
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=27.377
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=27.743
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=27.760
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot_empty seq=6 len=0.3667 src=model side=client t=28.177
+TFWANIM shoot w=hk-usp role=shoot_empty seq=6 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=client t=28.543
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+===REAL reload from empty 
+TFWANIM reload w=hk-usp role=reload_empty seq=8 len=2.6667 src=model side=client t=32.363
+TFRELOAD start clip=0 reserve=100 target=12 load=12
+TFWANIM reload w=hk-usp role=reload_empty seq=8 len=2.6667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=35.031
+TFRELOAD done clip=12 reserve=88
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===REAL switch away with rounds , drop 
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=client t=39.084
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=ak47 len=0.4333 side=server p=1
+TFSWITCH complete from=hk-usp to=ak47 side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-kept=90 (single-player: stays)
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=41.319
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===REAL DONE 
+================================================================================
+================================================================================

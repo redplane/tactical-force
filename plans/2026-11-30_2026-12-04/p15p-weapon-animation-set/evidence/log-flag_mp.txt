@@ -1,0 +1,50 @@
+================================================================================
+================================================================================
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=client t=1.250
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=client t=1.250
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=2.785
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=2.803
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=2
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=2
+===FLAG MP host fresh USP , dropped 
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST multiplayer: setup usp-only, USP in hand clip=12
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=47.717
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0
+TFDROP weapon_hkusp dropped, now holding nothing else (no other weapon to switch to)
+TFDROP weapon_hkusp clip=12 reserve-kept=24 staytime=300 (0 = never)
+TFWANIMTEST multiplayer: drop, now holding (none)
+===FLAG MP second player picks up the dropped drawn USP (draw , not draw_initial) 
+TFWANIMTEST multiplayer: setup none, nothing carried
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=2
+TFDROP box taken: weapon_hkusp by Player (1)
+TFWANIMTEST multiplayer: take, now holding weapon_hkusp
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=2
+TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=0 inReload=0
+===FLAG MP the same player drops and takes it again , then a fresh give 
+TFDROP weapon_hkusp dropped, now holding nothing else (no other weapon to switch to)
+TFDROP weapon_hkusp clip=12 reserve-kept=0 staytime=300 (0 = never)
+TFWANIMTEST multiplayer: drop, now holding (none)
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=2
+TFDROP box taken: weapon_hkusp by Player (1)
+TFWANIMTEST multiplayer: take, now holding weapon_hkusp
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=2
+TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=0 inReload=0
+TFWANIMTEST multiplayer: setup none, nothing carried
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST multiplayer: setup usp-only, USP in hand clip=12
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=58.058
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0
+===FLAG MP DONE 
+================================================================================
+================================================================================

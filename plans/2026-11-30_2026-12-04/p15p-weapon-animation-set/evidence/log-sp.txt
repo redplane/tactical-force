@@ -1,0 +1,150 @@
+================================================================================
+================================================================================
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=client t=1.004
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=client t=1.004
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=2.544
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===CASE A first draw 
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST single-player: setup usp-ak, USP in hand clip=12
+TFWANIMTEST single-player: client 1 presses attack for 0.40 s
+TFANIMSYNC from=0 to=3 side=client
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=1.365 anim=3(draw_initial) drawn=1 clip=12 reserve=24 inReload=0
+===SHOT A-draw-initial-midway 
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=12.417
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0
+===SHOT A-idle 
+===CASE B switch away and back 
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=client t=13.560
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=ak47 len=0.4333 side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=28 nextAttack=0.266 anim=9(holster) drawn=1 clip=12 reserve=24 inReload=0
+TFSWITCH complete from=hk-usp to=ak47 side=server p=1
+TFWANIMTEST single-player: hand=weapon_ak47 pending=0 nextAttack=0.517 anim=2(-) drawn=0 clip=30 reserve=90 inReload=0
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=client t=14.227
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=0.400 anim=2(draw) drawn=1 clip=12 reserve=24 inReload=0
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=14.795
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===CASE C twelve shots 
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=16.062
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=16.429
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=16.946
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=17.313
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=17.830
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=18.197
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=18.714
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=19.081
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=19.098
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=19.598
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=19.965
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=20.482
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=20.849
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=21.367
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=21.733
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=21.749
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=22.250
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=22.617
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=23.134
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=23.501
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=24.017
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=24.385
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=client t=24.902
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=25.268
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=1 reserve=24 inReload=0
+TFWANIM shoot w=hk-usp role=shoot_empty seq=6 len=0.3667 src=model side=client t=25.786
+TFWANIM shoot w=hk-usp role=shoot_empty seq=6 len=0.3667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=client t=26.152
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=client t=26.169
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=24 inReload=0
+===SHOT C-idle-empty 
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=24 inReload=0
+===CASE D empty holster and draw_empty 
+TFWANIM holster w=hk-usp role=holster_empty seq=10 len=0.4333 src=model side=client t=32.347
+TFWANIM holster w=hk-usp role=holster_empty seq=10 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=ak47 len=0.4333 side=server p=1
+===SHOT D-holster-empty-midway 
+TFSWITCH complete from=hk-usp to=ak47 side=server p=1
+TFWANIMTEST single-player: hand=weapon_ak47 pending=0 nextAttack=0.180 anim=2(-) drawn=0 clip=30 reserve=90 inReload=0
+TFWANIM draw w=hk-usp role=draw_empty seq=4 len=0.5667 src=model side=client t=33.362
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM draw w=hk-usp role=draw_empty seq=4 len=0.5667 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=0.399 anim=4(draw_empty) drawn=1 clip=0 reserve=24 inReload=0
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=client t=33.930
+TFWANIM idle w=hk-usp role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+===SHOT D-draw-empty-idle 
+===CASE H reload from empty 
+TFWANIM reload w=hk-usp role=reload_empty seq=8 len=2.6667 src=model side=client t=35.213
+TFRELOAD start clip=0 reserve=24 target=12 load=12
+TFWANIM reload w=hk-usp role=reload_empty seq=8 len=2.6667 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=2.277 anim=8(reload_empty) drawn=1 clip=0 reserve=24 inReload=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=37.890
+TFRELOAD done clip=12 reserve=12
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=12 inReload=0
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST single-player: setup usp-5, USP in hand clip=5
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=42.144
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM reload w=hk-usp role=reload seq=7 len=1.8750 src=model side=client t=42.277
+TFRELOAD start clip=5 reserve=24 target=13 load=8
+TFWANIM reload w=hk-usp role=reload seq=7 len=1.8750 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=1.657 anim=7(reload) drawn=1 clip=5 reserve=24 inReload=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=44.161
+TFRELOAD done clip=13 reserve=16
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=13 reserve=16 inReload=0
+===CASE E cancel 
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST single-player: setup usp-ak, USP in hand clip=12
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=47.364
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=client t=47.499
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=ak47 len=0.4333 side=server p=1
+===SHOT E-holster-midway 
+TFWANIMTEST single-player: hand=weapon_hkusp pending=28 nextAttack=0.268 anim=9(holster) drawn=1 clip=12 reserve=24 inReload=0
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=client t=47.663
+TFSWITCH cancel from=hk-usp to=ak47 why=reselect redeploy=1 side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=0.217 anim=2(draw) drawn=1 clip=12 reserve=24 inReload=0
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=48.232
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0
+===DONE 
+================================================================================
+================================================================================
