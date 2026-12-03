@@ -1,0 +1,208 @@
+TFNET server player=2 weaponmodel=64 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=63 models/weapons/hk-usp/v_hk-usp.mdl
+===CASE A client 1 
+TFEMPTYTEST multiplayer: setup a, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: case a in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE B client 1 
+TFEMPTYTEST multiplayer: setup b, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=24 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: case b in hand weapon_hkusp clip=0 reserve=24 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: case b in hand weapon_hkusp clip=12 reserve=12 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE C client 1 
+TFEMPTYTEST multiplayer: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE D client 1 
+TFEMPTYTEST multiplayer: setup d, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: case d in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: case d in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE F client 1 
+TFEMPTYTEST multiplayer: setup f, weapon_m3 in hand
+TFEMPTY hold w=m3 clip=0 reserve=8 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: case f in hand weapon_m3 clip=0 reserve=8 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: case f in hand weapon_m3 clip=8 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE E client 1 
+TFEMPTYTEST multiplayer: owner override bot
+TFEMPTYTEST multiplayer: setup a, weapon_hkusp in hand
+TFEMPTY auto-switch w=hk-usp owner=bot
+TFEMPTYTEST multiplayer: case a in hand weapon_ak47 clip=30 reserve=90 inReload=0 owner=bot fov=0
+TFEMPTYTEST multiplayer: report switch PASS
+TFEMPTYTEST multiplayer: setup b, weapon_hkusp in hand
+TFRELOADQ auto w=hk-usp  t=90.283 side=server p=1
+TFEMPTYTEST multiplayer: case b in hand weapon_hkusp clip=12 reserve=12 inReload=0 owner=bot fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+TFEMPTYTEST multiplayer: owner override auto
+===CASE G client 1 
+TFSCOPE zoom=1 fov=40 side=server
+TFEMPTYTEST multiplayer: setup g, weapon_awp in hand
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSCOPE resume fov=40 side=client
+TFSCOPE resume fov=40 side=server
+TFEMPTY hold w=awp clip=0 reserve=10 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: case g in hand weapon_awp clip=0 reserve=10 inReload=0 owner=auto fov=40
+TFEMPTYTEST multiplayer: report hold PASS
+TFSCOPE zoom=0 (reload) fov=0 side=client
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFEMPTYTEST multiplayer: case g in hand weapon_awp clip=0 reserve=10 inReload=1 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE C semi client 1 
+TFEMPTYTEST multiplayer: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: mode semi accepted
+TFEMPTYTEST multiplayer: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE C full-auto client 1 
+TFEMPTYTEST multiplayer: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: mode full-auto accepted
+TFEMPTYTEST multiplayer: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE M semi client 1 
+TFEMPTYTEST multiplayer: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: mode semi accepted
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=30 reserve=60 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE M full-auto client 1 
+TFEMPTYTEST multiplayer: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: mode full-auto accepted
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE M hold-fire client 1 
+TFEMPTYTEST multiplayer: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: mode full-auto accepted
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=30 reserve=60 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE A client 2 
+TFEMPTYTEST multiplayer: setup a, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: case a in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE B client 2 
+TFEMPTYTEST multiplayer: setup b, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=24 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: case b in hand weapon_hkusp clip=0 reserve=24 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: client 2 presses reload for 0.20 s
+TFEMPTYTEST multiplayer: case b in hand weapon_hkusp clip=12 reserve=12 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE C client 2 
+TFEMPTYTEST multiplayer: setup c, weapon_ak47 in hand
+TFNET server player=2 weaponmodel=105 models/weapons/ak47/p_ak47.mdl viewmodel=104 models/weapons/ak47/v_ak47.mdl
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE D client 2 
+TFEMPTYTEST multiplayer: setup d, weapon_hkusp in hand
+TFNET server player=2 weaponmodel=64 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=63 models/weapons/hk-usp/v_hk-usp.mdl
+TFEMPTY hold w=hk-usp clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: case d in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: case d in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE F client 2 
+TFEMPTYTEST multiplayer: setup f, weapon_m3 in hand
+TFNET server player=2 weaponmodel=75 models/weapons/m3/p_m3.mdl viewmodel=74 models/weapons/m3/v_m3.mdl
+TFEMPTY hold w=m3 clip=0 reserve=8 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: case f in hand weapon_m3 clip=0 reserve=8 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: client 2 presses reload for 0.20 s
+TFEMPTYTEST multiplayer: case f in hand weapon_m3 clip=8 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE E client 2 
+TFEMPTYTEST multiplayer: owner override bot
+TFEMPTYTEST multiplayer: setup a, weapon_hkusp in hand
+TFNET server player=2 weaponmodel=64 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=63 models/weapons/hk-usp/v_hk-usp.mdl
+TFEMPTY auto-switch w=hk-usp owner=bot
+TFNET server player=2 weaponmodel=105 models/weapons/ak47/p_ak47.mdl viewmodel=104 models/weapons/ak47/v_ak47.mdl
+TFEMPTYTEST multiplayer: case a in hand weapon_ak47 clip=30 reserve=90 inReload=0 owner=bot fov=0
+TFEMPTYTEST multiplayer: report switch PASS
+TFEMPTYTEST multiplayer: setup b, weapon_hkusp in hand
+TFNET server player=2 weaponmodel=64 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=63 models/weapons/hk-usp/v_hk-usp.mdl
+TFRELOADQ auto w=hk-usp  t=300.643 side=server p=2
+TFEMPTYTEST multiplayer: case b in hand weapon_hkusp clip=12 reserve=12 inReload=0 owner=bot fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+TFEMPTYTEST multiplayer: owner override auto
+===CASE G client 2 
+TFSCOPE zoom=1 fov=40 side=server
+TFEMPTYTEST multiplayer: setup g, weapon_awp in hand
+TFNET server player=2 weaponmodel=71 models/weapons/awp/p_awp.mdl viewmodel=70 models/weapons/awp/v_awp.mdl
+TFEMPTYTEST multiplayer: client 2 presses attack for 0.20 s
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSCOPE resume fov=40 side=server
+TFEMPTY hold w=awp clip=0 reserve=10 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: case g in hand weapon_awp clip=0 reserve=10 inReload=0 owner=auto fov=40
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: client 2 presses reload for 0.20 s
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFEMPTYTEST multiplayer: case g in hand weapon_awp clip=0 reserve=10 inReload=1 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE C semi client 2 
+TFEMPTYTEST multiplayer: setup c, weapon_ak47 in hand
+TFNET server player=2 weaponmodel=105 models/weapons/ak47/p_ak47.mdl viewmodel=104 models/weapons/ak47/v_ak47.mdl
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: mode semi accepted
+TFEMPTYTEST multiplayer: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE C full-auto client 2 
+TFEMPTYTEST multiplayer: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST multiplayer: mode full-auto accepted
+TFEMPTYTEST multiplayer: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE M semi client 2 
+TFEMPTYTEST multiplayer: setup m, weapon_mac10 in hand
+TFNET server player=2 weaponmodel=109 models/weapons/mac10/p_mac10.mdl viewmodel=108 models/weapons/mac10/v_mac10.mdl
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: mode semi accepted
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: client 2 presses reload for 0.20 s
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=30 reserve=60 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE M full-auto client 2 
+TFEMPTYTEST multiplayer: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: mode full-auto accepted
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+===CASE M hold-fire client 2 
+TFEMPTYTEST multiplayer: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST multiplayer: mode full-auto accepted
+TFEMPTYTEST multiplayer: client 2 presses attack for 8.00 s
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report hold PASS
+TFEMPTYTEST multiplayer: client 2 presses reload for 0.20 s
+TFEMPTYTEST multiplayer: case m in hand weapon_mac10 clip=30 reserve=60 inReload=0 owner=auto fov=0
+TFEMPTYTEST multiplayer: report reload PASS
+===CASE H 
+TFNEXTWEAPON multiplayer: ok   AK-47 in hand before the drop
+TFNEXTWEAPON multiplayer: ok   AK-47 dropped, USP selected
+TFNEXTWEAPON multiplayer: ok   USP has a view model
+TFNEXTWEAPON multiplayer: ok   last weapon dropped, nothing in hand
+TFNEXTWEAPON multiplayer: ok   last weapon dropped, no view or world model (HUD hidden)
+TFNEXTWEAPON multiplayer: PASS
+TFNEXTWEAPON multiplayer: ok   AK-47 in hand before the drop
+TFNEXTWEAPON multiplayer: ok   AK-47 dropped, USP selected
+TFNEXTWEAPON multiplayer: ok   USP has a view model
+TFNEXTWEAPON multiplayer: ok   last weapon dropped, nothing in hand
+TFNEXTWEAPON multiplayer: ok   last weapon dropped, no view or world model (HUD hidden)
+TFNEXTWEAPON multiplayer: PASS
+TFNET server player=2 weaponmodel=0 - viewmodel=0 -

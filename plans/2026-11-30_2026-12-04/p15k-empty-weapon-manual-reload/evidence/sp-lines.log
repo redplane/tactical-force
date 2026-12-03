@@ -1,0 +1,106 @@
+===CASE A client 1 
+TFEMPTYTEST single-player: setup a, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST single-player: case a in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+===CASE B client 1 
+TFEMPTYTEST single-player: setup b, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=24 owner=player reason=no-auto-reload
+TFEMPTYTEST single-player: case b in hand weapon_hkusp clip=0 reserve=24 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+TFRELOAD start clip=0 reserve=24 target=12 load=12
+TFRELOAD done clip=12 reserve=12
+TFEMPTYTEST single-player: case b in hand weapon_hkusp clip=12 reserve=12 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report reload PASS
+===CASE C client 1 
+TFEMPTYTEST single-player: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST single-player: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+===CASE D client 1 
+TFEMPTYTEST single-player: setup d, weapon_hkusp in hand
+TFEMPTY hold w=hk-usp clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST single-player: case d in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+TFEMPTYTEST single-player: case d in hand weapon_hkusp clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+===CASE F client 1 
+TFEMPTYTEST single-player: setup f, weapon_m3 in hand
+TFEMPTY hold w=m3 clip=0 reserve=8 owner=player reason=no-auto-reload
+TFEMPTYTEST single-player: case f in hand weapon_m3 clip=0 reserve=8 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+TFEMPTYTEST single-player: case f in hand weapon_m3 clip=8 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report reload PASS
+===CASE E client 1 
+TFEMPTYTEST single-player: owner override bot
+TFEMPTYTEST single-player: setup a, weapon_hkusp in hand
+TFEMPTY auto-switch w=hk-usp owner=bot
+TFEMPTYTEST single-player: case a in hand weapon_ak47 clip=30 reserve=90 inReload=0 owner=bot fov=0
+TFEMPTYTEST single-player: report switch PASS
+TFEMPTYTEST single-player: setup b, weapon_hkusp in hand
+TFRELOAD start clip=0 reserve=24 target=12 load=12
+TFRELOADQ auto w=hk-usp  t=85.152 side=server p=1
+TFRELOAD done clip=12 reserve=12
+TFEMPTYTEST single-player: case b in hand weapon_hkusp clip=12 reserve=12 inReload=0 owner=bot fov=0
+TFEMPTYTEST single-player: report reload PASS
+TFEMPTYTEST single-player: owner override auto
+===CASE G client 1 
+TFSCOPE zoom=1 fov=40 side=server
+TFEMPTYTEST single-player: setup g, weapon_awp in hand
+TFSCOPE zoom=0 (shot) fov=0 side=client
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSCOPE resume fov=40 side=client
+TFSCOPE resume fov=40 side=server
+TFEMPTY hold w=awp clip=0 reserve=10 owner=player reason=no-auto-reload
+TFEMPTYTEST single-player: case g in hand weapon_awp clip=0 reserve=10 inReload=0 owner=auto fov=40
+TFEMPTYTEST single-player: report hold PASS
+TFSCOPE zoom=0 (reload) fov=0 side=client
+TFSCOPE zoom=0 (reload) fov=0 side=server
+TFRELOAD start clip=0 reserve=10 target=10 load=10
+TFEMPTYTEST single-player: case g in hand weapon_awp clip=0 reserve=10 inReload=1 owner=auto fov=0
+TFEMPTYTEST single-player: report reload PASS
+===CASE C semi client 1 
+TFEMPTYTEST single-player: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST single-player: mode semi accepted
+TFEMPTYTEST single-player: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+===CASE C full-auto client 1 
+TFEMPTYTEST single-player: setup c, weapon_ak47 in hand
+TFEMPTY hold w=ak47 clip=0 reserve=0 owner=player reason=no-auto-switch
+TFEMPTYTEST single-player: mode full-auto accepted
+TFEMPTYTEST single-player: case c in hand weapon_ak47 clip=0 reserve=0 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+===CASE M semi client 1 
+TFEMPTYTEST single-player: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST single-player: mode semi accepted
+TFEMPTYTEST single-player: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+TFRELOAD start clip=0 reserve=90 target=30 load=30
+TFRELOAD done clip=30 reserve=60
+TFEMPTYTEST single-player: case m in hand weapon_mac10 clip=30 reserve=60 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report reload PASS
+===CASE M full-auto client 1 
+TFEMPTYTEST single-player: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST single-player: mode full-auto accepted
+TFEMPTYTEST single-player: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+===CASE M hold-fire client 1 
+TFEMPTYTEST single-player: setup m, weapon_mac10 in hand
+TFEMPTY hold w=mac10 clip=0 reserve=90 owner=player reason=no-auto-reload
+TFEMPTYTEST single-player: mode full-auto accepted
+TFEMPTYTEST single-player: case m in hand weapon_mac10 clip=0 reserve=90 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report hold PASS
+TFRELOAD start clip=0 reserve=90 target=30 load=30
+TFRELOAD done clip=30 reserve=60
+TFEMPTYTEST single-player: case m in hand weapon_mac10 clip=30 reserve=60 inReload=0 owner=auto fov=0
+TFEMPTYTEST single-player: report reload PASS
+===CASE H 
+TFNEXTWEAPON single-player: ok   AK-47 in hand before the drop
+TFNEXTWEAPON single-player: ok   AK-47 dropped, USP selected
+TFNEXTWEAPON single-player: ok   USP has a view model
+TFNEXTWEAPON single-player: ok   last weapon dropped, nothing in hand
+TFNEXTWEAPON single-player: ok   last weapon dropped, no view or world model (HUD hidden)
+TFNEXTWEAPON single-player: PASS
