@@ -1,4 +1,4 @@
-# P15j - implementation plan (round HUD and map reset)
+# P15l - implementation plan (round HUD and map reset)
 
 Status: implemented, tested and merged in the same run (pre-approved by the coordinator; the plan follows the human's four items). Design: `architecture-design.md`.
 
@@ -19,7 +19,7 @@ Fork `redplane/PrimeXT`, branch `tf/p15j-round-hud-and-map-reset` from `tf-base-
 | `server/gamerules/tf_mode.cpp` | no defused text; `Seal` at level start; `CleanUpMap` restores and sends `TFMapReset`; `tf_dev_breakables` (test build) |
 | `server/user_messages.{h,cpp}` | `TFMapReset` (0 bytes) |
 | `client/tf_bomb_selftest.cpp` | new tests (below) |
-| `TACTICAL_FORCE.md` | section "Bomb defuse: round HUD and the map reset (P15j)" |
+| `TACTICAL_FORCE.md` | section "Bomb defuse: round HUD and the map reset (P15l)" |
 | FGD | not touched (no weapon) |
 | Back-weapon / ground data files | none (no weapon) |
 
