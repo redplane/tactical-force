@@ -1,0 +1,27 @@
+P15j - round HUD (framed clock, bomb icon beside it, no round-end text) and the map reset at the round restart (2026-12-03)
+
+Feature ID: F15.10 (features.md, "P15 - Bomb defuse game mode"). Depends on: P15f (rounds, clock), P15g (bomb notification), P15h (mission image).
+Written by the developer from the coordinator's relay; adds no scope beyond the human's four items.
+
+The human's words (after seeing the final P15 screenshots):
+
+1. "Mission success and failed are enough, I don't need the text: Bomb has been defused."
+   -> Remove the round-end centre-print text when the mission image shows ("The bomb has been defused!" and any per-win-type text).
+      Keep "Round draw" (a draw has no image). "The bomb has been planted!" is a mid-round notice, not a round-end text: it stays
+      (flagged in the report; the human may drop it).
+
+2. "The round time must be displayed in a gradient gray frame like HP or AMMO. Display it as xx:yy, where xx is the minutes with a leading 0
+   when under 10."  (2:30 -> 02:30.) Same frame style as the HP / AMMO boxes, at the bottom centre. The red last-10-seconds colour stays.
+
+3. "The bomb icon is very large, make it smaller and display it at the beginning of the round time: <bomb icon> <round time in gradient gray frame>."
+   -> The P15g notification moves from the top centre to just left of the frame, sized to the frame height. P15g behaviour stays (appears 1 s
+      after the plant, pulses each second, green to red, hides on defuse / explosion / round end). The clock is no longer hidden while a bomb
+      is planted.
+   HUMAN DECISION (2026-12-03, replaces the coordinator's earlier "frozen round time" default): once the bomb is planted the frame shows the
+   BOMB's remaining time (mm:ss, leading zero), counting down to the explosion, for every player on both teams. Display only: the bomb timer
+   already decides the round. It is derived from what the client has (TFBomb: plant stamp, elapsed, timer); no bomb position is added.
+
+4. "When the bomb detonated and the next round started, the map was not reset. If it was tested in multiplayer, I need the map to be reset."
+   (It was multiplayer.) Counter-Strike-style map cleanup at the round restart (ReGameDLL_CS CleanUpMap and the per-entity Restart()):
+   breakables intact again, doors and movable brushes back at their start state, debris / gibs / decals / temporary entities / dropped items
+   cleared. Multiplayer bomb defuse only; classic and single-player are unchanged.
