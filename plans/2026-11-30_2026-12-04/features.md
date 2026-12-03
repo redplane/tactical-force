@@ -2222,3 +2222,93 @@ single shots.
 
 - 2026-12-03: F15.10 (task `p15j-ak47-mac10-chamber-and-semi/`) and F15.11 (task `p15k-empty-weapon-manual-reload/`) added by the architect from
   the human's four weapon-behaviour requests.
+
+## P15p — Weapon animation set and right-handed models, HK USP first
+
+Source: the human's requests of 2026-12-03 (product-owner pass; goal approved 2026-12-03): `p15p-weapon-animation-set/goal.md`. The human
+re-authors the weapon models right-handed with one set of 11 view-model animations and two p_ model poses, and moves the weapons over one at a
+time ("Just focus on hk usp first"). One task folder: both features change the same weapon base and the same USP files, and share one
+"empty" rule and one model import. Build order inside the task: F15.14 first (it defines "empty" and imports the models), then F15.15; the
+architect may phase them as P15o did.
+
+| Feature | Task folder | What | Depends on | Status |
+|---|---|---|---|---|
+| F15.14 | `p15p-weapon-animation-set/` | No view model mirrored any more; the shared 11-animation set in the weapon base (by name, empty variants, draw_initial with a drawn-before flag, holster before a switch, timings from the model incl. reload); the HK USP moved onto it with its new models imported from the skins folder; every other weapon unchanged apart from the mirror. | P14i, P15k (merged) | READY for the architect |
+| F15.15 | `p15p-weapon-animation-set/` | The p_ model shows `idle_empty` when the weapon is empty and `idle` otherwise, in a player's hand (third person) and on the ground; sequence 0 when the model has no idle_empty. | F15.14 | READY for the architect |
+
+### F15.14 — Weapon animation set in first person; right-handed view models; HK USP first (P15p)
+
+**User story.** As a player, I see my USP held in the right hand and animated for its real state: a first draw that chambers it, an
+empty slide on the last shot and while empty, an empty reload, and a holster before I switch to another weapon.
+
+**Acceptance criteria.**
+- Given any weapon in hand, when it is drawn in first person, then its view model is shown as authored (not mirrored); the 15 weapons without a
+  new model look left-handed (accepted by the human, Q11).
+- Given a newly created USP (`give`, armoury, map-placed, a new loadout weapon), when it is first drawn, then `draw_initial` plays; every
+  later draw plays `draw` (or `draw_empty` when empty), also after the USP is dropped and picked up by the same or another player; an empty
+  USP at its first draw plays `draw_empty`.
+- Given the USP with rounds, then it idles with `idle`, fires with `shoot` (one animation, no random pick), reloads with `reload`.
+- Given the USP firing its last round, then `shoot_empty` plays and is followed by `idle_empty` (no held last frame); while empty, draw,
+  reload and holster use `draw_empty`, `reload_empty`, `holster_empty`. "Empty" = magazine 0 and no chambered round; reserve ammo does not
+  matter. The empty USP stays in hand until the player reloads (P15k).
+- Given a reload, then its length (when rounds are restored and the weapon can fire again) is the length of the `reload` / `reload_empty`
+  animation in the model; today's reload time when the animation is missing.
+- Given the player selects another weapon while holding the USP, then `holster` (`holster_empty` when empty) plays to its end and only then
+  does the next weapon draw; the wait before the drawn weapon can fire is its draw animation's length.
+- Given a switch away from any weapon not yet migrated, then the switch is instant, as today.
+- Given a holster in progress, then fire, reload and zoom are refused; a second switch request replaces the target (last request wins);
+  selecting the USP again cancels the switch and plays `draw`; a reload in progress when the holster starts is cancelled (as today).
+- Given a drop (G), death, a round reset or a `give` replacing the weapon in hand, then there is no holster; with nothing in hand, a picked-up
+  or given weapon draws at once.
+- Given the same actions in single-player and in multiplayer (listen server with a second client, and a bot switching weapons), then the
+  animations, waits and outcomes are identical, including a switch while another weapon is carried; the predicting client and the server
+  agree (no animation restart or snap on the owner's screen).
+- Given a migrated weapon's model lacking one of the 11, then it falls back (idle_empty -> idle, draw_initial -> draw, draw_empty -> draw,
+  shoot_empty -> shoot, reload_empty -> reload, holster_empty -> holster, no holster -> instant switch) and a test-build self-test names the
+  weapon and the missing animations; with the USP's new model it reports none.
+- Given `scripts\import-dev-assets.bat` run with the skins folder present (default `D:\big-projects\tactical-force\skins`), then
+  `build_hk-usp/v_hk-usp.mdl` and `p_hk-usp.mdl` replace the USP's models in the install (nothing else from that folder; never `.bak`, `raw/`,
+  `output/`); running it again picks up an updated model; adding a later weapon is one line; nothing is committed.
+- Given the new USP model, then shell ejection, the first-person muzzle flash and the tracer start look right on screenshots (shell out to the
+  right, flash and tracer at the barrel tip); no other weapon is re-tuned.
+- Given an NPC with a weapon, then nothing changes (no holster wait).
+- Given both build kinds, then clean x64 builds, self-tests pass (the mirror self-test replaced by its opposite), SP and MP evidence runs,
+  real-build smoke run, no Host_Error. The project rules "view model always mirrored" and "v_ models use Counter-Strike handedness" are
+  replaced by "v_ models are right-handed, drawn as is".
+
+**Edge cases.** Switch requested during a draw; the switch key pressed several times during a holster; fire held through a holster; the USP
+emptied during a burst of clicks then switched (holster_empty); a reload begun then switched; picking up an empty USP; the USP the only weapon
+(no switch target); save and load in single-player while the USP is mid-holster or not yet drawn; a USP model without the skins folder
+installed (old model: falls back, no crash).
+
+**Out of scope.** Any other weapon's animation set (one follow-up task per weapon); shotgun reload rules, the C4, the dev primary, AK-47
+prefixed names and aim-down-sights, the SG 552; re-tuning other weapons' shells or muzzle flash; a left-hand option; NPC weapon handling.
+
+### F15.15 — The weapon's p_ model shows its empty pose in hand and on the ground (P15p)
+
+**User story.** As a player, I can tell an empty USP from a loaded one when another player holds it or when it lies on the ground.
+
+**Acceptance criteria.**
+- Given a player holding the USP, when another player (or the holder in third person) looks at it, then the p_ model shows `idle_empty` while
+  the USP is empty (the F15.14 definition) and `idle` otherwise; it changes on the last shot and on a completed reload.
+- Given a USP lying on the ground (dropped, in a weaponbox, an armoury item), then it shows `idle_empty` when empty and `idle` otherwise, and
+  keeps that pose when picked up and dropped again.
+- Given a p_ model without `idle_empty` (every weapon not migrated), then it shows sequence 0, as today.
+- Given a Primary-slot weapon on a player's back, then the same rule applies (the USP itself is a pistol and is never on the back).
+- Given single-player and multiplayer (a second client and a bot holding or dropping a USP), then every client sees the same pose.
+- Given an NPC holding a USP, then it keeps sequence 0 (NPCs unchanged).
+- Given the USP's ground row, then the empty pose lies on the ground correctly too (screenshots: standing view and close side view).
+- Given both build kinds, then self-tests cover the pose choice; SP and MP evidence screenshots of a loaded and an empty USP, held and on the
+  ground; real-build smoke run.
+
+**Edge cases.** A USP emptied then dropped at once; a dropped USP picked up and reloaded by another player; a USP with reserve ammo but an
+empty magazine (empty pose); entities culled by the anti-wallhack rule coming back into view (correct pose on reappearing).
+
+**Out of scope.** p_ models of other weapons (they gain the pose when they migrate); a firing or reloading animation on the p_ model.
+
+### Change log (P15p)
+
+- 2026-12-03: F15.14 and F15.15 (task `p15p-weapon-animation-set/`) added by the product owner from the human's requests; goal approved the
+  same day.
+- 2026-12-04: F15.14 revised by the human ("the state of draw must be preserved in the dropped weapon"): the drawn-before flag belongs to the
+  weapon instance, is false only for a newly created weapon and survives drop and pick-up; `draw_initial` is no longer replayed on pick-up.
