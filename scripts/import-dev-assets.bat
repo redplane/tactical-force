@@ -35,7 +35,7 @@ rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_d
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
-rem Exit codes: 0 all 250 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 251 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -70,8 +70,8 @@ if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-1
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 if "%TF_PLAYER_MODEL_SAS_DIR%"=="" set TF_PLAYER_MODEL_SAS_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
-if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
 if "%TF_TFM_TGA_DIR%"=="" set "TF_TFM_TGA_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA"
+if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
 
 set COPIED=0
 set MISMATCH=0
@@ -716,7 +716,10 @@ call :row "%CS%\sound\weapons\knife_hit4.wav" "sound\npc\zombie\knife_hit4.wav" 
 call :row "%CS%\sound\weapons\knife_stab.wav" "sound\npc\zombie\knife_stab.wav" 84b8e8acd0e311a59c526bd41f6948139a8922c0d5a3e4eaf10a6ecd29ccb562
 call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwall1.wav" 8f04f1a580f13c21b02b8beaa8de9894ba69d9ee70e87fbb1197f011d556d82a
 
-echo import-dev-assets: %COPIED% of 250 files copied to %DST%
+rem P15g: the bomb-planted notification (NOTIFY_BOMB.tga renamed to gfx\icons\bomb_notification.tga). Plain row.
+call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e29048c3c85bf3633a44b26a6b6a1305a30e53a1032a8033dca72428d6452401
+
+echo import-dev-assets: %COPIED% of 251 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

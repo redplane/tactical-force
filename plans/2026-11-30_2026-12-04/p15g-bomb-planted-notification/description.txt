@@ -1,0 +1,23 @@
+P15g — bomb-planted notification: the bomb_notification image at the top centre of the screen (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it.
+
+Feature ID: F15.7 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15e (the TFBomb message: plant, defuse, explosion), P15f (round end hides it), P15b (TFMode).
+
+Requirement (the human's request, item 6, as relayed):
+  "Bomb-planted notification. Once the bomb is planted, draw the NOTIFY_BOMB image at the top centre of the screen. Rename it to
+  bomb_notification and place it in gfx/icons/. The TGA source is in C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter
+  Strike RED\Counter Strike RED\cstrike\TFM_TGA. For show/hide timing and behaviour, follow the TFM_BombNotification plugin in
+  C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\addons\amxmodx\scripting\examples.
+  Read it and translate its logic into the client HUD design."
+
+Constraints relayed with it: third-party asset, dev install only through scripts\import-dev-assets.bat, never committed; HUD icon
+placement is tuned by eye and approved from screenshots; test-only code behind TF_DEV_TESTS.
+
+Answer relayed 2026-12-03 that applies here: bomb-defuse rounds run in multiplayer only (P15f Q-F1), so the notification is multiplayer
+only. The mission-result image of the same plugin family is task P15h.
+
+Status: see architecture-design.md (ready once P15e and P15f are merged; no open question of its own).
