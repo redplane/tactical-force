@@ -1,0 +1,48 @@
+== aim fix (tf-base-130): bot view angles, before (fixangle left set) and after (cleared in CTfBot::Send)
+-- before (aimfix-before.log)
+TFBOT info slot=2 name=Oscar task=roam goal=422 alive=1 origin=(1250 2283 36) paused=0 view-yaw=23 v_angle=(0 0) fixangle=1
+TFBOT info slot=2 name=Oscar task=roam goal=422 alive=1 origin=(1364 2554 99) paused=0 view-yaw=120 v_angle=(0 0) fixangle=1
+TFBOT info slot=2 name=Oscar task=pause goal=422 alive=1 origin=(1481 3051 164) paused=0 view-yaw=99 v_angle=(0 0) fixangle=1
+TFBOT info slot=2 name=Oscar task=roam goal=89 alive=1 origin=(994 2658 132) paused=0 view-yaw=-148 v_angle=(0 0) fixangle=1
+-- after (aimfix-after.log)
+TFBOT info slot=2 name=Granite task=roam goal=377 alive=1 origin=(-444 1784 -92) paused=0 view-yaw=-110 v_angle=(0 -110) fixangle=0
+TFBOT info slot=2 name=Granite task=roam goal=377 alive=1 origin=(-384 1457 -92) paused=0 view-yaw=-117 v_angle=(0 -117) fixangle=0
+TFBOT info slot=2 name=Granite task=roam goal=377 alive=1 origin=(-67 438 36) paused=0 view-yaw=-39 v_angle=(0 -39) fixangle=0
+TFBOT info slot=2 name=Granite task=roam goal=377 alive=1 origin=(202 -506 36) paused=0 view-yaw=-114 v_angle=(0 -114) fixangle=0
+== self-tests after the fix (test build)
+tf_bot_selftest: 199 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_trigger_selftest: 673 passed, 0 failed
+tf_scope_selftest: 132 passed, 0 failed
+tf_weapons_selftest: 909 passed, 0 failed
+tf_accuracy_selftest: 339 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_hud_selftest: 163 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 177 passed, 0 failed, 0 skipped
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+tf_mode_selftest: 75 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+== B1 re-run (p15o_b1.cfg) after the fix
+===B1 wall: the host is behind a wall from the bot 
+===B1 sound behind the wall: the host fires 
+===B1 clear line: the host steps out into the bot ' s view 
+TFKNOWS slot=2 ent=1 source=seen pos=(-360 -935 136) age=0.03 first=13.18
+TFKNOWS slot=2 ent=1 source=seen pos=(-360 -935 136) age=0.08 first=13.18
+TFBOT fire slot=2 target=1 seen-for=0.23 reaction=0.22 source=seen dist=494
+===B1 notarget host 
+TFKNOWS slot=2 ent=1 source=last-seen pos=(-360 -935 136) age=1.77 first=13.18
+TFKNOWS slot=2 ent=1 source=last-seen pos=(-360 -935 136) age=3.45 first=13.18
+== real-build smoke (kind=game), listen server de_dust2_cz, quota 4
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFBOT quota want=2 have=0 humans=1 mode=normal
+TFBOT add slot=2 name=Hotel team=Special Force difficulty=normal personality=rusher why=quota
+TFBOT quota want=2 have=1 humans=1 mode=normal
+TFBOT add slot=3 name=Uniform team=Rebel difficulty=normal personality=normal why=quota
+TFBOT quota want=1 have=2 humans=2 mode=normal
+TFBOT kick slot=3 name=Uniform why=quota
+Host_Error lines: 0
