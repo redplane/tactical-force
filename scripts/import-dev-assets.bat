@@ -29,12 +29,13 @@ rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_PLAYER_MODEL_SAS_DIR the folder holding sas.mdl (the Counter-Strike Special Force player model, P15c; sasT.mdl is not needed: sas.mdl holds its 4 textures). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
+rem   TF_TFM_TGA_DIR   the Counter Strike RED cstrike\TFM_TGA folder (holds MISSION_MESSAGE\MISSION_SUCCESS.tga and MISSION_FAILED.tga, the mission-result images, P15h; P15g's bomb notification images are there too). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
-rem Exit codes: 0 all 248 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 250 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -70,6 +71,7 @@ if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloa
 if "%TF_PLAYER_MODEL_SAS_DIR%"=="" set TF_PLAYER_MODEL_SAS_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
+if "%TF_TFM_TGA_DIR%"=="" set "TF_TFM_TGA_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA"
 
 set COPIED=0
 set MISMATCH=0
@@ -632,6 +634,20 @@ rem ---- The Counter-Strike Special Force (sas) player model (P15c): a single fi
 rem sas.mdl holds its 4 textures, so the texture-only sasT.mdl is not imported (the engine loads a T file only for a model with no textures). Third-party, dev install only, never committed.
 call :row "%TF_PLAYER_MODEL_SAS_DIR%\sas.mdl" "models\player\sas\sas.mdl" bc6a196a22a5cd3f3924dffff620d287794984c044dcf7a0c8388a93b38a9942
 
+rem ---- The mission-result images (P15h): the human's TFM plugin images shown at the end of a bomb-defuse round (winners mission_success, losers mission_failed), 512 x 256 32-bit TGAs with alpha.
+rem ALL-OR-NOTHING: both sources are checked (existence and SHA-256) first, only if both pass are the 2 files copied (an image of one outcome only would be worse than none). The other TFM images
+rem in that folder (escape, game over, team change, soldier / zombie win) belong to other TFM modes and are not imported. Third-party, dev install only, never committed.
+set M3OK=1
+call :check "%TF_TFM_TGA_DIR%\MISSION_MESSAGE\MISSION_SUCCESS.tga" 99e9ae81abeb00c3a4e774f6c202c4225bb5f08dda7dd1ae3610f4d35deab0d9
+call :check "%TF_TFM_TGA_DIR%\MISSION_MESSAGE\MISSION_FAILED.tga" 3ab2afaab5660f200fb4e1cc1d872b69b074997c24254673f63f6b8a09f0e909
+if not "!M3OK!"=="1" goto mission_skipped
+call :row "%TF_TFM_TGA_DIR%\MISSION_MESSAGE\MISSION_SUCCESS.tga" "gfx\icons\missions\mission_success.tga" 99e9ae81abeb00c3a4e774f6c202c4225bb5f08dda7dd1ae3610f4d35deab0d9
+call :row "%TF_TFM_TGA_DIR%\MISSION_MESSAGE\MISSION_FAILED.tga" "gfx\icons\missions\mission_failed.tga" 3ab2afaab5660f200fb4e1cc1d872b69b074997c24254673f63f6b8a09f0e909
+goto mission_done
+:mission_skipped
+echo mission-result images skipped: a source is missing or differs; no mission image installed
+:mission_done
+
 rem ---- Test map de_dust2_cz (P14a): the Condition Zero Dust II. Original names kept (the map's wad and skyname keys and the props' entity keys require them).
 rem ALL-OR-NOTHING like the weapon blocks: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied (a BSP without its WAD is worse than none).
 rem Not imported (P14a Q4): the detail textures (not in the download), the CZ bot file de_dust2_cz.nav (SyPB waypoints are used), the overview and the briefing (the minimap is built from the BSP).
@@ -700,7 +716,7 @@ call :row "%CS%\sound\weapons\knife_hit4.wav" "sound\npc\zombie\knife_hit4.wav" 
 call :row "%CS%\sound\weapons\knife_stab.wav" "sound\npc\zombie\knife_stab.wav" 84b8e8acd0e311a59c526bd41f6948139a8922c0d5a3e4eaf10a6ecd29ccb562
 call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwall1.wav" 8f04f1a580f13c21b02b8beaa8de9894ba69d9ee70e87fbb1197f011d556d82a
 
-echo import-dev-assets: %COPIED% of 248 files copied to %DST%
+echo import-dev-assets: %COPIED% of 250 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
