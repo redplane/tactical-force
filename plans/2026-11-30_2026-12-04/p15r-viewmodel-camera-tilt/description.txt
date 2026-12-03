@@ -1,0 +1,30 @@
+P15r — view model camera tilt (2026-12-04)
+
+Requirement (the human's words, verbatim, 2026-12-04):
+  "In sg552, glock17, hkusp, there is view_target camera in v_ model, I want to tilt player's view following that camera when player is reloading, drawing, holstering.
+  Later, all weapon will support that. For now just these weapons, so for the v_ model that does not have view_target, tilting will not supported yet"
+  Follow-up: "I care the final result, so capture short video when done and send to mobile phone for me. Also tilting is not applied to BOT, but later I want in
+  spectator mode (not available yet) in first person view, I can see the tilting effect when spectate the BOT, this is just a heads up"
+
+Done (game code tf-base-137):
+  - The camera bone is found by name in the drawn v_ model: "target_view" (the name in the human's QC files; "view_target" is accepted too). Its three helper
+    attachments (eye, 10 forward, 10 up) are not needed: the bone itself is read, so the attachment numbers (5-7 on the SG 552, 3-5 on the pistols) do not matter.
+  - While the view model plays draw, draw_initial, draw_empty, reload, reload_empty, holster or holster_empty, the rendered first-person view turns by the bone's
+    rotation relative to the model root (client/tf_view_tilt.h; captured in StudioCalcAttachments, applied in V_CalcFirstPersonRefdef after the punch angle).
+  - Only the rendered view turns: the aim (cl_viewangles), the crosshair and the view model's placement are unchanged, so the player sees the scene through the
+    animated camera exactly as the animator posed it.
+  - A tilt sequence ending (or the view model no longer drawn) fades the tilt to none over 0.15 s instead of snapping.
+  - A v_ model without the bone never tilts. No per-weapon code: a future model with the bone tilts on its own.
+  - Client only, so single-player and multiplayer behave the same (both checked). Bots have no rendered view, so they get nothing.
+  - Test build only: tf_view_tilt_selftest (22 cases) and the cvar tf_view_tilt_debug 1 (a TFViewTilt line every 0.1 s).
+
+What the authored animations give (from the source SMDs and the evidence log):
+  - SG 552: draw, draw_initial, draw_empty, reload, reload_empty, holster, holster_empty all move the camera (up to about 8-10 degrees).
+  - HK USP: draw, draw_initial, reload, reload_empty, holster move it (the reload turns the view up to about 25 degrees toward the gun).
+  - Glock 17: only draw_initial moves it (pitch up to about 13 degrees); its reload, draw and holster keep the camera still in the model, so they do not tilt.
+  - Idle and shoot keep the bone at rest on all three (captured tilt 0.00).
+
+Heads-up recorded for later (not built now): a first-person spectator mode must show the same tilt when spectating a bot (the client must draw the
+spectated player's view model with its real sequences; the capture then works unchanged).
+
+Evidence: evidence/ (all self-test suites pass; SP clip run log and video frames; MP log; real-build SP and MP smoke).
