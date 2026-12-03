@@ -1,0 +1,63 @@
+PASS P15k policy: a player gets no automatic reload and no automatic switch, a bot gets both
+PASS P15k ForOwner / OwnerName: player = { false, false }, bot = { true, true }, names player / bot
+PASS P15k Decide: over all 128 inputs the player policy never returns Switch or Reload
+PASS P15k Decide: over all 128 inputs the bot policy returns exactly what the tf-base-124 branch did (switch first, else the automatic reload)
+PASS P15k Decide: a player gets HoldEmpty exactly where the bot would act, the bot never gets HoldEmpty
+PASS P15k Decide: where the old branch did nothing, the player policy does nothing either
+PASS P15k USP: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (12)
+PASS P15k USP: bot policy: the same empty weapon reloads by itself and fills the clip (12)
+PASS P15k USP: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k USP: player: empty with no reserve stays empty, R does nothing
+PASS P15k Glock 17: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (17)
+PASS P15k Glock 17: bot policy: the same empty weapon reloads by itself and fills the clip (17)
+PASS P15k Glock 17: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k Glock 17: player: empty with no reserve stays empty, R does nothing
+PASS P15k AK-47 Semi: the weapon accepts the mode
+PASS P15k AK-47 Semi: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (30)
+PASS P15k AK-47 Semi: bot policy: the same empty weapon reloads by itself and fills the clip (30)
+PASS P15k AK-47 Semi: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k AK-47 Semi: player: empty with no reserve stays empty, R does nothing
+PASS P15k MAC-10 Semi: the weapon accepts the mode
+PASS P15k MAC-10 Semi: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (30)
+PASS P15k MAC-10 Semi: bot policy: the same empty weapon reloads by itself and fills the clip (30)
+PASS P15k MAC-10 Semi: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k MAC-10 Semi: player: empty with no reserve stays empty, R does nothing
+PASS P15k AK-47 Full-Auto: the weapon accepts the mode
+PASS P15k AK-47 Full-Auto: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (30)
+PASS P15k AK-47 Full-Auto: bot policy: the same empty weapon reloads by itself and fills the clip (30)
+PASS P15k AK-47 Full-Auto: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k AK-47 Full-Auto: player: empty with no reserve stays empty, R does nothing
+PASS P15k MAC-10 Full-Auto: the weapon accepts the mode
+PASS P15k MAC-10 Full-Auto: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (30)
+PASS P15k MAC-10 Full-Auto: bot policy: the same empty weapon reloads by itself and fills the clip (30)
+PASS P15k MAC-10 Full-Auto: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k MAC-10 Full-Auto: player: empty with no reserve stays empty, R does nothing
+PASS P15k MP7: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (30)
+PASS P15k MP7: bot policy: the same empty weapon reloads by itself and fills the clip (30)
+PASS P15k MP7: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k MP7: player: empty with no reserve stays empty, R does nothing
+PASS P15k M3: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (8)
+PASS P15k M3: bot policy: the same empty weapon reloads by itself and fills the clip (8)
+PASS P15k M3: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k M3: player: empty with no reserve stays empty, R does nothing
+PASS P15k XM1014: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (7)
+PASS P15k XM1014: bot policy: the same empty weapon reloads by itself and fills the clip (7)
+PASS P15k XM1014: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+PASS P15k XM1014: player: empty with no reserve stays empty, R does nothing
+tf_trigger_selftest: 673 passed, 0 failed
+PASS P15k AWP player, last round with reserve 10: ReloadPending false, the zoom (FOV 40) resumes at the end of the bolt, no reload by itself
+PASS P15k AWP player: R after the resume drops the zoom (FOV 0) and starts the reload
+PASS P15k AWP bot, last round with reserve 10: ReloadPending true, the zoom stays down, the reload starts by itself
+PASS P15k AWP, last round with no reserve: the zoom resumes under the player and the bot policy
+PASS P15k AWP player: R during the bolt queues the reload and ReloadPending is true (the zoom waits)
+tf_scope_selftest: 132 passed, 0 failed
+tf_weapons_selftest: 909 passed, 0 failed
+tf_accuracy_selftest: 339 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_hud_selftest: 163 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 177 passed, 0 failed, 0 skipped
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
