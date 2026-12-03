@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, AK-47, MAC-10, C4, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, C4, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -36,7 +36,7 @@ rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 251 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 258 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -430,6 +430,8 @@ rem Hav0c (ported by Fisher); sounds Vunsunta; compile Anti-Death. No licence: p
 rem (not the Alternate Animations, the Alternate Textures, the w_ model or glock18-2.wav). The dry-fire click, the select icons, the 9mm HUD icon, the shell and the 9mm pick-up pair are from the Counter-Strike install and the Half-Life base (as the USP block).
 rem ALL-OR-NOTHING like the other weapon blocks: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
 rem The v_ model plays four sounds from baked paths (weapons\Glock17\Magout, Magin, Slidepull, Sliderelease .wav; the folder keeps its capital G), so they keep their names.
+rem P15q (human, 2026-12-04): the weapon code is "glock-17" (models\weapons\glock-17\{v,p}_glock-17.mdl, sound\weapons\glock-17\, sprites\weapons\glock-17\); the pack models copied
+rem here are replaced by the human's right-handed models (the "call :skin glock-17 glock17" line at the end). An install of an older build keeps its glock17\ folders, unused.
 set G=%TF_GLOCK17_ADDON_DIR%
 set M3OK=1
 call :check "%G%\models\v_glock18.mdl" e31b379c4e5a57fb15d5cc07c4a4ca6b25d8318899e8b3e59f4172427ae7ae16
@@ -447,16 +449,16 @@ call :check "%CS%\models\pshell.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796
 call :check "%AMMO%\w_9mmclip.mdl" 2afde7ef1e3d987d203f517715dedc482768cc666c964a617990326734ee00e1
 call :check "%AMMO%\w_9mmclipt.mdl" 18ce87d7f1e23f69f479a99a2e5c49ee5ea95e2712ade3b4c6496fbc172bae3d
 if not "!M3OK!"=="1" goto glock17_skipped
-call :row "%G%\models\v_glock18.mdl" "models\weapons\glock17\v_glock17.mdl" e31b379c4e5a57fb15d5cc07c4a4ca6b25d8318899e8b3e59f4172427ae7ae16
-call :row "%G%\models\p_glock18.mdl" "models\weapons\glock17\p_glock17.mdl" 31880b73ef3c131ed1c87022900af194decc17bc1129d2723d199f2697470c29
-call :row "%G%\sound\weapons\glock18-1.wav" "sound\weapons\glock17\glock17.wav" 51c053ad6bfe9d38de98ed63905be2c1956bd3963e3a78ceb3e12cb351ccff03
+call :row "%G%\models\v_glock18.mdl" "models\weapons\glock-17\v_glock-17.mdl" e31b379c4e5a57fb15d5cc07c4a4ca6b25d8318899e8b3e59f4172427ae7ae16
+call :row "%G%\models\p_glock18.mdl" "models\weapons\glock-17\p_glock-17.mdl" 31880b73ef3c131ed1c87022900af194decc17bc1129d2723d199f2697470c29
+call :row "%G%\sound\weapons\glock18-1.wav" "sound\weapons\glock-17\glock-17.wav" 51c053ad6bfe9d38de98ed63905be2c1956bd3963e3a78ceb3e12cb351ccff03
 call :row "%G%\sound\weapons\Glock17\Magout.wav" "sound\weapons\Glock17\Magout.wav" 4927c97880388cdf4782f422fcfcdf978d0a7c2033b16c18a78e594bdc07ff1a
 call :row "%G%\sound\weapons\Glock17\Magin.wav" "sound\weapons\Glock17\Magin.wav" e1bbbde0930eb217e3b7c8410b076566f51c2e324dbad87b151baf482f9f5197
 call :row "%G%\sound\weapons\Glock17\Slidepull.wav" "sound\weapons\Glock17\Slidepull.wav" 352f1c87cee3fa0746ce73399c9ea2710ff9c98df52ef30d4aa9e4aef60a571b
 call :row "%G%\sound\weapons\Glock17\Sliderelease.wav" "sound\weapons\Glock17\Sliderelease.wav" cfbb1a164ef671ef9c7fddd7c78faac87a5ec53e07dbcd0e95ef4f3da47692a7
-call :row "%CS%\sound\weapons\dryfire_pistol.wav" "sound\weapons\glock17\dryfire_glock17.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
-call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\glock17\select_glock17.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
-call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\glock17\select-active_glock17.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :row "%CS%\sound\weapons\dryfire_pistol.wav" "sound\weapons\glock-17\dryfire_glock-17.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\glock-17\select_glock-17.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\glock-17\select-active_glock-17.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\9mm\hud_9mm.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 call :row "%CS%\models\pshell.mdl" "models\ammo\9mm\shell_9mm.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
 call :row "%AMMO%\w_9mmclip.mdl" "models\ammo\9mm\w_9mm.mdl" 2afde7ef1e3d987d203f517715dedc482768cc666c964a617990326734ee00e1
@@ -465,6 +467,31 @@ goto glock17_done
 :glock17_skipped
 echo Glock 17 skipped: a source is missing or differs; no Glock 17 file installed
 :glock17_done
+
+rem ---- SG 552 (P15q). The models are the human's own right-handed v_ and p_ models (no scope), copied ONLY by the "call :skin sg-552 sg552" line at the end.
+rem The fire sound sg552-1.wav, the three sounds the v_ model plays from baked paths (Weapons\sg552_clipout, sg552_clipin, sg552_boltpull .wav, kept under their names),
+rem the dry-fire click and the select icons are from the Counter-Strike install. The 5.56 NATO shell, HUD icon and pick-up pair come from the FAMAS block.
+rem ALL-OR-NOTHING like the other weapon blocks: all 7 sources are checked (existence and SHA-256) first, only if all pass are the 7 files copied.
+set M3OK=1
+call :check "%CS%\sound\weapons\sg552-1.wav" a76cda6db4ebd1ab66422ad470ca1fe493bcd378ffda2f5a8463ab1af687f4a7
+call :check "%CS%\sound\weapons\sg552_clipout.wav" 7250af928cb4560fc62ab8861ebad80aa11b863af5492e50107fce02204be8ce
+call :check "%CS%\sound\weapons\sg552_clipin.wav" f718db26192690331bfd45945f14b9a564ffe607c6a65fadd053389c6b628571
+call :check "%CS%\sound\weapons\sg552_boltpull.wav" c70e22ca226a20bd68ab974b56e2a91f91bc751c89376c83d1284fa3a17b9192
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud10.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
+call :check "%CS%\sprites\640hud11.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
+if not "!M3OK!"=="1" goto sg552_skipped
+call :row "%CS%\sound\weapons\sg552-1.wav" "sound\weapons\sg-552\sg-552.wav" a76cda6db4ebd1ab66422ad470ca1fe493bcd378ffda2f5a8463ab1af687f4a7
+call :row "%CS%\sound\weapons\sg552_clipout.wav" "sound\weapons\sg552_clipout.wav" 7250af928cb4560fc62ab8861ebad80aa11b863af5492e50107fce02204be8ce
+call :row "%CS%\sound\weapons\sg552_clipin.wav" "sound\weapons\sg552_clipin.wav" f718db26192690331bfd45945f14b9a564ffe607c6a65fadd053389c6b628571
+call :row "%CS%\sound\weapons\sg552_boltpull.wav" "sound\weapons\sg552_boltpull.wav" c70e22ca226a20bd68ab974b56e2a91f91bc751c89376c83d1284fa3a17b9192
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\sg-552\dryfire_sg-552.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\sg-552\select_sg-552.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
+call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\sg-552\select-active_sg-552.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
+goto sg552_done
+:sg552_skipped
+echo SG 552 skipped: a source is missing or differs; no SG 552 sound or icon installed
+:sg552_done
 
 rem ---- AK-47 (P14v). The download is the third-party "avto_kalash_47" pack, its "Avto_Kalash_47" folder (readme.txt: Avtomat Kalashnikova 1947, skin: wannabe, redistributed by: Zhadow!;
 rem no licence: personal use, dev install only, never committed or copied). Only models\v_ak47.mdl and p_ak47.mdl are used (a reskin of the CS v_ak47: same skeleton, attachments and sequences; the w_ak47.mdl is not used, no w_ models).
@@ -723,25 +750,32 @@ call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e
 
 rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
 call :skin hk-usp
+rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
+call :skin glock-17 glock17
+call :skin sg-552 sg552
 
-echo import-dev-assets: %COPIED% of 251 files copied to %DST%
+echo import-dev-assets: %COPIED% of 258 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
 
 :skin
 rem P15p: %1 = weapon code. Copies exactly build_%1\v_%1.mdl and build_%1\p_%1.mdl from the human's skins folder (TF_SKINS_DIR, read-only for us) to
-rem models\weapons\%1\ in the install, replacing the model an older row put there. No hash pin: the human updates these files and a re-run picks up the
+rem models\weapons\%1\ in the install, replacing the model an older row put there. P15q: an optional %2 = the name in the skins folder when it differs from the code
+rem (call :skin glock-17 glock17 copies build_glock17\v_glock17.mdl to models\weapons\glock-17\v_glock-17.mdl). No hash pin: the human updates these files and a re-run picks up the
 rem new one. Nothing else in that folder is ever read (never .bak, raw\ or output\). A missing folder or file prints a SKIP line and the old model stays.
 rem A later weapon is one "call :skin <code>" line.
-call :skinfile %1 v
-call :skinfile %1 p
+set "SKNAME=%~2"
+if "%SKNAME%"=="" set "SKNAME=%~1"
+call :skinfile %1 v %SKNAME%
+call :skinfile %1 p %SKNAME%
 exit /b 0
 
 :skinfile
-set "SKSRC=%TF_SKINS_DIR%\build_%~1\%~2_%~1.mdl"
+rem %1 = weapon code (destination), %2 = v or p, %3 = the name in the skins folder
+set "SKSRC=%TF_SKINS_DIR%\build_%~3\%~2_%~3.mdl"
 if not exist "!SKSRC!" (
-  echo SKIP skin %~1: %~2_%~1.mdl not found in "%TF_SKINS_DIR%\build_%~1", the old model stays
+  echo SKIP skin %~1: %~2_%~3.mdl not found in "%TF_SKINS_DIR%\build_%~3", the old model stays
   exit /b 0
 )
 set "SKDST=%DST%\models\weapons\%~1\%~2_%~1.mdl"

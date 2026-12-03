@@ -1,0 +1,24 @@
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIM draw w=sg-552 role=draw_initial seq=3 len=1.0333 src=model side=server p=1
+===CASE tactical reload (fire some , reload: expect 31) 
+TFWANIM reload w=sg-552 role=reload seq=7 len=3.2308 src=model side=server p=1
+TFRELOAD done clip=31 reserve=86
+===CASE empty magazine (fire all , reload: expect 30) 
+TFWANIM shoot w=sg-552 role=shoot_empty seq=6 len=0.6333 src=model side=server p=1
+TFWANIM reload w=sg-552 role=reload_empty seq=8 len=3.5769 src=model side=server p=1
+TFRELOAD done clip=30 reserve=56
+===CASE switch to pistol (holster) and drop SG 552 while carrying the pistol 
+TFWANIM holster w=sg-552 role=holster seq=9 len=0.5000 src=model side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFWANIM draw w=sg-552 role=draw seq=2 len=0.6176 src=model side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFDROP weapon_sg552 dropped, now holding weapon_hkusp
+TFDROP weapon_sg552 clip=30 reserve-kept=56 staytime=300 (0 = never)
+===CASE glock 
+TFWANIM draw w=glock-17 role=draw_initial seq=3 len=1.0333 src=model side=server p=1
+TFWANIM reload w=glock-17 role=reload seq=7 len=1.9143 src=model side=server p=1
+TFRELOAD done clip=18 reserve=49
