@@ -1,0 +1,29 @@
+P15J_SP_BEGIN 
+P15J_A mac10 clip30 fire 5 held then reload 
+P15J_A_AFTER_FIRE 
+TFRELOAD start clip=28 reserve=100 target=31 load=3
+TFRELOAD done clip=31 reserve=97
+P15J_A_AFTER_RELOAD 
+P15J_B empty then reload 
+TFRELOAD start clip=0 reserve=97 target=30 load=30
+P15J_B_EMPTY 
+TFRELOAD done clip=30 reserve=67
+P15J_B_AFTER 
+P15J_C switch to semi 
+TFTRIGGER switch w=mac10 from=full-auto to=semi side=client
+TFTRIGGER switch w=mac10 from=full-auto to=semi side=server
+P15J_D semi hold fire 2s 
+P15J_D_END 
+P15J_E_5clicks 
+P15J_E_wait 
+TFTRIGGER switch w=mac10 from=semi to=full-auto side=client
+TFTRIGGER switch w=mac10 from=semi to=full-auto side=server
+TFTRIGGER drop w=mac10 mode=full-auto player=1
+P15J_F ak47 
+TFTRIGGER switch w=ak47 from=full-auto to=semi side=client
+TFTRIGGER switch w=ak47 from=full-auto to=semi side=server
+P15J_F_SEMIHOLD_END 
+TFTRIGGER switch w=ak47 from=semi to=full-auto side=client
+TFTRIGGER switch w=ak47 from=semi to=full-auto side=server
+P15J_G_FULLAUTO_END 
+P15J_SP_END 

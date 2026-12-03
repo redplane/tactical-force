@@ -1,0 +1,15 @@
+P15J2_BEGIN 
+TFPICKUP weapon_ak47 added, still holding weapon_hkusp (no auto-switch)
+TFTRIGGER switch w=ak47 from=full-auto to=semi side=client
+TFTRIGGER switch w=ak47 from=full-auto to=semi side=server
+P15J2_SEMI_SET 
+TFTRIGGER drop w=ak47 mode=semi player=1
+P15J2_DROPPED 
+TFPICKUP weapon_ak47 added, still holding weapon_hkusp (no auto-switch)
+TFTRIGGER pickup w=ak47 mode=semi player=1 source=box
+P15J2_AFTER_WALK 
+P15J2_SAVING 
+P15J2_LOADED 
+TFSHOT fire clip=29 mode=semi
+P15J2_SEMI_FIRE_AFTER_LOAD 
+P15J2_END 
