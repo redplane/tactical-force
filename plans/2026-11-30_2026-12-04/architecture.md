@@ -720,3 +720,9 @@ latest `tf-base-N`) plus an hl gitlink bump. Independent of P15a-P15i; P15j land
 
 **Extensibility.** A new owner kind is one `Owner` value and one `Policy` row, or an override of `CBasePlayer::EmptyWeaponPolicy()`; no
 `if (isBot)` in the weapon code.
+
+## P15o - SyPB bots (architect 2026-12-03; phase A implemented)
+
+| Task | Folder | Status |
+|---|---|---|
+| P15o bots: A bot players, B perception and combat, C the mission (multiplayer only; single-player refuses bots and uses NPCs) | `p15o-sypb-bots/` | phase A implemented (fork `tf-base-127`, `implementation-plan-a.md`); B and C pending |

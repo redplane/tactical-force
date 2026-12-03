@@ -1,0 +1,26 @@
+P15o: SyPB bots that play the mission (requested by the human 2026-12-03).
+
+Request (verbatim): "I want to add bot in the game, for now, we already imported SyPB, use it. Make sure the SyPB respect the game mission."
+
+Bots are real players (a client slot, a team, the scoreboard, the real weapons, the round flow) driven by a brain ported from SyPB onto the
+existing P14b navigation core. They play the bomb-defuse mission (Rebels carry, plant and guard the C4; Special Force defend, hunt, search and
+defuse) and obey every game rule, including the anti-wallhack rule: a bot never uses information a human player in its seat could not have.
+
+The human accepted every default of architecture-design.md section 0 on 2026-12-03:
+- No product-owner pass (Q-B0).
+- Bots are multiplayer only (human, 2026-12-03: "bot is only for multi play, for single play, we already have npc"). Under the
+  single-player rules class (any maxplayers, coop included) tf_bot_add / tf_bot_quota refuse with a log line and a console message.
+  This is a human-decided exception to the SP/MP parity rule; single-player uses NPCs (Q-B1, revised).
+- Classic mode is free-for-all: bots fight every living player and every NPC hostile to players (Q-B2).
+- tf_bot_quota 0 by default, tf_bot_quota_mode normal, one slot always kept free for a human (Q-B3).
+- Names from content/tactical-force/data/bots/names.txt, 32 neutral call signs, no "BOT" tag (Q-B4).
+- Bots do not buy; they pick up weapons from armouries and the floor (Q-B5).
+- Four difficulty levels (easy, normal default, hard, expert); aim error is added on top of weapon spread and sustained-fire accuracy (Q-B6).
+- No .pwf: bots hold; no goal waypoints: bomb sites derived from the map's bomb targets; waypoint generation is a later task (Q-B7).
+- No radio or chat (Q-B8).
+- After the round end, bots keep fighting but start no mission task (Q-B9).
+- The port is GPL-3.0 and keeps the SyPB/YaPB MIT notices, including on the four P14b nav files (Q-B10).
+- Three phases in this folder, one PR each, in order: A bot players, B perception and combat, C the mission (Q-B11, design section 13).
+
+Acceptance criteria and evidence: architecture-design.md sections 10 and 14, per phase. Project rules apply: SP/MP parity, death on the floor,
+sustained-fire accuracy, test-only code under TF_DEV_TESTS, engine submodule untouched.

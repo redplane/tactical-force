@@ -1,0 +1,157 @@
+== A1 MP classic de_dust2_cz
+660:TFBOT add slot=2 name=Victor team=none difficulty=normal personality=normal why=command
+664:TFBOT add slot=3 name=Alpha team=none difficulty=hard personality=normal why=command
+675:tf_bot_list: 2 bot(s)
+676:TFBOT info slot=2 name=Victor task=roam goal=337 alive=1 origin=(-392 -657 134) paused=0
+679:tf_bot_list: 2 bot(s)
+680:TFBOT info slot=2 name=Victor task=roam goal=337 alive=1 origin=(436 -121 36) paused=0
+681:TFBOT info slot=3 name=Alpha task=roam goal=472 alive=1 origin=(-1544 -158 241) paused=0
+685:tf_bot_list: 2 bot(s)
+692:TFBOT respawn press slot=2 deadflag=3
+699:tf_bot_list: 2 bot(s)
+700:tf_bot_kill: 2 bot(s) killed
+711:TFBOT respawn press slot=2 deadflag=3
+716:TFBOT respawn press slot=3 deadflag=3
+723:tf_bot_list: 2 bot(s)
+724:TFBOT kick slot=2 name=Victor why=command
+725:TFBOT kick slot=3 name=Alpha why=command
+726:tf_bot_kick: 2 bot(s) removed
+730:tf_bot_list: 2 bot(s)
+735:TFBOT disconnect slot=2
+736:TFBOT disconnect slot=3
+== A1 no .pwf (de_crossfire)
+26:Program args: D:\big-projects\hl-wt-p15k\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console -port 27128 -clientport 27127 -windowed -width 1600 -height 900 +maxplayers 4 +tf_mode classic +map de_crossfire +exec p15o_hold.cfg 
+434:TFNAV load map=de_crossfire result=missing
+435:TFBOT nav=none map=de_crossfire (bots hold position)
+615:TFBOT add slot=2 name=Granite team=none difficulty=normal personality=careful why=command
+619:TFBOT add slot=3 name=Delta team=none difficulty=normal personality=normal why=command
+628:TFBOT info slot=2 name=Granite task=hold goal=-1 alive=1 origin=(-193 720 -1811) paused=0
+629:TFBOT info slot=3 name=Delta task=hold goal=-1 alive=1 origin=(80 496 -1724) paused=0
+635:players :  1 active (4 max)
+637:#      name userid uniqueid frag time ping loss adr
+638:# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 00:12    0    0
+639:# 2 "Granite" 2 BOT   0 00:13    0    0
+640:# 3  "Delta" 3 BOT   0 00:13    0    0
+642:TFBOT info slot=2 name=Granite task=hold goal=-1 alive=1 origin=(-193 720 -1811) paused=0
+643:TFBOT info slot=3 name=Delta task=hold goal=-1 alive=1 origin=(80 496 -1724) paused=0
+== A2 SP coop
+319:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+657:TFBOT add refused why=singleplayer
+658:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+660:TFBOT quota ignored why=singleplayer quota=2
+661:tf_bot_list: 0 bot(s)
+670:TFNPC spawn idx=25 type=blackops weapon=mp7 ability=walk|run health=100 team=12 head=0 node=331 wmodel=87 acc=60-97 reserve=-1
+== A2 maxplayers 1
+312:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+647:TFBOT add refused why=singleplayer
+648:tf_bot_add: bots are multiplayer only (single-player uses NPCs)
+650:TFBOT quota ignored why=singleplayer quota=2
+651:tf_bot_list: 0 bot(s)
+660:TFNPC spawn idx=22 type=blackops weapon=p90 ability=walk|run health=100 team=12 head=0 node=331 wmodel=91 acc=60-97 reserve=-1
+== A3 MP bomb defuse
+320:TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+566:TFTEAM join player=1 team=rebel reason=auto
+678:TFTEAM join player=2 team=rebel reason=bot
+683:TFBOT add slot=2 name=Charlie team=Rebel difficulty=normal personality=normal why=command
+684:TFTEAM join player=3 team=sf reason=bot
+689:TFBOT add slot=3 name=November team=Special Force difficulty=hard personality=careful why=command
+690:TFTEAM join player=4 team=sf reason=bot
+695:TFBOT add slot=4 name=Oscar team=Special Force difficulty=normal personality=normal why=command
+696:TFTEAM join player=5 team=sf reason=bot
+701:TFBOT add slot=5 name=Zed team=Special Force difficulty=expert personality=normal why=command
+730:tf_bot_list: 4 bot(s)
+732:TFBOT add refused why=no-slot
+733:TFBOT add refused why=no-slot
+748:===A3 jointeam regression 
+749:jointeam: already on Rebel
+750:jointeam: already on Rebel
+751:jointeam: use 0 (auto), 1 (Rebel) or 2 (Special Force)
+752:tf_bot_kill: 3 bot(s) killed
+776:tf_bot_list: 4 bot(s)
+778:TFBOT disconnect slot=2
+779:TFBOT disconnect slot=3
+780:TFBOT disconnect slot=4
+781:TFBOT disconnect slot=5
+786:TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+927:TFTEAM join player=1 team=rebel reason=auto
+1021:TFBOT quota want=4 have=0 humans=1 mode=normal
+1022:TFTEAM join player=2 team=sf reason=bot
+1027:TFBOT add slot=2 name=Whiskey team=Special Force difficulty=normal personality=careful why=quota
+1028:TFBOT quota want=4 have=1 humans=1 mode=normal
+1029:TFTEAM join player=3 team=rebel reason=bot
+1034:TFBOT add slot=3 name=Cobalt team=Rebel difficulty=normal personality=careful why=quota
+1035:TFBOT quota want=4 have=2 humans=1 mode=normal
+1036:TFTEAM join player=4 team=sf reason=bot
+1041:TFBOT add slot=4 name=Harbor team=Special Force difficulty=normal personality=careful why=quota
+1042:TFBOT quota want=4 have=3 humans=1 mode=normal
+1043:TFTEAM join player=5 team=rebel reason=bot
+1048:TFBOT add slot=5 name=Zulu team=Rebel difficulty=normal personality=normal why=quota
+1073:tf_bot_list: 4 bot(s)
+1078:tf_bot_list: 4 bot(s)
+1083:TFBOT disconnect slot=2
+1084:TFBOT disconnect slot=3
+1085:TFBOT disconnect slot=4
+1086:TFBOT disconnect slot=5
+== A5 death on the floor
+1:================================================================================
+4:================================================================================
+669:===CASE1 flat standing 
+672:TFROUND dev kill player=2
+678:TFBOT respawn press slot=2 deadflag=3
+683:===CASE1 done 
+686:===CASE2 flat crouched 
+690:TFROUND dev kill player=2
+696:TFBOT respawn press slot=2 deadflag=3
+703:===CASE2 done 
+706:===CASE3 stairs 
+714:TFROUND dev kill player=2
+720:TFBOT respawn press slot=2 deadflag=3
+725:===CASE3 done 
+728:===CASE4 mid air 
+729:TFROUND dev kill player=2
+738:TFBOT respawn press slot=2 deadflag=3
+743:===CASE4 done 
+746:===CASE5 ledge 
+751:TFROUND dev kill player=2
+757:TFBOT respawn press slot=2 deadflag=3
+762:===CASE5 done 
+764:===CASE6 ledge 2 
+767:TFROUND dev kill player=2
+773:TFBOT respawn press slot=2 deadflag=3
+778:===CASE6 done 
+804:================================================================================
+807:================================================================================
+== real-build smoke
+322:TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+678:TFBOT quota want=4 have=0 humans=1 mode=normal
+684:TFBOT add slot=2 name=Juliet team=Special Force difficulty=normal personality=normal why=quota
+685:TFBOT quota want=4 have=1 humans=1 mode=normal
+691:TFBOT add slot=3 name=Mike team=Rebel difficulty=normal personality=careful why=quota
+692:TFBOT quota want=4 have=2 humans=1 mode=normal
+698:TFBOT add slot=4 name=Sierra team=Special Force difficulty=normal personality=rusher why=quota
+699:TFBOT quota want=4 have=3 humans=1 mode=normal
+705:TFBOT add slot=5 name=Alpha team=Rebel difficulty=normal personality=careful why=quota
+740:TFBOT quota want=3 have=4 humans=2 mode=normal
+741:TFBOT kick slot=5 name=Alpha why=quota
+754:Unknown command: tf_dev_bot_info
+755:Unknown command: tf_bot_selftest
+765:TFBOT disconnect slot=2
+766:TFBOT disconnect slot=3
+767:TFBOT disconnect slot=4
+768:TFBOT disconnect slot=5
+== selftests
+755:tf_bot_selftest: 108 passed, 0 failed
+1429:tf_trigger_selftest: 673 passed, 0 failed
+1562:tf_scope_selftest: 132 passed, 0 failed
+2499:tf_weapons_selftest: 909 passed, 0 failed
+2839:tf_accuracy_selftest: 339 passed, 0 failed
+3051:tf_crosshair_selftest: 211 passed, 0 failed
+3217:tf_hud_selftest: 163 passed, 0 failed
+3364:tf_minimap_selftest: 122 passed, 0 failed
+3511:tf_nav_selftest: 145 passed, 0 failed
+3884:tf_npc_selftest: 372 passed, 0 failed
+3939:tf_occlusion_selftest: 54 passed, 0 failed
+4254:tf_player_anim_selftest: 177 passed, 0 failed, 0 skipped
+4274:tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+4350:tf_mode_selftest: 75 passed, 0 failed
+4644:tf_bomb_selftest: 288 passed, 0 failed
