@@ -35,6 +35,7 @@ rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_d
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
+rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem Exit codes: 0 all 251 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
@@ -44,6 +45,7 @@ if /i not "%ARCH%"=="x64" (echo usage: %~nx0 [x64] & exit /b 1)
 for %%I in ("%~dp0..") do set ROOT=%%~fI
 set DST=%ROOT%\dist\%ARCH%\tactical-force
 if "%TF_USP_ADDON_DIR%"=="" set TF_USP_ADDON_DIR=%USERPROFILE%\Downloads\01_usp_compact\czero_addon
+if "%TF_SKINS_DIR%"=="" set "TF_SKINS_DIR=D:\big-projects\tactical-force\skins"
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
 if "%TF_M3_ADDON_DIR%"=="" set TF_M3_ADDON_DIR=%USERPROFILE%\Downloads\benelli_super_90
@@ -719,9 +721,36 @@ call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwal
 rem P15g: the bomb-planted notification (NOTIFY_BOMB.tga renamed to gfx\icons\bomb_notification.tga). Plain row.
 call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e29048c3c85bf3633a44b26a6b6a1305a30e53a1032a8033dca72428d6452401
 
+rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
+call :skin hk-usp
+
 echo import-dev-assets: %COPIED% of 251 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
+exit /b 0
+
+:skin
+rem P15p: %1 = weapon code. Copies exactly build_%1\v_%1.mdl and build_%1\p_%1.mdl from the human's skins folder (TF_SKINS_DIR, read-only for us) to
+rem models\weapons\%1\ in the install, replacing the model an older row put there. No hash pin: the human updates these files and a re-run picks up the
+rem new one. Nothing else in that folder is ever read (never .bak, raw\ or output\). A missing folder or file prints a SKIP line and the old model stays.
+rem A later weapon is one "call :skin <code>" line.
+call :skinfile %1 v
+call :skinfile %1 p
+exit /b 0
+
+:skinfile
+set "SKSRC=%TF_SKINS_DIR%\build_%~1\%~2_%~1.mdl"
+if not exist "!SKSRC!" (
+  echo SKIP skin %~1: %~2_%~1.mdl not found in "%TF_SKINS_DIR%\build_%~1", the old model stays
+  exit /b 0
+)
+set "SKDST=%DST%\models\weapons\%~1\%~2_%~1.mdl"
+for %%D in ("!SKDST!") do if not exist "%%~dpD" mkdir "%%~dpD"
+copy /y "!SKSRC!" "!SKDST!" >nul || (echo COPY FAILED: skin %~1 %~2_%~1.mdl & set MISSING=1 & exit /b 0)
+set SKH=
+for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile "!SKSRC!" SHA256 ^| findstr /v "CertUtil"') do if not defined SKH set SKH=%%H
+set SKH=!SKH: =!
+echo skin %~1: %~2_%~1.mdl copied (sha256 !SKH:~0,16!)
 exit /b 0
 
 :row

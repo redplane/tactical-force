@@ -1,0 +1,52 @@
+================================================================================
+================================================================================
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFANIMSYNC from=6619242 to=3 side=client
+TFWANIM set w=hk-usp model=read missing=none side=client t=2.540
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=2.540
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===FLAG fresh USP (draw_initial) , drawn , dropped , picked up again (draw) 
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST single-player: setup usp-only, USP in hand clip=12
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=12.531
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0
+TFDROP weapon_hkusp dropped, now holding nothing else (no other weapon to switch to)
+TFDROP weapon_hkusp clip=12 reserve-kept=24 (single-player: stays)
+TFWANIMTEST single-player: drop, now holding (none)
+TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=1
+TFDROP box taken: weapon_hkusp by Player
+TFWANIMTEST single-player: take, now holding weapon_hkusp
+TFANIMSYNC from=0 to=2 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=16.567
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0
+===FLAG drop and take again , with the AK in hand (non-trivial: another weapon carried) 
+TFSWITCH instant from=ak47 to=hk-usp side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFWANIMTEST single-player: setup usp-ak, USP in hand clip=12
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=19.202
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFDROP weapon_hkusp dropped, now holding weapon_ak47
+TFDROP weapon_hkusp clip=12 reserve-kept=24 (single-player: stays)
+TFWANIMTEST single-player: drop, now holding weapon_ak47
+TFANIMSYNC from=0 to=2 side=client
+TFDROP box taken: weapon_hkusp by Player
+TFWANIMTEST single-player: take, now holding weapon_ak47
+TFWANIMTEST single-player: hand=weapon_ak47 pending=0 nextAttack=-0.001 anim=0(-) drawn=0 clip=30 reserve=90 inReload=0
+===FLAG a fresh give plays draw_initial 
+TFWANIMTEST single-player: setup none, nothing carried
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=26.040
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=100 inReload=0
+===FLAG DONE 
+================================================================================
+================================================================================
