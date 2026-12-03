@@ -1,0 +1,40 @@
+P15k - bomb icon in a circle, clock icon in the round-timer frame, same background as HP / AMMO (2026-12-03)
+
+Written by the developer from the coordinator's relay of the human's approved visual proposal (2026-12-03). A small HUD follow-up to P15j (F15.10).
+Proposal: Claude artifact https://claude.ai/artifact/HvB72UqMubSsHd1hffE47R ; the mock-ups and the script that drew them (sizes and colours are the reference) are
+in .tools/bombicon-proposal/ (proposed_planted_3x.png, proposed_round_3x.png, proposed_planted_band.png, current_* = before, mock.py). "Match these images."
+The name "P15k" is shared with the weapon task p15k-empty-weapon-manual-reload (a different, unrelated folder); this task is the HUD follow-up.
+
+The requirements (H = the round-timer frame height, 46 px at 1600x900; everything scales with the HUD):
+
+1. Bomb icon 25% smaller. Its glyph height becomes 60% of H (P15j used kIconInkOfFrame 0.80). Its pulse timing, fades and green-to-red colour bands stay
+   exactly as they are.
+
+2. Bomb icon inside a circle.
+   - The circle's diameter equals H, and it is vertically centred on the timer frame.
+   - It sits left of the frame with a gap of 0.12 H.
+   - The glyph's visible (ink) bounding box is centred on the circle centre, both horizontally and vertically; use the TGA's ink bbox, not its canvas.
+   - Default (the human did not answer): the circle stays solid while the bomb is planted, and only the glyph inside pulses. The circle hides when the icon
+     hides (defuse, explosion, round end).
+   - P15g notes that TriAPI cannot fade by vertex alpha, so it bakes alpha copies of the image: the developer chooses how to draw the circle (baked texture or
+     polygon fan) and says which.
+
+3. Clock icon inside the round-timer frame.
+   - An outline clock (circle plus two hands, see mock.py clock_icon), 50% of H.
+   - Vertically centred on the frame, 10 px from the frame's left edge at 1600x900 (scaled), with a 7 px gap before the digits.
+   - Same colour as the digits: white normally, red in the last 10 s, blue-grey during freeze if that colour exists.
+   - It is shown for both round time and bomb time.
+   - The frame widens to fit the icon and stays centred at the bottom.
+   - The icon is a small TGA or sprite drawn in code. If it is a new asset, commit it only if drawn by us; it is not third-party.
+
+4. Same background as HP and AMMO. The timer frame and the bomb circle use exactly the light, see-through grey gradient of the HP and AMMO boxes (lighter grey
+   on top, darker at the bottom, background showing through). Reuse the HP/AMMO drawing code and constants; do not copy values. In P15j's screenshots the timer
+   frame looked darker and more opaque than HP/AMMO: find out why (a different path, alpha or colour) and fix it so they match.
+
+Bomb defuse is multiplayer only; classic is unchanged.
+
+Tests and evidence required:
+- Self-tests for the layout: circle centre equals glyph-ink centre; clock icon centred vertically on the frame; frame width; gap; at 1600x900, 1920x1080 and 1024x768.
+- Screenshots at 1600x900 in MP de_dust2_cz: the round timer before the plant, and <circle+bomb> <clock 00:xx> after the plant at a couple of colour stages, plus a
+  crop at the same 3x zoom as the proposal. Side by side with the proposal images; HP/AMMO visible in the full-frame shot for the colour comparison.
+- A real-build smoke test.
