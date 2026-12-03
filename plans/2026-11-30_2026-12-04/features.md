@@ -2164,3 +2164,61 @@ Order: P15a (independent) ; P15b -> P15c -> P15d -> P15e -> { P15f -> { P15g, P1
   hidden on the client).
 - 2026-12-03: F15.1 to F15.9 implemented and merged (fork tags tf-base-113 to tf-base-121).
 - 2026-12-03: F15.12 (P15l, merged as P15j, tf-base-122) and F15.13 (P15m, merged as P15k, tf-base-123) added from the human's review of the final screenshots; renumbered because P15j / P15k also name the weapon fixes (F15.10, F15.11).
+
+## P15j / P15k — weapon behaviour fixes (AK-47, MAC-10, empty weapons)
+
+Source: the human's four weapon-behaviour reports of 2026-12-03, sent straight to the architect (no product-owner pass; as for P13a and P15a,
+each task's `description.txt` was written by the architect and restates only the human's words). Independent of the P15a-P15i bomb-defuse tasks.
+Two tasks, not four: requests 1 and 2 change the same two weapon headers, registry rows and self-tests (P15j); requests 3 and 4 are the same
+branch of the shared weapon base and the same owner hook (P15k). Order: P15j, then P15k (they share two files; no logical dependency).
+
+| Feature | Task folder | What | Depends on | Status |
+|---|---|---|---|---|
+| F15.10 | `p15j-ak47-mac10-chamber-and-semi/` | MAC-10 chambered round (30 + 1 after a reload with a round left, 30 from empty); AK-47 and MAC-10 support Semi and Full-Auto (born in Full-Auto), switched with T as the FAMAS / AUG / MP7 / P90. | — | BLOCKED: existing self-test changes await the human (Q-J1) |
+| F15.11 | `p15k-empty-weapon-manual-reload/` | A player's empty weapon is never switched away and never reloaded by itself (SP and MP, another weapon carried or not); R reloads as today; NPCs unchanged; a policy hook (`CBasePlayer::EmptyWeaponPolicy`) gives future bots the automatic switch and reload. | — (land after P15j) | BLOCKED: existing self-test changes await the human (Q-K1) |
+
+### F15.10 — AK-47 and MAC-10: chambered round on the MAC-10, Semi and Full-Auto on both (P15j)
+
+**User story.** As a player I reload a partly fired MAC-10 to 31 like my other guns, and I can put the AK-47 or the MAC-10 on Semi to tap
+single shots.
+
+**Acceptance criteria.**
+- Given a MAC-10 with 1 to 30 rounds loaded and reserve ammo, when I reload, then it holds 31 (30 + the chambered round), limited by the reserve;
+  from empty it holds 30; a new MAC-10 has 30 (as every chambered weapon).
+- Given an AK-47 or a MAC-10, when I press T while idle, then it cycles Full-Auto -> Semi -> Full-Auto with the select-fire sound and the HUD
+  bullets (1 = Semi, 2 = Full-Auto); a new weapon and an armoury weapon start in Full-Auto.
+- Given Semi, when I hold Fire, then exactly one round fires per click; the cycle time stays the minimum between clicks.
+- Given sustained fire in either mode, then every round is one drop (AK-47 2 %, MAC-10 1 %), floor 70 %, recovery 1.5 s (1.2 s crouched) only
+  standing still and 0.3 s after the last shot; Semi and Full-Auto share one cone.
+- Given a drop and pick-up, a save and load, or a second client in multiplayer, then the mode and the 31-round clip carry over and agree.
+- Given both build kinds, then clean x64 builds, self-tests pass, SP and listen-server runs logged, real-build smoke, no Host_Error.
+
+**Edge cases.** T while firing, reloading or in the deploy delay (refused); Semi on an empty clip (one dry click per press); MAC-10 reload at 30
+(loads 1); a MAC-10 and a USP sharing the .45 ACP reserve.
+
+**Out of scope.** A Burst mode; a Semi-only cone or cycle; NPC use of either weapon; any other weapon.
+
+### F15.11 — Empty weapon: no automatic switch, no automatic reload for players (P15k)
+
+**User story.** As a player, when my weapon runs dry it stays in my hand until I switch or reload it myself.
+
+**Acceptance criteria.**
+- Given a player holding an empty weapon with no reserve while carrying another weapon (e.g. USP empty, AK-47 carried), then the weapon stays in
+  hand, in single-player and in multiplayer.
+- Given a player holding an empty weapon with reserve ammo, then it is not reloaded until the player presses Reload; Reload then works as today
+  (queued while the last-shot animation plays).
+- Given a scoped weapon fired empty while zoomed with reserve ammo, then the zoom comes back after the bolt and Reload drops it.
+- Given an NPC, then it keeps reloading by itself; given a future bot (a fake client or a `CBasePlayer` subclass), then `EmptyWeaponPolicy()` gives
+  it the automatic switch and reload (shown in the test build with an owner override).
+- Given a drop of the weapon in hand, then the next weapon is still selected (P14z unchanged).
+- Given both build kinds, then clean x64 builds, self-tests pass, SP and listen-server runs logged on both clients, real-build smoke, no Host_Error.
+
+**Edge cases.** The only weapon empty; the primary empty with a secondary carried and the reverse; the M3 shell reload; Fire held on empty
+(dry clicks only).
+
+**Out of scope.** A "press R" HUD hint; bots themselves; NPC reload rules; the drop / give / pick-up switching rules.
+
+### Change log (P15j, P15k)
+
+- 2026-12-03: F15.10 (task `p15j-ak47-mac10-chamber-and-semi/`) and F15.11 (task `p15k-empty-weapon-manual-reload/`) added by the architect from
+  the human's four weapon-behaviour requests.

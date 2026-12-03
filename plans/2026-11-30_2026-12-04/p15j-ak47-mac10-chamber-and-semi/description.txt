@@ -1,0 +1,20 @@
+P15j — AK-47 and MAC-10: the MAC-10 gets a chambered round; both get a Semi mode next to Full-Auto (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a and P15a). The human's request reached the architect directly, with
+no product-owner pass. This file restates only the human's words as relayed by the coordinator; it adds no scope. The product-owner
+may rewrite it.
+
+Feature ID: F15.10 (features.md, "P15j / P15k — weapon behaviour fixes").
+Depends on: nothing new (P11f chambered round, P12i / P12o firing modes and switch_fire_mode, P14v AK-47, P14w MAC-10: all merged).
+
+Requirement (the human's requests 1 and 2, verbatim intent as relayed):
+  1. "weapon_mac10 does not have a bullet in the chamber. Fix it so it has a chambered round, the same as the other weapons that
+     already have one. Find how the other weapons do it."
+  2. "weapon_ak47 and weapon_mac10 have no semi-auto mode. Both must support semi and full auto, switched the same way as the other
+     weapons that already have fire modes (FAMAS etc.)."
+
+Constraints relayed with it: CLAUDE.md, especially the sustained-accuracy rule (say how Semi mode on the AK-47 and the MAC-10
+interacts with the per-shot drop), SP/MP parity, test build vs real game, game-code changes through redplane/PrimeXT tf/<slug>
+branches; never edit the engine. The design lists its self-tests and the evidence runs in SP and MP.
+
+Status: see architecture-design.md.
