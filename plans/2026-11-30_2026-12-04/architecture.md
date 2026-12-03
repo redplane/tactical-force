@@ -618,3 +618,67 @@ architect drafts (no product-owner pass, P14a-P14g precedent) and all six design
 - **P14l / P14m:** weapon ids 25 and 27; after them only 28 and 29 are free in the 5-bit `m_iId`, and the Primary HUD slot is full (10 of
   10) after the XM1014. A later weapon needs a fork `delta.lst` widening of `m_iId` and a HUD change (no engine change). CS armoury items
   12 and 24; 9 mm is ammo id 24.
+
+
+---
+
+## P15 — Bomb defuse (architect, 2026-12-03; answers of 2026-12-03 applied; approved and merged, tf-base-113 to tf-base-123)
+
+Stack unchanged (PrimeXT fork on stock FWGS, x64). No database (no ER diagram), no HTTP API, no environment variables beyond optional
+import-script source folders (`TF_PLAYER_MODEL_SAS_DIR`, `TF_C4_ADDON_DIR`, `TF_TFM_TGA_DIR`).
+
+**Single-player (human decision 2026-12-03):** bomb defuse runs in multiplayer only, a recorded exception to the SP/MP parity rule. A
+single-player `de_` map uses the classic rules and logs `TFMODE singleplayer: bomb-defuse is multiplayer only, using classic` (P15b 3.1).
+
+**References.** No local Counter-Strike source exists (searched `D:\`, every `.tools` folder, `C:\Users\Techbank Software`; only a single
+`wpn_m3.cpp` copy from P10a). Public reference: **ReGameDLL_CS `1f16a7f25c14225931f8df1abc51f68d18ded839`** (the commit already pinned by
+P10a), files fetched 2026-12-03: `wpn_shared/wpn_c4.cpp`, `ggrenade.cpp`, `multiplay_gamerules.cpp`, `triggers.cpp`, `mapinfo.cpp`,
+`player.cpp`, `basemonster.cpp`, `combat.cpp`, `gamerules.h`, `weapons.h`, `weapontype.h`, `game.cpp`. The human's own Counter Strike RED
+AMX plugins (TFM): `TFM_BombNotification.sma`, `GamePlay_DeathMatch.sma` (map-prefix table, round values), `TFM_GamePlayManager.sma`,
+`TFM_ScoreBoard.sma`, `TFM_MissionMessage.sma`, `SDK_Hook.sma`.
+
+**Module map (fork).**
+
+| Module | Files | Role |
+|---|---|---|
+| Mode resolution (pure) | `game_shared/tf_game_mode.*` | setting + map prefix -> mode (P15b) |
+| Mode strategy | `server/gamerules/tf_mode.*` | `ITfGameMode`: `CClassicMode` (today's behaviour), `CBombDefuseMode` (MP only); owned by `CGameRules`, called by both rules classes |
+| Teams (pure) | `game_shared/tf_teams.*` | Rebel / Special Force tables, auto-assign (P15c) |
+| C4 weapon | `game_shared/weapons/c4.*`, `server/weapons/weapon_c4.*` | the item (P15d) |
+| Bomb rules (pure) | `game_shared/tf_bomb_rules.*` | plant / defuse decisions, beeps, blast (P15e) |
+| Bomb entities | `server/entities/tf_bomb_target.*`, `tf_planted_c4.*`, `server/tf_bomb.*` | sites, planted bomb, plant step (P15e) |
+| Round rules (pure) | `game_shared/tf_round_rules.*` | phases, CS win order (P15f) |
+| Bomb visibility | `server/tf_bomb_vis.*` | who may know where the bomb is (P15e 3.9): entity send, sounds, blink, radar |
+| Radar | `server/tf_radar.*`, `game_shared/tf_radar_order.*`, `client/minimap_markers.*`, `client/hud_minimap.cpp` | bomb marker per team (P15i) |
+| Client HUD | `client/hud_progress_bar.cpp`, `hud_round_clock.cpp`, `hud_bomb_notify.cpp`, `tf_bomb_notify.*`, `hud_mission_result.cpp` | bar, clock, notification, mission result (P15e-h) |
+
+**Extensibility.** A new mode (hostage `cs_`, VIP `as_`, escape `es_`) is one `ITfGameMode` implementation plus one row in the prefix table;
+no `if (mode == ...)` chains in the rules classes.
+
+**Messages (new).** `TFMode` (byte), `TFBarTime` (short), `TFBomb` (byte state, short elapsed x10, byte timer; no position), `TFBombSnd`
+(sound id + position, only to allowed clients), `TFRound` (phase, seconds, round, winner), `TFMission` (byte result). `TFRadar` gains the
+bomb bits (no size change). Reused HL messages: `GameMode`, `TeamInfo`, `TeamScore`, `ScoreInfo`. **Network format:** `game_dir/delta.lst` `m_iId` 5 -> 6
+bits (P15d Q-D2).
+
+**Anti-wallhack (P13q) and the bomb (new requirement 2026-12-03).** Rebels may always receive the bomb's position; Special Force clients
+only while a living Special Force player sees it (the radar's `IsSpottedBy`) or one is defusing it. This holds for every path: radar entries
+(P15i), the planted bomb and dropped C4 entities (`AddToFullPack`, even with `tf_anti_wallhack 0`), beeps / plant / disarm sounds (now
+`TFBombSnd` to allowed clients only: the earlier "beeps reach everyone" note is withdrawn) and the blink. The carrier is a player (P13q as
+usual). The one stated exception is the explosion, when the bomb stops existing.
+
+**Bomb sites outside bomb defuse (human requirement 2026-12-03, P15b 3.5).** Every non-bomb-defuse mode (classic, the `cs_` / `as_` / `es_`
+fallbacks, a single-player `de_` map) removes `func_bomb_target`, `info_bomb_target` and map-placed `weapon_c4` in the `DispatchSpawn` map filter
+(the mode is resolved while `worldspawn` spawns, before any other entity); `func_buyzone`, the hostage / VIP / escape entities,
+`info_map_parameters` and `info_tf_objective` are kept. The radar's site badges come from the client's BSP lump (`CMinimapMarkers::
+ParseWorldEntities`), so the client filters them by `TFMode`; the server sends no bomb-site data outside bomb defuse.
+
+**Answers (2026-12-03).** All P15a-P15f questions answered (see each design's section 0). Still flagged: P15f Q-F1b (multiplayer with one team
+empty: rounds run, the architect's default) and Q-F2 (TFM values chosen by the main session); the human may override either.
+
+**Assets found.** sas: `...\Counter Strike RED\...\cstrike\models\player\sas\sas.mdl` (textures inside; `sasT.mdl` not needed); terror
+beside it (already imported by P12z, same hash). C4: `this_cannot_be_god_until_you_relea\original drop\{v,p,w}_c4.mdl` and
+`sounder\c4_click.wav` (only the click; plant / beep / disarm / explode sounds and the HUD sprites come from the CS install). TGA:
+`...\cstrike\TFM_TGA\NOTIFY_BOMB.tga` (256 x 128, 32-bit); `...\TFM_TGA\MISSION_MESSAGE\MISSION_SUCCESS.tga` /
+`MISSION_FAILED.tga` (512 x 256, 32-bit; there is no ROUND_DRAW image). Plugin: `...\cstrike\addons\amxmodx\scripting\examples\TFM_BombNotification.sma`.
+
+Follow-ups P15l (`p15l-round-hud-and-map-reset/`) and P15m (`p15m-bomb-circle-clock-icon/`) carry their own `architecture-design.md`.
