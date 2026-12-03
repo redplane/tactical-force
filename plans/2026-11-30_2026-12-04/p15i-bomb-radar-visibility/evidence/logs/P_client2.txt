@@ -1,0 +1,13 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFRADARRX bomb=none entries=0
+PC_BEGIN 
+PC_S1_HIDDEN 
+TFRADARRX bomb=planted entries=1
+PC_S2_SEEN 
+TFRADARRX bomb=none entries=0
+PC_S3_HIDDEN_AGAIN 
+PC_S4_HIDDEN_AWH0 
+TFRADARRX bomb=planted entries=1
+PC_S5_SEEN_AWH0 
+PC_END 
