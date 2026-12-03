@@ -1,6 +1,6 @@
-# P15j - round HUD and map reset: architecture design (only what changes)
+# P15l - round HUD and map reset: architecture design (only what changes)
 
-- **Task:** P15j. Feature F15.10. Fork branch `tf/p15j-round-hud-and-map-reset` from `tf-base-121`; hl branch `features/p15j-round-hud-and-map-reset`.
+- **Task:** P15l. Feature F15.10. Fork branch `tf/p15j-round-hud-and-map-reset` from `tf-base-121`; hl branch `features/p15j-round-hud-and-map-reset`.
 - **Changes:** P15f R2 (round-end text), R8 (clock), Q-F5 (map reset); P15g N6 (placement), N4. Everything else of P15f/g/h stands.
 - **References:** ReGameDLL_CS `1f16a7f2`: `multiplay_gamerules.cpp:611-690` (`CleanUpMap`: `UTIL_RestartOther` over breakables, doors, water, trains, buttons, armoury...; `UTIL_RemoveOther` grenades; `RemoveGuns`; the reset-decals event), `util.cpp:1493-1545` (`UTIL_RestartOther`, `UTIL_RemoveOther`), `func_break.cpp:132` (`CBreakable::Restart`), `doors.cpp:251`, `plats.cpp:821`.
 

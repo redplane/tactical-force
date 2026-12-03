@@ -1,13 +1,15 @@
-P15k - bomb icon in a circle, clock icon in the round-timer frame, same background as HP / AMMO (2026-12-03)
+P15m - bomb icon in a circle, clock icon in the round-timer frame, same background as HP / AMMO (2026-12-03)
 
-Written by the developer from the coordinator's relay of the human's approved visual proposal (2026-12-03). A small HUD follow-up to P15j (F15.10).
+Renumbered P15k -> P15m on 2026-12-03 (the ID P15k was also used by another task). Fork code comments, branch names and the PRs (PrimeXT #124, tactical-force #142) keep the old ID P15k.
+
+Written by the developer from the coordinator's relay of the human's approved visual proposal (2026-12-03). A small HUD follow-up to P15l (F15.10).
 Proposal: Claude artifact https://claude.ai/artifact/HvB72UqMubSsHd1hffE47R ; the mock-ups and the script that drew them (sizes and colours are the reference) are
 in .tools/bombicon-proposal/ (proposed_planted_3x.png, proposed_round_3x.png, proposed_planted_band.png, current_* = before, mock.py). "Match these images."
-The name "P15k" is shared with the weapon task p15k-empty-weapon-manual-reload (a different, unrelated folder); this task is the HUD follow-up.
+The name "P15m" is shared with the weapon task p15k-empty-weapon-manual-reload (a different, unrelated folder); this task is the HUD follow-up.
 
 The requirements (H = the round-timer frame height, 46 px at 1600x900; everything scales with the HUD):
 
-1. Bomb icon 25% smaller. Its glyph height becomes 60% of H (P15j used kIconInkOfFrame 0.80). Its pulse timing, fades and green-to-red colour bands stay
+1. Bomb icon 25% smaller. Its glyph height becomes 60% of H (P15l used kIconInkOfFrame 0.80). Its pulse timing, fades and green-to-red colour bands stay
    exactly as they are.
 
 2. Bomb icon inside a circle.
@@ -28,7 +30,7 @@ The requirements (H = the round-timer frame height, 46 px at 1600x900; everythin
    - The icon is a small TGA or sprite drawn in code. If it is a new asset, commit it only if drawn by us; it is not third-party.
 
 4. Same background as HP and AMMO. The timer frame and the bomb circle use exactly the light, see-through grey gradient of the HP and AMMO boxes (lighter grey
-   on top, darker at the bottom, background showing through). Reuse the HP/AMMO drawing code and constants; do not copy values. In P15j's screenshots the timer
+   on top, darker at the bottom, background showing through). Reuse the HP/AMMO drawing code and constants; do not copy values. In P15l's screenshots the timer
    frame looked darker and more opaque than HP/AMMO: find out why (a different path, alpha or colour) and fix it so they match.
 
 Bomb defuse is multiplayer only; classic is unchanged.
