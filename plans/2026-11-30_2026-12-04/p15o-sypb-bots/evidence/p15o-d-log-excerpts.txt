@@ -1,0 +1,61 @@
+P15o phase D evidence: log excerpts (test build, TF_NO_MOUSE=1 runs, de_dust2_cz unless noted). Configs in cfg/p15o_d*.cfg. Screenshots are not committed (hl-wt-p15k\shots\p15o-d\).
+
+=== D1 classes and round loadout (maxplayers 10, tf_bot_quota 8, mp_roundtime 1, 9 rounds)
+TFBOT loadout lines: 72 = 8 bots x 9 rounds (why=round 64, why=spawn 8 at the first spawn); preferred=1 in 36 of 72 (the bots' p are 42..66)
+class balance: every team holds all four classes, 2 bots per class over 8 bots (tf_bot_list: Rebel Harbor rifleman p=42, November smg p=43, Charlie sniper p=55, Mike shotgunner p=51; Special Force Echo sniper p=62, Kilo rifleman p=63, India shotgunner p=59, Juliet smg p=45)
+TFBOT loadout slot=2 class=sniper p=62 roll=0.52 preferred=1 weapon=weapon_dragunov stripped=weapon_ar10 why=round
+TFBOT loadout slot=3 class=rifleman p=42 roll=0.94 preferred=0 weapon=weapon_m3 stripped=weapon_dragunov why=round
+TFBOT loadout slot=4 class=rifleman p=63 roll=0.51 preferred=1 weapon=weapon_auga2 stripped=none why=round
+TFBOT loadout slot=5 class=smg p=43 roll=0.90 preferred=0 weapon=weapon_ar10 stripped=weapon_ak47 why=round
+TFROUND restart removed bombs=0 boxes=7 armouries=0 bodies=4   (boxes are the weapons dropped by the dead bots; the stripped primaries are removed without a drop)
+TFROUND give-c4 lines: 9; TFMODE bomb planted / defused lines seen (planter=7, defuser=8, planter=5)
+No TFBOT pickup of a floor weapon (tf_bot_pickup_weapons 0); the only "task=pickup" lines are the C4 fetch (mission task)
+TFBOT ammo unlimited lines: 90 (once per weapon per life)
+No Host_Error, no Sys_Error.
+
+=== D2 classic spawn loadout (+tf_mode classic): every spawn gives a class primary
+TFBOT loadout slot=2 class=rifleman p=100 roll=0.69 preferred=1 weapon=weapon_famasg2 stripped=none why=spawn
+TFBOT loadout slot=4 class=smg p=100 ... weapon=weapon_mp7 ... why=spawn  (after each death in the corpse run: a new primary at every respawn)
+
+=== D3 low magazine and the low-ammo pickup (one bot, the god host 492 u away as the target; fixed roll through tf_bot_lowammo_roll)
+case 1 switch (primary clip 3, USP loaded):
+TFBOT ammo set slot=2 weapon=weapon_ak47 clip=3 reserve=90
+TFBOT ammo low slot=2 weapon=weapon_ak47 clip=3 action=switch
+case 2 roll 0.95 (the 20 % branch), USP empty:
+TFBOT lowammo pickup slot=2 ent=0 result=roll-lost roll=0.95
+TFBOT ammo low slot=2 weapon=weapon_auga2 clip=3 action=cover
+TFBOT task slot=2 task=cover goal=-1   ; TFRELOAD start clip=3 reserve=62 (screenshot: the bot reloads beside the wall)
+case 3 roll 0.1, USP empty, a dropped M3 (host: give weapon_m3 + drop) 199 u away:
+TFBOT lowammo pickup slot=2 ent=43 result=go weapon=weapon_famasg2 target=weapon_m3 dist=199
+TFBOT task slot=2 task=pickup goal=4
+TFDROP weapon_famasg2 dropped, now holding weapon_hkusp ; TFDROP weapon_famasg2 clip=2 reserve-kept=90
+TFBOT lowammo pickup slot=2 ent=43 result=dropped weapon=weapon_famasg2
+TFDROP box taken: weapon_m3 by Alpha
+TFBOT lowammo pickup slot=2 ent=43 result=done weapon=weapon_m3
+TFBOT info slot=2 class=rifleman p=100 weapon=weapon_m3 clip=4 reserve=8 ammoaction=0   (it fights on with the M3; the reserve of the M3 is later topped up to one magazine)
+case 4 roll 0.1, nothing lying around: TFBOT lowammo pickup slot=2 ent=0 result=none-in-reach candidates=0 -> action=cover
+case 5 roll 0.95, enemy at 369 u: TFBOT ammo low slot=2 weapon=weapon_m3 clip=1 action=last-stand
+case 6 unlimited reserve: tf_dev_bot_ammo 2 30 0 -> TFBOT info ... clip=29 reserve=30 (setting 1); with tf_bot_unlimited_ammo 0: reserve=0 stays 0.
+TFBOT ammo unlimited slot=2 weapon=weapon_famasg2 floor=30 / weapon=weapon_hkusp floor=12 (once per weapon).
+
+=== D4 last-seen fire
+D4a wall (dust2): TFBOT fire slot=2 target=1 seen-for=0.35 ... dist=227, the host steps behind a solid wall -> TFBOT lastseen stop slot=2 why=blocked rounds=0 (the clip is 23 before and 22 after: no shot through the wall)
+D4c easy bot: after the host leaves the sight there is no TFBOT lastseen line and the clip stays 22 (never fires at a lost enemy)
+D4b breakable (tf_breaktest): NOT demonstrated live. The test map's layout did not give a sighting (the bot saw no enemy: TFVISION sees=0 at the chosen spots); the pure rule (DecideLastSeenFire with tracePasses true: fire; budget; window) is covered by TestBotLastSeen and the breakable trace by ShotPasses, which was exercised only through the blocked case.
+
+=== A2 repeat (single-player refuses bots)
++maxplayers 1: TFGAMERULES rules=singleplay; TFBOT add refused why=singleplayer; tf_bot_add: bots are multiplayer only (single-player uses NPCs); TFBOT quota ignored why=singleplayer quota=3; players : 1 active (1 max); tf_bot_list: 0 bot(s)
++coop 1 +maxplayers 4: the same lines; players : 1 active (4 max); tf_bot_list: 0 bot(s)
+
+=== death on the floor (side views checked one by one)
+shotgunner standing, rifleman crouched, sniper standing, smg crouched: TFCORPSE settled supported=5/5 (rest=164 floors=164 164 164 164 164); the side screenshots corpse_0..7 show every body lying flat on the floor, none hanging or sunk; the dropped weapons lie on the floor beside them.
+
+=== real-build smoke (scripts\build-game.bat x64, listen server maxplayers 10, tf_bot_quota 4, 2+ rounds)
+TFBOT loadout slot=2 class=sniper ... weapon_dragunov / slot=3 sniper weapon_awp / slot=4 shotgunner weapon_xm1014 / slot=5 smg weapon_p90 (why=spawn); tf_bot_list: 4 bot(s); TFROUND start lines: 2; no Host_Error, no Sys_Error; the test commands are unknown in the real build (tf_minimap_debug etc. warnings only).
+(No second human client was started in this smoke run.)
+
+=== crash handling (human, 2026-12-03)
+tf_player_anim_selftest started before the level loaded: before the fix it crashed in R_StudioSetupPlayerModel; now: SKIP TestBackPenetration: needs a running map with the local player; tf_player_anim_selftest: 128 passed, 0 failed, 2 skipped. With the map up: 177 passed, 0 failed, 0 skipped.
+forced crash (the engine "crash" command, background run): the game ends without a dialog and start-unfocused.ps1 prints "CRASH: the game exited with code 3221225477" (0xC0000005) and exits 1.
+
+=== self-tests (test build, map up): tf_bot_selftest 377 passed; trigger 673; scope 132; weapons 909; accuracy 339; crosshair 211; nav 145; npc 372; mode 75; bomb 288; corpse 35; occlusion 54; hud 163; minimap 122; player_anim 177; studio_blend 19; all 0 failed.

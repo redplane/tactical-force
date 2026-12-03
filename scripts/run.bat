@@ -53,7 +53,7 @@ set MOUSEARG=
 if "%TF_NO_MOUSE%"=="1" set MOUSEARG= +m_ignore 1 -nowriteconfig
 if "%TF_NO_MOUSE%"=="1" (
 	rem opt-in evidence run: no mouse grab and no focus (start-unfocused.ps1: SW_SHOWNOACTIVATE, the foreground is handed back); runs until the game exits
-	powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\scripts\start-unfocused.ps1" -Dir "%ROOT%\dist\%ARCH%" -ArgLine "-rodir \"%HL_ROOT%\" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%ARGS%"
+	powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\scripts\start-unfocused.ps1" -Dir "%ROOT%\dist\%ARCH%" -ArgLine "-rodir \"%HL_ROOT%\" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH% -noch%MOUSEARG%%ARGS%"
 	exit /b %ERRORLEVEL%
 )
 start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%ARGS%
