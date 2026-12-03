@@ -2129,3 +2129,38 @@ with the dev tools, not by loosening the test.
 ### Change log (P14y)
 
 - 2026-12-02: F14.22 (task `p14y-xm1014-back-retune/`) added from the P14v report and the approved `goal.md` section "P14y addition".
+
+
+## P15 — Bomb defuse game mode (P15a to P15i, P15l, P15m)
+
+Source: the human's request of 2026-12-03, sent straight to the architect (no product-owner pass; as for P13a, each task's
+`description.txt` was written by the architect and restates only the human's words), and the human's answers of 2026-12-03 relayed by the
+coordinator (all proposals approved except: Q-D1 p_c4 with its ground row; Q-F1 rounds in multiplayer only, a recorded exception to the
+SP/MP parity rule, a single-player `de_` map runs the classic rules; Q-F2 the human's TFM values chosen by the main session, human may
+override; Q-F4 no defuse kit; Q-F6 no voices, a mission-result image instead) plus a new requirement (the bomb on the radar per team).
+
+Order: P15a (independent) ; P15b -> P15c -> P15d -> P15e -> { P15f -> { P15g, P15h } ; P15i }.
+
+| Feature | Task folder | What | Depends on | Status |
+|---|---|---|---|---|
+| F15.1 | `p15a-npc-no-player-spawn-points/` | No NPC is placed on `info_player_start` / `info_player_deathmatch` (the automatic test spawner, in both builds, goes); Black Ops only through the test-build command `tf_dev_npc_spawn` (alias `tf_npc_spawn`); `TestSpawnRule` deleted. | — | merged |
+| F15.2 | `p15b-game-mode-selection/` | Server cvar `tf_mode` (undefined by default), rules picked from the map prefix (`de_` = bomb defuse); a single-player `de_` map uses the classic rules with a log line; mode strategy; `TFMode` message; outside bomb defuse every bomb-site entity (`func_bomb_target`, `info_bomb_target`, map `weapon_c4`) is removed at map start and the radar draws no bomb site. | — | merged |
+| F15.3 | `p15c-teams-scoreboard-player-models/` | Teams Special Force (CS CT, `sas.mdl`, `info_player_start`) and Rebel (CS T, `terror.mdl`, `info_player_deathmatch`); Tab team scoreboard; auto-assign + `jointeam`; friendly fire off; back weapon on `sas.mdl`. | P15b | merged |
+| F15.4 | `p15d-c4-weapon/` | `weapon_c4` (HUD slot 5, id 32 after widening `m_iId` to 6 bits), assets, ground row (also used by the planted bomb), FGD note, carrier backpack, drop / pick-up, unnamed map C4 = pick-up. | P15c | merged |
+| F15.5 | `p15e-bomb-plant-defuse/` | Bomb sites, planting (3 s), the planted bomb (timer 45 s, beeps, blink), defusing (10 s, no kit), the explosion (500 / 1750 u); the rule "who may know where the bomb is" for entity culling, sounds and blink. | P15d | merged |
+| F15.6 | `p15f-bomb-defuse-rounds/` | Multiplayer rounds: freeze 0 s, round 2.5 min, 9 rounds, CS win conditions, team wins, restart, C4 to a random Rebel, no money. | P15e | merged |
+| F15.7 | `p15g-bomb-planted-notification/` | `gfx/icons/bomb_notification.tga` at the top centre while a bomb is planted, per the `TFM_BombNotification` plugin. | P15e, P15f | merged |
+| F15.8 | `p15h-mission-result-message/` | `gfx/icons/missions/mission_success` / `mission_failed` for the winning / losing team at round end, 5 s, per `TFM_MissionMessage.sma`; no voices. | P15f | merged |
+| F15.9 | `p15i-bomb-radar-visibility/` | The bomb on the radar (P9 / P14u `tf_radar` + `hud_minimap`): Rebels always; Special Force only while one of them sees it; carried / dropped / planted. | P15e | merged |
+| F15.12 | `p15l-round-hud-and-map-reset/` | Round-end text removed (mission image only, draw keeps "Round draw"); round time in an HP/AMMO-style frame as `mm:ss`; the bomb icon beside it and the frame showing the bomb time while planted; CS-style map reset at round restart (multiplayer bomb defuse). | P15f, P15g, P15h | merged |
+| F15.13 | `p15m-bomb-circle-clock-icon/` | Bomb icon 25 % smaller, centred in a circle; clock icon in the round-time frame; frame and circle in the HP/AMMO gradient. | P15l | merged |
+
+### Change log (P15)
+
+- 2026-12-03: F15.1 to F15.7 (tasks `p15a-...` to `p15g-...`) added by the architect from the human's bomb defuse request.
+- 2026-12-03: the human's answers applied to P15a-P15g; F15.8 (`p15h-mission-result-message/`, from the Q-F6 answer) and F15.9
+  (`p15i-bomb-radar-visibility/`, new requirement) added.
+- 2026-12-03: F15.2 (P15b) gains the human's requirement "no bomb sites outside bomb defuse" (entities removed at map start, radar badges
+  hidden on the client).
+- 2026-12-03: F15.1 to F15.9 implemented and merged (fork tags tf-base-113 to tf-base-121).
+- 2026-12-03: F15.12 (P15l, merged as P15j, tf-base-122) and F15.13 (P15m, merged as P15k, tf-base-123) added from the human's review of the final screenshots; renumbered because P15j / P15k also name the weapon fixes (F15.10, F15.11).
