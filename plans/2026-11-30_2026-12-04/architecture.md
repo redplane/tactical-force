@@ -682,3 +682,41 @@ beside it (already imported by P12z, same hash). C4: `this_cannot_be_god_until_y
 `MISSION_FAILED.tga` (512 x 256, 32-bit; there is no ROUND_DRAW image). Plugin: `...\cstrike\addons\amxmodx\scripting\examples\TFM_BombNotification.sma`.
 
 Follow-ups P15l (`p15l-round-hud-and-map-reset/`) and P15m (`p15m-bomb-circle-clock-icon/`) carry their own `architecture-design.md`.
+
+---
+
+## P15j / P15k — weapon behaviour fixes (architect, 2026-12-03; awaiting design approval)
+
+Stack unchanged (PrimeXT fork on stock FWGS, x64). No database, no HTTP API, no environment variable, no cvar, no network-format or save-format
+change, no engine change. Both tasks are fork changes (`tf/p15j-ak47-mac10-chamber-and-semi`, `tf/p15k-empty-weapon-manual-reload`, each from the
+latest `tf-base-N`) plus an hl gitlink bump. Independent of P15a-P15i; P15j lands first because both touch `client/tf_trigger_selftest.cpp` and
+`TACTICAL_FORCE.md`.
+
+| Task | Folder | Status |
+|---|---|---|
+| P15j MAC-10 chamber; AK-47 and MAC-10 Semi + Full-Auto | `p15j-ak47-mac10-chamber-and-semi/` | BLOCKED: Q-J1 (existing self-tests that assert "no chamber" / "Full-Auto only"); Q-J2 to Q-J4 defaulted |
+| P15k empty weapon: no automatic switch, no automatic reload (players) | `p15k-empty-weapon-manual-reload/` | BLOCKED: Q-K1 (two reload-gate simulation blocks move to the bot policy); Q-K2 to Q-K4 defaulted |
+
+**Findings.**
+- **Chamber and modes are data:** `<W>_CHAMBER` and `<W>_TRIGGER_MODES` in the weapon header feed `CBaseWeaponContext` and the registry; the
+  reload arithmetic (`tf_reload::RoundsToLoad`), the Semi latch, `switch_fire_mode`, the HUD indicator, network and save are shared. The MAC-10 had
+  `MAC10_CHAMBER false` (P14w Q7, open bolt) and both guns `tf_trigger::kFullAutoOnly`; P15j flips them to the MP7 / P90 values. Their CS cones
+  are equal in both tiers, so Semi and Full-Auto share one cone (Q-J3); the shot call moves to `ModeForTrigger` (the AUG / FAMAS form).
+- **Sustained-fire rule:** unchanged values; a Semi round is one shot and one drop (AK-47 2 %, MAC-10 1 %), recovery only standing still and 0.3 s
+  after the last shot, so fast Semi clicks lose accuracy like Full-Auto.
+- **The empty-weapon switch and the automatic reload are one branch** of `CBaseWeaponContext::ItemPostFrame`. The switch asks
+  `g_pGameRules->GetNextBestWeapon`, which since P14z is one `CGameRules` member: before P14z single-player never switched (stub), which is why
+  the switch now shows up in single-player too. P15k decides in shared weapon code, before the rules class is asked, so SP and MP cannot differ.
+- **NPCs never run a weapon context** (`CNpcHuman` has its own magazine and reload; `CBaseNpcPlayer` is not a `CBasePlayer`), so a player-only rule
+  there cannot reach them.
+
+**Module map (fork, P15k).**
+
+| Module | Files | Role |
+|---|---|---|
+| Empty-weapon policy (pure) | `game_shared/weapons/tf_empty_weapon.h` | `Owner`, `Policy` table (player: no switch, no reload; bot: both), `Decide` |
+| Owner hook | `IWeaponLayer::GetOwnerEmptyWeaponPolicy`, `CBasePlayer::EmptyWeaponPolicy` (virtual) | server: the player's policy (`FL_FAKECLIENT` = bot; a bot class may override); client prediction: always the player policy |
+| Weapon base | `game_shared/weapon_context.cpp`, `weapons/tf_scoped_weapon.cpp` | the no-button branch and the scoped "reload pending" follow the policy |
+
+**Extensibility.** A new owner kind is one `Owner` value and one `Policy` row, or an override of `CBasePlayer::EmptyWeaponPolicy()`; no
+`if (isBot)` in the weapon code.

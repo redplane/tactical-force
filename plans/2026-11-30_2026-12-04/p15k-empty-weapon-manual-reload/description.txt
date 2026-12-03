@@ -1,0 +1,20 @@
+P15k — an empty weapon stays in hand and is reloaded by hand (players); NPCs and future bots keep reloading on their own (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a and P15a). The human's request reached the architect directly, with
+no product-owner pass. This file restates only the human's words as relayed by the coordinator; it adds no scope. The product-owner
+may rewrite it.
+
+Feature ID: F15.11 (features.md, "P15j / P15k — weapon behaviour fixes").
+Depends on: nothing new (P12i reload gate, P14i last-shot pose, P14p select-on-empty, P14z shared GetNextBestWeapon: all merged).
+
+Requirement (the human's requests 3 and 4, verbatim intent as relayed):
+  3. "Do not auto-switch weapons when the current one is empty. Example: holding the USP with no ammo, the player was switched to the
+     primary weapon automatically. That must not happen."
+  4. "Do not auto-reload when a weapon is empty. The player must reload by hand. This applies only to players. NPCs and future bots
+     keep reloading on their own, so keep the rule player-only and leave a hook that future bots can use."
+
+Constraints relayed with it: CLAUDE.md, especially SP/MP parity (cover requests 3 and 4 in both CHalfLifeRules and
+CHalfLifeMultiplay, including the case where another weapon is carried), test build vs real game, game-code changes through
+redplane/PrimeXT tf/<slug> branches; never edit the engine. The design lists its self-tests and the evidence runs in SP and MP.
+
+Status: see architecture-design.md.
