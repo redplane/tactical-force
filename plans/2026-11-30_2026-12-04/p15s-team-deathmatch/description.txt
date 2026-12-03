@@ -1,0 +1,33 @@
+P15s - Team Deathmatch game mode (2026-12-04)
+
+NOTE: written by the main session (coordinator) from the human's request and answers; no product-owner pass. Adds no scope.
+
+Requirement (the human's words, verbatim, 2026-12-04):
+  "Create team death match game mode, round time will be 10 minutes at minimum and 30 mins at max (depends on server settings), the team
+  kill will be from 50 to 150 (depends on settings). By default, it should be 10 mins with 100 kills. A team reaches the max kill will win
+  the game, or when the round time ends, the team with the higher score will win, if scores are equal, the winning team will be the team
+  whose member get the first kill. Each player will respawn in 7 seconds after death"
+
+Answers (the human, 2026-12-04):
+  Q1 selection: only by the server cvar tf_mode tdm (console, server.cfg, +tf_mode tdm). The map-prefix table is unchanged (de_ = bomb
+     defuse, everything else classic free-for-all).
+  Q2 match end: show Mission success / failed (P15h images) for about 5 s, then reset the scores and the map (P15l map reset) and start a
+     new match on the same map; everyone respawns.
+  Q3 respawn (human's words): "Usp for player while bot will get random number as they are at the moment. Each player has 3 seconds of
+     protection with glowing color on the body. Blue for Special Force and Red for Rebel"
+     Coordinator reading: a human respawns with the default USP loadout; a bot respawns with a random weapon as bots do today (P15o phase D
+     class / random primary). Every respawned player (humans and bots) cannot be hurt for 3 s and glows in the team colour while protected
+     (Special Force blue, Rebel red); the glow ends with the protection. Weapons are dropped on death and can be picked up.
+  Q4 scoring: only enemy kills add 1 to the team score; suicides and team kills never subtract. Friendly fire stays off (mp_friendlyfire 0).
+
+Coordinator defaults (the human may override):
+  - Settings: time limit in minutes, clamped 10..30, default 10; kill limit clamped 50..150, default 100 (architect names the cvars, CS-style
+    mp_* or tf_*); a change applies at the next match start.
+  - Teams, team spawns, player models, scoreboard, auto-assign and jointeam are the P15c ones (Special Force / Rebel).
+  - Respawn is automatic 7 s after death (no click needed), at the player's team spawn.
+  - Tie-break: equal scores at the time limit -> the team whose member made the first enemy kill of the match wins; 0-0 -> a draw (no image,
+    "Round draw" as bomb defuse), then the restart.
+  - HUD: the P15l framed clock shows the match time left (mm:ss) plus both team scores and the kill limit near it (look tuned by screenshot).
+  - Multiplayer only, like bomb defuse (P15f Q-F1): tf_mode tdm in single-player runs the classic rules with a TFMODE log line.
+  - Bots (P15o) play TDM as a team mode: they never target teammates and just hunt enemies (no bomb mission).
+  - Bomb sites are removed as in every non-bomb-defuse mode (P15b 3.5).
