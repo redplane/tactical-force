@@ -1,0 +1,116 @@
+# P15o phase D: bot classes, random primary, low magazine, last-seen fire, unlimited reserve. Implementation plan
+
+- **Task:** P15o phase D (design `architecture-design.md` section 0 Q-B12 to Q-B20, 6.9.1, 6.9.2, 6.9.3, 6.10, 8, 10, 11, 12, 13 row D).
+- **Status:** approved by the human 2026-12-03 (D-D1 to D-D5 defaults) with two changes (section 6) and the crash fix (section 7). Implemented; see Results at the end.
+- **Author:** developer agent, 2026-12-03. Code read at fork `tf-base-131` (phase C merged, `48b29c72`), hl `main` `052d411`.
+- **Branches:** fork `tf/p15o-d-bot-weapons` from `tf-base-131` -> PR into `master` -> tag `tf-base-132`; hl `features/p15o-d-bot-weapons` from `main` (bumps `game/primext`, adds the evidence). Fork commits that port SyPB code carry `Ported-from: CCNHsK-Dev/SyPB@4c364fb <file>` (`CheckReload`, `FindCoverWaypoint` are already ported; D adds the ammo rule on top).
+- **Work place:** reuse `D:\big-projects\hl-wt-p15k` (own dist and imported assets). Its branch `features/p15o-c-bot-mission` is merged (the fork submodule there is at the merge of PR #132, `tf-base-131`); I will `git fetch`, create `features/p15o-d-bot-weapons` from `origin/main` there, update the submodule and branch the fork from `tf-base-131`. The user's `D:\big-projects\hl\dist\x64` is never used; no game I did not start is killed. Every run: `TF_NO_MOUSE=1`, `scripts\run.bat`, test build `TF_EXPECT_KIND=test`, 1600x900.
+- **Bots are multiplayer only**; nothing in D runs under `CHalfLifeRules`. Test-only code stays under `TF_DEV_TESTS`. Engine submodule untouched. No new weapon, so no FGD, back-weapon or ground data change.
+
+## 1. Scope
+
+1. **Loadout (6.10, Q-B15 to Q-B18):** four classes (Shotgunner, Rifleman, Sniper, Sub-machine gunner), a preference `p` in [40, 70] % per bot, a random primary each round (bomb defuse) or each spawn (classic), the old primary stripped at the round start, balanced class assignment per team, `tf_bot_add` class argument.
+2. **Pickups (Q-B18):** `tf_bot_pickup_weapons` default 0 (the steering to items stays in code for tests; no class bonus; `ShouldPickUp` gets the setting as a parameter). Walking over a weapon still gives it through the normal player touch rule (nothing to change: no code makes a bot refuse a touch; this is shown in evidence D1).
+3. **Low magazine (6.9.1, Q-B19):** `MagazineLow`, the action table, switch / cover / reload / last-stand.
+4. **Last-seen fire (6.9.2, Q-B13, Q-B14):** `DecideLastSeenFire`, the breakable-only trace, the window per difficulty (a new `lastSeenWindow` column).
+5. **Unlimited reserve (6.9.3, Q-B20):** `ReserveTopUp` called by the controller after each `pfnRunPlayerMove`; `tf_bot_unlimited_ammo` default 1.
+
+## 2. Changes (fork `game/primext`)
+
+### 2.1 Pure modules (`game_shared/bot/`, compiled into both DLLs)
+
+| File | Change |
+|---|---|
+| `tf_bot_types.h` | `enum class BotClass : unsigned char { Shotgunner, Rifleman, Sniper, SubMachineGunner, Count }`; `AmmoAction`, `LastSeenStop` enums (design 12). |
+| `tf_bot_loadout.{h,cpp}` (new) | `PrimaryPool` (ids, count), `CategoryOf`, `DrawPreference`, `RollPrimary`, `AssignBalanced`, `ParseClassWeights`, `ClassForPrimary`, `ParseBotClass`, `ClassName`. The category table is by registry weapon id: Shotgunner {M3, XM1014}, Rifleman {AK-47, FAMAS G2, AUG A2}, Sniper {AWP, Dragunov, AR-10}, SMG {MP7, P90, MAC-10}. The pool (server side) = every registry row whose `weaponClass` is Shotgun, Rifle, MarksmanRifle, SniperRifle or SubmachineGun (the registry has no HUD-slot field; the weapon class is the same set today: 11 weapons). |
+| `tf_bot_combat.{h,cpp}` | `MagazineLow`, `DecideAmmo`, `LastSeenInput` + `DecideLastSeenFire`, `ReserveTopUp`; `ShouldPickUp` gets the leading `bool pickupsEnabled` parameter (design 12) and the row bonus for class is not added. `RateWeapon` unchanged. |
+| `tf_bot_profile.{h,cpp}` | `DifficultyRow` gets `lastSeenWindow` (0 / 1.0 / 1.5 / 2.0 s); `lastSeenRounds` helper by trigger mode (automatic 5, Semi / Burst 3, sniper and shotgun 1). |
+
+`ReserveTopUp` and the ammo / last-seen functions live in `tf_bot_combat` (design 12 lists them under the loadout header for convenience; I put ammo logic with combat and class logic with loadout, same signatures, namespace `tf_bot`).
+
+### 2.2 Server (`server/bot/` and hooks)
+
+| File | Change |
+|---|---|
+| `tf_bot.{h,cpp}` | controller fields: `BotClass m_class`, `float m_pref` (p), `int m_loadoutRolls`, the last-seen state (`m_lastSeenEnt`, `m_lostAt`, `m_lsRounds`, `m_lsActive`), the ammo state (`m_ammoAction`, `m_prevWeapon`, `m_reloadUntil`); `TopUpReserve()` (walks `m_rgpPlayerItems`, skips items with `PrimaryAmmoIndex() < 0` and `TF_IsBomb()`, sets `m_rgAmmo[idx]` through `ReserveTopUp`); `Class()`, `Preference()` accessors; `TFBOT ammo unlimited` once per weapon per life. |
+| `tf_bot_loadout_run.cpp` (new, CTfBot members) | `GiveRolledPrimary( pl, why )`: roll (`RollPrimary` with `RANDOM_FLOAT`), strip the current primary (`RemovePlayerItem` + `Kill`, no weaponbox, the same pattern as `StripC4`), `GiveNamedItem( classname )`, the default reserve through the loadout's ammo rule (same lines as `TF_GiveDefaultLoadout`: top up to `DefaultCarry`), `SelectItem`; log `TFBOT loadout slot= class= p= roll= preferred= weapon= stripped= why=`. |
+| `tf_bot_brain.cpp` | ammo step (6.9.1) in the weapon step: `DecideAmmo` every brain tick, switch via `CBasePlayer::SelectItem` (same path as the client command), cover via the existing `SeekCover` task with a reload flag (`IN_RELOAD` once out of the line), last-stand, switch back after 2 s with no enemy; last-seen step (6.9.2) in `FightStep`: keeps `Seen` -> lost time per target, calls `DecideLastSeenFire` and, when it says fire, uses the current `Server` chest position as the aim point; the line trace gun -> aim point accepts only breakables (health > 0) and glass; logs `TFBOT lastseen fire` / `stop why=`; `PickupStep` / item search only when `tf_bot_pickup_weapons` is 1. |
+| `tf_bot_perception.cpp` | `tf_bot_pickup_weapons` default 0; item finding runs only when it is 1; exposes `TraceThroughBreakables( from, to )` (a free function there, the only code that traces other entities). |
+| `tf_bot_manager.{h,cpp}` | cvars `tf_bot_class_chance_min` 40, `_max` 70, `tf_bot_class_weights` "1 1 1 1", `tf_bot_random_primary` 1, `tf_bot_unlimited_ammo` 1; `Add` gets an optional class (`tf_bot_add [team] [difficulty] [class] [name]`; class tokens `shotgunner rifleman sniper smg submachinegunner`, parsed so that a token that is none of team / difficulty / class is the name, as today); class chosen with `AssignBalanced` over the living controllers of the team (classic: all bots); `p` drawn once per bot (`DrawPreference`); `OnRoundStart()` and `OnBotSpawn( bot )`; `Frame` calls `TopUpReserve` after `pfnRunPlayerMove`; `tf_bot_list` gains class and `p` columns; `tf_bot_kick`, `tf_bot_kill` unchanged. |
+| `server/gamerules/tf_mode.{h,cpp}` | `CBombDefuseMode::StartRound`: after the respawn loop and the C4 give, before the freeze (`m_inRound` flags set, `g_roundFrozen` handled as today): `tf_bot_manager::OnRoundStart()`. `ITfGameMode` gets no new member (a plain call, the bomb-defuse mode is the only round mode). |
+| `server/gamerules/multiplay_gamerules.cpp` | classic spawn: after `TF_GiveDefaultLoadout( pPlayer )` (line 421) `tf_bot_manager::OnBotSpawn( pPlayer )` (no-op for humans and for the bomb-defuse mode, which uses the round hook; a bot that spawns mid-round in bomb defuse is covered by the same `OnBotSpawn`, called there too when the round is `Live`). |
+| `server/CMakeLists.txt`, `client/CMakeLists.txt` | the new files (`game_shared/bot/tf_bot_loadout.cpp` in both, `server/bot/tf_bot_loadout_run.cpp`). |
+| `client/tf_bot_selftest.cpp` | the new tests (3). |
+| `TACTICAL_FORCE.md` | Bots section: classes, preference, pickups, low magazine, last-seen fire, unlimited reserve, the cvars and the log lines. |
+
+### 2.3 hl repo
+
+`game/primext` gitlink -> `tf-base-132`; this plan (Results appended after the runs); `evidence/p15o-d-log-excerpts.txt` and `evidence/cfg/` for D; the sprint `architecture.md` row. No FGD, no `content/` data file.
+
+## 3. Test cases
+
+Self-tests (client DLL, test build, `tf_bot_selftest`; every branch of the new pure code):
+
+| Test | Cases |
+|---|---|
+| `TestBotLoadout` | the four categories are exactly the table; every registry primary (class Shotgun / Rifle / MarksmanRifle / SniperRifle / SubmachineGun) is in exactly one category (fails on a new primary with no class); `CategoryOf` skips ids missing from the pool; empty category -> any primary; `DrawPreference` clamp 0..100, swap min > max, endpoints at roll 0 / 1; `RollPrimary` over 10 000 seeded rolls at p = 40 / 55 / 70: preferred share within +-2 points, a preferred roll never leaves the category, a non-preferred roll never enters it, empty rest -> the category, empty pool -> -1; `AssignBalanced` (fewest first, weight ties, 0 weight skipped, all weights 0 -> roll over counts, count ties by roll), `ParseClassWeights` ("1 1 1 1", "2 1 0 1", fewer than 4, negative, junk, NaN -> default and false), `ParseBotClass` (the five spellings, case-insensitive, junk and empty -> false), `ClassForPrimary` (found / not found). |
+| `TestBotAmmo` | `MagazineLow` (20 % rule, the `max( 1, ... )` floor, maxClip 0 and negative -> false; AK-47 6 of 30 low / 7 not, AWP 1 of 10, M3 1 of 8, FAMAS); `DecideAmmo` every row (switch, cover, reload, last-stand, none), secondary empty, enemy far, no enemy, both low with an enemy within 400 u; `ReserveTopUp` (below the floor -> `min( maxClip, maxCarry )`, above -> unchanged, 0 -> floor, disabled -> unchanged, maxCarry < maxClip -> maxCarry, maxClip <= 0 -> unchanged); a registry table check: C4 has no ammo type (skipped), every primary and pistol has one. |
+| `TestBotLastSeen` | own sighting required (a `Server`-only enemy never); window per difficulty (easy never; normal 1.0, hard 1.5, expert 2.0 s, each at the edge and just past it); distance 2000 u edge; trace blocked -> `Blocked`; breakable-only -> fire; friend in line; low magazine -> `Ammo`; phase not allowing fire; round budget per trigger mode (automatic 5, Semi / Burst 3, sniper / shotgun 1) -> `Budget`; seen again -> `Seen`; every stop reason. |
+| `TestBotCombat` (existing, P15o's own, Q-B18 change) | the `ShouldPickUp` calls now pass `pickupsEnabled = true` explicitly; new rows: disabled -> false for every class pair; no class bonus. This is the one existing-test change the design names (10.1); it is P15o's own test, changed by the human's Q-B18 decision. |
+| `TestBotQuota` / `Profile` | the `DifficultyRow` equality rows get the `lastSeenWindow` column (same P15o own test). |
+
+Every other self-test (trigger, scope, weapons, accuracy, crosshair, hud, minimap, nav, npc, occlusion, player_anim, studio_blend, mode, bomb, corpse) must stay green; none is touched. If one must change I stop and ask.
+
+Logged runs (test build, `TF_NO_MOUSE=1`, cfg files under `evidence/cfg/`, driven by `tf_dev_round_when` and console commands):
+
+| Run | Evidence |
+|---|---|
+| **D1 Classes and round loadout** | `+maxplayers 10 +map de_dust2_cz`, `tf_bot_quota 8`, 9 rounds: one `TFBOT loadout` line per bot per round; no weaponbox of an old primary at the spawns after each restart (the `TFROUND restart removed ... boxes=` line and a floor scan command); every bot holds the new primary + USP (+ the C4 for one Rebel); per-bot preferred share summarised over the 9 rounds; each team holds all four classes (`tf_bot_list`); screenshots of a Shotgunner, a Rifleman, a Sniper and a Sub-machine gunner with their weapons (viewed myself against the log); no pickup of a floor weapon in 9 rounds, the C4 fetch still works when a carrier dies. **Walk-over pickup:** a bot placed on a dropped weapon takes it through the touch rule (`tf_dev_bot_place` on a `tf_dev_give` drop), shown in the log. Death on the floor: bots die standing and crouched in these rounds; I view side-camera screenshots (`tf_dev_corpse_cam`) of at least one bot per class and check each myself. |
+| **D2 Classic spawn loadout** | `+maxplayers 4 +tf_mode classic +map de_dust2_cz`, 3 bots: a class primary at each spawn (`why=spawn`); a bot walking past a dropped weapon does not steer to it; humans keep the default loadout. |
+| **D3 Low magazine and reserve** | a bot with an AK-47 at 5 of 30 in a fight with a loaded USP -> `action=switch`, pistol shots, switch back; no loaded secondary -> `action=cover`, the reload out of the enemy's line (screenshot); no enemy -> `action=reload`; both low and an enemy at 300 u -> `last-stand`. Unlimited reserve: 6 AK-47 magazines and 3 USP magazines in one fight, reserve never below one magazine after each reload, the `TFBOT ammo unlimited` lines (including a weapon picked up by walking over it), the human's reserve falling normally in the same run; `tf_bot_unlimited_ammo 0`: the reserve runs out and P15k's bot policy switches. |
+| **D4 Last-seen fire** | an enemy seen then stepping behind (a) a solid wall: no shot, `stop why=blocked`; (b) a `func_breakable` panel (`tf_breaktest` or a spawned one): shots through it inside the window (`lastseen fire`), then `stop why=window` or `budget`; an easy bot never fires; the sustained-fire drop per shot is visible in `tf_spread_log` for these shots. |
+| **A2 repeat** | single-player (`maxplayers 1`, `coop 1 +maxplayers 4`) still refuses bots, `TFBOT quota ignored`; no D code runs there. |
+| **Real-build smoke** | `scripts\build-game.bat x64`, listen server `de_dust2_cz`, `tf_bot_quota 4`, two rounds, a second human client joins; no `Host_Error`, no `TFBOT` error lines, the test commands unknown, bots get class primaries and keep ammo. |
+| **Builds** | real and test x64 builds clean; every self-test above passes. |
+
+New test-build only (`#ifdef TF_DEV_TESTS`): `tf_dev_bot_ammo <bot> <clip> [reserve]` (set the held weapon's clip / reserve), `tf_dev_bot_info` shows class, `p`, clip, reserve; `tf_dev_bot_class <bot> <class>` is not needed (`tf_bot_add` takes the class).
+
+## 4. Database, environment variables, API, secrets
+
+None (no database diagram change, no environment variables, no API, no secrets). New server cvars are in 2.2 (documented in `TACTICAL_FORCE.md`). No user message, delta, save-format or engine change.
+
+## 5. Points for the human (decisions needed)
+
+- **D-D1 Primary pool by weapon class.** The registry has no HUD-slot field, so the pool is the five rifle-type weapon classes (Shotgun, Rifle, MarksmanRifle, SniperRifle, SubmachineGun): 11 weapons today, all in the four categories. A future primary whose class is none of those would need a registry change; `TestBotLoadout` fails when a pool weapon has no class. Default: as written. (Alternative: add a `hudSlot` to `WeaponEntry`; larger change in shared code, not proposed.)
+- **D-D2 Round hook as a plain call.** Design 6.10 names an `ITfGameMode::OnRoundStart` hook. Only the bomb-defuse mode has rounds, so I call `tf_bot_manager::OnRoundStart()` directly from `CBombDefuseMode::StartRound` instead of adding a virtual member (nothing else would implement it). Default: direct call. Say "virtual" for the hook.
+- **D-D3 Reserve floor, not maximum (as 6.9.3).** The controller keeps at least one full magazine, not the carry maximum, so drops carry about one magazine. Default as designed.
+- **D-D4 Last-seen aim point uses `Server` chest position (Q-B12) even while the bot sees nothing.** As designed 6.9.2 item 2; the bot only fires through breakables or open air (Q-B14), so a solid wall always stops it. Default as designed.
+- **D-D5 Last-seen budget and window are proposals** (5 / 3 / 1 rounds; 1.0 / 1.5 / 2.0 s) to tune by play.
+- **D-D6 Existing tests touched:** only P15o's own `TestBotCombat` (the pickup rows) and the profile row equality (new column), both named by the design (10.1) and Q-B18. No other test changes.
+- **D-D7 `tf_bot_add` argument order:** `[team] [difficulty] [class] [name]`; recognition is by token, so a name that equals a class word needs quoting (not supported: it would be read as the class). Stated in `TACTICAL_FORCE.md`.
+- No blocker found in the design.
+
+## 6. Changes made after the approval (human, 2026-12-03)
+
+- **Low-ammo pickup (verbatim: "If he is low ammo and he is fighting and he has no weapon to switch, by 80% of chance that he will go to the nearest weapon to pick up (drop the weapon of the same slot first) to continue the fight.").** Pure: `LowAmmoPickupWon( roll )` (below 80 %), `kLowAmmoPickupRadius` 800 u, `kLowAmmoPathCost` 1200, `AmmoAction::Pickup`, `DecideAmmo` extended (order: switch, last stand, pickup, cover, reload). Server: `tf_bot_ammo.cpp` (`AmmoStep`, `LowAmmoPickup`, `PathCostTo`), `tf_bot_perception::FindWeaponsInReach` (weaponboxes with a loaded weapon of the slot and armouries, not the bot's own dropped box, not the C4), the `PickupItem` task with desire 88 (above `FightEnemy`), `PickupStep` drops the own weapon of the slot when the bot is within 64 u of the target (right before taking it, so a failed trip never leaves the bot without its weapon) and takes the new one by walking over it (the normal touch rule), then selects it. One roll per low-ammo occurrence; no weapon in reach (path cost over 1200) -> cover and reload. Log `TFBOT lowammo pickup slot= ent= result=roll-lost|none-in-reach|go|dropped|done|gone|timeout|drop-refused`. It applies although `tf_bot_pickup_weapons` is 0. Interpretation points: (1) the rule has priority over the last stand when a weapon is in reach and the roll won; (2) "fighting" = an enemy seen or lost less than 2 s ago; (3) "no weapon to switch" = no other carried weapon with a magazine that is not low. Tests: `TestBotAmmo` rows (roll edges, a 10 000-roll 80 % share, every action row, the conditions, the fall-back); test-build `tf_bot_lowammo_roll`, `tf_dev_bot_ammo <bot> <clip> [reserve|-] [weapon]`; run D3 cases 2 to 5.
+- **Bot names (D-D7; verbatim "Any name is OK, just like human").** `tf_bot_add [team] [difficulty] [class] [name]`, fixed positions; `-` or `auto` = the default of a position; the name is only ever read from position 4 (any text, a bot may be named "Sniper"), never parsed as a class; a wrong team, difficulty or class token prints the usage and changes nothing. Documented in `TACTICAL_FORCE.md`. Self-test row in `TestBotLoadout`: the class of a bot named "Sniper" comes from the balanced assignment, not from the name. (The old three-argument form `tf_bot_add <team> <difficulty> <name>` is no longer accepted; the P15o A/B/C run configs that used it are history.)
+
+## 7. The self-test crash fix (human, 2026-12-03)
+
+TestBackPenetration called `IEngineStudio.SetupPlayerModel( 0 )` from a console command; with no local player model yet the engine reads `RI.currententity->model` (null outside rendering) and crashes (a P13h bug, found when a self-test config ran before the level loaded). Fork commit "tf_player_anim_selftest: no SetupPlayerModel from a console command": the local player's model key comes from `IEngineStudio.PlayerInfo( local index - 1 )->model`, the model is loaded by name with `CL_LoadModel`, and with no local player, no model or an empty key the test prints `SKIP TestBackPenetration: needs a running map with the local player` and counts a skip. `TestVirtualBombAnchor` does not use the live player (it loads both models by path). `client/tf_back_weapon_draw.cpp`: the two `SetupPlayerModel( 0 )` calls (lines 193 and 248) are in the `tf_dev_backweapon_start` and `_fit` console commands (test build), not in the draw path, so they got the same guard (`LocalPlayerModelReady`). This changes an existing non-P15o test file; the human's crash report authorizes it. hl commit: `scripts\run.bat` (TF_NO_MOUSE path) passes `-noch`; `scripts\start-unfocused.ps1` sets `SetErrorMode( SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX )` before the child starts, and reports `CRASH` (exit 1) for a non-zero exit code (read with `GetExitCodeProcess`) or a `Sys_Crash` / `Sys_Error` / `Host_Error` line in `engine.log`; the README row for `TF_NO_MOUSE` documents the trade-off (no in-engine stack dialog in background runs; the engine's own `Sys_Error` / `Sys_Warn` boxes cannot be suppressed without editing the engine). The self-test evidence config (`evidence/cfg/p15o_d_selftests.cfg`) waits for the map before the first self-test.
+
+## Results
+
+**Fork:** `tf/p15o-d-bot-weapons` -> tag `tf-base-132`. Self-tests (test build, map up): `tf_bot_selftest` 377 passed (the 199 of phase B grew to 377 with phases C and D; D adds `TestBotLoadout`, `TestBotAmmo`, `TestBotLastSeen`, `TestBotPickupSetting`), every other self-test unchanged and green (trigger 673, scope 132, weapons 909, accuracy 339, crosshair 211, nav 145, npc 372, mode 75, bomb 288, corpse 35, occlusion 54, hud 163, minimap 122, player_anim 177, studio_blend 19). Real and test x64 builds clean.
+
+**Deviations from the plan, found while running:**
+- No existing test changed in P15o: `ShouldPickUp` keeps its five-argument form (the setting gates the call site and defaults to 0), and `lastSeenWindow` is the function `LastSeenWindow( difficulty )` instead of a new column of the difficulty row, so `TestBotCombat` and `TestBotProfile` are untouched. (Only `tf_player_anim_selftest.cpp`, authorised by the crash report, changed.)
+- `AMMO` rule: the design text says "AWP 1 of 10" but the formula `max( 1, floor( 20 % x maxClip ))` gives 2 of 10 for the AWP (maxClip 10); the formula is implemented and tested.
+- Last stand needs a weapon in reach to lose to the pickup rule (see section 6); without one it keeps firing.
+- The round hook is a plain pair of calls (`tf_bot_manager::RoundStartBegin()` before the respawns, `OnRoundStart()` after the C4 give), not a virtual `ITfGameMode` member (D-D2). `RoundStartBegin` stops the spawn hook from rolling a primary during the respawns.
+- The test-only stand-still (`tf_dev_bot_stand`) now still lets `PickupItem` and `SeekCover` walk (otherwise the ammo rules could not be shown).
+- `tf_bot_kick all` inside a config did not free the slots within 100 frames in my runs (a bot slot stayed taken), so the D3 and D4 runs use one bot against the host (god, `tf_dev_sethealth 99999`, notarget off) instead of two bots.
+
+**Not demonstrated (honest list):** D4 breakable case live (the `tf_breaktest` positions gave no sighting; only the blocked-wall and window rules ran live, the breakable-through rule is covered by `TestBotLastSeen` and by `ShotPasses`'s code only); "6 magazines in one fight" and the human's reserve falling in the same run (shown: the top-up to one magazine at once, the setting 0 leaving the reserve alone; the human's ammo is untouched by construction); the second human client in the real-build smoke.
+
+**Evidence:** `evidence/p15o-d-log-excerpts.txt`, `evidence/cfg/p15o_d*.cfg`; screenshots outside the repo (`shots/p15o-d/`): `de_dust2_cz_shot1017` (the bot reloading in cover), `shot1019` (the bot with the M3 after the pickup, its dropped weapon on the floor), `corpse_0..7` (death on the floor, side views, shotgunner / rifleman crouched / sniper / smg crouched, all checked one by one: every body lies on the floor).

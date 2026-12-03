@@ -9,11 +9,16 @@ public class TfFocus {
  [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)] public struct STARTUPINFO { public int cb; public string lpReserved, lpDesktop, lpTitle; public int dwX,dwY,dwXSize,dwYSize,dwXCountChars,dwYCountChars,dwFillAttribute,dwFlags; public short wShowWindow,cbReserved2; public IntPtr lpReserved2,hStdInput,hStdOutput,hStdError; }
  [StructLayout(LayoutKind.Sequential)] public struct PI { public IntPtr hProcess,hThread; public int dwProcessId,dwThreadId; }
  [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] public static extern bool CreateProcess(string app,string cmd,IntPtr pa,IntPtr ta,bool inh,uint flags,IntPtr env,string dir,ref STARTUPINFO si,out PI pi);
+ [DllImport("kernel32.dll")] public static extern uint SetErrorMode(uint mode);
+ [DllImport("kernel32.dll")] public static extern bool GetExitCodeProcess(IntPtr h, out uint code);
  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
  [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr h, out int pid);
 }
 "@
+# No Windows error dialog (GPF box, critical-error box) may steal the human's focus when the game crashes: the child inherits this error mode
+# (SEM_FAILCRITICALERRORS 1 + SEM_NOGPFAULTERRORBOX 2). The engine's own Sys_Error / Sys_Warn boxes are not covered: avoid them with guards.
+[void][TfFocus]::SetErrorMode(3)
 $exe = Join-Path $Dir "xash3d.exe"
 $si = New-Object TfFocus+STARTUPINFO
 $si.cb = [Runtime.InteropServices.Marshal]::SizeOf($si)
@@ -32,3 +37,11 @@ while (-not $p.HasExited) {
   [void][TfFocus]::GetWindowThreadProcessId($fg, [ref]$fpid)
   if ($fpid -eq $pi.dwProcessId -and $prev -ne [IntPtr]::Zero) { [void][TfFocus]::SetForegroundWindow($prev) }
 }
+# a non-zero exit code, or a crash line in the engine log, is a crash: say so and fail (the run is not evidence)
+[uint32]$code = 0
+$null = [TfFocus]::GetExitCodeProcess($pi.hProcess, [ref]$code)
+$crash = $false
+$log = Join-Path $Dir "engine.log"
+if (Test-Path $log) { $crash = [bool](Select-String -Path $log -Pattern "Sys_Crash|Sys_Error|Host_Error" -Quiet) }
+if ($code -ne 0 -or $crash) { "start-unfocused: CRASH: the game exited with code $code" + $(if ($crash) { " and the engine log has a Sys_Crash / Sys_Error / Host_Error line (background runs have no in-engine stack trace dialog: read engine.log, or rerun without TF_NO_MOUSE)" } else { "" }); exit 1 }
+exit 0
