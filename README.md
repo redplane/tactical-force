@@ -347,6 +347,7 @@ Since P15a no NPC spawns by itself and none is ever placed on a player spawn poi
 | `TF_NAV_WAYPOINT_DIR` | The folder holding downloaded SyPB `.pwf` waypoint files (`de_dust2_cz.pwf`), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads` | `D:\downloads\SyPB_Waypoint\Waypoints` |
 | `TF_BLACKOPS_MODEL_DIR` | The folder holding `massn.mdl` (the CBG Male Assassins HQ model, P14c), read by `import-dev-assets.bat` into `models\npc\blackops\blackops.mdl` | optional | `%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models` | `D:\dl\massn` |
 | `TF_WINDOW_SIZE` | The window size `WxH` of the game started by `scripts\run.bat` (windowed; passed as the engine flags `-width` and `-height`) | optional | `1600x900` | `1280x720` |
+| `TF_NO_MOUSE` | Set to `1` to start the game from `scripts\run.bat` with the stock engine cvar `m_ignore 1` and `-nowriteconfig`: the game neither grabs nor hides the mouse (for evidence and smoke runs; unset = unchanged) | optional | unset | `1` |
 | `TF_BUILD_KIND` | Which game `build-game.bat` builds when no kind argument is given: `game` (real) or `test` (P14e) | optional | `game` | `test` |
 | `TF_EXPECT_KIND` | `run.bat` refuses to start (exit 1) when the installed build kind (`bin\BUILD_KIND.txt`) differs; used by evidence runs | optional | not set | `test` |
 | `VCPKG_ROOT` | vcpkg used by `build-game.bat` / `build-tools.bat` | optional | the one set by the VS environment, else `game\primext\external\vcpkg` (bootstrapped) | `C:\vcpkg` |

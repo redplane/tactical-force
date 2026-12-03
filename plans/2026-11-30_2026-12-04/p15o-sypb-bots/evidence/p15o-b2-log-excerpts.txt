@@ -1,0 +1,64 @@
+== corpse rule: hull + line tests (tf-base-129)
+618:===CASE A1 awning edge standing rule OFF 
+637:===CASE A2 awning edge standing rule ON 
+647:TFCORPSE slide ent=2 supported=4/5 dir=(0.77 0.64)
+648:TFCORPSE relocate ent=2 from=(-1464 1848 203) to=(-1452 1858 36)
+649:TFCORPSE settled ent=2 supported=5/5 tries=8 rest=36 floors=36 36 36 36 36 yaw=40
+660:===CASE A3 awning edge crouched rule OFF 
+681:===CASE A4 awning edge crouched rule ON 
+691:TFCORPSE slide ent=2 supported=4/5 dir=(0.77 0.64)
+692:TFCORPSE relocate ent=2 from=(-1464 1848 203) to=(-1452 1858 18)
+693:TFCORPSE settled ent=2 supported=5/5 tries=8 rest=36 floors=36 36 36 36 36 yaw=130
+706:===CASE A5 crate edge (-1464 2592) standing rule ON 
+715:TFCORPSE slide ent=2 supported=3/5 dir=(-0.60 -0.80)
+716:TFCORPSE settled ent=2 supported=5/5 tries=2 rest=36 floors=36 36 36 36 36 yaw=90
+727:===CASE C4 crate top (small crate) 
+735:TFCORPSE slide ent=2 supported=2/5 dir=(-1.00 0.00)
+736:TFCORPSE settled ent=2 supported=5/5 tries=3 rest=36 floors=36 36 36 36 36 yaw=0
+745:===CASE C4b old-0066 spot (stairs) 
+753:TFCORPSE settled ent=2 supported=5/5 tries=0 rest=132 floors=132 132 132 132 132 yaw=-30
+762:===CASE C5 crate stack top 
+770:TFCORPSE slide ent=2 supported=3/5 dir=(0.09 -1.00)
+771:TFCORPSE settled ent=2 supported=5/5 tries=1 rest=43 floors=43 32 43 47 39 yaw=-48
+780:===CASE C6 stairs 
+788:TFCORPSE settled ent=2 supported=5/5 tries=0 rest=52 floors=36 52 52 52 52 yaw=90
+797:===CASE C7 mid-air 
+805:TFCORPSE settled ent=2 supported=5/5 tries=0 rest=164 floors=164 164 164 164 164 yaw=90
+814:===CASE C8 flat standing 
+824:TFCORPSE settled ent=2 supported=5/5 tries=0 rest=164 floors=164 164 164 164 164 yaw=90
+833:===CASE C9 flat crouched 
+844:TFCORPSE settled ent=2 supported=5/5 tries=0 rest=164 floors=164 164 164 164 164 yaw=90
+855:===CASE H1 human crate edge standing 
+863:TFCORPSE slide ent=1 supported=3/5 dir=(-0.80 0.60)
+865:TFCORPSE settled ent=1 supported=5/5 tries=3 rest=36 floors=36 36 36 36 36 yaw=0
+881:===CASE H2 human crate edge crouched 
+893:TFCORPSE slide ent=1 supported=3/5 dir=(-0.80 0.60)
+894:TFCORPSE settled ent=1 supported=5/5 tries=3 rest=36 floors=36 36 36 36 36 yaw=0
+911:===CASE H3 human awning edge standing 
+921:TFCORPSE slide ent=1 supported=4/5 dir=(0.77 0.64)
+922:TFCORPSE relocate ent=1 from=(-1464 1848 203) to=(-1452 1858 36)
+923:TFCORPSE settled ent=1 supported=5/5 tries=8 rest=36 floors=36 36 36 36 36 yaw=40
+946:===CASE N2 npc crate edge 
+970:TFNPC corpse settled idx=160 gap=0.0 after=-3.1 lowfoot=3.5 lowbone=0.5 floorz=0.0 moved=0 seq=36 onground_before=1 restbefore=3.1 restmove=3.1 restafter=0.0
+== awning human / NPC crate edge
+627:TFCORPSE slide ent=1 supported=4/5 dir=(0.77 0.64)
+628:TFCORPSE relocate ent=1 from=(-1464 1848 203) to=(-1452 1858 36)
+629:TFCORPSE settled ent=1 supported=5/5 tries=8 rest=36 floors=36 36 36 36 36 yaw=40
+668:TFNPC corpse settled idx=43 gap=0.0 after=0.0 lowfoot=6.6 lowbone=3.7 floorz=0.0 moved=0 seq=36 onground_before=1 restbefore=0.2 restmove=0.0 restafter=0.2
+== selftests
+795:tf_bot_selftest: 199 passed, 0 failed
+831:tf_corpse_selftest: 35 passed, 0 failed
+1505:tf_trigger_selftest: 673 passed, 0 failed
+1638:tf_scope_selftest: 132 passed, 0 failed
+2575:tf_weapons_selftest: 909 passed, 0 failed
+2915:tf_accuracy_selftest: 339 passed, 0 failed
+3127:tf_crosshair_selftest: 211 passed, 0 failed
+3317:tf_hud_selftest: 163 passed, 0 failed
+3464:tf_minimap_selftest: 122 passed, 0 failed
+3611:tf_nav_selftest: 145 passed, 0 failed
+3984:tf_npc_selftest: 372 passed, 0 failed
+4039:tf_occlusion_selftest: 54 passed, 0 failed
+4354:tf_player_anim_selftest: 177 passed, 0 failed, 0 skipped
+4374:tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+4450:tf_mode_selftest: 75 passed, 0 failed
+4744:tf_bomb_selftest: 288 passed, 0 failed
