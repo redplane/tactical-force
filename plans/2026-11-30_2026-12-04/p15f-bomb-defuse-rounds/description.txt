@@ -1,0 +1,26 @@
+P15f — bomb defuse rounds: freeze time, round timer, win conditions, round end, team scores and the round restart (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's request reached the architect directly, with no
+product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it. The architect split the human's item 1: this task is the round logic around the bomb of P15e.
+
+Feature ID: F15.6 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15e (the bomb), P15c (teams, scoreboard), P15b (mode strategy).
+
+Requirement (the human's request, item 1, as relayed; the round part):
+  "Bomb defuse game mode from Counter-Strike. Base it on the Counter-Strike source code ... (ReGameDLL_CS CHalfLifeMultiplay / CGrenade C4
+  logic, func_bomb_target, info_bomb_target, round logic, win conditions). Cover planting, the timer, defusing (with and without a kit, if in
+  scope), explosion and round end. Raise scope questions such as buy menu, money and round restart as open questions rather than deciding
+  them yourself."
+
+Constraints relayed with it: SP/MP parity (say how bomb defuse behaves in SP); test-only code behind TF_DEV_TESTS; evidence on the test
+build plus a real-build smoke run per PR.
+
+Answers (the human, 2026-12-03, relayed by the coordinator): Q-F1 bomb-defuse rounds run in multiplayer only (a human-decided
+exception to the SP/MP parity rule; a de_ map in single-player runs the classic rules with a log line); Q-F3 no money or buy menu,
+survivors keep weapons, the dead get the USP loadout; Q-F4 no defuse kit, defusing always takes the no-kit time; Q-F5 the restart rules
+as proposed; Q-F6 no voices, a mission-result image instead (task P15h).
+Q-F2 (no single proposal): the main session chose the human's TFM values (2.5 min round, 0 s freeze, 9 rounds max) under the CS mp_*
+names; the human may override.
+
+Status: see architecture-design.md (READY after P15e; one default flagged, Q-F1b).
