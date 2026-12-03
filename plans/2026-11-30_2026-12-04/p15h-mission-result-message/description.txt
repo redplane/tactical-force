@@ -1,0 +1,23 @@
+P15h — mission-result image at round end (mission_success / mission_failed), instead of win voices (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's answer reached the architect through the coordinator,
+with no product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no scope. The
+product-owner may rewrite it.
+
+Feature ID: F15.8 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15f (round end and the winner), P15c (teams).
+
+Requirement (the human's answer to P15f Q-F6, 2026-12-03, as relayed):
+  "No voices. Show a mission-result image instead.
+   - Images: MISSION_MESSAGE in C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\
+     TFM_TGA\MISSION_MESSAGE (inspect what's there). Copy them to gfx/icons/missions/ renamed mission_success and mission_failed,
+     imported only through scripts\import-dev-assets.bat and never committed.
+   - Logic: translate TFM_MissionMessage.sma from C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter
+     Strike RED\cstrike\addons\amxmodx\scripting\examples the same way you translated TFM_BombNotification. Presumably the winning team
+     sees success and the losing team sees failed; confirm from the plugin.
+   - Put this in P15f, or in P15g, or in a new P15h, whichever fits better."
+The architect chose a new task: it is a separate HUD element with its own asset and plugin, like P15g.
+
+Bomb-defuse rounds run in multiplayer only (answer to P15f Q-F1), so this image is multiplayer only.
+
+Status: see architecture-design.md (ready once P15f is merged; no open question).
