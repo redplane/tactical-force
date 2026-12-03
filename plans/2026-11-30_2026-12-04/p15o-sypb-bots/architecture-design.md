@@ -376,6 +376,11 @@ Database: none (no persistent data; no ER diagram). API: none. Environment varia
 
 ### 10.2 Logged runs (test build, `TF_EXPECT_KIND=test`, `scripts\run.bat x64 ...`, 1600x900)
 
+Every run below is launched with `TF_NO_MOUSE=1` (human, 2026-12-03, two standing rules: the game window never becomes the active window and
+never grabs or hides the mouse). `scripts\run.bat` then starts the game with `+m_ignore 1 -nowriteconfig` through `scripts\start-unfocused.ps1`
+(not activated; a watcher hands the foreground back). Runs are driven by console commands and `tf_dev_round_when` steps, so none needs mouse
+input or focus.
+
 | Run | Expected evidence |
 |---|---|
 | **A1 MP classic** — `run.bat x64 +maxplayers 4 +map fy_dust_c11` (MP classic, no `.pwf`) and `+maxplayers 4 +tf_mode classic +map de_dust2_cz` (MP classic with `.pwf`) | `tf_bot_add` x2 in each: `TFBOT add`, scoreboard screenshot with both bots, bots roam (de_dust2_cz) / hold (`TFBOT nav=none`, fy_dust_c11), fight the host and each other (from phase B), die and respawn. Non-trivial case: a bot with a picked-up primary and the USP drops the primary when killed and the other bot picks it up. No single-player-rules run (Q-B1). |
