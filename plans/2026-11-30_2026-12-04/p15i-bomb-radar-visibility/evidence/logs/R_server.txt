@@ -1,0 +1,21 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFRADARBOMB client=1 team=1 alive=1 bomb=none entry=none
+TFMODE client mode=1
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFRADARBOMB client=2 team=2 alive=1 bomb=none entry=none
+TFMARK t=50.91 player=2 RC_BEGIN at=(256 2464 -92) yaw=-105 pitch=0
+TFTEAM change player=2 from=sf to=rebel reason=command killed=1
+TFTEAM spawn player=2 team=rebel class=info_player_deathmatch origin=(-640 -896 192)
+TFMARK t=59.82 player=1 R_BEGIN at=(-832 -800 164) yaw=10 pitch=0
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent
+TFRADARBOMB client=2 team=1 alive=1 bomb=carried entry=sent
+TFMARK t=89.58 player=1 R_S1_FAR at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=93.37 player=2 RC_S1_CARRIER at=(-1636 2680 36) yaw=0 pitch=0
+TFMARK t=101.41 player=1 R_S2_NEAR at=(-1786 2680 40) yaw=0 pitch=0

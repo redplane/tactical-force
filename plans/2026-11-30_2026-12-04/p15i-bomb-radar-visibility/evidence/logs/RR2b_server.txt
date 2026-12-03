@@ -1,0 +1,23 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFMODE client mode=1
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFRADARBOMB client=1 team=1 alive=1 bomb=none entry=none
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFRADARBOMB client=2 team=2 alive=1 bomb=none entry=none
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent
+TFRADARBOMB client=2 team=2 alive=1 bomb=carried entry=none
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=carried entry=sent
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=carried entry=none
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=carried entry=sent
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=carried entry=none

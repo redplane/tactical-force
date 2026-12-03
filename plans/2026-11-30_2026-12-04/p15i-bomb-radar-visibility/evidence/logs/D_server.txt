@@ -1,0 +1,47 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFRADARBOMB client=1 team=1 alive=1 bomb=none entry=none
+TFMODE client mode=1
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+TFTEAM join player=2 team=sf reason=auto
+TFTEAM spawn player=2 team=sf class=info_player_start origin=(256 2464 -88)
+TFRADARBOMB client=2 team=2 alive=1 bomb=none entry=none
+TFMARK t=48.37 player=2 DC_BEGIN at=(256 2464 -92) yaw=-105 pitch=0
+TFMARK t=60.71 player=1 D_BEGIN at=(-832 -800 164) yaw=10 pitch=0
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent
+TFRADARBOMB client=2 team=2 alive=1 bomb=carried entry=none
+TFMARK t=114.65 player=1 D_DROP at=(-1616 2680 36) yaw=0 pitch=0
+TFBOMBVIS entity client=1 team=1 kind=dropped sent at=(-1593 2680 35)
+TFBOMBVIS entity client=2 team=2 kind=dropped withheld at=(-1579 2680 33)
+TFMODELSOUND weapons/CustomOffensive/usp_compact/draw.wav
+TFRADARBOMB client=1 team=1 alive=1 bomb=dropped entry=sent
+TFMODELSOUND weapons/CustomOffensive/usp_compact/slideback.wav
+TFMODELSOUND weapons/CustomOffensive/usp_compact/sliderelease.wav
+TFMARK t=123.93 player=1 D_S1_HIDDEN at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=126.04 player=2 DC_S1_HIDDEN at=(-1336 2680 40) yaw=180 pitch=0
+TFBOMBVIS sf=1 why=seen kind=dropped at=(-1493 2680 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=dropped entry=sent
+TFBOMBVIS entity client=2 team=2 kind=dropped sent at=(-1493 2680 0)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(-1493 2680 0)
+TFBOMBVIS entity client=2 team=2 kind=dropped withheld at=(-1493 2680 0)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(-1493 2680 0)
+TFBOMBVIS entity client=2 team=2 kind=dropped sent at=(-1493 2680 0)
+TFMARK t=133.10 player=1 D_S2_SEEN at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=134.95 player=2 DC_S2_SEEN at=(-1736 2680 40) yaw=0 pitch=0
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(-1493 2680 0)
+TFBOMBVIS entity client=2 team=2 kind=dropped withheld at=(-1493 2680 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=dropped entry=none
+TFMARK t=147.44 player=1 D_S3_HIDDEN_AGAIN at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=149.04 player=2 DC_S3_HIDDEN_AGAIN at=(-1336 2680 40) yaw=180 pitch=0
+TFMARK t=150.57 player=1 D_AWH_OFF at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=161.12 player=1 D_S4_HIDDEN_AWH0 at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=162.68 player=2 DC_S4_HIDDEN_AWH0 at=(-1336 2680 40) yaw=180 pitch=0
+TFBOMBVIS sf=1 why=seen kind=dropped at=(-1493 2680 0)
+TFBOMBVIS entity client=2 team=2 kind=dropped sent at=(-1493 2680 0)
+TFRADARBOMB client=2 team=2 alive=1 bomb=dropped entry=sent
+TFMARK t=173.87 player=1 D_S5_SEEN_AWH0 at=(256 2240 -92) yaw=0 pitch=0
+TFMARK t=176.06 player=2 DC_S5_SEEN_AWH0 at=(-1736 2680 40) yaw=0 pitch=0

@@ -1,0 +1,24 @@
+P15i — the bomb on the radar: Rebels always, Special Force only while one of them can see it (2026-12-03)
+
+NOTE: written by the architect, not by the product-owner (as P13a). The human's requirement reached the architect through the
+coordinator, with no product-owner pass. This file restates only the human's words and the coordinator's reading of them; it adds no
+scope. The product-owner may rewrite it.
+
+Feature ID: F15.9 (features.md, "P15 — Bomb defuse game mode").
+Depends on: P15e (the bomb, and the shared "who may know the bomb's position" rule tf_bomb_vis), P15d (carried / dropped C4), P15c (teams).
+
+Requirement (the human, 2026-12-03, as relayed):
+  "New requirement — bomb visibility on the radar:
+   - Rebels always see where the bomb is on the map (radar), including the planted bomb.
+   - Special Force see the bomb only while at least one Special Force player can actually see it. Again this includes the planted
+     bomb. Also decide and state how the carried and dropped bomb behave for each team.
+   - Make it fit the anti-wallhack rule (P13q, never send hidden positions). Rebels may be sent the bomb position at all times.
+     Special Force clients must never receive it unless a teammate has line of sight, and this applies to entity culling, radar
+     messages and any blink/beep entity data. Re-check the earlier 'beeps reach everyone' note against this.
+   - Name the existing radar code you hook into (P14u radar), and add tests for both teams."
+The architect placed the rule itself and the non-radar paths (entity culling, beeps, blink) in P15e (section 3.9), where those paths are
+built; this task is the radar part.
+
+Bomb defuse runs in multiplayer only (answer to P15f Q-F1).
+
+Status: see architecture-design.md (ready once P15e is merged; no open question).

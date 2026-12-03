@@ -1,0 +1,13 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFRADARRX bomb=none entries=0
+DC_BEGIN 
+DC_S1_HIDDEN 
+TFRADARRX bomb=dropped entries=1
+DC_S2_SEEN 
+TFRADARRX bomb=none entries=0
+DC_S3_HIDDEN_AGAIN 
+DC_S4_HIDDEN_AWH0 
+TFRADARRX bomb=dropped entries=1
+DC_S5_SEEN_AWH0 
+DC_END 
