@@ -1,0 +1,48 @@
+1:================================================================================
+4:================================================================================
+573:TFWPOSE ground item=13 weapon=16 empty=0 seq=0
+576:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+670:TFWPOSE ground item=25 weapon=16 empty=0 seq=0
+673:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+676:TFWPOSE ground item=32 weapon=20 empty=0 seq=0
+851:TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=2
+949:===MPB bot loaded USP in hand , host watches 
+950:TFWPOSE ground item=33 weapon=16 empty=0 seq=0
+953:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+954:TFWANIMTEST multiplayer: setup usp-only, USP in hand clip=12
+960:TFWPOSE p=2 hand=0 seq=0
+961:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0 poseBits=0 animEmpty=0
+962:===SHOT MPB-bot-hand-loaded 
+964:===MPB bot last round gone: empty 
+966:TFWPOSE p=2 hand=1 seq=1
+971:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=2.515 anim=8(reload_empty) drawn=1 clip=0 reserve=12 inReload=1 poseBits=1 animEmpty=1
+972:===SHOT MPB-bot-hand-empty 
+974:===MPB bot reloads: pose back to idle for the watcher 
+976:TFWANIMTEST multiplayer: client 2 presses reload for 0.10 s
+980:TFWPOSE p=2 hand=0 seq=0
+981:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=12 inReload=0 poseBits=0 animEmpty=0
+982:===SHOT MPB-bot-reloaded 
+984:===MPB bot drops an empty USP 
+985:TFWPOSE ground item=25 weapon=16 empty=0 seq=0
+988:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+991:TFWPOSE box=32 weapon=16 empty=1 seq=1
+994:TFWANIMTEST multiplayer: ground empty box=32 model=models/weapons/hk-usp/p_hk-usp.mdl seq=1 expect=1 PASS
+997:===SHOT MPB-ground-empty-standing 
+1002:===SHOT MPB-ground-empty-close-side 
+1004:===MPB bot picks the dropped empty USP up 
+1005:TFWANIMTEST multiplayer: setup none, nothing carried
+1006:TFWANIM draw w=hk-usp role=draw_empty seq=4 len=0.5667 src=model side=server p=2
+1009:TFWANIMTEST multiplayer: take, now holding weapon_hkusp
+1012:TFWPOSE p=2 hand=1 seq=1
+1013:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=0.399 anim=4(draw_empty) drawn=1 clip=0 reserve=12 inReload=0 poseBits=1 animEmpty=1
+1014:===SHOT MPB-bot-picked-up-empty 
+1016:===MPB bot drops a loaded USP 
+1017:TFWPOSE ground item=33 weapon=16 empty=0 seq=0
+1020:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+1023:TFWPOSE box=43 weapon=16 empty=0 seq=0
+1026:TFWANIMTEST multiplayer: ground loaded box=43 model=models/weapons/hk-usp/p_hk-usp.mdl seq=0 expect=0 PASS
+1031:===SHOT MPB-ground-loaded-standing 
+1034:===SHOT MPB-ground-loaded-close-side 
+1036:===MPB DONE 
+1057:================================================================================
+1060:================================================================================

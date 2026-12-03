@@ -1,0 +1,89 @@
+1:================================================================================
+4:================================================================================
+573:TFWPOSE ground item=13 weapon=16 empty=0 seq=0
+576:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+589:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=client t=1.250
+667:===MP players 
+683:TFWPOSE ground item=25 weapon=16 empty=0 seq=0
+686:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+689:TFWPOSE ground item=32 weapon=28 empty=0 seq=0
+700:TFWPOSE p=2 hand=0 seq=0
+847:TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=2
+917:TFWANIM draw w=hk-usp role=draw seq=2 len=0.5667 src=model side=server p=2
+953:TFWPOSE p=2 hand=1 seq=1
+968:TFWPOSE p=2 hand=0 seq=0
+972:TFWPOSE ground item=33 weapon=16 empty=0 seq=0
+975:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=3
+1033:===MP2 client 2 loaded USP (host watches p=2) 
+1034:TFWPOSE ground item=43 weapon=16 empty=0 seq=0
+1037:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+1038:TFWANIMTEST multiplayer: setup usp-only, USP in hand clip=12
+1124:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=5(shoot) drawn=1 clip=1 reserve=24 inReload=0 poseBits=0 animEmpty=0
+1125:===MP2 client 2 empty USP 
+1126:TFWPOSE ground item=25 weapon=16 empty=0 seq=0
+1129:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=2
+1130:TFWANIMTEST multiplayer: setup usp-empty, USP in hand clip=0
+1131:TFWPOSE p=2 hand=1 seq=1
+1142:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=2.535 anim=8(reload_empty) drawn=1 clip=0 reserve=24 inReload=1 poseBits=1 animEmpty=1
+1143:===MP2 client 2 reload (pose returns to idle for everyone) 
+1144:TFWANIMTEST multiplayer: client 2 presses reload for 0.10 s
+1156:TFWPOSE p=2 hand=0 seq=0
+1239:TFWPOSE p=2 hand=1 seq=1
+1246:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=12 inReload=0 poseBits=1 animEmpty=1
+1247:===MP3 bot loaded USP , host watches 
+1248:TFWPOSE ground item=32 weapon=16 empty=0 seq=0
+1251:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=3
+1252:TFWANIMTEST multiplayer: setup usp-only, USP in hand clip=12
+1259:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0 poseBits=0 animEmpty=0
+1264:TFWPOSE p=2 hand=0 seq=0
+1266:===SHOT MP-bot-hand-loaded 
+1268:TFWPOSE ground item=33 weapon=16 empty=0 seq=0
+1271:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=3
+1272:TFWANIMTEST multiplayer: setup usp-empty, USP in hand clip=0
+1275:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=24 inReload=0 poseBits=1 animEmpty=1
+1278:===SHOT MP-bot-hand-empty 
+1280:===MP3 bot reloads the empty USP (pose returns to idle for the watcher) 
+1281:TFWANIMTEST multiplayer: client 3 presses reload for 0.10 s
+1289:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=12 inReload=0 poseBits=0 animEmpty=0
+1290:===SHOT MP-bot-reloaded-hand 
+1292:TFWPOSE ground item=32 weapon=16 empty=0 seq=0
+1295:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=3
+1296:TFWANIMTEST multiplayer: setup usp-empty, USP in hand clip=0
+1299:===MP3 bot drops the empty USP , ground 
+1300:TFWPOSE ground item=33 weapon=16 empty=0 seq=0
+1303:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=3
+1306:TFWPOSE box=43 weapon=16 empty=1 seq=1
+1309:TFWANIMTEST multiplayer: ground empty box=43 model=models/weapons/hk-usp/p_hk-usp.mdl seq=1 expect=1 PASS
+1312:TFWANIMTEST multiplayer: hand=(none) pending=0 nextAttack=-0.001 anim=3(-) drawn=-1 clip=-1 reserve=-1 inReload=0 poseBits=0 animEmpty=0
+1315:===SHOT MP-ground-empty-standing 
+1322:===SHOT MP-ground-empty-close-side 
+1324:===MP bot picks the dropped empty USP up (hand pose follows the real clip) 
+1325:TFWANIMTEST multiplayer: setup none, nothing carried
+1326:TFWANIM draw w=hk-usp role=draw_empty seq=4 len=0.5667 src=model side=server p=3
+1329:TFWANIMTEST multiplayer: take, now holding weapon_hkusp
+1330:TFWPOSE p=3 hand=1 seq=1
+1337:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=0 inReload=0 poseBits=1 animEmpty=1
+1339:===SHOT MP-bot-picked-empty-in-hand 
+1341:TFWANIMTEST multiplayer: client 3 presses reload for 0.10 s
+1342:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=0 inReload=0 poseBits=1 animEmpty=1
+1343:===SHOT MP-bot-reloaded-in-hand 
+1345:===MP3 bot loaded USP on the ground 
+1346:TFWPOSE ground item=32 weapon=16 empty=0 seq=0
+1349:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=3
+1352:TFWPOSE box=43 weapon=16 empty=0 seq=0
+1355:TFWANIMTEST multiplayer: ground loaded box=43 model=models/weapons/hk-usp/p_hk-usp.mdl seq=0 expect=0 PASS
+1358:TFWANIMTEST multiplayer: hand=(none) pending=0 nextAttack=-0.001 anim=3(-) drawn=-1 clip=-1 reserve=-1 inReload=0 poseBits=0 animEmpty=0
+1362:===SHOT MP-ground-loaded-standing 
+1366:===SHOT MP-ground-loaded-close-side 
+1369:===MP host own player third person , empty then loaded , watched by client 2 
+1370:TFWPOSE ground item=33 weapon=16 empty=0 seq=0
+1373:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+1374:TFWANIMTEST multiplayer: setup usp-empty, USP in hand clip=0
+1385:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=24 inReload=0 poseBits=1 animEmpty=1
+1387:TFWPOSE ground item=13 weapon=16 empty=0 seq=0
+1390:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+1391:TFWANIMTEST multiplayer: setup usp-only, USP in hand clip=12
+1402:TFWANIMTEST multiplayer: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0 poseBits=0 animEmpty=0
+1414:===MP DONE 
+1441:================================================================================
+1444:================================================================================

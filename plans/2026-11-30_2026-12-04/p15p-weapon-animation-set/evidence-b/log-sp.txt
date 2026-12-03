@@ -1,0 +1,40 @@
+1:================================================================================
+4:================================================================================
+566:TFWPOSE ground item=10 weapon=16 empty=0 seq=0
+569:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+580:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=client t=1.004
+659:===SP HAND loaded (own player third person) 
+660:TFWPOSE ground item=22 weapon=16 empty=0 seq=0
+663:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+664:TFWANIMTEST single-player: setup usp-only, USP in hand clip=12
+673:TFWPOSE p=1 hand=0 seq=0
+674:TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0 poseBits=0 animEmpty=0
+675:===SHOT SP-hand-loaded-side 
+677:===SHOT SP-hand-loaded-behind 
+679:===SP HAND empty after 12 shots 
+812:TFWPOSE p=1 hand=1 seq=1
+816:TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=24 inReload=0 poseBits=1 animEmpty=1
+817:===SHOT SP-hand-empty-side 
+819:===SHOT SP-hand-empty-behind 
+821:===SP HAND reload 
+822:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+831:TFWPOSE p=1 hand=0 seq=0
+832:TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=12 inReload=0 poseBits=0 animEmpty=0
+833:===SHOT SP-hand-reloaded-side 
+835:===SP GROUND 
+836:TFWPOSE ground item=10 weapon=16 empty=0 seq=0
+839:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+842:TFWPOSE box=29 weapon=16 empty=1 seq=1
+845:TFWANIMTEST single-player: ground empty box=29 model=models/weapons/hk-usp/p_hk-usp.mdl seq=1 expect=1 PASS
+851:===SHOT SP-ground-empty-standing 
+853:TFWANIM draw w=hk-usp role=draw_empty seq=4 len=0.5667 src=model side=server p=1
+866:===SHOT SP-ground-empty-close-side 
+868:TFWPOSE ground item=22 weapon=16 empty=0 seq=0
+871:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.5333 src=model side=server p=1
+874:TFWPOSE box=29 weapon=16 empty=0 seq=0
+877:TFWANIMTEST single-player: ground loaded box=29 model=models/weapons/hk-usp/p_hk-usp.mdl seq=0 expect=0 PASS
+881:===SHOT SP-ground-loaded-standing 
+884:===SHOT SP-ground-loaded-close-side 
+886:===SP DONE 
+906:================================================================================
+909:================================================================================
