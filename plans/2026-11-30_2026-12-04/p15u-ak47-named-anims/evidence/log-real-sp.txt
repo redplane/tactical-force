@@ -1,0 +1,34 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+TFSWITCH instant from=hk-usp to=ak-47 side=server p=1
+TFWANIM set w=ak-47 model=read missing=none side=server p=1
+TFWANIM draw w=ak-47 role=draw_initial seq=3 len=0.9000 src=model side=server p=1
+TFWANIM set w=ak-47 model=read missing=none side=client t=6.883
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=client t=6.883
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM shoot w=ak-47 role=shoot seq=5 len=0.5000 src=model side=client t=10.986
+TFSHOT fire clip=29 mode=full-auto
+TFWANIM shoot w=ak-47 role=shoot seq=5 len=0.5000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=35
+TFWANIM shoot w=ak-47 role=shoot seq=5 len=0.5000 src=model side=client t=11.086
+TFSHOT fire clip=28 mode=full-auto
+TFWANIM shoot w=ak-47 role=shoot seq=5 len=0.5000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=35
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=client t=11.585
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=client t=11.603
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM reload w=ak-47 role=reload seq=7 len=2.3143 src=model side=client t=12.820
+TFRELOAD start clip=28 reserve=90 target=31 load=3
+TFWANIM reload w=ak-47 role=reload seq=7 len=2.3143 src=model side=server p=1
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=client t=15.139
+TFRELOAD done clip=31 reserve=87
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM draw w=ak-47 role=draw seq=2 len=0.5667 src=model side=server p=1
+TFSWITCH instant from=ak-47 to=glock-17 side=server p=1
+TFSWITCH holster-start from=glock-17 to=ak-47 len=0.4333 side=server p=1
+TFWANIM draw w=ak-47 role=draw seq=2 len=0.5667 src=model side=client t=23.278
+TFSWITCH complete from=glock-17 to=ak-47 side=server p=1
+TFWANIM draw w=ak-47 role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=client t=23.845
+TFWANIM idle w=ak-47 role=idle seq=0 len=0.0000 src=model side=server p=1

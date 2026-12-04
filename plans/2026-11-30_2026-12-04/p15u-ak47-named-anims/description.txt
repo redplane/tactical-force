@@ -1,0 +1,26 @@
+P15u: AK-47 on the named 11-animation set (code ak-47); the rule for every future weapon
+
+Human (2026-12-04): "Fix the ak 47 animation in code because for future weapon, we will use list of these animations:
+idle, idle_empty, draw, draw_initial, draw_empty, shoot, shoot_empty, reload, reload_empty, holster, holster_empty. Make agents remember this."
+Earlier the same day: the AK-74 model in the skins folder is really the AK-47; copy it and name the file and folder ak-47 (not ak47).
+
+Problem: the human's new AK-47 v_ model has the 11 named animations, but the AK-47 code still sent the old CS sequence indices
+(idle1 0, reload 1, draw 2, shoot1-3 3-5). On the new model a reload played draw_initial -> draw_empty -> idle_empty.
+
+Done:
+- AK-47 game code on the named set like the SG 552 (P15q): kFromSet deploy and reload, SendNamedShootAnim (the last round plays
+  shoot_empty), NamedWeaponIdle (idle / idle_empty), FallbackAnimLength, AK47_NAMED_ANIMS in the registry row, holster before a switch.
+  The index enum and the CS idle timers are gone.
+- Asset code ak-47: models/weapons/ak-47/{v,p}_ak-47.mdl, sound/weapons/ak-47/, sprites/weapons/ak-47/. Class weapon_ak47, data file
+  weapon_ak47.json, fire event ak47 and the model's baked sounds weapons/ak47_*.wav are unchanged.
+- Import: the AK-47 block writes to ak-47; "call :skin ak-47" copies the human's build_ak-47\{v,p}_ak-47.mdl.
+- The human's new p_ models (AK-47, SG 552) carry 0.001 u anchor triangles on the player body bones. The fit tools and the placement
+  tests now skip such "speck" bones (tf_back_fit::SpeckBones, TestSpeckBones). Ground rows re-run with tf_dev_groundweapon_start;
+  back rows carried over from the screenshot-approved rows and flattened with tf_dev_backweapon_fit (SG 552: it no longer hangs at the hand).
+- Rule written into CLAUDE.md and the three agent files: every weapon uses the named 11-animation set, no index enums.
+
+Not done (model side): the v_ model's target_view bone does not move in any animation, so the view does not tilt yet.
+
+Evidence (evidence/): all 15 self-test suites pass in the test build (log-selftests.txt); SP and MP play logs (draw_initial 3, shoot 5,
+shoot_empty 6, idle_empty 1, reload 7 -> 31, reload_empty 8 -> 30, holster 0.433 s both ways); real build SP and MP smoke
+(log-real-*.txt); first-person reload frames; back (standing, crouched) and ground screenshots of the AK-47 and the SG 552.
