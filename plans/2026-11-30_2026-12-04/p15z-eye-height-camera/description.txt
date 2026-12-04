@@ -1,6 +1,6 @@
-P15y: first-person camera at the player model's eyes (per-model, per-state eye heights calculated at precache)
+P15z: first-person camera at the player model's eyes (per-model, per-state eye heights calculated at precache)
 
-Feature: P15y (goal and answers: ../goal.md, section "P15y addition"; the feature-list and description gates are waived, Q12).
+Feature: P15z (goal and answers: ../goal.md, section "P15z addition"; the feature-list and description gates are waived, Q12).
 Depends on: none (P12z / P15c player models terror.mdl and sas.mdl, P13q anti-wallhack visibility and P15o SyPB bots are merged).
 
 Human (2026-12-04): "The first-person camera must be at the player model's eyes."
@@ -16,15 +16,16 @@ terror / sas head, about 62), 12 crouched (30 above the feet).
 
 Requirement (decided, not reopened):
 1. Fixed heights per player state, no live head tracking and no view sway. States: standing, crouched, swimming / in water,
-   jumping / falling.
+   jumping / falling. Jumping / falling shares the standing height (option A, human 2026-12-04): no dip or pop on take-off or
+   landing; a player ducked in the air uses the crouched height.
 2. The heights come from the model. When a player model is precached (terror.mdl, sas.mdl and the models/player.mdl fallback),
    the game reads that model's pose for each state at level pitch (the middle blend of the aim sequences), takes the eye as the
    "Bip01 Head" bone plus one eye offset in that bone's frame, and keeps the result per model (each model computed once).
    Setting a model on a player (spawn, team change, model change) only looks up the stored result.
 3. The collision hulls do not change (standing 72, crouched 36).
 4. Hull rule: if a state's computed eye is above the top of that state's hull, that state keeps the stock height. Expected with
-   today's models: crouched keeps 12 (eyes about 47 above the feet > 36); standing, jumping and swimming move to the eyes (about
-   22 instead of 28, about 58 above the feet).
+   today's models: crouched keeps 12 (eyes about 47 above the feet > 36); standing (so also jumping / falling) and swimming
+   move to the eyes (about 22 instead of 28, about 58 above the feet).
 5. The server and the client's prediction use identical heights at all times (the view origin is also the shot origin).
 
 Acceptance criteria (each in single-player AND multiplayer, unless stated):
@@ -36,8 +37,8 @@ AC2  Given a player standing on flat ground wearing terror (Rebel / SP) or sas (
      no longer above the head.
 AC3  Given a crouched player, then the camera stays at the stock crouched height (12), because the computed crouched eye is
      above the 36 hull (hull rule).
-AC4  Given a player who jumps or falls with the standing hull, then the jumping / falling height is used; given a player ducked in
-     the air (ducked jump), then the crouched height is used.
+AC4  Given a player who jumps or falls with the standing hull, then the standing height is used (no view change on take-off or
+     landing); given a player ducked in the air, then the crouched height is used.
 AC5  Given a player in water (swimming / treading water), then the swimming height is used; the "head under water" test
      (drowning, underwater view) follows the new eye; at the water surface the view does not flicker between heights.
 AC6  Given a player on a ladder, then the standing height is used (crouched if ducked).
@@ -79,3 +80,9 @@ Out of scope:
 - New player models, editing the models, a per-model eye offset (one shared offset, judged on screenshots).
 - NPC players' eye heights (Q11).
 - A v_ model re-tune (Q9).
+
+Change notes:
+- 2026-12-04 (human): task renamed P15y -> P15z (the ID P15y is the free-for-all task); folder p15z-eye-height-camera/.
+- 2026-12-04 (human, jump height option A): jumping / falling uses the model's standing eye height (no view change on take-off
+  or landing); a ducked player in the air uses the crouched height. Requirement 1, requirement 4 and AC4 updated; this replaces
+  the separate jump pose of goal Q4.
