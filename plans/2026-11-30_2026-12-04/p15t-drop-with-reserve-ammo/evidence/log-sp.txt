@@ -1,0 +1,79 @@
+================================================================================
+================================================================================
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+TFBINDS migrated t=switch_fire_mode spray=j
+TF: nothing was bound to drop, binding G to +tfdrop
+===SELFTEST 
+FAIL P13p sg-552: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
+tf_weapons_selftest: 937 passed, 1 failed
+tf_bot_selftest: 379 passed, 0 failed
+===SP-HOLD 
+TFDROPRESERVE single-player: ok   primary and secondary use different ammo types
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=90 reserve-left=0 (single-player: stays)
+TFDROPRESERVE single-player: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE single-player: ok   held drop: the box holds the whole reserve (90)
+TFDROPRESERVE single-player: ok   held drop: the player's reserve of the type is 0
+TFDROPRESERVE single-player: ok   held drop: the reserve of the other ammo type is untouched
+TFDROPRESERVE single-player: ok   the other weapon is still carried and in hand
+TFDROPRESERVE single-player: ok   the other weapon keeps its magazine
+TFDROPRESERVE single-player: reserve of the dropped type now 0, box 762x39=90
+TFDROPRESERVE single-player: hold PASS
+TFDROPRESERVE single-player: box weapons=weapon_ak47(clip 30)  ammo=762x39=90 
+===SP-TAP 
+TFDROPRESERVE single-player: ok   primary and secondary use different ammo types
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=90 (single-player: stays)
+TFDROPRESERVE single-player: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE single-player: ok   tap drop: the box holds no reserve
+TFDROPRESERVE single-player: ok   tap drop: the player keeps the whole reserve (90)
+TFDROPRESERVE single-player: ok   the other weapon is still carried and in hand
+TFDROPRESERVE single-player: ok   the other weapon keeps its magazine
+TFDROPRESERVE single-player: reserve of the dropped type now 90, box 762x39=0
+TFDROPRESERVE single-player: tap PASS
+TFDROPRESERVE single-player: box weapons=weapon_ak47(clip 30)  ammo=(none)
+===SP-SHARED-MAC10 
+TFDROPRESERVE single-player: ok   primary and secondary share one ammo type
+TFDROP weapon_mac10 dropped, now holding weapon_hkusp
+TFDROP weapon_mac10 clip=30 reserve-packed=90 reserve-left=0 (single-player: stays)
+TFDROPRESERVE single-player: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE single-player: ok   held drop: the box holds the whole reserve (90)
+TFDROPRESERVE single-player: ok   held drop: the player's reserve of the type is 0
+TFDROPRESERVE single-player: ok   the other weapon is still carried and in hand
+TFDROPRESERVE single-player: ok   the other weapon keeps its magazine
+TFDROPRESERVE single-player: reserve of the dropped type now 0, box 45acp=90
+TFDROPRESERVE single-player: shared PASS
+TFDROPRESERVE single-player: box weapons=weapon_mac10(clip 30)  ammo=45acp=90 
+===SP-SHARED-USP 
+TFDROPRESERVE single-player: ok   primary and secondary share one ammo type
+TFDROP weapon_hkusp dropped, now holding weapon_mac10
+TFDROP weapon_hkusp clip=12 reserve-packed=90 reserve-left=0 (single-player: stays)
+TFDROPRESERVE single-player: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE single-player: ok   held drop: the box holds the whole reserve (90)
+TFDROPRESERVE single-player: ok   held drop: the player's reserve of the type is 0
+TFDROPRESERVE single-player: ok   the other weapon is still carried and in hand
+TFDROPRESERVE single-player: ok   the other weapon keeps its magazine
+TFDROPRESERVE single-player: reserve of the dropped type now 0, box 45acp=90
+TFDROPRESERVE single-player: sharedusp PASS
+TFDROPRESERVE single-player: box weapons=weapon_hkusp(clip 12)  ammo=45acp=90 
+===SP-KEY-TAP 
+TFDROPRESERVE single-player: weapon_ak47 ready (90 reserve of each type)
+TFDROP key down t=14.48 weapon=weapon_ak47
+TFDROP key tap t=14.65: drop without the reserve
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=90 (single-player: stays)
+TFDROPRESERVE single-player: box weapons=weapon_hkusp(clip 12)  ammo=45acp=90 
+TFDROPRESERVE single-player: box weapons=weapon_ak47(clip 30)  ammo=(none)
+===SP-KEY-HOLD 
+TFDROPRESERVE single-player: weapon_ak47 ready (90 reserve of each type)
+TFDROP key down t=16.31 weapon=weapon_ak47
+TFDROP key hold t=17.31: drop with the reserve
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=90 reserve-left=0 (single-player: stays)
+===SP-KEY-HOLD-RELEASE 
+TFDROPRESERVE single-player: box weapons=weapon_ak47(clip 30)  ammo=762x39=90 
+TFDROPRESERVE single-player: box weapons=weapon_hkusp(clip 12)  ammo=45acp=90 
+TFDROPRESERVE single-player: box weapons=weapon_ak47(clip 30)  ammo=(none)
+===END 
+================================================================================
+================================================================================

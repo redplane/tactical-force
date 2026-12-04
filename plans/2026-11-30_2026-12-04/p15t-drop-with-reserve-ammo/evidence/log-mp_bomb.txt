@@ -1,0 +1,90 @@
+================================================================================
+================================================================================
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFBINDS migrated t=switch_fire_mode spray=j
+TF: nothing was bound to drop, binding G to +tfdrop
+TFBOT reserve spawn slot=2 weapon=weapon_dragunov magazines=1 reserve=10 (was 30)
+TFBOT reserve spawn slot=2 weapon=weapon_hkusp magazines=2 reserve=24 (was 100)
+TFBOT reserve spawn slot=3 weapon=weapon_mp7 magazines=2 reserve=60 (was 90)
+TFBOT reserve spawn slot=3 weapon=weapon_hkusp magazines=2 reserve=24 (was 100)
+===MP-BOTS 
+===MP-HOLD-SHARED 
+TFDROPRESERVE multiplayer: ok   primary and secondary share one ammo type
+TFDROP weapon_mac10 dropped, now holding weapon_hkusp
+TFDROP weapon_mac10 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROPRESERVE multiplayer: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE multiplayer: ok   held drop: the box holds the whole reserve (90)
+TFDROPRESERVE multiplayer: ok   held drop: the player's reserve of the type is 0
+TFDROPRESERVE multiplayer: ok   the other weapon is still carried and in hand
+TFDROPRESERVE multiplayer: ok   the other weapon keeps its magazine
+TFDROPRESERVE multiplayer: reserve of the dropped type now 0, box 45acp=90
+TFDROPRESERVE multiplayer: shared PASS
+TFDROPRESERVE multiplayer: box weapons=weapon_mac10(clip 30)  ammo=45acp=90 
+===MP-HOLD-AK 
+TFDROPRESERVE multiplayer: ok   primary and secondary use different ammo types
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROPRESERVE multiplayer: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE multiplayer: ok   held drop: the box holds the whole reserve (90)
+TFDROPRESERVE multiplayer: ok   held drop: the player's reserve of the type is 0
+TFDROPRESERVE multiplayer: ok   held drop: the reserve of the other ammo type is untouched
+TFDROPRESERVE multiplayer: ok   the other weapon is still carried and in hand
+TFDROPRESERVE multiplayer: ok   the other weapon keeps its magazine
+TFDROPRESERVE multiplayer: reserve of the dropped type now 0, box 762x39=90
+TFDROPRESERVE multiplayer: hold PASS
+===MP-TAP 
+TFDROPRESERVE multiplayer: ok   primary and secondary use different ammo types
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+TFDROPRESERVE multiplayer: ok   the dropped weapon is in a weaponbox
+TFDROPRESERVE multiplayer: ok   tap drop: the box holds no reserve
+TFDROPRESERVE multiplayer: ok   tap drop: the player keeps the whole reserve (90)
+TFDROPRESERVE multiplayer: ok   the other weapon is still carried and in hand
+TFDROPRESERVE multiplayer: ok   the other weapon keeps its magazine
+TFDROPRESERVE multiplayer: reserve of the dropped type now 90, box 762x39=0
+TFDROPRESERVE multiplayer: tap PASS
+===MP-KEY-TAP 
+TFDROPRESERVE multiplayer: weapon_ak47 ready (90 reserve of each type)
+TFDROP key down t=21.31 weapon=weapon_ak47
+TFDROP key tap t=21.47: drop without the reserve
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=(none)
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=(none)
+===MP-KEY-HOLD 
+TFDROPRESERVE multiplayer: weapon_ak47 ready (90 reserve of each type)
+TFDROP key down t=23.14 weapon=weapon_ak47
+TFDROP key hold t=24.16: drop with the reserve
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=762x39=90 
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=(none)
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=(none)
+===MP-BOT-REFILL 
+TFBOT reserve refill slot=2 weapon=weapon_dragunov magazines=1 reserve=10 (was 0)
+TFBOT reserve refill slot=2 weapon=weapon_dragunov magazines=1 reserve=10 (was 0)
+TFBOT reserve refill slot=2 weapon=weapon_dragunov magazines=2 reserve=20 (was 0)
+===MP-BOT-DEATH 
+TFDROP weapon_dragunov clip=30 reserve-packed=20 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=24 reserve-left=0 staytime=300 (0 = never)
+TFDROP death: 2 weapon(s) dropped
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=762x39=90 
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=(none)
+TFDROPRESERVE multiplayer: box weapons=weapon_ak47(clip 30)  ammo=(none)
+TFDROPRESERVE multiplayer: box weapons=weapon_dragunov(clip 30)  ammo=762nato=20 
+TFDROPRESERVE multiplayer: box weapons=weapon_hkusp(clip 12)  ammo=45acp=24 
+TFDROP box taken: weapon_dragunov by Player
+TFDROP box ammo: 762nato 20 of 20 taken
+TFDROP slot 1: weapon_hkusp refused (refuse)
+TFDROP slot 1: weapon_hkusp refused (refuse)
+===MP-HUMAN-DEATH 
+TFDROPRESERVE multiplayer: weapon_mac10 ready (90 reserve of each type)
+TFDROP weapon_mac10 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFDROP death: 2 weapon(s) dropped
+TFBOT reserve spawn slot=2 weapon=weapon_awp magazines=1 reserve=10 (was 30)
+TFBOT reserve spawn slot=2 weapon=weapon_hkusp magazines=2 reserve=24 (was 100)
+TFBOT reserve spawn slot=3 weapon=weapon_auga2 magazines=1 reserve=30 (was 90)
+===END 
+================================================================================
+================================================================================

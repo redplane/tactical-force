@@ -1,0 +1,22 @@
+================================================================================
+================================================================================
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFBINDS migrated t=switch_fire_mode spray=j
+TF: nothing was bound to drop, binding G to +tfdrop
+TFBOT reserve spawn slot=2 weapon=weapon_auga2 magazines=2 reserve=60 (was 90)
+TFBOT reserve spawn slot=2 weapon=weapon_hkusp magazines=2 reserve=24 (was 100)
+TFBOT reserve spawn slot=3 weapon=weapon_mp7 magazines=1 reserve=30 (was 90)
+TFBOT reserve spawn slot=3 weapon=weapon_hkusp magazines=2 reserve=24 (was 100)
+===REAL 
+TFDROP key down t=6.15 weapon=weapon_hkusp
+TFDROP key tap t=6.31: drop without the reserve
+TFDROP weapon_hkusp dropped, now holding weapon_c4
+TFDROP weapon_hkusp clip=12 reserve-packed=0 reserve-left=100 staytime=300 (0 = never)
+===REAL-HOLD 
+TFDROP key down t=7.98 weapon=weapon_c4
+TFDROP key hold t=8.98: drop with the reserve
+TFDROP weapon_c4 dropped, now holding nothing else (no other weapon to switch to)
+TFDROP weapon_c4 clip=-1 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+===REAL-END 
+================================================================================
+================================================================================
