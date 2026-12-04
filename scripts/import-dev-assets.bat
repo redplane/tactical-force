@@ -498,6 +498,8 @@ rem no licence: personal use, dev install only, never committed or copied). Only
 rem The pack has NO sounds: the fire sound ak47-1.wav, the three sounds the v_ model plays from baked paths (weapons\ak47_clipout, ak47_clipin, ak47_boltpull .wav, kept under their names), the dry-fire click, the select icons,
 rem the 7.62 HUD icon, the shell and the 7.62x39 pick-up pair are from the Counter-Strike install (as the AWP block).
 rem ALL-OR-NOTHING like the other weapon blocks: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied.
+rem P15u (human, 2026-12-04): the weapon code is "ak-47" (models\weapons\ak-47\{v,p}_ak-47.mdl, sound\weapons\ak-47\, sprites\weapons\ak-47\); the pack models copied
+rem here are replaced by the human's right-handed models on the named 11-animation set (the "call :skin ak-47" line at the end). An install of an older build keeps its ak47\ folders, unused.
 set A47=%TF_AK47_ADDON_DIR%
 set M3OK=1
 call :check "%A47%\models\v_ak47.mdl" 69d49b44e2a634e0e985f062a89650779748c95d4947539f4e82c6cb927fb478
@@ -514,15 +516,15 @@ call :check "%CS%\models\rshell.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f6487
 call :check "%CSV%\w_9mmarclip.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
 call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
 if not "!M3OK!"=="1" goto ak47_skipped
-call :row "%A47%\models\v_ak47.mdl" "models\weapons\ak47\v_ak47.mdl" 69d49b44e2a634e0e985f062a89650779748c95d4947539f4e82c6cb927fb478
-call :row "%A47%\models\p_ak47.mdl" "models\weapons\ak47\p_ak47.mdl" 8354eff2bf0f54c6baaa5ae24c66aec71a84d7bb2a170bb277410a1b0957e508
-call :row "%CS%\sound\weapons\ak47-1.wav" "sound\weapons\ak47\ak47.wav" 76f1f571d72c1a0c30a682b7767db1d32a8282fd555498740cdadd1b7385c61e
+call :row "%A47%\models\v_ak47.mdl" "models\weapons\ak-47\v_ak-47.mdl" 69d49b44e2a634e0e985f062a89650779748c95d4947539f4e82c6cb927fb478
+call :row "%A47%\models\p_ak47.mdl" "models\weapons\ak-47\p_ak-47.mdl" 8354eff2bf0f54c6baaa5ae24c66aec71a84d7bb2a170bb277410a1b0957e508
+call :row "%CS%\sound\weapons\ak47-1.wav" "sound\weapons\ak-47\ak-47.wav" 76f1f571d72c1a0c30a682b7767db1d32a8282fd555498740cdadd1b7385c61e
 call :row "%CS%\sound\weapons\ak47_clipout.wav" "sound\weapons\ak47_clipout.wav" 59870ffa5e0c1b1df7e8a5c6ab40c61dfbabe385b06877db74ae46924b55cbe1
 call :row "%CS%\sound\weapons\ak47_clipin.wav" "sound\weapons\ak47_clipin.wav" 1869420d5f9ca659f4c94e965c231e9c718ea800c2ffbf3dfe5f5f2df05ce847
 call :row "%CS%\sound\weapons\ak47_boltpull.wav" "sound\weapons\ak47_boltpull.wav" 51b6133babf6ebb5b1fba00272f05e6a54fd3cc3572874558492d2d9edfdeda4
-call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\ak47\dryfire_ak47.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\ak47\select_ak47.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
-call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\ak47\select-active_ak47.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\ak-47\dryfire_ak-47.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\ak-47\select_ak-47.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
+call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\ak-47\select-active_ak-47.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\762x39\hud_762x39.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 call :row "%CS%\models\rshell.mdl" "models\ammo\762x39\shell_762x39.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f64878021d7d68da2b62ed2e61
 call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\762x39\w_762x39.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
@@ -753,6 +755,8 @@ call :skin hk-usp
 rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
 call :skin glock-17 glock17
 call :skin sg-552 sg552
+rem P15u: the AK-47; the skins folder uses the code itself (build_ak-47\v_ak-47.mdl)
+call :skin ak-47
 
 echo import-dev-assets: %COPIED% of 258 files copied to %DST%
 if %MISSING% neq 0 exit /b 7

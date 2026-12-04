@@ -1,0 +1,16 @@
+===PLAY draw-initial 
+TFSWITCH instant from=hk-usp to=ak-47 side=server p=1
+===PLAY shoot-3 
+===PLAY reload 
+TFRELOAD start clip=26 reserve=90 target=31 load=5
+TFRELOAD done clip=31 reserve=85
+===PLAY empty 
+===PLAY reload-empty 
+TFRELOAD start clip=0 reserve=85 target=30 load=30
+TFRELOAD done clip=30 reserve=55
+===PLAY holster-to-pistol 
+TFSWITCH instant from=ak-47 to=glock-17 side=server p=1
+===PLAY draw-back 
+TFSWITCH holster-start from=glock-17 to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=glock-17 to=ak-47 side=server p=1
+seq=3 tiltSeq=1 seq=0 tiltSeq=0 seq=5 tiltSeq=0 seq=0 tiltSeq=0 seq=7 tiltSeq=1 seq=0 tiltSeq=0 seq=5 tiltSeq=0 seq=6 tiltSeq=0 seq=1 tiltSeq=0 seq=8 tiltSeq=1 seq=0 tiltSeq=0 seq=2 tiltSeq=1 seq=0 tiltSeq=0 
