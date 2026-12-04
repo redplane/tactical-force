@@ -726,3 +726,13 @@ latest `tf-base-N`) plus an hl gitlink bump. Independent of P15a-P15i; P15j land
 | Task | Folder | Status |
 |---|---|---|
 | P15o bots: A bot players, B perception and combat, C the mission (multiplayer only; single-player refuses bots and uses NPCs) | `p15o-sypb-bots/` | phase A implemented (fork `tf-base-127`); B implemented (`tf-base-128`, `129`, aim fix `130`); C implemented (`implementation-plan-c.md`, fork `tf-base-131`); D bot classes, round primary, ammo discipline, last-seen fire, unlimited reserve (`implementation-plan-d.md`, fork `tf-base-132`) |
+
+## P15y - Free-for-all game mode (architect 2026-12-04; revised with the human answers; READY)
+
+| Task | Folder | Status |
+|---|---|---|
+| P15y free-for-all (`tf_mode ffa`, multiplayer only): TDM match structure without teams, per-player frags, bots fight everyone; bot memory eviction fix for crowded servers | `p15y-free-for-all/` | READY (description.txt written; plan approved 2026-12-04); all questions answered 2026-12-04, the `tf_mode_selftest` change (`ffa` -> FreeForAll) confirmed |
+
+**Module map change (fork).** `CMatchModeBase` (`server/gamerules/tf_match_mode`, the mode-neutral round tools split out of `CTeamModeBase`) <- `CTeamModeBase` <- bomb defuse, team deathmatch; `CMatchModeBase` <- `CFreeForAllMode` (`tf_ffa_mode`). The respawn / protection / glow bookkeeping moves out of `CTeamDeathmatchMode` into `tf_respawn_protect::Tracker`, shared by TDM and FFA. Pure rules: `game_shared/tf_ffa_rules`. New mode hook `ITfGameMode::FragDelta`. Bots: friend/foe stays the single `PlayerRelationship` gate; memory eviction ranked by source, Server knowledge capped to the 8 nearest.
+
+**Revision 2026-12-04 (human answers).** The FFA and TDM limits are configuration: server cvars with their values shipped in `content/tactical-force/tf_modes.cfg`, executed once by the server DLL at load (`GameDLLInit`), so the command line, console, menu and `server.cfg` / `listenserver.cfg` override it; clamped at match start (FFA 10..30 min, 10..100 frags). The TDM and FFA match HUD moves to the top centre (`hud_panels::ClockAnchor::Top`, limit label below the clock, death notices pushed below the HUD when they would meet); bomb defuse keeps its bottom clock.

@@ -1,0 +1,39 @@
+Y10 TDM: format of every TFTDM line (numbers masked) with counts, identical in form to P15s evidence
+  16 TFTDM protect end player=N after=N why=time
+   9 TFTDM protect start player=N team=rebel colour=N N N seconds=N
+   7 TFTDM protect start player=N team=sf colour=N N N seconds=N
+   2 TFTDM restart removed boxes=N armouries=N bodies=N
+   2 TFTDM start match=N players=N rebels=N sf=N timelimit=N killlimit=N t=N
+   2 TFTDM damage blocked attacker=N victim=N why=victim-protected
+   2 TFTDM kill match=N killer=N victim=N team=rebel score=N-N first=N
+   2 TFTDM nokill killer=N victim=N why=self
+   2 TFTDM dev score N-N
+   2 TFTDM damage blocked attacker=N victim=N why=match-ended
+   1 TFTDM respawn player=N team=sf after=N bot=N body=N
+   1 TFTDM respawn player=N team=rebel after=N bot=N body=N
+   1 TFTDM end match=N winner=draw why=dev score=N-N first=rebel t=N
+--- bomb defuse (no tf_mode)
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND give-c4 player=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=15.2
+TFMISSION round=1 winner=sf success=0 failed=1
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND give-c4 player=3
+TFROUND start round=2 players=5 rebels=3 t=21.2
+TFROUND live round=2 clock=150 t=21.2
+TFROUND end winner=draw why=dev round=2 score=0-1 t=3.3
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND give-c4 player=5
+TFROUND start round=3 players=5 rebels=3 t=29.6
+TFROUND live round=3 clock=150 t=29.6
+tf_test_round: 8 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+--- classic (+tf_mode classic)
+TFGAMERULES rules=multiplay deathmatch=1 mode=classic source=setting map=de_dust2_cz setting="classic"
+===Y10-KILL 
+===Y10-STILL-DEAD 
+===Y10-DONE 
+TFPLAYERMODEL spawn lines in the classic run: 13 (bots and the host respawn by button)

@@ -1,0 +1,24 @@
+Y11 default + command line (final-ffa run: +mp_ffa_fraglimit 50 was used in an earlier run, see below)
+TFCONFIG exec tf_modes.cfg
+TFFFA start match=1 players=1 timelimit=10 fraglimit=50 t=1.0
+TFFFA start match=2 players=6 timelimit=10 fraglimit=50 t=28.0
+--- console clamps (cfg/p15y_y11a.cfg)
+TFCONFIG exec tf_modes.cfg
+TFFFA start match=1 players=1 timelimit=10 fraglimit=30 t=1.0
+TFFFA setting mp_ffa_timelimit=5 used=10
+TFFFA setting mp_ffa_fraglimit=500 used=100
+TFFFA start match=2 players=4 timelimit=10 fraglimit=100 t=22.9
+TFFFA setting mp_ffa_timelimit=99 used=30
+TFFFA setting mp_ffa_fraglimit=abc used=30 (not a number, the default)
+TFFFA start match=3 players=4 timelimit=30 fraglimit=30 t=39.6
+TFFFA setting mp_ffa_fraglimit=12.9 used=12
+TFFFA start match=4 players=4 timelimit=12.5 fraglimit=12 t=56.3
+--- tf_modes.cfg renamed away (cfg/p15y_y11b.cfg)
+TFCONFIG missing tf_modes.cfg, using built-in defaults
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_dust2_cz setting="ffa"
+TFFFA start match=1 players=1 timelimit=10 fraglimit=30 t=1.0
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=de_dust2_cz setting="tdm"
+TFTDM start match=1 players=1 rebels=1 sf=0 timelimit=10 killlimit=100 t=1.0
+TFTDM setting mp_tdm_timelimit=5 used=10
+TFTDM setting mp_tdm_killlimit=500 used=150
+TFTDM start match=2 players=4 rebels=2 sf=2 timelimit=10 killlimit=150 t=26.0

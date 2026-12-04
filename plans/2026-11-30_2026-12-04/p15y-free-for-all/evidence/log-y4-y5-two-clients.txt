@@ -1,0 +1,32 @@
+Y4/Y5: two humans (host + second xash3d.exe -port 27016 +connect), mp_ffa_fraglimit 10, 3 bots (cfg/p15y_y4.cfg, p15y_c2.cfg)
+--- host
+TFFFA start match=1 players=1 timelimit=10 fraglimit=10 t=1.0
+TFFFA end match=1 winner=1 why=frag-limit top=11 t=75.4
+TFMISSION round=1 winner=player success=1 failed=1
+TFROUND dev step round=1 ended +1.0 host: screenshot t=77.4
+TFROUND dev step round=1 ended +1.0 p2: screenshot t=77.4
+TFFFA start match=2 players=5 timelimit=10 fraglimit=10 t=81.5
+TFROUND dev step round=2 live +2.0 server: tf_dev_ffa_score 3 5 t=83.5
+TFROUND dev step round=2 live +2.2 server: tf_dev_ffa_score 4 5 t=83.7
+TFROUND dev step round=2 live +2.5 server: tf_dev_round_time 3 t=84.0
+TFFFA end match=2 winner=4 why=time-first-reach top=6 t=5.5
+TFMISSION round=2 winner=player success=0 failed=2
+TFFFA start match=3 players=5 timelimit=10 fraglimit=10 t=92.0
+TFROUND dev step round=3 live +0.5 server: tf_dev_round_time 2 t=92.5
+TFFFA end match=3 winner=draw why=time-draw top=0 t=2.5
+TFROUND dev step round=3 ended +1.5 host: screenshot t=96.0
+TFFFA start match=4 players=5 timelimit=10 fraglimit=10 t=99.5
+TFROUND dev step round=4 live +3.0 server: tf_dev_kill 1 t=102.5
+TFROUND dev step round=4 live +5.0 host: screenshot t=104.5
+TFFFA respawn player=1 after=7.0 bot=0 body=1
+TFFFA respawn player=2 after=7.0 bot=0 body=1
+TFROUND dev step round=4 live +14.0 server: quit t=113.5
+--- second client
+TFROUND client phase=3 left=5 round=1 winner=4 wins=11-1 limit=10
+TFMISSION client result=2
+TFMISSION client result=0
+TFROUND client phase=3 left=5 round=2 winner=4 wins=6-4 limit=10
+TFMISSION client result=2
+TFMISSION client result=0
+TFROUND client phase=3 left=5 round=3 winner=3 wins=0-0 limit=10
+TFMISSION client result=0
