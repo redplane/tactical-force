@@ -1,0 +1,81 @@
+P15y: first-person camera at the player model's eyes (per-model, per-state eye heights calculated at precache)
+
+Feature: P15y (goal and answers: ../goal.md, section "P15y addition"; the feature-list and description gates are waived, Q12).
+Depends on: none (P12z / P15c player models terror.mdl and sas.mdl, P13q anti-wallhack visibility and P15o SyPB bots are merged).
+
+Human (2026-12-04): "The first-person camera must be at the player model's eyes."
+Human update (2026-12-04): the per-model eye heights are calculated when the player model is precached, not when the model is set
+on a player. Answers to Q1-Q12 (2026-12-04): "accept all".
+
+User story:
+As a player (single-player or multiplayer), I want my first-person view to be at the eyes of the model I am wearing, so that what
+I see and where my shots start match my character's body instead of a point above its head.
+
+Today: the camera uses the stock Half-Life heights: 28 above the hull centre standing (64 above the feet, above the top of the
+terror / sas head, about 62), 12 crouched (30 above the feet).
+
+Requirement (decided, not reopened):
+1. Fixed heights per player state, no live head tracking and no view sway. States: standing, crouched, swimming / in water,
+   jumping / falling.
+2. The heights come from the model. When a player model is precached (terror.mdl, sas.mdl and the models/player.mdl fallback),
+   the game reads that model's pose for each state at level pitch (the middle blend of the aim sequences), takes the eye as the
+   "Bip01 Head" bone plus one eye offset in that bone's frame, and keeps the result per model (each model computed once).
+   Setting a model on a player (spawn, team change, model change) only looks up the stored result.
+3. The collision hulls do not change (standing 72, crouched 36).
+4. Hull rule: if a state's computed eye is above the top of that state's hull, that state keeps the stock height. Expected with
+   today's models: crouched keeps 12 (eyes about 47 above the feet > 36); standing, jumping and swimming move to the eyes (about
+   22 instead of 28, about 58 above the feet).
+5. The server and the client's prediction use identical heights at all times (the view origin is also the shot origin).
+
+Acceptance criteria (each in single-player AND multiplayer, unless stated):
+AC1  Given terror.mdl and sas.mdl are installed, when the server precaches the player models, then each model's per-state eye
+     heights are computed once and stored, and a TF log line reports each model's heights per state (and which states kept the
+     stock height by the hull rule).
+AC2  Given a player standing on flat ground wearing terror (Rebel / SP) or sas (Special Force), when seen from the side in third
+     person / by a second client, then the first-person camera point is at the model's eyes (judged by the human on screenshots),
+     no longer above the head.
+AC3  Given a crouched player, then the camera stays at the stock crouched height (12), because the computed crouched eye is
+     above the 36 hull (hull rule).
+AC4  Given a player who jumps or falls with the standing hull, then the jumping / falling height is used; given a player ducked in
+     the air (ducked jump), then the crouched height is used.
+AC5  Given a player in water (swimming / treading water), then the swimming height is used; the "head under water" test
+     (drowning, underwater view) follows the new eye; at the water surface the view does not flicker between heights.
+AC6  Given a player on a ladder, then the standing height is used (crouched if ducked).
+AC7  When the player changes state (stand <-> crouch, ground <-> air, out of <-> into water), then the camera moves smoothly
+     between the two heights, like the duck blend today; no jump in the view.
+AC8  Given the player changes team / model (MP: Rebel <-> Special Force), then the heights of the new model apply from the next
+     spawn / model change, looked up from the precache result, with no new calculation.
+AC9  Server and client agree: with client prediction on (listen server and a second client in MP; SP), the predicted view height
+     equals the server's in every state; shots start at the same point on both (no prediction error or shot mismatch).
+AC10 Everything that uses the player's eye follows it: shots and traces, the PVS / anti-wallhack visibility origin (P13q), AI sight
+     of the player, first-person spectating of another player. There is no separate shooting height.
+AC11 SyPB bots (MP) use the same heights as human players for their camera and aim origin; the bot code has no hard-coded eye
+     height of its own left (if it had one, it now uses the player's eye).
+AC12 The dead view (-8) and the free / chase spectator views are unchanged.
+AC13 NPC players (Black Ops, zombie) are unchanged: same sight and shot heights as before this task.
+AC14 The view model (v_) moves down with the camera; no v_ re-tune in this task (anything the human finds wrong on the screenshots
+     becomes a separate task).
+AC15 Test build: self-tests cover the stored per-model results (computed once per model, looked up on set), the per-state heights,
+     the hull rule (a state above its hull keeps the stock height), the fallbacks (AC17, AC18) and server / client parity; they
+     pass. A real-build smoke run passes in SP and MP.
+AC16 Evidence: test-build runs in SP and MP with screenshots (side / third-person, camera point vs the model's head) standing,
+     crouched, jumping and in water, for terror and sas, compared side by side with the old height; judged by eye by the human
+     (no measured-fit criterion beyond the hull rule). The game is launched only with scripts\run.bat in an agent worktree /
+     separate dist, never the user's dist\x64.
+
+Edge cases & error handling:
+AC17 A precached player model without "Bip01 Head", or without the sequence for a state: every state that cannot be computed
+     keeps the stock height; a TF log line names the model and the state; nothing fails or crashes.
+AC18 A model set on a player that was never precached (e.g. a client model key the server did not precache): the stock heights
+     apply and a TF log line says so; no late calculation.
+AC19 Before the client has received the server's heights it predicts with the stock heights; the heights should arrive before the
+     player's first spawn if the engine allows it.
+AC20 If the stock engine cannot give the server a precached model's bones at precache time, the architect stops and reports it;
+     the human decides (no silent switch to "calculate when the model is set").
+
+Out of scope:
+- Collision hulls, maps, the engine (unmodified Xash3D FWGS).
+- Per-frame head tracking, view bob or sway changes.
+- New player models, editing the models, a per-model eye offset (one shared offset, judged on screenshots).
+- NPC players' eye heights (Q11).
+- A v_ model re-tune (Q9).

@@ -1142,3 +1142,127 @@ None. The human said yes to this separate task on 2026-12-02 and approved the re
 
 - [x] This section approved by the human on 2026-12-02; the feature-list and task-description gates are waived (as for P14q); the
   human verifies the finished work.
+
+## P15z addition — first-person camera at the player model's eyes (2026-12-04)
+
+Status: **Q1 to Q12 answered by the human on 2026-12-04 ("accept all": every recommended answer).** Open questions: **12 of 12
+resolved.** Section APPROVED by the human on 2026-12-04. Task: `p15z-eye-height-camera/` (feature-list and description gates waived, Q12).
+
+Requested by the human on 2026-12-04 (in conversation, relayed by the coordinator): the first-person camera must be at the player
+model's eyes.
+
+### Goal
+
+Today the first-person camera sits at the stock Half-Life heights (28 above the hull centre standing, 12 crouched): standing, that is
+64 units above the feet, above the top of the terror / sas head (about 62), so the player looks out from over his own head. The
+outcome: in every player state the camera (which is also where shots start) sits at the eyes of the model the player is wearing,
+wherever the collision hull allows it, with heights that come from the model itself, so a new or changed player model needs no
+hand-typed numbers.
+
+### Already decided (human, 2026-12-04; not reopened here)
+
+1. **Fixed heights per player state, no live bone tracking** (no view sway). States: standing, crouched, swimming / in water,
+   jumping / falling.
+2. **Heights calculated from the model, at precache.** When a player model is precached (the server's player precache step loads
+   `terror.mdl`, `sas.mdl` and the `models/player.mdl` fallback), the game reads that model's pose for each state at level pitch
+   (the middle blend of the 9-blend aim sequences), takes the eye as the `Bip01 Head` bone plus an eye offset in that bone's frame,
+   and keeps the result per model (each model computed once). Setting a model on a player (spawn, team change, model change) only
+   looks up the stored result. Movement uses the stored height for the current state; changes between states stay smooth, like the
+   duck blend today. (Updated by the human 2026-12-04: "calculate at precache", not when the model is set on a player.)
+3. **Collision hulls unchanged** (standing 72, crouched 36). Map clip hulls are baked at compile time and the engine is stock;
+   deriving the hull from hitboxes is impossible.
+4. **Hull rule:** if a state's computed eye is above the top of that state's hull, that state keeps the stock height. Measured today:
+   crouched eyes about 47 above the feet are above the 36 hull, so crouched keeps 12 (30 above the feet); standing, jumping and
+   swimming eyes about 58 above the feet fit the 72 hull, so they move to the eyes (view offset about 22 instead of 28).
+5. **Server and client prediction use identical numbers** (the view origin is also the shot origin). The coordinator proposed that
+   the server computes and sends them to the client; the mechanism is the architect's, the identical-numbers rule is a constraint.
+
+### What exists today (checked 2026-12-04)
+
+- Stock heights in two places: the server's `VEC_VIEW` / `VEC_DUCK_VIEW` and the shared player movement's own copies (also a dead
+  view height of -8). The player spawn, the NPC player base (`CBaseNpcPlayer`: Black Ops, zombie) and two stock HL monsters use the
+  server values.
+- Things that read the eye height today and will follow the change unless the human says otherwise: where shots and traces start,
+  the PVS / anti-wallhack visibility origin (P13q), AI sight of the player, the movement code's "eyes under water" test (water level
+  3: drowning, underwater view), first-person spectating of another player.
+- terror.mdl / sas.mdl: no eye bone or eye attachment, model eye position (0,0,0), `Bip01 Head` present (head hitbox on it). Nose
+  tip in the head-bone frame: terror about (7.8, 4.1, 0), sas about (7.1, 3.6, 0). Swim / tread-water and jump poses not measured yet.
+
+### Scope & assumptions
+
+In scope:
+- Players (human clients and SyPB bots, which are players) in single-player and multiplayer: the per-model, per-state eye heights
+  computed at precache, the hull rule, smooth changes between states, identical numbers on server and client.
+- Test-build self-tests for the stored per-model results and the per-state heights (including the hull rule); evidence runs in the
+  test build in SP and MP (side / third-person screenshots comparing the camera position with the model's head, standing, crouched,
+  jumping, in water, for terror and sas); a real-build smoke run. Judged by eye on screenshots; no measured-fit criterion beyond the
+  hull rule. Game runs only through `scripts\run.bat` in an agent worktree / separate dist, never the user's `dist\x64`.
+
+Out of scope (unless an answer below moves it in):
+- Collision hulls, maps, the engine.
+- Per-frame head tracking, view bob or sway changes.
+- New player models or editing the models.
+
+### Constraints that affect the stack
+
+None beyond the decided stack: game code only (server, shared movement, client), stock engine, Windows x64, SP and MP. The
+precache-time calculation depends on the server being able to read a precached model's bones at that moment, and the client must
+have the same numbers before it predicts its first move (see Q2).
+
+### Open questions
+
+- [x] **Q1 — Model without `Bip01 Head`, or a pose missing.** If a precached player model lacks `Bip01 Head` or the sequence for a
+  state (e.g. an HL `models/player.mdl` with different sequence names), what happens? Recommended: every state that cannot be
+  computed keeps the stock height, and a `TF...` log line names the model and state; nothing fails.
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: every state that cannot be computed keeps the stock height; a `TF...` log line names the model and state; nothing fails.
+- [x] **Q2 — Cases where "calculate at precache" may not work.** (a) A model set on a player that was never precached (a client
+  model key the server did not precache, or a model added later): recommended, the stock heights apply and a log line says so (no
+  late calculation). (b) The client needs the numbers before its first predicted move; if the server's numbers reach the client
+  only after it spawns, recommended, the client predicts with the stock heights until they arrive, and the architect makes them
+  arrive before the first spawn if the engine allows. (c) If the stock engine does not expose a model's bone data at precache time
+  on the server, the architect reports it and the human decides (no silent switch to "calculate on set"). Agree?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: (a) a never-precached model gets the stock heights and a log line; (b) the client predicts with the stock heights until the server's numbers arrive, and the architect makes them arrive before the first spawn if the engine allows; (c) if the server cannot read a precached model's bones at precache time, the architect reports it and the human decides (no silent switch to "calculate on set").
+- [x] **Q3 — Eye offset in the head-bone frame.** One offset shared by every player model (recommended; terror and sas have nearly
+  the same nose position), chosen by the architect a little above / behind the nose tip and judged by the human on screenshots; or
+  a per-model value?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: one offset shared by every player model, chosen by the architect a little above / behind the nose tip, judged by the human on screenshots.
+- [x] **Q4 — Jumping while ducked, and the jump pose.** A ducked jump uses the crouched hull. Recommended: a player who is ducked
+  uses the crouched height whether on the ground or in the air; the jumping / falling height applies only with the standing hull.
+  The jump pose is the model's jump sequence at its middle frame (architect to confirm the sequence). Agree?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: a ducked player uses the crouched height on the ground and in the air; the jumping / falling height applies only with the standing hull; the jump pose is the model's jump sequence at its middle frame (architect confirms the sequence).
+- [x] **Q5 — Swimming and the "eyes under water" test.** The swim state uses the swim / tread-water pose. The movement code decides
+  "head under water" (drowning, underwater view) from the eye height, so lower eyes go under water a little later when wading
+  deeper. Recommended: that test follows the new eye (it is where the camera is), and the architect makes sure the switch between
+  the in-water and standing heights cannot flicker at the surface. Agree?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: the swim state uses the swim / tread-water pose; the "head under water" test follows the new eye; the switch between the in-water and standing heights must not flicker at the surface.
+- [x] **Q6 — Ladder.** No ladder state was listed. Recommended: on a ladder the standing (or crouched, if ducked) height applies.
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: on a ladder the standing height applies (crouched if ducked).
+- [x] **Q7 — Dead and spectator views.** Recommended: the dead view (-8) and free / chase spectator views stay as today; first-person
+  spectating of another player shows that player's new eye height automatically.
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: the dead view (-8) and free / chase spectator views stay as today; first-person spectating of another player shows that player's new eye height.
+- [x] **Q8 — Everything that uses the eye follows it.** Shots, traces, the PVS / anti-wallhack origin and AI sight of the player all
+  start about 6 units lower when standing (so a player sees and shoots over slightly less cover). Recommended: accept; no separate
+  shooting height. Agree?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: accepted: shots, traces, the PVS / anti-wallhack origin and AI sight of the player all follow the new eye; no separate shooting height.
+- [x] **Q9 — View model (v_) position.** The v_ model is drawn at the camera, so it moves down with it and its place on screen does
+  not change. Recommended: no v_ re-tune in this task; if the human sees something wrong on the screenshots, a separate task.
+  Scope zoom / reticles are screen-space and unaffected.
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: no v_ re-tune in this task; anything wrong seen on the screenshots becomes a separate task.
+- [x] **Q10 — SyPB bots.** Bots are players, so their camera and aim origin get the same heights through the same movement code.
+  Recommended: no bot-specific change; the architect checks the bot code has no own hard-coded eye height and, if it has, makes it
+  use the player's eye. Agree?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: no bot-specific change; the architect checks the bot code for its own hard-coded eye height and, if found, makes it use the player's eye.
+- [x] **Q11 — NPC players (Black Ops, zombie).** They use the stock heights for their sight and shot origin; they have no camera.
+  (a) Leave them unchanged in this task **(rec.)**: the requirement is the first-person camera, and touching NPC eyes would also
+  pull in the NPC death-on-the-floor evidence rule; or (b) give them their own model's computed heights with the same rule.
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: (a) NPC players (Black Ops, zombie) are unchanged in this task.
+- [x] **Q12 — Flow.** Recommended: as for P14q / P14v, the feature-list and task-description gates are waived; the product owner
+  writes `p15z-eye-height-camera/description.txt` from this section and the human verifies the finished work (screenshots in SP and
+  MP). Or review each step?
+  **Answer (human, 2026-12-04, "accept all", relayed by the coordinator):** as recommended: the feature-list and task-description gates are waived; the product owner writes `p15z-eye-height-camera/description.txt` from this section; the human verifies the finished work (screenshots in SP and MP).
+
+### Approval
+
+- [x] Open questions Q1 to Q12 answered by the human on 2026-12-04 ("accept all", relayed by the coordinator).
+- [x] This section approved by the human on 2026-12-04; the feature-list and task-description gates are waived (Q12); the human
+  verifies the finished work.

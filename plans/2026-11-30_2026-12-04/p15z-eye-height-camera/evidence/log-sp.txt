@@ -1,0 +1,532 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFEYE model=models/player.mdl idx=70 ofs=(3 3 0) aim=mp5 stand=31(eye 31.04) duck=12(hull 18.80) swim=20.5(eye 20.48) jump=32.5(eye 32.52) key=31,12,20.5,32.5
+TFEYE fallback model=models/player.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/terror/terror.mdl idx=71 ofs=(3 3 0) aim=ak47 stand=20.25(eye 20.30) duck=12(hull 21.28) swim=18.5(eye 18.60) jump=13.5(eye 13.60) key=20.25,12,18.5,13.5
+TFEYE fallback model=models/player/terror/terror.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/sas/sas.mdl idx=72 ofs=(3 3 0) aim=ak47 stand=18.25(eye 18.37) duck=12(hull 18.76) swim=18.5(eye 18.60) jump=11.25(eye 11.36) key=18.25,12,18.5,11.25
+TFEYE fallback model=models/player/sas/sas.mdl state=duck reason=hull stock=12
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,13.5
+TFEYE client key=20.25,12,18.5,13.5 src=physinfo
+===EYE-SELFTEST 
+PASS P15z constants: Stock() is 28, 12, 28, 28
+PASS P15z constants: hull tops and bottoms 36 / -36 / 18 / -18
+PASS P15z constants: the approach is exactly 1/16 per msec, the duck origin shift 18
+PASS P15z constants: StateName 0..3 and 9
+PASS P15z constants: StockFor
+PASS P15z quantize: nearest 0.25
+PASS P15z quantize: NaN stays NaN
+PASS P15z hull rule: stand 21.83 -> 21.75 Eye
+PASS P15z hull rule: stand 36 (equal to the top) is kept
+PASS P15z hull rule: stand 36.2 -> 28 Hull
+PASS P15z hull rule: duck 26.5 -> 12 Hull
+PASS P15z hull rule: duck 18 is kept
+PASS P15z hull rule: stand -36 (at the bottom) -> 28 Below
+PASS P15z hull rule: NaN -> 28 Missing
+PASS P15z hull rule: not computed -> 28 Missing
+PASS P15z hull rule: duck -18.5 -> 12 Below
+PASS P15z hull rule: a null verdict pointer is allowed
+PASS P15z hull rule: verdict names
+PASS P15z format: 21.75,12,21.5,23
+PASS P15z parse: round trip is exact
+PASS P15z format: the stock key
+PASS P15z format: a 4-byte buffer gives 0
+PASS P15z format: no buffer gives 0
+PASS P15z format: no backslash or quote (physinfo safe)
+PASS P15z parse: bad texts fail and leave *out untouched
+PASS P15z parse: a null output fails
+PASS P15z pick state: dead
+PASS P15z pick state: noMove
+PASS P15z pick state: duck blend
+PASS P15z pick state: ducking on ground
+PASS P15z pick state: ducking in air
+PASS P15z pick state: ducking on ladder
+PASS P15z pick state: ducking in water
+PASS P15z pick state: ladder
+PASS P15z pick state: ladder in water
+PASS P15z pick state: noclip in the air
+PASS P15z pick state: wading on the ground
+PASS P15z pick state: water in the air
+PASS P15z pick state: in the air
+PASS P15z pick state: on the ground
+PASS P15z pick state: a null state pointer is allowed
+PASS P15z non-duck state: ground -> stand, water -> swim, air -> jump
+PASS P15z approach: msec / 16 per command, never past the target
+PASS P15z approach: equal, msec 0 and -5 leave it unchanged
+PASS P15z approach: 1-msec steps reach 21.75 after 156 steps, every value a multiple of 1/16
+PASS P15z duck blend: f 0 is the start height, f 1 is duck - 18
+PASS P15z duck blend: the stock formula at 0.5 is 11
+PASS P15z duck blend: a water start uses the swim height
+PASS P15z duck blend: a bad start state falls back to stand
+PASS P15z surface: a water level toggling every command moves the view by at most msec / 16 and stays between swim and jump
+PASS P15z model models/player/terror/terror.mdl: Evaluate succeeds and the head bone exists
+  models/player/terror/terror.mdl stand: raw=20.30 height=20.25 verdict=eye upper=ref_aim_ak47 gait=idle1 reason=
+  models/player/terror/terror.mdl duck: raw=21.28 height=12 verdict=hull upper=crouch_aim_ak47 gait=crouch_idle reason=
+  models/player/terror/terror.mdl swim: raw=18.60 height=18.5 verdict=eye upper=treadwater gait= reason=
+  models/player/terror/terror.mdl jump: raw=13.60 height=13.5 verdict=eye upper=ref_aim_ak47 gait=jump reason=
+PASS P15z model models/player/terror/terror.mdl: stand is computed from the eye (verdict Eye, 15..30)
+PASS P15z model models/player/terror/terror.mdl: crouched keeps the stock 12 by the hull rule
+PASS P15z model models/player/terror/terror.mdl: jump and swim are computed with a finite raw z
+PASS P15z model models/player/terror/terror.mdl: sequences used are ref_aim_ak47 + idle1, crouch_aim_ak47 + crouch_idle, jump, treadwater
+PASS P15z model models/player/terror/terror.mdl: a second Evaluate is bit identical
+PASS P15z model models/player/sas/sas.mdl: Evaluate succeeds and the head bone exists
+  models/player/sas/sas.mdl stand: raw=18.37 height=18.25 verdict=eye upper=ref_aim_ak47 gait=idle1 reason=
+  models/player/sas/sas.mdl duck: raw=18.76 height=12 verdict=hull upper=crouch_aim_ak47 gait=crouch_idle reason=
+  models/player/sas/sas.mdl swim: raw=18.60 height=18.5 verdict=eye upper=treadwater gait= reason=
+  models/player/sas/sas.mdl jump: raw=11.36 height=11.25 verdict=eye upper=ref_aim_ak47 gait=jump reason=
+PASS P15z model models/player/sas/sas.mdl: stand is computed from the eye (verdict Eye, 15..30)
+PASS P15z model models/player/sas/sas.mdl: crouched keeps the stock 12 by the hull rule
+PASS P15z model models/player/sas/sas.mdl: jump and swim are computed with a finite raw z
+PASS P15z model models/player/sas/sas.mdl: sequences used are ref_aim_ak47 + idle1, crouch_aim_ak47 + crouch_idle, jump, treadwater
+PASS P15z model models/player/sas/sas.mdl: a second Evaluate is bit identical
+PASS P15z fallback: no Bip01 Head -> every state Missing no-head, key 28,12,28,28
+PASS P15z fallback: no jump sequence -> only jump Missing (no-seq:jump)
+PASS P15z fallback: no treadwater -> swim is used (Q-Y2); neither -> only swim Missing
+PASS P15z fallback: ref_aim with 3 blends -> stand and jump Missing (blends:3), duck and swim unchanged
+PASS P15z fallback: jump in sequence group 1 -> jump Missing (seqgroup)
+PASS P15z fallback: a changed id, a 100-byte buffer and a null header -> false, every state bad-header, stock key
+  client key=20.25,12,18.5,13.5 server key=20.25,12,18.5,13.5
+PASS P15z parity: the client's own evaluation of the local model equals the server's tfeye key
+  predicted view_ofs.z=20.25
+PASS P15z parity: the predicted view height is one of the four heights
+PASS P15z delta: clientdata_t.view_ofs[2] is a signed float of 16 bits, multiplier 64
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+===EYE-SERVER-TEST 
+TFEYETEST single-player: ok   the store holds the precached player models
+TFEYETEST single-player: ok   models/player.mdl computed once
+TFEYE cached model=models/player.mdl idx=70
+TFEYETEST single-player: ok   a second precache of models/player.mdl returns the same index and does not compute
+TFEYETEST single-player: ok   models/player/terror/terror.mdl computed once
+TFEYE cached model=models/player/terror/terror.mdl idx=71
+TFEYETEST single-player: ok   a second precache of models/player/terror/terror.mdl returns the same index and does not compute
+TFEYETEST single-player: ok   models/player/sas/sas.mdl computed once
+TFEYE cached model=models/player/sas/sas.mdl idx=72
+TFEYETEST single-player: ok   a second precache of models/player/sas/sas.mdl returns the same index and does not compute
+TFEYETEST single-player: ok   the client's model is in the store
+TFEYETEST single-player: ok   the client's physinfo key equals the store key of its model
+TFEYETEST single-player: ok   standing on the ground: view_ofs.z is the stand height
+TFEYE stock p=1 idx=-1 why=test reason=not-precached key=28,12,28,28
+TFEYETEST single-player: ok   an unknown model index gets the stock key 28,12,28,28
+TFEYETEST single-player: ok   no late calculation for an unknown model
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=test key=20.25,12,18.5,13.5
+TFEYETEST single-player: ok   the model's own key is restored
+TFEYETEST single-player: ok   VEC_VIEW / VEC_DUCK_VIEW are still 28 / 12
+TFEYETEST single-player: ok   the tf_eye stock heights equal VEC_VIEW / VEC_DUCK_VIEW
+TFEYETEST single-player: skip NPC check (no NPC player alive)
+TFEYETEST single-player: PASS
+TFEYETEST single-player: entry models/player.mdl idx=70 key=31,12,20.5,32.5 computes=1
+TFEYETEST single-player:   stand=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST single-player:   duck=12 verdict=hull raw=18.80 upper=crouch_aim_mp5 gait=crouch_idle reason=
+TFEYETEST single-player:   swim=20.5 verdict=eye raw=20.48 upper=treadwater gait= reason=
+TFEYETEST single-player:   jump=32.5 verdict=eye raw=32.52 upper=ref_aim_mp5 gait=jump reason=
+TFEYETEST single-player: entry models/player/terror/terror.mdl idx=71 key=20.25,12,18.5,13.5 computes=1
+TFEYETEST single-player:   stand=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST single-player:   duck=12 verdict=hull raw=21.28 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST single-player:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST single-player:   jump=13.5 verdict=eye raw=13.60 upper=ref_aim_ak47 gait=jump reason=
+TFEYETEST single-player: entry models/player/sas/sas.mdl idx=72 key=18.25,12,18.5,11.25 computes=1
+TFEYETEST single-player:   stand=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST single-player:   duck=12 verdict=hull raw=18.76 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST single-player:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST single-player:   jump=11.25 verdict=eye raw=11.36 upper=ref_aim_ak47 gait=jump reason=
+TFEYETEST single-player: client 1 model=71 key=20.25,12,18.5,13.5 view_ofs.z=20.25
+===FIRSTPERSON-NEW-STAND 
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+TFEYE view side=client z=20.1118
+TFEYE view side=server p=1 state=stand z=20.1118
+TFEYE view side=client z=19.7435
+TFEYE view side=server p=1 state=stand z=19.7435
+TFEYE view side=client z=19.1221
+TFEYE view side=server p=1 state=stand z=19.1221
+TFEYE view side=client z=18.2873
+TFEYE view side=server p=1 state=stand z=18.2873
+TFEYE view side=client z=17.3284
+TFEYE view side=server p=1 state=stand z=17.3284
+TFEYE view side=client z=16.1484
+TFEYE view side=server p=1 state=stand z=16.1484
+TFEYE view side=client z=14.8263
+TFEYE view side=server p=1 state=stand z=14.8263
+TFEYE view side=client z=13.4736
+TFEYE view side=server p=1 state=stand z=13.4736
+TFEYE view side=client z=13.21
+TFEYE view side=server p=1 state=stand z=13.21
+TFEYE view side=client z=10.344
+TFEYE view side=server p=1 state=stand z=10.344
+TFEYE view side=client z=8.69664
+TFEYE view side=server p=1 state=stand z=8.69664
+TFEYE view side=client z=7.125
+TFEYE view side=server p=1 state=stand z=7.125
+TFEYE view side=client z=5.45559
+TFEYE view side=server p=1 state=stand z=5.45559
+TFEYE view side=client z=3.81037
+TFEYE view side=server p=1 state=stand z=3.81037
+TFEYE view side=client z=2.30566
+TFEYE view side=server p=1 state=stand z=2.30566
+TFEYE view side=client z=0.776407
+TFEYE view side=server p=1 state=stand z=0.776407
+TFEYE view side=client z=-0.657546
+TFEYE view side=server p=1 state=stand z=-0.657546
+TFEYE view side=client z=-1.89844
+TFEYE view side=server p=1 state=stand z=-1.89844
+TFEYE view side=client z=-3.07837
+TFEYE view side=server p=1 state=stand z=-3.07837
+TFEYE view side=client z=-4.09187
+TFEYE view side=server p=1 state=stand z=-4.09187
+TFEYE view side=client z=-4.87207
+TFEYE view side=server p=1 state=stand z=-4.87207
+TFEYE view side=client z=-5.49348
+TFEYE view side=server p=1 state=stand z=-5.49348
+TFEYE view side=client z=-5.86179
+TFEYE view side=server p=1 state=stand z=-5.86179
+TFEYE view side=client z=12
+TFEYE view side=server p=1 state=duck z=12
+===FIRSTPERSON-NEW-CROUCH 
+TFEYE view side=client z=13.0625
+TFEYE view side=server p=1 state=stand z=13.0625
+TFEYE view side=client z=14.0625
+TFEYE view side=server p=1 state=stand z=14.0625
+TFEYE view side=client z=15.125
+TFEYE view side=server p=1 state=stand z=15.125
+TFEYE view side=client z=16.1875
+TFEYE view side=server p=1 state=stand z=16.1875
+TFEYE view side=client z=17.1875
+TFEYE view side=server p=1 state=stand z=17.1875
+TFEYE view side=client z=18.25
+TFEYE view side=server p=1 state=stand z=18.25
+TFEYE view side=client z=19.3125
+TFEYE view side=server p=1 state=stand z=19.3125
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+TFEYE model=models/player.mdl idx=70 ofs=(3 3 0) aim=mp5 stand=31(eye 31.04) duck=12(hull 18.80) swim=20.5(eye 20.48) jump=32.5(eye 32.52) key=31,12,20.5,32.5
+TFEYE fallback model=models/player.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/terror/terror.mdl idx=71 ofs=(3 3 0) aim=ak47 stand=20.25(eye 20.30) duck=12(hull 21.28) swim=18.5(eye 18.60) jump=13.5(eye 13.60) key=20.25,12,18.5,13.5
+TFEYE fallback model=models/player/terror/terror.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/sas/sas.mdl idx=72 ofs=(3 3 0) aim=ak47 stand=18.25(eye 18.37) duck=12(hull 18.76) swim=18.5(eye 18.60) jump=11.25(eye 11.36) key=18.25,12,18.5,11.25
+TFEYE fallback model=models/player/sas/sas.mdl state=duck reason=hull stock=12
+TFEYE stock p=1 idx=71 why=recompute reason=not-precached key=28,12,28,28
+TFEYE view side=server p=1 state=stand z=21.25
+TFEYE client key=28,12,28,28 src=physinfo
+TFEYE view side=client z=22.3125
+TFEYE view side=server p=1 state=stand z=22.3125
+TFEYE view side=client z=23.375
+TFEYE view side=server p=1 state=stand z=23.375
+TFEYE view side=client z=24.375
+TFEYE view side=server p=1 state=stand z=24.375
+TFEYE view side=client z=25.4375
+TFEYE view side=server p=1 state=stand z=25.4375
+TFEYE view side=client z=26.5
+TFEYE view side=server p=1 state=stand z=26.5
+TFEYE view side=client z=27.5
+TFEYE view side=server p=1 state=stand z=27.5
+TFEYE view side=client z=28
+TFEYE view side=server p=1 state=stand z=28
+===FIRSTPERSON-OLD-STAND 
+TFEYE view side=client z=27.8412
+TFEYE view side=server p=1 state=stand z=27.8412
+TFEYE view side=client z=27.3439
+TFEYE view side=server p=1 state=stand z=27.3439
+TFEYE view side=client z=26.5391
+TFEYE view side=server p=1 state=stand z=26.5391
+TFEYE view side=client z=25.5285
+TFEYE view side=server p=1 state=stand z=25.5285
+TFEYE view side=client z=24.2158
+TFEYE view side=server p=1 state=stand z=24.2158
+TFEYE view side=client z=22.6875
+TFEYE view side=server p=1 state=stand z=22.6875
+TFEYE view side=client z=20.975
+TFEYE view side=server p=1 state=stand z=20.975
+TFEYE view side=client z=19.1095
+TFEYE view side=server p=1 state=stand z=19.1095
+TFEYE view side=client z=17.2422
+TFEYE view side=server p=1 state=stand z=17.2422
+TFEYE view side=client z=15.2932
+TFEYE view side=server p=1 state=stand z=15.2932
+TFEYE view side=client z=13.1623
+TFEYE view side=server p=1 state=stand z=13.1623
+TFEYE view side=client z=11
+TFEYE view side=server p=1 state=stand z=11
+TFEYE view side=client z=8.96435
+TFEYE view side=server p=1 state=stand z=8.96435
+TFEYE view side=client z=6.83068
+TFEYE view side=server p=1 state=stand z=6.83068
+TFEYE view side=client z=6.45957
+TFEYE view side=server p=1 state=stand z=6.45957
+TFEYE view side=client z=2.77706
+TFEYE view side=server p=1 state=stand z=2.77706
+TFEYE view side=client z=0.919751
+TFEYE view side=server p=1 state=stand z=0.919751
+TFEYE view side=client z=-0.6875
+TFEYE view side=server p=1 state=stand z=-0.6875
+TFEYE view side=client z=-2.21579
+TFEYE view side=server p=1 state=stand z=-2.21579
+TFEYE view side=client z=-3.45783
+TFEYE view side=server p=1 state=stand z=-3.45783
+TFEYE view side=client z=-4.53906
+TFEYE view side=server p=1 state=stand z=-4.53906
+TFEYE view side=client z=-5.34394
+TFEYE view side=server p=1 state=stand z=-5.34394
+TFEYE view side=client z=-5.82098
+TFEYE view side=server p=1 state=stand z=-5.82098
+TFEYE view side=client z=12
+TFEYE view side=server p=1 state=duck z=12
+===FIRSTPERSON-OLD-CROUCH 
+TFEYE view side=client z=13.0625
+TFEYE view side=server p=1 state=stand z=13.0625
+TFEYE view side=client z=14.0625
+TFEYE view side=server p=1 state=stand z=14.0625
+TFEYE view side=client z=15.125
+TFEYE view side=server p=1 state=stand z=15.125
+TFEYE view side=client z=16.1875
+TFEYE view side=server p=1 state=stand z=16.1875
+TFEYE view side=client z=17.1875
+TFEYE view side=server p=1 state=stand z=17.1875
+TFEYE view side=client z=18.25
+TFEYE view side=server p=1 state=stand z=18.25
+TFEYE view side=client z=19.3125
+TFEYE view side=server p=1 state=stand z=19.3125
+TFEYE view side=client z=20.375
+TFEYE view side=server p=1 state=stand z=20.375
+TFEYE view side=client z=21.375
+TFEYE view side=server p=1 state=stand z=21.375
+TFEYE view side=client z=22.4375
+TFEYE view side=server p=1 state=stand z=22.4375
+TFEYE view side=client z=23.4375
+TFEYE view side=server p=1 state=stand z=23.4375
+TFEYE view side=client z=24.5625
+TFEYE view side=server p=1 state=stand z=24.5625
+TFEYE view side=client z=25.5625
+TFEYE view side=server p=1 state=stand z=25.5625
+TFEYE view side=client z=26.5625
+TFEYE view side=server p=1 state=stand z=26.5625
+TFEYE view side=client z=27.625
+TFEYE view side=server p=1 state=stand z=27.625
+TFEYE view side=client z=28
+TFEYE view side=server p=1 state=stand z=28
+TFEYE model=models/player.mdl idx=70 ofs=(3 3 0) aim=mp5 stand=31(eye 31.04) duck=12(hull 18.80) swim=20.5(eye 20.48) jump=32.5(eye 32.52) key=31,12,20.5,32.5
+TFEYE fallback model=models/player.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/terror/terror.mdl idx=71 ofs=(3 3 0) aim=ak47 stand=20.25(eye 20.30) duck=12(hull 21.28) swim=18.5(eye 18.60) jump=13.5(eye 13.60) key=20.25,12,18.5,13.5
+TFEYE fallback model=models/player/terror/terror.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/sas/sas.mdl idx=72 ofs=(3 3 0) aim=ak47 stand=18.25(eye 18.37) duck=12(hull 18.76) swim=18.5(eye 18.60) jump=11.25(eye 11.36) key=18.25,12,18.5,11.25
+TFEYE fallback model=models/player/sas/sas.mdl state=duck reason=hull stock=12
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=recompute key=20.25,12,18.5,13.5
+TFEYE view side=server p=1 state=stand z=27
+TFEYE client key=20.25,12,18.5,13.5 src=physinfo
+TFEYE view side=client z=25.9375
+TFEYE view side=server p=1 state=stand z=25.9375
+TFEYE view side=client z=24.875
+TFEYE view side=server p=1 state=stand z=24.875
+TFEYE view side=client z=23.8125
+TFEYE view side=server p=1 state=stand z=23.8125
+TFEYE view side=client z=22.8125
+TFEYE view side=server p=1 state=stand z=22.8125
+TFEYE view side=client z=21.75
+TFEYE view side=server p=1 state=stand z=21.75
+TFEYE view side=client z=20.75
+TFEYE view side=server p=1 state=stand z=20.75
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+===SIDE-STAND 
+TFEYE view side=client z=20.1118
+TFEYE view side=server p=1 state=stand z=20.1118
+TFEYE view side=client z=19.7435
+TFEYE view side=server p=1 state=stand z=19.7435
+TFEYE view side=client z=19.1221
+TFEYE view side=server p=1 state=stand z=19.1221
+TFEYE view side=client z=18.3419
+TFEYE view side=server p=1 state=stand z=18.3419
+TFEYE view side=client z=17.2633
+TFEYE view side=server p=1 state=stand z=17.2633
+TFEYE view side=client z=16.1484
+TFEYE view side=server p=1 state=stand z=16.1484
+TFEYE view side=client z=14.8263
+TFEYE view side=server p=1 state=stand z=14.8263
+TFEYE view side=client z=13.4736
+TFEYE view side=server p=1 state=stand z=13.4736
+TFEYE view side=client z=11.9443
+TFEYE view side=server p=1 state=stand z=11.9443
+TFEYE view side=client z=10.4396
+TFEYE view side=server p=1 state=stand z=10.4396
+TFEYE view side=client z=8.79441
+TFEYE view side=server p=1 state=stand z=8.79441
+TFEYE view side=client z=7.125
+TFEYE view side=server p=1 state=stand z=7.125
+TFEYE view side=client z=5.45559
+TFEYE view side=server p=1 state=stand z=5.45559
+TFEYE view side=client z=3.90604
+TFEYE view side=server p=1 state=stand z=3.90604
+TFEYE view side=client z=2.30566
+TFEYE view side=server p=1 state=stand z=2.30566
+TFEYE view side=client z=0.863959
+TFEYE view side=server p=1 state=stand z=0.863959
+TFEYE view side=client z=-0.576268
+TFEYE view side=server p=1 state=stand z=-0.576268
+TFEYE view side=client z=-1.89844
+TFEYE view side=server p=1 state=stand z=-1.89844
+TFEYE view side=client z=-3.07837
+TFEYE view side=server p=1 state=stand z=-3.07837
+TFEYE view side=client z=-4.03729
+TFEYE view side=server p=1 state=stand z=-4.03729
+TFEYE view side=client z=-4.87207
+TFEYE view side=server p=1 state=stand z=-4.87207
+TFEYE view side=client z=-5.49348
+TFEYE view side=server p=1 state=stand z=-5.49348
+TFEYE view side=client z=-5.86179
+TFEYE view side=server p=1 state=stand z=-5.86179
+TFEYE view side=client z=12
+TFEYE view side=server p=1 state=duck z=12
+===SIDE-CROUCH 
+TFEYE view side=client z=13.0625
+TFEYE view side=server p=1 state=stand z=13.0625
+TFEYE view side=client z=14.0625
+TFEYE view side=server p=1 state=stand z=14.0625
+TFEYE view side=client z=15.125
+TFEYE view side=server p=1 state=stand z=15.125
+TFEYE view side=client z=16.1875
+TFEYE view side=server p=1 state=stand z=16.1875
+TFEYE view side=client z=17.25
+TFEYE view side=server p=1 state=stand z=17.25
+TFEYE view side=client z=18.25
+TFEYE view side=server p=1 state=stand z=18.25
+TFEYE view side=client z=19.3125
+TFEYE view side=server p=1 state=stand z=19.3125
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+===SIDE-JUMP 
+TFEYE view side=client z=19.1875
+TFEYE view side=server p=1 state=air z=19.1875
+TFEYE view side=client z=18.1875
+TFEYE view side=server p=1 state=air z=18.1875
+TFEYE view side=client z=17.125
+TFEYE view side=server p=1 state=air z=17.125
+TFEYE view side=client z=16.125
+TFEYE view side=server p=1 state=air z=16.125
+TFEYE view side=client z=15.0625
+TFEYE view side=server p=1 state=air z=15.0625
+TFEYE view side=client z=14
+TFEYE view side=server p=1 state=air z=14
+TFEYE view side=client z=13.5
+TFEYE view side=server p=1 state=air z=13.5
+===SIDE-JUMP-A 
+TFEYE view side=client z=14.5
+TFEYE view side=server p=1 state=stand z=14.5
+TFEYE view side=client z=15.5625
+TFEYE view side=server p=1 state=stand z=15.5625
+TFEYE view side=client z=16.625
+TFEYE view side=server p=1 state=stand z=16.625
+TFEYE view side=client z=17.6875
+TFEYE view side=server p=1 state=stand z=17.6875
+TFEYE view side=client z=18.6875
+TFEYE view side=server p=1 state=stand z=18.6875
+TFEYE view side=client z=19.75
+TFEYE view side=server p=1 state=stand z=19.75
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+===SIDE-JUMP-B 
+===SIDE-JUMP-C 
+===WADE 
+TFEYE view side=server p=1 state=air z=19.1875
+TFEYE view side=client z=18.125
+TFEYE view side=server p=1 state=air z=18.125
+TFEYE view side=client z=17.0625
+TFEYE view side=server p=1 state=air z=17.0625
+TFEYE view side=client z=16.0625
+TFEYE view side=server p=1 state=air z=16.0625
+TFEYE view side=client z=15
+TFEYE view side=server p=1 state=air z=15
+TFEYE view side=client z=14
+TFEYE view side=server p=1 state=air z=14
+TFEYE view side=client z=13.5
+TFEYE view side=server p=1 state=air z=13.5
+TFEYE view side=client z=14.5
+TFEYE view side=server p=1 state=swim z=14.5
+TFEYE view side=client z=15.5625
+TFEYE view side=server p=1 state=swim z=15.5625
+TFEYE view side=client z=16.625
+TFEYE view side=server p=1 state=swim z=16.625
+TFEYE view side=client z=17.875
+TFEYE view side=server p=1 state=swim z=17.875
+TFEYE view side=client z=18.5
+TFEYE view side=server p=1 state=swim z=18.5
+===TREAD 
+TFEYE view side=server p=1 state=air z=17.4375
+TFEYE view side=client z=16.4375
+TFEYE view side=server p=1 state=air z=16.4375
+TFEYE view side=client z=15.375
+TFEYE view side=server p=1 state=air z=15.375
+TFEYE view side=client z=14.3125
+TFEYE view side=server p=1 state=air z=14.3125
+TFEYE view side=client z=13.5
+TFEYE view side=server p=1 state=air z=13.5
+TFEYE view side=client z=14.5625
+TFEYE view side=server p=1 state=swim z=14.5625
+TFEYE view side=client z=15.5625
+TFEYE view side=server p=1 state=swim z=15.5625
+TFEYE view side=client z=16.625
+TFEYE view side=server p=1 state=swim z=16.625
+TFEYE view side=client z=17.6875
+TFEYE view side=server p=1 state=swim z=17.6875
+TFEYE view side=client z=18.5
+TFEYE view side=server p=1 state=swim z=18.5
+===LADDER 
+TFEYE view side=server p=1 state=air z=17.4375
+TFEYE view side=client z=16.375
+TFEYE view side=server p=1 state=air z=16.375
+TFEYE view side=client z=15.375
+TFEYE view side=server p=1 state=air z=15.375
+TFEYE view side=client z=14.3125
+TFEYE view side=server p=1 state=air z=14.3125
+TFEYE view side=client z=13.5
+TFEYE view side=server p=1 state=stand z=13.5
+TFEYE view side=client z=14.5
+TFEYE view side=server p=1 state=stand z=14.5
+TFEYE view side=client z=15.5625
+TFEYE view side=server p=1 state=stand z=15.5625
+TFEYE view side=client z=16.625
+TFEYE view side=server p=1 state=stand z=16.625
+TFEYE view side=client z=17.625
+TFEYE view side=server p=1 state=stand z=17.625
+TFEYE view side=client z=18.6875
+TFEYE view side=server p=1 state=stand z=18.6875
+TFEYE view side=client z=19.75
+TFEYE view side=server p=1 state=stand z=19.75
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+TFEYE view side=client z=19.1875
+TFEYE view side=server p=1 state=air z=19.1875
+TFEYE view side=client z=18.1875
+TFEYE view side=server p=1 state=air z=18.1875
+TFEYE view side=client z=17.125
+TFEYE view side=server p=1 state=air z=17.125
+TFEYE view side=client z=15.9375
+TFEYE view side=server p=1 state=air z=15.9375
+TFEYE view side=client z=15.0625
+TFEYE view side=server p=1 state=air z=15.0625
+TFEYE view side=client z=14
+TFEYE view side=server p=1 state=air z=14
+TFEYE view side=client z=13.5
+TFEYE view side=server p=1 state=air z=13.5
+TFEYE view side=client z=14.5
+TFEYE view side=server p=1 state=stand z=14.5
+TFEYE view side=client z=15.5625
+TFEYE view side=server p=1 state=stand z=15.5625
+TFEYE view side=client z=16.625
+TFEYE view side=server p=1 state=stand z=16.625
+TFEYE view side=client z=17.625
+TFEYE view side=server p=1 state=stand z=17.625
+TFEYE view side=client z=18.6875
+TFEYE view side=server p=1 state=stand z=18.6875
+TFEYE view side=client z=19.75
+TFEYE view side=server p=1 state=stand z=19.75
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+===FALL 
+===FALL-A 
+===FALL-B 
+===DEAD 
+TFEYE view side=client z=-8
+===EYE-DONE 
+================================================================================
+================================================================================
