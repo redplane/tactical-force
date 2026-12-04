@@ -1,0 +1,25 @@
+P15w: the AUG A1 replaces the AUG A2 (class weapon_auga1, code aug-a1, the human's model on the named 11-animation set)
+
+Human (2026-12-04): "I just updated aug a1 model in D:\big-projects\tactical-force\skins\build_aug. For now, in this game, we have aug-a2.
+Remove it, change the weapon class to weapon_auga1 and the model folder name must be aug-a1. Remove aug-a2 resources and use aug-a1.
+The sound of weapon could be found at: C:\Users\Techbank Software\Downloads\twinke_masta_aug_on_drzoidburg_anima"
+
+Done:
+- Game code (redplane/PrimeXT, tf-base-143): weapon_auga2 / aug-a2 / AUG A2 renamed to weapon_auga1 / aug-a1 / AUG A1 everywhere (files aug_a1.{h,cpp},
+  weapon_auga1.{h,cpp}, auga1_fire_event.{h,cpp}, CAugA1WeaponContext, WEAPON_AUGA1 = 19 kept, registry, armoury item 7, bots, scope row, accuracy row).
+  No alias for the old names. Handling unchanged (CS AUG values, Semi + Full-Auto, one-level zoom FOV 55, chamber 30 + 1).
+- The AUG runs on the named 11-animation set (AUGA1_NAMED_ANIMS; kFromSet deploy and reload, SendNamedShootAnim, NamedWeaponIdle, FallbackAnimLength).
+  The A2's index enum and idle timers are gone.
+- Assets: models from the human's build_aug\{v,p}_aug.mdl ("call :skin aug-a1 aug") to models/weapons/aug-a1/{v,p}_aug-a1.mdl. Sounds from the download
+  (TF_AUGA1_SOUND_DIR): aug-1.wav -> sound/weapons/aug-a1/aug-a1.wav; the v_ model's baked weapons/aug/{BoltBack,BoltDownFoward,MagOut,MagIn}.wav installed
+  under those names. Click, zoom click and select icons (CS install) and the reticle (scopes pack) now go to aug-a1 paths.
+- Removed AUG A2 resources: the A2 model rows, aug_{boltpull,boltslap,clipin,clipout}.wav, the aug-a2 sound/sprite rows, TF_AUG_ADDON_DIR and TF_AUG_SOUND_DIR.
+  mac10_boltpull.wav (played by the MAC-10 model) moved from the old AUG block to the MAC-10 block. Import count 258 -> 256.
+- Content: weapon_auga1.json (new ground and back rows for the new p_ model), events/auga1.sc, sprites/weapon_auga1.txt, FGD item 7 and header, README.
+
+Evidence (evidence/): all 15 self-test suites pass in the test build (log-selftests.txt); SP and MP play logs identical (draw_initial, shoot,
+zoom FOV 55, reload 23 -> 31, shoot_empty on the last round, idle_empty, reload_empty 0 -> 30, holster 0.433 s, draw); real build SP and MP smoke;
+back_and_ground.jpg (back: right side and behind-right, standing; ground: standing view and close side view).
+
+Note for an existing install (dist\x64): the import script never deletes, so the old aug-a2 files stay there until removed by hand
+(models\weapons\aug-a2, sound\weapons\aug-a2, sprites\weapons\aug-a2, sound\weapons\aug_*.wav, data\weapons\weapon_auga2.json, events\auga2.sc, sprites\weapon_auga2.txt).

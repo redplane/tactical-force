@@ -1,0 +1,17 @@
+﻿TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFSWITCH instant from=hk-usp to=aug-a1 side=server p=1
+TFWANIM set w=aug-a1 model=read missing=none side=server p=1
+TFWANIM draw w=aug-a1 role=draw_initial seq=3 len=1.5778 src=model side=server p=1
+TFWANIM shoot w=aug-a1 role=shoot seq=5 len=1.4571 src=model side=server p=1
+TFWANIM shoot w=aug-a1 role=shoot seq=5 len=1.4571 src=model side=server p=1
+TFRELOAD start clip=28 reserve=90 target=31 load=3
+TFWANIM reload w=aug-a1 role=reload seq=7 len=3.2462 src=model side=server p=1
+TFRELOAD done clip=31 reserve=87
+TFWANIM draw w=aug-a1 role=draw seq=2 len=1.3556 src=model side=server p=1
+TFSWITCH instant from=aug-a1 to=glock-17 side=server p=1
+TFSWITCH holster-start from=glock-17 to=aug-a1 len=0.4333 side=server p=1
+TFSWITCH complete from=glock-17 to=aug-a1 side=server p=1
+TFWANIM draw w=aug-a1 role=draw seq=2 len=1.3556 src=model side=server p=1
+===DONE 
