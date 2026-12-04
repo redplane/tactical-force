@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, C4, AWP, M3, FAMAS G2, AUG A2, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -15,8 +15,7 @@ rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). D
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
-rem   TF_AUG_ADDON_DIR  the AUG A2 download folder (holds v_aug.mdl, p_aug.mdl). Default: %USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
-rem   TF_AUG_SOUND_DIR  the Counter Strike RED cstrike\sound folder (its weapons subfolder holds the AUG sounds). Default: the same folder as TF_FIREMODE_SOUND_DIR
+rem   TF_AUGA1_SOUND_DIR  the AUG A1 download's sound\weapons folder (holds aug-1.wav and aug\*.wav; P15w). Default: %USERPROFILE%\Downloads\twinke_masta_aug_on_drzoidburg_anima\sound\weapons
 rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
@@ -36,7 +35,7 @@ rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 258 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 256 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -58,7 +57,7 @@ if "%TF_ZOMBIE_DIR%"=="" set "TF_ZOMBIE_DIR=%USERPROFILE%\Downloads\ZP-Special-F
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
-if "%TF_AUG_ADDON_DIR%"=="" set TF_AUG_ADDON_DIR=%USERPROFILE%\Downloads\steyr_aug_a2_leupold_on_lynx9810_an_a3beb
+if "%TF_AUGA1_SOUND_DIR%"=="" set TF_AUGA1_SOUND_DIR=%USERPROFILE%\Downloads\twinke_masta_aug_on_drzoidburg_anima\sound\weapons
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
@@ -73,7 +72,6 @@ if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloa
 if "%TF_PLAYER_MODEL_SAS_DIR%"=="" set TF_PLAYER_MODEL_SAS_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 if "%TF_TFM_TGA_DIR%"=="" set "TF_TFM_TGA_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA"
-if "%TF_AUG_SOUND_DIR%"=="" set TF_AUG_SOUND_DIR=%TF_FIREMODE_SOUND_DIR%
 
 set COPIED=0
 set MISMATCH=0
@@ -242,43 +240,37 @@ goto famas_done
 echo FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
 :famas_done
 
-rem ---- AUG A2 (P12r). The model download is a third-party Steyr AUG A2 set (no credits file); the main fire sound is the stock Counter-Strike aug-1.wav (human 2026-11-30, reverses OQ-R1), the other sounds are from Counter Strike RED, the reticle from the high resolution scopes pack.
-rem ALL-OR-NOTHING like the M3 and the FAMAS: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied.
-rem The five reload sounds are played by the v_ model itself from its baked path (weapons\aug_*.wav and the MAC-10 named weapons\mac10_boltpull.wav), kept under their original names.
-rem The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block and are not copied again (no two rows share a destination).
-set G=%TF_AUG_ADDON_DIR%
-set R=%TF_AUG_SOUND_DIR%\weapons
+rem ---- AUG A1 (P15w; replaces the AUG A2 of P12r). The models are the human's own (call :skin aug-a1 aug at the end: build_aug\{v,p}_aug.mdl, right-handed, the named 11-animation set).
+rem The sounds are from the third-party "twinke_masta_aug_on_drzoidburg_anima" download (TF_AUGA1_SOUND_DIR; no credits file: personal use, dev install only, never committed): aug-1.wav is the main
+rem fire sound; the v_ model plays the other four from its baked paths weapons\aug\BoltBack, BoltDownFoward, MagOut and MagIn .wav, kept under their names. The dry-fire click, zoom click and select icons are
+rem from the Counter-Strike install, the reticle from the high resolution scopes pack. The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block (no two rows share a destination).
+rem ALL-OR-NOTHING like the other weapon blocks: all 10 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied.
+set R=%TF_AUGA1_SOUND_DIR%
 set M3OK=1
-call :check "%G%\v_aug.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
-call :check "%G%\p_aug.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
-call :check "%CS%\sound\weapons\aug-1.wav" 282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476
-call :check "%R%\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
-call :check "%R%\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
-call :check "%R%\aug_clipin.wav" 8b4a0b430750c8c2311fcd7414df19eede5933024c4a55e58f61bc98d8bdbe1b
-call :check "%R%\aug_clipout.wav" 2e15b172279c3b654f97bc4d5c5598486f7e8fa2659e103b17b86ea00b6a8218
-call :check "%R%\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
-call :check "%R%\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%R%\aug-1.wav" aec8078ea0f038ededaf2710a41c472d53819439768a640c6b8cc0812929364f
+call :check "%R%\aug\BoltBack.wav" 98609e43fd339c1151b7856b1e399519e5dc5a8c7b4543d52482ab6a6650564c
+call :check "%R%\aug\BoltDownFoward.wav" 280f2c34a2feac1f48b474ad2f5b95c09d8b509dbe1cc6b2bdc806b52120f86e
+call :check "%R%\aug\MagOut.wav" de24412f98c66cd5ba51b2d85db80768426efaf33c3f3201751417baff9689ca
+call :check "%R%\aug\MagIn.wav" 79aa78a28527f12cdf28312a33c24c3d73477498dbd4ca19df6bcd78631d7ca1
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
 call :check "%CS%\sound\weapons\zoom.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
 call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
 call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
 call :check "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
 if not "!M3OK!"=="1" goto aug_skipped
-call :row "%G%\v_aug.mdl" "models\weapons\aug-a2\v_aug-a2.mdl" e06d40a8f137da7fcb7f339b67178b424e7194efe47448e76be0a989a0bfe8a8
-call :row "%G%\p_aug.mdl" "models\weapons\aug-a2\p_aug-a2.mdl" 1a98522efbe7862798dfc138276b8068db3f1f0ebde923832fd441ef83a65e3d
-call :row "%CS%\sound\weapons\aug-1.wav" "sound\weapons\aug-a2\aug-a2.wav" 282f7370b8752b7b92f6f8b6ff5f5d140cde2548cf6a2b5fe37f4f8b97963476
-call :row "%R%\aug_boltpull.wav" "sound\weapons\aug_boltpull.wav" 138da3cbffad6909054b8906d0b4f2eadcf20421e5f443923fc35103be6e3040
-call :row "%R%\aug_boltslap.wav" "sound\weapons\aug_boltslap.wav" 08c8354ccf065792bc68ff34529e8ce1de5054f19600c1a0140cb9bed5564cbd
-call :row "%R%\aug_clipin.wav" "sound\weapons\aug_clipin.wav" 8b4a0b430750c8c2311fcd7414df19eede5933024c4a55e58f61bc98d8bdbe1b
-call :row "%R%\aug_clipout.wav" "sound\weapons\aug_clipout.wav" 2e15b172279c3b654f97bc4d5c5598486f7e8fa2659e103b17b86ea00b6a8218
-call :row "%R%\mac10_boltpull.wav" "sound\weapons\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
-call :row "%R%\dryfire_rifle.wav" "sound\weapons\aug-a2\dryfire_aug-a2.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\aug-a2\zoom_aug-a2.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
-call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\aug-a2\select_aug-a2.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
-call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\aug-a2\select-active_aug-a2.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
-call :row "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" "sprites\weapons\aug-a2\scope_aug-a2.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
+call :row "%R%\aug-1.wav" "sound\weapons\aug-a1\aug-a1.wav" aec8078ea0f038ededaf2710a41c472d53819439768a640c6b8cc0812929364f
+call :row "%R%\aug\BoltBack.wav" "sound\weapons\aug\BoltBack.wav" 98609e43fd339c1151b7856b1e399519e5dc5a8c7b4543d52482ab6a6650564c
+call :row "%R%\aug\BoltDownFoward.wav" "sound\weapons\aug\BoltDownFoward.wav" 280f2c34a2feac1f48b474ad2f5b95c09d8b509dbe1cc6b2bdc806b52120f86e
+call :row "%R%\aug\MagOut.wav" "sound\weapons\aug\MagOut.wav" de24412f98c66cd5ba51b2d85db80768426efaf33c3f3201751417baff9689ca
+call :row "%R%\aug\MagIn.wav" "sound\weapons\aug\MagIn.wav" 79aa78a28527f12cdf28312a33c24c3d73477498dbd4ca19df6bcd78631d7ca1
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\aug-a1\dryfire_aug-a1.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\aug-a1\zoom_aug-a1.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\aug-a1\select_aug-a1.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\aug-a1\select-active_aug-a1.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :row "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" "sprites\weapons\aug-a1\scope_aug-a1.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
 goto aug_done
 :aug_skipped
-echo AUG A2 skipped: a source is missing or differs; no AUG A2 file installed
+echo AUG A1 skipped: a source is missing or differs; no AUG A1 sound or sprite installed
 :aug_done
 
 rem ---- AR-10 (P12s). The model download is the third-party "AR-10 Ultra Pack" (SG550 replacement; Creidts.txt names its authors; no licence: personal use, dev install only, never committed
@@ -537,9 +529,9 @@ echo AK-47 skipped: a source is missing or differs; no AK-47 file installed
 rem ---- MAC-10 (P14w). The download is the third-party "m10new2" pack, its normal-sling\V_models folder (INFO.txt: Ritual Ent., Valve Soft., Ja_To_On_098 / Ja_Exe / Gaben_WT; no licence: personal use, dev install only,
 rem never committed or copied). Only the 1_CSCZ (Condition Zero) textures are used, the human's choice; the other texture folders, addon_P_and_W_models, w_mac10.mdl and the whole suppresor-stock tree are not (the v_ model also holds the
 rem suppressor-stock sequences 6-11, never played). The v_ model plays four sounds from baked paths (weapons\mac10_clipout, mac10_clipin, holster-1 and dryfire_pistol .wav, kept under their names). It also plays weapons\mac10_boltpull.wav,
-rem which the AUG A2 block above installs (the same file name; Q-W1 A of the P14w design: the MAC-10 plays that file, no row here, no model patch): the AUG A2 block must be installed too.
+rem the Counter Strike RED file (TF_FIREMODE_SOUND_DIR\weapons; installed by the AUG A2 block until P15w removed that block, now a row here).
 rem The dry-fire click (the CS dryfire_rifle), the select icons (640hud14 / 640hud15) and the .45 ACP shell (the CS pshell) are from the Counter-Strike install; the .45 ACP HUD icon and the pick-up pair belong to the USP block.
-rem ALL-OR-NOTHING like the other weapon blocks: all 11 sources are checked (existence and SHA-256) first, only if all pass are the 11 files copied.
+rem ALL-OR-NOTHING like the other weapon blocks: all 12 sources are checked (existence and SHA-256) first, only if all pass are the 12 files copied.
 set G=%TF_MAC10_ADDON_DIR%
 set M3OK=1
 call :check "%G%\1_CSCZ\czero_addon\models\v_mac10.mdl" a17e2b75de9be121b9b4ae72a5cb0d5a797bc2dc9f274adc5274e01c79b9537b
@@ -553,7 +545,9 @@ call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9fe
 call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
 call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
 call :check "%CS%\models\pshell.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
+call :check "%TF_FIREMODE_SOUND_DIR%\weapons\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
 if not "!M3OK!"=="1" goto mac10_skipped
+call :row "%TF_FIREMODE_SOUND_DIR%\weapons\mac10_boltpull.wav" "sound\weapons\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
 call :row "%G%\1_CSCZ\czero_addon\models\v_mac10.mdl" "models\weapons\mac10\v_mac10.mdl" a17e2b75de9be121b9b4ae72a5cb0d5a797bc2dc9f274adc5274e01c79b9537b
 call :row "%G%\1_CSCZ\czero_addon\models\p_mac10.mdl" "models\weapons\mac10\p_mac10.mdl" f75b49c43fa93d9d5f688ee709882fbb06c57bf35b211f712948728b4bd580c0
 call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10-1.wav" "sound\weapons\mac10\mac10.wav" d88d12d396385668937544afed913c55a80596753613e3b18f0b1dd193a10781
@@ -757,8 +751,9 @@ call :skin glock-17 glock17
 call :skin sg-552 sg552
 rem P15u: the AK-47; the skins folder uses the code itself (build_ak-47\v_ak-47.mdl)
 call :skin ak-47
+call :skin aug-a1 aug
 
-echo import-dev-assets: %COPIED% of 258 files copied to %DST%
+echo import-dev-assets: %COPIED% of 256 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
