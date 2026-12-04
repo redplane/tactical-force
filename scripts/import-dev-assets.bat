@@ -34,7 +34,7 @@ rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_d
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
-rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p). Default: D:\big-projects\tactical-force\skins. Read-only for us.
+rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem Exit codes: 0 all 256 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
@@ -752,6 +752,14 @@ call :skin sg-552 sg552
 rem P15u: the AK-47; the skins folder uses the code itself (build_ak-47\v_ak-47.mdl)
 call :skin ak-47
 call :skin aug-a1 aug
+rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
+rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
+call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
+call :skinsound "hk-usp\sound\weapons\usp_cloth.wav" "sound\weapons\usp_cloth.wav"
+call :skinsound "hk-usp\sound\weapons\usp_slideback.wav" "sound\weapons\usp_slideback.wav"
+call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_sliderelease.wav"
+call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
+call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
 echo import-dev-assets: %COPIED% of 256 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
@@ -762,7 +770,7 @@ exit /b 0
 rem P15p: %1 = weapon code. Copies exactly build_%1\v_%1.mdl and build_%1\p_%1.mdl from the human's skins folder (TF_SKINS_DIR, read-only for us) to
 rem models\weapons\%1\ in the install, replacing the model an older row put there. P15q: an optional %2 = the name in the skins folder when it differs from the code
 rem (call :skin glock-17 glock17 copies build_glock17\v_glock17.mdl to models\weapons\glock-17\v_glock-17.mdl). No hash pin: the human updates these files and a re-run picks up the
-rem new one. Nothing else in that folder is ever read (never .bak, raw\ or output\). A missing folder or file prints a SKIP line and the old model stays.
+rem new one. Nothing else in that folder is read (never .bak or output\; from raw\ only the files named by a "call :skinsound" line). A missing folder or file prints a SKIP line and the old model stays.
 rem A later weapon is one "call :skin <code>" line.
 set "SKNAME=%~2"
 if "%SKNAME%"=="" set "SKNAME=%~1"
@@ -784,6 +792,20 @@ set SKH=
 for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile "!SKSRC!" SHA256 ^| findstr /v "CertUtil"') do if not defined SKH set SKH=%%H
 set SKH=!SKH: =!
 echo skin %~1: %~2_%~1.mdl copied (sha256 !SKH:~0,16!)
+exit /b 0
+
+:skinsound
+rem %1 = a file under TF_SKINS_DIR\raw\, %2 = its destination under %DST%. The human's own sounds (raw\<code>\sound\...): no hash pin; a missing file prints a SKIP line
+rem and the installed sound stays. Only the files named in a "call :skinsound" line are read from raw\.
+set "SSSRC=%TF_SKINS_DIR%\raw\%~1"
+if not exist "!SSSRC!" (
+  echo SKIP skin sound: "!SSSRC!" not found, the old sound stays
+  exit /b 0
+)
+set "SSDST=%DST%\%~2"
+for %%D in ("!SSDST!") do if not exist "%%~dpD" mkdir "%%~dpD"
+copy /y "!SSSRC!" "!SSDST!" >nul || (echo COPY FAILED: skin sound %~2 & set MISSING=1 & exit /b 0)
+echo skin sound: %~2 copied
 exit /b 0
 
 :row
