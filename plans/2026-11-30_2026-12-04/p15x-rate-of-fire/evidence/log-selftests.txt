@@ -1,0 +1,53 @@
+tf_weapon_anim_selftest: 83 passed, 0 failed
+PASS P15x MakeRange: 650 / 750 kept
+PASS P15x MakeRange: min > max is swapped
+PASS P15x MakeRange: (0, 750), (650, 0) and (-5, 700) are undefined (0 / 0)
+PASS P15x MakeRange: a max over kMaxRpm is clamped
+PASS P15x MakeRange: a min over kMaxRpm is clamped (min == max is defined)
+PASS P15x IsDefined: true for 650 / 750, false for 0 / 0, 700 / 600 and 0 / 600
+PASS P15x Pick: undefined 0; a roll below / inside / above the range gives min / the roll / max
+PASS P15x NeedsPick: only a defined range with no RPM yet
+PASS P15x FromState: no range 0; raw 0 / -3 0; 600 -> 650; 800 -> 750; 700 kept
+PASS P15x IntervalFor: 600 0.1, 750 0.08, 650 0.0923, 0 and negative 0
+PASS P15x ShotInterval: no RPM -> the fallback; 700 RPM -> 60 / 700
+PASS P15x RangeFor: the AUG A1 650 / 750, the AK-47 and unknown ids none
+PASS P15x: kMaxRpm fits the 11 networked bits
+PASS P15x auga1::ShotCycle: with an RPM zoom does not matter (60 / RPM); without one the CS 0.0825 / 0.135 s
+PASS P15x AUG context: range 650 / 750, the client never picks (RPM 0), the interval falls back
+PASS P15x AUG context: a net value above the range is clamped to 750
+PASS P15x AUG context: a net value of 0 clears the RPM
+PASS P15x AUG 750 RPM: Fire held 1 s -> 12 to 13 rounds, each at least 0.08 s after the last (got 13)
+PASS P15x AUG 650 RPM: Fire held 1 s -> 10 to 11 rounds, each at least 0.0923 s after the last (got 10)
+PASS P15x AUG 700 RPM: 3 s held -> the mean gap is 60 / 700 +- 0.01 s (got 0.0900 over 34 rounds)
+PASS P15x AUG 700 RPM: rounds 2 to n fire while the 1.46 s shoot animation is still running (it never gates the next shot)
+PASS P15x AUG 700 RPM: each round restarts the shoot animation (its end stays about 1.46 s away)
+PASS P15x AUG 700 RPM zoomed: the same rounds and gaps as unzoomed, not the 0.135 s cycle
+PASS P15x AUG Semi 700 RPM: Fire held 1 s -> exactly 1 round
+PASS P15x AUG Semi 700 RPM: a click every 0.06 s -> a round every 9 frames at most, never closer than 60 / 700 s (15 rounds, shortest gap 9 frames)
+PASS P15x AUG 700 RPM: R during the shoot animation is queued, not started
+PASS P15x AUG 700 RPM: T during the shoot animation is refused (still Full-Auto)
+PASS P15x AUG 700 RPM: T after the animation ended switches to Semi
+PASS P15x AUG: Holster + Deploy keep the picked RPM
+PASS P15x AUG 750 RPM: sustained accuracy keeps the default row (drop 1, min 70) and drops under fire
+PASS P15x AK-47: a networked 700 stays 0 (no range) and the AK-47 fires at its own cycle time
+PASS P15x base context: 0 / 0 by default, ShotInterval is the fallback, a pick on an undefined range does nothing
+PASS P15x base context: SetRateOfFireRange then a pick (clamped to 700) once; a second pick keeps it
+tf_trigger_selftest: 688 passed, 0 failed
+PASS P15x rate of fire table: one context per registry weapon (a new weapon must be added here)
+PASS P15x rate of fire table: every context's range equals RangeFor( id ) and no RPM is picked on a new context
+PASS P15x rate of fire table: only the AUG A1 has a range, 650 to 750 [human]
+PASS P15x delta: weapon_data_t.iuser4 is an unsigned DT_INTEGER of 11 bits (the picked RPM)
+PASS P15x delta: the 11 bits hold every RPM up to kMaxRpm
+tf_weapons_selftest: 950 passed, 0 failed
+tf_accuracy_selftest: 339 passed, 0 failed
+tf_player_anim_selftest: 180 passed, 0 failed, 0 skipped
+tf_hud_selftest: 169 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_scope_selftest: 139 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_bot_selftest: 379 passed, 0 failed
+tf_mode_selftest: 116 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed

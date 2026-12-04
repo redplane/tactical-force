@@ -1,0 +1,18 @@
+P15x: rate of fire range per weapon (min / max rounds per minute), first applied to the AUG A1
+
+Human (2026-12-04): "Tell architect to declare 2 properties in base gun class which are: min rate of fire, max rate of fire.
+By default they are 0. For now, just apply to aug, rate of fire of aug is: 650 - 750 rounds per minute.
+When a weapon is given to player, pick a random rate of fire between min & max.
+If rate of fire is defined (> 0), player can keep attacking without waiting for shoot animation to finish."
+
+Requirement:
+1. The shared weapon base (CBaseWeaponContext, the base of CBasePlayerWeapon) gets two properties: min rate of fire and max rate of fire
+   (rounds per minute). Both default to 0 (= not defined: the weapon keeps its current cycle time and behaviour).
+2. Only the AUG A1 sets them for now: min 650 RPM, max 750 RPM.
+3. When a weapon is given to a player (every way a player gets a new weapon: give, spawn loadout, armoury, pick-up of a new weapon, bots),
+   a random rate of fire between min and max is picked for that weapon instance and kept for its life.
+4. When the rate of fire is defined (> 0), the player can keep attacking without waiting for the shoot animation to finish
+   (the time between shots is 60 / RPM seconds).
+5. Project rules apply: SP and MP behave the same; client prediction agrees with the server; self-tests in the test build.
+
+Depends on: P15w (the AUG A2 is replaced by the AUG A1: class weapon_auga1, game_shared/weapons/aug_a1.{h,cpp}), in progress.
