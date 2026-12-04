@@ -1,0 +1,36 @@
+P15t - dropped weapons carry the reserve (death drop, hold-G drop) and bots carry 1-2 reserve magazines (2026-12-04)
+
+Human (verbatim): "I changed my mind about the weapon drop.
+When player is dead in multi player, the dropped weapon must include the backpack ammo. Bot can have unlimited ammo, but they can only
+have 1 - 2 reserve clip, that means if the backpack ammo reaches 0, they will have 1 or 2 clip of backpack ammo refill. Such as: sg-552
+has 30 bullet per clips, so when backpack ammo reaches 0, give bot 30 - 60 back pack ammo.
+About weapon drop, if player hold drop for 1s, they will drop all ammo of that weapon as well (the backpack ammo will go with weapon, no
+need to create a separate entity for ammo box), otherwise, the weapon will be dropped without backpack ammo as usual"
+
+This reverses the P12m rule (a dropped weapon carries only its loaded rounds) for the death drop and for the held G drop.
+"Backpack ammo" = the reserve (m_rgAmmo of the weapon's ammo type). No separate ammo-box entity: the reserve goes into the weapon's own weaponbox.
+
+Human decisions (2026-12-04):
+- Q1 shared ammo type (MAC-10 and HK USP both .45 ACP): the whole reserve of the type goes in one box. On death, the primary's box takes it
+  and the secondary's box gets only its magazine. A held G drop of a weapon takes the whole reserve of its type, even if another carried weapon uses it.
+- Q2 G timing: a tap (released before 1 s) drops the weapon without the reserve when the key is released. Held for 1 s, it drops with the reserve
+  at the 1 s mark without waiting for release.
+- Q3 bot reserve: a bot spawns with 1 or 2 magazines of reserve (random) for each weapon it carries, and each time a reserve reaches 0 it gets
+  1 or 2 magazines again (random; never above the carry limit). Ammo a bot picks up from a dropped weapon is kept, as for a human. This replaces
+  the P15o "at least one magazine at all times" top-up while tf_bot_unlimited_ammo is on.
+
+Acceptance:
+1. Multiplayer death drop (every mode: classic, bomb defuse, team deathmatch): each dropped weapon's box holds its magazine plus the dead player's
+   reserve of its ammo type (a shared type: in the primary's box only). Applies to humans and bots alike.
+2. Picking up such a box gives the weapon and its reserve, capped at the ammo type's carry limit (as any weaponbox ammo). If the picker already
+   carries a weapon of that slot, the existing pick-up rules apply unchanged.
+3. G tap (released < 1 s): unchanged P12m drop (magazine only; the reserve stays with the player), on release.
+4. G held 1 s: the weapon in hand drops with the whole reserve of its ammo type at the 1 s mark; releasing later does nothing more. The `drop`
+   console command keeps working for scripts and binds (state which variant it maps to in the plan).
+5. Bots: the spawn reserve and the refill at 0 are 1 or 2 magazines (random each time), never above the carry limit; a bot killed carrying
+   an SG 552 drops a box with its magazine plus 0-60 reserve rounds. With tf_bot_unlimited_ammo 0, bots keep the normal reserve and get no refill.
+6. Unchanged: NPC death drops (single-player NPCs), armoury_entity items, the C4, the drop re-pickup delay (P14z2), the box stay time (P15s2).
+7. SP/MP parity: the held G drop behaves the same in single-player and multiplayer (tests and evidence in both, including dropping the MAC-10
+   while the USP is carried: the USP keeps only its magazine). The death drop is multiplayer-only by nature (a single-player death ends the game).
+8. Self-tests cover the reserve split rule, the tap/hold decision and the bot refill amount; evidence runs (test build) show a death drop,
+   a held drop and a tap drop with the box contents logged (TFDROP lines), plus a real-build smoke run.
