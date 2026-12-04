@@ -121,7 +121,7 @@ rem Half-Life: the .357 icon sheet and the .357 ammo box pair (P11k must keep th
 call :row "%HLV%\sprites\640hud7.spr" "sprites\ammo\357mag\hud_357mag.spr" eb71320c50499a45566d24e36c322183b1888c557cb363d03371b2f9e6448d18
 call :row "%HLV%\models\w_357ammobox.mdl" "models\ammo\357mag\w_357mag.mdl" 6e6d8fa5e868d9bdf740d6aa39d58c495661ecedabc519522e60d2abcc58de63
 call :row "%HLV%\models\w_357ammoboxt.mdl" "models\ammo\357mag\w_357magT.mdl" f8a950e28d16fa920fd0071374f7ba5322a0d6a4ddb2f7f358ed5e8c652426c3
-rem ---- AWP (P11o). The download is a CSO2 AWP model set; the files are renamed to the weapon-code convention.
+rem ---- AWP (P11o). The download is a CSO2 AWP model set; the files are renamed to the weapon-code convention. Its v_ model is replaced by the human's (the "call :skin awp" line at the end).
 set W=%TF_AWP_ADDON_DIR%
 set CSV=%CS_ROOT%\valve\models
 call :row "%W%\models\v_awp.mdl" "models\weapons\awp\v_awp.mdl" aaf25ce44c9d4af02c5cc0341a12f6312e15623397ba8869b0f32429c21ff6d2
@@ -752,6 +752,8 @@ call :skin sg-552 sg552
 rem P15u: the AK-47; the skins folder uses the code itself (build_ak-47\v_ak-47.mdl)
 call :skin ak-47
 call :skin aug-a1 aug
+rem 2026-12-05: the AWP v_ model on the named 11-animation set (build_awp_awp.mdl); the skins folder has no p_awp.mdl yet, so that line prints SKIP and the CSO2 p_ model above stays
+call :skin awp
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
