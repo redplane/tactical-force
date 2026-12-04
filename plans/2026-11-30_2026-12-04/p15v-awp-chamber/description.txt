@@ -1,0 +1,30 @@
+P15v: the AWP keeps a round in the chamber (10 + 1)
+
+NOTE: the architect wrote this file, not the product-owner (as for P13a, P15a and P15j). The human's request came to the architect
+through the coordinator without a product-owner pass. This file only restates the human's words and adds no scope. The product-owner
+may rewrite it.
+
+Feature ID: none assigned yet (the product-owner may add one to features.md; related: F11.6 round in the chamber, F11.15 AWP).
+Depends on: nothing new (P11f chambered round, P11o AWP, P12i / P15k zoom-resume rules: all merged; fork at tf-base-141).
+
+Requirement (the human, 2026-12-04):
+  "The AWP does not support a round in the chamber, and it should."
+  Standing rule decided the same day (already in CLAUDE.md and in every agent's "Project wiring - hl" block): almost every weapon keeps
+  a round in the chamber (P11f flag <W>_CHAMBER true: a reload with at least 1 round loaded fills to magazine + 1, and a reload from
+  empty fills to the magazine). The only exceptions are the M3, the XM1014 and the Colt Python. Never copy CS 1.6 here (CS has no
+  chamber).
+
+Acceptance criteria (in single-player AND multiplayer, the same; a listen server with a second client for MP):
+  1. A reload of an AWP with 1 to 10 rounds loaded and enough reserve fills it to 11 (10 + 1). Example: 5 + 30 -> 11 + 24; 10 + 30 -> 11 + 29.
+  2. A reload of an empty AWP fills it to 10 (0 + 30 -> 10 + 20).
+  3. A reload with too little reserve adds what is there (5 + 3 -> 8 + 0). An AWP holding 11 does not reload.
+  4. A new AWP (loadout, give, armoury, map weapon) holds 10, not 11, plus its usual reserve (30).
+  5. A dropped AWP holding 11 is picked up holding 11 (the clip travels with the weapon, P15t).
+  6. The scoped-zoom behaviour around a reload does not change: a reload drops the zoom and it does not come back by itself; after the
+     last round a player's zoom comes back at the end of the bolt, a bot's stays down and its reload starts by itself (P12i, P15k);
+     R pressed while the bolt cycles queues the reload and the zoom waits. Only consequence of the new rule: R on a full 10 now
+     loads the chambered round (and so drops the zoom, like the Dragunov); R on 11 does nothing and the zoom stays.
+  7. Bots reload the AWP the same way (they reach 11 on a tactical reload, 10 from empty) and keep using it normally.
+  8. The test build's self-tests pass; the real build smoke runs in SP and MP with no Host_Error.
+
+Status: see architecture-design.md.

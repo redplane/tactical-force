@@ -612,6 +612,11 @@ travelling to where the bullet hits, so that the shot looks like it came from my
 
 ### F11.6 — Round in the chamber: reload to magazine + 1 (P11f)
 
+> **Change note (2026-12-04, P15v, human-approved).** The default of the chamber flag is now **true**
+> (it was false, OQ-F1). Every weapon keeps a round in the chamber except the M3, the XM1014 and the Colt
+> Python. The AWP moves from the exceptions to the rule (OQ-W10 is replaced): 5 + 30 gives 11 + 24, 0 + 30
+> gives 10 + 20. Self-test `TestChamberRule` pins the exceptions.
+
 Requested by the human on 2026-11-28 (the message was cut off at the end): "in CBasePlayerWeapon, there
 must be a protected readonly property to specify that the weapon could have one bullet in chamber or not.
 If the value is true, when weapon has bullet in clip and it is reloaded, the number of bullet will add 1
@@ -621,8 +626,8 @@ more because of 1 bullet in chamber. For HK USP, it has". Design and defaults ap
 Terms:
 - **Magazine size:** the weapon's normal clip size (HK USP: 12).
 - **Chamber flag:** a fixed, per-weapon yes/no value that says whether the weapon can keep one round in
-  the chamber. Each weapon sets it; it cannot change while playing. Weapons that do not set it have no
-  chamber.
+  the chamber. Each weapon sets it; it cannot change while playing. Weapons that do not set it have a
+  chamber (changed 2026-12-04, P15v: the default was "no chamber" until then).
 - **Tactical reload:** a reload with at least 1 round loaded. **Empty reload:** a reload with 0 loaded.
 
 **User story.** As a player, when I reload my HK USP before it is empty, I keep the round already in the
@@ -630,7 +635,9 @@ chamber, so I hold 12 + 1 = 13 rounds, as with the real pistol. Reloading from e
 
 **Acceptance criteria**
 - Given the HK USP, then it has the chamber flag (OQ-F1). Given a weapon that does not set the flag, then
-  it has no chamber.
+  it has a chamber (OQ-F1 default changed by the human on 2026-12-04, P15v: almost every weapon keeps a
+  round in the chamber; the only exceptions, which set the flag false, are the M3, the XM1014 and the
+  Colt Python; the C4 has no magazine reload; the AWP now has a chamber too: 10 + 1).
 - Given a chamber weapon with at least 1 round loaded and enough reserve, when it is reloaded, then it
   holds the magazine size + 1 (USP: 13).
 - Given a chamber weapon with 0 loaded, when it is reloaded (by the key or automatically when the
