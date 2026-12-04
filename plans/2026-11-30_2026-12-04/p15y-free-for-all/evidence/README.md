@@ -22,5 +22,5 @@ Test build runs (`TF_EXPECT_KIND=test`, `TF_NO_MOUSE=1`, own dist `D:\big-projec
 Notes
 - Y8: the run's `quit` steps were registered before the map had a match mode, so the run was stopped by hand after ~13 min; the figures are over the whole run.
 - Y1 and the Y7 figures come from the Y1 run, which used the build before the HUD changes (no bot or mode code differs).
-- The "Tab scoreboard" in the Y3 screenshot hides the score frames (the frames are not drawn while the scoreboard is visible).
+- Human decision 2026-12-04: the score display is always shown (also with the Tab scoreboard open and while dead) and the Tab scoreboard of TDM and FFA is drawn below it: `shots/ffa-tab-scoreboard-1600x900.jpg`, `shots/tdm-tab-scoreboard-1600x900.jpg`; `tf_hud_selftest` `TestScoreboardBelowScore`. The earlier Y3 / Y4 shots were taken before this change.
 - The `TFSHELL` / `Could not load model models/ammo/558nato/shell_558nato.mdl` console text visible in some screenshots is an old missing dev asset, unrelated to P15y.

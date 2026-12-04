@@ -16,7 +16,7 @@ Requirement (the human's words, verbatim, 2026-12-04):
 Answers (the human, 2026-12-04):
   - Kill limit and time limit come from the configuration (server settings with a default in the config the mod ships), not fixed in code.
     Defaults: 30 kills, 10 minutes. (The allowed ranges are the architect's proposed ones: time 10..30 min, kills 10..100.)
-  - NEW: the match score display of BOTH Team Deathmatch and Free-for-all (the match HUD: clock and scores) sits at the top centre of the
+  - NEW: the match score display of BOTH Team Deathmatch and Free-for-all (the match HUD: clock and scores) sits at the top centre of the  [Superseded 2026-12-04 by the human: three score frames at the top centre, the clock stays at the bottom; see AC23 / AC24 / AC25a.]
     screen. This changes Team Deathmatch too.
   - Every other question: the proposed default.
       Q-Y1  `tf_mode ffa` selects the new mode; the self-test that today checks "ffa means classic" changes to "ffa means free-for-all".
@@ -29,7 +29,7 @@ Answers (the human, 2026-12-04):
       Q-Y9  Dropped weapons disappear 15 s after the drop.
       Q-Y10 The radar shows only what each player spots himself.
       Q-Y11 Spawns use either team's spawn points, away from the nearest enemy.
-      Q-Y12 HUD: YOU (own kills) / clock / TOP (leader's kills), with FIRST TO <n> (the kill limit).
+      Q-Y12 HUD: YOU (own kills) / clock / TOP (leader's kills), with FIRST TO <n> (the kill limit).  [Superseded 2026-12-04 by the human: three score frames at the top centre, the clock stays at the bottom; see AC23 / AC24 / AC25a.]
       Bots: the bot memory fix (bots keep firing on a crowded server) is included.
       Free-for-all is multiplayer only; in single-player `tf_mode ffa` runs classic.
 
@@ -97,13 +97,18 @@ Acceptance criteria (Given / When / Then):
        for a player until he disconnects or the map changes.
 
  HUD and radar
-  AC23 Given free-for-all, then the match HUD sits at the TOP CENTRE of the screen: the match clock (mm:ss, red in the last 10 s) with YOU
-       (own kills) on one side and TOP (the leader's kills) on the other, and "FIRST TO <kill limit>" with it. The own number is highlighted
-       while the local player leads. It updates within a moment of every kill and stays visible on the end screen.
-  AC24 Given Team Deathmatch, then its match HUD (clock, both team scores, FIRST TO <limit>) also sits at the TOP CENTRE of the screen
-       instead of the bottom centre; everything else about it is unchanged.
-  AC25 Neither top-centre HUD overlaps another HUD element (radar, health, ammo, kill notices, mission images, respawn countdown); judged by
-       the human on screenshots of both modes at the standard 1600x900 window.
+  AC23 Given free-for-all, then the score display sits at the TOP CENTRE of the screen as three frames: YOU (own kills), the kill limit to win in
+       the middle, and TOP (the leader's kills). There is no clock in it and no "FIRST TO" text. The round clock stays at the bottom centre, where it
+       always was. The own number is highlighted while the local player leads. It updates within a moment of every kill and stays visible on the end
+       screen. (human decision 2026-12-04)
+  AC24 Given Team Deathmatch, then its score display sits at the TOP CENTRE of the screen as three frames: the Special Force score, the kill limit
+       to win in the middle, and the Rebel score. The round clock stays at the bottom centre; everything else about the mode is unchanged.
+       (human decision 2026-12-04)
+  AC25 Neither top-centre score display overlaps another HUD element (radar, health, ammo, round clock, kill notices, mission images, respawn
+       countdown); judged by the human on screenshots of both modes at the standard 1600x900 window.
+  AC25a In Team Deathmatch and free-for-all the top-centre score display is always shown: also while the Tab scoreboard is open and while the
+       player is dead. The Tab scoreboard is drawn BELOW it, starting under its bottom edge with a margin, so the two never overlap; in every
+       other mode the Tab scoreboard stays where it is today. (human decision 2026-12-04)
   AC26 The radar shows only the enemies the player himself spots (no other player's sightings).
 
  Single-player and other modes

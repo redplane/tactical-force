@@ -228,7 +228,11 @@ in both modes. (The first version of this section moved the whole match HUD, clo
 - **Drawing:** `HUD_DrawClockPanel( text, r, g, b )` unchanged (bottom). The middle frame is a panel box in the clock frame's style with the limit in the ammo-row
   digits (HUD colour), centred, **no clock icon and no text** (the chosen look: the plain number). `HUD_DrawTdmScorePanel` and `HUD_DrawFfaScorePanel` draw the
   three frames. `hud_round_clock.cpp`: TDM and FFA draw the clock (Live only) at the bottom as before and then the score display (Live and Ended, hidden while the
-  Tab scoreboard is held); bomb defuse is untouched.
+  Tab scoreboard is open and while the player is dead: human decision 2026-12-04); bomb defuse is untouched.
+- **Tab scoreboard (human, 2026-12-04):** the score display is always shown, also while the Tab scoreboard is open and while the player is dead. In TDM and FFA the
+  scoreboard is drawn BELOW it: `hud_panels::ScoreboardTop( m, shown )` = the bottom of `ScoreHudBounds` + `Margin( H )` (never less than HL's 15), used as the
+  scoreboard's first-row y (`HUD_ScoreboardTop()` in `scoreboard.cpp`); in every other mode, and when no score display is drawn (Idle), it stays at 15.
+  `tf_hud_selftest` `TestScoreboardBelowScore` checks no overlap at the 8 resolutions.
 - **What else is at the top and why it does not collide:** the radar (top left; checked), death notices and the TEST BUILD tag (top right; push-down rule), the
   P15g bomb notification (bomb defuse only), the centre print and the P15h mission image (centred on the screen, below the frames; judged on screenshots).
 - **TDM is changed by this task:** its score frames move to the top, the kill limit moves into a middle frame, `FIRST TO` goes; its clock, logic, messages and logs
