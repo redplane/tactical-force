@@ -112,6 +112,10 @@ Built to sections 2 to 6 (approval of this plan relayed by the coordinator on 20
 - **Test map** needed `env_cubemap` entities (the BSP check requires one) and deep floor / pool brushes so the room and pool seal (`gen_eyetest_map.py`, 12 generator tests).
 - No `Backport-of` trailers (new feature). `util.h` `VEC_VIEW` / `VEC_DUCK_VIEW` untouched. Q-Y1 (A) and Q-Y2 (`treadwater`, falling back to `swim`) implemented as answered.
 
+### Follow-up (human decision 2026-12-04, option A): jump height = stand height
+
+Fork branch `tf/p15z-eye-jump-stand` from `tf-base-146` (next tag `tf-base-147`) and hl branch `features/p15z-eye-jump-stand`. `tf_eye_model.cpp`: the jump row of the state table and `kJumpGaitNames` are removed, `state[kJump] = state[kStand]` after the loop. Tests updated (same counts): `tf_eye_selftest` `TestEyeModelInstalled` (jump height, raw z and labels equal the stand ones; swim computed) and `TestEyeModelFallbacks` (a renamed `jump` sequence or a `jump` in sequence group 1 changes nothing, `ref_aim` with 3 blends still makes stand and jump Missing); `tf_test_eye` (no stage) gains one check per store entry: `jump height == stand height` (terror, sas, `models/player.mdl`). Keys now: terror `20.25,12,18.5,20.25`, sas `18.25,12,18.5,18.25`, player.mdl `31,12,20.5,31`. Evidence in `evidence/jump-stand/` (selftests, SP and MP jump shots, real smoke). `description.txt` (product-owner): AC4 should read "given a player who jumps or falls with the standing hull, the STANDING height is used (no change in the view on take-off or landing); given a player ducked in the air, the crouched height", and requirement 1's state list "jumping / falling" now shares the standing height.
+
 ### Verification
 
 - Test build `scripts\build-game.bat x64 test` and real build `scripts\build-game.bat x64`: clean. No lint step. `python -m unittest test_gen_eyetest_map test_gen_textures` OK (12 generator tests).

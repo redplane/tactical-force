@@ -1,0 +1,346 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFEYE model=models/player.mdl idx=70 ofs=(3 3 0) aim=mp5 stand=31(eye 31.04) duck=12(hull 18.80) swim=20.5(eye 20.48) jump=31(eye 31.04) key=31,12,20.5,31
+TFEYE fallback model=models/player.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/terror/terror.mdl idx=71 ofs=(3 3 0) aim=ak47 stand=20.25(eye 20.30) duck=12(hull 21.28) swim=18.5(eye 18.60) jump=20.25(eye 20.30) key=20.25,12,18.5,20.25
+TFEYE fallback model=models/player/terror/terror.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/sas/sas.mdl idx=72 ofs=(3 3 0) aim=ak47 stand=18.25(eye 18.37) duck=12(hull 18.76) swim=18.5(eye 18.60) jump=18.25(eye 18.37) key=18.25,12,18.5,18.25
+TFEYE fallback model=models/player/sas/sas.mdl state=duck reason=hull stock=12
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+TFEYE client key=20.25,12,18.5,20.25 src=physinfo
+===MP-BOT 
+TFEYE set p=2 model=models/player/sas/sas.mdl idx=72 why=spawn key=18.25,12,18.5,18.25
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+===MP-STATUS 
+===MP-TESTS 
+TFEYETEST multiplayer: ok   the store holds the precached player models
+TFEYETEST multiplayer: ok   models/player.mdl computed once
+TFEYE cached model=models/player.mdl idx=70
+TFEYETEST multiplayer: ok   a second precache of models/player.mdl returns the same index and does not compute
+TFEYETEST multiplayer: ok   models/player/terror/terror.mdl computed once
+TFEYE cached model=models/player/terror/terror.mdl idx=71
+TFEYETEST multiplayer: ok   a second precache of models/player/terror/terror.mdl returns the same index and does not compute
+TFEYETEST multiplayer: ok   models/player/sas/sas.mdl computed once
+TFEYE cached model=models/player/sas/sas.mdl idx=72
+TFEYETEST multiplayer: ok   a second precache of models/player/sas/sas.mdl returns the same index and does not compute
+TFEYETEST multiplayer: ok   models/player.mdl: jump height == stand height
+TFEYETEST multiplayer: ok   models/player/terror/terror.mdl: jump height == stand height
+TFEYETEST multiplayer: ok   models/player/sas/sas.mdl: jump height == stand height
+TFEYETEST multiplayer: ok   the client's model is in the store
+TFEYETEST multiplayer: ok   the client's physinfo key equals the store key of its model
+TFEYETEST multiplayer: ok   standing on the ground: view_ofs.z is the stand height
+TFEYE stock p=1 idx=-1 why=test reason=not-precached key=28,12,28,28
+TFEYETEST multiplayer: ok   an unknown model index gets the stock key 28,12,28,28
+TFEYETEST multiplayer: ok   no late calculation for an unknown model
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=71 why=test key=20.25,12,18.5,20.25
+TFEYETEST multiplayer: ok   the model's own key is restored
+TFEYETEST multiplayer: ok   VEC_VIEW / VEC_DUCK_VIEW are still 28 / 12
+TFEYETEST multiplayer: ok   the tf_eye stock heights equal VEC_VIEW / VEC_DUCK_VIEW
+TFEYETEST multiplayer: skip NPC check (no NPC player alive)
+TFEYETEST multiplayer: PASS
+TFEYETEST multiplayer: ok   the store holds the precached player models
+TFEYETEST multiplayer: ok   models/player.mdl computed once
+TFEYE cached model=models/player.mdl idx=70
+TFEYETEST multiplayer: ok   a second precache of models/player.mdl returns the same index and does not compute
+TFEYETEST multiplayer: ok   models/player/terror/terror.mdl computed once
+TFEYE cached model=models/player/terror/terror.mdl idx=71
+TFEYETEST multiplayer: ok   a second precache of models/player/terror/terror.mdl returns the same index and does not compute
+TFEYETEST multiplayer: ok   models/player/sas/sas.mdl computed once
+TFEYE cached model=models/player/sas/sas.mdl idx=72
+TFEYETEST multiplayer: ok   a second precache of models/player/sas/sas.mdl returns the same index and does not compute
+TFEYETEST multiplayer: ok   models/player.mdl: jump height == stand height
+TFEYETEST multiplayer: ok   models/player/terror/terror.mdl: jump height == stand height
+TFEYETEST multiplayer: ok   models/player/sas/sas.mdl: jump height == stand height
+TFEYETEST multiplayer: ok   the client's model is in the store
+TFEYETEST multiplayer: ok   the client's physinfo key equals the store key of its model
+TFEYETEST multiplayer: ok   standing on the ground: view_ofs.z is the stand height
+TFEYE stock p=2 idx=-1 why=test reason=not-precached key=28,12,28,28
+TFEYETEST multiplayer: ok   an unknown model index gets the stock key 28,12,28,28
+TFEYETEST multiplayer: ok   no late calculation for an unknown model
+TFEYE set p=2 model=models/player/sas/sas.mdl idx=72 why=test key=18.25,12,18.5,18.25
+TFEYETEST multiplayer: ok   the model's own key is restored
+TFEYETEST multiplayer: ok   VEC_VIEW / VEC_DUCK_VIEW are still 28 / 12
+TFEYETEST multiplayer: ok   the tf_eye stock heights equal VEC_VIEW / VEC_DUCK_VIEW
+TFEYETEST multiplayer: skip NPC check (no NPC player alive)
+TFEYETEST multiplayer: PASS
+TFEYETEST multiplayer: entry models/player.mdl idx=70 key=31,12,20.5,31 computes=1
+TFEYETEST multiplayer:   stand=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.80 upper=crouch_aim_mp5 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=20.5 verdict=eye raw=20.48 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer: entry models/player/terror/terror.mdl idx=71 key=20.25,12,18.5,20.25 computes=1
+TFEYETEST multiplayer:   stand=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=21.28 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: entry models/player/sas/sas.mdl idx=72 key=18.25,12,18.5,18.25 computes=1
+TFEYETEST multiplayer:   stand=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.76 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: client 1 model=71 key=20.25,12,18.5,20.25 view_ofs.z=20.25
+TFEYETEST multiplayer: client 2 model=72 key=18.25,12,18.5,18.25 view_ofs.z=18.25
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+TFEYE view side=server p=2 state=stand z=18.25
+===MP-TERROR-STAND 
+TFEYE view side=client z=20.1274
+TFEYE view side=server p=1 state=stand z=20.1274
+TFEYE view side=client z=19.7435
+TFEYE view side=server p=1 state=stand z=19.7435
+TFEYE view side=client z=19.1221
+TFEYE view side=server p=1 state=stand z=19.1221
+TFEYE view side=client z=18.2873
+TFEYE view side=server p=1 state=stand z=18.2873
+TFEYE view side=client z=17.3284
+TFEYE view side=server p=1 state=stand z=17.3284
+TFEYE view side=client z=16.1484
+TFEYE view side=server p=1 state=stand z=16.1484
+TFEYE view side=client z=14.9075
+TFEYE view side=server p=1 state=stand z=14.9075
+TFEYE view side=client z=13.4736
+TFEYE view side=server p=1 state=stand z=13.4736
+TFEYE view side=client z=11.9443
+TFEYE view side=server p=1 state=stand z=11.9443
+TFEYE view side=client z=10.4396
+TFEYE view side=server p=1 state=stand z=10.4396
+TFEYE view side=client z=8.69664
+TFEYE view side=server p=1 state=stand z=8.69664
+TFEYE view side=client z=7.02656
+TFEYE view side=server p=1 state=stand z=7.02656
+TFEYE view side=client z=5.45559
+TFEYE view side=server p=1 state=stand z=5.45559
+TFEYE view side=client z=3.81037
+TFEYE view side=server p=1 state=stand z=3.81037
+TFEYE view side=client z=2.30566
+TFEYE view side=server p=1 state=stand z=2.30566
+TFEYE view side=client z=0.776407
+TFEYE view side=server p=1 state=stand z=0.776407
+TFEYE view side=client z=-0.657546
+TFEYE view side=server p=1 state=stand z=-0.657546
+TFEYE view side=client z=-1.97202
+TFEYE view side=server p=1 state=stand z=-1.97202
+TFEYE view side=client z=-3.20671
+TFEYE view side=server p=1 state=stand z=-3.20671
+TFEYE view side=client z=-4.09187
+TFEYE view side=server p=1 state=stand z=-4.09187
+TFEYE view side=client z=-4.87207
+TFEYE view side=server p=1 state=stand z=-4.87207
+TFEYE view side=client z=-5.49348
+TFEYE view side=server p=1 state=stand z=-5.49348
+TFEYE view side=client z=-5.86179
+TFEYE view side=server p=1 state=stand z=-5.86179
+TFEYE view side=client z=12
+TFEYE view side=server p=1 state=duck z=12
+===MP-TERROR-CROUCH 
+TFEYE view side=client z=13.0625
+TFEYE view side=server p=1 state=stand z=13.0625
+TFEYE view side=client z=14.0625
+TFEYE view side=server p=1 state=stand z=14.0625
+TFEYE view side=client z=15.125
+TFEYE view side=server p=1 state=stand z=15.125
+TFEYE view side=client z=16.1875
+TFEYE view side=server p=1 state=stand z=16.1875
+TFEYE view side=client z=17.25
+TFEYE view side=server p=1 state=stand z=17.25
+TFEYE view side=client z=18.3125
+TFEYE view side=server p=1 state=stand z=18.3125
+TFEYE view side=client z=19.3125
+TFEYE view side=server p=1 state=stand z=19.3125
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=stand z=20.25
+TFEYE view side=client z=19.1875
+TFEYE view side=server p=1 state=swim z=19.1875
+TFEYE view side=client z=18.5
+TFEYE view side=server p=1 state=swim z=18.5
+===MP-TERROR-WADE 
+TFEYE view side=server p=1 state=air z=19.625
+TFEYE view side=client z=20.25
+TFEYE view side=server p=1 state=air z=20.25
+TFEYE set p=3 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+TFEYE view side=server p=3 state=stand z=20.25
+===MP-TERROR-JUMP 
+===MP-HOST-TO-SAS 
+TFEYETEST multiplayer: team requested (model before=71); run tf_test_eye 1 teamcheck after the respawn
+TFEYE view side=client z=-8
+TFEYE set p=3 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+TFEYE set p=1 model=models/player/sas/sas.mdl idx=72 why=spawn key=18.25,12,18.5,18.25
+TFEYE client key=18.25,12,18.5,18.25 src=physinfo
+TFEYE view side=client z=18.25
+TFEYE view side=server p=1 state=stand z=18.25
+TFEYE set p=3 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+TFEYE view side=server p=3 state=stand z=20.0405
+TFEYETEST multiplayer: ok   the model changed with the team
+TFEYETEST multiplayer: ok   the key equals the new model's store entry
+TFEYETEST multiplayer: ok   models/player.mdl was computed once
+TFEYETEST multiplayer: ok   models/player/terror/terror.mdl was computed once
+TFEYETEST multiplayer: ok   models/player/sas/sas.mdl was computed once
+TFEYETEST multiplayer: team PASS
+TFEYETEST multiplayer: entry models/player.mdl idx=70 key=31,12,20.5,31 computes=1
+TFEYETEST multiplayer:   stand=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.80 upper=crouch_aim_mp5 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=20.5 verdict=eye raw=20.48 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer: entry models/player/terror/terror.mdl idx=71 key=20.25,12,18.5,20.25 computes=1
+TFEYETEST multiplayer:   stand=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=21.28 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: entry models/player/sas/sas.mdl idx=72 key=18.25,12,18.5,18.25 computes=1
+TFEYETEST multiplayer:   stand=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.76 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: client 1 model=72 key=18.25,12,18.5,18.25 view_ofs.z=18.25
+TFEYETEST multiplayer: client 2 model=72 key=18.25,12,18.5,18.25 view_ofs.z=18.25
+TFEYETEST multiplayer: client 3 model=71 key=20.25,12,18.5,20.25 view_ofs.z=20.0405
+TFEYE view side=server p=3 state=stand z=19.7435
+TFEYE view side=server p=3 state=stand z=19.1221
+TFEYE view side=server p=3 state=stand z=18.2873
+TFEYE view side=server p=3 state=stand z=17.3284
+TFEYE view side=server p=3 state=stand z=16.1484
+TFEYE view side=server p=3 state=stand z=14.8263
+TFEYE view side=server p=3 state=stand z=13.4736
+TFEYE view side=server p=3 state=stand z=11.9443
+TFEYE view side=server p=3 state=stand z=10.344
+TFEYE view side=server p=3 state=stand z=8.69664
+TFEYE view side=server p=3 state=stand z=7.02656
+TFEYE view side=server p=3 state=stand z=5.45559
+TFEYE view side=server p=3 state=stand z=3.81037
+TFEYE view side=server p=3 state=stand z=2.30566
+TFEYE view side=server p=3 state=stand z=0.776407
+TFEYE view side=server p=3 state=stand z=-0.576268
+TFEYE view side=server p=3 state=stand z=-1.89844
+TFEYE view side=server p=3 state=stand z=-3.01333
+TFEYE view side=server p=3 state=stand z=-4.09187
+TFEYE view side=server p=3 state=stand z=-4.87207
+TFEYE view side=server p=3 state=stand z=-5.49348
+TFEYE view side=server p=3 state=stand z=-5.87736
+TFEYE view side=server p=3 state=duck z=12
+TFEYE view side=server p=3 state=stand z=13
+TFEYE view side=server p=3 state=stand z=14.125
+TFEYE view side=server p=3 state=stand z=15.1875
+TFEYE view side=server p=3 state=stand z=16.1875
+TFEYE view side=server p=3 state=stand z=17.1875
+TFEYE view side=server p=3 state=stand z=18.25
+TFEYE view side=server p=3 state=stand z=19.3125
+TFEYE view side=server p=3 state=stand z=20.25
+===MP-SAS-STAND 
+TFEYE view side=client z=18.1223
+TFEYE view side=server p=1 state=stand z=18.1223
+TFEYE view side=client z=17.7542
+TFEYE view side=server p=1 state=stand z=17.7542
+TFEYE view side=client z=17.208
+TFEYE view side=server p=1 state=stand z=17.208
+TFEYE view side=client z=16.4873
+TFEYE view side=server p=1 state=stand z=16.4873
+TFEYE view side=client z=15.551
+TFEYE view side=server p=1 state=stand z=15.551
+TFEYE view side=client z=14.4609
+TFEYE view side=server p=1 state=stand z=14.4609
+TFEYE view side=client z=13.3146
+TFEYE view side=server p=1 state=stand z=13.3146
+TFEYE view side=client z=11.9899
+TFEYE view side=server p=1 state=stand z=11.9899
+TFEYE view side=client z=10.5771
+TFEYE view side=server p=1 state=stand z=10.5771
+TFEYE view side=client z=9.09871
+TFEYE view side=server p=1 state=stand z=9.09871
+TFEYE view side=client z=7.66722
+TFEYE view side=server p=1 state=stand z=7.66722
+TFEYE view side=client z=6.125
+TFEYE view side=server p=1 state=stand z=6.125
+TFEYE view side=client z=4.6731
+TFEYE view side=server p=1 state=stand z=4.6731
+TFEYE view side=client z=3.1513
+TFEYE view side=server p=1 state=stand z=3.1513
+TFEYE view side=client z=1.67285
+TFEYE view side=server p=1 state=stand z=1.67285
+TFEYE view side=client z=0.260109
+TFEYE view side=server p=1 state=stand z=0.260109
+TFEYE view side=client z=-1.06459
+TFEYE view side=server p=1 state=stand z=-1.06459
+TFEYE view side=client z=-2.27891
+TFEYE view side=server p=1 state=stand z=-2.27891
+TFEYE view side=client z=-3.30097
+TFEYE view side=server p=1 state=stand z=-3.30097
+TFEYE view side=client z=-4.23725
+TFEYE view side=server p=1 state=stand z=-4.23725
+TFEYE view side=client z=-4.95801
+TFEYE view side=server p=1 state=stand z=-4.95801
+TFEYE view side=client z=-5.53208
+TFEYE view side=server p=1 state=stand z=-5.53208
+TFEYE view side=client z=-5.87232
+TFEYE view side=server p=1 state=stand z=-5.87232
+TFEYE view side=client z=12
+TFEYE view side=server p=1 state=duck z=12
+===MP-SAS-CROUCH 
+TFEYE view side=client z=13.0625
+TFEYE view side=server p=1 state=stand z=13.0625
+TFEYE view side=client z=14.125
+TFEYE view side=server p=1 state=stand z=14.125
+TFEYE view side=client z=15.125
+TFEYE view side=server p=1 state=stand z=15.125
+TFEYE view side=client z=16.1875
+TFEYE view side=server p=1 state=stand z=16.1875
+TFEYE view side=client z=17.25
+TFEYE view side=server p=1 state=stand z=17.25
+TFEYE view side=client z=18.25
+TFEYE view side=server p=1 state=stand z=18.25
+TFEYE view side=client z=18.5
+TFEYE view side=server p=1 state=swim z=18.5
+===MP-SAS-WADE 
+TFEYE view side=server p=1 state=air z=18.25
+TFEYE view side=client z=18.25
+===MP-SAS-JUMP 
+===MP-CLIENT2-TEAM 
+TFEYETEST multiplayer: entry models/player.mdl idx=70 key=31,12,20.5,31 computes=1
+TFEYETEST multiplayer:   stand=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.80 upper=crouch_aim_mp5 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=20.5 verdict=eye raw=20.48 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer: entry models/player/terror/terror.mdl idx=71 key=20.25,12,18.5,20.25 computes=1
+TFEYETEST multiplayer:   stand=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=21.28 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: entry models/player/sas/sas.mdl idx=72 key=18.25,12,18.5,18.25 computes=1
+TFEYETEST multiplayer:   stand=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.76 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: client 1 model=72 key=18.25,12,18.5,18.25 view_ofs.z=18.25
+TFEYETEST multiplayer: client 2 model=72 key=18.25,12,18.5,18.25 view_ofs.z=18.25
+TFEYETEST multiplayer: client 3 model=71 key=20.25,12,18.5,20.25 view_ofs.z=20.25
+TFEYETEST multiplayer: team requested (model before=72); run tf_test_eye 2 teamcheck after the respawn
+TFEYE set p=2 model=models/player/terror/terror.mdl idx=71 why=spawn key=20.25,12,18.5,20.25
+TFEYETEST multiplayer: ok   the model changed with the team
+TFEYETEST multiplayer: ok   the key equals the new model's store entry
+TFEYETEST multiplayer: ok   models/player.mdl was computed once
+TFEYETEST multiplayer: ok   models/player/terror/terror.mdl was computed once
+TFEYETEST multiplayer: ok   models/player/sas/sas.mdl was computed once
+TFEYETEST multiplayer: team PASS
+TFEYETEST multiplayer: entry models/player.mdl idx=70 key=31,12,20.5,31 computes=1
+TFEYETEST multiplayer:   stand=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.80 upper=crouch_aim_mp5 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=20.5 verdict=eye raw=20.48 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=31 verdict=eye raw=31.04 upper=ref_aim_mp5 gait=idle reason=
+TFEYETEST multiplayer: entry models/player/terror/terror.mdl idx=71 key=20.25,12,18.5,20.25 computes=1
+TFEYETEST multiplayer:   stand=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=21.28 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=20.25 verdict=eye raw=20.30 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: entry models/player/sas/sas.mdl idx=72 key=18.25,12,18.5,18.25 computes=1
+TFEYETEST multiplayer:   stand=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer:   duck=12 verdict=hull raw=18.76 upper=crouch_aim_ak47 gait=crouch_idle reason=
+TFEYETEST multiplayer:   swim=18.5 verdict=eye raw=18.60 upper=treadwater gait= reason=
+TFEYETEST multiplayer:   jump=18.25 verdict=eye raw=18.37 upper=ref_aim_ak47 gait=idle1 reason=
+TFEYETEST multiplayer: client 1 model=72 key=18.25,12,18.5,18.25 view_ofs.z=18.25
+TFEYETEST multiplayer: client 2 model=71 key=20.25,12,18.5,20.25 view_ofs.z=20.25
+TFEYETEST multiplayer: client 3 model=71 key=20.25,12,18.5,20.25 view_ofs.z=20.25
+===MP-DONE 
+================================================================================
+================================================================================

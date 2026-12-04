@@ -17,6 +17,10 @@
 | **Q-Y1 (answered: (A), instant switch)** | **Ducking in the air.** A duck pressed in the air finishes at once (stock HL: the hull shrinks to 36 in one frame, no 0.4 s blend). Today the camera then drops 16 units in one frame (28 -> 12). With this task it would drop 10 (about 22 -> 12). Making it smooth would leave the camera above the top of the 36 hull for about 0.15 s (it could see through a vent ceiling when you duck-jump into a vent). (A) keep the instant switch for this one case (10 units instead of 16); (B) smooth it, clamped to the crouched hull top (a 4-unit step, then smooth, with the camera touching the hull top for about 0.1 s). | **(A).** Every other change between states is smooth (section 3, D6), including standing up from a crouch, which today also snaps. |
 | **Q-Y2 (answered: `treadwater`, fallback `swim`)** | **Which water pose.** The player model plays `treadwater` when still in water and `swim` when moving; the swimming state has one fixed height. Which pose? | **`treadwater`** (`swim` when the model has no `treadwater`): it is the pose a player has while looking around or aiming in water. |
 
+## 0b. Decision after the first implementation (human, 2026-12-04): jump height = stand height
+
+Option A: jumping and falling use the model's STANDING eye height (no dip on take-off, no pop on landing; the evaluated `jump` gait pose dropped the camera by 7 units). A ducked player in the air still uses the crouched height (Q4 / Q-Y1 unchanged). The `jump` pose is no longer evaluated: `tf_eye_model::Evaluate` copies the stand state into the jump state (so `jump == stand` for every model, and jump is Missing exactly when stand is). This supersedes D2's "Jumping / falling" row and the `kJumpGaitNames` list; the `tfeye` key keeps four numbers (`<stand>,<duck>,<swim>,<jump>`, jump equal to stand), so the movement code is unchanged.
+
 ## 1. Goal
 
 Every player (human client or SyPB bot, SP and MP) looks and shoots from the eyes of the model he wears: the server computes, once per player model when it
