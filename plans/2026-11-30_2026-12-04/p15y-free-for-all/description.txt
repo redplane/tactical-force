@@ -1,0 +1,150 @@
+P15y - Free-for-all game mode (2026-12-04)
+
+NOTE: written by the product owner from the human's request and the human's answers to the architect's open questions Q-Y0 .. Q-Y12
+(architecture-design.md section 10). Every question is resolved; nothing here reopens them. The one answer that adds scope is the HUD
+position (top centre), which also changes Team Deathmatch.
+
+Feature: F-P15y Free-for-all (multiplayer game mode); also changes F-P15s Team Deathmatch (HUD position only).
+Depends on: P15b (game mode selection), P15c (players, player models, scoreboard), P15f / P15h / P15l (round phases, mission images,
+            map reset, framed clock), P15o (SyPB bots), P15s / P15s2 (Team Deathmatch: match flow, respawn, protection, glow, dropped-weapon
+            lifetime). All merged.
+
+Requirement (the human's words, verbatim, 2026-12-04):
+  "I want free-for-all gameplay. Like team deathmatch, but now everyone can kill each other. Make sure the BOTs understand this and attack
+  each other."
+
+Answers (the human, 2026-12-04):
+  - Kill limit and time limit come from the configuration (server settings with a default in the config the mod ships), not fixed in code.
+    Defaults: 30 kills, 10 minutes. (The allowed ranges are the architect's proposed ones: time 10..30 min, kills 10..100.)
+  - NEW: the match score display of BOTH Team Deathmatch and Free-for-all (the match HUD: clock and scores) sits at the top centre of the  [Superseded 2026-12-04 by the human: three score frames at the top centre, the clock stays at the bottom; see AC23 / AC24 / AC25a.]
+    screen. This changes Team Deathmatch too.
+  - Every other question: the proposed default.
+      Q-Y1  `tf_mode ffa` selects the new mode; the self-test that today checks "ffa means classic" changes to "ffa means free-for-all".
+      Q-Y2  Classic stays the default for multiplayer maps that are not de_ maps; no sm_ map prefix selects free-for-all.
+      Q-Y4  Suicides and falls (world deaths) never subtract a point.
+      Q-Y5  A tie at the time limit goes to whoever reached that score first.
+      Q-Y6  The winner sees mission_success, every other human mission_failed.
+      Q-Y7  Players get a mix of the two player models (Rebel and Special Force looks), for variety only.
+      Q-Y8  Automatic respawn 7 s after death; 3 s of spawn protection with a white glow.
+      Q-Y9  Dropped weapons disappear 15 s after the drop.
+      Q-Y10 The radar shows only what each player spots himself.
+      Q-Y11 Spawns use either team's spawn points, away from the nearest enemy.
+      Q-Y12 HUD: YOU (own kills) / clock / TOP (leader's kills), with FIRST TO <n> (the kill limit).  [Superseded 2026-12-04 by the human: three score frames at the top centre, the clock stays at the bottom; see AC23 / AC24 / AC25a.]
+      Bots: the bot memory fix (bots keep firing on a crowded server) is included.
+      Free-for-all is multiplayer only; in single-player `tf_mode ffa` runs classic.
+
+User story:
+  As a player on a multiplayer server, I want a free-for-all match where every other player, human or bot, is my enemy and I score for
+  myself, with a clock, a kill target, automatic respawn and a clear winner, so that I can play deathmatch without teams.
+  As a server owner, I want to set the kill limit and the time limit in the server configuration, so that I can tune match length without
+  a new build.
+
+Acceptance criteria (Given / When / Then):
+
+ Selection
+  AC1  Given a multiplayer server with `tf_mode ffa` (any case, surrounding spaces ignored; `freeforall` also accepted) on any map (de_ or
+       not), when the map starts, then the free-for-all mode runs and the log names it free-for-all with the source "setting".
+  AC2  Given `tf_mode classic` or `tf_mode dm`, then classic runs as before. Given no `tf_mode` setting, then de_ maps run bomb defuse and
+       every other multiplayer map runs classic (no map prefix, sm_ included, selects free-for-all).
+  AC3  Given free-for-all, then the map's bomb sites and the C4 are removed, as in every mode that is not bomb defuse.
+  AC4  The mode self-test checks that `ffa` selects free-for-all (the old "ffa -> classic" check is changed, by the human's decision).
+
+ No teams: everyone is an enemy
+  AC5  Given free-for-all, then no player belongs to a team; the console command `jointeam` answers that there are no teams in free-for-all
+       and changes nothing.
+  AC6  Given any two living players (human-human, human-bot, bot-bot), when one shoots the other, then the damage applies, whatever the
+       friendly-fire setting is (except spawn protection, AC17, and after the match ended, AC14).
+  AC7  The scoreboard shows one list of all players sorted by kills, with no team sections.
+
+ Bots attack each other
+  AC8  Given free-for-all with several bots, when they play naturally for 3 minutes, then bots kill other bots (logged kills with a bot
+       killer and a bot victim, between several different pairs) and no bot holds fire because of a "teammate".
+  AC9  Given two bots that were on the same team in Team Deathmatch on the same server, when the server switches to free-for-all and the
+       two bots are placed facing each other, then each fires at the other and one kills the other within 10 s.
+  AC10 Given a bot that was the host's teammate in Team Deathmatch, when the host shoots it in free-for-all, then the damage applies and the
+       kill counts for the host (YOU shows 1, the scoreboard shows 1 kill).
+  AC11 Given a crowded server (18 or more bots), when they play for 3 minutes, then every bot fires at least once (bots do not go silent
+       because they know about too many enemies). This bot fix applies identically in every multiplayer mode.
+
+ Scoring and winning
+  AC12 Given a live match, when a player kills another player, then the killer's score goes up by 1. When a player kills himself, falls to
+       his death or dies to the world, then no score changes. A kill outside the live match (during the end screen) changes no score.
+  AC13 Given a kill limit L from the configuration, when a player reaches L kills, then the match ends at once and he wins.
+  AC14 Given the time limit runs out, then the player with the most kills wins; when two or more share the top score, the one who reached
+       that score first wins; when nobody scored, the match is a draw.
+  AC15 When the match ends with a winner, then the winner sees the mission_success image and every other human sees mission_failed (bots
+       see nothing); on a draw every human sees the "Round draw" text and no image. During the end screen no player can hurt another.
+       About 5 s later the map resets (as Team Deathmatch does), every score and death count goes back to 0, everyone respawns and a new
+       match starts on the same map with the current configuration.
+
+ Configuration
+  AC16 The kill limit and the time limit are server settings, set in the configuration the mod ships with the defaults 30 kills and
+       10 minutes. Given the shipped configuration unchanged, a match runs 10 minutes or to 30 kills. Given the server owner changes a
+       value, then the next match uses it. A value outside the allowed range is clamped (time 10..30 minutes, kills 10..100), an invalid
+       value uses the default, and the log records the value actually used.
+
+ Respawn, protection, spawns, dropped weapons
+  AC17 When a player dies in a live match, then he respawns automatically 7 s later (no button press); a human sees a "Respawning in N"
+       countdown; bots respawn the same way.
+  AC18 When a player respawns in a live match, then for 3 s no other player can hurt him (world damage still applies) and he shows a white
+       glow; the glow and the protection end together after 3 s, or earlier at death, disconnect or match restart. His own shots at
+       unprotected players count while he is protected.
+  AC19 A player spawns at a spawn point of either team's set (both kinds are used over a match), chosen away from the nearest living enemy;
+       never on top of another player unless every spawn point is taken.
+  AC20 Weapons dropped on the ground (on death or by hand) disappear 15 s after the drop; the map's own weapon items are not affected.
+  AC21 Human players respawn with the default loadout; bots respawn with a random weapon as they do in Team Deathmatch.
+  AC22 Players wear a mix of the two player models (roughly half each when both are installed); the model means nothing and stays the same
+       for a player until he disconnects or the map changes.
+
+ HUD and radar
+  AC23 Given free-for-all, then the score display sits at the TOP CENTRE of the screen as three frames: YOU (own kills), the kill limit to win in
+       the middle, and TOP (the leader's kills). There is no clock in it and no "FIRST TO" text. The round clock stays at the bottom centre, where it
+       always was. The own number is highlighted while the local player leads. It updates within a moment of every kill and stays visible on the end
+       screen. (human decision 2026-12-04)
+  AC24 Given Team Deathmatch, then its score display sits at the TOP CENTRE of the screen as three frames: the Special Force score, the kill limit
+       to win in the middle, and the Rebel score. The round clock stays at the bottom centre; everything else about the mode is unchanged.
+       (human decision 2026-12-04)
+  AC25 Neither top-centre score display overlaps another HUD element (radar, health, ammo, round clock, kill notices, mission images, respawn
+       countdown); judged by the human on screenshots of both modes at the standard 1600x900 window.
+  AC25a In Team Deathmatch and free-for-all the top-centre score display is always shown: also while the Tab scoreboard is open and while the
+       player is dead. The Tab scoreboard is drawn BELOW it, starting under its bottom edge with a margin, so the two never overlap; in every
+       other mode the Tab scoreboard stays where it is today. (human decision 2026-12-04)
+  AC26 The radar shows only the enemies the player himself spots (no other player's sightings).
+
+ Single-player and other modes
+  AC27 Given single-player with `tf_mode ffa`, then the game runs classic single-player, logs that free-for-all is multiplayer only, and no
+       free-for-all behaviour appears (no clock, no automatic respawn, no protection).
+  AC28 Team Deathmatch (apart from the HUD position, AC24), bomb defuse and classic multiplayer behave exactly as before, and their
+       self-tests still pass.
+  AC29 Every test-only command and self-test exists only in the test build; the real build runs a free-for-all match with bots without
+       errors.
+
+Edge cases:
+  - A single human with no bots: the match still runs; the clock runs out to a draw if he never kills anyone (suicides do not score).
+  - Nobody connected: the match waits and starts when the first player spawns.
+  - Two players reach the kill limit in the same moment: the one with more kills wins; equal -> the one who reached it first.
+  - A tie at the time limit where one tied player reached the score earlier but lost kills later is impossible (scores never go down).
+  - A player joins mid-match: he starts at 0 and plays the rest of the current match.
+  - A player disconnects while protected or waiting to respawn: no leftover glow, countdown or protection; if he led, TOP updates.
+  - The leader disconnects at the time limit: the remaining players decide the match.
+  - All spawn points occupied: the farthest one is used and the normal telefrag rule applies.
+  - Only one of the two player models installed: everyone uses that one.
+  - A map with only one team's spawn points: those are used.
+  - A server switched from Team Deathmatch to free-for-all keeps no team for any player or bot.
+  - Kill limit or time limit set to garbage (text, negative, huge): clamped or default, never a crash.
+  - Map scripts that award points (game_score) still add points; they do not change who reached a score first.
+
+Out of scope / assumptions:
+  - Single-player free-for-all (multiplayer only; recorded exception like bomb defuse and Team Deathmatch). Bots are multiplayer only.
+  - No team menu, no team selection, no team chat behaviour change (team chat reaches only the sender, as in HL deathmatch).
+  - No GAME_OVER image, no new assets, no weapon, no NPC change, no FGD change.
+  - The bomb defuse round clock keeps its current position (the human named only Team Deathmatch and free-for-all for the top centre).
+  - No map-change rotation: a finished match restarts on the same map.
+  - The final look of the top-centre HUD is tuned by eye on screenshots for the human's approval, not by measured positions.
+
+Evidence expected (both builds where noted):
+  - Logged runs and screenshots showing: bots killing bots; two former Team Deathmatch teammate bots fighting each other (side view); the
+    host killing a former teammate bot with the HUD (YOU 1) and scoreboard; the kill-limit win with mission_success on the winner and
+    mission_failed on a second client; a time-limit tie decided by first reach; a draw; the respawn countdown; the white glow (side view);
+    spawns of both kinds; a crowded-server run where every bot fires; the single-player fallback; the top-centre HUD in both Team
+    Deathmatch and free-for-all; Team Deathmatch and bomb defuse regressions; a real-build smoke run.
