@@ -273,6 +273,7 @@ goto aug_done
 echo AUG A1 skipped: a source is missing or differs; no AUG A1 sound or sprite installed
 :aug_done
 
+rem ---- AR-10 (P12s). Its v_ and p_ models are replaced by the human's (the "call :skin ar-10" line at the end, P15ab).
 rem ---- AR-10 (P12s). The model download is the third-party "AR-10 Ultra Pack" (SG550 replacement; Creidts.txt names its authors; no licence: personal use, dev install only, never committed
 rem or copied); the dry-fire click, zoom click and select icons are from the Counter-Strike install, the reticle from the high resolution scopes pack.
 rem ALL-OR-NOTHING like the M3, the FAMAS and the AUG: all 11 sources are checked (existence and SHA-256) first, only if all pass are the 11 files copied.
@@ -754,6 +755,8 @@ call :skin ak-47
 call :skin aug-a1 aug
 rem 2026-12-05: the AWP v_ model on the named 11-animation set (build_awp_awp.mdl); the skins folder has no p_awp.mdl yet, so that line prints SKIP and the CSO2 p_ model above stays
 call :skin awp
+rem 2026-12-05 (P15ab): the AR-10 v_ and p_ models on the named 11-animation set (build_ar-10), over the AR-10 Ultra Pack models above; the pack's sounds stay
+call :skin ar-10
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
