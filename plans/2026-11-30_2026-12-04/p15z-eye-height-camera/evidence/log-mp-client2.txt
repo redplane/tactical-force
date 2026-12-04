@@ -1,0 +1,220 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFEYE client key=20.25,12,18.5,13.5 src=physinfo
+===C2-SELFTEST 
+PASS P15z constants: Stock() is 28, 12, 28, 28
+PASS P15z constants: hull tops and bottoms 36 / -36 / 18 / -18
+PASS P15z constants: the approach is exactly 1/16 per msec, the duck origin shift 18
+PASS P15z constants: StateName 0..3 and 9
+PASS P15z constants: StockFor
+PASS P15z quantize: nearest 0.25
+PASS P15z quantize: NaN stays NaN
+PASS P15z hull rule: stand 21.83 -> 21.75 Eye
+PASS P15z hull rule: stand 36 (equal to the top) is kept
+PASS P15z hull rule: stand 36.2 -> 28 Hull
+PASS P15z hull rule: duck 26.5 -> 12 Hull
+PASS P15z hull rule: duck 18 is kept
+PASS P15z hull rule: stand -36 (at the bottom) -> 28 Below
+PASS P15z hull rule: NaN -> 28 Missing
+PASS P15z hull rule: not computed -> 28 Missing
+PASS P15z hull rule: duck -18.5 -> 12 Below
+PASS P15z hull rule: a null verdict pointer is allowed
+PASS P15z hull rule: verdict names
+PASS P15z format: 21.75,12,21.5,23
+PASS P15z parse: round trip is exact
+PASS P15z format: the stock key
+PASS P15z format: a 4-byte buffer gives 0
+PASS P15z format: no buffer gives 0
+PASS P15z format: no backslash or quote (physinfo safe)
+PASS P15z parse: bad texts fail and leave *out untouched
+PASS P15z parse: a null output fails
+PASS P15z pick state: dead
+PASS P15z pick state: noMove
+PASS P15z pick state: duck blend
+PASS P15z pick state: ducking on ground
+PASS P15z pick state: ducking in air
+PASS P15z pick state: ducking on ladder
+PASS P15z pick state: ducking in water
+PASS P15z pick state: ladder
+PASS P15z pick state: ladder in water
+PASS P15z pick state: noclip in the air
+PASS P15z pick state: wading on the ground
+PASS P15z pick state: water in the air
+PASS P15z pick state: in the air
+PASS P15z pick state: on the ground
+PASS P15z pick state: a null state pointer is allowed
+PASS P15z non-duck state: ground -> stand, water -> swim, air -> jump
+PASS P15z approach: msec / 16 per command, never past the target
+PASS P15z approach: equal, msec 0 and -5 leave it unchanged
+PASS P15z approach: 1-msec steps reach 21.75 after 156 steps, every value a multiple of 1/16
+PASS P15z duck blend: f 0 is the start height, f 1 is duck - 18
+PASS P15z duck blend: the stock formula at 0.5 is 11
+PASS P15z duck blend: a water start uses the swim height
+PASS P15z duck blend: a bad start state falls back to stand
+PASS P15z surface: a water level toggling every command moves the view by at most msec / 16 and stays between swim and jump
+PASS P15z model models/player/terror/terror.mdl: Evaluate succeeds and the head bone exists
+  models/player/terror/terror.mdl stand: raw=20.30 height=20.25 verdict=eye upper=ref_aim_ak47 gait=idle1 reason=
+  models/player/terror/terror.mdl duck: raw=21.28 height=12 verdict=hull upper=crouch_aim_ak47 gait=crouch_idle reason=
+  models/player/terror/terror.mdl swim: raw=18.60 height=18.5 verdict=eye upper=treadwater gait= reason=
+  models/player/terror/terror.mdl jump: raw=13.60 height=13.5 verdict=eye upper=ref_aim_ak47 gait=jump reason=
+PASS P15z model models/player/terror/terror.mdl: stand is computed from the eye (verdict Eye, 15..30)
+PASS P15z model models/player/terror/terror.mdl: crouched keeps the stock 12 by the hull rule
+PASS P15z model models/player/terror/terror.mdl: jump and swim are computed with a finite raw z
+PASS P15z model models/player/terror/terror.mdl: sequences used are ref_aim_ak47 + idle1, crouch_aim_ak47 + crouch_idle, jump, treadwater
+PASS P15z model models/player/terror/terror.mdl: a second Evaluate is bit identical
+PASS P15z model models/player/sas/sas.mdl: Evaluate succeeds and the head bone exists
+  models/player/sas/sas.mdl stand: raw=18.37 height=18.25 verdict=eye upper=ref_aim_ak47 gait=idle1 reason=
+  models/player/sas/sas.mdl duck: raw=18.76 height=12 verdict=hull upper=crouch_aim_ak47 gait=crouch_idle reason=
+  models/player/sas/sas.mdl swim: raw=18.60 height=18.5 verdict=eye upper=treadwater gait= reason=
+  models/player/sas/sas.mdl jump: raw=11.36 height=11.25 verdict=eye upper=ref_aim_ak47 gait=jump reason=
+PASS P15z model models/player/sas/sas.mdl: stand is computed from the eye (verdict Eye, 15..30)
+PASS P15z model models/player/sas/sas.mdl: crouched keeps the stock 12 by the hull rule
+PASS P15z model models/player/sas/sas.mdl: jump and swim are computed with a finite raw z
+PASS P15z model models/player/sas/sas.mdl: sequences used are ref_aim_ak47 + idle1, crouch_aim_ak47 + crouch_idle, jump, treadwater
+PASS P15z model models/player/sas/sas.mdl: a second Evaluate is bit identical
+PASS P15z fallback: no Bip01 Head -> every state Missing no-head, key 28,12,28,28
+PASS P15z fallback: no jump sequence -> only jump Missing (no-seq:jump)
+PASS P15z fallback: no treadwater -> swim is used (Q-Y2); neither -> only swim Missing
+PASS P15z fallback: ref_aim with 3 blends -> stand and jump Missing (blends:3), duck and swim unchanged
+PASS P15z fallback: jump in sequence group 1 -> jump Missing (seqgroup)
+PASS P15z fallback: a changed id, a 100-byte buffer and a null header -> false, every state bad-header, stock key
+  client key=20.25,12,18.5,13.5 server key=20.25,12,18.5,13.5
+PASS P15z parity: the client's own evaluation of the local model equals the server's tfeye key
+  predicted view_ofs.z=20.25
+PASS P15z parity: the predicted view height is one of the four heights
+PASS P15z delta: clientdata_t.view_ofs[2] is a signed float of 16 bits, multiplier 64
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+TFEYE view side=client z=20.25
+TFEYE view side=client z=20.1274
+TFEYE view side=client z=19.7435
+TFEYE view side=client z=19.1648
+TFEYE view side=client z=18.3419
+TFEYE view side=client z=17.3284
+TFEYE view side=client z=16.222
+TFEYE view side=client z=14.9075
+TFEYE view side=client z=13.4736
+TFEYE view side=client z=12.0365
+TFEYE view side=client z=10.4396
+TFEYE view side=client z=8.79441
+TFEYE view side=client z=7.22344
+TFEYE view side=client z=5.55336
+TFEYE view side=client z=3.90604
+TFEYE view side=client z=2.30566
+TFEYE view side=client z=0.863959
+TFEYE view side=client z=-0.576268
+TFEYE view side=client z=-1.82436
+TFEYE view side=client z=-3.01333
+TFEYE view side=client z=-4.03729
+TFEYE view side=client z=-4.87207
+TFEYE view side=client z=-5.46327
+TFEYE view side=client z=-5.86179
+TFEYE view side=client z=12
+TFEYE view side=client z=13.0625
+TFEYE view side=client z=14.125
+TFEYE view side=client z=15.1875
+TFEYE view side=client z=16.1875
+TFEYE view side=client z=17.25
+TFEYE view side=client z=18.3125
+TFEYE view side=client z=19.3125
+TFEYE view side=client z=20.25
+TFEYE view side=client z=19.1875
+TFEYE view side=client z=18.1875
+TFEYE view side=client z=17.125
+TFEYE view side=client z=16.125
+TFEYE view side=client z=15.0625
+TFEYE view side=client z=14
+TFEYE view side=client z=13.5
+TFEYE view side=client z=14.5625
+TFEYE view side=client z=15.5625
+TFEYE view side=client z=16.625
+TFEYE view side=client z=17.6875
+TFEYE view side=client z=18.6875
+TFEYE view side=client z=19.75
+TFEYE view side=client z=20.25
+===C2-SELFTEST-AGAIN 
+PASS P15z constants: Stock() is 28, 12, 28, 28
+PASS P15z constants: hull tops and bottoms 36 / -36 / 18 / -18
+PASS P15z constants: the approach is exactly 1/16 per msec, the duck origin shift 18
+PASS P15z constants: StateName 0..3 and 9
+PASS P15z constants: StockFor
+PASS P15z quantize: nearest 0.25
+PASS P15z quantize: NaN stays NaN
+PASS P15z hull rule: stand 21.83 -> 21.75 Eye
+PASS P15z hull rule: stand 36 (equal to the top) is kept
+PASS P15z hull rule: stand 36.2 -> 28 Hull
+PASS P15z hull rule: duck 26.5 -> 12 Hull
+PASS P15z hull rule: duck 18 is kept
+PASS P15z hull rule: stand -36 (at the bottom) -> 28 Below
+PASS P15z hull rule: NaN -> 28 Missing
+PASS P15z hull rule: not computed -> 28 Missing
+PASS P15z hull rule: duck -18.5 -> 12 Below
+PASS P15z hull rule: a null verdict pointer is allowed
+PASS P15z hull rule: verdict names
+PASS P15z format: 21.75,12,21.5,23
+PASS P15z parse: round trip is exact
+PASS P15z format: the stock key
+PASS P15z format: a 4-byte buffer gives 0
+PASS P15z format: no buffer gives 0
+PASS P15z format: no backslash or quote (physinfo safe)
+PASS P15z parse: bad texts fail and leave *out untouched
+PASS P15z parse: a null output fails
+PASS P15z pick state: dead
+PASS P15z pick state: noMove
+PASS P15z pick state: duck blend
+PASS P15z pick state: ducking on ground
+PASS P15z pick state: ducking in air
+PASS P15z pick state: ducking on ladder
+PASS P15z pick state: ducking in water
+PASS P15z pick state: ladder
+PASS P15z pick state: ladder in water
+PASS P15z pick state: noclip in the air
+PASS P15z pick state: wading on the ground
+PASS P15z pick state: water in the air
+PASS P15z pick state: in the air
+PASS P15z pick state: on the ground
+PASS P15z pick state: a null state pointer is allowed
+PASS P15z non-duck state: ground -> stand, water -> swim, air -> jump
+PASS P15z approach: msec / 16 per command, never past the target
+PASS P15z approach: equal, msec 0 and -5 leave it unchanged
+PASS P15z approach: 1-msec steps reach 21.75 after 156 steps, every value a multiple of 1/16
+PASS P15z duck blend: f 0 is the start height, f 1 is duck - 18
+PASS P15z duck blend: the stock formula at 0.5 is 11
+PASS P15z duck blend: a water start uses the swim height
+PASS P15z duck blend: a bad start state falls back to stand
+PASS P15z surface: a water level toggling every command moves the view by at most msec / 16 and stays between swim and jump
+PASS P15z model models/player/terror/terror.mdl: Evaluate succeeds and the head bone exists
+  models/player/terror/terror.mdl stand: raw=20.30 height=20.25 verdict=eye upper=ref_aim_ak47 gait=idle1 reason=
+  models/player/terror/terror.mdl duck: raw=21.28 height=12 verdict=hull upper=crouch_aim_ak47 gait=crouch_idle reason=
+  models/player/terror/terror.mdl swim: raw=18.60 height=18.5 verdict=eye upper=treadwater gait= reason=
+  models/player/terror/terror.mdl jump: raw=13.60 height=13.5 verdict=eye upper=ref_aim_ak47 gait=jump reason=
+PASS P15z model models/player/terror/terror.mdl: stand is computed from the eye (verdict Eye, 15..30)
+PASS P15z model models/player/terror/terror.mdl: crouched keeps the stock 12 by the hull rule
+PASS P15z model models/player/terror/terror.mdl: jump and swim are computed with a finite raw z
+PASS P15z model models/player/terror/terror.mdl: sequences used are ref_aim_ak47 + idle1, crouch_aim_ak47 + crouch_idle, jump, treadwater
+PASS P15z model models/player/terror/terror.mdl: a second Evaluate is bit identical
+PASS P15z model models/player/sas/sas.mdl: Evaluate succeeds and the head bone exists
+  models/player/sas/sas.mdl stand: raw=18.37 height=18.25 verdict=eye upper=ref_aim_ak47 gait=idle1 reason=
+  models/player/sas/sas.mdl duck: raw=18.76 height=12 verdict=hull upper=crouch_aim_ak47 gait=crouch_idle reason=
+  models/player/sas/sas.mdl swim: raw=18.60 height=18.5 verdict=eye upper=treadwater gait= reason=
+  models/player/sas/sas.mdl jump: raw=11.36 height=11.25 verdict=eye upper=ref_aim_ak47 gait=jump reason=
+PASS P15z model models/player/sas/sas.mdl: stand is computed from the eye (verdict Eye, 15..30)
+PASS P15z model models/player/sas/sas.mdl: crouched keeps the stock 12 by the hull rule
+PASS P15z model models/player/sas/sas.mdl: jump and swim are computed with a finite raw z
+PASS P15z model models/player/sas/sas.mdl: sequences used are ref_aim_ak47 + idle1, crouch_aim_ak47 + crouch_idle, jump, treadwater
+PASS P15z model models/player/sas/sas.mdl: a second Evaluate is bit identical
+PASS P15z fallback: no Bip01 Head -> every state Missing no-head, key 28,12,28,28
+PASS P15z fallback: no jump sequence -> only jump Missing (no-seq:jump)
+PASS P15z fallback: no treadwater -> swim is used (Q-Y2); neither -> only swim Missing
+PASS P15z fallback: ref_aim with 3 blends -> stand and jump Missing (blends:3), duck and swim unchanged
+PASS P15z fallback: jump in sequence group 1 -> jump Missing (seqgroup)
+PASS P15z fallback: a changed id, a 100-byte buffer and a null header -> false, every state bad-header, stock key
+  client key=20.25,12,18.5,13.5 server key=20.25,12,18.5,13.5
+PASS P15z parity: the client's own evaluation of the local model equals the server's tfeye key
+  predicted view_ofs.z=20.25
+PASS P15z parity: the predicted view height is one of the four heights
+PASS P15z delta: clientdata_t.view_ofs[2] is a signed float of 16 bits, multiplier 64
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+================================================================================
+================================================================================
