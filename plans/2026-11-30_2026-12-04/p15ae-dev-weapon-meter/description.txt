@@ -1,0 +1,16 @@
+P15ae: dev weapon weapon_meter (AR-10 model): measuring line from the barrel tip, two-point measuring by Fire; replaces tf_dev_aimdist (P15ad)
+
+NOTE (architect, 2026-12-06): the human's request was relayed by the coordinator; the architect wrote this file from it. The product-owner
+owns this file: please confirm or refine it (feature ID, acceptance criteria).
+
+Human (2026-12-06), lightly cleaned up by the coordinator:
+"I don't need tf_dev_aimdist 1. In dev mode, create a weapon named weapon_meter which will use the model of the ar-10. The line will be drawn
+from the ar-10 tip of the barrel to where the player aims. When the player attacks, create the first dot point (same colour as the line).
+When the player attacks a second time, draw the line from the first dot to the second dot. When the player attacks the third time, clear the
+previous 2 points. This is a dev weapon, so it does not fire any bullet and does not need ammo to fire. This weapon replaces tf_dev_aimdist."
+
+Relayed defaults (coordinator, 2026-12-06): test build only (TF_DEV_TESTS), like the dev grenades; AR-10 v_ / p_ models; no sound, flash,
+shell, recoil, accuracy drop or ammo; a HUD slot and a give name; the live readout "<xxx> Unit - <yyyy> meter" under the crosshair shows the
+barrel -> aim distance; remove tf_dev_aimdist (cvar, toggle, print) and move its code and tests to the weapon; branch from the latest tf-base tag.
+
+Depends on: P15ad (merged, fork tf-base-157, hl PR #183), P12s / P15ab (AR-10 on the named set), P15ac (dev weapon pattern).
