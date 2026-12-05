@@ -745,6 +745,17 @@ call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwal
 rem P15g: the bomb-planted notification (NOTIFY_BOMB.tga renamed to gfx\icons\bomb_notification.tga). Plain row.
 call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e29048c3c85bf3633a44b26a6b6a1305a30e53a1032a8033dca72428d6452401
 
+rem ---- M61 grenade (P15ac). The v_ and p_ models are the human's own (the "call :skin m-61" line at the end: build_m-61\v_m-61.mdl and p_m-61.mdl, the 5-animation grenade set).
+rem The pin pull, bounce and explosion sounds and the HUD select / ammo sprites are from the Counter-Strike install (plain rows, each on its own). The v_ model also asks for weapons\g_pinpull1.wav
+rem at the start of the throw: no such file exists in the human's folder or the CS install, so that sound stays missing (one missing-file log line, no crash; known issue).
+call :row "%CS%\sound\weapons\pinpull.wav" "sound\weapons\pinpull.wav" 39e4e79d8b52ef0ea1a3f04b81b944fceaebb0de377df41faf4ecac51b437fb5
+call :row "%CS%\sound\weapons\he_bounce-1.wav" "sound\weapons\he_bounce-1.wav" bdb1182d370d12814250df15cb97f38d67d422c4ce66858f5d6dd71a91f423ec
+call :row "%CS%\sound\weapons\hegrenade-1.wav" "sound\weapons\hegrenade-1.wav" b77e091ade1982812d948aa0f853d8580a91112f71e1bfe48e50faa02fe408f7
+call :row "%CS%\sound\weapons\hegrenade-2.wav" "sound\weapons\hegrenade-2.wav" b77e091ade1982812d948aa0f853d8580a91112f71e1bfe48e50faa02fe408f7
+call :row "%CS%\sprites\640hud3.spr" "sprites\weapons\m-61\select_m-61.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
+call :row "%CS%\sprites\640hud6.spr" "sprites\weapons\m-61\select-active_m-61.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\m61\hud_m61.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+
 rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
 call :skin hk-usp
 rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
@@ -757,6 +768,8 @@ rem 2026-12-05: the AWP v_ model on the named 11-animation set (build_awp_awp.m
 call :skin awp
 rem 2026-12-05 (P15ab): the AR-10 v_ and p_ models on the named 11-animation set (build_ar-10), over the AR-10 Ultra Pack models above; the pack's sounds stay
 call :skin ar-10
+rem 2026-12-05 (P15ac): the M61 grenade v_ and p_ models (build_m-61), the grenade 5-animation set
+call :skin m-61
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
