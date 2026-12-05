@@ -34,8 +34,9 @@ rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_d
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
+rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha256 2e4a5bca...; converted to 16-bit PCM mono by scripts\convert-wav-pcm16.ps1). Default: %USERPROFILE%\Downloads\m-61_explosion.wav
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 256 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 255 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -44,6 +45,7 @@ if /i not "%ARCH%"=="x64" (echo usage: %~nx0 [x64] & exit /b 1)
 for %%I in ("%~dp0..") do set ROOT=%%~fI
 set DST=%ROOT%\dist\%ARCH%\tactical-force
 if "%TF_USP_ADDON_DIR%"=="" set TF_USP_ADDON_DIR=%USERPROFILE%\Downloads\01_usp_compact\czero_addon
+if "%TF_M61_EXPLOSION_WAV%"=="" set "TF_M61_EXPLOSION_WAV=%USERPROFILE%\Downloads\m-61_explosion.wav"
 if "%TF_SKINS_DIR%"=="" set "TF_SKINS_DIR=D:\big-projects\tactical-force\skins"
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
@@ -751,8 +753,8 @@ rem at the start of the throw: no such file exists, so the CS pin pull sound is 
 call :row "%CS%\sound\weapons\pinpull.wav" "sound\weapons\pinpull.wav" 39e4e79d8b52ef0ea1a3f04b81b944fceaebb0de377df41faf4ecac51b437fb5
 call :row "%CS%\sound\weapons\pinpull.wav" "sound\weapons\g_pinpull1.wav" 39e4e79d8b52ef0ea1a3f04b81b944fceaebb0de377df41faf4ecac51b437fb5
 call :row "%CS%\sound\weapons\he_bounce-1.wav" "sound\weapons\he_bounce-1.wav" bdb1182d370d12814250df15cb97f38d67d422c4ce66858f5d6dd71a91f423ec
-call :row "%CS%\sound\weapons\hegrenade-1.wav" "sound\weapons\hegrenade-1.wav" b77e091ade1982812d948aa0f853d8580a91112f71e1bfe48e50faa02fe408f7
-call :row "%CS%\sound\weapons\hegrenade-2.wav" "sound\weapons\hegrenade-2.wav" b77e091ade1982812d948aa0f853d8580a91112f71e1bfe48e50faa02fe408f7
+rem The explosion is the human's own sound, not a CS one (2026-12-05): 16-bit PCM stereo, 5 s: the engine plays stereo with the same volume on both sides (no panning), so the :convert row below installs it as mono (a positional world sound).
+call :convert "%TF_M61_EXPLOSION_WAV%" "sound\weapons\m-61\explosion_m-61.wav" 2e4a5bca1e2c5dae0f620d59aba28d11d9468497f2ef870eef56e6bf07acf274 48e2b696cb4a0b86ddcdf44bfe62383fbcdf15ccee4ef7dc03361c72628c31b0
 call :row "%CS%\sprites\640hud3.spr" "sprites\weapons\m-61\select_m-61.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
 call :row "%CS%\sprites\640hud6.spr" "sprites\weapons\m-61\select-active_m-61.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\m61\hud_m61.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
@@ -780,7 +782,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 256 files copied to %DST%
+echo import-dev-assets: %COPIED% of 255 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
@@ -865,6 +867,46 @@ if /i not "!H!"=="%~2" (
   set MISMATCH=1
   set M3OK=0
 )
+exit /b 0
+
+:convert
+rem %1 = source WAV (float or 16-bit PCM, any channel count), %2 = destination under %DST%, %3 = pinned SHA-256 of the source, %4 = pinned SHA-256 of the converted copy (16-bit PCM mono, same rate).
+rem Paths go to scripts\convert-wav-pcm16.ps1 through environment variables (never on its command line). Nothing from the source folder is run.
+if not exist %1 (
+  echo MISSING source: %~1
+  set MISSING=1
+  exit /b 0
+)
+set H=
+for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile %1 SHA256 ^| findstr /v "CertUtil"') do if not defined H set H=%%H
+set H=!H: =!
+if /i not "!H!"=="%~3" (
+  echo HASH MISMATCH, skipped: %~1
+  set MISMATCH=1
+  exit /b 0
+)
+set "T=%DST%\%~2"
+for %%D in ("!T!") do set "DDIR=%%~dpD"
+if not exist "!DDIR!" mkdir "!DDIR!"
+set "TF_CONV_SRC=%~1"
+set "TF_CONV_DST=!T!"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0convert-wav-pcm16.ps1"
+if errorlevel 1 (
+  echo CONVERT FAILED: %~1
+  set MISSING=1
+  exit /b 0
+)
+set H=
+for /f "skip=1 tokens=* delims=" %%H in ('certutil -hashfile "!T!" SHA256 ^| findstr /v "CertUtil"') do if not defined H set H=%%H
+set H=!H: =!
+if /i not "!H!"=="%~4" (
+  echo HASH MISMATCH after the conversion, removed: !T!
+  del "!T!"
+  set MISMATCH=1
+  exit /b 0
+)
+echo converted %~nx1 into %~2 ^(16-bit PCM mono; source and output hashes match the pins^)
+set /a COPIED+=1
 exit /b 0
 
 :repair

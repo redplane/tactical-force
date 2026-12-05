@@ -175,3 +175,7 @@ Decisions applied (made for the human): the extra existing-test edits stay as me
 ## Follow-up 3 (2026-12-05): M61 range 25 m and player speed +25 %
 
 Human decisions: the M61 max throw range 50 m -> 25 m (984.25 u, top speed 616.4 u/s; radius 15 m and damage 250 unchanged), and every player (bots and NPCs included) runs and walks 25 % faster: run 118 -> 147.5 u/s, walk 55 -> 68.75 u/s (`cl_movespeedkey` 0.171875), `kRunThreshold` 60 -> 75, MP `velwalk` 62.5. `kRealScale` follows the base. The sniper move blend 10 -> 80 u/s is not scaled. Fork PR redplane/PrimeXT#156 (tag tf-base-155); self-tests updated to the new values. No FGD, data-file or env change.
+
+## Follow-up 4 (2026-12-05): M61 explosion sound and screen shake
+
+Human decisions: the M61 explodes with the human's own `m-61_explosion.wav` (16-bit PCM stereo, 5 s, source sha256 2e4a5bca...), installed as `sound/weapons/m-61/explosion_m-61.wav` by a new `:convert` row of `scripts\import-dev-assets.bat` (`scripts\convert-wav-pcm16.ps1`: mono downmix scaled to the source peak, source and output pinned; the wav is never committed; the CS hegrenade rows are removed, 256 -> 255 files). Per-grenade `Def` shake fields (M61: 25 m, amplitude 16, 150 Hz, 1.5 s, linear falloff; per-client message in `TF_GrenadeShake`, SP and MP). Fork PR redplane/PrimeXT#157 (tag tf-base-156). No FGD, data-file or env change.
