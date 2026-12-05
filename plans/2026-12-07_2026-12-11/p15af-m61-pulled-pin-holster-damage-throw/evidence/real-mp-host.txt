@@ -1,0 +1,57 @@
+================================================================================
+================================================================================
+===REAL_MP=== 
+TFGREN give p=1 code=m-61 held=0 max=2 action=give-new
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFSWITCH instant from=hk-usp to=m-61 side=server p=1
+TFGREN set w=m-61 model=read missing=none side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN set w=m-61 model=read missing=none side=client t=44.031
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=client t=46.053
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=server p=1
+TFGREN holster w=m-61 role=holster_pulledpin seq=5 len=2.7333 src=model side=server p=1
+TFGREN pin-return w=m-61 count=1 seat=1.3333 side=server p=1
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=1
+TFGREN pin-seat w=m-61 count=1 side=client t=49.359
+TFGREN pin-seat w=m-61 count=1 side=server p=1
+TFGREN safe w=m-61 count=1 why=holster-pulledpin side=client t=50.805
+TFSWITCH complete from=m-61 to=hk-usp side=server p=1
+TFGREN safe w=m-61 count=1 why=holster-pulledpin side=server p=1
+TFSWITCH holster-start from=hk-usp to=m-61 len=0.4333 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=client t=54.601
+TFSWITCH complete from=hk-usp to=m-61 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=client t=57.190
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=server p=1
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=client t=58.691
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(75.8 -120.0 59.1) vel=(395.2 0.0 69.7) speed=401.3 fuse=4.00 ent=21 p=1
+TFGREN throw-aim p=1 pitch=0.0 launch-pitch=-10.0 run=0.000 range=12.00 cap=401.3 h=59.0
+TFGREN retire w=m-61 count=0 why=last-thrown side=client t=59.619
+TFGREN retire w=m-61 count=0 why=last-thrown side=client t=59.654
+TFGREN retire w=m-61 count=0 why=last-thrown side=server p=1
+TFGREN give p=2 code=m-61 held=0 max=2 action=give-new
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFSWITCH instant from=hk-usp to=m-61 side=server p=2
+TFGREN set w=m-61 model=read missing=none side=server p=2
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGREN explode ent=21 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=1
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=server p=2
+TFGREN holster w=m-61 role=holster_pulledpin seq=5 len=2.7333 src=model side=server p=2
+TFGREN pin-return w=m-61 count=1 seat=1.3333 side=server p=2
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=2
+TFGREN pin-seat w=m-61 count=1 side=server p=2
+TFSWITCH complete from=m-61 to=hk-usp side=server p=2
+TFGREN safe w=m-61 count=1 why=holster-pulledpin side=server p=2
+TFSWITCH holster-start from=hk-usp to=m-61 len=0.4333 side=server p=2
+TFSWITCH complete from=hk-usp to=m-61 side=server p=2
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=server p=2
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=server p=2
+TFGREN throw w=34 why=throw pos=(155.8 250.0 59.1) vel=(395.2 0.0 69.7) speed=401.3 fuse=4.00 ent=21 p=2
+TFGREN throw-aim p=2 pitch=0.0 launch-pitch=-10.0 run=0.000 range=12.00 cap=401.3 h=59.0
+TFGREN retire w=m-61 count=0 why=last-thrown side=server p=2
+TFGREN explode ent=21 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=2
+===REAL_MP_DONE=== 
+================================================================================
+================================================================================

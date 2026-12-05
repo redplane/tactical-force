@@ -1,0 +1,73 @@
+================================================================================
+================================================================================
+===SELFTESTS_BEGIN=== 
+tf_grenade_selftest: 135 passed, 0 failed
+tf_weapons_selftest: 956 passed, 0 failed
+SKIP TestMigratedModelsComplete: meter v_ model not installed
+tf_weapon_anim_selftest: 86 passed, 0 failed
+SKIP installed model: dev-grenade-1 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-2 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-3 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: meter last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-1 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-2 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-3 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: meter last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+tf_trigger_selftest: 687 passed, 0 failed
+tf_player_anim_selftest: 180 passed, 0 failed, 0 skipped
+tf_accuracy_selftest: 339 passed, 0 failed
+tf_bot_selftest: 391 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_hud_selftest: 192 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_scope_selftest: 139 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_view_tilt_selftest: 23 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+tf_meter_selftest: 61 passed, 0 failed
+===SELFTESTS_END=== 
+TFGRENTEST single-player: ok   give m-61: 1 grenade, selected
+TFGRENTEST single-player: ok   give m-61 again: 2 grenades
+TFGRENTEST single-player: ok   give m-61 at max carry (2): ignored, still 2
+TFGRENTEST single-player: ok   three grenade types carried in HUD slot 4: positions 0 / 4 / 8 (key 4 cycles them)
+TFGRENTEST single-player: ok   give dev-grenade-1 (slot 1 taken by the M61): the stack of 2 M61 is in a box, dev-grenade-1 is carried
+TFGRENTEST single-player: ok   the box of M61 is refused while dev-grenade-1 holds grenade slot 1 (another type)
+TFGRENTEST single-player: ok   give m-61 back: the M61 returns (1), dev-grenade-1 is dropped
+TFGRENTEST single-player: ok   pick-up of a box of 2 with 1 carried: 1 is taken (max carry 2)
+TFGRENTEST single-player: ok   pick-up with 2 carried: refused
+TFGRENTEST single-player: ok   armoury item 15 is the M61
+TFGRENTEST single-player: ok   drop the active M61 (G tap): the box holds the whole stack of 2
+TFGRENTEST single-player: ok   ... the USP and dev-grenade-2 are still carried and a weapon is in hand (next best)
+TFGRENTEST single-player: ok   a detonation at half the blast radius (4.0 m) costs about half the damage of 150 (lost 89.0)
+TFGRENTEST single-player: ok   a detonation 1 m past the blast radius (9.0 m) does no damage
+TFGRENTEST single-player: ok   shake at 0.0 m (0% of the shake radius): amplitude 16.00 (wire 65535, wanted 65535)
+TFGRENTEST single-player: ok   shake at 3.6 m (20% of the shake radius): amplitude 12.80 (wire 52428, wanted 52428)
+TFGRENTEST single-player: ok   shake at 9.0 m (50% of the shake radius): amplitude 8.00 (wire 32768, wanted 32768)
+TFGRENTEST single-player: ok   shake at 17.3 m (96% of the shake radius): amplitude 0.64 (wire 2621, wanted 2621)
+TFGRENTEST single-player: ok   shake 1 m past the shake radius: none is sent
+TFGRENTEST single-player: ok   shake: a dead player gets none
+TFGRENTEST single-player: ok   death with the pin out: one live grenade is released and one is taken from the count
+TFGRENTEST single-player: ok   the released grenade has the full 4 s fuse (4.00 s left)
+TFGRENTEST single-player: ok   death with the pin in: nothing is released
+TFGRENTEST single-player: ok   death during holster_pulledpin before the pin seats: one live grenade is released and one is taken from the count
+TFGRENTEST single-player: ok   death after the pin seated (holster_pulledpin, time 0): nothing is released
+TFGRENTEST single-player: ok   switch with the pin out: holster_pulledpin starts at once (2.733 s), state PinReturning, the pin is still out, the grenade is still in hand
+TFGRENTEST single-player: ok   ... when the pin seats the pin is back in (the p_ model shows idle)
+TFGRENTEST single-player: ok   ... then the USP is in hand, the M61 count is unchanged (2), nothing was thrown, dev-grenade-2 is still carried
+TFGRENTEST single-player: ok   multi-item: USP -> dev-grenade-2 works
+TFGRENTEST single-player: ok   multi-item: back to the M61: the pin is in, 2 grenades
+TFGRENTEST single-player: ok   a standing throw at view pitch -31 lands at most 12 m on the floor (predicted 12.00 m, speed 398.1 u/s)
+TFGRENTEST single-player: ok   a throw at a full forward run (145.8 u/s) lands at most 15 m (predicted 15.00 m, speed 451.3 u/s)
+TFGRENTEST single-player: ok   a throw at 400 u/s forward still lands at most 15 m (15.00 m)
+TFGRENTEST single-player: ok   a throw running backward lands at most 12 m (6.18 m)
+TFGRENTEST single-player: ok   at every view pitch from -80 to 80 degrees a full-run throw lands at most 15 m
+TFGRENTEST single-player: PASS (0 failure(s))
+===SERVERTEST_END=== 
+================================================================================
+================================================================================

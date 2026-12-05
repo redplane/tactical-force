@@ -1,0 +1,161 @@
+================================================================================
+================================================================================
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-2 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-3 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+===A_PIN_OUT_SWITCH=== 
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=11.470
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=1
+TFGREN holster w=m-61 role=holster_pulledpin seq=5 len=2.7333 src=model side=server p=1
+TFGREN pin-return w=m-61 count=2 seat=1.3333 side=server p=1
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=1
+TFGRENTEST single-player: report m61=2 state=pinreturn phase=0.309 active=weapon_m61 live=0 frags=0 health=100 pose=1
+TFGREN pin-seat w=m-61 count=2 side=client t=14.771
+TFGREN pin-seat w=m-61 count=2 side=server p=1
+TFGRENTEST single-player: report m61=2 state=pinreturn phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+TFGREN safe w=m-61 count=2 why=holster-pulledpin side=client t=16.185
+TFSWITCH complete from=m-61 to=hk-usp side=server p=1
+TFGREN safe w=m-61 count=2 why=holster-pulledpin side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100 pose=0
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100 pose=0
+===LIVE_END=== 
+================================================================================
+================================================================================
+================================================================================
+================================================================================
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-2 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-3 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+===A_PIN_OUT_SWITCH=== 
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=12.030
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=1
+TFGREN holster w=m-61 role=holster_pulledpin seq=5 len=2.7333 src=model side=server p=1
+TFGREN pin-return w=m-61 count=2 seat=1.3333 side=server p=1
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=1
+TFGRENTEST single-player: report m61=2 state=pinreturn phase=0.693 active=weapon_m61 live=0 frags=0 health=100 pose=1
+TFGREN pin-seat w=m-61 count=2 side=client t=14.866
+TFGREN pin-seat w=m-61 count=2 side=server p=1
+TFGRENTEST single-player: report m61=2 state=pinreturn phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+TFGREN safe w=m-61 count=2 why=holster-pulledpin side=client t=16.287
+TFSWITCH complete from=m-61 to=hk-usp side=server p=1
+TFGREN safe w=m-61 count=2 why=holster-pulledpin side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100 pose=0
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100 pose=0
+===A2_BACK_TO_M61=== 
+TFSWITCH holster-start from=hk-usp to=m-61 len=0.4333 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=client t=20.509
+TFSWITCH complete from=hk-usp to=m-61 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+===B_SWITCH_DURING_PULLPIN=== 
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=24.294
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFSWITCH defer from=m-61 to=hk-usp busy=1.013 state=busy side=server p=1
+TFGREN holster w=m-61 role=holster_pulledpin seq=5 len=2.7333 src=model side=client t=25.775
+TFGREN pin-return w=m-61 count=2 seat=1.3333 side=client t=25.775
+TFSWITCH defer-due from=m-61 to=hk-usp side=server p=1
+TFGREN holster w=m-61 role=holster_pulledpin seq=5 len=2.7333 src=model side=server p=1
+TFGREN pin-return w=m-61 count=2 seat=1.3333 side=server p=1
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=1
+TFGREN pin-seat w=m-61 count=2 side=client t=27.064
+TFGREN pin-seat w=m-61 count=2 side=server p=1
+TFGREN safe w=m-61 count=2 why=holster-pulledpin side=client t=28.527
+TFSWITCH complete from=m-61 to=hk-usp side=server p=1
+TFGREN safe w=m-61 count=2 why=holster-pulledpin side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100 pose=0
+===B2_BACK=== 
+TFSWITCH holster-start from=hk-usp to=m-61 len=0.4333 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=client t=29.855
+TFSWITCH complete from=hk-usp to=m-61 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+===C_NORMAL_THROW=== 
+TFGRENTEST single-player: angle pitch -31.0
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=32.458
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=33.959
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(72.1 0.0 66.8) vel=(300.4 0.0 261.1) speed=398.1 fuse=4.00 ent=13 p=1
+TFGREN throw-aim p=1 pitch=-31.0 launch-pitch=-41.0 run=0.000 range=12.00 cap=398.1 h=66.7
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=client t=34.909
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=server p=1
+TFGREN bounce ent=13 n=1 speed=449.7->260.5 normal=(0.00 0.00 1.00) floor dist=11.7 m
+TFGRENTEST single-player: report m61=1 state=draw phase=0.408 active=weapon_m61 live=1 frags=0 health=100 pose=0
+TFGRENTEST single-player: live grenade ent=13 fuse-left=2.55 pos=(535 0 1) bounces=1
+===D_SWITCH_FROM_IDLE=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-2 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-3 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGREN bounce ent=13 n=2 speed=259.6->194.5 normal=(0.00 0.00 1.00) floor dist=14.7 m
+TFGREN bounce ent=13 n=3 speed=193.1->153.9 normal=(0.00 0.00 1.00) floor dist=14.9 m
+TFGREN bounce ent=13 n=4 speed=154.3->123.1 normal=(0.00 0.00 1.00) floor dist=15.0 m
+TFGREN bounce ent=13 n=5 speed=124.3->98.6 normal=(0.00 0.00 1.00) floor dist=15.1 m
+TFGREN bounce ent=13 n=6 speed=100.1->78.9 normal=(0.00 0.00 1.00) floor dist=15.2 m
+TFGREN bounce ent=13 n=7 speed=80.8->63.2 normal=(0.00 0.00 1.00) floor dist=15.3 m
+TFGREN bounce ent=13 n=8 speed=65.6->50.7 normal=(0.00 0.00 1.00) floor dist=15.4 m
+TFGREN bounce ent=13 n=9 speed=53.6->40.7 normal=(0.00 0.00 1.00) floor dist=15.4 m
+TFGREN bounce ent=13 n=10 speed=44.2->32.7 normal=(0.00 0.00 1.00) floor dist=15.5 m
+TFGREN bounce ent=13 n=11 speed=37.3->26.4 normal=(0.00 0.00 1.00) floor dist=15.5 m
+TFGREN rest ent=13 dist=15.50 m (horizontal) bounces=11
+TFGREN holster w=m-61 role=holster seq=4 len=0.8000 src=model side=server p=1
+TFSWITCH holster-start from=m-61 to=hk-usp len=0.8000 side=server p=1
+TFSWITCH complete from=m-61 to=hk-usp side=server p=1
+TFGREN explode ent=13 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100 pose=0
+===E_CROUCH_THROW=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-2 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=dev-grenade-3 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGRENTEST single-player: throw (Fire held until 44.70)
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.474
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.475
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.476
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.505
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.506
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.508
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.553
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.555
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.556
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.599
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.601
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.602
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.646
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.648
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.649
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.679
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.680
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=44.681
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(72.1 0.0 40.5) vel=(308.8 0.0 268.4) speed=409.2 fuse=4.00 ent=15 p=1
+TFGREN throw-aim p=1 pitch=-31.0 launch-pitch=-41.0 run=0.000 range=12.00 cap=409.2 h=40.5
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=client t=45.645
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=server p=1
+TFGREN bounce ent=15 n=1 speed=436.8->263.9 normal=(0.00 0.00 1.00) floor dist=11.7 m
+TFGREN bounce ent=15 n=2 speed=260.7->199.2 normal=(0.00 0.00 1.00) floor dist=14.5 m
+TFGREN bounce ent=15 n=3 speed=198.5->158.2 normal=(0.00 0.00 1.00) floor dist=14.6 m
+TFGREN bounce ent=15 n=4 speed=159.1->126.6 normal=(0.00 0.00 1.00) floor dist=14.7 m
+TFGREN bounce ent=15 n=5 speed=127.8->101.3 normal=(0.00 0.00 1.00) floor dist=14.9 m
+TFGREN bounce ent=15 n=6 speed=102.8->81.1 normal=(0.00 0.00 1.00) floor dist=15.0 m
+TFGREN bounce ent=15 n=7 speed=82.9->65.0 normal=(0.00 0.00 1.00) floor dist=15.1 m
+TFGREN bounce ent=15 n=8 speed=67.2->52.1 normal=(0.00 0.00 1.00) floor dist=15.1 m
+TFGREN bounce ent=15 n=9 speed=55.0->41.8 normal=(0.00 0.00 1.00) floor dist=15.2 m
+TFGREN bounce ent=15 n=10 speed=45.2->33.6 normal=(0.00 0.00 1.00) floor dist=15.2 m
+TFGREN bounce ent=15 n=11 speed=37.7->27.1 normal=(0.00 0.00 1.00) floor dist=15.3 m
+TFGREN rest ent=15 dist=15.28 m (horizontal) bounces=11
+TFGREN explode ent=15 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=1
+===LIVE_END=== 
+================================================================================
+================================================================================
