@@ -1,0 +1,42 @@
+P15ac: player grenades (CPlayerGrenade : CGrenade), grenade slots 1-3 under HUD key 4, the M61 frag grenade first
+
+NOTE (architect, 2026-12-05): the human gave this requirement directly to the architect, so this file was written by the architect
+from the human's words (verbatim apart from typo fixes, as relayed). The product-owner owns this file: please confirm or refine it
+(feature ID, acceptance criteria) and record the answers to the open questions of architecture-design.md section 0.
+
+Human (2026-12-05):
+"Implement player grenades with a class named `CPlayerGrenade` that inherits `CGrenade` (game/primext/server/ggrenade.cpp).
+
+Animations (v_ model, found by name): `idle`, `pullpin`, `throw`, `draw`, `holster`.
+
+Each player grenade has its own grenade slot: 1, 2 or 3. A player carries at most 3 slots, and each slot holds only one grenade type.
+Example: weapon_m61 (slot 1), weapon_highexplosive (slot 1), weapon_flashbang (slot 2), weapon_smoke (slot 3), weapon_decoy (slot 3):
+the player can carry only weapon_m61 OR weapon_highexplosive in slot 1, weapon_smoke OR weapon_decoy in slot 3, and so on.
+
+Each player grenade class has a max-carry property: the most of that grenade a player can carry (no slot holds more than 2).
+For now the m61 max carry is 2: if the player already has 2 and gets one more with the `give` command, the command is ignored;
+if he has 1, the command gives him 1 more.
+
+Like guns, the player must wait for the current animation to finish before changing weapon.
+
+A player can throw a grenade at most 50 meters. The grenade spins/rolls in the air and bounces back a bit when it hits a wall
+(depending on the throw power and the angle it hits the wall at).
+
+The drop command drops the whole amount of the grenade the player holds. If the player has already pulled the pin and is killed
+while holding the cooked grenade, the grenade drops onto the ground and explodes.
+
+Each player grenade class has its own cook (fuse) time; for the m61 it is 4 seconds, counted from the moment it is thrown.
+
+Each player grenade has its own blast radius and max damage; the m61: blast radius 15 meters, max damage 250.
+
+Selection: the player presses 4 to select a grenade; if he carries several (weapon_flashbang, weapon_smoke, ...), pressing 4 again
+and again cycles through each."
+
+Assets already delivered by the human: D:\big-projects\tactical-force\skins\build_m-61\v_m-61.mdl (sequences idle, pullpin, throw,
+draw, holster; target_view camera bone) and p_m-61.mdl (sequences idle, idle_armed).
+
+Project rules that apply (CLAUDE.md): SP / MP parity incl. the multi-item case, test build vs real game, real-world units
+(1 u = 1 inch: 50 m = 1968.5 u, 15 m = 590.6 u), new weapon -> FGD update, no w_ model and a ground row, named animations.
+
+Depends on: none open (P11d slots / drop, P11j give, P12m carry, P13p p_ model as world model, P14p slot keys, P14z SP next weapon,
+P15p named animations and holster switch, P15r camera tilt, P15t drop with reserve: all merged; fork tf-base-151).

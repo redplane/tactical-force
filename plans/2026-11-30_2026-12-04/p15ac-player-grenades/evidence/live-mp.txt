@@ -1,0 +1,81 @@
+## HOST (listen server)
+===MP_C2_THROW=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGRENTEST multiplayer: setup m61=2 dev2=1 dev3=1
+TFGRENTEST multiplayer: angle pitch -30.0
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=2
+TFGRENTEST multiplayer: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0 frags=0 health=100
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=2
+TFGREN throw w=34 why=throw pos=(72.3 120.0 66.6) vel=(667.8 0.0 560.4) speed=871.8 fuse=4.00 ent=17 p=2
+TFGREN throw-aim p=2 pitch=-30.0 launch-pitch=-40.0
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=server p=2
+TFGRENTEST multiplayer: report m61=1 state=draw phase=0.812 active=weapon_m61 live=1 frags=0 health=100
+TFGRENTEST multiplayer: live grenade ent=17 fuse-left=2.95 pos=(787 120 428) bounces=0
+TFGRENTEST multiplayer: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=1 frags=0 health=100
+TFGRENTEST multiplayer: live grenade ent=17 fuse-left=1.42 pos=(1817 120 177) bounces=0
+TFGREN bounce ent=17 n=1 speed=893.6->563.2 normal=(0.00 0.00 1.00) floor dist=50.1 m
+TFGREN bounce ent=17 n=2 speed=560.7->430.5 normal=(0.00 0.00 1.00) floor dist=62.3 m
+TFGREN explode ent=17 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=2
+TFGRENTEST multiplayer: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100
+===MP_C2_THROW_DONE=== 
+===MP_C2_DEFER=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGRENTEST multiplayer: setup m61=2 dev2=1 dev3=1
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=2
+TFSWITCH defer from=m-61 to=hk-usp busy=0.824 state=busy side=server p=2
+TFGRENTEST multiplayer: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0 frags=0 health=100
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=2
+TFGREN throw w=34 why=throw pos=(72.3 120.0 66.6) vel=(667.8 0.0 560.4) speed=871.8 fuse=4.00 ent=18 p=2
+TFGREN throw-aim p=2 pitch=-30.0 launch-pitch=-40.0
+TFSWITCH defer-due from=m-61 to=hk-usp side=server p=2
+TFGREN holster w=m-61 seq=4 len=2.7333 src=model side=server p=2
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=2
+TFGREN bounce ent=18 n=1 speed=901.9->564.4 normal=(0.00 0.00 1.00) floor dist=50.7 m
+TFSWITCH complete from=m-61 to=hk-usp side=server p=2
+TFGREN bounce ent=18 n=2 speed=567.7->431.3 normal=(0.00 0.00 1.00) floor dist=63.9 m
+TFGREN bounce ent=18 n=3 speed=430.8->196.0 normal=(-1.00 -0.00 -0.00) wall dist=64.2 m
+TFGREN explode ent=18 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=2
+TFGRENTEST multiplayer: report m61=1 state=idle phase=-0.001 active=weapon_hkusp live=0 frags=0 health=100
+===MP_C2_DEFER_DONE=== 
+===MP_C2_DROP_HOST_PICKUP=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=2
+TFGRENTEST multiplayer: setup m61=2 dev2=1 dev3=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST multiplayer: setup m61=1 dev2=1 dev3=1
+TFGREN drop p=2 w=weapon_m61 count=2
+TFDROPRESERVE multiplayer: box weapons=weapon_m61(clip -1)  ammo=m61=2 
+TFDROPRESERVE multiplayer: box weapons=weapon_m61(clip -1)  ammo=m61=2 
+TFGRENTEST multiplayer: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100
+TFDROPRESERVE multiplayer: box weapons=weapon_m61(clip -1)  ammo=m61=2 
+===MP_C2_DROP_DONE=== 
+===MP_HOST_KILLS_C2=== 
+TFGRENTEST multiplayer: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=weapon_devgrenade3 live=0 frags=0 health=100
+TFGREN throw w=34 why=boom pos=(60.0 120.0 44.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=0.05 ent=17 p=1
+TFGRENTEST multiplayer: boom on client 2 owner=1
+TFGREN explode ent=17 w=34 fuse=0.05 radius=590.5 dmg=250.0 hits=2 owner=1
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=none live=0 frags=0 health=-150
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=none live=0 frags=0 health=-150
+===MP_DONE=== 
+## CLIENT 2 (prediction)
+===C2_READY=== 
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=78.073
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=79.745
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=client t=80.539
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=89.917
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=92.388
+TFGREN holster w=m-61 seq=4 len=2.7333 src=model side=client t=93.353
+## KILL CREDIT
+===MP_CREDIT=== 
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=weapon_hkusp live=0 frags=0 health=100
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=weapon_hkusp live=0 frags=0 health=100
+TFGRENTEST multiplayer: boom on client 2 owner=1
+TFGREN explode ent=18 w=34 fuse=0.05 radius=590.5 dmg=250.0 hits=1 owner=1
+Player killed Player (1) with grenade
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=weapon_hkusp live=0 frags=1 health=100
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=none live=0 frags=0 health=-150
+===MP_CREDIT_DONE=== 

@@ -1,0 +1,216 @@
+================================================================================
+================================================================================
+===E_KEY4_CYCLE=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0
+TFGREN holster w=m-61 seq=4 len=2.7333 src=model side=client t=14.650
+TFGREN holster w=m-61 seq=4 len=2.7333 src=model side=server p=1
+TFSWITCH holster-start from=m-61 to=dev-grenade-2 len=2.7333 side=server p=1
+TFSWITCH complete from=m-61 to=dev-grenade-2 side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_devgrenade2 live=0
+TFGREN holster w=dev-grenade-2 seq=4 len=2.7333 src=model side=client t=18.448
+TFGREN holster w=dev-grenade-2 seq=4 len=2.7333 src=model side=server p=1
+TFSWITCH holster-start from=dev-grenade-2 to=dev-grenade-3 len=2.7333 side=server p=1
+TFSWITCH complete from=dev-grenade-2 to=dev-grenade-3 side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_devgrenade3 live=0
+TFGREN holster w=dev-grenade-3 seq=4 len=2.7333 src=model side=client t=23.765
+TFGREN holster w=dev-grenade-3 seq=4 len=2.7333 src=model side=server p=1
+TFSWITCH holster-start from=dev-grenade-3 to=m-61 len=2.7333 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=client t=26.497
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=client t=26.498
+TFSWITCH complete from=dev-grenade-3 to=m-61 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0
+===E_DONE=== 
+===A_THROW=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGRENTEST single-player: report m61=2 state=idle phase=-0.001 active=weapon_m61 live=0
+TFGRENTEST single-player: angle pitch -35.0
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=30.865
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=32.518
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(71.3 0.0 67.6) vel=(616.5 0.0 616.4) speed=871.8 fuse=4.00 ent=14 p=1
+TFGREN throw-aim p=1 pitch=-35.0 launch-pitch=-45.0
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=client t=33.472
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: report m61=1 state=draw phase=0.768 active=weapon_m61 live=1
+TFGRENTEST single-player: live grenade ent=14 fuse-left=2.86 pos=(803 0 498) bounces=0
+TFGRENTEST single-player: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=1
+TFGRENTEST single-player: live grenade ent=14 fuse-left=1.77 pos=(1500 0 401) bounces=0
+TFGREN bounce ent=14 n=1 speed=856.2->499.9 normal=(-1.00 0.00 0.00) wall
+TFGREN bounce ent=14 n=2 speed=530.5->260.1 normal=(0.00 0.00 1.00) floor
+TFGRENTEST single-player: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=1
+TFGRENTEST single-player: live grenade ent=14 fuse-left=0.39 pos=(1878 0 24) bounces=2
+TFGREN bounce ent=14 n=3 speed=259.8->182.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=4 speed=178.0->142.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=5 speed=172.3->117.3 normal=(0.00 0.00 1.00) floor
+TFGREN explode ent=14 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=1
+TFGRENTEST single-player: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=0
+TFGRENTEST single-player: angle pitch -10.0
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=client t=42.442
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=server p=1
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=client t=44.123
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(75.0 0.0 61.8) vel=(819.2 0.0 298.1) speed=871.8 fuse=4.00 ent=14 p=1
+TFGREN throw-aim p=1 pitch=-10.0 launch-pitch=-20.0
+TFGRENTEST single-player: report m61=0 state=throw phase=0.012 active=weapon_m61 live=1
+TFGRENTEST single-player: live grenade ent=14 fuse-left=3.08 pos=(829 0 165) bounces=0
+TFGREN retire w=m-61 count=0 why=last-thrown side=client t=45.089
+TFGREN retire w=m-61 count=0 why=last-thrown side=server p=1
+TFGREN bounce ent=14 n=1 speed=896.8->664.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=2 speed=664.3->525.3 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=3 speed=524.6->419.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=4 speed=419.8->335.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=5 speed=336.0->268.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=6 speed=269.1->214.8 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=7 speed=215.5->171.9 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=8 speed=172.7->137.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=9 speed=138.6->110.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=10 speed=111.5->88.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=11 speed=89.8->70.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=12 speed=72.6->56.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=13 speed=59.1->45.4 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=14 speed=48.6->36.4 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=15 speed=36.0->28.8 normal=(0.00 0.00 1.00) floor
+TFGREN rest ent=14 dist=47.06 m (horizontal) bounces=15
+TFGREN explode ent=14 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=1
+===A_DONE=== 
+===B_DEFER_LASTGREN=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=1 dev2=1 dev3=1
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=client t=53.237
+TFGREN pullpin w=m-61 count=1 seq=1 len=1.4633 src=model side=server p=1
+TFSWITCH defer from=m-61 to=hk-usp busy=0.827 state=busy side=server p=1
+TFGRENTEST single-player: report m61=1 state=armed phase=-0.001 active=weapon_m61 live=0
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=client t=55.663
+TFGREN release w=m-61 count=0 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(75.0 0.0 61.8) vel=(819.2 0.0 298.1) speed=871.8 fuse=4.00 ent=13 p=1
+TFGREN throw-aim p=1 pitch=-10.0 launch-pitch=-20.0
+TFGRENTEST single-player: report m61=0 state=throw phase=0.021 active=weapon_m61 live=1
+TFGRENTEST single-player: live grenade ent=13 fuse-left=3.10 pos=(823 0 166) bounces=0
+TFGREN retire w=m-61 count=0 why=last-thrown deferred=1 side=client t=56.623
+TFGREN retire w=m-61 count=0 why=last-thrown deferred=1 side=server p=1
+TFGREN bounce ent=13 n=1 speed=893.3->664.0 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=2 speed=661.8->525.0 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=3 speed=524.6->419.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=4 speed=419.8->335.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=5 speed=336.0->268.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=6 speed=269.1->214.8 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=7 speed=215.5->171.9 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=8 speed=172.7->137.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=9 speed=138.6->110.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=10 speed=111.5->88.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=11 speed=89.7->70.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=12 speed=72.7->56.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=13 speed=59.0->45.4 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=14 speed=48.8->36.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=15 speed=36.1->28.8 normal=(0.00 0.00 1.00) floor
+TFGREN rest ent=13 dist=45.96 m (horizontal) bounces=15
+TFGREN explode ent=13 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=1
+TFGRENTEST single-player: report m61=0 state=none phase=0.000 active=weapon_hkusp live=0
+===B_DONE=== 
+===C_DEFER_HOLSTER=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=66.298
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFSWITCH defer from=m-61 to=hk-usp busy=0.812 state=busy side=server p=1
+TFGRENTEST single-player: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=68.797
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(75.0 0.0 61.8) vel=(819.2 0.0 298.1) speed=871.8 fuse=4.00 ent=14 p=1
+TFGREN throw-aim p=1 pitch=-10.0 launch-pitch=-20.0
+TFGRENTEST single-player: report m61=1 state=throw phase=0.001 active=weapon_m61 live=1
+TFGRENTEST single-player: live grenade ent=14 fuse-left=3.10 pos=(838 0 165) bounces=0
+TFGREN holster w=m-61 seq=4 len=2.7333 src=model side=client t=69.775
+TFSWITCH defer-due from=m-61 to=hk-usp side=server p=1
+TFGREN holster w=m-61 seq=4 len=2.7333 src=model side=server p=1
+TFSWITCH holster-start from=m-61 to=hk-usp len=2.7333 side=server p=1
+TFGREN bounce ent=14 n=1 speed=898.2->664.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=2 speed=665.8->525.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=3 speed=524.6->419.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=4 speed=419.8->335.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=5 speed=336.0->268.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=6 speed=269.0->214.8 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=7 speed=215.5->171.9 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=8 speed=172.7->137.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=9 speed=138.6->110.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=10 speed=111.4->88.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=11 speed=89.7->70.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=12 speed=72.7->56.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=13 speed=59.0->45.3 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=14 speed=48.5->36.4 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=14 n=15 speed=36.1->28.8 normal=(0.00 0.00 1.00) floor
+TFGREN rest ent=14 dist=47.54 m (horizontal) bounces=15
+TFSWITCH complete from=m-61 to=hk-usp side=server p=1
+TFGREN explode ent=14 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=1
+TFGRENTEST single-player: report m61=1 state=idle phase=-0.001 active=weapon_hkusp live=0
+===C_DONE=== 
+===F_RESELECT_CANCELS=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=80.157
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFSWITCH defer from=m-61 to=hk-usp busy=0.858 state=busy side=server p=1
+TFSWITCH cancel from=m-61 to=hk-usp why=reselect redeploy=1 side=server p=1
+TFGRENTEST single-player: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=client t=83.258
+TFGREN release w=m-61 count=1 seq=2 len=0.9333 src=model side=server p=1
+TFGREN throw w=34 why=throw pos=(75.0 0.0 61.8) vel=(819.2 0.0 298.1) speed=871.8 fuse=4.00 ent=13 p=1
+TFGREN throw-aim p=1 pitch=-10.0 launch-pitch=-20.0
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=client t=84.208
+TFGREN draw w=m-61 count=1 seq=3 len=1.0000 src=model side=server p=1
+TFGREN bounce ent=13 n=1 speed=884.7->663.0 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=2 speed=661.0->524.9 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=3 speed=524.6->419.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=4 speed=419.8->335.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=5 speed=336.0->268.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=6 speed=268.7->214.8 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=7 speed=215.1->171.8 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=8 speed=172.7->137.5 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=9 speed=138.7->110.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=10 speed=111.4->88.1 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=11 speed=89.8->70.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=12 speed=72.7->56.6 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=13 speed=59.2->45.4 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=14 speed=48.5->36.4 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=15 speed=40.3->29.3 normal=(0.00 0.00 1.00) floor
+TFGREN rest ent=13 dist=44.10 m (horizontal) bounces=15
+TFGREN explode ent=13 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=0 owner=1
+TFGRENTEST single-player: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=0
+===F_DONE=== 
+===G_DROP_STACK=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGREN drop p=1 w=weapon_m61 count=2
+TFGRENTEST single-player: report m61=0 state=none phase=0.000 active=weapon_devgrenade3 live=0
+===G_DONE=== 
+===D_DEATH_PINOUT=== 
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=client t=94.103
+TFGREN pullpin w=m-61 count=2 seq=1 len=1.4633 src=model side=server p=1
+TFGRENTEST single-player: report m61=2 state=armed phase=-0.001 active=weapon_m61 live=0
+TFGREN deathdrop p=1 w=34
+TFGREN throw w=34 why=death pos=(60.0 0.0 40.3) vel=(0.0 0.0 0.0) speed=0.0 fuse=4.00 ent=13 p=1
+TFGREN bounce ent=13 n=1 speed=173.9->52.2 normal=(0.00 0.00 1.00) floor
+TFGREN bounce ent=13 n=2 speed=50.5->15.1 normal=(0.00 0.00 1.00) floor
+TFGREN rest ent=13 dist=0.00 m (horizontal) bounces=2
+TFGRENTEST single-player: report m61=0 state=none phase=0.000 active=none live=1
+TFGRENTEST single-player: live grenade ent=13 fuse-left=3.09 pos=(60 0 0) bounces=2
+TFGREN explode ent=13 w=34 fuse=4.00 radius=590.5 dmg=250.0 hits=1 owner=1
+TFGRENTEST single-player: report m61=0 state=none phase=0.000 active=none live=0
+===D_DONE=== 
+================================================================================
+================================================================================
