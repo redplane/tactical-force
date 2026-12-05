@@ -1,0 +1,20 @@
+P15ad: dev-mode aim distance tool (line from the gun barrel to the aim point, distance under the crosshair)
+
+NOTE (architect, 2026-12-05): the human gave this request directly (relayed by the coordinator), so the architect wrote this file
+from the human's words. The product-owner owns this file: please confirm or refine it (feature ID, acceptance criteria).
+
+Human (2026-12-05), verbatim:
+"in dev mode, I want a command to draw the line from my gun barrel to where I aim at and print out the distance in unit (game distance
+unit - convert to meter), display the number right under my crosshair, the message must be: <xxx> Unit - <yyyy> meter"
+
+Clarifications relayed with the request (coordinator, 2026-12-05):
+- "Dev mode" = the test build only (#ifdef TF_DEV_TESTS; a tf_dev_* command or cvar that does not exist in the real game).
+- The line goes from the gun barrel (view model muzzle, attachment 0) to the point the player aims at (a trace along the view direction
+  from the eye: the crosshair hit point).
+- Distance in game units and in metres at the project scale 1 u = 1 inch (39.37 u/m).
+- Text right under the crosshair, exact format "<xxx> Unit - <yyyy> meter".
+- Works in SP and MP, updates every frame, is a toggle.
+- Copes with weapons without a muzzle (grenades, a knife): use the eye or a hand position.
+- No network change if it can be done client-side.
+
+Depends on: none open (P11e muzzle capture, P13t barrel tip, P14e test build, P10b crosshair: merged).
