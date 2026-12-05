@@ -1,0 +1,34 @@
+P15af: M61 grenade: the 6-animation grenade set (holster_pulledpin), switching weapon with the pin pulled, damage 150 / blast 8 m, throw 12 m (15 m running forward)
+
+NOTE (architect, 2026-12-06): the human's request was relayed by the coordinator; the architect wrote this file from it. The product-owner
+owns this file: please confirm or refine it (feature ID, acceptance criteria) and record the answers to the open questions of
+architecture-design.md section 0.
+
+Human (2026-12-06), as relayed (verbatim in substance):
+
+1. New animation. "I have updated the m-61 grenade model (v_m-61.mdl). It has one more sequence, holster_pulledpin." Hand grenade v_ models
+   now hold these 6 sequences, found by name: idle, pullpin, throw, draw, holster, holster_pulledpin.
+   This changes the project-wide grenade animation set (CLAUDE.md "Grenade animation set", TestGrenadeModelsComplete,
+   FallbackGrenadeAnimLength, the M61_*_TIME fallback constants) from 5 to 6 sequences.
+
+2. Switch weapon with the pin pulled. Today, once the grenade pin is pulled, the player cannot switch weapon. The player must be able to
+   switch weapon then: holster_pulledpin plays, then the target weapon is switched to.
+   (What happens to the armed grenade - pin put back, grenade kept, count unchanged, etc. - was not stated: open question for the human.
+   Single-player and multiplayer must behave the same.)
+
+3. Damage and blast radius. M61 damage becomes 150 (was 250), blast radius 8 m = 315 u (was 15 m). The screen-shake radius
+   M61_SHAKE_RADIUS_M (25 m, "10 m past the blast") may need revisiting.
+
+4. Throw distance. A player can throw the grenade at most 12 m; if running forward, at most 15 m. Real units (1 u = 1 inch,
+   39.37 u/m); any speed dependence is derived from tf_speed (tf_speed::kBaseMaxSpeed is the run speed), never from CS numbers.
+
+The human's model (read only): D:\big-projects\tactical-force\skins\build_m-61\v_m-61.mdl (compiled 2026-12-06 00:29). Its QC says:
+"holster (17 frames): pin in, idle -> drop out. holster_pulledpin (83 frames) starts at the end of pullpin: pin re-inserted, left hand
+back, grenade back to idle, drop out." holster_pulledpin plays weapons/pinpull.wav at frame 40 (the pin seats); idle is now a 91-frame
+breathing loop.
+
+Project rules that apply (CLAUDE.md): SP / MP parity incl. the multi-item case, test build vs real game, real-world units, named
+animations found by name (never by index), the grenade animation set, a real-build smoke run on every PR.
+
+Depends on: P15ac (player grenades, merged; fork tf-base-152..156), P15p (holster before a switch), P15ae (weapon_meter, merged at
+tf-base-158; used to measure throws in the evidence runs).

@@ -1,0 +1,40 @@
+================================================================================
+================================================================================
+TFGREN give p=1 code=m-61 held=0 max=2 action=give-new
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFSWITCH instant from=hk-usp to=m-61 side=server p=1
+TFGREN set w=m-61 model=read missing=none side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGREN give p=1 code=m-61 held=1 max=2 action=add-one
+TFGREN duplicate w=weapon_m61 offered=1 count=1->2 max=2
+TFGREN give p=1 code=dev-grenade-2 held=0 max=2 action=give-new
+TFGREN new w=weapon_devgrenade2 offered=1 count=0->1 max=2
+TFSWITCH instant from=m-61 to=dev-grenade-2 side=server p=1
+TFGREN set w=dev-grenade-2 model=read missing=none side=server p=1
+TFGREN draw w=dev-grenade-2 seq=3 len=1.0000 src=model side=server p=1
+TFGREN give p=1 code=dev-grenade-3 held=0 max=2 action=give-new
+TFGREN new w=weapon_devgrenade3 offered=1 count=0->1 max=2
+TFSWITCH instant from=dev-grenade-2 to=dev-grenade-3 side=server p=1
+TFGREN set w=dev-grenade-3 model=read missing=none side=server p=1
+TFGREN draw w=dev-grenade-3 seq=3 len=1.0000 src=model side=server p=1
+TFSWITCH instant from=dev-grenade-3 to=m-61 side=server p=1
+TFGREN draw w=m-61 seq=3 len=1.0000 src=model side=server p=1
+TFGRENTEST single-player: setup m61=2 dev2=1 dev3=1
+TFGREN set w=m-61 model=read missing=none side=client t=11.815
+===NPC_STAIRS=== 
+TFNPC spawn idx=13 type=blackops weapon=mp7 ability=walk|run health=100 team=12 head=0 node=-1 wmodel=26 acc=60-97 reserve=-1
+TFGRENTEST single-player: boomnpc ent=13 at (606.0 250.0 16.0) health=100
+TFGREN throw w=34 why=boomnpc pos=(606.0 250.0 40.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=0.05 ent=14 p=1
+TFGRENTEST single-player: boomnpc 1 NPC(s)
+TFGREN explode ent=14 w=34 fuse=0.05 radius=315.0 dmg=150.0 hits=1 owner=1
+TFNPC death idx=13 weapon=mp7 clip=29 box=16
+TFCORPSE settled ent=1 supported=5/5 tries=0 rest=36 floors=36 36 36 36 36 yaw=0
+TFNPC corpse rest idx=13 clearance=0.0
+TFNPC corpse settled idx=13 gap=0.0 after=-3.1 lowfoot=3.5 lowbone=0.5 floorz=16.0 moved=0 seq=36 onground_before=1 restbefore=3.1 restmove=3.1 restafter=0.0
+TFNPC killall: 0 killed
+===NPC_LEDGE=== 
+TFNPC spawn refused: no player to spawn in front of
+TFGRENTEST single-player: boomnpc 0 NPC(s)
+===NPC_DONE=== 
+================================================================================
+================================================================================
