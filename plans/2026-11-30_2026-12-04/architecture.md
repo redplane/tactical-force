@@ -744,3 +744,15 @@ latest `tf-base-N`) plus an hl gitlink bump. Independent of P15a-P15i; P15j land
 | P15ac player grenades: `CPlayerGrenade : CGrenade` (the thrown projectile), grenade slots 1-3 under key 4, max carry <= 2 per type, 50 m throw at real gravity, bounce and spin, per-type fuse / radius / damage, whole-stack drop, live release at death; the M61 (`weapon_m61`, code `m-61`) first | `p15ac-player-grenades/` | READY (all questions answered 2026-12-05: Fire-only throw, queued switch then holster, M61 only, no bot grenades yet; existing-test changes confirmed). description.txt transcribed by the architect, to be confirmed by the product-owner |
 
 **Module map change (fork).** New pure module `game_shared/weapons/tf_grenade` (type table, throw / bounce / falloff maths, carry / give / pick-up rules, the throw state machine); shared context `CGrenadeWeaponContext` (`tf_grenade_weapon`) with one thin subclass per type (`CM61WeaponContext`); server projectile `CPlayerGrenade` (`server/tf_player_grenade`) derived from `CGrenade`, which gains two virtuals (`BlastRadius`, `BlastDamageBits`). Registry: `WeaponClass::Grenade` and the `grenadeAnims` column (the named 5-animation grenade set `idle pullpin throw draw holster`, resolved by `tf_weapon_anim::ResolveGrenade`). The grenade count is an ammo type per grenade type (ammo ids 26-31 are the remaining budget). No network delta change.
+
+## P15ad - Dev-mode aim distance tool (architect 2026-12-05; READY with defaults)
+
+| Task | Folder | Status |
+|---|---|---|
+| P15ad test-build tool: `tf_dev_aimdist` (0 off, 1 eye distance, 2 barrel distance), `tf_dev_aimdist_toggle`, `tf_dev_aimdist_print`; a line from the barrel (or the hand for grenades / C4) to the crosshair hit point and `<units> Unit - <metres> meter` under the crosshair; client only, no network change | `p15ad-dev-aim-distance/` | READY (defaults A1-A6 in the design; description.txt written by the architect, to be confirmed by the product-owner); branch from the latest tf-base tag when work starts (157 is pending from P15ac) |
+
+## P15ae - Dev weapon weapon_meter (architect 2026-12-06; READY with defaults; replaces P15ad tf_dev_aimdist)
+
+| Task | Folder | Status |
+|---|---|---|
+| P15ae test-build `weapon_meter` (`give meter`, AR-10 models, Primary slot, new `WeaponClass::Tool`, id 60): live line from the barrel tip to the aim point with `<xxx> Unit - <yyyy> meter` under the crosshair; Fire 1 = dot A, Fire 2 = dot B and the A-B line, Fire 3 = clear; no bullet, ammo, sound or recoil; Fire2 = the AR-10 zoom (human override 2026-12-06); client-side dots, no network change; removes `tf_dev_aimdist` and its commands | `p15ae-dev-weapon-meter/` | READY (defaults M1-M8 in the design; description.txt written by the architect, to be confirmed by the product-owner); branch from the latest tf-base tag (157) |
