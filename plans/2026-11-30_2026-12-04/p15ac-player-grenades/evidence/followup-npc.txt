@@ -1,0 +1,20 @@
+===NPC_STAIRS=== 
+TFNPC spawn idx=13 type=blackops weapon=mp7 ability=walk|run health=100 team=12 head=2 node=-1 wmodel=26 acc=60-97 reserve=-1
+TFGRENTEST single-player: boomnpc ent=13 at (676.0 250.0 76.0) health=100
+TFGREN throw w=34 why=boomnpc pos=(676.0 250.0 100.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=0.05 ent=16 p=1
+TFGRENTEST single-player: boomnpc 1 NPC(s)
+TFGREN explode ent=16 w=34 fuse=0.05 radius=590.5 dmg=250.0 hits=1 owner=1
+TFNPC death idx=13 weapon=mp7 clip=28 box=20
+TFNPC corpse rest idx=13 clearance=-20.8
+TFNPC corpse settled idx=13 gap=0.0 after=11.0 lowfoot=17.7 lowbone=14.7 floorz=64.0 moved=0 seq=36 onground_before=1 restbefore=-11.0 restmove=-11.0 restafter=-20.8
+===NPC_LEDGE=== 
+TFNPC spawn idx=16 type=blackops weapon=mp7 ability=walk|run health=100 team=12 head=2 node=-1 wmodel=26 acc=60-97 reserve=-1
+TFGRENTEST single-player: boomnpc ent=16 at (1000.0 162.0 80.0) health=100
+TFGREN throw w=34 why=boomnpc pos=(1000.0 162.0 104.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=0.05 ent=21 p=1
+TFGRENTEST single-player: boomnpc 1 NPC(s)
+TFGREN explode ent=21 w=34 fuse=0.05 radius=590.5 dmg=250.0 hits=2 owner=1
+TFNPC death idx=16 weapon=mp7 clip=29 box=23
+TFCORPSE relocate ent=16 from=(1000 162 64) to=(1000 130 18)
+TFNPC corpse rest idx=16 clearance=20.6
+TFNPC corpse settled idx=16 gap=0.0 after=-46.5 lowfoot=-39.9 lowbone=-42.8 floorz=64.0 moved=0 seq=36 onground_before=1 restbefore=0.2 restmove=0.0 restafter=0.2
+===NPC_DONE=== 

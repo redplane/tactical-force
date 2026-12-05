@@ -747,8 +747,9 @@ call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e
 
 rem ---- M61 grenade (P15ac). The v_ and p_ models are the human's own (the "call :skin m-61" line at the end: build_m-61\v_m-61.mdl and p_m-61.mdl, the 5-animation grenade set).
 rem The pin pull, bounce and explosion sounds and the HUD select / ammo sprites are from the Counter-Strike install (plain rows, each on its own). The v_ model also asks for weapons\g_pinpull1.wav
-rem at the start of the throw: no such file exists in the human's folder or the CS install, so that sound stays missing (one missing-file log line, no crash; known issue).
+rem at the start of the throw: no such file exists, so the CS pin pull sound is installed under that name too (the second row below).
 call :row "%CS%\sound\weapons\pinpull.wav" "sound\weapons\pinpull.wav" 39e4e79d8b52ef0ea1a3f04b81b944fceaebb0de377df41faf4ecac51b437fb5
+call :row "%CS%\sound\weapons\pinpull.wav" "sound\weapons\g_pinpull1.wav" 39e4e79d8b52ef0ea1a3f04b81b944fceaebb0de377df41faf4ecac51b437fb5
 call :row "%CS%\sound\weapons\he_bounce-1.wav" "sound\weapons\he_bounce-1.wav" bdb1182d370d12814250df15cb97f38d67d422c4ce66858f5d6dd71a91f423ec
 call :row "%CS%\sound\weapons\hegrenade-1.wav" "sound\weapons\hegrenade-1.wav" b77e091ade1982812d948aa0f853d8580a91112f71e1bfe48e50faa02fe408f7
 call :row "%CS%\sound\weapons\hegrenade-2.wav" "sound\weapons\hegrenade-2.wav" b77e091ade1982812d948aa0f853d8580a91112f71e1bfe48e50faa02fe408f7
