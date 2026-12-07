@@ -350,7 +350,7 @@ goto mp7_done
 echo HK MP7 skipped: a source is missing or differs; no MP7 file installed
 :mp7_done
 
-rem ---- FN P90 (P13c). The model download is the third-party "Short Fuse's P90 on IIopn anims" (no credits or licence file: personal use, dev install only, never committed or copied).
+rem ---- FN P90 (P13c, P15aj: the code is p-90; the v_ model is replaced by the human's, the "call :skin p-90 p90" line at the end; the download's p_ stays as p_p-90.mdl). The model download is the third-party "Short Fuse's P90 on IIopn anims" (no credits or licence file: personal use, dev install only, never committed or copied).
 rem The dry-fire click, the select icons, the 5.7x28 HUD icon and the shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the MP7 block).
 rem ALL-OR-NOTHING like the other weapon blocks: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied.
 rem The four reload / draw sounds are played by the v_ model itself from its baked path (weapons\p90_*.wav), so they keep their names. The pack's p90-1.wav (4.7 s) is the fire sound (OQ-P3).
@@ -371,16 +371,16 @@ call :check "%CS%\models\rshell.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f6487
 call :check "%CSV%\w_9mmarclip.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
 call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
 if not "!M3OK!"=="1" goto p90_skipped
-call :row "%G%\models\v_p90.mdl" "models\weapons\p90\v_p90.mdl" bb273dbadfcc0be33d3a008dff14c2b24cc2e8ff4f922ba718d519fa963b4926
-call :row "%G%\models\p_p90.mdl" "models\weapons\p90\p_p90.mdl" 401a14f8ff4da981f132bf12da8c992c0fad035888eb99cef7326aa80703cecc
-call :row "%G%\sound\weapons\p90-1.wav" "sound\weapons\p90\p90.wav" 95c114efafc82ccfba59998988e6f16625cf40e534f371130477a43be2ef77a5
+call :row "%G%\models\v_p90.mdl" "models\weapons\p-90\v_p-90.mdl" bb273dbadfcc0be33d3a008dff14c2b24cc2e8ff4f922ba718d519fa963b4926
+call :row "%G%\models\p_p90.mdl" "models\weapons\p-90\p_p-90.mdl" 401a14f8ff4da981f132bf12da8c992c0fad035888eb99cef7326aa80703cecc
+call :row "%G%\sound\weapons\p90-1.wav" "sound\weapons\p-90\p-90.wav" 95c114efafc82ccfba59998988e6f16625cf40e534f371130477a43be2ef77a5
 call :row "%G%\sound\weapons\p90_cliprelease.wav" "sound\weapons\p90_cliprelease.wav" 33603d5d2b7bf90eb9da0d4b2b3ae76c84661739af995c7192c27b2817f98808
 call :row "%G%\sound\weapons\p90_clipout.wav" "sound\weapons\p90_clipout.wav" a5b90befd039c7d0aae9c1f54d348bc0881facb56fdbe69b2b7471f8aae8f34d
 call :row "%G%\sound\weapons\p90_clipin.wav" "sound\weapons\p90_clipin.wav" 504e374f257fa846c35759161db39962c5c8170ac2929696ff081466a1d76615
 call :row "%G%\sound\weapons\p90_boltpull.wav" "sound\weapons\p90_boltpull.wav" aec6a857ef5ff8d5f9fd1dba425514d7cd41f8b7a3b34dc497a910c6011b0d18
-call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\p90\dryfire_p90.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sprites\640hud12.spr" "sprites\weapons\p90\select_p90.spr" 0439f6755839efd2dd2048f1a747a2da38bf805e167de198fc76b7332e5bf2a5
-call :row "%CS%\sprites\640hud13.spr" "sprites\weapons\p90\select-active_p90.spr" 185f6b23b6a69bf744498bacff8752a2b0726fcc6ed3af4e7ecc13a893637d6a
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\p-90\dryfire_p-90.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud12.spr" "sprites\weapons\p-90\select_p-90.spr" 0439f6755839efd2dd2048f1a747a2da38bf805e167de198fc76b7332e5bf2a5
+call :row "%CS%\sprites\640hud13.spr" "sprites\weapons\p-90\select-active_p-90.spr" 185f6b23b6a69bf744498bacff8752a2b0726fcc6ed3af4e7ecc13a893637d6a
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\57mm\hud_57mm.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 call :row "%CS%\models\rshell.mdl" "models\ammo\57mm\shell_57mm.mdl" 6775dfe6c227b66d7f3f171b1066c6c0dbd7d6f64878021d7d68da2b62ed2e61
 call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\57mm\w_57mm.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
@@ -777,6 +777,8 @@ rem 2026-12-07 (P15ah): the MP7 v_ model on the named 11-animation set (build_mp
 call :skin mp7
 rem 2026-12-07 (P15ai): the M3 v_ model on the 14-animation shotgun set (build_m3_m3.mdl installed as v_m-3.mdl), over the download's model above; the skins folder has no p_m3.mdl, so that line prints SKIP and the download's p_ stays at p_m-3.mdl
 call :skin m-3 m3
+rem 2026-12-08 (P15aj): the P90 v_ model on the named 11-animation set (build_p90\v_p90.mdl installed as v_p-90.mdl), over the download's model above; the skins folder has no p_p90.mdl, so that line prints SKIP and the download's p_ stays at p_p-90.mdl
+call :skin p-90 p90
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
