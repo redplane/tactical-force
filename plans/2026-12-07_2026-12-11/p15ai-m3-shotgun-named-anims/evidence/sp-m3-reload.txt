@@ -1,0 +1,242 @@
+581:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+582:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+668:TFWANIM set w=hk-usp model=read missing=none side=client t=2.720
+673:===CASE_A_reload_from_empty=== 
+676:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+677:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+682:TFWANIM set w=m-3 model=read missing=none side=server p=1
+683:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+684:TFWANIMTEST single-player: setup m3-usp-empty, M3 in hand clip=0 reserve=32, USP carried
+691:TFWANIM set w=m-3 model=read missing=none side=client t=6.937
+695:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+696:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+697:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+699:TFWANIM reload w=m-3 role=start_reload_empty seq=8 len=1.2500 src=model fromEmpty=1 side=server p=1
+700:TFRELOAD m3 idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+701:TFWANIM shotgunset w=m-3 model=read missing=none side=client t=7.637
+703:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=8(start_reload_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=1 phase=1
+705:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=8(start_reload_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=1 phase=1
+706:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=8.871
+707:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+708:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+709:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+711:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=9.321
+712:TFRELOAD m3 insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=client
+713:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+714:TFRELOAD m3 insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=server p=1
+716:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=9.771
+717:TFRELOAD m3 insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=client
+718:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+719:TFRELOAD m3 insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=server p=1
+721:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=9(insert) drawn=1 clip=2 reserve=30 inReload=0 poseBits=0 animEmpty=0 fromEmpty=1 phase=2
+722:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=10.221
+723:TFRELOAD m3 insert->insert clip=3 reserve=29 interrupt=0 fromEmpty=1 side=client
+724:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+725:TFRELOAD m3 insert->insert clip=3 reserve=29 interrupt=0 fromEmpty=1 side=server p=1
+727:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=10.671
+728:TFRELOAD m3 insert->insert clip=4 reserve=28 interrupt=0 fromEmpty=1 side=client
+729:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+730:TFRELOAD m3 insert->insert clip=4 reserve=28 interrupt=0 fromEmpty=1 side=server p=1
+732:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=11.121
+733:TFRELOAD m3 insert->insert clip=5 reserve=27 interrupt=0 fromEmpty=1 side=client
+734:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+735:TFRELOAD m3 insert->insert clip=5 reserve=27 interrupt=0 fromEmpty=1 side=server p=1
+737:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=11.571
+738:TFRELOAD m3 insert->insert clip=6 reserve=26 interrupt=0 fromEmpty=1 side=client
+739:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+740:TFRELOAD m3 insert->insert clip=6 reserve=26 interrupt=0 fromEmpty=1 side=server p=1
+742:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=12.022
+743:TFRELOAD m3 insert->insert clip=7 reserve=25 interrupt=0 fromEmpty=1 side=client
+744:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+745:TFRELOAD m3 insert->insert clip=7 reserve=25 interrupt=0 fromEmpty=1 side=server p=1
+747:TFWANIM reload w=m-3 role=end_reload_empty seq=11 len=0.9722 src=model fromEmpty=1 side=client t=12.472
+748:TFRELOAD m3 insert->after clip=8 reserve=24 interrupt=0 fromEmpty=1 side=client
+750:TFWANIM reload w=m-3 role=end_reload_empty seq=11 len=0.9722 src=model fromEmpty=1 side=server p=1
+751:TFRELOAD m3 insert->after clip=8 reserve=24 interrupt=0 fromEmpty=1 side=server p=1
+753:TFRELOAD m3 after->idle clip=8 reserve=24 interrupt=0 fromEmpty=1 side=client
+755:TFRELOAD m3 after->idle clip=8 reserve=24 interrupt=0 fromEmpty=1 side=server p=1
+758:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=8 reserve=24 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+759:===CASE_B_topup_from_5=== 
+762:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+763:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+768:TFWANIM set w=m-3 model=read missing=none side=server p=1
+769:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+770:TFWANIMTEST single-player: setup m3-usp-5, M3 in hand clip=5 reserve=32, USP carried
+775:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+776:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+778:TFWANIM reload w=m-3 role=start_reload seq=7 len=0.4706 src=model fromEmpty=0 side=server p=1
+779:TFRELOAD m3 idle->start clip=5 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+781:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=7(start_reload) drawn=1 clip=5 reserve=32 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=1
+782:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=client t=16.938
+783:TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 fromEmpty=0 side=client
+784:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=server p=1
+785:TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+787:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=client t=17.388
+788:TFRELOAD m3 insert->insert clip=6 reserve=31 interrupt=0 fromEmpty=0 side=client
+789:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=server p=1
+790:TFRELOAD m3 insert->insert clip=6 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+792:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=client t=17.838
+793:TFRELOAD m3 insert->insert clip=7 reserve=30 interrupt=0 fromEmpty=0 side=client
+794:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=server p=1
+795:TFRELOAD m3 insert->insert clip=7 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+797:TFWANIM reload w=m-3 role=end_reload seq=10 len=0.7222 src=model fromEmpty=0 side=client t=18.289
+798:TFRELOAD m3 insert->after clip=8 reserve=29 interrupt=0 fromEmpty=0 side=client
+800:TFWANIM reload w=m-3 role=end_reload seq=10 len=0.7222 src=model fromEmpty=0 side=server p=1
+801:TFRELOAD m3 insert->after clip=8 reserve=29 interrupt=0 fromEmpty=0 side=server p=1
+802:TFRELOAD m3 after->idle clip=8 reserve=29 interrupt=0 fromEmpty=0 side=client
+804:TFRELOAD m3 after->idle clip=8 reserve=29 interrupt=0 fromEmpty=0 side=server p=1
+807:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=8 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+808:===CASE_C_pull_during_insert2_from_empty=== 
+811:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+812:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+817:TFWANIM set w=m-3 model=read missing=none side=server p=1
+818:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+819:TFWANIMTEST single-player: setup m3-usp-empty, M3 in hand clip=0 reserve=32, USP carried
+825:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+826:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+828:TFWANIM reload w=m-3 role=start_reload_empty seq=8 len=1.2500 src=model fromEmpty=1 side=server p=1
+829:TFRELOAD m3 idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+832:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=24.539
+833:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+834:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+835:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+837:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=24.989
+838:TFRELOAD m3 insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=client
+839:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+840:TFRELOAD m3 insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=server p=1
+842:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=25.439
+843:TFRELOAD m3 insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=client
+844:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+845:TFRELOAD m3 insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=server p=1
+847:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=9(insert) drawn=1 clip=2 reserve=30 inReload=0 poseBits=0 animEmpty=0 fromEmpty=1 phase=2
+848:TFWANIMTEST single-player: client 1 presses attack for 0.10 s
+849:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=9(insert) drawn=1 clip=2 reserve=30 inReload=0 poseBits=0 animEmpty=0 fromEmpty=1 phase=2
+850:TFWANIM reload w=m-3 role=end_reload_empty seq=11 len=0.9722 src=model fromEmpty=1 side=client t=25.890
+851:TFRELOAD m3 insert->after clip=3 reserve=29 interrupt=1 fromEmpty=1 side=client
+853:TFWANIM reload w=m-3 role=end_reload_empty seq=11 len=0.9722 src=model fromEmpty=1 side=server p=1
+854:TFRELOAD m3 insert->after clip=3 reserve=29 interrupt=1 fromEmpty=1 side=server p=1
+856:TFRELOAD m3 after->idle clip=3 reserve=29 interrupt=0 fromEmpty=1 side=client
+858:TFRELOAD m3 after->idle clip=3 reserve=29 interrupt=0 fromEmpty=1 side=server p=1
+861:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=3 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+862:===CASE_C2_next_press_fires=== 
+863:TFWANIMTEST single-player: client 1 presses attack for 0.10 s
+864:TFSHOT fire m3 clip=2 p=1
+866:TFWANIM shoot w=m-3 role=shoot seq=5 len=0.5556 src=model side=server p=1
+867:TFSHOT hit worldspawn hitgroup=0 distance=434 damage=15
+868:TFSHOT hit worldspawn hitgroup=0 distance=437 damage=15
+869:TFSHOT hit worldspawn hitgroup=0 distance=430 damage=15
+870:TFSHOT hit worldspawn hitgroup=0 distance=438 damage=15
+871:TFSHOT hit worldspawn hitgroup=0 distance=429 damage=15
+872:TFSHOT hit worldspawn hitgroup=0 distance=430 damage=15
+873:TFSHOT punch pitch=-4 now=-4
+886:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=5(shoot) drawn=1 clip=2 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+889:===CASE_D_pull_during_start_empty=== 
+892:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+893:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+898:TFWANIM set w=m-3 model=read missing=none side=server p=1
+899:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+900:TFWANIMTEST single-player: setup m3-usp-empty, M3 in hand clip=0 reserve=32, USP carried
+906:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+907:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+909:TFWANIM reload w=m-3 role=start_reload_empty seq=8 len=1.2500 src=model fromEmpty=1 side=server p=1
+910:TFRELOAD m3 idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+913:TFWANIMTEST single-player: client 1 presses attack for 0.10 s
+914:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=8(start_reload_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=1 phase=1
+915:TFWANIM reload w=m-3 role=end_reload_empty seq=11 len=0.9722 src=model fromEmpty=1 side=client t=35.388
+916:TFRELOAD m3 start->after clip=0 reserve=32 interrupt=1 fromEmpty=1 side=client
+918:TFWANIM reload w=m-3 role=end_reload_empty seq=11 len=0.9722 src=model fromEmpty=1 side=server p=1
+919:TFRELOAD m3 start->after clip=0 reserve=32 interrupt=1 fromEmpty=1 side=server p=1
+921:TFRELOAD m3 after->idle clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+923:TFRELOAD m3 after->idle clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+926:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+927:TFWANIMTEST single-player: client 1 presses attack for 0.10 s
+928:TFSHOT dry click m3 (clip 0) latch=1 p=1
+929:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+930:===CASE_E_noreserve_and_full=== 
+933:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+934:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+939:TFWANIM set w=m-3 model=read missing=none side=server p=1
+940:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+941:TFWANIMTEST single-player: setup m3-noreserve, M3 in hand clip=0 reserve=0, USP carried
+947:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+948:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+949:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=0 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+952:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+953:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+958:TFWANIM set w=m-3 model=read missing=none side=server p=1
+959:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+960:TFWANIMTEST single-player: setup m3-full, M3 in hand clip=8 reserve=32, USP carried
+965:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+966:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+967:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=8 reserve=32 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+968:===CASE_F_switch_mid_reload=== 
+971:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+972:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+977:TFWANIM set w=m-3 model=read missing=none side=server p=1
+978:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+979:TFWANIMTEST single-player: setup m3-usp-empty, M3 in hand clip=0 reserve=32, USP carried
+985:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+986:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+988:TFWANIM reload w=m-3 role=start_reload_empty seq=8 len=1.2500 src=model fromEmpty=1 side=server p=1
+989:TFRELOAD m3 idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+992:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=49.556
+993:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+994:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+995:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+997:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=9(insert) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=1 phase=2
+998:TFWANIMTEST single-player: select weapon_hkusp
+999:TFRELOAD m3 insert->idle clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1001:TFWANIM holster w=m-3 role=holster_empty seq=13 len=0.5000 src=model side=server p=1
+1004:TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=client t=50.473
+1005:TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=client t=50.490
+1007:TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+1017:TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0 poseBits=2 animEmpty=0 fromEmpty=-1 phase=0
+1018:TFWANIMTEST single-player: select weapon_m3
+1019:TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+1022:TFWANIM draw w=m-3 role=draw_empty seq=4 len=0.6944 src=model side=client t=52.073
+1023:TFWANIM draw w=m-3 role=draw_empty seq=4 len=0.6944 src=model side=client t=52.090
+1025:TFWANIM draw w=m-3 role=draw_empty seq=4 len=0.6944 src=model side=server p=1
+1034:TFWANIMTEST single-player: hand=weapon_m3 pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+1035:===CASE_G_drop_mid_reload=== 
+1038:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+1039:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+1044:TFWANIM set w=m-3 model=read missing=none side=server p=1
+1045:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+1046:TFWANIMTEST single-player: setup m3-usp-5, M3 in hand clip=5 reserve=32, USP carried
+1051:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+1052:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+1054:TFWANIM reload w=m-3 role=start_reload seq=7 len=0.4706 src=model fromEmpty=0 side=server p=1
+1055:TFRELOAD m3 idle->start clip=5 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+1057:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=client t=55.456
+1058:TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 fromEmpty=0 side=client
+1059:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=server p=1
+1060:TFRELOAD m3 start->insert clip=5 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+1062:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=client t=55.906
+1063:TFRELOAD m3 insert->insert clip=6 reserve=31 interrupt=0 fromEmpty=0 side=client
+1064:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=server p=1
+1065:TFRELOAD m3 insert->insert clip=6 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+1067:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=client t=56.356
+1068:TFRELOAD m3 insert->insert clip=7 reserve=30 interrupt=0 fromEmpty=0 side=client
+1069:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=0 side=server p=1
+1070:TFRELOAD m3 insert->insert clip=7 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+1072:TFRELOAD m3 insert->idle clip=7 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+1074:TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+1080:TFWANIMTEST single-player: drop, now holding weapon_hkusp
+1090:TFWANIMTEST single-player: hand=weapon_hkusp pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=12 reserve=24 inReload=0 poseBits=0 animEmpty=0 fromEmpty=-1 phase=0
+1091:===CASE_H_death_mid_reload=== 
+1094:TFWANIM set w=hk-usp model=read missing=none side=server p=1
+1095:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+1100:TFWANIM set w=m-3 model=read missing=none side=server p=1
+1101:TFWANIM draw w=m-3 role=draw_initial seq=3 len=0.9722 src=model side=server p=1
+1102:TFWANIMTEST single-player: setup m3-usp-empty, M3 in hand clip=0 reserve=32, USP carried
+1112:TFWANIMTEST single-player: client 1 presses reload for 0.10 s
+1113:TFWANIM shotgunset w=m-3 model=read missing=none side=server p=1
+1115:TFWANIM reload w=m-3 role=start_reload_empty seq=8 len=1.2500 src=model fromEmpty=1 side=server p=1
+1116:TFRELOAD m3 idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1119:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=client t=61.224
+1120:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1121:TFWANIM reload w=m-3 role=insert seq=9 len=0.4462 src=model fromEmpty=1 side=server p=1
+1122:TFRELOAD m3 start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1124:TFRELOAD m3 insert->idle clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1132:TFWANIMTEST single-player: hand=(none) pending=0 nextAttack=-0.001 anim=9(-) drawn=-1 clip=-1 reserve=-1 inReload=0 poseBits=0 animEmpty=0 fromEmpty=-1 phase=-1
+1133:===CASE_END=== 
