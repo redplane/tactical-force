@@ -1,0 +1,33 @@
+P15ag: Flashbang grenade (weapon_flashbang): white flash with an afterimage and tinnitus, 5 s effect (a property), 8 m radius, about 15 damage, walls by thickness (glass does not count), facing away -5 %
+
+NOTE (architect, 2026-12-07; updated the same day with the human's wall decision, to be confirmed by the product-owner): the human sent this request straight to the architect; there was no product-owner breakdown. The architect wrote this
+file from the request, as for P15af. The product-owner owns this file: please confirm or refine it (feature ID, acceptance criteria, whether the
+NPC / bot blindness is a separate task) and record the answers to the open questions of architecture-design.md section 0.
+
+Human (2026-12-07), as relayed (verbatim in substance):
+
+1. A flashbang grenade. When it explodes, an affected player gets a CS:GO-style effect: a white flash with an afterimage (the frozen-frame burn-in
+   that fades) and tinnitus (ringing, muffled world sound).
+2. The effect lasts 5 seconds by default, and there must be a property that defines the effect time (default 5 s).
+3. Blast radius 8 m (in game units, the same radius as the M61: reuse its value / derivation, 1 u = 1 inch).
+4. Damage about 15 HP, reduced by range (same falloff style as the M61). The effect strength is reduced by range as well.
+5. Walls: a player behind a wall is affected less depending on the wall thickness. For each 0.1 m of wall thickness, damage is reduced by an
+   additional 10 % and the afterimage by an additional 20 %. This is on top of the range reduction.
+   SUPERSEDED for the afterimage by the human's decision of 2026-12-07 (relayed by the coordinator): any non-glass wall between the blast and the
+   player's eye BLOCKS the screen effect completely (no white flash, no afterimage, whatever the thickness). Damage and the ear effect (tinnitus +
+   muffle) still apply through walls, reduced by range and by the wall thickness (10 % per 0.1 m), "because of the noise". A glass + wall path
+   blocks (the wall part blocks); glass alone does not.
+6. Glass: if the player's eye is behind glass, the effect is not reduced by that glass (glass does not count as wall thickness).
+7. Facing: if the player's eye is looking in the opposite direction from the flash, the afterimage is reduced by 5 %.
+
+Not stated by the human (open questions, architecture-design.md section 0): grenade slot, max carry, fuse time, throw ranges, weight, how the strength
+maps to the effect (time and / or opacity), whether NPCs and bots are blinded, the thrower and team mates, assets
+(v_ / p_ model, explosion and ringing sounds).
+
+Project rules that apply (CLAUDE.md): the grenade animation set (6 named sequences, FLASHBANG_GRENADE_ANIMS true), the "New grenade type (P15ac)"
+checklist (header constants in real units, tf_grenade::Table row, CGrenadeWeaponContext context, registry row, ammo row id 27, HUD slot 4, ground
+row in content/tactical-force/data/weapons/weapon_flashbang.json, FGD item 14, "call :skin flashbang" in scripts\import-dev-assets.bat,
+TestGrenadeTable / TestGrenadeRegistry), no chamber, SP / MP parity incl. the multi-item case, test build vs real game, real units (1 u = 1 inch),
+evidence screenshots in the 1600x900 run.bat window, a real-build smoke run on every PR.
+
+Depends on: P15ac (player grenades), P15af (6-animation grenade set, per-type throw ranges, PinReturning; merged, fork tf-base-159 / 160).

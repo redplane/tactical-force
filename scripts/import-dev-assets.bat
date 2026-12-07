@@ -36,7 +36,7 @@ rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
 rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha256 2e4a5bca...; converted to 16-bit PCM mono by scripts\convert-wav-pcm16.ps1). Default: %USERPROFILE%\Downloads\m-61_explosion.wav
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 255 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 260 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -759,6 +759,14 @@ call :row "%CS%\sprites\640hud3.spr" "sprites\weapons\m-61\select_m-61.spr" bc84
 call :row "%CS%\sprites\640hud6.spr" "sprites\weapons\m-61\select-active_m-61.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\m61\hud_m61.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 
+rem ---- Flashbang (P15ag). The explosion is the Counter-Strike flashbang-1.wav (8-bit mono, plain row, never committed). The ring (tinnitus) is OUR OWN sound: scripts\gen-flash-ring.ps1 writes a
+rem 3.8 kHz sine with a slow fade as 16-bit mono PCM, so no third-party audio is involved. The HUD cells are the CS flashbang cells of the same 640hud sprites (weapon_flashbang.txt). The bounce sound and the pin sounds are the M61's.
+call :row "%CS%\sound\weapons\flashbang-1.wav" "sound\weapons\flashbang\explosion_flashbang.wav" 2896c9cee195a7bbbe50b8193b53ba8fbd251e5a938389075f6d8aee186a06b6
+call :row "%CS%\sprites\640hud3.spr" "sprites\weapons\flashbang\select_flashbang.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
+call :row "%CS%\sprites\640hud6.spr" "sprites\weapons\flashbang\select-active_flashbang.spr" bc84cf45f5a024656d55d9bab18ed94371479533766a053f23f5acadbb03e281
+call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\flashbang\hud_flashbang.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
+call :genring "sound\weapons\flashbang\ring_flashbang.wav"
+
 rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
 call :skin hk-usp
 rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
@@ -779,6 +787,8 @@ rem 2026-12-07 (P15ai): the M3 v_ model on the 14-animation shotgun set (build_m
 call :skin m-3 m3
 rem 2026-12-08 (P15aj): the P90 v_ model on the named 11-animation set (build_p90\v_p90.mdl installed as v_p-90.mdl), over the download's model above; the skins folder has no p_p90.mdl, so that line prints SKIP and the download's p_ stays at p_p-90.mdl
 call :skin p-90 p90
+rem 2026-12-08 (P15ag): NO "call :skin flashbang" yet. The flashbang wears the M61 models for now (TODO(P15ag model)); the human's build_flashbang\v_flashbang.mdl has 5 sequences and there is no p_ model.
+rem When the 6-sequence v_ and the p_ exist: add "call :skin flashbang" here and point FLASHBANG_V_MODEL / FLASHBANG_P_MODEL at models/weapons/flashbang/.
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -788,7 +798,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 255 files copied to %DST%
+echo import-dev-assets: %COPIED% of 260 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
@@ -833,6 +843,21 @@ set "SSDST=%DST%\%~2"
 for %%D in ("!SSDST!") do if not exist "%%~dpD" mkdir "%%~dpD"
 copy /y "!SSSRC!" "!SSDST!" >nul || (echo COPY FAILED: skin sound %~2 & set MISSING=1 & exit /b 0)
 echo skin sound: %~2 copied
+exit /b 0
+
+:genring
+rem P15ag: %1 = destination under %DST%. Generates the flashbang ringing (our own sound, nothing third-party): scripts\gen-flash-ring.ps1, destination through the environment (TF_RING_DST).
+set "T=%DST%\%~1"
+for %%D in ("!T!") do set "DDIR=%%~dpD"
+if not exist "!DDIR!" mkdir "!DDIR!"
+set "TF_RING_DST=!T!"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0gen-flash-ring.ps1"
+if errorlevel 1 (
+  echo GENERATE FAILED: %~1
+  set MISSING=1
+  exit /b 0
+)
+set /a COPIED+=1
 exit /b 0
 
 :row
