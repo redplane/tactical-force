@@ -773,6 +773,8 @@ rem 2026-12-05 (P15ab): the AR-10 v_ and p_ models on the named 11-animation set
 call :skin ar-10
 rem 2026-12-05 (P15ac): the M61 grenade v_ and p_ models (build_m-61), the grenade 5-animation set
 call :skin m-61
+rem 2026-12-07 (P15ah): the MP7 v_ model on the named 11-animation set (build_mp7\v_mp7.mdl), over the CZ MP7 model above; the skins folder has no p_mp7.mdl yet, so that line prints SKIP and the CZ p_ model stays
+call :skin mp7
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
