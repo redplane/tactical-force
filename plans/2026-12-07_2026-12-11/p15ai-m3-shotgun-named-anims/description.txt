@@ -1,0 +1,128 @@
+P15ai: M3 shotgun: the human's new right-handed model, the named 14-animation shotgun set (empty-aware reload), asset files and folders renamed to m-3
+
+Feature ID: P15ai (single task; goal approved by the human 2026-12-07, see goal.md in this folder)
+Depends on: none open. Builds on merged work: P15u (named 11-animation set, _empty variants), P15r (target_view camera tilt),
+P12d (M3) and P14l (shared shell-by-shell reload, also used by the XM1014), P13p (no w_ model, p_ is the world model),
+P15ac (the M61 precedent: files "m-61", class weapon_m61).
+
+Requirement (human, 2026-12-07, verbatim):
+  I just updated the m3 model in D:\big-projects\tactical-force\skins\build_m3
+  Rename the model folder to m-3, so the file will be v_m-3.mdl and p_m-3.mdl
+  The shotgun will have these animations (in the updated models):
+  idle, idle_empty, draw, draw_initial, draw_empty, shoot, shoot_empty, start_reload, start_reload_empty, insert,
+  end_reload, end_reload_empty, holster, holster_empty
+  Same to other weapon for _empty animations, for the new shotgun animations, here's the catch:
+  - When reload starts, if weapon has no ammo, start_reload_empty will be played, otherwise start_reload will be played
+  - When player ends the reload, depends on the ammo of weapon when it starts reload, end_reload or end_reload_empty
+    will be played, so, when player starts reload and that time weapon has no ammo, end_reload_empty will be played
+    when player ends reload
+Human answers (2026-12-07): p_m-3 is the current p_m3 renamed; the fire sound moves to sound/weapons/m-3/m-3.wav, the
+other sounds keep their paths; a reload started from empty and interrupted by the trigger still ends with
+end_reload_empty; reload timings follow the model; the class stays weapon_m3 and asset files and folders use m-3 (the
+M61 precedent); the 12gauge ammo is unchanged.
+
+USER STORY
+As a player, I want the M3 to use the new right-handed model whose animations match the gun's state (empty or not, and
+how the reload started), so that the shotgun looks and handles like a real pump shotgun, the same in single-player and
+multiplayer.
+As the mod maker, I want the M3's installed asset files and folders named m-3, like the M61's m-61, while maps, saves and
+commands keep using weapon_m3.
+
+DEFINITIONS
+"Empty" means no shell in the tube (the M3 has no chamber). "Reload-start count" is the number of shells in the tube at
+the moment the reload starts.
+
+ACCEPTANCE CRITERIA
+
+Model and files
+1. Given a dev install made by the import script, then the M3's first-person model is the human's new model at
+   models/weapons/m-3/v_m-3.mdl and its third-person / world model is the current p_ model at
+   models/weapons/m-3/p_m-3.mdl; no M3 file is installed under or loaded from the old models/weapons/m3/ paths.
+2. Given the same install, then the fire sound is sound/weapons/m-3/m-3.wav, the dry-fire sound
+   sound/weapons/m-3/dryfire_m-3.wav, the HUD sprites sprites/weapons/m-3/<role>_m-3.spr, and the import script names the
+   weapon with "call :skin m-3". The pump and insert-shell sounds stay at sound/weapons/m3_pump.wav and
+   sound/weapons/m3_insertshell.wav and play from the model's own events without recompiling the model.
+3. Given any map, save, armoury item 11, level-editor entry or "give weapon_m3", then the player gets the M3 exactly as
+   before: the class is still weapon_m3, its data file is still content/tactical-force/data/weapons/weapon_m3.json, the
+   level-editor labels are unchanged (only the level-editor header comment changes, and only if it lists M3 files).
+4. Given the M3 with the new p_ path, then it shows on the player's back (back row) and lying on the ground (ground row)
+   at a believable fit, judged by screenshots (back: right side and behind-right, standing; ground: standing view and
+   close side view); the rows are re-tuned only if the screenshots show they need it.
+5. Given an installed v_ model missing any of the 14 sequences below, then a self-test in the test build fails naming
+   the missing sequence; with the human's model it passes. Every sequence is found by name, never by index.
+
+Animations (idle, draw, shoot, holster), same rule as every other weapon
+6. Given the M3 with at least one shell, it idles with idle, draws with draw (draw_initial the first time a newly
+   obtained M3 is drawn), fires with shoot and holsters with holster.
+7. Given the M3 with no shell, it idles with idle_empty, draws with draw_empty and holsters with holster_empty; the shot
+   that fires the last shell plays shoot_empty.
+
+Reload
+8. Given the M3 with no shell and spare shells, when the player reloads, then start_reload_empty plays, then insert once
+   per shell loaded, then end_reload_empty (the action is pumped to chamber a shell).
+9. Given the M3 with at least one shell, not full, and spare shells, when the player reloads, then start_reload plays,
+   then insert once per shell, then end_reload.
+10. Given a reload in progress, the end animation is chosen by the reload-start count, whatever ends the reload: the
+   tube is full, the spare shells run out, or the player pulls the trigger to interrupt it. A reload started from empty
+   and interrupted after one or more inserts plays end_reload_empty; the next trigger press fires.
+11. The tube never holds more than its capacity (no chamber round, CLAUDE.md exception); start_reload_empty itself adds no
+   shell; each insert adds exactly one shell and takes one from the spare 12gauge ammo.
+12. Each reload stage lasts as long as its sequence in the model (as read by the architect: start ~0.5 s, start from
+   empty ~1.28 s, insert ~0.46 s per shell, end 0.75 s, end from empty 1.0 s), replacing today's 0.55 s start and
+   1.0 s end; the player cannot fire, and the next stage does not start, before the current stage's time is over.
+13. The first-person view tilts by the model's camera bone during draw, all three reload stages and holster (P15r), with
+   no M3-specific code.
+
+Unchanged
+14. Damage, pellets, spread, rate of fire, tube capacity, sustained-fire accuracy, movement speed, the 12gauge ammo (name,
+   HUD icon, carry limit, pickup) and the HUD name are unchanged. The XM1014 is unchanged (same model, animations,
+   timings, reload behaviour).
+15. Spent shells still come out of the gun's ejection port in first person (the new model's attachment 1 is a camera
+   bone, not a shell-ejection point).
+
+Single-player and multiplayer (parity)
+16. Criteria 6-15 hold identically in single-player and multiplayer, shown in both by self-tests and evidence runs for:
+   reload from empty, top-up reload, reload interrupted by the trigger (started from empty, after at least one insert),
+   and a reload while another weapon is carried (switching away mid-reload and back).
+17. In multiplayer, another player sees the M3's p_ model in hand, on the back and on the ground, and the reload plays
+   for the owner without stutter or mismatch between what the client predicts and the server.
+
+Builds
+18. The test build passes every existing self-test plus the new or updated ones; the real build runs a smoke test with
+   the M3 (draw, fire, reload from empty and top-up) and has no test-only code.
+
+EDGE CASES AND ERROR HANDLING
+- Reload with no spare shells: nothing starts, no start_reload animation plays.
+- Reload with a full tube: nothing starts.
+- Empty tube and no spare shells: the trigger plays the dry-fire sound; idle_empty / draw_empty / holster_empty apply.
+- Reload interrupted by the trigger during start_reload / start_reload_empty: the start animation finishes, no shell
+  is loaded, the end animation (latched) plays; if the tube is still empty the next press dry-fires. A pull during an
+  insert lets that insert finish and its shell counts.
+- Spare shells run out mid-reload: the reload ends with the latched end animation.
+- Switching weapon mid-reload: the M3 holsters (holster or holster_empty by the current shell count); when drawn again
+  it does not resume the old reload, a new reload starts fresh with a new reload-start count.
+- Dropping the M3 mid-reload and picking it up again: the shell count is kept; no reload is resumed.
+- Dying mid-reload: nothing is carried over.
+- The model cannot be read (missing file): the weapon still works with fallback lengths, and the test build self-test
+  reports it.
+- The human's source model missing or changed when importing: the M3 import is all-or-nothing as today (no half-installed
+  M3) and says why.
+
+OUT OF SCOPE / ASSUMPTIONS (all accepted by the human 2026-12-07)
+- No new p_ model, sounds or HUD sprites: only the install paths of the existing fire sound, dry-fire sound and sprites
+  move to m-3.
+- The weapon class weapon_m3, its data file weapon_m3.json and the level-editor labels are not renamed; no alias class;
+  no map edits.
+- The 12gauge ammo is not renamed.
+- The XM1014 and every other weapon are unchanged.
+- The new v_ model comes from D:\big-projects\tactical-force\skins\build_m3\v_m3.mdl (renamed on install) and is never
+  committed; the p_ model comes from where it comes from today.
+- The display name the player sees ("M3") is not renamed.
+- Bot (SyPB) behaviour beyond "bots use the M3 like before".
+
+CHANGE NOTES
+- 2026-12-07 (product-owner, routed by the developer): criterion 10 and the edge case on a trigger pull early in the
+  reload restated to match the human's design answers of 2026-12-07: Q-S2 "keep today's rule" (the pull that ends a
+  reload never becomes a shot; the next press fires) and Q-S3 "keep it, insert must be finished" (a pull during the
+  start lets the start finish and loads no shell; a pull during an insert lets that insert finish and its shell
+  counts). No new approval needed.
