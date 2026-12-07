@@ -191,9 +191,9 @@ Its model and reload sounds come from the third-party "HK MP-7 PDW" download (`T
 
 ## FN P90 (P13c)
 
-`weapon_p90` (code `p90`, `give p90`) is a submachine gun in the Primary slot (key 1, after the MP7). It handles like the CS 1.6 P90: 50 rounds and a chambered round (a reload with rounds left fills to 50 + 1, from empty to 50), 5.7x28mm ammo (a new P90 brings 50 loaded and 100 reserve, carry limit 100), damage 21 per bullet (range modifier 0.885), 0.066 s between shots, **Semi and Full-Auto** (born in Full-Auto, **T** switches), move speed 245, tracer and muzzle flash. The armoury display **item 2** (the CS P90) gives it.
+`weapon_p90` (code `p-90`, `give p-90`) is a submachine gun in the Primary slot (key 1, after the MP7). It handles like the CS 1.6 P90: 50 rounds and a chambered round (a reload with rounds left fills to 50 + 1, from empty to 50), 5.7x28mm ammo (a new P90 brings 50 loaded and 100 reserve, carry limit 100), damage 21 per bullet (range modifier 0.885), 0.066 s between shots, **Semi and Full-Auto** (born in Full-Auto, **T** switches), move speed 245, tracer and muzzle flash. The armoury display **item 2** (the CS P90) gives it.
 
-Its model and sounds come from the third-party "Short Fuse's P90" download (`TF_P90_ADDON_DIR`, plus the Counter-Strike install) through `scripts\import-dev-assets.bat` (all 14 P90 files or none) and are never committed. Details: `game\primext\TACTICAL_FORCE.md`.
+Its model and sounds come from the third-party "Short Fuse's P90" download (`TF_P90_ADDON_DIR`, plus the Counter-Strike install) through `scripts\import-dev-assets.bat` (all 14 P90 files or none; since P15aj the files are named `p-90`, the fire sound is `sound\weapons\p-90\p-90.wav`, and the v_ model is the human's `build_p90\v_p90.mdl` on the named 11-animation set, installed as `models\weapons\p-90\v_p-90.mdl`) and are never committed. Details: `game\primext\TACTICAL_FORCE.md`.
 
 ## Dragunov (P13d)
 
