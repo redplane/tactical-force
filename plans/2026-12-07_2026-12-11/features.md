@@ -30,3 +30,9 @@ rewrite existing entries.
 - **Goal:** the XM1014 uses the human's right-handed v_ model (`skins\build_xm-1014\v_xm-1014.mdl`) on the 14-animation
   shotgun set, with the asset code `xm-1014`; the class `weapon_xm1014`, its data file, ammo and gameplay numbers stay.
 - **Record:** `p15ak-xm1014-shotgun-named-anims/implementation-plan.md`.
+
+## P15al: flashbang effective range 15 m
+
+- **Priority:** Must. Asked by the human 2026-12-08 ("raise the flashbang's effective range to 15 meters"); description.txt waived by the human's choice (only the final result matters). The M61 keeps 8 m.
+- **Goal:** `FLASHBANG_BLAST_RADIUS_M` is its own 15 m (flash, ears and damage fall linearly to 0 at 15 m), the same in single-player and multiplayer.
+- **Record:** `p15al-flashbang-range-15m/architecture-design.md`, `p15al-flashbang-range-15m/implementation-plan.md`.
