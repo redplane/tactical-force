@@ -22,3 +22,11 @@ rewrite existing entries.
   - The same in single-player and multiplayer: reload from empty, top-up, interrupted, and with another weapon carried.
 - **Out of scope:** renaming the class, data file, ammo or level-editor labels; new sounds, sprites or p_ model; the
   XM1014.
+
+## P15ak: XM1014 shotgun, new model, named 14-animation shotgun set, xm-1014 asset names
+
+- **Priority:** Must. Asked by the human 2026-12-08 ("bring the new xm1014 to xm-1014 in this game"), done directly (no
+  product-owner / architect gate, by the human's choice), on the P15ai M3 template.
+- **Goal:** the XM1014 uses the human's right-handed v_ model (`skins\build_xm-1014\v_xm-1014.mdl`) on the 14-animation
+  shotgun set, with the asset code `xm-1014`; the class `weapon_xm1014`, its data file, ammo and gameplay numbers stay.
+- **Record:** `p15ak-xm1014-shotgun-named-anims/implementation-plan.md`.
