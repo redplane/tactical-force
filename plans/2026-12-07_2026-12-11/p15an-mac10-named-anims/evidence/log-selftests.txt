@@ -1,0 +1,50 @@
+Test build (TF_EXPECT_KIND=test), SP de_dust2_cz, separate install D:\big-projects\hl-p15an, p15an_selftests.cfg (every *_selftest):
+tf_accuracy_selftest: 339 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_bot_selftest: 391 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_hud_selftest: 192 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 180 passed, 0 failed, 0 skipped
+tf_scope_selftest: 139 passed, 0 failed
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 678 passed, 0 failed
+tf_view_tilt_selftest: 23 passed, 0 failed
+tf_weapon_anim_selftest: 142 passed, 0 failed
+tf_weapons_selftest: 965 passed, 0 failed
+
+MAC-10 lines:
+TFBACK pen player mac-10 idle: torso 0.93 head 8.86 rightArm 14.24 ok
+TFBACK idle player mac-10: nearest gap 0.93, mean gap over 128 overlapping cells 2.10 (info), flat side 7.7 degrees off the back
+PASS P13j2 player mac-10: standing idle, the nearest gap to the torso is 0 to 1.0 u
+PASS P13j2 player mac-10: standing idle, the gun's flat side is within 10 degrees of the back
+TFBACK pen player mac-10 run: torso 1.05 head 13.27 rightArm 13.52 ok
+TFBACK pen player mac-10 crouch: torso -0.47 head 4.92 rightArm 21.98 ok
+TFBACK pen player mac-10 crouch-walk: torso -0.56 head 7.32 rightArm 22.03 ok
+TFBACK pen player mac-10 jump: torso 1.10 head 8.54 rightArm 26.72 ok
+PASS P13j player mac-10: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+TFBACK pen sas mac-10 idle: torso 1.80 head 18.02 rightArm 21.29 ok
+TFBACK idle sas mac-10: nearest gap 1.80, mean gap over 136 overlapping cells 4.86 (info), flat side 5.7 degrees off the back
+TFBACK pen sas mac-10 run: torso 1.51 head 17.28 rightArm 20.63 ok
+TFBACK pen sas mac-10 crouch: torso 0.65 head 10.88 rightArm 24.10 ok
+TFBACK pen sas mac-10 crouch-walk: torso 0.44 head 10.57 rightArm 27.48 ok
+TFBACK pen sas mac-10 jump: torso 1.91 head 17.00 rightArm 24.40 ok
+PASS P15an MAC-10: named set; FallbackAnimLength shoot / shoot_empty 0.815 s, draw 0.75 s, reload 3.15 s, idle and holster 0 (used only when the model cannot be read)
+PASS installed model: MAC-10 shoot 0.8148 s and shoot_empty 0.8148 s are within 1 ms of the fallback constants 0.8148 / 0.8148
+PASS P15p migrated model: mac-10 v_ model has all 11 animations (missing: none)
+PASS P15p / P15q / P15u / P15w / P15aa / P15ab / P15ah / P15aj / P15am / P15an registry: the HK USP, the Glock 17, the SG 552, the AK-47, the AUG A1, the AWP, the AR-10, the MP7, the P90, the FAMAS G2 and the MAC-10 run on the named set; the other weapons keep their index lists
+PASS P15an: the MAC-10 context runs on the named set
+PASS P15an: the MAC-10 runs on the named 11-animation set (animations found by name, the registry names no last-shot index)
+PASS MAC-10 asset names follow the CLAUDE.md convention under the code mac-10 (P15an; v_ and p_ only, no w_)
+PASS registry: mac-10 -> weapon_mac10 (P15an: the named set), id 29, MAC-10, Semi and Full-Auto (P15j), SubmachineGun, p_ model, 3.5 kg, no last-shot sequence, holdExt onehanded
+PASS registry: Resolve mac-10, weapon_mac10 and a case change -> the row (P15an: the old code mac10 is no row); FindById 29 -> the MAC-10
+TFGROUND placed mac-10: centre (-0.1 -0.0) low 0.0 high 1.8
+PASS P13p mac-10: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
