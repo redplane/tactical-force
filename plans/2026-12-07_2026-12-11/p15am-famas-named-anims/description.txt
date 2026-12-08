@@ -1,0 +1,13 @@
+P15am: FAMAS G2 on the named 11-animation set
+
+Human (2026-12-08): "Famas g-2 model has been updated in D:\big-projects\tactical-force\skins\build_famas-g2. Copy the v_ model into the game, I want to verify" -> the model was copied; it holds the named 11-animation set, but the FAMAS code still picked sequences by the old index enum (idle, reload, draw, shoot1-3), so reload and fire played the wrong sequences. Human: "Fix it".
+
+Done:
+- game/primext -> tf-base-169 (redplane/PrimeXT#170): the FAMAS G2 finds idle .. holster_empty by name (kFromSet deploy and reload, SendNamedShootAnim on every round incl. burst rounds, NamedWeaponIdle, FallbackAnimLength, FAMASG2_NAMED_ANIMS). Code famas-g2, class weapon_famasg2, sounds, modes, burst and accuracy unchanged.
+- scripts/import-dev-assets.bat: "call :skin famas-g2" installs the human's v_ model (no p_ model in the skins folder: the download's p_ stays).
+- README: the FAMAS entry mentions the named set.
+
+Acceptance:
+- Every self-test suite passes in the test build; TestMigratedModelsComplete passes on the installed v_famas-g2.mdl.
+- SP and MP: draw_initial on the first draw, shoot on a round, shoot_empty on the last round then idle_empty, reload with rounds left, reload_empty from empty (evidence/log-play-*.txt: seq indices 3 draw_initial, 5 shoot, 6 shoot_empty, 1 idle_empty, 7 reload, 8 reload_empty, 0 idle).
+- Real build smoke run: fire and reload work, no Host_Error.
