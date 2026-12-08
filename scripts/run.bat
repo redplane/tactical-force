@@ -34,6 +34,7 @@ if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\m-3\v_m-3.mdl" ec
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\xm-1014\v_xm-1014.mdl" echo WARNING: XM1014 dev assets not imported (see scripts\import-dev-assets.bat). The XM1014 will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\mac-10\v_mac-10.mdl" echo WARNING: MAC-10 dev assets not imported (see scripts\import-dev-assets.bat). The MAC-10 will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\m4a1\v_m4a1.mdl" echo WARNING: M4A1 dev assets not imported (see scripts\import-dev-assets.bat). The M4A1 will be invisible and silent.
+if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\scout\v_scout.mdl" echo WARNING: Scout dev assets not imported (see scripts\import-dev-assets.bat). The Scout will be invisible and silent.
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\fy_dust_c11.bsp" echo NOTE: fy_dust_c11 not imported (see scripts\import-dev-assets.bat)
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\de_dust2_cz.bsp" echo NOTE: de_dust2_cz not imported (see scripts\import-dev-assets.bat)
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\npc\blackops\blackops.mdl" echo NOTE: the Black Ops NPC model is not imported, NPCs will not spawn (see scripts\import-dev-assets.bat)
