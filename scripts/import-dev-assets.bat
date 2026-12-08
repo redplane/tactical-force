@@ -35,8 +35,9 @@ rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
 rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha256 2e4a5bca...; converted to 16-bit PCM mono by scripts\convert-wav-pcm16.ps1). Default: %USERPROFILE%\Downloads\m-61_explosion.wav
+rem   TF_M4A1_SOUND_DIR the M4A1 sound pack's sound\weapons folder (holds m4a1_unsil-1.wav and m4a1\m4a1_*.wav; P15ao, the pack the human's v_ model came from; read as data only). Default: %USERPROFILE%\Downloads\_3895-\sound\weapons
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 260 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 270 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -65,6 +66,7 @@ if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_f
 if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 if "%TF_GLOCK17_ADDON_DIR%"=="" set "TF_GLOCK17_ADDON_DIR=%USERPROFILE%\Downloads\115_glock17\Glock 17"
 if "%TF_AK47_ADDON_DIR%"=="" set "TF_AK47_ADDON_DIR=%USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47"
+if "%TF_M4A1_SOUND_DIR%"=="" set "TF_M4A1_SOUND_DIR=%USERPROFILE%\Downloads\_3895-\sound\weapons"
 if "%TF_MAC10_ADDON_DIR%"=="" set "TF_MAC10_ADDON_DIR=%USERPROFILE%\Downloads\m10new2\normal-sling\V_models"
 if "%TF_C4_ADDON_DIR%"=="" set "TF_C4_ADDON_DIR=%USERPROFILE%\Downloads\this_cannot_be_god_until_you_relea"
 if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
@@ -488,6 +490,38 @@ goto sg552_done
 echo SG 552 skipped: a source is missing or differs; no SG 552 sound or icon installed
 :sg552_done
 
+rem ---- M4A1 (P15ao). The models are the human's own right-handed v_ and p_ models (no silencer), copied ONLY by the "call :skin m4a1" line at the end.
+rem The sounds come from the human's sound pack (TF_M4A1_SOUND_DIR, the pack the v_ model came from; read as data, nothing in it is run): the unsilenced shot m4a1_unsil-1.wav, and the six sounds the v_ model plays
+rem from baked paths (weapons/m4a1/m4a1_Deploy, _Boltpull, _Clipout, _Magtap, _Clipin, _Boltforward .wav, kept under the model's names). The pack has no Magtap and no Boltforward file: m4a1_magin.wav plays as
+rem Magtap and m4a1_boltrelease.wav as Boltforward (the human's choice, 2026-12-08). The dry-fire click and the select icons are from the Counter-Strike install. The 5.56 NATO shell, HUD icon and pick-up pair come from the FAMAS block.
+rem ALL-OR-NOTHING like the other weapon blocks: all 10 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied.
+set M3OK=1
+call :check "%TF_M4A1_SOUND_DIR%\m4a1_unsil-1.wav" 4572a6c631f3ce0308c9ad8e21fbe48ba5b75f2a3fbb42c2d10209cf246f3a4b
+call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_deploy.wav" 675f0d511733196c8571a58f2a9f940d6a64b0af5d24ab7297c80f5ccbddb707
+call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_boltpull.wav" 1af502f80faca31013453627db642ae12276f6a00bfceba05780e46ccc1d6b30
+call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_clipout.wav" 663cb048007a888e448e9c5bd21fbce231030517b3957686cd60ea9b78f1a3fe
+call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_clipin.wav" 070856d4260075f97b210087f5dc194031242a15e8f45c5c5530590f52bcee7f
+call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_magin.wav" 36ed160819b3c98c6387f240ed9b2cb24e480a9b7905c8173d9a79965920301c
+call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_boltrelease.wav" 32032f7b96eb35e3a4e202f7a8b592915f55d48faec8d0e4d4e01750bbc5f986
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud2.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :check "%CS%\sprites\640hud5.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+if not "!M3OK!"=="1" goto m4a1_skipped
+call :row "%TF_M4A1_SOUND_DIR%\m4a1_unsil-1.wav" "sound\weapons\m4a1\m4a1.wav" 4572a6c631f3ce0308c9ad8e21fbe48ba5b75f2a3fbb42c2d10209cf246f3a4b
+call :row "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_deploy.wav" "sound\weapons\m4a1\m4a1_Deploy.wav" 675f0d511733196c8571a58f2a9f940d6a64b0af5d24ab7297c80f5ccbddb707
+call :row "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_boltpull.wav" "sound\weapons\m4a1\m4a1_Boltpull.wav" 1af502f80faca31013453627db642ae12276f6a00bfceba05780e46ccc1d6b30
+call :row "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_clipout.wav" "sound\weapons\m4a1\m4a1_Clipout.wav" 663cb048007a888e448e9c5bd21fbce231030517b3957686cd60ea9b78f1a3fe
+call :row "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_clipin.wav" "sound\weapons\m4a1\m4a1_Clipin.wav" 070856d4260075f97b210087f5dc194031242a15e8f45c5c5530590f52bcee7f
+call :row "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_magin.wav" "sound\weapons\m4a1\m4a1_Magtap.wav" 36ed160819b3c98c6387f240ed9b2cb24e480a9b7905c8173d9a79965920301c
+call :row "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_boltrelease.wav" "sound\weapons\m4a1\m4a1_Boltforward.wav" 32032f7b96eb35e3a4e202f7a8b592915f55d48faec8d0e4d4e01750bbc5f986
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\m4a1\dryfire_m4a1.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud2.spr" "sprites\weapons\m4a1\select_m4a1.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :row "%CS%\sprites\640hud5.spr" "sprites\weapons\m4a1\select-active_m4a1.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+goto m4a1_done
+:m4a1_skipped
+echo M4A1 skipped: a source is missing or differs; no M4A1 sound or icon installed
+:m4a1_done
+
 rem ---- AK-47 (P14v). The download is the third-party "avto_kalash_47" pack, its "Avto_Kalash_47" folder (readme.txt: Avtomat Kalashnikova 1947, skin: wannabe, redistributed by: Zhadow!;
 rem no licence: personal use, dev install only, never committed or copied). Only models\v_ak47.mdl and p_ak47.mdl are used (a reskin of the CS v_ak47: same skeleton, attachments and sequences; the w_ak47.mdl is not used, no w_ models).
 rem The pack has NO sounds: the fire sound ak47-1.wav, the three sounds the v_ model plays from baked paths (weapons\ak47_clipout, ak47_clipin, ak47_boltpull .wav, kept under their names), the dry-fire click, the select icons,
@@ -772,6 +806,8 @@ call :skin hk-usp
 rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
 call :skin glock-17 glock17
 call :skin sg-552 sg552
+rem P15ao: the M4A1; the skins folder uses the code itself (build_m4a1\v_m4a1.mdl)
+call :skin m4a1
 rem P15u: the AK-47; the skins folder uses the code itself (build_ak-47\v_ak-47.mdl)
 call :skin ak-47
 call :skin aug-a1 aug
@@ -805,7 +841,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 260 files copied to %DST%
+echo import-dev-assets: %COPIED% of 270 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

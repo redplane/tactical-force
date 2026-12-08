@@ -1,0 +1,373 @@
+Test build (TF_EXPECT_KIND=test), SP fy_dust_c11, separate install D:\big-projects\hl-p15ao, p15ao_play.cfg (TFViewTilt lines removed)
+1068:TF armoury: kept 60 of 65 armoury_entity; removed 5: item 1 x2, 13 x3
+item-6 armouries spawned at map load: 12
+===PLAY give-and-draw-initial 
+ucmd->god()
+ucmd->notarget()
+TFGIVE player=1 code=m4a1 slot=0 action=DropThenGive
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFDROP weapon_mp7 dropped, now holding weapon_hkusp
+TFTRIGGER drop w=mp7 mode=full-auto player=1
+TFWPOSE box=98 weapon=22 empty=0 seq=0
+TFGROUND box=98 weapon=22 model=34 models/weapons/mp7/p_mp7.mdl tag=0x2016
+TFDROP weapon_mp7 clip=30 reserve-packed=0 reserve-left=90 (single-player: stays)
+TFWPOSE ground item=103 weapon=36 empty=0 seq=0
+TFCARRY new weapon_m4a1 clip=30 reserve=0->90 carry=90 cap=180
+TFPICKUP weapon_m4a1 added, still holding weapon_hkusp (no auto-switch)
+TFSWITCH instant from=hk-usp to=m4a1 side=server p=1
+TFWANIM set w=m4a1 model=read missing=none side=server p=1
+TFWANIM draw w=m4a1 role=draw_initial seq=3 len=1.3000 src=model side=server p=1
+TFSPEED max=134.763 penalty=12.7365 weapon=36
+TFPANIM ext=onehanded->ak47 zoomed=0
+TFNET server player=1 weaponmodel=61 models/weapons/m4a1/p_m4a1.mdl viewmodel=60 models/weapons/m4a1/v_m4a1.mdl
+TFBACK player=1 id=22->0 model=0 -
+godmode ON
+notarget ON
+give: dropped mp7, gave m4a1
+TFANIMSYNC from=0 to=3 side=client
+TFMODELSOUND weapons/m4a1/m4a1_Deploy.wav
+TFMODELSOUND weapons/m4a1/m4a1_Boltpull.wav
+TFWANIM set w=m4a1 model=read missing=none side=client t=7.104
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=client t=7.104
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY shoot-auto 
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.139 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=9.139
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.155 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.238 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=9.238
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.255 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.322 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=9.322
+TFSHOT fire clip=27 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.340 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.406 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=9.406
+TFSHOT fire clip=26 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=9.423 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=client t=10.023
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY reload-with-rounds 
+TFWANIM reload w=m4a1 role=reload seq=7 len=2.5000 src=model side=client t=12.807
+TFRELOAD start clip=26 reserve=90 target=31 load=5
+TFWANIM reload w=m4a1 role=reload seq=7 len=2.5000 src=model side=server p=1
+TFPANIM reload start seq=82 seconds=3.000 rate=1.2000 duration=2.500 weapon=36 p=1
+TFMODELSOUND weapons/m4a1/m4a1_Clipout.wav
+TFMODELSOUND weapons/m4a1/m4a1_Magtap.wav
+TFMODELSOUND weapons/m4a1/m4a1_Clipin.wav
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=client t=15.310
+TFRELOAD done clip=31 reserve=85
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=server p=1
+TFPANIM reload end why=done t=2.502 weapon=36 p=1
+===PLAY semi 
+TFTRIGGER switch w=m4a1 from=full-auto to=semi side=client
+TFTRIGGER switch w=m4a1 from=full-auto to=semi side=server
+TFSOUND firemode mode=semi ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=21.314 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=21.314
+TFSHOT fire clip=30 mode=semi
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=21.331 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=client t=21.915
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY mag-dump-empty-and-dry-click 
+TFTRIGGER switch w=m4a1 from=semi to=full-auto side=client
+TFTRIGGER switch w=m4a1 from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.485 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=26.485
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.501 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.584 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=26.584
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.601 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.668 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=26.668
+TFSHOT fire clip=27 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.685 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.751 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=26.751
+TFSHOT fire clip=26 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.768 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.835 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=26.835
+TFSHOT fire clip=25 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.851 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.935 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=26.935
+TFSHOT fire clip=24 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=26.951 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.019 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.019
+TFSHOT fire clip=23 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.036 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.102 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.102
+TFSHOT fire clip=22 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.118 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.185 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.185
+TFSHOT fire clip=21 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.203 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.285 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.285
+TFSHOT fire clip=20 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.302 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.369 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.369
+TFSHOT fire clip=19 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.385 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.452 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.452
+TFSHOT fire clip=18 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.469 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.535 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.535
+TFSHOT fire clip=17 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.552 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.635 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.635
+TFSHOT fire clip=16 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.653 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.719 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.719
+TFSHOT fire clip=15 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.735 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=81 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.802 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.802
+TFSHOT fire clip=14 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.819 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.885 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.885
+TFSHOT fire clip=13 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.903 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=27.986 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=27.986
+TFSHOT fire clip=12 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.003 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=81 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.069 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.069
+TFSHOT fire clip=11 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.086 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.153 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.153
+TFSHOT fire clip=10 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.169 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.236 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.236
+TFSHOT fire clip=9 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.253 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.337 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.337
+TFSHOT fire clip=8 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.353 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.420 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.420
+TFSHOT fire clip=7 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.437 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.503 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.503
+TFSHOT fire clip=6 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.520 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.587 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.587
+TFSHOT fire clip=5 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.603 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=81 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.686 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.686
+TFSHOT fire clip=4 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.703 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.770 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.770
+TFSHOT fire clip=3 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.788 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.853 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.853
+TFSHOT fire clip=2 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.870 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=81 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.936 side=client
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=client t=28.936
+TFSHOT fire clip=1 mode=full-auto
+TFANIM shoot w=m4a1 seq=5 len=0.6000 src=model t=28.953 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFANIM shoot w=m4a1 seq=6 len=0.6000 src=model t=29.037 side=client
+TFWANIM shoot w=m4a1 role=shoot_empty seq=6 len=0.6000 src=model side=client t=29.037
+TFSHOT fire clip=0 mode=full-auto
+TFANIM shoot w=m4a1 seq=6 len=0.6000 src=model t=29.053 side=server p=1
+TFWANIM shoot w=m4a1 role=shoot_empty seq=6 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=1
+TFSHOT dry click (clip 0) latch=1
+TFWANIM idle w=m4a1 role=idle_empty seq=1 len=0.0000 src=model side=client t=34.824
+TFEMPTY hold w=m4a1 clip=0 reserve=85 owner=player reason=no-auto-reload
+TFWANIM idle w=m4a1 role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+===PLAY reload-empty 
+TFWANIM reload w=m4a1 role=reload_empty seq=8 len=3.0333 src=model side=client t=38.160
+TFRELOAD start clip=0 reserve=85 target=30 load=30
+TFWANIM reload w=m4a1 role=reload_empty seq=8 len=3.0333 src=model side=server p=1
+TFPANIM reload start seq=82 seconds=3.000 rate=0.9890 duration=3.033 weapon=36 p=1
+TFMODELSOUND weapons/m4a1/m4a1_Clipout.wav
+TFMODELSOUND weapons/m4a1/m4a1_Magtap.wav
+TFMODELSOUND weapons/m4a1/m4a1_Clipin.wav
+TFMODELSOUND weapons/m4a1/m4a1_Boltpull.wav
+TFMODELSOUND weapons/m4a1/m4a1_Boltforward.wav
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=client t=41.195
+TFRELOAD done clip=30 reserve=55
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=server p=1
+TFPANIM reload end why=done t=3.035 weapon=36 p=1
+===PLAY holster-to-pistol 
+TFWANIM holster w=m4a1 role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=m4a1 to=hk-usp len=0.4333 side=server p=1
+TFANIMSYNC from=0 to=9 side=client
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=client t=45.431
+TFMODELSOUND weapons/m4a1/m4a1_Deploy.wav
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=client t=45.448
+TFSWITCH complete from=m4a1 to=hk-usp side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFSPEED max=144.129 penalty=3.37143 weapon=16
+TFPANIM ext=ak47->onehanded zoomed=0
+TFNET server player=1 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFBACK player=1 id=0->36 model=61 models/weapons/m4a1/p_m4a1.mdl
+TFMODELSOUND weapons/usp_cloth.wav
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=46.516
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY draw-back 
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=m4a1 len=0.4333 side=server p=1
+TFANIMSYNC from=0 to=9 side=client
+TFWANIM draw w=m4a1 role=draw seq=2 len=0.5667 src=model side=client t=48.767
+TFSWITCH complete from=hk-usp to=m4a1 side=server p=1
+TFWANIM draw w=m4a1 role=draw seq=2 len=0.5667 src=model side=server p=1
+TFSPEED max=134.763 penalty=12.7365 weapon=36
+TFPANIM ext=onehanded->ak47 zoomed=0
+TFNET server player=1 weaponmodel=61 models/weapons/m4a1/p_m4a1.mdl viewmodel=60 models/weapons/m4a1/v_m4a1.mdl
+TFBACK player=1 id=36->0 model=0 -
+TFMODELSOUND weapons/m4a1/m4a1_Deploy.wav
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=client t=49.334
+TFWANIM idle w=m4a1 role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY drop-with-pistol-carried 
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFDROP weapon_m4a1 dropped, now holding weapon_hkusp
+TFTRIGGER drop w=m4a1 mode=full-auto player=1
+TFWPOSE box=106 weapon=36 empty=0 seq=0
+TFGROUND box=106 weapon=36 model=61 models/weapons/m4a1/p_m4a1.mdl tag=0x2024
+TFDROP weapon_m4a1 clip=30 reserve-packed=0 reserve-left=55 (single-player: stays)
+TFSPEED max=144.129 penalty=3.37143 weapon=16
+TFPANIM ext=ak47->onehanded zoomed=0
+TFNET server player=1 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFANIMSYNC from=0 to=2 side=client
+TFMODELSOUND weapons/usp_cloth.wav
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=52.739
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY after-drop-active-weapon 
+===PLAY armoury-item-6 
+tf_dev_armoury: player at (-976 144 -43.9688) angles (0 0) ground=1
+TFARMOURY kept item=6 (M4A1) count=1 (ignored, quantity 1) at (-912 144 -79.9688)
+TFGROUND armoury=117 item=6 weapon=36 model=61 models/weapons/m4a1/p_m4a1.mdl
+tf_dev_armoury: item 6 count 1 -> kept
+===PLAY ammo-box 
+TF ammo pickup: 5.56 NATO 55 -> 85
+===DONE 
