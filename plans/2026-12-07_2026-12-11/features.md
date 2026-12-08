@@ -36,3 +36,9 @@ rewrite existing entries.
 - **Priority:** Must. Asked by the human 2026-12-08 ("raise the flashbang's effective range to 15 meters"); description.txt waived by the human's choice (only the final result matters). The M61 keeps 8 m.
 - **Goal:** `FLASHBANG_BLAST_RADIUS_M` is its own 15 m (flash, ears and damage fall linearly to 0 at 15 m), the same in single-player and multiplayer.
 - **Record:** `p15al-flashbang-range-15m/architecture-design.md`, `p15al-flashbang-range-15m/implementation-plan.md`.
+
+## P15an: MAC-10, new models, named 11-animation set, mac-10 asset names
+
+- **Priority:** Must. Asked by the human 2026-12-08 ("Mac-10 model has been updated ... update the game", then "rename mac10 (folder & file name) to mac-10"), done directly (no product-owner / architect gate), on the P15ak / P15am template.
+- **Goal:** the MAC-10 uses the human's right-handed v_ and p_ models (`skinsuild_mac10`) on the named 11-animation set, with the asset code `mac-10`; the class `weapon_mac10`, its data file, ammo and gameplay numbers stay; the back and ground rows are redone for the new p_ model.
+- **Record:** `p15an-mac10-named-anims/description.txt`.

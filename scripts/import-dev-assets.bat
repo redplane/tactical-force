@@ -529,7 +529,7 @@ goto ak47_done
 echo AK-47 skipped: a source is missing or differs; no AK-47 file installed
 :ak47_done
 
-rem ---- MAC-10 (P14w). The download is the third-party "m10new2" pack, its normal-sling\V_models folder (INFO.txt: Ritual Ent., Valve Soft., Ja_To_On_098 / Ja_Exe / Gaben_WT; no licence: personal use, dev install only,
+rem ---- MAC-10 (P14w; P15an: the code is mac-10, and the v_ and p_ models are replaced by the human's, the "call :skin mac-10 mac10" line at the end). The download is the third-party "m10new2" pack, its normal-sling\V_models folder (INFO.txt: Ritual Ent., Valve Soft., Ja_To_On_098 / Ja_Exe / Gaben_WT; no licence: personal use, dev install only,
 rem never committed or copied). Only the 1_CSCZ (Condition Zero) textures are used, the human's choice; the other texture folders, addon_P_and_W_models, w_mac10.mdl and the whole suppresor-stock tree are not (the v_ model also holds the
 rem suppressor-stock sequences 6-11, never played). The v_ model plays four sounds from baked paths (weapons\mac10_clipout, mac10_clipin, holster-1 and dryfire_pistol .wav, kept under their names). It also plays weapons\mac10_boltpull.wav,
 rem the Counter Strike RED file (TF_FIREMODE_SOUND_DIR\weapons; installed by the AUG A2 block until P15w removed that block, now a row here).
@@ -551,16 +551,16 @@ call :check "%CS%\models\pshell.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796
 call :check "%TF_FIREMODE_SOUND_DIR%\weapons\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
 if not "!M3OK!"=="1" goto mac10_skipped
 call :row "%TF_FIREMODE_SOUND_DIR%\weapons\mac10_boltpull.wav" "sound\weapons\mac10_boltpull.wav" 0494e2a44787f7127c29e0010fba3e2fcc3bcbdbf599887e6d95f058d8bd4d5f
-call :row "%G%\1_CSCZ\czero_addon\models\v_mac10.mdl" "models\weapons\mac10\v_mac10.mdl" a17e2b75de9be121b9b4ae72a5cb0d5a797bc2dc9f274adc5274e01c79b9537b
-call :row "%G%\1_CSCZ\czero_addon\models\p_mac10.mdl" "models\weapons\mac10\p_mac10.mdl" f75b49c43fa93d9d5f688ee709882fbb06c57bf35b211f712948728b4bd580c0
-call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10-1.wav" "sound\weapons\mac10\mac10.wav" d88d12d396385668937544afed913c55a80596753613e3b18f0b1dd193a10781
+call :row "%G%\1_CSCZ\czero_addon\models\v_mac10.mdl" "models\weapons\mac-10\v_mac-10.mdl" a17e2b75de9be121b9b4ae72a5cb0d5a797bc2dc9f274adc5274e01c79b9537b
+call :row "%G%\1_CSCZ\czero_addon\models\p_mac10.mdl" "models\weapons\mac-10\p_mac-10.mdl" f75b49c43fa93d9d5f688ee709882fbb06c57bf35b211f712948728b4bd580c0
+call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10-1.wav" "sound\weapons\mac-10\mac-10.wav" d88d12d396385668937544afed913c55a80596753613e3b18f0b1dd193a10781
 call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10_clipout.wav" "sound\weapons\mac10_clipout.wav" b9610f261cc26c9d68c26d62c153e28a5ae24dbcade42639287678b70135ddcc
 call :row "%G%\SOUNDS\czero_addon\sound\weapons\mac10_clipin.wav" "sound\weapons\mac10_clipin.wav" c9b471955b103458f7b49c05fd922edcf6378c34dcf53a2d75b34f3c3b8b9cdf
 call :row "%G%\SOUNDS\czero_addon\sound\weapons\holster-1.wav" "sound\weapons\holster-1.wav" 87cdde62dc5222308bde6a653f72ce6c2755be15baeb334c9276ee759a86e98e
 call :row "%G%\SOUNDS\czero_addon\sound\weapons\dryfire_pistol.wav" "sound\weapons\dryfire_pistol.wav" 4654d350ab73509d5cb61c0065cdab18aa6095aba9a6369fe88c6f51e342d827
-call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mac10\dryfire_mac10.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\mac10\select_mac10.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
-call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\mac10\select-active_mac10.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mac-10\dryfire_mac-10.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\mac-10\select_mac-10.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\mac-10\select-active_mac-10.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
 call :row "%CS%\models\pshell.mdl" "models\ammo\45acp\shell_45acp.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
 goto mac10_done
 :mac10_skipped
@@ -793,6 +793,9 @@ rem 2026-12-08 (P15ak): the XM1014 v_ model on the 14-animation shotgun set (bui
 call :skin xm-1014
 rem 2026-12-08 (P15am): the FAMAS G2 v_ model on the named 11-animation set (build_famas-g2_famas-g2.mdl), over the download's model above; the skins folder has no p_famas-g2.mdl, so that line prints SKIP and the download's p_ stays
 call :skin famas-g2
+rem 2026-12-08 (P15an): the MAC-10 v_ and p_ models on the named 11-animation set (build_mac10\{v,p}_mac10.mdl installed as {v,p}_mac-10.mdl, right-handed, no suppressor), over the download's models above.
+rem An install of an older build keeps its mac10\ folders, unused. The model plays weapons\mac10_clipout, mac10_clipin, mac10_boltpull, holster-1 and dryfire_pistol from baked paths (installed above).
+call :skin mac-10 mac10
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"

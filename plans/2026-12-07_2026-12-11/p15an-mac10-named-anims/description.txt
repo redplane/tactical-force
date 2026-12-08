@@ -1,0 +1,19 @@
+P15an: MAC-10 on the named 11-animation set, asset code mac-10
+
+Human (2026-12-08): "Mac-10 model has been updated at D:\big-projects\tactical-force\skins\build_mac10. It has enough animations, so update the game. Report to me once done", then "tell developer that I want to rename mac10 (folder & file name) to mac-10". Done directly (the P15ak / P15am path, no product-owner / architect gate).
+
+Done:
+- game/primext -> tf-base-170 (redplane/PrimeXT#171): MAC10_CODE "mac-10"; idle .. holster_empty found by name (kFromSet deploy and reload, SendNamedShootAnim, NamedWeaponIdle, FallbackAnimLength, MAC10_NAMED_ANIMS). The index enum and the CS idle timers are gone. Class weapon_mac10, id 29, event, mode, chamber (30 + 1), damage, accuracy unchanged.
+- scripts/import-dev-assets.bat: the MAC-10 destinations under mac-10; "call :skin mac-10 mac10" installs the human's v_ and p_ models (build_mac10\{v,p}_mac10.mdl as {v,p}_mac-10.mdl).
+- content/tactical-force/sprites/weapon_mac10.txt: mac-10 HUD sprite paths.
+- content/tactical-force/data/weapons/weapon_mac10.json: back and ground rows redone for the human's p_ model (the old rows were tuned on the download's p_ model).
+- scripts/run.bat: a warning when the MAC-10 assets are missing.
+- README: the MAC-10 entry (code mac-10, named set; also corrects "Full-Auto only, no chambered round", stale since P15j).
+
+Back row: tf_dev_backweapon_fit always turns the same face of the gun outward, which put the magazine against the spine with the muzzle up. The row was fitted (0.85 u), then turned 180 degrees about the barrel axis through the gun centre (magazine out to the right, like the screenshot-approved P14w placement) and tilted -12 degrees about the barrel: standing gap 0.93 u, flat side 7.7 degrees, crouch -0.47 u, crouch-walk -0.56 u. Judged side by side against the P14w row on the old model (evidence/back-*-old-vs-new.jpg: left old, right new). Ground row from tf_dev_groundweapon_start mac-10 save (centred, 1.8 u high; evidence/ground-standing-zoom.jpg).
+
+Acceptance:
+- Every self-test suite passes in the test build (evidence/log-selftests.txt); TestMigratedModelsComplete passes on the installed v_mac-10.mdl; TestBackPenetration, P13j2 and P13p pass for the new p_ model.
+- SP and MP (evidence/log-play-sp.txt, log-play-mp.txt), the same in both: draw_initial on the first draw, shoot, reload (30 + 1, 2.13 s, the model's length), shoot_empty on the last round then idle_empty, reload_empty (30, 2.19 s), holster before the switch to the USP, draw back.
+- Real build smoke run, SP and MP: 36 rounds, both reloads, no Host_Error (evidence/real-build-*-smoke.txt).
+- Runs used a separate install (D:\big-projects\hl-p15an); the human's dist\x64 was not touched. A dev install gets the new files with scripts\import-dev-assets.bat (or scripts\build-game.bat).
