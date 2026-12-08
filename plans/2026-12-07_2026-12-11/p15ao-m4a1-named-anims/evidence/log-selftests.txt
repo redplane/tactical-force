@@ -1,0 +1,105 @@
+Test build (TF_EXPECT_KIND=test), SP de_dust2_cz, separate install D:\big-projects\hl-p15ao, p15ao_selftests.cfg (every *_selftest):
+tf_accuracy_selftest: 349 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_bot_selftest: 391 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_hud_selftest: 196 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 184 passed, 0 failed, 0 skipped
+tf_scope_selftest: 139 passed, 0 failed
+tf_studio_blend_selftest: 19 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 699 passed, 0 failed
+tf_view_tilt_selftest: 25 passed, 0 failed
+tf_weapon_anim_selftest: 145 passed, 0 failed
+tf_weapons_selftest: 983 passed, 0 failed
+
+FAIL lines: 0
+
+M4A1 lines:
+1442:PASS P15ao GetProfile 36 -> the M4A1, Rifle archetype with the CS numbers (rest 0.2, 0.3 + k / 220, max 1.0, decay 0.4 s / 0.0225 s, cap 15)
+1443:PASS P15ao M4A1 standing and ducking spread by shot 0..7: 0.004 at rest, 0.0061, 0.0067, 0.0085, 0.0118, 0.0174, then 0.02 (acc capped at 1.0)
+1444:PASS P15ao M4A1 maximum: air 0.435, moving 0.105, standing 0.02
+1445:PASS P15ao M4A1 rested: air 0.115, moving 0.049 (acc 0.2)
+1446:PASS P15ao M4A1: Full-Auto (Secondary) equals Primary in every tier and at every shot count
+1447:PASS P15ao SustainedFor( M4A1 ) = the defaults { 70, 1, 1.5 }
+2140:PASS loadout: Rifleman = AK-47, FAMAS G2, AUG A1, M4A1
+2886:PASS weapon table P15ao: room for position 14 (the M4A1)
+2887:PASS weapon table: pistol + M4A1 (slot 0, position 14): the primary slot finds the M4A1
+2888:PASS weapon table: the METER (13) and the M4A1 (14) are different cells, the next weapon after the METER is the M4A1
+2889:PASS weapon table: the M4A1's ItemInfo ( when the client knows it ) is slot 0, position 14 and fits the table
+4106:TFBACK pen player m4a1 idle: torso 0.84 head 6.80 rightArm 21.08 ok
+4107:TFBACK idle player m4a1: nearest gap 0.84, mean gap over 294 overlapping cells 3.19 (info), flat side 0.7 degrees off the back
+4108:PASS P13j2 player m4a1: standing idle, the nearest gap to the torso is 0 to 1.0 u
+4109:PASS P13j2 player m4a1: standing idle, the gun's flat side is within 10 degrees of the back
+4110:TFBACK pen player m4a1 run: torso 0.83 head 6.78 rightArm 14.93 ok
+4111:TFBACK pen player m4a1 crouch: torso -0.74 head -0.73 rightArm 99.00 ok
+4112:TFBACK pen player m4a1 crouch-walk: torso -0.43 head -0.76 rightArm 99.00 ok
+4113:TFBACK pen player m4a1 jump: torso 0.94 head 6.54 rightArm 26.34 ok
+4114:PASS P13j player m4a1: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+4196:TFBACK pen sas m4a1 idle: torso 3.03 head 7.83 rightArm 22.90 ok
+4197:TFBACK idle sas m4a1: nearest gap 3.03, mean gap over 294 overlapping cells 6.29 (info), flat side 8.8 degrees off the back
+4198:TFBACK pen sas m4a1 run: torso 3.03 head 7.86 rightArm 21.82 ok
+4199:TFBACK pen sas m4a1 crouch: torso 0.97 head 0.49 rightArm 99.00 ok
+4200:TFBACK pen sas m4a1 crouch-walk: torso 1.00 head 0.62 rightArm 99.00 ok
+4201:TFBACK pen sas m4a1 jump: torso 3.12 head 7.81 rightArm 27.87 ok
+4202:PASS P13j sas m4a1: gapMin >= -1.0 against the torso, head and right arm in idle, run, crouch, crouch-walk and jump
+4379:PASS registry: every TF weapon row has a non-empty, known, valid mode mask that contains its default (17 rows; P15q: the SG 552 is the sixteenth, P15ao: the M4A1 the seventeenth)
+4380:PASS registry: HK USP, Colt Python, AWP, M3 and AR-10 support exactly Semi and default to Semi (the FAMAS, AUG, MP7, P90, AK-47, MAC-10, SG 552 and M4A1 rows are separate)
+4609:PASS ArmouryMode: USP, Colt, AWP, M3 and AR-10 give Semi, the FAMAS, the AUG A1, the MP7, the P90, the AK-47, the MAC-10, the SG 552 and the M4A1 give Full-Auto
+4912:NOTE installed model: m4a1 runs on the named set (P15p), its last shot is checked by TestMigratedModelsComplete
+4987:PASS M4A1: born in Full-Auto, modes Semi and Full-Auto, speed penalty 3.4 kg x kPenaltyPerKg (134.8 u/s in hand)
+4988:PASS M4A1 sustained fire: the HUD registry row is the default and agrees with the context (1 %, 70 %, 1.5 s)
+4989:PASS M4A1 KickFor: moving first (1.0, even in the air or ducking), then air (1.2), ducking (0.6), standing (0.65)
+4990:PASS M4A1: the kick direction round-trips through WriteNetExtra / ReadNetExtra (iuser3)
+4991:PASS M4A1: SetTriggerMode accepts Semi and Full-Auto only (no Burst)
+4992:PASS M4A1: the T cycle is Full-Auto -> Semi -> Full-Auto
+4993:PASS M4A1: named set; FallbackAnimLength shoot / shoot_empty 0.6 s, draw 0.75 s, reload 3.05 s, idle and holster 0
+4994:PASS M4A1 Full-Auto: Fire held 1 s -> 10 to 12 rounds, each at least 0.0875 s (+-1 frame) after the last
+4995:PASS M4A1 Full-Auto: sustained accuracy fell 1 per round and not below the 70 % floor
+4996:PASS M4A1 Full-Auto: Fire held to the end fires the 30 rounds and stops (the dry click does not fire)
+4997:PASS M4A1: 30 rounds held reach the 70 % floor and stay there
+4998:PASS M4A1 Semi: Fire held 1 s fires one round
+4999:PASS M4A1 Semi: a second press fires the second round
+5000:PASS M4A1 reload with rounds missing: the reload starts
+5001:PASS M4A1 tactical reload: clip 20 -> 31 (30 + the chambered round), reserve 90 -> 79
+5002:PASS M4A1 empty reload: clip 0 -> 30, reserve 90 -> 60
+5003:PASS M4A1: no reload at 31 (full with the chambered round)
+5004:PASS M4A1: no reload without a reserve
+5005:PASS M4A1: a standing first round kicks up 0.65 (CS up_base)
+5006:PASS M4A1: the 2nd round kicks up 2 x 0.25 + 0.65 more (CS up_mod, shots 2)
+5007:PASS M4A1 empty: no round fires, the dry click latches until the trigger is released
+5115:PASS P15r models: the M4A1 v_ model has the camera bone (target_view)
+5116:PASS P15r models: the M4A1 v_ model has its 7 draw, reload and holster sequences
+5184:PASS P15p migrated model: m4a1 v_ model has all 11 animations (missing: none)
+5186:PASS P15p / P15q / P15u / P15w / P15aa / P15ab / P15ah / P15aj / P15am / P15an / P15ao registry: the HK USP, the Glock 17, the SG 552, the AK-47, the AUG A1, the AWP, the AR-10, the MP7, the P90, the FAMAS G2, the MAC-10 and 
+5242:PASS P15ao M4A1: named set, the fallback lengths are the constants
+5243:PASS P15ao M4A1 installed model: draw 0.567, draw_initial 1.3, shoot 0.6, reload 2.5, reload_empty 3.033, holster 0.433 s (within 1 ms)
+5635:PASS armoury: item 4 links to the registry row; 8 stays unmapped (3 is the MAC-10 since P14w, 5 the SG 552 since P15q, 6 the M4A1 since P15ao)
+5662:PASS armoury: item 3 links to the registry row; 8 stays unmapped (5 is the SG 552 since P15q, 6 the M4A1 since P15ao)
+5680:PASS M4A1 constants: id 36, clip 30 (+1 chambered), give 30, carry 90, weight 25 / 3.4 kg, damage 32, range modifier 0.97, cycle 0.0875, reload 3.05, 5.56 NATO
+5681:PASS M4A1 asset names follow the convention with the code m4a1 (v_ and p_ only, no w_)
+5682:PASS registry: m4a1 -> weapon_m4a1, id 36, M4A1, Semi and Full-Auto (born Full-Auto), Rifle, named set, ak47 hold, p_ model, 3.4 kg
+5683:PASS M4A1: id 36 fits the back weapon id, the floor tag and the playerclass carrier
+5684:PASS M4A1: the existing 5.56 NATO row, DefaultCarry 90, no new ammo type
+5685:PASS M4A1 chamber: a reload with rounds left gives 31, from empty 30
+5686:PASS GetBulletDef 556_M4A1 -> 32 / 0.97 / 8192, appended after the SG 552 bullet
+5687:PASS M4A1 damage at 0 / 250 / 500 / 1000 / 2000 / 3000 / 4096 u: 32 / 31 / 31 / 30 / 28 / 26 / 24
+5688:PASS armoury: item 6 -> weapon_m4a1 (p_ model, M4A1), appended at index 17
+5689:PASS M4A1: accuracy profile, assault rifle muzzle flash
+5690:PASS M4A1: not an NPC weapon (no tf_npc_weapon row)
+5691:PASS M4A1: no rate-of-fire range
+5692:PASS M4A1 ItemInfo: Primary (slot 0), position 14, clip 30, id 36, 5.56 NATO, select-on-empty, weight 25
+5693:PASS M4A1 sustained-fire accuracy: the defaults (70 %, 1 %, 1.5 s)
+5694:PASS M4A1 context: named set, p_ model, dry-fire sound, a new weapon holds 30, born in Full-Auto, 3.4 kg
+5695:PASS M4A1 context: no rate-of-fire range (0 / 0)
+5696:PASS M4A1 speed: 3.4 kg times the per-kg penalty (134.8 u/s in hand)
+5835:PASS armoury: item 7 links to the registry row; 8 stays unmapped (6 is the M4A1 since P15ao)
+6154:PASS P13p m4a1: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
