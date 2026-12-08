@@ -1,0 +1,408 @@
+P15AL-MP-START 
+tf_grenade_selftest: 181 passed, 0 failed
+TFFLASHTEST multiplayer: ok   give flashbang: 1 grenade, selected
+TFFLASHTEST multiplayer: ok   give flashbang again: 2 grenades
+TFFLASHTEST multiplayer: ok   give flashbang at max carry (2): ignored, still 2
+TFFLASHTEST multiplayer: ok   multi-item: an M61 and 2 flashbangs are carried together (two grenade slots under key 4)
+TFFLASHTEST multiplayer: ok   multi-item: each type has its own grenade context
+TFFLASHTEST multiplayer: ok   multi-item: key 4 reaches the M61
+TFFLASHTEST multiplayer: ok   multi-item: ... and the flashbang
+TFFLASHTEST multiplayer: ok   multi-item: dropping the flashbang puts both in a box and the M61 stays carried
+TFFLASHTEST multiplayer: ok   multi-item: a flashbang given back, the M61 count is untouched
+TFFLASHTEST multiplayer: ok   armoury item 14 is the flashbang
+TFFLASHTEST multiplayer: ok   the flashbang row is a Flash blast with the effect-time property
+TFFLASHTEST multiplayer: ok   path: the open lane has no wall and does not block
+TFFLASHTEST multiplayer: ok   path: the 8 u wall counts as 8.0 u and blocks
+TFFLASHTEST multiplayer: ok   path: the 16 u wall counts as 16.0 u and blocks
+TFFLASHTEST multiplayer: ok   path: the 32 u wall counts as 32.1 u and blocks
+TFFLASHTEST multiplayer: ok   path: the 48 u wall is capped at 1 m (39.4 u) and blocks
+TFFLASHTEST multiplayer: ok   path: the func_breakable glass (render mode texture) is glass 4.0 u, no wall, not blocked
+TFFLASHTEST multiplayer: ok   path: the world brush with the tf_dev_glass texture (material glass) is glass 4.0 u, no wall, not blocked
+TFFLASHTEST multiplayer: ok   path: the solid func_wall counts as 8.0 u and blocks
+TFFLASHTEST multiplayer: ok   path: glass then an 8 u wall: the wall is 8.0 u (glass 4.0 u not counted) and blocks
+TFGREN explode ent=26 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=0.13 wall=0.00 glass=0.00 capped=0 dmg=14.87 (body)
+TFFLASH hit ent=1 kind=player d=0.03 wall=0.00 glass=0.00 capped=0 range=0.998 img=0.998 tin=0.998 facing=toward (eye)
+TFFLASH send p=1 img=255 tin=255 T=5.00 dur=4.99
+TFFLASHTEST multiplayer: ok   blast at 0 m in the open (the engine truncates the damage to whole points): afterimage 255, tinnitus 255, lost 14.00 (15)
+TFGREN explode ent=27 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=4.01 wall=0.00 glass=0.00 capped=0 dmg=10.99 (body)
+TFFLASH hit ent=1 kind=player d=4.00 wall=0.00 glass=0.00 capped=0 range=0.733 img=0.733 tin=0.733 facing=toward (eye)
+TFFLASH send p=1 img=187 tin=187 T=5.00 dur=3.67
+TFFLASHTEST multiplayer: ok   blast at 4 m in the open (P15al: 0.733 of the 15 m range): afterimage 187, tinnitus 187, lost 10.00 (11.00)
+TFFLASHTEST multiplayer: ok   ... the muffle lasts T x tinnitus = 3.67 s (ends in 3.67 s)
+TFGREN explode ent=28 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 dmg=6.00 (body)
+TFFLASH hit ent=1 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 range=0.400 img=0.400 tin=0.400 facing=toward (eye)
+TFFLASH send p=1 img=102 tin=102 T=5.00 dur=2.00
+TFFLASHTEST multiplayer: ok   blast at 9 m (P15al: inside the 15 m range, it did nothing at 8 m): afterimage 102, tinnitus 102 (102), lost 5.00 (6.00)
+TFFLASHTEST multiplayer: ok   ... at 9 m the muffle is on (0.4 >= 0.25) and lasts 2.0 s (ends in 2.00 s)
+TFGREN explode ent=29 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=13.50 wall=0.00 glass=0.00 capped=0 dmg=1.50 (body)
+TFFLASH hit ent=1 kind=player d=13.50 wall=0.00 glass=0.00 capped=0 range=0.100 img=0.100 tin=0.100 facing=toward (eye)
+TFFLASH send p=1 img=25 tin=25 T=5.00 dur=0.50
+TFFLASHTEST multiplayer: ok   blast at 13.5 m: tinnitus 25 (weak, 25) and NO muffle (under 0.25)
+TFGREN explode ent=30 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=0 owner=0 kind=flash
+TFFLASHTEST multiplayer: ok   blast at 15.5 m (outside the 15 m radius): no message, lost 0.00
+TFGREN explode ent=31 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 dmg=10.33 (body)
+TFFLASH hit ent=2 kind=player d=14.74 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.689 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=176 T=5.00 dur=3.45
+TFFLASH hit ent=2 kind=player d=14.73 wall=1.00 glass=0.00 capped=1 range=0.018 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASHTEST multiplayer: ok   behind the 8 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 176 (176), lost 10.00 (10.36)
+TFGREN explode ent=32 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.01 wall=0.41 glass=0.00 capped=0 dmg=7.67 (body)
+TFFLASH hit ent=2 kind=player d=12.29 wall=0.00 glass=0.00 capped=0 dmg=2.71 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.41 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.513 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=131 T=5.00 dur=2.57
+TFFLASH hit ent=2 kind=player d=12.29 wall=0.00 glass=0.00 capped=0 range=0.181 img=0.181 tin=0.181 facing=toward (eye)
+TFFLASH send p=2 img=46 tin=46 T=5.00 dur=0.90
+TFFLASHTEST multiplayer: ok   behind the 16 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 131 (131), lost 7.00 (7.72)
+TFGREN explode ent=33 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.81 glass=0.00 capped=0 dmg=2.41 (body)
+TFFLASH hit ent=2 kind=player d=10.87 wall=0.00 glass=0.00 capped=0 dmg=4.13 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.81 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.161 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=41 T=5.00 dur=0.80
+TFFLASH hit ent=2 kind=player d=10.86 wall=0.00 glass=0.00 capped=0 range=0.276 img=0.276 tin=0.276 facing=toward (eye)
+TFFLASH send p=2 img=70 tin=70 T=5.00 dur=1.38
+TFFLASHTEST multiplayer: ok   behind the 32 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 41 (41), lost 2.00 (2.43)
+TFGREN explode ent=34 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=4 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.01 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=2 kind=player d=10.87 wall=0.00 glass=0.00 capped=0 dmg=4.13 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=1.00 glass=0.00 capped=1 range=0.867 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASH hit ent=2 kind=player d=10.86 wall=0.00 glass=0.00 capped=0 range=0.276 img=0.276 tin=0.276 facing=toward (eye)
+TFFLASH send p=2 img=70 tin=70 T=5.00 dur=1.38
+TFFLASHTEST multiplayer: ok   behind the 48 u wall at 2 m: no message, no damage (lost 0.00)
+TFGREN explode ent=35 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 dmg=10.34 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.689 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=176 T=5.00 dur=3.45
+TFFLASHTEST multiplayer: ok   behind the solid func_wall (8 u) at 2 m: afterimage 0 (no screen effect), tinnitus 176 (176), lost 10.00 (10.36)
+TFGREN explode ent=36 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=4 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.10 capped=0 dmg=13.00 (body)
+TFFLASH hit ent=2 kind=player d=12.29 wall=0.00 glass=0.00 capped=0 dmg=2.71 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.10 capped=0 range=0.867 img=0.867 tin=0.867 facing=toward (eye)
+TFFLASH send p=1 img=221 tin=221 T=5.00 dur=4.33
+TFFLASH hit ent=2 kind=player d=12.29 wall=0.00 glass=0.00 capped=0 range=0.181 img=0.181 tin=0.181 facing=toward (eye)
+TFFLASH send p=2 img=46 tin=46 T=5.00 dur=0.90
+TFFLASHTEST multiplayer: ok   behind the breakable glass at 2 m: as the open case (img 221, tin 221, lost 12.00)
+TFGREN explode ent=37 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=4 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.10 capped=0 dmg=13.00 (body)
+TFFLASH hit ent=2 kind=player d=14.74 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.10 capped=0 range=0.867 img=0.867 tin=0.867 facing=toward (eye)
+TFFLASH send p=1 img=221 tin=221 T=5.00 dur=4.33
+TFFLASH hit ent=2 kind=player d=14.73 wall=1.00 glass=0.00 capped=1 range=0.018 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASHTEST multiplayer: ok   behind the world glass pane at 2 m: as the open case (img 221, tin 221, lost 12.00)
+TFGREN explode ent=38 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.20 glass=0.10 capped=0 dmg=10.34 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.20 glass=0.10 capped=0 range=0.867 img=0.000 tin=0.689 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=176 T=5.00 dur=3.45
+TFFLASHTEST multiplayer: ok   behind glass + an 8 u wall: afterimage 0, the wall alone reduces (tin 176, lost 10.00)
+TFGREN explode ent=39 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.00 capped=0 dmg=13.00 (body)
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.00 capped=0 range=0.867 img=0.823 tin=0.867 facing=away (eye)
+TFFLASH send p=1 img=210 tin=221 T=5.00 dur=4.33
+TFFLASHTEST multiplayer: ok   facing away at 2 m in the open: afterimage x 0.95 (210), tinnitus unchanged (221)
+TFGREN explode ent=40 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.00 capped=0 dmg=13.00 (body)
+TFFLASHTEST multiplayer: ok   a dead player gets no message
+TFGREN explode ent=41 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.00 wall=0.00 glass=0.00 capped=0 dmg=13.00 (body)
+TFFLASHTEST multiplayer: ok   a spectator gets no message
+TFFLASHTEST multiplayer: ok
+TFFLASH show img=1.000 tin=1.000 dur=5.00 captured=1 blast=(0 0 64)
+TFFLASH show img=0.733 tin=0.733 dur=3.67 captured=0 blast=(0 0 64)
+TFFLASH show img=0.400 tin=0.400 dur=2.00 captured=0 blast=(0 0 64)
+TFFLASH show img=0.098 tin=0.098 dur=0.49 captured=0 blast=(0 0 64)
+TFFLASH show img=0.000 tin=0.690 dur=0.00 captured=0 blast=(0 160 64)
+TFFLASH show img=0.000 tin=0.514 dur=0.00 captured=0 blast=(0 320 64)
+TFFLASH show img=0.000 tin=0.161 dur=0.00 captured=0 blast=(0 480 64)
+TFFLASH show img=0.000 tin=0.690 dur=0.00 captured=0 blast=(0 1120 64)
+TFFLASH show img=0.867 tin=0.867 dur=4.33 captured=0 blast=(0 800 64)
+TFFLASH show img=0.867 tin=0.867 dur=4.33 captured=0 blast=(0 960 64)
+TFFLASH show img=0.000 tin=0.690 dur=0.00 captured=0 blast=(0 1280 64)
+TFFLASH show img=0.824 tin=0.867 dur=4.12 captured=0 blast=(0 0 64)
+TFFLASHTEST multiplayer: ok   give flashbang: 1 grenade, selected
+TFFLASHTEST multiplayer: ok   give flashbang again: 2 grenades
+TFFLASHTEST multiplayer: ok   give flashbang at max carry (2): ignored, still 2
+TFFLASHTEST multiplayer: ok   multi-item: an M61 and 2 flashbangs are carried together (two grenade slots under key 4)
+TFFLASHTEST multiplayer: ok   multi-item: each type has its own grenade context
+TFFLASHTEST multiplayer: ok   multi-item: key 4 reaches the M61
+TFFLASHTEST multiplayer: ok   multi-item: ... and the flashbang
+TFFLASHTEST multiplayer: ok   multi-item: dropping the flashbang puts both in a box and the M61 stays carried
+TFFLASHTEST multiplayer: ok   multi-item: a flashbang given back, the M61 count is untouched
+TFFLASHTEST multiplayer: ok   armoury item 14 is the flashbang
+TFFLASHTEST multiplayer: ok   the flashbang row is a Flash blast with the effect-time property
+TFFLASHTEST multiplayer: ok   path: the open lane has no wall and does not block
+TFFLASHTEST multiplayer: ok   path: the 8 u wall counts as 8.0 u and blocks
+TFFLASHTEST multiplayer: ok   path: the 16 u wall counts as 16.0 u and blocks
+TFFLASHTEST multiplayer: ok   path: the 32 u wall counts as 32.1 u and blocks
+TFFLASHTEST multiplayer: ok   path: the 48 u wall is capped at 1 m (39.4 u) and blocks
+TFFLASHTEST multiplayer: ok   path: the func_breakable glass (render mode texture) is glass 4.0 u, no wall, not blocked
+TFFLASHTEST multiplayer: ok   path: the world brush with the tf_dev_glass texture (material glass) is glass 4.0 u, no wall, not blocked
+TFFLASHTEST multiplayer: ok   path: the solid func_wall counts as 8.0 u and blocks
+TFFLASHTEST multiplayer: ok   path: glass then an 8 u wall: the wall is 8.0 u (glass 4.0 u not counted) and blocks
+TFGREN explode ent=48 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.18 wall=0.00 glass=0.00 capped=0 dmg=12.82 (body)
+TFFLASH hit ent=2 kind=player d=0.11 wall=0.00 glass=0.00 capped=0 dmg=14.89 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASH hit ent=2 kind=player d=0.03 wall=0.00 glass=0.00 capped=0 range=0.998 img=0.998 tin=0.998 facing=toward (eye)
+TFFLASH send p=2 img=255 tin=255 T=5.00 dur=4.99
+TFFLASHTEST multiplayer: ok   blast at 0 m in the open (the engine truncates the damage to whole points): afterimage 255, tinnitus 255, lost 14.00 (15)
+TFGREN explode ent=49 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.17 wall=0.00 glass=0.00 capped=0 dmg=12.83 (body)
+TFFLASH hit ent=2 kind=player d=4.00 wall=0.00 glass=0.00 capped=0 dmg=11.00 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASH hit ent=2 kind=player d=4.00 wall=0.00 glass=0.00 capped=0 range=0.733 img=0.733 tin=0.733 facing=toward (eye)
+TFFLASH send p=2 img=187 tin=187 T=5.00 dur=3.67
+TFFLASHTEST multiplayer: ok   blast at 4 m in the open (P15al: 0.733 of the 15 m range): afterimage 187, tinnitus 187, lost 10.00 (11.00)
+TFFLASHTEST multiplayer: ok   ... the muffle lasts T x tinnitus = 3.67 s (ends in 3.67 s)
+TFGREN explode ent=50 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.17 wall=0.00 glass=0.00 capped=0 dmg=12.83 (body)
+TFFLASH hit ent=2 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 dmg=6.00 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASH hit ent=2 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 range=0.400 img=0.400 tin=0.400 facing=toward (eye)
+TFFLASH send p=2 img=102 tin=102 T=5.00 dur=2.00
+TFFLASHTEST multiplayer: ok   blast at 9 m (P15al: inside the 15 m range, it did nothing at 8 m): afterimage 102, tinnitus 102 (102), lost 5.00 (6.00)
+TFFLASHTEST multiplayer: ok   ... at 9 m the muffle is on (0.4 >= 0.25) and lasts 2.0 s (ends in 2.00 s)
+TFGREN explode ent=51 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 dmg=12.84 (body)
+TFFLASH hit ent=2 kind=player d=13.50 wall=0.00 glass=0.00 capped=0 dmg=1.50 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASH hit ent=2 kind=player d=13.50 wall=0.00 glass=0.00 capped=0 range=0.100 img=0.100 tin=0.100 facing=toward (eye)
+TFFLASH send p=2 img=25 tin=25 T=5.00 dur=0.50
+TFFLASHTEST multiplayer: ok   blast at 13.5 m: tinnitus 25 (weak, 25) and NO muffle (under 0.25)
+TFGREN explode ent=52 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=1 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 dmg=12.84 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASHTEST multiplayer: ok   blast at 15.5 m (outside the 15 m radius): no message, lost 0.00
+TFGREN explode ent=53 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=4.61 wall=0.44 glass=0.00 capped=0 dmg=5.84 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 dmg=10.33 (body)
+TFFLASH hit ent=1 kind=player d=4.60 wall=0.44 glass=0.00 capped=0 range=0.693 img=0.000 tin=0.391 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=100 T=5.00 dur=1.96
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.689 facing=toward (eye)
+TFFLASH send p=2 img=0 tin=176 T=5.00 dur=3.45
+TFFLASHTEST multiplayer: ok   behind the 8 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 176 (176), lost 10.00 (10.36)
+TFGREN explode ent=54 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=8.41 wall=0.25 glass=0.00 capped=0 dmg=4.92 (body)
+TFFLASH hit ent=2 kind=player d=2.02 wall=0.41 glass=0.00 capped=0 dmg=7.64 (body)
+TFFLASH hit ent=1 kind=player d=8.41 wall=0.25 glass=0.00 capped=0 range=0.439 img=0.000 tin=0.328 facing=toward (eye)
+TFFLASH send p=1 img=0 tin=84 T=5.00 dur=1.64
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.41 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.513 facing=toward (eye)
+TFFLASH send p=2 img=0 tin=131 T=5.00 dur=2.57
+TFFLASHTEST multiplayer: ok   behind the 16 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 131 (131), lost 7.00 (7.72)
+TFGREN explode ent=55 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=12.38 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.82 glass=0.00 capped=0 dmg=2.39 (body)
+TFFLASH hit ent=1 kind=player d=12.38 wall=1.00 glass=0.00 capped=1 range=0.175 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.81 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.161 facing=toward (eye)
+TFFLASH send p=2 img=0 tin=41 T=5.00 dur=0.80
+TFFLASHTEST multiplayer: ok   behind the 32 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 41 (41), lost 2.00 (2.43)
+TFGREN explode ent=56 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=2 kind=player d=2.02 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=1.00 glass=0.00 capped=1 range=0.867 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASHTEST multiplayer: ok   behind the 48 u wall at 2 m: no message, no damage (lost 0.00)
+TFGREN explode ent=57 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 dmg=10.34 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.20 glass=0.00 capped=0 range=0.867 img=0.000 tin=0.689 facing=toward (eye)
+TFFLASH send p=2 img=0 tin=176 T=5.00 dur=3.45
+TFFLASHTEST multiplayer: ok   behind the solid func_wall (8 u) at 2 m: afterimage 0 (no screen effect), tinnitus 176 (176), lost 10.00 (10.36)
+TFGREN explode ent=58 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=2 kind=player d=2.01 wall=0.00 glass=0.10 capped=0 dmg=12.99 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.00 glass=0.10 capped=0 range=0.867 img=0.867 tin=0.867 facing=toward (eye)
+TFFLASH send p=2 img=221 tin=221 T=5.00 dur=4.33
+TFFLASHTEST multiplayer: ok   behind the breakable glass at 2 m: as the open case (img 221, tin 221, lost 12.00)
+TFGREN explode ent=59 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=2 kind=player d=2.01 wall=0.00 glass=0.10 capped=0 dmg=12.99 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.00 glass=0.10 capped=0 range=0.867 img=0.867 tin=0.867 facing=toward (eye)
+TFFLASH send p=2 img=221 tin=221 T=5.00 dur=4.33
+TFFLASHTEST multiplayer: ok   behind the world glass pane at 2 m: as the open case (img 221, tin 221, lost 12.00)
+TFGREN explode ent=60 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=2 kind=player d=2.02 wall=0.21 glass=0.10 capped=0 dmg=10.32 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.20 glass=0.10 capped=0 range=0.867 img=0.000 tin=0.689 facing=toward (eye)
+TFFLASH send p=2 img=0 tin=176 T=5.00 dur=3.45
+TFFLASHTEST multiplayer: ok   behind glass + an 8 u wall: afterimage 0, the wall alone reduces (tin 176, lost 10.00)
+TFGREN explode ent=61 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 dmg=12.84 (body)
+TFFLASH hit ent=2 kind=player d=2.01 wall=0.00 glass=0.00 capped=0 dmg=12.99 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.00 glass=0.00 capped=0 range=0.867 img=0.823 tin=0.867 facing=away (eye)
+TFFLASH send p=2 img=210 tin=221 T=5.00 dur=4.33
+TFFLASHTEST multiplayer: ok   facing away at 2 m in the open: afterimage x 0.95 (210), tinnitus unchanged (221)
+TFGREN explode ent=62 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.18 wall=0.00 glass=0.00 capped=0 dmg=12.82 (body)
+TFFLASH hit ent=2 kind=player d=2.00 wall=0.00 glass=0.00 capped=0 dmg=13.00 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASHTEST multiplayer: ok   a dead player gets no message
+TFGREN explode ent=63 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=2.17 wall=0.00 glass=0.00 capped=0 dmg=12.83 (body)
+TFFLASH hit ent=2 kind=player d=2.01 wall=0.00 glass=0.00 capped=0 dmg=12.99 (body)
+TFFLASH hit ent=1 kind=player d=2.16 wall=0.00 glass=0.00 capped=0 range=0.856 img=0.856 tin=0.856 facing=toward (eye)
+TFFLASH send p=1 img=218 tin=218 T=5.00 dur=4.28
+TFFLASHTEST multiplayer: ok   a spectator gets no message
+TFFLASHTEST multiplayer: ok
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.000 tin=0.392 dur=0.00 captured=0 blast=(0 160 64)
+TFFLASH show img=0.000 tin=0.329 dur=0.00 captured=0 blast=(0 320 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFFLASH show img=0.855 tin=0.855 dur=4.27 captured=0 blast=(0 0 64)
+TFGRENTEST multiplayer: ok   give m-61: 1 grenade, selected
+TFGRENTEST multiplayer: ok   give m-61 again: 2 grenades
+TFGRENTEST multiplayer: ok   give m-61 at max carry (2): ignored, still 2
+TFGRENTEST multiplayer: ok   three grenade types carried in HUD slot 4: positions 0 / 4 / 8 (key 4 cycles them)
+TFGRENTEST multiplayer: ok   give dev-grenade-1 (slot 1 taken by the M61): the stack of 2 M61 is in a box, dev-grenade-1 is carried
+TFGRENTEST multiplayer: ok   the box of M61 is refused while dev-grenade-1 holds grenade slot 1 (another type)
+TFGRENTEST multiplayer: ok   give m-61 back: the M61 returns (1), dev-grenade-1 is dropped
+TFGRENTEST multiplayer: ok   pick-up of a box of 2 with 1 carried: 1 is taken (max carry 2)
+TFGRENTEST multiplayer: ok   pick-up with 2 carried: refused
+TFGRENTEST multiplayer: ok   armoury item 15 is the M61
+TFGRENTEST multiplayer: ok   drop the active M61 (G tap): the box holds the whole stack of 2
+TFGRENTEST multiplayer: ok   ... the USP and dev-grenade-2 are still carried and a weapon is in hand (next best)
+TFGREN explode ent=35 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   a detonation at half the blast radius (4.0 m) costs about half the damage of 150 (lost 76.0)
+TFGREN explode ent=36 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   a detonation 1 m past the blast radius (9.0 m) does no damage
+TFGREN explode ent=37 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 0.0 m (0% of the shake radius): amplitude 16.00 (wire 65535, wanted 65535)
+TFGREN explode ent=38 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 3.6 m (20% of the shake radius): amplitude 12.80 (wire 52428, wanted 52428)
+TFGREN explode ent=39 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 9.0 m (50% of the shake radius): amplitude 8.00 (wire 32768, wanted 32768)
+TFGREN explode ent=40 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 17.3 m (96% of the shake radius): amplitude 0.64 (wire 2621, wanted 2621)
+TFGREN explode ent=41 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake 1 m past the shake radius: none is sent
+TFGREN explode ent=44 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake: a dead player gets none
+TFGRENTEST multiplayer: ok   death with the pin out: one live grenade is released and one is taken from the count
+TFGRENTEST multiplayer: ok   the released grenade has the full 4 s fuse (4.00 s left)
+TFGRENTEST multiplayer: ok   death with the pin in: nothing is released
+TFGRENTEST multiplayer: ok   death during holster_pulledpin before the pin seats: one live grenade is released and one is taken from the count
+TFGRENTEST multiplayer: ok   death after the pin seated (holster_pulledpin, time 0): nothing is released
+TFGRENTEST multiplayer: ok   switch with the pin out: holster_pulledpin starts at once (0.988 s), state PinReturning, the pin is still out, the grenade is still in hand
+TFGRENTEST multiplayer: ok   ... when the pin seats the pin is back in (the p_ model shows idle)
+TFGRENTEST multiplayer: ok   ... then the USP is in hand, the M61 count is unchanged (2), nothing was thrown, dev-grenade-2 is still carried
+TFGRENTEST multiplayer: ok   multi-item: USP -> dev-grenade-2 works
+TFGRENTEST multiplayer: ok   multi-item: back to the M61: the pin is in, 2 grenades
+TFGRENTEST multiplayer: ok   a standing throw at view pitch -31 lands at most 12 m on the floor (predicted 12.00 m, speed 398.1 u/s)
+TFGRENTEST multiplayer: ok   a throw at a full forward run (145.8 u/s) lands at most 15 m (predicted 15.00 m, speed 451.3 u/s)
+TFGRENTEST multiplayer: ok   a throw at 400 u/s forward still lands at most 15 m (15.00 m)
+TFGRENTEST multiplayer: ok   a throw running backward lands at most 12 m (6.18 m)
+TFGRENTEST multiplayer: ok   at every view pitch from -80 to 80 degrees a full-run throw lands at most 15 m
+TFGRENTEST multiplayer: PASS (0 failure(s))
+TFGREN explode ent=50 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=1 kind=frag
+TFGREN explode ent=52 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=1 kind=frag
+TFGRENTEST multiplayer: ok   give m-61: 1 grenade, selected
+TFGRENTEST multiplayer: ok   give m-61 again: 2 grenades
+TFGRENTEST multiplayer: ok   give m-61 at max carry (2): ignored, still 2
+TFGRENTEST multiplayer: ok   three grenade types carried in HUD slot 4: positions 0 / 4 / 8 (key 4 cycles them)
+TFGRENTEST multiplayer: ok   give dev-grenade-1 (slot 1 taken by the M61): the stack of 2 M61 is in a box, dev-grenade-1 is carried
+TFGRENTEST multiplayer: ok   the box of M61 is refused while dev-grenade-1 holds grenade slot 1 (another type)
+TFGRENTEST multiplayer: ok   give m-61 back: the M61 returns (1), dev-grenade-1 is dropped
+TFGRENTEST multiplayer: ok   pick-up of a box of 2 with 1 carried: 1 is taken (max carry 2)
+TFGRENTEST multiplayer: ok   pick-up with 2 carried: refused
+TFGRENTEST multiplayer: ok   armoury item 15 is the M61
+TFGRENTEST multiplayer: ok   drop the active M61 (G tap): the box holds the whole stack of 2
+TFGRENTEST multiplayer: ok   ... the USP and dev-grenade-2 are still carried and a weapon is in hand (next best)
+TFGREN explode ent=38 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=0 kind=frag
+TFGRENTEST multiplayer: FAIL a detonation at half the blast radius (4.0 m) costs about half the damage of 150 (lost 0.0)
+TFGREN explode ent=39 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   a detonation 1 m past the blast radius (9.0 m) does no damage
+TFGREN explode ent=40 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 0.0 m (0% of the shake radius): amplitude 16.00 (wire 65535, wanted 65535)
+TFGREN explode ent=41 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 3.6 m (20% of the shake radius): amplitude 12.80 (wire 52428, wanted 52428)
+TFGREN explode ent=44 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 9.0 m (50% of the shake radius): amplitude 8.00 (wire 32768, wanted 32768)
+TFGREN explode ent=46 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake at 17.3 m (96% of the shake radius): amplitude 0.64 (wire 2621, wanted 2621)
+TFGREN explode ent=48 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake 1 m past the shake radius: none is sent
+TFGREN explode ent=49 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=0 owner=0 kind=frag
+TFGRENTEST multiplayer: ok   shake: a dead player gets none
+TFGRENTEST multiplayer: ok   death with the pin out: one live grenade is released and one is taken from the count
+TFGRENTEST multiplayer: ok   the released grenade has the full 4 s fuse (4.00 s left)
+TFGRENTEST multiplayer: ok   death with the pin in: nothing is released
+TFGRENTEST multiplayer: ok   death during holster_pulledpin before the pin seats: one live grenade is released and one is taken from the count
+TFGRENTEST multiplayer: ok   death after the pin seated (holster_pulledpin, time 0): nothing is released
+TFGRENTEST multiplayer: ok   switch with the pin out: holster_pulledpin starts at once (0.988 s), state PinReturning, the pin is still out, the grenade is still in hand
+TFGRENTEST multiplayer: ok   ... when the pin seats the pin is back in (the p_ model shows idle)
+TFGRENTEST multiplayer: ok   ... then the USP is in hand, the M61 count is unchanged (2), nothing was thrown, dev-grenade-2 is still carried
+TFGRENTEST multiplayer: ok   multi-item: USP -> dev-grenade-2 works
+TFGRENTEST multiplayer: ok   multi-item: back to the M61: the pin is in, 2 grenades
+TFGRENTEST multiplayer: ok   a standing throw at view pitch -31 lands at most 12 m on the floor (predicted 12.00 m, speed 398.1 u/s)
+TFGRENTEST multiplayer: ok   a throw at a full forward run (145.8 u/s) lands at most 15 m (predicted 15.00 m, speed 451.3 u/s)
+TFGRENTEST multiplayer: ok   a throw at 400 u/s forward still lands at most 15 m (15.00 m)
+TFGRENTEST multiplayer: ok   a throw running backward lands at most 12 m (6.18 m)
+TFGRENTEST multiplayer: ok   at every view pitch from -80 to 80 degrees a full-run throw lands at most 15 m
+TFGRENTEST multiplayer: FAIL (1 failure(s))
+TFGREN explode ent=52 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=2 kind=frag
+TFGREN explode ent=54 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=2 owner=2 kind=frag
+TFFLASHTEST multiplayer: setup flashbang=2 m61=1
+TFFLASHTEST multiplayer: setup flashbang=2 m61=1
+P15AL-CROSS-9m 
+TFFLASHTEST multiplayer: scene open lane 0 dx 354.3 yaw 180
+TFGREN explode ent=41 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=10.86 wall=0.00 glass=0.00 capped=0 dmg=4.14 (body)
+TFFLASH hit ent=2 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 dmg=6.00 (body)
+TFFLASH hit ent=3 kind=player d=14.74 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=1 kind=player d=10.86 wall=0.00 glass=0.00 capped=0 range=0.276 img=0.276 tin=0.276 facing=toward (eye)
+TFFLASH send p=1 img=70 tin=70 T=5.00 dur=1.38
+TFFLASH hit ent=2 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 range=0.400 img=0.400 tin=0.400 facing=toward (eye)
+TFFLASH send p=2 img=102 tin=102 T=5.00 dur=2.00
+TFFLASH hit ent=3 kind=player d=14.73 wall=1.00 glass=0.00 capped=1 range=0.018 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASH show img=0.275 tin=0.275 dur=1.37 captured=1 blast=(0 0 64)
+TFFLASHTEST multiplayer: result afterimage 102/255 (white flash + afterimage)   tinnitus 102/255 (ring + muffle)   health 100 -> 95
+P15AL-CROSS-15.5m 
+TFFLASHTEST multiplayer: scene open lane 0 dx 610.2 yaw 180
+TFGREN explode ent=24 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=10.87 wall=0.00 glass=0.00 capped=0 dmg=4.13 (body)
+TFFLASH hit ent=3 kind=player d=14.74 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=1 kind=player d=10.87 wall=0.00 glass=0.00 capped=0 range=0.275 img=0.275 tin=0.275 facing=toward (eye)
+TFFLASH send p=1 img=70 tin=70 T=5.00 dur=1.38
+TFFLASH hit ent=3 kind=player d=14.73 wall=1.00 glass=0.00 capped=1 range=0.018 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASH show img=0.275 tin=0.275 dur=1.37 captured=1 blast=(0 0 64)
+TFFLASHTEST multiplayer: result no effect (out of range)   health 100 -> 100
+P15AL-HOST-9m 
+TFFLASHTEST multiplayer: scene open lane 0 dx 354.3 yaw 180
+TFGREN explode ent=24 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=2 owner=0 kind=flash
+TFFLASH hit ent=1 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 dmg=6.00 (body)
+TFFLASH hit ent=3 kind=player d=14.73 wall=1.00 glass=0.00 capped=1 dmg=0.00 (body)
+TFFLASH hit ent=1 kind=player d=9.00 wall=0.00 glass=0.00 capped=0 range=0.400 img=0.400 tin=0.400 facing=toward (eye)
+TFFLASH send p=1 img=102 tin=102 T=5.00 dur=2.00
+TFFLASH hit ent=3 kind=player d=14.73 wall=1.00 glass=0.00 capped=1 range=0.018 img=0.000 tin=0.000 facing=toward (eye)
+TFFLASH show img=0.400 tin=0.400 dur=2.00 captured=1 blast=(0 0 64)
+TFFLASHTEST multiplayer: result afterimage 102/255 (white flash + afterimage)   tinnitus 102/255 (ring + muffle)   health 100 -> 95
+TFFLASHTEST multiplayer: setup flashbang=2 m61=1
+TFFLASHTEST multiplayer: scene throw lane 0 dx 40.0 yaw 150
+TFFLASHTEST multiplayer: scene open lane 0 dx 100.0 yaw 180
+P15AL-MP-THROW 
+TFFLASHTEST multiplayer: throw (Fire held until 63.79)
+TFGREN explode ent=28 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=1 kind=flash
+TFFLASH hit ent=1 kind=player d=10.30 wall=0.00 glass=0.00 capped=0 dmg=4.70 (body)
+TFFLASH hit ent=2 kind=player d=11.77 wall=0.00 glass=0.00 capped=0 dmg=3.23 (body)
+TFFLASH hit ent=3 kind=player d=8.44 wall=0.00 glass=0.00 capped=0 dmg=6.56 (body)
+TFFLASH hit ent=1 kind=player d=10.30 wall=0.00 glass=0.00 capped=0 range=0.313 img=0.313 tin=0.313 facing=toward (eye)
+TFFLASH send p=1 img=80 tin=80 T=5.00 dur=1.57
+TFFLASH hit ent=2 kind=player d=11.79 wall=0.00 glass=0.00 capped=0 range=0.214 img=0.214 tin=0.214 facing=toward (eye)
+TFFLASH send p=2 img=55 tin=55 T=5.00 dur=1.07
+TFFLASH hit ent=3 kind=player d=8.46 wall=0.00 glass=0.00 capped=0 range=0.436 img=0.436 tin=0.436 facing=toward (eye)
+TFFLASH send p=3 img=111 tin=111 T=5.00 dur=2.18
+TFFLASH show img=0.314 tin=0.314 dur=1.57 captured=1 blast=(-355 77 8)
+TFFLASHTEST multiplayer: report health=96.0 img=80 tin=80 muffle-end=67.32 now=66.42 flashbang=1 m61=1 emptysounds=0
+TFFLASHTEST multiplayer: report health=97.0 img=55 tin=55 muffle-end=0.00 now=66.42 flashbang=2 m61=1 emptysounds=0
+P15AL-END 
