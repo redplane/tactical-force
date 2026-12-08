@@ -205,7 +205,7 @@ rem ---- P12o: the switch_fire_mode click. The source WAV declares a data chunk 
 rem So the import writes a REPAIRED COPY: identical bytes except the 4-byte data length (offset 54) = file size - 58. Both hashes are pinned. The source is only read.
 call :repair "%TF_FIREMODE_SOUND_DIR%\Hecate_boltup.wav" "sound\weapons\select-fire-mode.wav" 757f3fb19c29d559dc4e4dc6e9ad2d8108e245b5d97f297e8d2c1c2be6d17a74 f14f639f3c8f2654db97bc3d743748fd8d253631b87f513d95ac36344fe42849
 
-rem ---- FAMAS G2 (P12o-B). The download is a third-party FA-MAS G2 set (Credits.txt: model The Spork, skin Millenia, animations Ghost Ops, sounds Vunsunta, compile The End).
+rem ---- FAMAS G2 (P12o-B). The download is a third-party FA-MAS G2 set (Credits.txt: model The Spork, skin Millenia, animations Ghost Ops, sounds Vunsunta, compile The End). P15am: its v_ model is replaced by the human's (the "call :skin famas-g2" line at the end).
 rem ALL-OR-NOTHING like the M3: all 13 sources are checked (existence and SHA-256) first (the :check subroutine shares the M3OK flag), and only if all pass are the 13 files copied.
 rem The three reload sounds are played by the v_ model itself from its baked path (weapons\famas_*.wav), kept under their original names. Credits.txt is never copied.
 set F=%TF_FAMAS_ADDON_DIR%
@@ -791,6 +791,8 @@ rem 2026-12-08 (P15ag model): the flashbang v_ and p_ models (build_flashbang), 
 call :skin flashbang
 rem 2026-12-08 (P15ak): the XM1014 v_ model on the 14-animation shotgun set (build_xm-1014\v_xm-1014.mdl), over the download's model above; the skins folder has no p_xm-1014.mdl, so that line prints SKIP and the download's p_ stays at p_xm-1014.mdl
 call :skin xm-1014
+rem 2026-12-08 (P15am): the FAMAS G2 v_ model on the named 11-animation set (build_famas-g2_famas-g2.mdl), over the download's model above; the skins folder has no p_famas-g2.mdl, so that line prints SKIP and the download's p_ stays
+call :skin famas-g2
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
