@@ -787,8 +787,8 @@ rem 2026-12-07 (P15ai): the M3 v_ model on the 14-animation shotgun set (build_m
 call :skin m-3 m3
 rem 2026-12-08 (P15aj): the P90 v_ model on the named 11-animation set (build_p90\v_p90.mdl installed as v_p-90.mdl), over the download's model above; the skins folder has no p_p90.mdl, so that line prints SKIP and the download's p_ stays at p_p-90.mdl
 call :skin p-90 p90
-rem 2026-12-08 (P15ag): NO "call :skin flashbang" yet. The flashbang wears the M61 models for now (TODO(P15ag model)); the human's build_flashbang\v_flashbang.mdl has 5 sequences and there is no p_ model.
-rem When the 6-sequence v_ and the p_ exist: add "call :skin flashbang" here and point FLASHBANG_V_MODEL / FLASHBANG_P_MODEL at models/weapons/flashbang/.
+rem 2026-12-08 (P15ag model): the flashbang v_ and p_ models (build_flashbang), the grenade 6-animation set; the p_ model is also the world model
+call :skin flashbang
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
