@@ -1,0 +1,25 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUT equip player=1 why=round round=1 stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=bomb-defuse sp=0
+===HUD after the first spawn 
+TFLOADOUTTEST client-sync: ok bits=5 table=5 want=4 dead=0
+TFSLOT slot=2 action=select reason=select weapon=weapon_glock17
+TFSLOT slot=4 action=select reason=select weapon=weapon_m61
+TFSLOT slot=1 action=select reason=select weapon=weapon_ak47
+===HUD after a bomb-defuse round restart 
+TFLOADOUT equip player=1 why=round round=2 stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUTTEST client-sync: ok bits=5 table=5 want=4 dead=0
+TFSLOT slot=2 action=select reason=select weapon=weapon_glock17
+TFSLOT slot=4 action=select reason=select weapon=weapon_m61
+===HUD after Use now (loadout 2: awp , hkusp , flashbang) 
+TFLOADOUT change player=1 verdict=allowed dist=13.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=1 map-equip=0 given=weapon_awp,weapon_hkusp,weapon_flashbang active=weapon_awp mode=bomb-defuse sp=0
+TFLOADOUTTEST client-sync: ok bits=4 table=4 want=3 dead=0
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFSLOT slot=4 action=select reason=select weapon=weapon_flashbang
+===END 
+================================================================================
+================================================================================
