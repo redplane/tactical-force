@@ -42,3 +42,65 @@ rewrite existing entries.
 - **Priority:** Must. Asked by the human 2026-12-08 ("Mac-10 model has been updated ... update the game", then "rename mac10 (folder & file name) to mac-10"), done directly (no product-owner / architect gate), on the P15ak / P15am template.
 - **Goal:** the MAC-10 uses the human's right-handed v_ and p_ models (`skinsuild_mac10`) on the named 11-animation set, with the asset code `mac-10`; the class `weapon_mac10`, its data file, ammo and gameplay numbers stay; the back and ground rows are redone for the new p_ model.
 - **Record:** `p15an-mac10-named-anims/description.txt`.
+
+## P15aq: inventory loadouts (profiles of 3 loadouts, set up in the menu and with B, given by the server at spawn)
+
+- **Priority:** Must. Asked by the human 2026-12-09; goal approved the same day with the answers to Q1-Q14.
+- **Goal:** `p15aq-inventory-loadouts/goal.md` (approved by the human 2026-12-09). Human decision recorded there: the
+  engine may be edited for this feature (menu / VGUI side only, as small as possible); CLAUDE.md and the agents'
+  "Project wiring" blocks must be updated when that change lands.
+- **Build order:** F15aq.1 -> F15aq.2 -> F15aq.3 (each depends on the earlier ones).
+- **Answered 2026-12-09 (OQ-A):** in bomb defuse every round start strips every human player and gives their loadout;
+  survivors no longer keep picked-up weapons (bots unchanged; MP only, SP has no rounds).
+- **Answered 2026-12-09 (OQ-C):** any weapon act since the spawn (shot, dry fire, reload, pin, throw, C4 plant attempt,
+  zoom, fire-mode switch) locks the B change until the next spawn (a latch); weapon switches do not (assumption).
+- **Still open (non-blocking, assumptions in goal.md):** OQ-B modes that allow B (assumed: all),
+  OQ-D the C4 survives a strip, OQ-E SP level change / saved game is not a new game, OQ-F profile limits, OQ-G B-screen
+  details.
+
+### F15aq.1: the server equips a player with their chosen loadout (`p15aq1-loadout-server-equip/`)
+
+- **Priority:** Must. **Depends on:** none.
+- **User story:** As a player, I want my selected loadout sent to the server when I join and given to me with full
+  ammo every time I spawn, so that I start each game with the weapons I chose, the same in SP and MP.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - Given a selected loadout, when the player joins (SP or MP), then the server knows it; it is remembered between
+    sessions.
+  - Given an unknown, wrong-slot, dev, C4 or melee weapon, then that slot is empty, the player is told, the rest is kept;
+    a malformed loadout counts as empty.
+  - Given a spawn or a new game in any mode, then the player's weapons are stripped (never dropped) and the loadout is
+    given with a full carry (full magazine, full reserve, 2 of each grenade); empty slots, an empty loadout or no
+    profile give nothing (no USP default for human players).
+  - Given a bomb-defuse round starts (every round), then every human player, survivor or not, is stripped and given
+    exactly their loadout; picked-up weapons do not carry over (MP only; bots keep today's rule).
+  - Bots and NPCs unchanged; drops, pick-ups and the death drop unchanged; the same in SP and MP.
+- **Out of scope:** the menu screen, the B change, melee weapons, server limits, engine changes.
+
+### F15aq.2: profiles and the two-panel loadout screen in the menu (`p15aq2-loadout-profiles-menu/`)
+
+- **Priority:** Must. **Depends on:** F15aq.1.
+- **User story:** As a player, I want a menu screen where I create profiles and fill each profile's 3 loadouts from a
+  catalogue of the game's weapons, so that I set up my weapons once and get them every time I join.
+- **Acceptance criteria (summary):**
+  - A menu entry opens the screen before joining; profiles can be created, renamed, deleted and selected.
+  - Left panel: tabs 1-3, rows primary, secondary, melee (shown, locked), explosive and flash grenade, each with Remove.
+  - Right panel: every real-game weapon by name, filters All / Primary / Secondary / Melee / Grenade, a "Loadout N" mark;
+    a weapon only goes into a slot of its kind; the same weapon may be in several loadouts.
+  - Every change is saved at once and survives a restart; unreadable saved data is reported, never a crash.
+- **Out of scope:** weapon pictures, class badges, details; in-match change; buying.
+
+### F15aq.3: choose another of the 3 loadouts in a match with B (`p15aq3-loadout-ingame-change/`)
+
+- **Priority:** Must. **Depends on:** F15aq.1, F15aq.2.
+- **User story:** As a player who has just spawned, I want to press B and switch to another of my 3 loadouts and get
+  its weapons at once, as long as I have not started fighting.
+- **Acceptance criteria (summary):**
+  - B opens the loadout screen over the game (the profile selected at join), read-only for contents (human,
+    2026-12-09): no Remove button, no placing weapons, no profile changes; only the choice of loadout 1-3.
+  - A change applies at once (strip, then give) only if the mode allows it, the player has not used a weapon since
+    spawning (any shot, dry fire, reload, pin, throw, C4 plant attempt, zoom or fire-mode switch locks it until the
+    next spawn; a weapon switch does not), is within 10 m (393.7 u) of their spawn point and is alive; the server
+    decides. A locked screen says "Locked: you have used a weapon".
+  - Otherwise the screen says why and the chosen loadout number is used from the next spawn.
+  - The same in SP and MP; bots never use it.
+- **Out of scope:** editing loadout contents or profiles in a match (menu only), buy time, money, melee.

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tactical Force P15aq: inventory loadouts, design proposal</title>
+<meta name="claude:search" content="Design proposal for Tactical Force P15aq inventory loadouts: player profiles with 3 loadouts each, set up and edited only in a two-panel menu screen before joining; in game, B only chooses which of the 3 loadouts to use, and only before any weapon is used since spawning. It explains how the loadout reaches the server and is given at spawn, recommends doing it without any engine change, and records the decisions the human made (all defaults approved).">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f5f1; --fg: #1d1f1c; --muted: #5d625a; --card: #ffffff; --line: #d6d3c9;
+  --accent: #8a5a00; --accent-bg: #fff3d6; --ok: #2f6b2f; --ok-bg: #e3f1e0; --warn: #9a2b1d; --warn-bg: #fbe6e1;
+  --ours: #dfe9d6; --ours-line: #4f6b3a; --fork: #f5e6c4; --fork-line: #9a6b10; --engine: #e4e6ea; --engine-line: #6a707a;
+  --code-bg: #efede6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a; --fg: #e6e4dc; --muted: #a3a79c; --card: #1e2125; --line: #353a40;
+    --accent: #f0b443; --accent-bg: #3a2e14; --ok: #8fd47f; --ok-bg: #1f3320; --warn: #f29b8a; --warn-bg: #3b1f1a;
+    --ours: #26341f; --ours-line: #8fb36e; --fork: #3a2f16; --fork-line: #e0b050; --engine: #2a2e34; --engine-line: #9aa2ad;
+    --code-bg: #1b1e21;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 1.9rem; margin: 0 0 6px; line-height: 1.2; }
+h2 { font-size: 1.35rem; margin: 44px 0 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.08rem; margin: 22px 0 6px; }
+p, li { max-width: 80ch; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+code, pre { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.88em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; line-height: 1.45; }
+pre code { background: none; padding: 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.step b { display: block; margin-bottom: 4px; }
+.step small { color: var(--muted); }
+.callout { background: var(--accent-bg); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+.callout b { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.94rem; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 8px 8px; }
+th { color: var(--muted); font-weight: 600; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.tag.decide { background: var(--warn-bg); color: var(--warn); }
+.tag.assumed { background: var(--ok-bg); color: var(--ok); }
+figure { margin: 18px 0 26px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+figure svg { width: 100%; height: auto; display: block; color: var(--fg); }
+figcaption { color: var(--muted); font-size: 0.93rem; margin-top: 8px; }
+svg text { font-family: "IBM Plex Sans", system-ui, sans-serif; fill: currentColor; }
+svg .ours { fill: var(--ours); stroke: var(--ours-line); }
+svg .fork { fill: var(--fork); stroke: var(--fork-line); }
+svg .eng { fill: var(--engine); stroke: var(--engine-line); }
+svg .plain { fill: var(--card); stroke: currentColor; }
+svg .okbox { fill: var(--ok-bg); stroke: var(--ok); }
+svg .nobox { fill: var(--warn-bg); stroke: var(--warn); }
+svg .arrow { stroke: currentColor; stroke-width: 1.6; fill: none; }
+svg .lbl { font-size: 12px; }
+svg .t { font-size: 14px; font-weight: 600; }
+svg .s { font-size: 12px; }
+svg .mono { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid; }
+.legend .l-ours::before { background: var(--ours); border-color: var(--ours-line); }
+.legend .l-fork::before { background: var(--fork); border-color: var(--fork-line); }
+.legend .l-eng::before { background: var(--engine); border-color: var(--engine-line); }
+
+/* ---------- mockup (a game screen: always dark, our own look) ---------- */
+.mock-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0 12px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--card); color: var(--fg); padding: 7px 14px; font: inherit; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #111; font-weight: 600; }
+.sim { display: none; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 0.92rem; }
+.sim.on { display: flex; }
+.sim select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--fg); }
+
+.game { --g-bg: #101311; --g-panel: #1b211c; --g-panel2: #232b24; --g-line: #3b4a3c; --g-text: #d9dccf; --g-dim: #8c9585;
+  --g-amber: #e2a43a; --g-amber2: #8a6420; --g-red: #d0624d; --g-green: #7cc46a;
+  position: relative; border-radius: 10px; overflow: hidden; border: 1px solid #000; color: var(--g-text);
+  background: radial-gradient(ellipse at 30% 0%, #253026 0%, #101311 65%); font-family: "Rajdhani", "IBM Plex Sans", sans-serif; }
+.game.ingame { background: linear-gradient(180deg, rgba(10,12,10,.55), rgba(10,12,10,.85)),
+  repeating-linear-gradient(90deg, #5d5440 0 60px, #665c46 60px 61px), linear-gradient(#77806f, #4d4636); }
+.g-inner { padding: 14px; }
+.g-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: rgba(0,0,0,.35); border: 1px solid var(--g-line); border-radius: 6px; }
+.g-title { font-weight: 700; font-size: 1.45rem; letter-spacing: .12em; color: var(--g-amber); margin-right: 14px; }
+.g-top label { color: var(--g-dim); font-size: 1rem; letter-spacing: .05em; }
+.g-btn { font-family: inherit; font-weight: 700; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  background: linear-gradient(#2c372d, #1f271f); color: var(--g-text); border: 1px solid var(--g-line); border-radius: 4px; padding: 4px 12px; }
+.g-btn:hover:not(:disabled) { border-color: var(--g-amber); color: #fff; }
+.g-btn:disabled { opacity: .4; cursor: not-allowed; }
+.g-btn.amber { background: linear-gradient(#a8771f, #7a5412); color: #fff; border-color: #c89234; }
+.g-btn.small { font-size: .8rem; padding: 2px 9px; }
+.g-select { font-family: inherit; font-weight: 700; font-size: 1.05rem; background: #0e120f; color: var(--g-text); border: 1px solid var(--g-line); border-radius: 4px; padding: 3px 8px; min-width: 170px; }
+.g-spacer { flex: 1; }
+.g-form { display: none; gap: 8px; align-items: center; margin-top: 8px; padding: 8px 12px; background: rgba(0,0,0,.45); border: 1px solid var(--g-amber2); border-radius: 6px; flex-wrap: wrap; }
+.g-form.on { display: flex; }
+.g-form input { font-family: inherit; font-size: 1.05rem; background: #0e120f; color: var(--g-text); border: 1px solid var(--g-line); border-radius: 4px; padding: 3px 8px; width: 230px; }
+.g-form .msg { color: var(--g-red); font-size: .95rem; }
+.g-body { display: grid; grid-template-columns: minmax(250px, 34%) 1fr; gap: 12px; margin-top: 12px; }
+.game.ingame .g-body { grid-template-columns: minmax(250px, 460px); justify-content: center; }
+.game.ingame #catalog { display: none; }
+.g-ro { display: none; color: var(--g-dim); font-size: .92rem; margin: -4px 0 8px; }
+.game.ingame .g-ro { display: block; }
+@media (max-width: 760px) { .g-body { grid-template-columns: 1fr; } }
+.g-panel { background: rgba(27,33,28,.92); border: 1px solid var(--g-line); border-radius: 6px; padding: 10px; }
+.g-tabs { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; }
+.g-tabs .lab { color: var(--g-dim); margin-right: 4px; letter-spacing: .05em; }
+.g-tab { width: 38px; height: 32px; font-family: inherit; font-weight: 700; font-size: 1.15rem; cursor: pointer; border-radius: 4px;
+  background: #151a16; color: var(--g-dim); border: 1px solid var(--g-line); }
+.g-tab[aria-selected="true"] { background: linear-gradient(#d39a32, #94661a); color: #111; border-color: #e7b555; }
+.g-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--g-line);
+  border-radius: 5px; background: var(--g-panel2); margin-bottom: 8px; min-height: 58px; }
+.g-row .slot { color: var(--g-dim); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; grid-column: 1 / 4; margin-bottom: -6px; }
+.g-row .pic { width: 64px; height: 28px; color: #9aa592; }
+.g-row .name { font-weight: 700; font-size: 1.1rem; }
+.g-row.empty .name { color: var(--g-dim); font-weight: 500; font-style: italic; }
+.g-row.locked { opacity: .55; background: repeating-linear-gradient(135deg, #1b201c 0 8px, #202620 8px 16px); }
+.g-gren { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.g-gren .g-row { grid-template-columns: 34px 1fr; min-height: 70px; }
+.g-gren .g-row .slot { grid-column: 1 / 3; }
+.g-gren .g-row .pic { width: 34px; }
+.g-gren .g-row .g-btn { grid-column: 1 / 3; justify-self: start; }
+.g-status { margin-top: 6px; padding: 7px 10px; border-radius: 5px; background: rgba(0,0,0,.4); border: 1px solid var(--g-line); font-size: 1rem; min-height: 38px; }
+.g-status .ok { color: var(--g-green); font-weight: 700; }
+.g-status .no { color: var(--g-red); font-weight: 700; }
+.g-ingame { display: none; margin-top: 8px; }
+.game.ingame .g-ingame { display: block; }
+.g-ingame .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.g-hand { color: var(--g-dim); font-size: .95rem; }
+.g-hand b { color: var(--g-text); }
+.g-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.g-filter { font-family: inherit; font-weight: 700; font-size: .95rem; letter-spacing: .05em; cursor: pointer; padding: 3px 12px; border-radius: 4px;
+  background: #151a16; color: var(--g-dim); border: 1px solid var(--g-line); }
+.g-filter[aria-pressed="true"] { background: #2e3a2f; color: var(--g-amber); border-color: var(--g-amber2); }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.g-card { position: relative; text-align: left; cursor: pointer; font-family: inherit; color: var(--g-text); background: linear-gradient(#262f27, #1a201b);
+  border: 1px solid var(--g-line); border-radius: 5px; padding: 8px 8px 6px; min-height: 92px; display: flex; flex-direction: column; gap: 2px; }
+.g-card:hover { border-color: var(--g-amber); }
+.g-card:focus-visible, .g-btn:focus-visible, .g-tab:focus-visible, .g-filter:focus-visible { outline: 2px solid var(--g-amber); outline-offset: 1px; }
+.g-card .pic { height: 30px; color: #8d9886; }
+.g-card .nm { font-weight: 700; font-size: 1.08rem; line-height: 1.1; }
+.g-card .kind { font-size: .78rem; color: var(--g-dim); letter-spacing: .06em; text-transform: uppercase; }
+.g-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+.g-badge { font-size: .72rem; font-weight: 700; padding: 0 6px; border-radius: 3px; background: #3a2c10; color: var(--g-amber); border: 1px solid var(--g-amber2); }
+.g-note { color: var(--g-dim); font-style: italic; padding: 18px 6px; }
+.g-flash { animation: flash .6s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 2px var(--g-amber) inset; } to { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .g-flash { animation: none; } }
+.dec { border: 2px solid var(--warn); border-radius: 10px; padding: 4px 14px 10px; background: var(--card); margin: 12px 0; }
+.dec h3 { color: var(--warn); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>P15aq: inventory loadouts</h1>
+<p class="sub">Design proposal for the human. Architect agent, 2026-12-09. Nothing is built yet. You approved this proposal on 2026-12-09 ("Approve"): every decision below is made.</p>
+
+<h2 id="summary">1. What we will build</h2>
+<p>
+Each player keeps <b>profiles</b> on their own computer. A profile holds <b>3 loadouts</b>. A loadout has 5 slots: primary, secondary,
+melee (shown but locked, there is no melee weapon yet), explosive grenade (M61) and flashbang. You set them up in a new
+<b>Loadouts</b> screen in the game menu. When you join a game, the game sends your selected loadout to the server. At every spawn,
+at every new game and at every bomb-defuse round start, the server <b>removes</b> everything you carry (never drops it on the ground) and gives you exactly your loadout
+with full ammo. An empty slot gives nothing. This works the same in single-player and multiplayer, in every mode. Bots do not change.
+In a match you can press <b>B</b> to choose <b>another of your 3 loadouts</b> (you cannot edit them in game). It is given at once only if you have not used any weapon since you spawned (no shot, reload, scope, fire-mode switch, pin pull or throw) and you are within 10 m of your spawn point; otherwise at your next spawn.
+</p>
+<div class="steps">
+  <div class="step"><b>Task 1: P15aq.1, the server gives the loadout</b>The profile file, sending the loadout, checking it, strip and give at spawn. Game code only. <small>Can start first.</small></div>
+  <div class="step"><b>Task 2: P15aq.2, the Loadouts screen</b>Profiles and the two-panel screen in the menu. <small>Option B approved: no engine edit.</small></div>
+  <div class="step"><b>Task 3: P15aq.3, change with B</b>A read-only screen in game: choose loadout 1, 2 or 3 and click "Use now"; the server's rule decides. <small>After task 2.</small></div>
+</div>
+<div class="callout">
+  <b>Decided (you approved Option B): no engine edit.</b> You allowed an engine edit, but the stock engine already loads a menu library from the
+  mod's own folder (<code>tactical-force/bin/menu_amd64.dll</code>) before its own menu. So we build our own copy of the menu (a small fork of
+  FWGS's menu project, one new button) together with the game code. The engine stays stock. Section 3 compares both options.
+</div>
+
+<h2 id="mockup">2. Mockup of the Loadouts screen (it works: click it)</h2>
+<p>This is only a picture of the layout and the behaviour, with our own dark style (not CrossFire's art). Cards show names only; the grey shape is a
+placeholder. Click a card to put it into the matching slot of the selected loadout. Use the switch to see the in-game (B) version.</p>
+
+<div class="mock-controls">
+  <div class="seg" role="group" aria-label="Which screen">
+    <button type="button" id="modeMenu" aria-pressed="true">Main menu (before joining)</button>
+    <button type="button" id="modeGame" aria-pressed="false">In game (press B)</button>
+  </div>
+  <div class="sim" id="sim">
+    <label for="simState">Pretend the server says:</label>
+    <select id="simState">
+      <option value="allowed">Change allowed</option>
+      <option value="attacked">Locked: you have used a weapon</option>
+      <option value="far">Locked: more than 10 m from spawn</option>
+      <option value="mode">Locked: not allowed in this mode</option>
+    </select>
+  </div>
+</div>
+
+<div class="game" id="game">
+ <div class="g-inner">
+  <div class="g-top">
+    <span class="g-title">LOADOUTS</span>
+    <label for="profileSel">PROFILE</label>
+    <select class="g-select" id="profileSel" aria-label="Profile"></select>
+    <button class="g-btn" type="button" id="btnNew">New</button>
+    <button class="g-btn" type="button" id="btnRename">Rename</button>
+    <button class="g-btn" type="button" id="btnDelete">Delete</button>
+    <span class="g-spacer"></span>
+    <button class="g-btn" type="button" id="btnBack" title="Esc">Back</button>
+  </div>
+  <div class="g-form" id="nameForm">
+    <label for="nameInput" id="nameLabel">New profile name</label>
+    <input id="nameInput" maxlength="30" autocomplete="off">
+    <button class="g-btn amber" type="button" id="nameOk">OK</button>
+    <button class="g-btn" type="button" id="nameCancel">Cancel</button>
+    <span class="msg" id="nameMsg"></span>
+  </div>
+  <div class="g-form" id="delForm">
+    <span id="delText">Delete this profile?</span>
+    <button class="g-btn amber" type="button" id="delYes">Yes, delete</button>
+    <button class="g-btn" type="button" id="delNo">No</button>
+  </div>
+
+  <div class="g-body">
+    <section class="g-panel" aria-label="Loadout">
+      <div class="g-tabs" role="tablist" aria-label="Loadouts">
+        <span class="lab">LOADOUT</span>
+        <button class="g-tab" role="tab" data-tab="0">1</button>
+        <button class="g-tab" role="tab" data-tab="1">2</button>
+        <button class="g-tab" role="tab" data-tab="2">3</button>
+      </div>
+      <div class="g-ro">Read-only in game. Edit your loadouts in the main menu before you join.</div>
+      <div id="rows"></div>
+      <div class="g-ingame">
+        <div class="g-status" id="gStatus" aria-live="polite"></div>
+        <div class="row">
+          <button class="g-btn amber" type="button" id="btnUse">Use now</button>
+          <span class="g-hand" id="gHand"></span>
+        </div>
+      </div>
+      <div class="g-status" id="gMsg" aria-live="polite" style="margin-top:8px"></div>
+    </section>
+    <section class="g-panel" id="catalog" aria-label="Weapons">
+      <div class="g-filters" role="group" aria-label="Filter">
+        <button class="g-filter" type="button" data-f="all">ALL</button>
+        <button class="g-filter" type="button" data-f="primary">PRIMARY</button>
+        <button class="g-filter" type="button" data-f="secondary">SECONDARY</button>
+        <button class="g-filter" type="button" data-f="melee">MELEE</button>
+        <button class="g-filter" type="button" data-f="grenade">GRENADE</button>
+      </div>
+      <div class="g-grid" id="grid"></div>
+    </section>
+  </div>
+ </div>
+</div>
+<p class="sub" style="margin-top:8px">In the real game the same rules apply: at most 10 profiles, names of 1 to 24 characters, no two with the same
+name. Every change is saved at once. <b>In game (your decision, 2026-12-09)</b> the screen is read-only: no Remove buttons, no weapon list, no profile change. You only choose loadout 1, 2 or 3; "Use now" gives it at once if the server allows, otherwise you get it at your next spawn.</p>
+
+<h2 id="diagrams">3. How it works</h2>
+
+<figure>
+<svg viewBox="0 0 960 330" role="img" aria-label="Data flow: the profile file is read and saved by our menu library; the menu and client.dll put the selected loadout into the private userinfo key _tfl; the stock engine sends it to the server on join and on change; server.dll checks it and at spawn strips, gives full ammo and selects the primary.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <rect class="plain" x="15" y="40" width="185" height="92" rx="8" stroke-width="1.4"/>
+  <text class="t" x="28" y="64">Profile file</text>
+  <text class="mono" x="28" y="84">loadouts.json</text>
+  <text class="s" x="28" y="102">%APPDATA%\TacticalForce</text>
+  <text class="s" x="28" y="120">on your computer</text>
+
+  <rect class="fork" x="255" y="30" width="200" height="112" rx="8" stroke-width="1.6"/>
+  <text class="t" x="268" y="54">Menu library</text>
+  <text class="mono" x="268" y="73">menu_amd64.dll</text>
+  <text class="s" x="268" y="92">Loadouts screen (our code)</text>
+  <text class="s" x="268" y="110">+ small fork of the FWGS menu</text>
+  <text class="s" x="268" y="128">(one new button)</text>
+
+  <rect class="ours" x="255" y="200" width="200" height="100" rx="8" stroke-width="1.6"/>
+  <text class="t" x="268" y="224">client.dll (ours)</text>
+  <text class="s" x="268" y="244">reads the file at start</text>
+  <text class="s" x="268" y="262">B key, "Use now"</text>
+  <text class="s" x="268" y="280">shows the server's status</text>
+
+  <rect class="eng" x="510" y="30" width="165" height="270" rx="8" stroke-width="1.6"/>
+  <text class="t" x="523" y="54">Engine</text>
+  <text class="s" x="523" y="74">Xash3D FWGS</text>
+  <text class="s" x="523" y="92">stock, NOT changed</text>
+  <text class="s" x="523" y="130">carries:</text>
+  <text class="s" x="523" y="148">- userinfo _tfl</text>
+  <text class="s" x="523" y="166">- commands</text>
+  <text class="s" x="523" y="184">- messages</text>
+
+  <rect class="ours" x="730" y="30" width="215" height="112" rx="8" stroke-width="1.6"/>
+  <text class="t" x="743" y="54">server.dll (ours)</text>
+  <text class="s" x="743" y="74">checks every slot</text>
+  <text class="s" x="743" y="92">against the weapon list</text>
+  <text class="s" x="743" y="110">bad slot = empty + message</text>
+  <text class="s" x="743" y="128">keeps the latest loadout</text>
+
+  <rect class="ours" x="730" y="192" width="215" height="108" rx="8" stroke-width="1.6"/>
+  <text class="t" x="743" y="216">At spawn / new game</text>
+  <text class="s" x="743" y="236">1. remove all (keep the C4)</text>
+  <text class="s" x="743" y="254">2. give loadout, full ammo</text>
+  <text class="s" x="743" y="272">3. primary in hand</text>
+  <text class="s" x="743" y="290">bots: as today</text>
+
+  <path class="arrow" d="M200,78 L253,78" marker-end="url(#ah)" marker-start="url(#ah)"/>
+  <text class="lbl" x="210" y="70">read</text><text class="lbl" x="210" y="96">save</text>
+  <path class="arrow" d="M100,132 L100,250 L253,250" marker-end="url(#ah)"/>
+  <text class="lbl" x="110" y="242">read at start</text>
+  <path class="arrow" d="M455,86 L508,86" marker-end="url(#ah)"/>
+  <text class="lbl" x="462" y="78">_tfl</text>
+  <path class="arrow" d="M455,232 L508,232" marker-end="url(#ah)"/>
+  <text class="lbl" x="462" y="224">_tfl</text><text class="lbl" x="462" y="250">apply</text>
+  <path class="arrow" d="M508,272 L457,272" marker-end="url(#ah)"/>
+  <text class="lbl" x="462" y="292">status</text>
+  <path class="arrow" d="M675,80 L728,80" marker-end="url(#ah)"/>
+  <text class="lbl" x="678" y="72">on join</text>
+  <text class="lbl" x="678" y="98">+ change</text>
+  <path class="arrow" d="M728,126 L677,126" marker-end="url(#ah)"/>
+  <text class="lbl" x="679" y="142" style="font-size:10px">TFLoadout</text>
+  <path class="arrow" d="M837,142 L837,190" marker-end="url(#ah)"/>
+  <text class="lbl" x="843" y="172">loadout</text>
+</svg>
+<figcaption>Diagram 1. The loadout lives in a file on your computer, travels inside the private userinfo key <code>_tfl</code>, and the server alone decides what you get. Only green and yellow boxes are our code; the engine (grey) is not changed.</figcaption>
+<div class="legend"><span class="l-ours">our game code (PrimeXT fork)</span><span class="l-fork">menu fork (small) + our screen</span><span class="l-eng">stock engine, unchanged</span></div>
+</figure>
+
+<figure>
+<svg viewBox="0 0 1000 350" role="img" aria-label="Decision flow for B: the player presses B, a read-only screen opens where the player chooses loadout 1, 2 or 3 and clicks Use now, then the server checks four conditions in order: playing, mode allows, no weapon used since spawn (any shot, dry click, reload, scope, fire-mode switch, pin pull, throw or C4 plant), within 10 m. All yes: strip and give now. Any no: refused, the reason is shown and the change is saved for the next spawn.">
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <rect class="plain" x="15" y="15" width="200" height="56" rx="8" stroke-width="1.4"/>
+  <text class="t" x="28" y="39">Player presses B</text>
+  <text class="s" x="28" y="58">any mode, SP or MP</text>
+  <rect class="plain" x="265" y="15" width="330" height="56" rx="8" stroke-width="1.4"/>
+  <text class="t" x="278" y="39">Read-only screen: pick 1, 2 or 3</text>
+  <text class="s" x="278" y="58">no editing; MP keeps running, SP pauses</text>
+  <rect class="plain" x="645" y="15" width="200" height="56" rx="8" stroke-width="1.4"/>
+  <text class="t" x="658" y="39">Clicks "Use now"</text>
+  <text class="s" x="658" y="58">the server checks again</text>
+  <path class="arrow" d="M215,43 L263,43" marker-end="url(#ah2)"/>
+  <path class="arrow" d="M595,43 L643,43" marker-end="url(#ah2)"/>
+  <path class="arrow" d="M745,71 L745,95 L80,95 L80,112" marker-end="url(#ah2)"/>
+
+  <g>
+    <polygon class="plain" points="90,115 158,152 90,189 22,152" stroke-width="1.4"/>
+    <text class="s" x="90" y="148" text-anchor="middle">Alive and</text>
+    <text class="s" x="90" y="163" text-anchor="middle">playing?</text>
+    <polygon class="plain" points="280,115 348,152 280,189 212,152" stroke-width="1.4"/>
+    <text class="s" x="280" y="148" text-anchor="middle">Mode</text>
+    <text class="s" x="280" y="163" text-anchor="middle">allows it?</text>
+    <polygon class="plain" points="470,115 538,152 470,189 402,152" stroke-width="1.4"/>
+    <text class="s" x="470" y="141" text-anchor="middle" style="font-size:11px">No weapon</text><text class="s" x="470" y="155" text-anchor="middle" style="font-size:11px">used since</text>
+    <text class="s" x="470" y="169" text-anchor="middle" style="font-size:11px">spawn?</text>
+    <polygon class="plain" points="660,115 728,152 660,189 592,152" stroke-width="1.4"/>
+    <text class="s" x="660" y="148" text-anchor="middle">Within 10 m</text>
+    <text class="s" x="660" y="163" text-anchor="middle">(393.7 u)?</text>
+  </g>
+  <path class="arrow" d="M158,152 L210,152" marker-end="url(#ah2)"/><text class="lbl" x="162" y="144">yes</text>
+  <path class="arrow" d="M348,152 L400,152" marker-end="url(#ah2)"/><text class="lbl" x="352" y="144">yes</text>
+  <path class="arrow" d="M538,152 L590,152" marker-end="url(#ah2)"/><text class="lbl" x="542" y="144">yes</text>
+  <path class="arrow" d="M728,152 L778,152" marker-end="url(#ah2)"/><text class="lbl" x="732" y="144">yes</text>
+
+  <rect class="okbox" x="780" y="112" width="208" height="84" rx="8" stroke-width="1.6"/>
+  <text class="t" x="792" y="136">Apply now</text>
+  <text class="s" x="792" y="155">remove all (keep C4)</text>
+  <text class="s" x="792" y="172">give the chosen loadout</text>
+  <text class="s" x="792" y="189">full ammo, saved</text>
+
+  <path class="arrow" d="M90,189 L90,262" marker-end="url(#ah2)"/><text class="lbl" x="96" y="226">no</text>
+  <path class="arrow" d="M280,189 L280,262" marker-end="url(#ah2)"/><text class="lbl" x="286" y="226">no</text>
+  <path class="arrow" d="M470,189 L470,262" marker-end="url(#ah2)"/><text class="lbl" x="476" y="226">no</text>
+  <path class="arrow" d="M660,189 L660,262" marker-end="url(#ah2)"/><text class="lbl" x="666" y="226">no</text>
+  <rect class="nobox" x="12" y="264" width="756" height="72" rx="8" stroke-width="1.6"/>
+  <text class="t" x="28" y="290">Refused: weapons in hand do not change</text>
+  <text class="s" x="28" y="310">The screen says why ("you have used a weapon", "more than 10 m from your spawn point", ...).</text>
+  <text class="s" x="28" y="327">The chosen loadout is given at your next spawn. A spawn clears the weapon-used lock and sets a new 10 m point.</text>
+</svg>
+<figcaption>Diagram 2. The B change: in game you can only choose which of your 3 loadouts to use (no editing). The server checks the conditions in this order when "Use now" arrives; the first "no" is the reason shown. Any weapon action since your spawn locks the change until your next spawn (your decision, 2026-12-09). The client only shows the server's answer.</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 960 380" role="img" aria-label="Side-by-side comparison. Option A edits the engine: fork the engine and the menu, the Loadouts screen goes into the engine's shared menu.dll, the weapon list is copied, two forks to maintain. Option B, recommended: the engine stays stock, only the menu is forked with one button, the screen is game code built into the mod's own menu_amd64.dll, one fork.">
+  <text class="t" x="20" y="24">Option A: edit the engine</text>
+  <text class="t" x="500" y="24">Option B: the mod's own menu (recommended)</text>
+  <rect class="fork" x="20" y="40" width="440" height="58" rx="8" stroke-width="1.6"/>
+  <text class="t" x="34" y="63">Engine: FORKED (redplane/xash3d-fwgs)</text>
+  <text class="s" x="34" y="83">core code unchanged, but the fork must follow every upstream update</text>
+  <rect class="fork" x="20" y="108" width="440" height="78" rx="8" stroke-width="1.6"/>
+  <text class="t" x="34" y="131">Engine menu (mainui): FORKED, holds the screen</text>
+  <text class="s" x="34" y="151">built by build-engine.bat into dist\x64\menu.dll</text>
+  <text class="s" x="34" y="169">every game started with this engine sees "Loadouts"</text>
+  <rect class="fork" x="20" y="196" width="440" height="58" rx="8" stroke-width="1.6"/>
+  <text class="t" x="34" y="219">Weapon list: COPIED into the menu fork</text>
+  <text class="s" x="34" y="239">two copies to keep equal (a test compares them)</text>
+  <rect class="ours" x="20" y="264" width="440" height="58" rx="8" stroke-width="1.6"/>
+  <text class="t" x="34" y="287">Game code (PrimeXT): server + client parts</text>
+  <text class="s" x="34" y="307">same as in option B</text>
+  <text class="s" x="20" y="350">Repositories to maintain: PrimeXT + engine fork + menu fork = 3</text>
+  <text class="s" x="20" y="368">CLAUDE.md: the rule "never edit the engine" gets an exception</text>
+
+  <line x1="480" y1="36" x2="480" y2="372" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+
+  <rect class="eng" x="500" y="40" width="440" height="58" rx="8" stroke-width="1.6"/>
+  <text class="t" x="514" y="63">Engine: stock FWGS, NOT changed</text>
+  <text class="s" x="514" y="83">it loads tactical-force\bin\menu_amd64.dll first</text>
+  <rect class="fork" x="500" y="108" width="440" height="78" rx="8" stroke-width="1.6"/>
+  <text class="t" x="514" y="131">Menu (mainui): small fork, ONE new button</text>
+  <text class="s" x="514" y="151">a submodule of PrimeXT (external/mainui_cpp)</text>
+  <text class="s" x="514" y="169">kept on the same version the engine uses</text>
+  <rect class="ours" x="500" y="196" width="440" height="58" rx="8" stroke-width="1.6"/>
+  <text class="t" x="514" y="219">Loadouts screen: our code in PrimeXT menu/</text>
+  <text class="s" x="514" y="239">built with the game; shares the weapon list with the server</text>
+  <rect class="ours" x="500" y="264" width="440" height="58" rx="8" stroke-width="1.6"/>
+  <text class="t" x="514" y="287">Game code (PrimeXT): server + client parts</text>
+  <text class="s" x="514" y="307">the same in both options</text>
+  <text class="s" x="500" y="350">Repositories to maintain: PrimeXT + menu fork = 2</text>
+  <text class="s" x="500" y="368">CLAUDE.md: "never edit the engine" stays true</text>
+</svg>
+<figcaption>Diagram 3. Both options give you the same screen. Option B changes less, keeps the engine stock, and keeps one weapon list for server, client and menu.</figcaption>
+</figure>
+
+<h2 id="formats">4. Storage, network and rules</h2>
+
+<h3>The profile file</h3>
+<p>One file per Windows user: <code>%APPDATA%\TacticalForce\loadouts.json</code>. Test runs by the agents use their own folder
+(<code>TF_LOADOUT_DIR</code>), so they never touch your profiles. The file names weapons by their class name.</p>
+<pre><code>{
+  "format": 1,
+  "selectedProfile": "Linh",
+  "profiles": [
+    { "name": "Linh", "selectedLoadout": 1,
+      "loadouts": [
+        { "primary": "weapon_ak47", "secondary": "weapon_glock17", "melee": "", "explosive": "weapon_m61", "flash": "weapon_flashbang" },
+        { "primary": "weapon_awp",  "secondary": "weapon_hkusp",   "melee": "", "explosive": "",           "flash": "weapon_flashbang" },
+        { "primary": "",            "secondary": "weapon_coltpython", "melee": "", "explosive": "", "flash": "" }
+      ] }
+  ]
+}</code></pre>
+<p>If the file cannot be read, the game starts with no profile and tells you. It never overwrites that file silently: the first save keeps
+the old file as <code>loadouts.unreadable-&lt;date&gt;.json</code>.</p>
+
+<h3>What goes over the network</h3>
+<table>
+  <tr><th>Name</th><th>Direction</th><th>Content</th></tr>
+  <tr><td><code>_tfl</code> (userinfo key)</td><td>client to server, on join and on every change</td><td><code>1,ak47,glock17,,m61,flashbang</code>: version, then primary, secondary, melee, explosive, flash. At most 63 characters. Keys starting with <code>_</code> are never sent to other players.</td></tr>
+  <tr><td><code>tf_loadout_apply &lt;value&gt;</code></td><td>client to server ("Use now")</td><td>the same value; the server checks the B rule and applies or refuses</td></tr>
+  <tr><td><code>tf_loadout_status</code></td><td>client to server (B pressed)</td><td>asks for the current status</td></tr>
+  <tr><td><code>TFLoadout</code> (message, 2 bytes)</td><td>server to client</td><td>the status (allowed or the reason) and the event (status, applied, refused); sent when it changes</td></tr>
+</table>
+
+<h3>How the server checks a loadout</h3>
+<ul>
+  <li>Only the 19 weapons in the game's list can be chosen: 14 primaries, 3 secondaries, the M61 and the flashbang. Each only in its own slot.</li>
+  <li>An unknown name, a weapon in the wrong slot, the C4, a test weapon or anything in the melee slot: that slot is empty, the rest is kept, and you
+      get a message such as <i>"Loadout: Glock 17 was not given (it is not a primary weapon)"</i>.</li>
+  <li>A broken value (too long, wrong number of fields, wrong version): the whole loadout is empty, with one message. The server never crashes, and
+      many changes in a row only cost a text compare (the log is limited).</li>
+  <li>Full ammo: a full magazine and the full reserve of the weapon's ammo type; 2 M61 and 2 flashbangs. Two weapons sharing an ammo type (MAC-10 and
+      HK USP) get one full reserve, not two.</li>
+  <li>Removing is never dropping: no weapon box is left on the ground. A grenade with its pin pulled is made safe first. The bomb-defuse C4 is never lost to a strip: at a round start it is handed out after the loadouts.</li>
+  <li>Bomb defuse: every round start gives everyone their loadout again, also players who survived the last round (your NQ-5 answer).</li>
+  <li>After equipping, the primary is in your hands, else the secondary, else a grenade.</li>
+</ul>
+
+<h2 id="open">5. Open points from the goal (already answered with an assumption)</h2>
+<p>You can keep these as they are or change any of them.</p>
+<table>
+  <tr><th>#</th><th>Question</th><th>Assumption used</th></tr>
+  <tr><td>OQ-A</td><td>Bomb defuse: is "a new game" each round or a new match?</td><td><span class="tag assumed">decided by you</span> <b>Every round.</b> At every round start every player (alive or dead) loses what they carry, including picked-up weapons, and gets exactly their selected loadout. Bots do not change. The C4 is still handed out by the mode after the loadouts. (Your NQ-5 answer.)</td></tr>
+  <tr><td>OQ-B</td><td>Which modes allow the B change?</td><td><span class="tag assumed">assumed</span> Every mode (the 10 m and weapon-used rules still apply). One switch per mode exists in the code if you want to forbid one later.</td></tr>
+  <tr><td>OQ-C</td><td>What locks the B change?</td><td><span class="tag assumed">decided by you</span> <i>"As long as the weapon is triggered like reload, mid-throw, ..., the load out cannot be changed anymore."</i> <b>Any weapon action</b> since your spawn locks it until your next spawn: a shot or a dry-fire click, starting a reload, scope / zoom, the fire-mode switch (T), pulling a pin, throwing, trying to plant the C4. Switching weapons, moving, looking, using (E) and dropping (G) do not lock it. A pressed key counts even if the weapon does nothing (for example R with a full magazine).</td></tr>
+  <tr><td>OQ-D</td><td>The C4 when stripping</td><td><span class="tag assumed">assumed</span> The C4 is mode equipment, not part of the loadout: it is kept.</td></tr>
+  <tr><td>OQ-E</td><td>Single-player level change and saved games</td><td><span class="tag assumed">assumed</span> Not a new game: you keep what you carry. A new game or a new map from the menu gives the loadout.</td></tr>
+  <tr><td>OQ-F</td><td>Profile limits</td><td><span class="tag assumed">assumed</span> Up to 10 profiles, names 1-24 characters, unique; create, rename, delete (with a confirm); the last one is preselected; no profile switch in a match.</td></tr>
+  <tr><td>OQ-G</td><td>Small B details</td><td><span class="tag assumed">assumed</span> B is the default key (can be rebound); a refused change still opens the screen and the chosen loadout is used at your next spawn; <b>decided by you 2026-12-09: in game the screen is read-only (no Remove, no weapon list); you only choose loadout 1, 2 or 3</b>; a change does not reset the spawn point or the weapon-used lock; primary in hand after any equip.</td></tr>
+</table>
+
+<h2 id="decisions">6. Your decisions (all made, 2026-12-09)</h2>
+<p>You answered NQ-5 and the read-only in-game screen yourself, then approved every other default with "Approve" on 2026-12-09.</p>
+
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-3: Edit the engine (A) or use the mod's own menu (B)? <span class="tag assumed">decided by you (default approved)</span></h3>
+  <p><b>Decided: Option B.</b> No engine change. We fork only the FWGS menu project (one "Loadouts" button) and build it with the game into
+  <code>tactical-force/bin/menu_amd64.dll</code>; the stock engine loads it first. Option A forks the engine and the menu, puts the screen into
+  the engine's shared menu, and copies the weapon list. This decision blocks task 2 and task 3.</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-1: Maps that give weapons at spawn (<code>game_player_equip</code>) <span class="tag assumed">decided by you (default approved)</span></h3>
+  <p><b>Decided (default):</b> remove all, then the map's items, then your loadout. Your loadout wins a slot the map also filled; a slot you left empty keeps
+  the map's item. Bots unchanged. <i>Other choices:</i> ignore the map's items for players, or let the map win.</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-2: Where the profile file lives <span class="tag assumed">decided by you (default approved)</span></h3>
+  <p><b>Decided (default):</b> <code>%APPDATA%\TacticalForce\loadouts.json</code> (per Windows user, survives a reinstall). <i>Other choice:</i> inside the game folder (one set per installation).</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-4: How you put a weapon in, how you confirm in game <span class="tag assumed">decided by you (default approved)</span></h3>
+  <p><b>Decided (default):</b> in the main menu, click a card and it goes into its own slot (as in the mockup). In game, you choose a tab and click "Use now";
+  closing the screen without it keeps your current weapons and the chosen loadout is used at your next spawn. <i>Other choices:</i> also drag and drop in the
+  menu; in game, apply as soon as a tab is chosen.</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-5: Bomb defuse rounds <span class="tag assumed">decided by you</span></h3>
+  <p><i>Your answer:</i> "No, player will not keep the weapon they picked up, the weapon will be given based on the inventory he selects."
+  <b>So:</b> at every round start (round 1 and every later round) every player is stripped (never dropped) and given exactly their loadout with full
+  ammo, survivors too. Bots are unchanged. The C4 is given after the loadouts, so the strip never takes it.</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">In game the loadout cannot be edited <span class="tag assumed">decided by you</span></h3>
+  <p><i>Your answer (2026-12-09):</i> "In the in-game menu, there will be no Remove button, player can only remove the inventory when he is in the game
+  launcher, when he joins the game, he cannot change anything in the selected loadout." <b>So:</b> while connected (B, or Loadouts in the Esc menu) the
+  screen shows the 3 loadouts read-only, without Remove buttons and without the weapon list. You only choose which loadout to use. Editing and profiles
+  are only in the main menu before you join.</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-6: B after a single-player level change or a loaded save <span class="tag assumed">decided by you (default approved)</span></h3>
+  <p><b>Decided (default):</b> there is no new spawn point, so "Use now" is refused until your next spawn ("no spawn point since the level change"); the
+  chosen loadout is saved for it. <i>Other choice:</i> your position at the level change counts as a new spawn point.</p>
+</div>
+<div class="dec" style="border-color:var(--ok)">
+  <h3 style="color:var(--ok)">NQ-7: Name and place of the menu entry <span class="tag assumed">decided by you (default approved)</span></h3>
+  <p><b>Decided (default):</b> "Loadouts", in the main menu under "Multiplayer", and also in the in-game Esc menu. <i>Other choices:</i> inside Multiplayer or Configuration; another name such as "Inventory".</p>
+</div>
+
+<h3>Also important to know</h3>
+<ul>
+  <li>After task 1, a player with no profile spawns with nothing (your Q7 answer). Agents' test runs will set up their own test profile.</li>
+  <li>A new rule for every future weapon: it must also get a row in the loadout weapon list, or a self-test fails (like the FGD rule). Approved by you; it goes into CLAUDE.md and the agent files with task 1.</li>
+  <li>When task 2 lands, CLAUDE.md and the three agent files get the menu fork flow (branch <code>tf/&lt;slug&gt;</code>, PR, tag
+      <code>tf-menu-base-N</code>, then a PrimeXT bump), with the text you approved.</li>
+</ul>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var CAT = [
+    ["weapon_ak47","AK-47","primary","rifle"],["weapon_ar10","AR-10","primary","rifle"],["weapon_auga1","AUG A1","primary","rifle"],
+    ["weapon_awp","AWP","primary","sniper"],["weapon_dragunov","Dragunov","primary","sniper"],["weapon_famasg2","FAMAS G2","primary","rifle"],
+    ["weapon_m3","M3","primary","shotgun"],["weapon_m4a1","M4A1","primary","rifle"],["weapon_mac10","MAC-10","primary","smg"],
+    ["weapon_mp7","MP7","primary","smg"],["weapon_p90","P90","primary","smg"],["weapon_scout","Scout","primary","sniper"],
+    ["weapon_sg552","SG 552","primary","rifle"],["weapon_xm1014","XM1014","primary","shotgun"],
+    ["weapon_hkusp","HK USP","secondary","pistol"],["weapon_coltpython","Colt Python","secondary","pistol"],["weapon_glock17","Glock 17","secondary","pistol"],
+    ["weapon_m61","M61","explosive","grenade"],["weapon_flashbang","Flashbang","flash","flash"]
+  ].map(function (r) { return { cls: r[0], name: r[1], slot: r[2], shape: r[3] }; });
+  var BY = {}; CAT.forEach(function (c) { BY[c.cls] = c; });
+  var SLOTS = [
+    { key: "primary", label: "Primary" }, { key: "secondary", label: "Secondary" }, { key: "melee", label: "Melee" },
+    { key: "explosive", label: "Explosive grenade" }, { key: "flash", label: "Flashbang" }
+  ];
+  var KIND = { primary: "Primary", secondary: "Secondary", explosive: "Grenade", flash: "Grenade" };
+  var STATUS = {
+    allowed: { ok: true, text: "Change allowed" },
+    attacked: { ok: false, text: "Locked: you have used a weapon" },
+    far: { ok: false, text: "Locked: more than 10 m from your spawn point" },
+    mode: { ok: false, text: "Locked: not allowed in this mode" }
+  };
+  function emptyL() { return { primary: "", secondary: "", melee: "", explosive: "", flash: "" }; }
+  function L(p, s, e, f) { var l = emptyL(); l.primary = p || ""; l.secondary = s || ""; l.explosive = e || ""; l.flash = f || ""; return l; }
+  var st = {
+    profiles: [
+      { name: "Linh", sel: 0, loadouts: [ L("weapon_ak47","weapon_glock17","weapon_m61","weapon_flashbang"), L("weapon_awp","weapon_hkusp","","weapon_flashbang"), L("weapon_ak47","weapon_coltpython") ] },
+      { name: "Practice", sel: 0, loadouts: [ emptyL(), emptyL(), emptyL() ] }
+    ],
+    cur: 0, filter: "all", ingame: false, sim: "allowed", form: null,
+    inHand: null
+  };
+  st.inHand = JSON.parse(JSON.stringify(st.profiles[0].loadouts[0]));
+
+  var $ = function (id) { return document.getElementById(id); };
+  var game = $("game");
+
+  function shapeSvg(shape) {
+    var p;
+    switch (shape) {
+      case "knife": p = '<path d="M4 13h22v5H4z"/><path d="M28 12h4v7h-4z"/><path d="M32 13h40l10 2-10 3H32z"/>'; break;
+      case "pistol": p = '<path d="M8 8h30v6H22l-3 12h-7l2-12H8z"/>'; break;
+      case "grenade": p = '<ellipse cx="22" cy="18" rx="9" ry="11"/><rect x="18" y="3" width="8" height="5"/><path d="M26 5h8v3h-8z"/>'; break;
+      case "flash": p = '<rect x="14" y="7" width="16" height="22" rx="3"/><rect x="18" y="2" width="8" height="5"/><path d="M26 4h8v3h-8z"/>'; break;
+      case "sniper": p = '<path d="M2 14h52l6-2h28v5H62l-8 2-2 9h-6l2-9H14l-4 6H2z"/><rect x="30" y="7" width="22" height="5" rx="2"/>'; break;
+      case "shotgun": p = '<path d="M2 13h40v5H30l-2 3H18l-3 6H6l3-8H2z"/><rect x="42" y="13" width="44" height="3"/><rect x="42" y="17" width="34" height="3"/>'; break;
+      case "smg": p = '<path d="M14 11h40v7H44l-2 10h-6l1-10H28l-2 5h-6l1-5h-7z"/><rect x="54" y="13" width="12" height="3"/>'; break;
+      default: p = '<path d="M2 13h20l4-2h44v6H46l-3 11h-6l2-11H30l-2 4h-8l-4 6H6l4-10H2z"/><rect x="70" y="13" width="18" height="3"/>';
+    }
+    return '<svg class="pic" viewBox="0 0 90 30" fill="currentColor" aria-hidden="true">' + p + '</svg>';
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function prof() { return st.profiles[st.cur] || null; }
+  function msg(text, cls) { $("gMsg").innerHTML = cls ? '<span class="' + cls + '">' + esc(text) + '</span>' : esc(text); }
+
+  function renderTop() {
+    var sel = $("profileSel");
+    sel.innerHTML = st.profiles.length ? st.profiles.map(function (p, i) { return '<option value="' + i + '"' + (i === st.cur ? " selected" : "") + '>' + esc(p.name) + '</option>'; }).join("")
+                                       : '<option>(no profile)</option>';
+    sel.disabled = st.ingame || !st.profiles.length;
+    ["btnNew","btnRename","btnDelete"].forEach(function (id) { $(id).style.display = st.ingame ? "none" : ""; });
+    $("btnRename").disabled = $("btnDelete").disabled = !st.profiles.length;
+    $("nameForm").classList.toggle("on", st.form === "new" || st.form === "rename");
+    $("delForm").classList.toggle("on", st.form === "delete");
+  }
+  function renderTabs() {
+    var p = prof();
+    document.querySelectorAll(".g-tab").forEach(function (b) {
+      var on = p && +b.dataset.tab === p.sel;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.disabled = !p;
+    });
+  }
+  function rowHtml(s) {
+    var p = prof(), l = p ? p.loadouts[p.sel] : null;
+    if (s.key === "melee") return '<div class="g-row locked"><span class="slot">Melee (locked)</span>' + shapeSvg("knife") + '<span class="name">No melee weapon yet</span><span></span></div>';
+    var w = l && l[s.key] ? BY[l[s.key]] : null;
+    return '<div class="g-row' + (w ? "" : " empty") + '" data-slotrow="' + s.key + '"><span class="slot">' + s.label + '</span>' +
+      (w ? shapeSvg(w.shape) : '<span></span>') + '<span class="name">' + (w ? esc(w.name) : "Empty") + '</span>' +
+      (w && !st.ingame ? '<button class="g-btn small" type="button" data-remove="' + s.key + '">Remove</button>' : '<span></span>') + '</div>';
+  }
+  function renderRows(flashKey) {
+    var p = prof();
+    if (!p) {
+      $("rows").innerHTML = '<div class="g-note">Create a profile to start.<br><br><button class="g-btn amber" type="button" id="btnCreate0">Create profile</button></div>';
+      var b = $("btnCreate0"); if (b) b.onclick = function () { openForm("new"); };
+      return;
+    }
+    var main = SLOTS.slice(0, 3).map(rowHtml).join("");
+    var gren = '<div class="g-gren">' + SLOTS.slice(3).map(rowHtml).join("") + '</div>';
+    $("rows").innerHTML = main + gren;
+    if (flashKey) { var r = document.querySelector('[data-slotrow="' + flashKey + '"]'); if (r) r.classList.add("g-flash"); }
+    document.querySelectorAll("[data-remove]").forEach(function (b) {
+      b.onclick = function () { var k = b.dataset.remove; var l = prof().loadouts[prof().sel]; var was = BY[l[k]]; l[k] = ""; msg("Removed " + (was ? was.name : "") + ". Saved."); render(); };
+    });
+  }
+  function marks(cls) {
+    var p = prof(); if (!p) return [];
+    var out = [];
+    p.loadouts.forEach(function (l, i) { SLOTS.forEach(function (s) { if (l[s.key] === cls && out.indexOf(i + 1) < 0) out.push(i + 1); }); });
+    return out;
+  }
+  function renderGrid() {
+    var f = st.filter;
+    document.querySelectorAll(".g-filter").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.f === f ? "true" : "false"); });
+    var list = CAT.filter(function (c) {
+      return f === "all" || (f === "grenade" ? (c.slot === "explosive" || c.slot === "flash") : c.slot === f);
+    });
+    if (!list.length) { $("grid").innerHTML = '<div class="g-note">No melee weapon is available yet.</div>'; return; }
+    $("grid").innerHTML = list.map(function (c) {
+      var m = marks(c.cls);
+      return '<button class="g-card" type="button" data-cls="' + c.cls + '" aria-label="' + esc(c.name) + (m.length ? ", in loadout " + m.join(" and ") : "") + '">' +
+        shapeSvg(c.shape) + '<span class="nm">' + esc(c.name) + '</span><span class="kind">' + KIND[c.slot] + '</span>' +
+        '<span class="g-badges">' + m.map(function (n) { return '<span class="g-badge">LOADOUT ' + n + '</span>'; }).join("") + '</span></button>';
+    }).join("");
+    document.querySelectorAll(".g-card").forEach(function (b) { b.onclick = function () { place(b.dataset.cls); }; });
+  }
+  function handText(l) {
+    var names = ["primary","secondary","explosive","flash"].map(function (k) { return l[k] ? BY[l[k]].name : null; }).filter(Boolean);
+    return names.length ? names.join(", ") : "nothing";
+  }
+  function renderIngame() {
+    game.classList.toggle("ingame", st.ingame);
+    $("sim").classList.toggle("on", st.ingame);
+    var s = STATUS[st.sim];
+    $("gStatus").innerHTML = '<span class="' + (s.ok ? "ok" : "no") + '">' + esc(s.text) + '</span>' + (s.ok ? "" : '<br><span style="color:#8c9585">The chosen loadout will be used at your next spawn.</span>');
+    $("btnUse").disabled = !s.ok || !prof();
+    $("gHand").innerHTML = 'In your hands now: <b>' + esc(handText(st.inHand)) + '</b>';
+  }
+  function render(flashKey) { renderTop(); renderTabs(); renderRows(flashKey); renderGrid(); renderIngame(); }
+
+  function place(cls) {
+    var p = prof(), c = BY[cls];
+    if (st.ingame) { msg("In game the loadout cannot be edited.", "no"); return; }
+    if (!p) { msg("Create a profile first.", "no"); return; }
+    p.loadouts[p.sel][c.slot] = cls;
+    msg(c.name + " is now the " + SLOTS.filter(function (s) { return s.key === c.slot; })[0].label.toLowerCase() + " of loadout " + (p.sel + 1) + ". Saved.");
+    render(c.slot);
+  }
+  function openForm(kind) {
+    st.form = kind;
+    $("nameMsg").textContent = "";
+    if (kind === "new" || kind === "rename") {
+      $("nameLabel").textContent = kind === "new" ? "New profile name" : "Rename profile";
+      $("nameInput").value = kind === "rename" && prof() ? prof().name : "";
+    }
+    if (kind === "delete" && prof()) $("delText").textContent = 'Delete profile "' + prof().name + '"?';
+    renderTop();
+    if (kind !== "delete") $("nameInput").focus();
+  }
+  function checkName(name, renaming) {
+    if (!name.length) return "Use 1 to 24 characters.";
+    if (name.length > 24) return "Use 1 to 24 characters.";
+    if (/["\\\u0000-\u001f]/.test(name)) return "This character cannot be used.";
+    var dup = st.profiles.some(function (p, i) { return i !== renaming && p.name.toLowerCase() === name.toLowerCase(); });
+    if (dup) return "A profile with this name already exists.";
+    if (renaming < 0 && st.profiles.length >= 10) return "You can have at most 10 profiles.";
+    return "";
+  }
+  $("nameOk").onclick = function () {
+    var name = $("nameInput").value.trim(), renaming = st.form === "rename" ? st.cur : -1;
+    var err = checkName(name, renaming);
+    if (err) { $("nameMsg").textContent = err; return; }
+    if (renaming >= 0) { st.profiles[st.cur].name = name; msg("Profile renamed. Saved."); }
+    else { st.profiles.push({ name: name, sel: 0, loadouts: [emptyL(), emptyL(), emptyL()] }); st.cur = st.profiles.length - 1; msg('Profile "' + name + '" created. Saved.'); }
+    st.form = null; render();
+  };
+  $("nameInput").addEventListener("keydown", function (e) { if (e.key === "Enter") $("nameOk").click(); if (e.key === "Escape") $("nameCancel").click(); });
+  $("nameCancel").onclick = function () { st.form = null; renderTop(); };
+  $("delNo").onclick = function () { st.form = null; renderTop(); };
+  $("delYes").onclick = function () {
+    var gone = st.profiles.splice(st.cur, 1)[0];
+    if (st.cur >= st.profiles.length) st.cur = st.profiles.length - 1;
+    st.form = null; msg('Profile "' + gone.name + '" deleted.'); render();
+  };
+  $("btnNew").onclick = function () { openForm("new"); };
+  $("btnRename").onclick = function () { openForm("rename"); };
+  $("btnDelete").onclick = function () { openForm("delete"); };
+  $("btnBack").onclick = function () { msg(st.ingame ? "Back to the game (Esc or B)." : "Back to the main menu (Esc)."); };
+  $("profileSel").onchange = function () { st.cur = +this.value; msg("Profile selected. Saved."); render(); };
+  document.querySelectorAll(".g-tab").forEach(function (b) { b.onclick = function () { var p = prof(); if (!p) return; p.sel = +b.dataset.tab; msg(st.ingame ? "Loadout " + (p.sel + 1) + " chosen. Click Use now, or you get it at your next spawn." : "Loadout " + (p.sel + 1) + " selected. Saved."); render(); }; });
+  document.querySelectorAll(".g-filter").forEach(function (b) { b.onclick = function () { st.filter = b.dataset.f; renderGrid(); }; });
+  $("btnUse").onclick = function () {
+    var p = prof(); if (!p) return;
+    st.inHand = JSON.parse(JSON.stringify(p.loadouts[p.sel]));
+    msg("Loadout changed. You now carry: " + handText(st.inHand) + ".", "ok");
+    renderIngame();
+  };
+  $("simState").onchange = function () { st.sim = this.value; renderIngame(); };
+  function setMode(ingame) {
+    st.ingame = ingame; st.form = null;
+    $("modeMenu").setAttribute("aria-pressed", ingame ? "false" : "true");
+    $("modeGame").setAttribute("aria-pressed", ingame ? "true" : "false");
+    msg(ingame ? "In game: read-only. Choose loadout 1, 2 or 3, then click Use now." : "");
+    render();
+  }
+  $("modeMenu").onclick = function () { setMode(false); };
+  $("modeGame").onclick = function () { setMode(true); };
+  render();
+})();
+</script>
+</body>
+</html>
