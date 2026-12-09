@@ -1,0 +1,242 @@
+TFSWITCH instant from=hk-usp to=mp7 side=server p=2
+===FUNC bot-begin 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=knife slot=2 action=Give
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEE set w=knife model=read missing=none side=client t=31.253
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=31.253
+===FUNC bot-player-target-in-reach 
+TFMELEETEST multiplayer target: ok   client #2 (Alpha) at dist 40 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=2 class=player dist=24.0 hull=1 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=24.0 hull=1 cycle=0.40
+===FUNC bot-near-miss-hull 
+TFMELEETEST multiplayer target: ok   client #2 (Alpha) at dist 40 offset 20, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=2 class=player dist=24.0 hull=1 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=24.0 hull=1 cycle=0.40
+===FUNC bot-out-of-reach 
+TFMELEETEST multiplayer target: ok   client #2 (Alpha) at dist 120 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEETEST multiplayer expect: ok   slash #1 result=miss (want miss) damage=0 (want 0) hp 0->0 dist=0.0 hull=0 cycle=0.35
+===FUNC begin 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=knife slot=2 action=Give
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+===FUNC npc-in-reach 
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #20 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=20 class=npc_blackops dist=39.5 hull=0 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=39.5 hull=0 cycle=0.40
+===FUNC npc-no-headshot-bonus-second-slash 
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=20 class=npc_blackops dist=26.3 hull=0 dmg=35 hp=65->30 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #2 result=flesh (want flesh) damage=35 (want 35) hp 65->30 dist=26.3 hull=0 cycle=0.40
+===FUNC npc-near-miss-hull 
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #21 at dist 40 offset 20, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=21 class=npc_blackops dist=24.0 hull=1 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=24.0 hull=1 cycle=0.40
+===FUNC npc-out-of-reach 
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #20 at dist 120 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEETEST multiplayer expect: ok   slash #1 result=miss (want miss) damage=0 (want 0) hp 0->0 dist=0.0 hull=0 cycle=0.35
+===FUNC breakable 
+TFMELEETEST multiplayer target: ok   breakable tf_crate_strong at dist 40, health 5000
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=17 class=func_breakable dist=58.4 hull=1 dmg=35 hp=5000->4965 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #1 result=wall (want wall) damage=35 (want 35) hp 5000->4965 dist=58.4 hull=1 cycle=0.40
+===FUNC wall 
+TFMELEETEST multiplayer target: ok   the world 30 u ahead (wall at -594 128, yaw 90)
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFMELEETEST multiplayer expect: ok   slash #1 result=wall (want wall) damage=0 (want 0) hp 0->0 dist=46.0 hull=0 cycle=0.40
+===FUNC hold-on-a-wall-0.4s-cycle 
+TFMELEETEST multiplayer hold: ok   attack held
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFMELEETEST multiplayer holdreport: ok   5 slashes since the hold started, gaps/cycle: 0.400/0.40 0.400/0.40 0.400/0.40 0.400/0.40 
+===FUNC hold-in-the-air-0.35s-cycle 
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #20 at dist 120 offset 0, health 100
+TFMELEETEST multiplayer hold: ok   attack held
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEETEST multiplayer holdreport: ok   6 slashes since the hold started, gaps/cycle: 0.350/0.35 0.350/0.35 0.351/0.35 0.350/0.35 0.350/0.35 
+===FUNC switchlock 
+TFMELEETEST multiplayer target: ok   the world 30 u ahead (wall at -640 82, yaw 180)
+TFMELEETEST multiplayer switchstart: ok   the knife slashes (attack for one command)
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=wall target=0 class=worldspawn dist=46.0 hull=0 dmg=0 hp=0->0 cycle=0.400
+TFSWITCH defer from=knife to=ak-47 busy=0.849 state=busy side=server p=1
+TFMELEETEST multiplayer switchrequest: ok   0.33 s into the slash: deferred=1 pending=weapon_ak47 busy=0.849, attack held for 3 s
+TFMELEETEST multiplayer switchmid: ok   0.83 s into the slash: active=weapon_knife, deferred=1, slashes since the request 0
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=83.553
+TFSWITCH defer-due from=knife to=ak-47 side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+TFMELEETEST multiplayer switchreport: ok   3.33 s after the slash: active=weapon_ak47, pending=none, slashes since the request 0 (held attack, none allowed)
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=knife slot=2 action=Give
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+===FUNC drop-with-the-knife-in-hand 
+TFMELEETEST multiplayer drop: ok   G with the knife in hand: new boxes 0, knife carried 1 and in hand 1, gun carried 1 (before 1)
+===FUNC give 
+TFGIVE player=1 code=knife slot=2 action=Give
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFGIVE player=1 code=knife slot=2 action=RemoveThenGive
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer give: ok   give knife twice: melee items 1, the second knife replaced the first (same object 0), boxes 0, hud slot 3
+TFGIVE player=1 code=dev-melee slot=2 action=RemoveThenGive
+TFMELEE set w=dev-melee model=read missing=none side=server p=1
+TFMELEE draw w=dev-melee seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer give-dev: ok   give dev-melee over the knife: melee items 1, knife carried 0 (replaced, not thrown), boxes 0
+TFGIVE player=1 code=knife slot=2 action=DropThenGive
+TFDROP weapon_devmelee dropped, now holding nothing else (no other weapon to switch to)
+TFDROP weapon_devmelee clip=-1 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer give-knife-back: ok   give knife over the droppable dev melee: melee items 1, dev melee carried 0, a box holds it 1 (a droppable weapon is thrown)
+===FUNC map-game_player_equip 
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer equip: ok   game_player_equip weapon_knife 1: carries the knife 1, melee items 1, active weapon_knife
+===FUNC droppable-dev-melee-drop 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=dev-melee slot=2 action=Give
+TFSWITCH instant from=ak-47 to=dev-melee side=server p=1
+TFMELEE set w=dev-melee model=read missing=none side=server p=1
+TFMELEE draw w=dev-melee seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_devmelee=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_devmelee
+TFMELEE set w=dev-melee model=read missing=none side=client t=93.041
+TFDROP weapon_devmelee dropped, now holding weapon_ak47
+TFDROP weapon_devmelee clip=-1 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFMELEETEST multiplayer drop: ok   G dropped the droppable melee weapon: new boxes 1, a box holds it 1, still carried 0, now holding weapon_ak47
+===FUNC edge-cases 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=knife slot=2 action=Give
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEE slash p=1 w=knife result=flesh target=18 class=npc_blackops dist=39.0 hull=0 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer edge: ok   air: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #19 at dist 40 offset 0, health 100
+TFMELEE slash p=1 w=knife result=flesh target=19 class=npc_blackops dist=38.9 hull=0 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer edge: ok   ladder: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEE slash p=1 w=knife result=flesh target=18 class=npc_blackops dist=41.6 hull=0 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer edge: ok   water: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #19 at dist 40 offset 0, health 100
+TFMELEE slash p=1 w=knife result=flesh target=19 class=npc_blackops dist=41.5 hull=0 dmg=35 hp=100->65 cycle=0.400
+TFMELEETEST multiplayer edge: ok   duck: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   kill: target health set to 30, slash it (slashes before 0)
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFDROP weapon_ar10 clip=30 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFMELEE slash p=1 w=knife result=flesh target=18 class=npc_blackops dist=28.9 hull=0 dmg=0 hp=30->50 cycle=0.400
+TFDROP slot 0: weapon_ar10 refused (refuse)
+TFMELEETEST multiplayer edge: ok   killreport: target health 50 deadflag 1 takedamage 1
+TFDROP slot 0: weapon_ar10 refused (refuse)
+TFDROP slot 0: weapon_ar10 refused (refuse)
+TFMELEETEST multiplayer edge: ok   corpse: NPC killed (deadflag 2, health 0), slash it now (slashes before 1)
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFDROP slot 0: weapon_ar10 refused (refuse)
+TFMELEETEST multiplayer edge: ok   slashreport: 1 slash(es) since the stage, last result=miss dealt=0 target=0
+TFMELEETEST multiplayer edge: ok   floor: a weapon_hkusp lies 40 u ahead (created), slash it (slashes before 2)
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFDROP slot 0: weapon_ar10 refused (refuse)
+TFMELEETEST multiplayer edge: ok   slashreport: 1 slash(es) since the stage, last result=miss dealt=0 target=0
+TFMELEE reset w=knife why=holster side=server p=1
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=knife slot=2 action=Give
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   strip: slash pressed (target hp 100); the stage 'stripnow' removes the items a few frames later
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=18 class=npc_blackops dist=39.3 hull=0 dmg=35 hp=100->65 cycle=0.400
+TFMELEE reset w=knife why=holster side=server p=1
+TFMELEETEST multiplayer edge: ok   stripnow: items removed mid-slash, attack held with nothing in hand
+TFMELEETEST multiplayer edge: ok   stripreport: target hp 65 (was 100 before the strip), slashes 1, nothing in hand: 1
+===FUNC death-drop-knife-and-gun 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=knife slot=2 action=Give
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer deathdrop: ok   the player is killed carrying the melee weapon and the gun
+TFDROP weapon_ak47 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROP death: 1 weapon(s) dropped
+TFMELEETEST multiplayer deathdropreport: ok   died carrying weapon_knife + weapon_ak47: boxes 1 (want 1), a box holds the gun 1, a box holds weapon_knife 0
+===FUNC end 
+TFMELEETEST multiplayer report: ok   slashes 1, last: flesh, target hp 65, boxes 1, active nothing
+===FUNC respawn 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFGIVE player=1 code=dev-melee slot=2 action=Give
+TFSWITCH instant from=ak-47 to=dev-melee side=server p=1
+TFMELEE set w=dev-melee model=read missing=none side=server p=1
+TFMELEE draw w=dev-melee seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST multiplayer setup: ok   carries weapon_devmelee=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_devmelee
+TFMELEETEST multiplayer deathdrop: ok   the player is killed carrying the melee weapon and the gun
+TFDROP weapon_ak47 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_devmelee clip=-1 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFDROP death: 2 weapon(s) dropped
+TFMELEETEST multiplayer deathdropreport: ok   died carrying weapon_devmelee + weapon_ak47: boxes 2 (want 2), a box holds the gun 1, a box holds weapon_devmelee 1
+TFMELEETEST multiplayer report: ok   slashes 1, last: flesh, target hp 65, boxes 2, active nothing

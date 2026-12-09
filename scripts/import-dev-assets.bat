@@ -38,7 +38,7 @@ rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha2
 rem   TF_M4A1_SOUND_DIR the M4A1 sound pack's sound\weapons folder (holds m4a1_unsil-1.wav and m4a1\m4a1_*.wav; P15ao, the pack the human's v_ model came from; read as data only). Default: %USERPROFILE%\Downloads\_3895-\sound\weapons
 rem   TF_SCOUT_SOUND_DIR the Scout sound pack's sound\weapons folder (holds scout_fire-1.wav and scout_*.wav; P15ap, "By: Ritual Ent., Ja_To_On_098/Ja_Exe/Gaben_WT", no licence: personal dev install only; read as data only). Default: %USERPROFILE%\Downloads\scoutnew11\V_models\czero_addon\sound\weapons
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 282 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 293 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -841,6 +841,20 @@ call :row "%CS%\sprites\640hud6.spr" "sprites\weapons\flashbang\select-active_fl
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\flashbang\hud_flashbang.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 call :genring "sound\weapons\flashbang\ring_flashbang.wav"
 
+rem ---- Knife (P15as). The v_ and p_ models are the human's own (the "call :skin knife" line at the end: build_knife\v_knife.mdl and p_knife.mdl, the 6-animation melee set).
+rem The sounds are the Counter-Strike knife sounds, installed under the knife's own sound folder (the zombie keeps its own copies, above); the two HUD cells are the CS knife cells of 640hud10 / 640hud11 (weapon_knife.txt). Plain rows, each on its own.
+call :row "%CS%\sound\weapons\knife_slash1.wav" "sound\weapons\knife\slash1_knife.wav" 40b8adb712883d3895890578b249d5e2334f3d5816cd958f2933c36a454f7149
+call :row "%CS%\sound\weapons\knife_slash2.wav" "sound\weapons\knife\slash2_knife.wav" d757123a07a381749034c03d305e946a129e8acac315210babbd1271e8d36818
+call :row "%CS%\sound\weapons\knife_hit1.wav" "sound\weapons\knife\hit1_knife.wav" b719152bff78b8a13ae12110308be3c2747d1f836fe18de64c34945126c722fa
+call :row "%CS%\sound\weapons\knife_hit2.wav" "sound\weapons\knife\hit2_knife.wav" 7c61fe404910abbc2a007865606fb34ee265deb1c7391c00ad9c5291acc10c0c
+call :row "%CS%\sound\weapons\knife_hit3.wav" "sound\weapons\knife\hit3_knife.wav" 16cef29b959affed7f56a69ce09306d17638d36a96d2e1f0e6fe66c9a17376ec
+call :row "%CS%\sound\weapons\knife_hit4.wav" "sound\weapons\knife\hit4_knife.wav" 49aab2b56de7e926bb6a4312fbfc94ff2479bdfe216eb1187c1f7693614e73ec
+call :row "%CS%\sound\weapons\knife_stab.wav" "sound\weapons\knife\stab_knife.wav" 84b8e8acd0e311a59c526bd41f6948139a8922c0d5a3e4eaf10a6ecd29ccb562
+call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\weapons\knife\hitwall_knife.wav" 8f04f1a580f13c21b02b8beaa8de9894ba69d9ee70e87fbb1197f011d556d82a
+call :row "%CS%\sound\weapons\knife_deploy1.wav" "sound\weapons\knife\deploy_knife.wav" a04167a1c9f4a54aa99423d5ae1876bc2ca7113fd9cbe53328fe480471895b08
+call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\knife\select_knife.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
+call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\knife\select-active_knife.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
+
 rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
 call :skin hk-usp
 rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
@@ -876,6 +890,8 @@ rem An install of an older build keeps its mac10\ folders, unused. The model pla
 call :skin mac-10 mac10
 rem 2026-12-09 (P15ar): the Dragunov v_ model on the named 11-animation set (build_dragunov_dragunov.mdl), over the download's Model-1 v_ model above; the skins folder has no p_dragunov.mdl, so that line prints SKIP and the download's p_ stays
 call :skin dragunov
+rem 2026-12-09 (P15as): the knife v_ and p_ models on the 6-animation melee set (build_knife\{v,p}_knife.mdl); a knife has no old model, so a missing skins folder prints SKIP and no knife model is installed
+call :skin knife
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -885,7 +901,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 282 files copied to %DST%
+echo import-dev-assets: %COPIED% of 293 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

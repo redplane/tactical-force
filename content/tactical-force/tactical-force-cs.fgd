@@ -7,6 +7,8 @@
 // Tactical Force adds npc_zombie (P14r, models/npc/zombie/zombie.mdl from a dev install).
 // weapon_c4 (P15d) is the C4: Counter-Strike has no armoury item for it, so it is not in the armoury_entity list. An unnamed weapon_c4 is a C4 lying on the floor (a pick-up for a Rebel in bomb defuse,
 // removed outside bomb defuse); a named one (a pre-planted bomb) is not supported and is removed at spawn.
+// weapon_knife (P15as) is the knife, Tactical Force's first melee weapon: it is the TF entity behind the weapon_knife key of game_player_equip ("Give Knife [TF]"). Counter-Strike has no armoury item
+// for it, so it is not in the armoury_entity list. weapon_crowbar stays blocked: it is removed at map load.
 // ------------------------------------------------------------------------------
 // Counter-Strike game definition file (.fgd) 
 // Version 0.7.9.3c
@@ -1450,7 +1452,7 @@
 	[
 		1: "Use Only" : 0
 	]
-	weapon_knife (choices) : "Give Knife" : 0 = 
+	weapon_knife (choices) : "Give Knife [TF]" : 0 = 
 	[
 		0: "No"
 		1: "Yes"

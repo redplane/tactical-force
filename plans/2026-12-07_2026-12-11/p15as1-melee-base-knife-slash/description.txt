@@ -1,0 +1,106 @@
+P15as.1: the melee base and the knife: draw, idle, holster, slash (35), not droppable, SP and MP
+
+Feature: F15as.1 (P15as melee weapons). Goal: ../p15as-melee-knife/goal.md (approved by the human 2026-12-09).
+Depends on: none (builds on merged P15aq.1 carry and loadout rules, P15r camera tilt, P14z drop and next-best rules).
+Later tasks P15as.2 (stab), P15as.3 (loadout and spawn), P15as.4 (bots), P15as.5 (fy_/aim_) build on this one.
+
+FIXED BY THE HUMAN (architecture constraints, not to be redesigned)
+- A melee base class CPlayerBaseMelee: almost every melee weapon behaves the same way and inherits from it.
+- CPlayerMeleeKnife inherits from CPlayerBaseMelee.
+- CPlayerBaseMelee has a droppable property; the knife defaults to not droppable.
+
+USER STORY
+As a player, I want a knife I can draw and slash with like the Counter-Strike knife, so that I have a close-quarters
+weapon that never runs out of ammo, the same in single-player and multiplayer.
+
+ASSETS (third-party: never committed, reach a dev install only through scripts\import-dev-assets.bat)
+- v_ model (D:\big-projects\tactical-force\skins\build_knife\v_knife.mdl): exactly 6 sequences, idle, slash, draw,
+  stab_start, stab_release, holster; it carries the target_view camera bone (tilt in every sequence except idle).
+- p_ model (p_knife.mdl): one sequence, idle, on the player skeleton, knife in the right hand.
+- Sounds: the Counter-Strike knife sounds (deploy, 2 slash, 4 flesh hits, stab, wall hit), imported for the knife
+  under the weapon's own sound folder (the zombie keeps its own copies).
+- HUD weapon-list and selection icons: from the Counter-Strike knife sprites, via the import script.
+
+ACCEPTANCE CRITERIA
+Getting and holding the knife
+- Given the test build, when a player uses the give command for the knife (or a map's game_player_equip gives
+  weapon_knife), then he carries the knife in the Melee slot and it appears in HUD slot 3 (key 3).
+- Given the knife is selected, then the first-person view plays draw, then idle; a switch away plays holster; the
+  view tilts by the model's camera bone during draw and holster and not in idle.
+- Given the knife in hand, then other players see it in his right hand in third person; given he holds another
+  weapon, then the knife is drawn nowhere on his body (no hip, no back).
+- Given the installed v_ model misses any of the 6 melee sequence names, then a self-test fails naming it; sequences
+  are found by name, never by index. The p_ model needs only idle (no idle_empty). The first draw uses draw (there is
+  no draw_initial).
+- Given the knife in hand, then the player runs at the full run speed (147.5 u/s, 3.75 m/s) and walks at 68.75 u/s:
+  the knife adds no weight penalty.
+- The HUD shows no ammo count for the knife; the knife never runs out, never reloads, never dry-fires.
+
+Slash (primary attack)
+- Given the knife in hand and a player, NPC or breakable in front within 1.2 m (48 u), when the player presses
+  primary attack, then slash plays and the first target along the aim takes 35 damage, with a flesh-hit sound.
+- Given a target slightly off the aim line but within the knife's swing (a near-miss), then it is still hit (a
+  hull check like Counter-Strike's).
+- Given a wall or other world surface within reach, then a wall-hit sound plays and a decal is left; no damage to
+  the world unless it is breakable.
+- Given nothing within reach, then the slash whooshes (slash sound) and does nothing else.
+- Given a hit, then the next slash is possible 0.4 s later; given a miss, 0.35 s later; a new slash restarts the
+  slash animation.
+- Every slash does 35, wherever it lands: no backstab bonus, no headshot or body-part multiplier, no first-swing
+  bonus. Armour, if the target has any, reduces it the way it reduces bullet damage. Friendly fire follows the same
+  rules as bullets.
+- Given primary attack is held, then the knife keeps slashing at that rhythm.
+- Given a slash is playing, then a weapon switch (number key, mouse wheel, last-weapon key) is refused (human,
+  2026-12-09); in idle it is allowed.
+
+Rules the knife is exempt from
+- The knife has no accuracy, no rate-of-fire range and no magazine: the sustained-accuracy, rate-of-fire and
+  round-in-the-chamber rules do not apply to it, and the self-tests that enforce those rules accept melee weapons as
+  exempt (like the grenades).
+
+Dropping and death
+- Given the knife in hand, when the player presses G (or holds the drop key), then nothing happens: the knife is not
+  dropped and no other weapon is dropped instead.
+- Given a player dies, then the knife is not dropped (no weapon box with the knife appears).
+- Given a melee weapon whose droppable property is set (shown in the test build, for example by a self-test or a
+  test-only melee weapon), then G drops it like a gun and it falls on death like a secondary; the Melee slot's drop
+  rules follow the weapon's droppable property instead of always saying "not droppable".
+- Given a player who already carries a melee weapon, then picking up or being given another one follows the
+  existing one-weapon-per-slot rule.
+
+World and level editor
+- The knife has a ground row (how it lies in the world) and is shown with its p_ model; it has no armoury item.
+- The level-editor definitions: the knife becomes the TF entity behind the existing game_player_equip weapon_knife
+  key, and the header comment lists it; weapon_crowbar stays blocked.
+
+Parity and builds
+- Every rule above behaves the same in single-player and multiplayer and is shown in both, including the
+  non-trivial cases: slashing a player (MP) and an NPC (SP and MP), a slash while carrying other weapons, G with the
+  knife in hand while carrying a droppable gun, death while carrying the knife and a gun (only the gun drops).
+- Self-tests (test build) cover the slash damage, reach, cycle times, the exemptions, the droppable property and
+  the animation set; evidence runs use the test build with TF_LOADOUT_DIR set to a scratch folder; a real-build
+  smoke run shows the knife drawn and slashing and the TF log lines.
+
+EDGE CASES AND ERROR HANDLING
+- Two targets in reach: only the first along the aim is hit.
+- Slashing a target that dies from the hit, a corpse, a weapon on the floor or a spectator: no crash, no damage to
+  things that cannot take it.
+- The knife model or a sound is missing on an install (the asset import was not run): the game does not crash; the
+  self-test reports the missing model.
+- Slashing underwater, while crouched, on a ladder or in the air: the slash works as on the ground (no special
+  rule).
+- The player is killed, the round restarts or a strip removes the knife mid-slash: nothing hangs, no damage after
+  the knife is gone.
+- Lag (MP): the slash hits what the server sees; the client prediction shows the animation at once.
+
+OUT OF SCOPE
+- The stab (P15as.2); the loadout catalogue, menu and spawn (P15as.3); bots using the knife (P15as.4); the fy_/aim_
+  rule (P15as.5).
+- Other melee weapons (only the base is made ready for them); NPCs wielding a knife (the zombie keeps its own melee);
+  a quick-knife key; knife throwing; a kill-feed icon beyond what kills already show.
+
+OPEN (left to the architect by the human, 2026-12-09)
+- Whether a weapon switch refused during a slash is ignored or carried out once the slash ends.
+- The refusal lasts while the slash animation plays (1.2 s in the model), which is longer than the 0.35-0.4 s slash
+  cycle; the human's words are "cannot holster while slashing". If the architect finds this blocks a switch for
+  too long in play, raise it with the human rather than shortening it.
