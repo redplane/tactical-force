@@ -1,0 +1,66 @@
+P15as.3: the knife in every loadout and at spawn (melee unlocked in the catalogue and the menu), SP and MP
+
+Feature: F15as.3 (P15as melee weapons). Goal: ../p15as-melee-knife/goal.md (approved by the human 2026-12-09).
+Depends on: 1 (P15as.1, the knife). Independent of P15as.2; the two may run in parallel. Builds on the merged
+P15aq.1-P15aq.3 loadouts (server equip, profiles menu, B change).
+
+USER STORY
+As a player, I want the knife in the Melee slot of every loadout and to spawn with it, so that I always have a melee
+weapon to fall back on, the same in single-player and multiplayer.
+
+ACCEPTANCE CRITERIA
+Catalogue and menu
+- Given the loadout catalogue, then the knife is a valid choice for the Melee slot (and only that slot): a loadout
+  that names the knife as its melee weapon is accepted, and the knife in any other slot is rejected as a wrong-slot
+  weapon.
+- Given the loadout menu, then the Melee filter shows the knife and the Melee row of each loadout is no longer locked
+  ("No melee weapon is available yet." is gone); the existing "melee is locked" checks and their tests change to
+  match (confirmed by the human, 2026-12-09, Q12).
+- Given a loadout, then its Melee slot always holds a melee weapon: the menu offers no way to leave it empty (no
+  Remove for the Melee row, or Remove leaves the knife), and the in-game B screen shows the knife in the Melee row.
+
+Default and existing data
+- Given a brand-new profile, then all 3 loadouts have the knife in the Melee slot.
+- Given profiles saved before this task (Melee slot empty), when the game reads them, then each loadout gets the
+  knife in its Melee slot; the rest of each loadout is unchanged.
+- Given a loadout sent to the server with an empty, unknown or invalid melee entry (an old client, hand-edited data),
+  then the server gives the knife as the melee weapon and keeps the rest of the loadout; it logs it; it never
+  crashes.
+
+Spawn
+- Given a human player spawns (first spawn, respawn), a new game starts, a bomb-defuse round re-equips him, or he
+  changes loadout with B, then he gets the knife plus the rest of his loadout, as P15aq gives today.
+- Given a player with an otherwise empty loadout, then he spawns with the knife only, and it is in his hand.
+- Given the player spawns with a primary or secondary, then the weapon in hand afterwards is chosen as P15aq does
+  today (primary, else secondary); see OPEN for where the knife and the grenades rank.
+- Given a bot spawns, then it gets today's default (HK USP) plus the knife in the Melee slot (human, 2026-12-09, Q14);
+  whether it uses the knife is P15as.4.
+- Given a player drops or uses up every other weapon (drop the primary and the secondary, throw the last grenade),
+  then he is switched to his knife (SP and MP alike), not left empty-handed.
+
+Parity and builds
+- Every rule above behaves the same in single-player and multiplayer and is shown in both, including the
+  non-trivial cases: a full loadout plus the knife, a knife-only loadout, an old saved profile, a respawn while
+  carrying picked-up weapons, dropping the primary and the secondary in turn and ending on the knife.
+- Self-tests (test build) cover the catalogue (knife valid only in Melee, every registry melee weapon has a row),
+  the default and the upgrade of old data, the server's fallback to the knife; evidence runs use the test build with
+  TF_LOADOUT_DIR set to a scratch folder (never the human's profiles); a real-build smoke run shows a spawn with the
+  knife and the menu's Melee row.
+
+EDGE CASES AND ERROR HANDLING
+- Profile data unreadable or hand-edited: as P15aq (empty loadout, reported), and the knife is still given.
+- The knife is chosen twice (several loadouts): allowed, as for other weapons.
+- A strip at spawn or round start while the player is mid-stab or mid-slash: the knife's attack ends, no damage, the
+  new knife starts in idle.
+- A server that does not know the knife (older version): the melee slot is treated as P15aq treats an unknown
+  weapon (empty, the player is told).
+
+OUT OF SCOPE
+- Bots attacking with the knife (P15as.4). The fy_/aim_ rule (P15as.5).
+- Other melee weapons; a "no melee" choice (the human, 2026-12-09: a loadout must always have a melee weapon).
+- Weapon pictures for the knife card beyond what other weapons show.
+
+OPEN (raised while splitting the work; not answered by goal.md)
+- Where the knife ranks when the game chooses the weapon in hand at spawn and the next weapon after a drop or the
+  last grenade: P15aq's spawn rule is primary, else secondary, else a grenade, else nothing. Assumption pending the
+  human: primary, then secondary, then the knife, then grenades (a grenade is never put in hand over the knife).
