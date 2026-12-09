@@ -104,3 +104,94 @@ rewrite existing entries.
   - Otherwise the screen says why and the chosen loadout number is used from the next spawn.
   - The same in SP and MP; bots never use it.
 - **Out of scope:** editing loadout contents or profiles in a match (menu only), buy time, money, melee.
+
+## P15as: melee weapons, starting with the knife (slash, charge-and-release stab, loadout, bots, fy_/aim_ knife spawns)
+
+- **Priority:** Must. Asked by the human 2026-12-09; goal approved the same day with the answers to Q1-Q16.
+- **Goal:** `p15as-melee-knife/goal.md` (approved by the human 2026-12-09; "I only care about the final result").
+- **Fixed by the human (architecture):** a melee base class `CPlayerBaseMelee` that almost every melee weapon inherits;
+  `CPlayerMeleeKnife` inherits from it; `CPlayerBaseMelee` carries a **droppable** property, the knife is not
+  droppable.
+- **Build order:** F15as.1 -> F15as.2 and F15as.3 (independent of each other, may run in parallel) -> F15as.4 (needs
+  F15as.1 and F15as.3) -> F15as.5 (needs F15as.3; its bot evidence is richer after F15as.4).
+- **Still open (non-blocking):** whether a weapon switch refused during a slash or stab animation is ignored or queued
+  (left to the architect by the human); where the knife ranks
+  when the game picks the weapon in hand at spawn or after a drop (assumed: primary, secondary, knife, then grenades;
+  needs the human, see `p15as3-knife-loadout-spawn/description.txt`).
+
+### F15as.1: the melee base and the knife, draw / holster / slash (`p15as1-melee-base-knife-slash/`)
+
+- **Priority:** Must. **Depends on:** none.
+- **User story:** As a player, I want a knife I can draw and slash with like the Counter-Strike knife, so that I
+  have a close-quarters weapon that never runs out of ammo.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - The knife exists (reached with `give` / the test-build give command, and via `game_player_equip` `weapon_knife`),
+    sits in HUD slot 3, is drawn with `draw`, idles with `idle`, holsters with `holster`, shown in the hand in third
+    person and nowhere on the body when not in hand.
+  - Primary attack slashes: 35 damage to the first player, NPC or breakable within 1.2 m (48 u), a hull check so a
+    near-miss still connects, 0.4 s to the next slash after a hit, 0.35 s after a miss, flesh / wall sounds and a wall
+    decal; no backstab, no body-part multiplier; armour reduces it like a bullet.
+  - A weapon switch is refused while a slash is playing; the knife cannot be dropped (G does nothing) and is never
+    dropped on death; the droppable property exists on the melee base and a droppable melee weapon drops like a gun.
+  - Full run speed with the knife in hand (147.5 u/s), no accuracy, rate-of-fire or chamber rule; the 6-sequence
+    melee animation set is found by name and a self-test fails if the installed model misses one.
+  - The same in SP and MP.
+- **Out of scope:** the stab (F15as.2), the loadout and spawn (F15as.3), bots (F15as.4), fy_/aim_ (F15as.5).
+
+### F15as.2: the knife stab: hold to wind up, release to thrust, release early to cancel (`p15as2-knife-stab/`)
+
+- **Priority:** Must. **Depends on:** F15as.1.
+- **User story:** As a player, I want to wind up a stab by holding secondary attack and thrust when I let go, with
+  the damage depending on distance and on how far the thrust had got, and to back out by letting go early, so that a
+  stab is a deliberate, powerful, cancellable attack.
+- **Acceptance criteria (summary):**
+  - Holding secondary attack plays `stab_start`; once it has finished the knife holds the pose as long as the button
+    is held (no time limit, no slowdown).
+  - Releasing after the wind-up (on its last frame or later) plays `stab_release`: up to 80 damage = 80 x progress
+    (50 % at the start of the thrust to 100 % at full extension, by the frame the blade first reaches the target) x
+    distance (1 within 1.2 m, 0 beyond), one target, whole points, at least 1 on a hit.
+  - Releasing before the wind-up has finished plays `stab_start` backwards from the frame reached, then cancels: no
+    thrust, no damage; no slash and no new stab during the reverse.
+  - A weapon switch is allowed only in idle and during the hold (it cancels the stab, no damage), refused during
+    `stab_start`, its reverse and `stab_release`; primary attack does nothing during a stab.
+  - The same in SP and MP.
+- **Out of scope:** bots stabbing; backstab.
+
+### F15as.3: the knife in every loadout and at spawn (`p15as3-knife-loadout-spawn/`)
+
+- **Priority:** Must. **Depends on:** F15as.1.
+- **User story:** As a player, I want the knife in the Melee slot of every loadout and to spawn with it, so that I
+  always have a melee weapon.
+- **Acceptance criteria (summary):**
+  - The knife has a loadout catalogue row in the Melee slot; the Melee filter shows it; the Melee row of the loadout
+    menu is selectable (the "melee locked" checks and their tests change; confirmed by the human).
+  - Every loadout, new and already saved, has the knife in the Melee slot; a loadout can never be left without a
+    melee weapon.
+  - A human spawns with the knife plus the rest of his loadout (every spawn, new game, bomb-defuse round re-equip, B
+    change); a bot spawns with the default (HK USP) plus the knife.
+  - The same in SP and MP.
+- **Out of scope:** bots attacking with the knife (F15as.4); the fy_/aim_ rule (F15as.5).
+
+### F15as.4: bots slash with the knife (`p15as4-bot-knife-slash/`)
+
+- **Priority:** Should (Must for fy_/aim_ maps to be playable against bots). **Depends on:** F15as.1, F15as.3.
+- **User story:** As a player on a server with bots, I want bots holding a knife to slash at me, so that knife rounds
+  with bots are a real fight.
+- **Acceptance criteria (summary):**
+  - A bot with the knife in hand slashes a target in reach; bots never stab.
+  - A bot's knife slash on a human player does 49 (35 + 40 %); on another bot or an NPC it does 35.
+  - Multiplayer only (bots are MP only).
+- **Out of scope:** bot stabbing, knife tactics, NPCs with knives.
+
+### F15as.5: fy_ and aim_ maps start with the melee weapon only (`p15as5-fy-aim-melee-only/`)
+
+- **Priority:** Must. **Depends on:** F15as.3 (bot fights on these maps need F15as.4).
+- **User story:** As a player on an fy_ or aim_ map, I want to spawn with only my melee weapon, so that the round
+  starts as a knife fight and guns are won from the floor and the armoury.
+- **Acceptance criteria (summary):**
+  - A map whose file name starts with `fy_` or `aim_` (any letter case) gives every human and bot only the melee
+    weapon of the loadout (no primary, secondary, grenades or spare ammo); any other map gives the full loadout.
+  - Ground weapons, armoury entities and map-placed items stay available to pick up.
+  - It applies at every spawn, new game, bomb-defuse round re-equip and B change; always on, no setting; the same in
+    SP and MP and in every game mode.
+- **Out of scope:** a server setting to turn it off; other map prefixes.

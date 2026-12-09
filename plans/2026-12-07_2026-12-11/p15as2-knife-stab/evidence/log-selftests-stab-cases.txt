@@ -1,0 +1,80 @@
+PASS P15as stab step: Idle + attack2 + cycle over -> StartWindup
+PASS P15as stab step: Idle + attack2 but the cycle is not over (a slash just ran) -> nothing
+PASS P15as stab step: Idle + attack2 held after a cancel (latched) -> no new stab
+PASS P15as stab step: Idle + attack2 released clears the latch (the release re-arms the stab)
+PASS P15as stab step: a switch waits for the weapon -> no new stab
+PASS P15as stab step: both buttons, attack2 latched -> the slash (the stab is not allowed)
+PASS P15as stab step: Windup, attack2 held, time left -> wait; attack is ignored (no slash mid-stab)
+PASS P15as stab step: Windup, attack2 held, 0.001 s left -> still winding up
+PASS P15as stab step: Windup over (phase 0), attack2 held -> EnterHold
+PASS P15as stab step: Windup over (phase -0.001), attack2 held -> EnterHold
+PASS P15as stab step: release exactly on the last frame (phase 0) -> StartThrust (a full wind-up, Q1 c)
+PASS P15as stab step: release after the last frame (phase -0.001) -> StartThrust
+PASS P15as stab step: release 0.001 s before the end -> StartReverse (the cancel) and the latch is set
+PASS P15as stab step: released early with attack down -> still the cancel (no slash)
+PASS P15as stab step: Hold, attack2 held -> waits (no time limit, no automatic release)
+PASS P15as stab step: Hold, attack is ignored
+PASS P15as stab step: Hold, attack2 released -> StartThrust
+PASS P15as stab step: Reverse, attack and attack2 do nothing; the latch stays
+PASS P15as stab step: Reverse over -> BackToIdle; attack2 pressed meanwhile is still latched (no new stab until released)
+PASS P15as stab step: Thrust, attack and attack2 do nothing
+PASS P15as stab step: Thrust over -> BackToIdle
+PASS P15as stab step: held after the reverse -> nothing; released, pressed again in Idle -> a new wind-up
+PASS P15as stab step: a state out of range reads as Idle
+PASS P15as stab table: 80 damage, reach 48 u (1.2 m), min reach 16 u, min progress 50 %, thrust frames 2 / 4 / 13 at 35 fps
+PASS P15as stab table: the knife row is valid
+PASS P15as stab table: IsValid refuses a stab damage below 1
+PASS P15as stab table: IsValid refuses a min reach above the reach
+PASS P15as stab table: IsValid refuses a min progress of 0
+PASS P15as stab table: IsValid refuses full extension on the start frame
+PASS P15as stab table: IsValid refuses a window that ends before full extension
+PASS P15as stab table: IsValid refuses an fps of 0
+PASS P15as stab reach: 16 u before and at the thrust start, 32 u half way, 48 u at full extension and after
+PASS P15as stab progress: 50 % before and at the start, 75 % half way, 100 % at full extension and after
+PASS P15as stab blade time: 0 and 16 u at the thrust start, 32 u half way, 48 and 60 u at full extension
+PASS P15as stab damage: a target at 10 / 16 u takes 40, at 32 u 60, at full extension (48 u) 80
+PASS P15as stab damage: 40 u -> 70, 24 u -> 50 (linear in the distance)
+PASS P15as stab damage: beyond the reach (48.01 u, 49 u) or NaN -> 0 (a miss)
+PASS P15as stab damage: progress is clamped to 0..1 (NaN counts as 0, and a hit is at least 1)
+PASS P15as stab damage: progress 0.0001 -> 0.008 rounds to 0 but a hit is at least 1
+PASS P15as stab damage: 60.5 rounds to 61 (half up)
+PASS P15as stab window: frames 2 to 13 (0.057 s to 0.371 s) are the hit window, edges included
+PASS P15as stab frames: FrameTime is frame / fps, 0 with an fps of 0 or less
+PASS P15as stab reverse: as long as the wind-up played (0.2 of 0.4 -> 0.2; a phase below 0 -> the full wind-up; above the length -> 0)
+PASS P15as stab reverse frame: phase x fps, clamped to 0 .. frames - 1 (0.2 s -> frame 7)
+PASS P15as stab model: stab_start 0.4 s and stab_release 1.143 s at 35 fps (the fallback lengths and the Def fps are the model's)
+PASS P15as stab model: stab_start and stab_release tilt the view (P15r camera bone)
+PASS P15as stab: attack2 pressed in Idle starts the wind-up (stab_start sent, 0.4 s, the weapon busy)
+PASS P15as stab: attack pressed during the wind-up is ignored (no slash mid-stab)
+PASS P15as stab: the wind-up ends in the Hold; a switch is allowed there (not busy)
+PASS P15as stab: the Hold lasts as long as the button is held (6 s: no release, no cancel, no animation sent)
+PASS P15as stab: attack pressed during the hold is ignored
+PASS P15as stab: releasing in the Hold thrusts (stab_release sent, 1.143 s, busy)
+PASS P15as stab: attack and attack2 during the thrust are ignored
+PASS P15as stab: the thrust ends in Idle with the cycle ready (a slash or a stab can start)
+PASS P15as stab: a slash works right after the stab
+PASS P15as stab: released on or after the last wind-up frame -> the thrust (Q1 c; the exact frame is pinned by the Step case with phase 0)
+PASS P15as stab: released 0.02 s before the last wind-up frame -> the cancel (Reverse)
+PASS P15as stab: released at 0.2 s -> the reverse takes 0.2 s, shows frame 7 of 15 at its start, sends no animation, the latch is set
+PASS P15as stab: during the reverse the frame falls, attack and attack2 do nothing, a switch waits (busy)
+PASS P15as stab: the reverse ends in Idle and the override ends
+PASS P15as stab: after the reverse, a new press starts a new wind-up
+PASS P15as stab: attack2 pressed again during the reverse and held -> Idle, no new stab (latched)
+PASS P15as stab: released and pressed again in Idle -> a new wind-up
+PASS P15as stab: a tap gives a very short reverse
+PASS P15as stab: ... and Idle after it
+PASS P15as stab: a switch asked in the Hold starts the holster at once (Q2)
+PASS P15as stab: the holster from the hold cancels the stab (Idle, latch set, no thrust)
+PASS P15as stab: Holster leaves nothing running
+PASS P15as stab: the next draw starts in Idle (the latch is clear)
+PASS P15as stab: a switch asked during stab_start is queued (D1)
+PASS P15as stab: a switch asked during stab_release is queued (D1)
+PASS P15as stab: a switch asked during the reverse is queued (D1)
+PASS P15as stab: while a switch is queued a held attack2 starts no wind-up
+PASS P15as stab: the knife says NotDroppable in every stage (G does nothing; the server stage 'stabedge' drops it for real)
+PASS P15as stab: WriteNetExtra / ReadNetExtra carry the Windup stage, the time left and the latch (the reverse frame is the same on the client)
+PASS P15as stab: WriteNetExtra / ReadNetExtra carry the Hold stage, the time left and the latch (the reverse frame is the same on the client)
+PASS P15as stab: WriteNetExtra / ReadNetExtra carry the Reverse stage, the time left and the latch (the reverse frame is the same on the client)
+PASS P15as stab: WriteNetExtra / ReadNetExtra carry the Thrust stage, the time left and the latch (the reverse frame is the same on the client)
+PASS P15as stab: stab_start and stab_release tilt the view (the reverse is stab_start)
+PASS P15as.2 names: the knife's stab_start and stab_release tilt the view, its slash does not (O3)

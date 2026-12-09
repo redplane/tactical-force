@@ -1,0 +1,329 @@
+================================================================================
+================================================================================
+===FUNC begin 
+TFSWITCH instant from=ak-47 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST single-player setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEE set w=knife model=read missing=none side=client t=15.998
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=15.998
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+===FUNC full-extension-at-the-reach 
+TFMELEETEST single-player target: ok   npc #17 at dist 64 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=19.458
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=19.858
+TFMELEE stab hold w=knife side=client t=19.875
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=20.058
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=flesh target=17 dist=47.9 reach=48.0 elapsed=0.116 progress=0.998 dmg=80 hp=100->20
+TFMELEE stab end w=knife why=thrust side=client t=21.208
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=flesh (want flesh) damage=80 (want 80) hp 100->20 dist=47.9 reach=48.0 elapsed=0.116 progress=99.8% (checked)
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+TFMELEETEST single-player stabslashes: ok   0 slash(es) since stabreset (want 0)
+===FUNC halfway-target 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #18 at dist 48 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=23.058
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=23.458
+TFMELEE stab hold w=knife side=client t=23.475
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=23.658
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=flesh target=18 dist=32.0 reach=40.0 elapsed=0.100 progress=0.750 dmg=60 hp=100->40
+TFMELEE stab end w=knife why=thrust side=client t=24.808
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=flesh (want flesh) damage=60 (want 60) hp 100->40 dist=32.0 reach=40.0 elapsed=0.100 progress=75.0% (checked)
+===FUNC close-target-less-than-full 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #17 at dist 4 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=26.659
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=27.059
+TFMELEE stab hold w=knife side=client t=27.076
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=27.259
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=flesh target=17 dist=5.1 reach=21.5 elapsed=0.067 progress=0.500 dmg=40 hp=100->60
+TFMELEE stab end w=knife why=thrust side=client t=28.409
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=flesh (want flesh) damage=40 (want 40) hp 100->60 dist=5.1 reach=21.5 elapsed=0.067 progress=50.0% (checked)
+===FUNC just-out-of-reach 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #18 at dist 64 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=30.259
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=30.659
+TFMELEE stab hold w=knife side=client t=30.676
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=30.859
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=miss target=0 dist=0.0 reach=48.0 elapsed=0.384 progress=0.000 dmg=0 hp=0->0
+TFMELEE stab end w=knife why=thrust side=client t=32.009
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=miss (want miss) damage=0 (want 0) hp 0->0 dist=0.0 reach=48.0 elapsed=0.384 progress=0.0%
+===FUNC wall-in-reach 
+TFMELEETEST single-player target: ok   the world 30 u ahead (wall at 644 -64, yaw 315)
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 0, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=33.693
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=34.093
+TFMELEE stab hold w=knife side=client t=34.109
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=34.293
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=wall target=0 dist=46.0 reach=48.0 elapsed=0.116 progress=0.969 dmg=0 hp=0->0
+TFMELEE stab end w=knife why=thrust side=client t=35.443
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=wall (want wall) damage=0 (want 0) hp 0->0 dist=46.0 reach=48.0 elapsed=0.116 progress=96.9%
+===FUNC breakable 
+TFMELEETEST single-player target: ok   breakable tf_crate_strong at dist 26, health 5000
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 5000, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=37.126
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=37.526
+TFMELEE stab hold w=knife side=client t=37.543
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=37.726
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=wall target=14 dist=44.5 reach=48.0 elapsed=0.117 progress=0.946 dmg=76 hp=5000->4924
+TFMELEE stab end w=knife why=thrust side=client t=38.876
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=wall (want wall) damage=76 (want 76) hp 5000->4924 dist=44.5 reach=48.0 elapsed=0.117 progress=94.6%
+===FUNC target-steps-into-the-extended-blade 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #17 at dist 150 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=40.728
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=41.128
+TFMELEE stab hold w=knife side=client t=41.144
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=41.328
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEETEST single-player tgtmove: ok   target moved to dist 30 offset 0
+TFMELEE stab p=1 w=knife result=flesh target=17 dist=35.1 reach=48.0 elapsed=0.166 progress=1.000 dmg=80 hp=100->20
+TFMELEE stab end w=knife why=thrust side=client t=42.478
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=flesh (want flesh) damage=80 (want 80) hp 100->20 dist=35.1 reach=48.0 elapsed=0.166 progress=100.0% (checked)
+===FUNC cancel-mid-windup-no-damage 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #18 at dist 64 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=44.494
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab cancel w=knife reverse=0.2047 frame=7.2 side=client t=44.694
+TFMELEE stab cancel w=knife reverse=0.2000 frame=7.0 side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage reverse (want reverse), phase left 0.166, reverse length 0.200, attack2 latched 1, busy 0.166, deferred 0
+TFMELEE stab end w=knife why=cancel side=client t=44.894
+TFMELEE stab end w=knife why=cancel side=server p=1
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 100 (was 100)
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.200, attack2 latched 0, busy 0.000, deferred 0
+===FUNC reverse-ignores-attack-and-attack2 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=45.394
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab cancel w=knife reverse=0.2047 frame=7.2 side=client t=45.594
+TFMELEE stab cancel w=knife reverse=0.2000 frame=7.0 side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage reverse (want reverse), phase left 0.083, reverse length 0.200, attack2 latched 1, busy 0.083, deferred 0
+TFMELEE stab end w=knife why=cancel side=client t=45.794
+TFMELEE stab end w=knife why=cancel side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.200, attack2 latched 0, busy 0.000, deferred 0
+TFMELEETEST single-player stabslashes: ok   0 slash(es) since stabreset (want 0)
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 100 (was 100)
+===FUNC hold-then-attack-is-ignored 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #17 at dist 64 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=48.211
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=48.611
+TFMELEE stab hold w=knife side=client t=48.628
+TFMELEE stab hold w=knife side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage hold (want hold), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+TFMELEETEST single-player stabslashes: ok   0 slash(es) since stabreset (want 0)
+TFMELEETEST single-player stabstate: ok   knife stage hold (want hold), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+TFMELEETEST single-player stabstate: ok   knife stage hold (want hold), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=50.961
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=flesh target=17 dist=47.9 reach=48.0 elapsed=0.117 progress=0.998 dmg=80 hp=100->20
+TFMELEE stab end w=knife why=thrust side=client t=52.111
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabexpect: ok   1 stab record(s): result=flesh (want flesh) damage=80 (want 80) hp 100->20 dist=47.9 reach=48.0 elapsed=0.117 progress=99.8% (checked)
+===FUNC tap-short-reverse 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 20, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=52.128
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab cancel w=knife reverse=0.0406 frame=1.4 side=client t=52.161
+TFMELEE stab cancel w=knife reverse=0.0330 frame=1.2 side=server p=1
+TFMELEE stab end w=knife why=cancel side=client t=52.195
+TFMELEE stab end w=knife why=cancel side=server p=1
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 20 (was 20)
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.033, attack2 latched 0, busy 0.000, deferred 0
+===FUNC holster-from-the-hold 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 20, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=52.495
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=52.895
+TFMELEE stab hold w=knife side=client t=52.911
+TFMELEE stab hold w=knife side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage hold (want hold), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFMELEE stab cancel w=knife why=holster state=hold side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFMELEETEST single-player stabreq: ok   the gun asked in stage hold (phase left -0.001): deferred=0 holster-started=1 (want now), stage now idle
+TFANIMSYNC from=3 to=5 side=client
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+TFMELEETEST single-player stabrep: ok   active weapon_ak47 (want weapon_ak47), pending none, knife stage idle, stab records since stabreset 0, target health 20 (was 20)
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 20 (was 20)
+===FUNC back-to-the-knife 
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFANIMSYNC from=0 to=9 side=client
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=55.678
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=55.695
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+===FUNC switch-during-the-thrust-is-queued 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #18 at dist 64 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=58.745
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=59.145
+TFMELEE stab hold w=knife side=client t=59.162
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=59.345
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage thrust (want thrust), phase left 1.043, reverse length 0.000, attack2 latched 0, busy 1.043, deferred 0
+TFSWITCH defer from=knife to=ak-47 busy=1.043 state=busy side=server p=1
+TFMELEETEST single-player stabreq: ok   the gun asked in stage thrust (phase left 1.043): deferred=1 holster-started=0 (want defer), stage now thrust
+TFMELEE stab p=1 w=knife result=flesh target=18 dist=47.9 reach=48.0 elapsed=0.117 progress=0.998 dmg=80 hp=100->20
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=60.495
+TFMELEE stab end w=knife why=thrust side=client t=60.495
+TFSWITCH defer-due from=knife to=ak-47 side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+TFMELEETEST single-player stabrep: ok   active weapon_ak47 (want weapon_ak47), pending none, knife stage idle, stab records since stabreset 1, target health 20 (was 100)
+===FUNC back-to-the-knife-2 
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFANIMSYNC from=2 to=9 side=client
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=61.545
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+===FUNC switch-during-the-windup-with-attack2-held 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 20, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=62.779
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage windup (want windup), phase left 0.233, reverse length 0.000, attack2 latched 0, busy 0.233, deferred 0
+TFSWITCH defer from=knife to=ak-47 busy=0.233 state=busy side=server p=1
+TFMELEETEST single-player stabreq: ok   the gun asked in stage windup (phase left 0.233): deferred=1 holster-started=0 (want defer), stage now windup
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=63.179
+TFMELEE stab cancel w=knife why=holster state=windup side=client t=63.179
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=63.195
+TFMELEE stab cancel w=knife why=holster state=windup side=client t=63.195
+TFSWITCH defer-due from=knife to=ak-47 side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFMELEE stab cancel w=knife why=holster state=windup side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+TFMELEETEST single-player stabrep: ok   active weapon_ak47 (want weapon_ak47), pending none, knife stage idle, stab records since stabreset 0, target health 20 (was 20)
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 20 (was 20)
+===FUNC back-to-the-knife-3 
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFANIMSYNC from=0 to=9 side=client
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=66.045
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+===FUNC switch-during-the-reverse-is-queued 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 20, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=67.279
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab cancel w=knife reverse=0.2047 frame=7.2 side=client t=67.479
+TFMELEE stab cancel w=knife reverse=0.2000 frame=7.0 side=server p=1
+TFMELEETEST single-player stabstate: ok   knife stage reverse (want reverse), phase left 0.167, reverse length 0.200, attack2 latched 1, busy 0.167, deferred 0
+TFSWITCH defer from=knife to=ak-47 busy=0.167 state=busy side=server p=1
+TFMELEETEST single-player stabreq: ok   the gun asked in stage reverse (phase left 0.167): deferred=1 holster-started=0 (want defer), stage now reverse
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=67.679
+TFMELEE stab cancel w=knife why=holster state=reverse side=client t=67.679
+TFSWITCH defer-due from=knife to=ak-47 side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFMELEE stab cancel w=knife why=holster state=reverse side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+TFMELEETEST single-player stabrep: ok   active weapon_ak47 (want weapon_ak47), pending none, knife stage idle, stab records since stabreset 0, target health 20 (was 20)
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 20 (was 20)
+===FUNC back-to-the-knife-4 
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFANIMSYNC from=0 to=9 side=client
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=69.612
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=69.629
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+===FUNC G-in-every-stage 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 20, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=70.846
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEETEST single-player stabg: ok   G in stage windup: new boxes 0, knife carried 1, knife in hand 1, stage now windup
+TFMELEE stab hold w=knife side=client t=71.246
+TFMELEE stab hold w=knife side=client t=71.263
+TFMELEE stab hold w=knife side=server p=1
+TFMELEETEST single-player stabg: ok   G in stage hold: new boxes 0, knife carried 1, knife in hand 1, stage now hold
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=72.013
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEETEST single-player stabg: ok   G in stage thrust: new boxes 0, knife carried 1, knife in hand 1, stage now thrust
+TFMELEE stab p=1 w=knife result=flesh target=18 dist=47.9 reach=48.0 elapsed=0.117 progress=0.998 dmg=0 hp=20->50
+TFMELEE stab end w=knife why=thrust side=client t=73.163
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFMELEETEST single-player stabg: ok   G in stage idle: new boxes 0, knife carried 1, knife in hand 1, stage now idle
+===FUNC strip-mid-thrust 
+TFMELEETEST single-player target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST single-player target: ok   npc #20 at dist 64 offset 0, health 100
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=75.616
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=76.016
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=76.216
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE reset w=knife why=holster side=server p=1
+TFMELEE stab cancel w=knife why=holster state=thrust side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST single-player stabedge: ok   stripped in stage thrust and given a new knife: stage idle, latch 0 (want idle, 0), stab records 0
+TFANIMSYNC from=4 to=2 side=client
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 100 (was 100)
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+===FUNC strip-in-the-hold 
+TFMELEETEST single-player stabreset: ok   stabs and slashes forgotten (slashes so far 0), target health 100, knife stage idle
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=77.918
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=78.319
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE reset w=knife why=holster side=server p=1
+TFMELEE stab cancel w=knife why=holster state=hold side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEETEST single-player stabedge: ok   stripped in stage hold and given a new knife: stage idle, latch 0 (want idle, 0), stab records 0
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=78.920
+TFANIMSYNC from=4 to=2 side=client
+TFMELEETEST single-player stabexpect: ok   no stab resolved since stabreset: 0 records (want 0), target health 100 (was 100)
+TFMELEETEST single-player stabstate: ok   knife stage idle (want idle), phase left -0.001, reverse length 0.000, attack2 latched 0, busy 0.000, deferred 0
+===FUNC a-slash-still-works-after-all-that 
+TFMELEETEST single-player slash: ok   attack pressed for one command
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=flesh target=20 class=npc_blackops dist=47.9 hull=1 dmg=35 hp=100->65 cycle=0.400
+TFANIMSYNC from=0 to=1 side=client
+TFMELEETEST single-player expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=47.9 hull=1 cycle=0.40
+===FUNC end 
+================================================================================
+================================================================================
