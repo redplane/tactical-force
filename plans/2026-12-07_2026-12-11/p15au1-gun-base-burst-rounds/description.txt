@@ -1,0 +1,40 @@
+P15au.1: the gun base class CBasePlayerGun and the burst-rounds property (default 3)
+
+Feature: F15au (MP5 and the gun base). Requested by the human 2026-12-10, brought straight to the architect (no
+product-owner round). This description was written by the ARCHITECT from the human's request; the product-owner is
+asked to review it and to add the F15au entry to features.md.
+Depends on: none (on top of the latest tf-base tag, 185 today). P15au.2 (the MP5) depends on this task.
+
+THE HUMAN'S REQUEST (items 4 and 5 of 2026-12-10)
+- "Add a property on the weapon class for the number of rounds in a burst (for weapons that support burst);
+  default 3. The MP5 sets 2."
+- "Introduce a gun base class, e.g. CBasePlayerGun, inheriting the player-weapon base. It holds gun-only
+  information (magazine/chamber, fire modes + burst count, rate of fire, sustained accuracy, recoil, ammo, etc.)
+  because a weapon can also be a knife, shield, grenade..."
+
+ACCEPTANCE CRITERIA
+- A gun base class CBasePlayerGun exists between CBaseWeaponContext and every gun: HK USP, Colt Python, Glock 17,
+  AWP, M3, FAMAS G2, AUG A1, AR-10, MP7, P90, Dragunov, XM1014, AK-47, MAC-10, SG 552, M4A1, Scout (and the
+  test-build dev primary and meter, which derive from guns). The knife, the grenades, the C4 and the HL cycler
+  are not guns.
+- A gun is constructed with its chamber flag, shell flag and fire-mode table stated explicitly (no defaults).
+- A gun has a read-only property "rounds per burst": the rounds one pull fires in Burst mode. A burst table
+  that does not name its rounds gets 3. A gun with no Burst mode reports 0.
+- The FAMAS G2 and the SG 552 keep exactly today's 3-round burst (same rounds, gaps and cycle).
+- No gameplay change: every weapon behaves exactly as before, in single-player and multiplayer; every self-test
+  stays green; test and real builds succeed.
+- The design states which gun-only state moves into CBasePlayerGun now and which moves in P15au.3 (p15au3-gun-state-move/,
+  approved by the human 2026-12-10, after the MP5).
+- CBasePlayerGun derives from the weapon-behaviour base CBaseWeaponContext, not from the server entity CBasePlayerWeapon
+  (design D1: the entity holds a context; every weapon's behaviour lives in the context layer).
+
+OUT OF SCOPE
+- The MP5 itself (P15au.2).
+- Physically moving the gun-only data members out of CBaseWeaponContext (P15au.3, p15au3-gun-state-move/, approved by the
+  human 2026-12-10, after the MP5).
+
+EDGE CASES
+- A burst table that names fewer than 2 or more than 3 rounds is rejected at build time (the networked burst counter is
+  2 bits, design D5).
+- A burst table that names no rounds gets 3; a gun with no Burst mode reports 0 rounds per burst.
+- A weapon that is not a gun (knife, grenade, C4, HL cycler) is not a CBasePlayerGun and reports no gun properties.

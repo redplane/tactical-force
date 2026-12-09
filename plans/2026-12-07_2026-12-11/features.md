@@ -212,3 +212,67 @@ rewrite existing entries.
   - Self-tests stay green; the engine is not edited.
   - `run.bat` agent runs keep the engine crash handler (the stack is in the log) while still not capturing the mouse
     or taking focus.
+
+## P15au: the MP5 and the gun base class CBasePlayerGun (burst-rounds property, then the gun state moved into it)
+
+- **Priority:** Must. Asked by the human 2026-12-10 and brought straight to the architect (no product-owner goal round);
+  the human approved the architect's P15au.1 and P15au.2 designs and the follow-up P15au.3 the same day. Designs:
+  `p15au1-gun-base-burst-rounds/architecture-design.md`, `p15au2-mp5/architecture-design.md`; the P15au section of
+  `architecture.md`.
+- **Fixed by the human (architecture):** a gun base class `CBasePlayerGun` holding gun-only information (magazine and
+  chamber, fire modes and burst count, rate of fire, sustained accuracy, recoil, ammo), because a weapon can also be a
+  knife, a shield or a grenade; a weapon-class property for the rounds per burst, default 3, the MP5 sets 2.
+- **Decided by the human 2026-12-10:** the MP5 uses the human's own v_ and p_ models (`skins\build_mp5`, recompiled with
+  its sounds under `sound/weapons/mp5/`); the MP5 takes Counter-Strike armoury item 0 (MP5 Navy) and the MP7 moves to
+  its own Tactical Force armoury item 100, labelled as the MP7; stand-in sounds: bolt release <- the package's
+  `mp5_boltslap`, draw <- CS `de_deploy.wav`, retract <- the package's `mp5_safety`; the gun-state move (P15au.3) runs
+  after the MP5.
+- **Build order:** F15au.1 -> F15au.2 -> F15au.3 (each depends on the earlier ones).
+
+### F15au.1: the gun base and the burst-rounds property, no behaviour change (`p15au1-gun-base-burst-rounds/`)
+
+- **Priority:** Must. **Depends on:** none.
+- **User story:** As a developer adding guns, I want every gun to share one gun base that exposes gun-only properties
+  such as the rounds per burst (default 3), so that a new gun like the MP5 states only what differs, and a knife,
+  grenade or C4 carries nothing that belongs to guns.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - Every gun (the 17 shipped guns and the test-build dev primary and meter) derives from `CBasePlayerGun`; the knife,
+    grenades, C4 and cycler do not.
+  - A gun states its chamber flag, shell flag and fire modes explicitly; it reports its rounds per burst (3 when its
+    burst table names none, 0 without a Burst mode).
+  - The FAMAS G2 and SG 552 keep exactly today's 3-round burst; no weapon behaves differently, in SP and MP; every
+    self-test stays green; test and real builds succeed.
+- **Out of scope:** the MP5 (F15au.2); moving the gun state out of the weapon base (F15au.3).
+
+### F15au.2: the MP5 (CS MP5 Navy handling, Full-Auto and 2-Round Burst), loadout and armoury (`p15au2-mp5/`)
+
+- **Priority:** Must. **Depends on:** F15au.1.
+- **User story:** As a player, I want the MP5 with Counter-Strike MP5 Navy handling and a 2-round burst, chosen in my
+  loadout or picked from an armoury, so that I have the classic sub-machine gun in single-player and multiplayer.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - CS MP5 Navy numbers (30 rounds of 9 mm, damage 26, range modifier 0.84, 0.075 s cycle, CS spread and recoil), a
+    chambered round (30 + 1), sustained-accuracy defaults, movement speed from its real weight.
+  - Fire modes Full-Auto (default, also from an armoury) and 2-Round Burst, switched with T; one Burst pull fires 2.
+  - The named 11-animation set from the human's v_ model; the human's p_ model in third person, on the back and on
+    the ground (back and ground rows tuned on screenshots).
+  - Chosen in the Primary slot of a loadout and given at spawn (not on fy_/aim_ maps, which give the melee weapon
+    only); dropped, picked up and carried like every primary.
+  - Armoury item 0 gives the MP5; the MP7 is armoury item 100, labelled `weapon_mp7`; the FGD shows both (CRLF kept).
+  - Bots of the sub-machine gunner class can carry it (multiplayer, bots are MP only).
+  - The same in SP and MP.
+- **Out of scope:** suppressor, sights and attachments; a Semi mode; a fire-mode switch sound; NPCs with the MP5.
+
+### F15au.3: the gun state moves into the gun base, no behaviour change (`p15au3-gun-state-move/`)
+
+- **Priority:** Should (approved by the human 2026-12-10, after the MP5). **Depends on:** F15au.1, F15au.2.
+- **User story:** As a developer, I want the gun-only state (chamber, sustained accuracy, rate of fire, burst state,
+  accuracy state, shoot-animation reload gate, recoil kick direction) to live in `CBasePlayerGun`, so that a knife,
+  grenade, C4 or future shield no longer carries gun data and gun rules are written in one place.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - The gun-only state and its operations are owned by `CBasePlayerGun`; non-gun weapons no longer carry them; the
+    shared weapon base keeps only what every weapon kind uses.
+  - Every weapon (all guns including the MP5, the knife, the grenades, the C4) behaves exactly as before in SP and MP,
+    including client prediction and what other players see; the networked weapon data layout is unchanged.
+  - Every self-test stays green; the four test probes that use the gun API on the weapon base change only with the
+    human's confirmation at the design gate.
+- **Out of scope:** any gameplay change; new gun properties; a shield or any new weapon.

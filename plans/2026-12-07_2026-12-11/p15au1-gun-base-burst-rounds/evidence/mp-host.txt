@@ -1,0 +1,109 @@
+TFBOT sites map=de_dust2_cz count=2 A=3 (pwf) B=2 (pwf)
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFBOT add slot=3 name=Tango team=Rebel difficulty=normal personality=rusher why=command
+TFBOT class slot=3 class=rifleman p=42
+TFBOT loadout slot=3 class=rifleman p=42 roll=0.23 preferred=1 weapon=weapon_famasg2 stripped=none why=spawn
+EV_FAMAS_SWITCH_TO_BURST 
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=client
+TFTRIGGER switch w=famas-g2 from=full-auto to=burst side=server
+EV_FAMAS_BURSTFIRE 
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=29 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFBURST round w=famas-g2 left=1 late=0.001 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.001 side=server
+TFBURST round w=famas-g2 left=0 late=0.001 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=27 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=26 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=25 mode=burst
+TFBURST round w=famas-g2 left=1 late=-0.000 side=server
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=24 mode=burst
+TFBURST round w=famas-g2 left=0 late=-0.001 side=server
+TFBURST done w=famas-g2 side=server
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=client
+TFSHOT fire clip=23 mode=burst
+TFBURST start w=famas-g2 left=2 spread=0.0040 side=server
+TFBURST round w=famas-g2 left=1 late=-0.000 side=client
+TFSHOT fire clip=22 mode=burst
+TFBURST round w=famas-g2 left=1 late=0.000 side=server
+TFBURST round w=famas-g2 left=0 late=-0.000 side=client
+TFBURST done w=famas-g2 side=client
+TFSHOT fire clip=21 mode=burst
+TFBURST round w=famas-g2 left=0 late=0.000 side=server
+TFBURST done w=famas-g2 side=server
+EV_FAMAS_TO_FULLAUTO 
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=client
+TFTRIGGER switch w=famas-g2 from=burst to=semi side=server
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=client
+TFTRIGGER switch w=famas-g2 from=semi to=full-auto side=server
+EV_FAMAS_FULLAUTO_HOLD 
+TFSHOT fire clip=20 mode=full-auto
+TFSHOT fire clip=19 mode=full-auto
+TFSHOT fire clip=18 mode=full-auto
+TFSHOT fire clip=17 mode=full-auto
+TFSHOT fire clip=16 mode=full-auto
+TFSHOT fire clip=15 mode=full-auto
+TFSHOT fire clip=14 mode=full-auto
+TFSHOT fire clip=13 mode=full-auto
+EV_SG_SWITCH_TO_BURST 
+TFTRIGGER switch w=sg-552 from=full-auto to=burst side=client
+TFTRIGGER switch w=sg-552 from=full-auto to=burst side=server
+EV_SG_BURSTFIRE 
+TFBURST start w=sg-552 left=2 spread=0.0040 side=client
+TFSHOT fire clip=29 mode=burst
+TFBURST start w=sg-552 left=2 spread=0.0040 side=server
+TFBURST round w=sg-552 left=1 late=0.001 side=client
+TFSHOT fire clip=28 mode=burst
+TFBURST round w=sg-552 left=1 late=0.001 side=server
+TFBURST round w=sg-552 left=0 late=-0.000 side=client
+TFBURST done w=sg-552 side=client
+TFSHOT fire clip=27 mode=burst
+TFBURST round w=sg-552 left=0 late=-0.000 side=server
+TFBURST done w=sg-552 side=server
+TFBURST start w=sg-552 left=2 spread=0.0040 side=client
+TFSHOT fire clip=26 mode=burst
+TFBURST start w=sg-552 left=2 spread=0.0040 side=server
+TFBURST round w=sg-552 left=1 late=-0.000 side=client
+TFSHOT fire clip=25 mode=burst
+TFBURST round w=sg-552 left=1 late=-0.000 side=server
+TFBURST round w=sg-552 left=0 late=-0.000 side=client
+TFBURST done w=sg-552 side=client
+TFSHOT fire clip=24 mode=burst
+TFBURST round w=sg-552 left=0 late=0.000 side=server
+TFBURST done w=sg-552 side=server
+TFBURST start w=sg-552 left=2 spread=0.0040 side=client
+TFSHOT fire clip=23 mode=burst
+TFBURST start w=sg-552 left=2 spread=0.0040 side=server
+TFBURST round w=sg-552 left=1 late=-0.000 side=client
+TFSHOT fire clip=22 mode=burst
+TFBURST round w=sg-552 left=1 late=0.000 side=server
+TFBURST round w=sg-552 left=0 late=-0.000 side=client
+TFBURST done w=sg-552 side=client
+TFSHOT fire clip=21 mode=burst
+TFBURST round w=sg-552 left=0 late=0.000 side=server
+TFBURST done w=sg-552 side=server
+EV_SG_TO_FULLAUTO 
+TFTRIGGER switch w=sg-552 from=burst to=semi side=client
+TFTRIGGER switch w=sg-552 from=burst to=semi side=server
+TFTRIGGER switch w=sg-552 from=semi to=full-auto side=client
+TFTRIGGER switch w=sg-552 from=semi to=full-auto side=server
+EV_SG_FULLAUTO_HOLD 
+TFSHOT fire clip=20 mode=full-auto
+TFSHOT fire clip=19 mode=full-auto
+TFSHOT fire clip=18 mode=full-auto
+TFSHOT fire clip=17 mode=full-auto
+TFSHOT fire clip=16 mode=full-auto
+TFSHOT fire clip=15 mode=full-auto
+TFSHOT fire clip=14 mode=full-auto
+TFSHOT fire clip=13 mode=full-auto
+EV_DONE 
+TFBOT disconnect slot=3

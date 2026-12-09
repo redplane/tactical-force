@@ -1,0 +1,67 @@
+P15au.3: move the gun state from the shared weapon base into the gun base CBasePlayerGun
+
+Feature: F15au.3 (MP5 and the gun base; features.md, section P15au). Written by the product-owner on 2026-12-10 from
+section 7 of p15au1-gun-base-burst-rounds/architecture-design.md. The human approved this follow-up on 2026-12-10, to
+run after the MP5.
+Depends on: P15au.1 (the gun base CBasePlayerGun, every gun re-parented onto it) and P15au.2 (the MP5, so the MP5 is
+one of the guns moved and checked here). Start from the latest tf-base tag after P15au.2 is merged.
+
+THE HUMAN'S REQUEST (2026-12-10)
+- "Introduce a gun base class, e.g. CBasePlayerGun, inheriting the player-weapon base. It holds gun-only
+  information (magazine/chamber, fire modes + burst count, rate of fire, sustained accuracy, recoil, ammo, etc.)
+  because a weapon can also be a knife, shield, grenade..."
+- P15au.1 created the class and made every gun derive from it without moving any data. This task finishes the
+  request: the gun-only information actually lives in the gun base.
+
+USER STORY
+As a developer, I want the gun-only state and rules to live in CBasePlayerGun, so that a knife, grenade, C4 or a
+future shield carries no gun data, and a gun rule (chamber, accuracy, rate of fire, burst, recoil) is written in one
+place that only guns inherit.
+
+ACCEPTANCE CRITERIA
+- Owned by the gun base after this task (state and the operations on it), as listed in the P15au.1 design, section 7:
+  - the round-in-the-chamber and shell-ejection properties, the reload that fills the chamber;
+  - the sustained-fire accuracy properties (min accuracy, drop per shot, burst drop, stable time) and their setter;
+  - the rate-of-fire range, the per-instance rate picked by the server, and the shot interval derived from it;
+  - the burst state (rounds left, next round time, burst spread) and the burst operations;
+  - the accuracy state (the current accuracy, the per-shot spread, the result of a shot, the reset);
+  - the shoot-animation reload gate (a reload pressed during the shoot animation is queued until it ends);
+  - the recoil kick direction.
+- Stays in the shared weapon base: the weapon's identity, timers, draw and holster, the animation-set lookups shared
+  by every kind of weapon, the clip count (the generic item field, -1 for a weapon without a magazine), and the
+  trigger mode (every weapon has one; a non-gun has a single mode).
+- A knife, a grenade, the C4 and the HL cycler no longer carry any of the gun-only state above.
+- Code that serves every weapon (the per-frame weapon update and its burst loop, the server's rate-of-fire pick when
+  a player first gets a weapon, the data the server sends for weapon prediction and the client reads back) reaches
+  the gun state only through the gun base, and does nothing gun-specific for a weapon that is not a gun.
+- No behaviour change, for every weapon, in single-player and in multiplayer:
+  - every gun, the MP5 included, fires, reloads (top-up gives magazine + 1 where the weapon chambers a round, from
+    empty the magazine; M3, XM1014 and Colt Python unchanged), switches fire mode with T, bursts (FAMAS G2 and SG 552
+    3 rounds, MP5 2 rounds), loses and recovers accuracy, and kicks exactly as before;
+  - the AUG A1 keeps one rate of fire per weapon instance in 650-750, kept through drop and re-pick;
+  - the knife slashes and stabs, the M61 and the flashbang pull, throw and holster with the pin pulled, the C4 is
+    planted, exactly as before; T on a non-gun still reports a single mode;
+  - client prediction is unchanged: no visible stutter, double shot, wrong ammo count or wrong animation on the
+    shooter's screen, and other players see the same as before.
+- The weapon data sent between server and client keeps its layout (no new field, no field moved).
+- Every self-test stays green. The four self-test probes that today use the gun API on the shared weapon base (they
+  exercise burst, rate of fire and the chamber default) are changed to use the gun base; that change of existing
+  tests is shown to the human at this task's design gate and needs his confirmation.
+- x64 test build and real build succeed; evidence in the test build (TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a
+  scratch folder): every gun fired, reloaded and fire-mode-switched, and the knife, both grenades and the C4 used, in
+  SP and in MP (a second client and bots in the match), with no Host_Error; a real-build smoke run in SP and MP.
+
+EDGE CASES
+- A weapon picked up from the ground or an armoury, and a weapon re-picked after a drop, keeps the state it kept
+  before (rate of fire, clip, fire mode).
+- A player who switches weapons in the middle of a burst, a queued reload or a stab ends up in the same state as
+  before this task.
+- A dropped gun and a weapon box on the ground behave as before.
+- Bots (MP only) fire, reload and switch modes as before.
+- In SP, a game saved and loaded with the new build, and a level change, keep every weapon's state (clip, fire mode,
+  rate of fire) as before.
+
+OUT OF SCOPE
+- Any gameplay change, any new gun property, any new weapon (a shield included).
+- Renaming CBasePlayerGun or CPlayerBaseMelee.
+- Widening the burst limit beyond 3 rounds.
