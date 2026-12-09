@@ -1,0 +1,44 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFSWITCH instant from=hk-usp to=aug-a1 side=server p=2
+===SMOKE give-knife 
+TFSWITCH instant from=aug-a1 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFDROP weapon_auga1 dropped, now holding weapon_knife
+TFDROP weapon_auga1 clip=30 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+TFSWITCH instant from=knife to=ak-47 side=server p=1
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFMELEE set w=knife model=read missing=none side=client t=18.056
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=18.056
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+===SMOKE slash-held 
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=19.289
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=19.639
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=19.989
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=20.339
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=20.689
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+===SMOKE G-with-the-knife-in-hand 
+===SMOKE switch-during-a-slash 
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=21.039
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash p=1 w=knife result=miss target=0 class=- dist=0.0 hull=0 dmg=0 hp=0->0 cycle=0.350
+TFSWITCH defer from=knife to=ak-47 busy=1.099 state=busy side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=22.223
+TFSWITCH defer-due from=knife to=ak-47 side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+===SMOKE end 
