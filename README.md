@@ -18,6 +18,7 @@ git submodule update --init --recursive   # if you cloned without --recursive
 | `engine/xash3d-fwgs` | Xash3D FWGS engine (upstream, unmodified, pinned) |
 | `game/primext` | `redplane/PrimeXT` fork (PrimeXT game code, pinned tag `tf-base-1` or later) |
 | `game/primext/external/vcpkg`, `external/tracy` | nested submodules of PrimeXT (dependencies) |
+| `game/primext/external/mainui_cpp` | `redplane/mainui_cpp` fork of FWGS mainui (branch `tf-menu`, pinned to the engine's mainui commit); built with the game into `tactical-force\bin\menu_amd64.dll`, which the engine loads before its own `menu.dll` (P15aq.2: the "Loadouts" screen lives in `game/primext/menu/`) |
 
 `game/primext/external/vcpkg` needs its git history (vcpkg resolves versions from it), so do not shallow-clone it.
 

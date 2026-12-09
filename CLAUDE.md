@@ -13,9 +13,9 @@ gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-proje
 
 - **Stack:** C++ (PrimeXT game code) on unmodified Xash3D FWGS; Windows x64 only (x86 deferred);
   single-player and multiplayer. Decided 2026-11-28 in
-  `plans/2026-11-23_2026-11-27/primext-investigation.md`. Never edit the engine submodule.
+  `plans/2026-11-23_2026-11-27/primext-investigation.md`. the main menu is the mod's own `menu_amd64.dll`, built from the fork `redplane/mainui_cpp` (submodule `game/primext/external/mainui_cpp`) plus our screens in `game/primext/menu/`; the engine loads it from `tactical-force/bin` before its own menu. Never edit the engine submodule.
 - **Game-code changes:** PR into `redplane/PrimeXT` (`tf/<slug>` branch from the latest `tf-base-N`
-  tag), tag `tf-base-N+1`, then a PR in `hl` that bumps the `game/primext` gitlink.
+  tag), tag `tf-base-N+1`, then a PR in `hl` that bumps the `game/primext` gitlink. **Menu changes** to mainui itself go into `redplane/mainui_cpp`: branch `tf/<slug>` from the latest `tf-menu-base-N`, PR into the fork's `tf-menu` branch (its `master` stays an upstream mirror), tag `tf-menu-base-N+1`, then a PrimeXT PR bumps `external/mainui_cpp`; the fork stays on the engine's pinned mainui commit and is bumped with the engine. TF screens live in PrimeXT `menu/` (no mainui edit needed).
 - **Build/run:** `scripts\build-engine.bat x64`, `scripts\build-game.bat` (real game) or `scripts\build-game.bat x64 test` (test game),
   `scripts\run.bat x64 +map <map>`.
 - **Game window:** `scripts\run.bat` opens the game windowed at **1600x900** by default (`TF_WINDOW_SIZE=WxH` overrides it); launch the game with `run.bat`, not by hand, so evidence runs and screenshots use the same larger window.

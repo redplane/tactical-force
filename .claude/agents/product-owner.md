@@ -21,7 +21,8 @@ If a requirement conflicts with it, record that as an open question.
 - **Stack:** PrimeXT game code (fork `redplane/PrimeXT`, submodule `game/primext`) on the stock
   Xash3D FWGS engine. You do not choose technology; the architect owns it. Design:
   `plans/2026-11-23_2026-11-27/primext-investigation.md`.
-- **Source layout:** `game/primext/` (game code), `content/tactical-force/` (mod content),
+- **Menu:** the main menu is the mod's own `menu_amd64.dll`, built from the fork `redplane/mainui_cpp` (submodule `game/primext/external/mainui_cpp`) plus our screens in `game/primext/menu/`; the engine loads it from `tactical-force/bin` before its own menu. Never edit the engine.
+- **Source layout:** `game/primext/` (game code; our menu screens in `menu/`, the menu fork in `external/mainui_cpp`), `content/tactical-force/` (mod content),
   `scripts/` (build/run).
 - **New weapon -> add a loadout catalogue row (P15aq.1):** the loadout a player chooses is validated against one table, `game_shared/tf_loadout_choice.cpp` (class name, wire token, loadout slot, display name). Every new weapon (not the C4, tools or dev weapons) adds its row there, in the slot of its kind (primary, secondary, explosive grenade, flashbang); `TestLoadoutCatalogueCoversRegistry` fails without it. A weapon with no row cannot be chosen. A human spawns with his chosen loadout (nothing when he has none), a bot with the default (HK USP): an evidence run that needs a weapon gives it (`tf_test_give`, `give`) or sets a scratch profile.
 - **Evidence runs set `TF_LOADOUT_DIR` (P15aq.1):** the player's loadout profiles live in `%APPDATA%\TacticalForce\loadouts.json`; an agent's evidence or smoke run sets the environment variable `TF_LOADOUT_DIR` to a scratch folder (for example `<worktree>\.tools\loadout`) so it never reads or writes the human's profiles.

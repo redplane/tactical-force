@@ -31,6 +31,7 @@ set VCVARS=C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Aux
 
 if not exist "%SRC%\CMakeLists.txt" goto nosubmodule
 if not exist "%SRC%\external\vcpkg\bootstrap-vcpkg.bat" goto nosubmodule
+if not exist "%SRC%\external\mainui_cpp\CMakeLists.txt" goto nosubmodule
 
 call "%VCVARS%\vcvars64.bat" >nul || exit /b 5
 
