@@ -205,6 +205,11 @@ Each question has a **proposed answer** (my recommendation); "yes" to a proposal
     weapon (today only the knife).* If yes, what does he get on fy_/aim_ maps: nothing at all?
   - **Answer (human, 2026-12-09):** accepted as written: the melee-locked tests may change; every loadout gets the
     knife by default; a loadout must always have a melee weapon (no "no melee" choice).
+  - **Added by the human (2026-12-09):** "Knife is a basic weapon, so in game, if player does not have inventory or
+    even with inventory without knife, knife will be given to player by default." A player with no loadout or no
+    profile spawns with the knife only (this replaces P15aq's "nothing when he has none"); a loadout that lacks a
+    melee weapon gets the knife added. It holds at spawn, new game, the bomb-defuse round re-equip and a B change, in
+    SP and MP. Implemented in P15as.3 (PrimeXT PR #183, tf-base-182; hl PR #210).
 - [x] **Q13. The fy_ / aim_ rule.** Proposed:
   - (a) A map is classified by its **file name prefix**, `fy_` or `aim_`, case-insensitive (`fy_dust_c11` qualifies).
     Any other prefix (or none) gets the full loadout.

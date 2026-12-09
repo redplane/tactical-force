@@ -1,0 +1,42 @@
+P15as.4: bots slash with the knife (49 against a human player, 35 against bots and NPCs), multiplayer
+
+Feature: F15as.4 (P15as melee weapons). Goal: ../p15as-melee-knife/goal.md (approved by the human 2026-12-09, Q14).
+Depends on: 1 (P15as.1, the knife and its slash), 3 (P15as.3, bots carry the knife).
+
+USER STORY
+As a player on a multiplayer server with bots, I want bots holding a knife to slash at me, so that a knife fight
+against bots (an fy_/aim_ round start, or a bot out of ammo) is a real fight.
+
+ACCEPTANCE CRITERIA
+- Given a bot with the knife in hand and an enemy within the slash reach (1.2 m), then the bot slashes it, at the
+  knife's slash rhythm (0.4 s after a hit, 0.35 s after a miss), with the same animation, sounds and hit rules as a
+  player's slash.
+- Given a bot with the knife in hand and an enemy farther away, then the bot moves toward it to get within reach
+  rather than standing still (as far as the bot already chases enemies; no new tactics).
+- Given a bot, then it never stabs (never uses secondary attack with the knife) (human, 2026-12-09).
+- Given a bot's knife slash hits a human (real) player, then it does 49 (35 plus 40 %) (human, 2026-12-09).
+- Given a bot's knife slash hits another bot or an NPC, then it does 35 (unchanged).
+- Given a human player's slash hits a bot, then it does 35 (the bonus is only bot -> human).
+- Given a bot carries a gun with ammo, then it keeps using its guns as today; the knife is its weapon when it has no
+  usable gun (or on a knife-only spawn, P15as.5). Whether a bot also chooses the knife at close range while it has a
+  gun is left to the bots' existing weapon choice (no new rule).
+- Armour on the human reduces the 49 the way it reduces bullet damage.
+
+Parity and builds
+- Bots exist only in multiplayer (decided by the human 2026-12-03: an exception to SP/MP parity); this task is shown
+  in multiplayer only. Single-player NPCs are unchanged.
+- Self-tests (test build) cover the damage rule (bot -> human 49, bot -> bot 35, bot -> NPC 35, human -> bot 35)
+  and that a bot never stabs; evidence (test build, TF_LOADOUT_DIR set to a scratch folder) shows a bot slashing a
+  human player in a listen-server match (damage in the TF log), a bot slashing a bot, and no bot stab; a real-build
+  smoke run shows a bot knifing.
+
+EDGE CASES AND ERROR HANDLING
+- A bot that holds the knife with no enemy around: it idles or roams as today; no slashing the air endlessly.
+- A bot on a ladder, in water or in the air: it slashes only when in reach, as a player could.
+- A bot slashing a teammate: friendly fire follows the server's rules, as for bullets.
+- Several bots slashing one human: each hit counts on its own (49 each).
+
+OUT OF SCOPE
+- Bots stabbing; knife tactics (strafing, circling, backstab hunting); bots switching to the knife to run faster.
+- NPCs with knives (the zombie keeps its own melee).
+- Any bonus for other bot weapons.
