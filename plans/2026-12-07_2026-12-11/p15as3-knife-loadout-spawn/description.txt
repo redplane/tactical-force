@@ -31,6 +31,11 @@ Spawn
 - Given a human player spawns (first spawn, respawn), a new game starts, a bomb-defuse round re-equips him, or he
   changes loadout with B, then he gets the knife plus the rest of his loadout, as P15aq gives today.
 - Given a player with an otherwise empty loadout, then he spawns with the knife only, and it is in his hand.
+- The knife is a basic weapon, given by default (human, 2026-12-09): given a human player with no loadout at all (no
+  profile, no loadout sent, or unreadable loadout data), then he spawns with the knife only, in his hand; this
+  replaces P15aq's "nothing when he has none". Given a loadout that lacks a melee weapon, then the knife is added to
+  the rest of that loadout. This holds at every spawn, new game, bomb-defuse round re-equip and B change, in SP and
+  MP alike.
 - Given the player spawns with a primary or secondary, then the weapon in hand afterwards is chosen as P15aq does
   today (primary, else secondary); see OPEN for where the knife and the grenades rank.
 - Given a bot spawns, then it gets today's default (HK USP) plus the knife in the Melee slot (human, 2026-12-09, Q14);
@@ -40,7 +45,8 @@ Spawn
 
 Parity and builds
 - Every rule above behaves the same in single-player and multiplayer and is shown in both, including the
-  non-trivial cases: a full loadout plus the knife, a knife-only loadout, an old saved profile, a respawn while
+  non-trivial cases: a full loadout plus the knife, a knife-only loadout, no profile at all (knife only), a loadout
+  without a melee entry (knife added), an old saved profile, a respawn while
   carrying picked-up weapons, dropping the primary and the secondary in turn and ending on the knife.
 - Self-tests (test build) cover the catalogue (knife valid only in Melee, every registry melee weapon has a row),
   the default and the upgrade of old data, the server's fallback to the knife; evidence runs use the test build with
@@ -48,7 +54,8 @@ Parity and builds
   knife and the menu's Melee row.
 
 EDGE CASES AND ERROR HANDLING
-- Profile data unreadable or hand-edited: as P15aq (empty loadout, reported), and the knife is still given.
+- Profile data unreadable or hand-edited: as P15aq (empty loadout, reported), and the knife is still given (the
+  knife-by-default rule above).
 - The knife is chosen twice (several loadouts): allowed, as for other weapons.
 - A strip at spawn or round start while the player is mid-stab or mid-slash: the knife's attack ends, no damage, the
   new knife starts in idle.
@@ -64,3 +71,10 @@ OPEN (raised while splitting the work; not answered by goal.md)
 - Where the knife ranks when the game chooses the weapon in hand at spawn and the next weapon after a drop or the
   last grenade: P15aq's spawn rule is primary, else secondary, else a grenade, else nothing. Assumption pending the
   human: primary, then secondary, then the knife, then grenades (a grenade is never put in hand over the knife).
+
+CHANGE NOTES
+- 2026-12-09 (product-owner): the human ruled "Knife is a basic weapon, so in game, if player does not have inventory
+  or even with inventory without knife, knife will be given to player by default." Added the knife-by-default
+  criterion under Spawn (no loadout or no profile -> knife only, replacing P15aq's "nothing when he has none"; a
+  loadout without a melee weapon -> knife added; at spawn, new game, round re-equip and B change, SP and MP), and the
+  matching parity cases. Already implemented by PrimeXT PR #183 (tf-base-182) and hl PR #210.

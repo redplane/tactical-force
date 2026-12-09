@@ -169,6 +169,8 @@ rewrite existing entries.
     melee weapon.
   - A human spawns with the knife plus the rest of his loadout (every spawn, new game, bomb-defuse round re-equip, B
     change); a bot spawns with the default (HK USP) plus the knife.
+  - The knife is a basic weapon given by default (human, 2026-12-09): no loadout or no profile -> the knife only
+    (replacing P15aq's "nothing when he has none"); a loadout without a melee weapon -> the knife is added.
   - The same in SP and MP.
 - **Out of scope:** bots attacking with the knife (F15as.4); the fy_/aim_ rule (F15as.5).
 
