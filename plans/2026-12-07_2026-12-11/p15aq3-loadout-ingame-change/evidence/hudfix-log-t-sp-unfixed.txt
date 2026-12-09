@@ -1,0 +1,24 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+===HUD after the first spawn 
+TFLOADOUTTEST client-sync: FAIL bits=4 table=0 want=4 dead=0
+TFSLOT slot=2 action=none reason=empty weapon=-
+TFSLOT slot=4 action=none reason=empty weapon=-
+TFSLOT slot=1 action=none reason=empty weapon=-
+===HUD after a plain respawn 
+TFLOADOUT equip player=1 why=spawn stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST client-sync: FAIL bits=4 table=0 want=4 dead=0
+TFSLOT slot=2 action=none reason=empty weapon=-
+===HUD after Use now (loadout 2: awp , hkusp , flashbang) 
+TFLOADOUT equip player=1 why=spawn stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=allowed dist=33.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp,weapon_flashbang active=weapon_awp mode=classic sp=1
+TFLOADOUTTEST client-sync: FAIL bits=3 table=0 want=3 dead=0
+TFSLOT slot=2 action=none reason=empty weapon=-
+TFSLOT slot=4 action=none reason=empty weapon=-
+===END 
+================================================================================
+================================================================================
