@@ -1,0 +1,76 @@
+P15at: a multiplayer map change no longer crashes the client; agent runs keep the crash handler
+
+Feature: F15at (bug fix). Reported and decided by the human 2026-12-09 ("Fix all"). No goal round: the root cause is
+known, there are no open questions, and the human approves only the final result.
+Depends on: none (fix on top of the latest tf-base tag, after P15as.5).
+
+BUG 1: THE CLIENT CRASHES ON A MULTIPLAYER MAP CHANGE
+Symptom
+- In multiplayer, "map de_dust2_cz" from a running fy_dust_c11 game crashes the client (access violation), 4 of 4
+  runs, test and real builds. Single-player in the same direction and multiplayer in the reverse direction work.
+Stack (as found)
+- CStudioModelRenderer::ShaderSceneForward (client/render/gl_studio_draw.cpp:3345)
+  <- LoadStudioMaterials (gl_studio_init.cpp:679) <- CreateStudioCache <- ProcessUserData (gl_studio_init.cpp:2132-2148)
+  <- HUD_ProcessModelData <- engine Mod_LoadModel <- pfnPrecacheModel <- CCyclerSprite::Spawn precaching
+  models/props/du_barl2.mdl.
+Root cause (as found)
+- ProcessUserData sets the current entity to client entity 0, which is NULL during a multiplayer map change: the
+  engine's multiplayer reconnect frees the client entity array (disconnect, clear state, free edicts) until the new
+  server info arrives, but the listen server spawns its entities, and precaches models, before that.
+  ShaderSceneForward then reads the NULL entity's render mode and effects (lines 3345 and 3349-3353).
+- Any multiplayer map change or changelevel to a map that precaches a studio model not loaded yet can trigger it.
+- The code is upstream PrimeXT, unchanged since the fork. The engine is stock Xash3D FWGS and must not be edited:
+  the fix is in the game code only.
+- Fix area named by the investigation (the architect decides): a missing current entity is treated as a normal,
+  not full-bright entity, and/or a fallback entity is used while loading; the other places that read client entity
+  0 and can run during a load (for example the world shader scene setup and the render backend) are reviewed and
+  made safe the same way.
+
+BUG 2: AGENT RUNS GET NO CRASH STACK
+- scripts\run.bat, in its agent-run mode (no mouse capture, no focus steal), starts the engine with its crash
+  handler turned off, so a crash in an agent run leaves no stack trace in the log. The crash handler must stay on in
+  agent runs, and the no-mouse-capture and no-focus-steal behaviour must stay as it is.
+
+USER STORY
+As a player, I want to change maps in multiplayer (and single-player) without the game crashing, so that a server
+can rotate maps; as a developer, I want a crash in an agent run to leave a stack trace, so that the next crash can
+be found from the log.
+
+ACCEPTANCE CRITERIA
+Map change
+- Given a multiplayer game on fy_dust_c11, when "map de_dust2_cz" is run, then the new map loads and is playable, no
+  crash; and the reverse (de_dust2_cz -> fy_dust_c11) still works.
+- Given a single-player game, when the same two changes are made, then both work (SP/MP parity).
+- Given a changelevel-style change (a trigger_changelevel or the changelevel command) to a map that precaches a
+  studio model not loaded yet, when it runs in multiplayer and single-player, then it works; if no suitable map pair
+  exists, the plan says so and shows the closest case that can be tested.
+- Given a multiplayer game with bots, when the map changes in both directions, then the game and the bots continue
+  on the new map, no crash.
+- Every case above is shown on the test build and on the real build (logs show the new map loaded and no crash).
+- Rendering on the new map is unaffected: screenshots of the props (for example the du_barl2 barrels on
+  de_dust2_cz) after the map change look the same as when the map is started directly, in SP and MP.
+- Given an older tf-base tag from before the knife work (P15as), when the same multiplayer change is run, then the
+  crash is confirmed there too, to show the bug was always present; the report answers the human's question of why
+  it shows up only now (for example, that this map pair was not changed between in multiplayer before).
+- The self-tests (test build) stay green.
+
+Crash stack in agent runs
+- Given an agent run (run.bat in its no-mouse mode), when the game crashes, then the log holds the crash stack trace
+  (shown with a deliberate crash in the test build, or by reproducing the original crash on the unfixed build).
+- Given an agent run, then the game still does not capture the mouse and does not take the window focus.
+- A normal (human) run of run.bat is unchanged.
+
+EDGE CASES
+- A map change to a map whose studio models are all already loaded (no new precache): still works.
+- Repeated map changes in one session (A -> B -> A -> B) in multiplayer: no crash.
+- A dedicated-server-style change is not required (listen server only), but nothing here may break it.
+
+OUT OF SCOPE
+- Any change to the engine (engine/xash3d-fwgs).
+- Other crashes not on this path; other run.bat behaviour.
+
+NOTES
+- Investigation logs: D:\big-projects\hl-crash\.tools\crash-logs\ (engine.log, game-real.log, game-test*.log,
+  mp-fy-to-de-real.log, mp-fy-to-de-probe.log, mp-de-to-fy-real.log, sp-fy-to-de.log, sub.log). That worktree will
+  be removed later: copy what the evidence needs.
+- Evidence runs use the test build with TF_LOADOUT_DIR set to a scratch folder; a real-build smoke run as usual.

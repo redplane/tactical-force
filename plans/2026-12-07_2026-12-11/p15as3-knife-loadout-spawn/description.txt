@@ -37,7 +37,10 @@ Spawn
   the rest of that loadout. This holds at every spawn, new game, bomb-defuse round re-equip and B change, in SP and
   MP alike.
 - Given the player spawns with a primary or secondary, then the weapon in hand afterwards is chosen as P15aq does
-  today (primary, else secondary); see OPEN for where the knife and the grenades rank.
+  today (primary, else secondary).
+- Given the game chooses the weapon in hand at spawn, or the next weapon after a drop or the last grenade, then the
+  order is primary > secondary > knife > C4 > grenades (human, 2026-12-09, O2); in bomb defuse with an empty loadout,
+  the knife is in hand and the C4 is carried.
 - Given a bot spawns, then it gets today's default (HK USP) plus the knife in the Melee slot (human, 2026-12-09, Q14);
   whether it uses the knife is P15as.4.
 - Given a player drops or uses up every other weapon (drop the primary and the secondary, throw the last grenade),
@@ -67,10 +70,10 @@ OUT OF SCOPE
 - Other melee weapons; a "no melee" choice (the human, 2026-12-09: a loadout must always have a melee weapon).
 - Weapon pictures for the knife card beyond what other weapons show.
 
-OPEN (raised while splitting the work; not answered by goal.md)
-- Where the knife ranks when the game chooses the weapon in hand at spawn and the next weapon after a drop or the
-  last grenade: P15aq's spawn rule is primary, else secondary, else a grenade, else nothing. Assumption pending the
-  human: primary, then secondary, then the knife, then grenades (a grenade is never put in hand over the knife).
+DECIDED (by the human, 2026-12-09; formerly OPEN)
+- O2: the auto-select and spawn order (the weapon put in hand at spawn and the next weapon after a drop or the last
+  grenade) is primary > secondary > knife > C4 > grenades (kAutoSelectWeight = 4 for the knife). In bomb defuse with
+  an empty loadout, the knife is in hand and the C4 is carried.
 
 CHANGE NOTES
 - 2026-12-09 (product-owner): the human ruled "Knife is a basic weapon, so in game, if player does not have inventory
@@ -78,3 +81,5 @@ CHANGE NOTES
   criterion under Spawn (no loadout or no profile -> knife only, replacing P15aq's "nothing when he has none"; a
   loadout without a melee weapon -> knife added; at spawn, new game, round re-equip and B change, SP and MP), and the
   matching parity cases. Already implemented by PrimeXT PR #183 (tf-base-182) and hl PR #210.
+- 2026-12-09 (product-owner): the human accepted the open default O2 (primary > secondary > knife > C4 > grenades);
+  the OPEN section became DECIDED and the Spawn criteria say so.
