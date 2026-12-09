@@ -688,6 +688,7 @@ rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative:
 rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
 rem ALL-OR-NOTHING like the other weapon blocks: all 15 sources are checked (existence and SHA-256) first, only if all pass are the 15 files copied.
 rem The model plays three sounds from baked paths (weapons\g3sg1_clipout/clipin/boltpull.wav): the CS g3sg1_slide.wav is installed as g3sg1_boltpull.wav, the pack has none of them (OQ-D6).
+rem P15ar: the v_ model installed here is replaced by the human's (the "call :skin dragunov" line at the end); the human's model plays the same three baked weapons\g3sg1_*.wav paths.
 set G=%TF_DRAGUNOV_ADDON_DIR%
 set M3OK=1
 call :check "%G%\Model-1\v_g3sg1.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
@@ -873,6 +874,8 @@ call :skin famas-g2
 rem 2026-12-08 (P15an): the MAC-10 v_ and p_ models on the named 11-animation set (build_mac10\{v,p}_mac10.mdl installed as {v,p}_mac-10.mdl, right-handed, no suppressor), over the download's models above.
 rem An install of an older build keeps its mac10\ folders, unused. The model plays weapons\mac10_clipout, mac10_clipin, mac10_boltpull, holster-1 and dryfire_pistol from baked paths (installed above).
 call :skin mac-10 mac10
+rem 2026-12-09 (P15ar): the Dragunov v_ model on the named 11-animation set (build_dragunov_dragunov.mdl), over the download's Model-1 v_ model above; the skins folder has no p_dragunov.mdl, so that line prints SKIP and the download's p_ stays
+call :skin dragunov
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
