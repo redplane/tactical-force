@@ -1,0 +1,31 @@
+P15ar: Dragunov on the human's new v_ model and the named 11-animation set
+
+Human (2026-12-09): the Dragunov view model has been updated; bring it into the game.
+New build folder (third-party derived asset, never committed): D:\big-projects\tactical-force\skins\build_dragunov
+- v_dragunov.mdl, already compiled (v_compile.log: 11 sequences, 380 frames, 56 bones), QC v_dragunov.qc, sequence plan v_sequences.json.
+- Right-handed rebuild with exactly the named 11-animation set: idle, idle_empty, draw, draw_initial, draw_empty, shoot, shoot_empty,
+  reload, reload_empty, holster, holster_empty (reload 38 fps, the others 30). Its sound events play the CS g3sg1 clipout / clipin / boltpull sounds.
+- Attachment 0 muzzle, 1 shell ejection, plus silencer_mount and three target_view attachments (the P15r camera tilt should apply).
+- Only the v_ model; no new p_ model (the current p_dragunov.mdl stays, with its back and ground rows).
+
+Problem: the Dragunov code (P13d, game_shared/weapons/dragunov.{h,cpp}) still picks sequences by the old CS G3SG1 index enum
+(idle 0, shoot1-2, reload 3, draw 4). On the new model that plays the wrong animations.
+
+Scope:
+- The Dragunov moves to the named 11-animation set (CLAUDE.md rule, P15u): animations found by name, no index enum, DRAGUNOV_NAMED_ANIMS true
+  in the registry row; template: the AR-10 (P15ab, also a semi-automatic scoped rifle) and the SG 552 / AK-47.
+- Chamber rule unchanged: DRAGUNOV_CHAMBER true (10 + 1 after a reload with a round left, 10 from empty).
+- Everything else unchanged: class weapon_dragunov, code dragunov, id 24, damage, spread, scope, kick, sustained-fire accuracy, ammo, armoury item 9,
+  back and ground rows, loadout row.
+- scripts\import-dev-assets.bat installs the human's v_ model (one "call :skin dragunov" line after the pinned rows; the download's p_ model stays).
+- The sounds the model's events play are checked against the weapon-asset sound layout and are installed on a dev install.
+- The first-person view tilts during draw, reload and holster (target_view, no per-weapon code).
+
+Acceptance:
+- Every self-test suite passes in the test build; TestMigratedModelsComplete passes on the installed v_dragunov.mdl.
+- SP and MP, the same in both: draw_initial on the first draw, shoot on a round, shoot_empty on the last round then idle_empty,
+  reload with rounds left (10 + 1), reload_empty from empty (10), holster before a switch to another carried weapon, draw back;
+  the zoom still works and is dropped by the reload. Logged sequence indices in evidence/log-play-sp.txt and log-play-mp.txt.
+- First-person screenshots: the reload with the view tilt, and a shot with the shell leaving the ejection port on the right.
+- Real build smoke run (SP and MP): fire, zoom and both reloads work, no Host_Error.
+- Runs use a separate install and TF_LOADOUT_DIR set to a scratch folder; the human's dist\x64 is not touched.
