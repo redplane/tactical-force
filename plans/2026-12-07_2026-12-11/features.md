@@ -197,3 +197,18 @@ rewrite existing entries.
   - It applies at every spawn, new game, bomb-defuse round re-equip and B change; always on, no setting; the same in
     SP and MP and in every game mode.
 - **Out of scope:** a server setting to turn it off; other map prefixes.
+
+## P15at: bug fix, multiplayer map change crash; crash stack in agent runs (`p15at-mp-mapchange-crash/`)
+
+- **Priority:** Must (reported by the human 2026-12-09, "Fix all"). **Depends on:** none.
+- **User story:** As a player, I want map changes in multiplayer and single-player to work without a crash; as a
+  developer, I want an agent run that crashes to print its stack trace.
+- **Acceptance criteria (summary):**
+  - MP `fy_dust_c11` -> `de_dust2_cz` no longer crashes (the client read a missing current entity while loading a
+    new studio model during the reconnect); the reverse, SP both ways, a changelevel-style change and MP with bots
+    all work, on the test and real builds, with prop screenshots showing rendering unchanged.
+  - The crash is confirmed on an older `tf-base` tag from before P15as (the bug was always there), with the reason
+    it shows up only now.
+  - Self-tests stay green; the engine is not edited.
+  - `run.bat` agent runs keep the engine crash handler (the stack is in the log) while still not capturing the mouse
+    or taking focus.
