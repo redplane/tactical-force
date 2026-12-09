@@ -18,15 +18,15 @@ This agent runs inside the **hl** repository. The stack is decided (2026-11-28);
 binding. Never switch away from them without asking the human.
 
 - **Stack:** C++ game code from **PrimeXT** (fork `redplane/PrimeXT`, submodule `game/primext`) on the
-  **stock, unmodified Xash3D FWGS** engine (submodule `engine/xash3d-fwgs`). Never edit the engine.
+  **stock, unmodified Xash3D FWGS** engine (submodule `engine/xash3d-fwgs`); the main menu is the mod's own `menu_amd64.dll`, built from the fork `redplane/mainui_cpp` (submodule `game/primext/external/mainui_cpp`) plus our screens in `game/primext/menu/`; the engine loads it from `tactical-force/bin` before its own menu. Never edit the engine.
   Windows **x64 only** for now (x86 deferred). Must support single-player **and** multiplayer.
   hlsdk-portable is no longer used. Design: `plans/2026-11-23_2026-11-27/primext-investigation.md`.
 - **Source layout:** `game/primext/` (fork: `server/`, `client/`, `common/`, `game_shared/`,
-  `pm_shared/`, `utils/`); `content/tactical-force/` (gameinfo, licences, mod content); `scripts/`
+  `pm_shared/`, `utils/`, `menu/` (our menu screens), `external/mainui_cpp` (the menu fork submodule)); `content/tactical-force/` (gameinfo, licences, mod content); `scripts/`
   (build/run); `dist/` and `.tools/` are git-ignored build output and scratch.
 - **Game-code changes** go into the fork: branch `tf/<slug>` from the latest `tf-base-N` tag, PR into
   the fork's `master`, merge, tag `tf-base-N+1`, then a PR in `hl` bumps the `game/primext` gitlink.
-  Backported upstream fixes carry a `Backport-of: <repo>@<sha>` trailer.
+  Backported upstream fixes carry a `Backport-of: <repo>@<sha>` trailer. **Menu changes** to mainui itself go into `redplane/mainui_cpp`: branch `tf/<slug>` from the latest `tf-menu-base-N`, PR into the fork's `tf-menu` branch (its `master` stays an upstream mirror), tag `tf-menu-base-N+1`, then a PrimeXT PR bumps `external/mainui_cpp`; the fork stays on the engine's pinned mainui commit and is bumped with the engine. TF screens live in PrimeXT `menu/` (no mainui edit needed).
 - **New weapon → update the FGD:** every design that adds a weapon lists the change to
   `content/tactical-force/tactical-force-cs.fgd` (the `armoury_entity` item at the weapon's CS item
   index, labelled `weapon_<class> (CS <name>) [TF]`, plus the header comment of kept items).

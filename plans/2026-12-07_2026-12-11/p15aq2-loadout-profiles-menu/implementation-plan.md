@@ -115,3 +115,29 @@ None. No existing test or self-test is changed; new tests only are added to `tf_
 - GDI font on small windows: the 640x480 evidence checks that the cut text fits.
 - The mainui build in PrimeXT's CMake needs its CMake variables (`XASH_SDK`, `BUILD_AS_PART_OF_ENGINE` off) set before `add_subdirectory`; if the vendored `sdk_includes` and `/MT` static CRT (PrimeXT `ENABLE_STATIC_CRT_LINKING`) clash with mainui, I stop and report before changing the design.
 - Rapidjson in the menu target: if the vcpkg manifest only provides it to the `client` feature, I add it to the menu's feature (a manifest-only change, no new dependency).
+
+## 9. Implementation notes (carried out 2026-12-09, approved "approve all")
+
+Approved answers: the fork was created by the developer (`redplane/mainui_cpp`, a user-account fork, `gh repo fork` without `--org`), default branch `tf-menu` (from the pinned `93e89c7`, tag `tf-menu-base-1`), button position "Loadouts right below Multiplayer" (the first coding put it above; the screenshot showed it, flipped to below), cards without pictures.
+
+Delivered: menu fork PR redplane/mainui_cpp#1 (tag `tf-menu-base-2`, merge `3965eff`); PrimeXT PR redplane/PrimeXT#175 (tag `tf-base-174`, `2ea46da9`); this hl PR.
+
+Deviations from the plan, none changing behaviour:
+- The profile name dialog is an inline strip of the screen (label, `CMenuField`, OK, Cancel, refusal text) instead of a separate `CTFProfileNameDialog` class / file; the widgets are `CMenuAction` items inside `CTFLoadoutMenu` (no `tf_loadout_widgets` / `tf_profile_dialogs` files). Files: `menu/tf_loadout_menu.{h,cpp}`, `menu/tf_menu_style.h`; the test command is in `tf_loadout_menu.cpp` under `TF_DEV_TESTS`.
+- Handlers return `bool` (true done, false refused with the status line saying why) instead of `void`; the test command logs them.
+- The unreadable copy is `loadouts.unreadable-<yyyyMMdd-HHmmss>.json` (the design name; P15aq.1 had used `loadouts.json.bad`): a small change in `tf_loadout_profile.cpp` `SaveFile`.
+- The layout is centred on a wider window (`_VidInit` shifts the items by `(uiStatic.width - 1024) / 2`).
+- The Remove, Create and tab texts are cut with `FitText`; the filter and remove actions are mouse-only paths; the test build adds `tf_dev_loadoutmenu ack` (press OK of the "could not be read" box) and `state`.
+- `CMakeLists.txt` defines `set_target_postfix` (mainui calls it) and adds the `menu` vcpkg feature (rapidjson only).
+- The self-test scratch files live in `selftest-keep` / `selftest-two` under the loadout folder.
+
+Results (evidence folder, all with a scratch `TF_LOADOUT_DIR`, `TF_NO_MOUSE=1`, worktree dist, no other process touched):
+- Build: `build-game.bat x64 test` and `build-game.bat x64` clean; `menu_amd64.dll` installed in both kinds.
+- `tf_loadout_selftest: 85 passed, 0 failed` (`log-menu-test.txt`; 5 new tests, 0 existing tests changed).
+- Scripted menu run (`log-menu-test.txt`, `p15aq2_menu1.cfg`): no-profile state, create, place AK-47 / Glock 17 / M61 / flashbang, tab 2 (AWP), tab 3 (AK-47: marks "Loadout 1, 3"), remove primary, locked melee refused, Melee filter (empty note), duplicate / 25-char / 11th profile refused, rename, delete, select; restart shows the same data (`log-restart.txt`).
+- Files (`log-files-corrupt-640.txt`, `log-files-unknown.txt`): a corrupt file gives the message box and the status line, the file untouched until the first save, which keeps `loadouts.unreadable-20261209-132853.json`; a save of a 24-character name at 640x480; an unknown class from a newer save shows "Unknown: weapon_fro..." and is not sent.
+- In game, single-player and multiplayer listen server (`log-ingame-sp.txt`, `log-ingame-mp.txt`): the profile made in the screen is received (`TFLOADOUT recv src=spawn`) and equipped (`given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang`), the screen opens read-only, every edit is `refused Read-only in a game`, tab 2 is accepted and the server receives it (`src=userinfo primary=weapon_awp secondary=weapon_hkusp`).
+- Real-build smoke (`real-build-sp-smoke.txt`, `real-build-mp-smoke.txt`): the profile from the screen is sent and equipped in SP (`sp=1`) and on a listen server with a second human client that has its own profile (player 1: Glock 17 / M61 / flashbang, player 2: AWP, `players : 2 active`), no `Host_Error`, no `Sys_Error`; the real-build screen in game is read-only (`16-`, `17-` screenshots).
+- Screenshots (`*.jpg`, 800 px wide, checked against the `TFMENUSTATE` lines): 01 main menu with Loadouts, 02 no profile, 03 filled loadout, 04 loadout 2, 05 marks, 06 melee filter and locked row, 07 ten profiles, 08 name field, 09-11 at 640x480, 12 unknown class, 13-15 read-only in game (test build, SP and MP), 16-17 real build.
+
+Known limits: the evidence is driven by `tf_dev_loadoutmenu` (no mouse is used by design), so the mouse paths (card, tab, Remove, filter, profile buttons) are exercised through the same handlers but their hit boxes are checked only by the screenshots; the human should click through once.
