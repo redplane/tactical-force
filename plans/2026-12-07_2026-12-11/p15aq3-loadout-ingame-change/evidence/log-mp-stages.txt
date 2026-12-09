@@ -1,0 +1,150 @@
+================================================================================
+================================================================================
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=0
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+===PLAYERS 
+===STAGES-MP 
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT recv player=1 src=apply primary=weapon_awp secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=3 kept-c4=0 map-equip=0 given=weapon_awp,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_awp mode=classic sp=0
+TFLOADOUTTEST multiplayer change: ok
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=0 map-equip=0 given=none active=none mode=classic sp=0
+TFLOADOUTTEST multiplayer change-empty: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer refuse-shot: clip 30 -> 30
+TFLOADOUTTEST multiplayer refuse-shot: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-dryfire: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=reload weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=reload weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-reload: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_awp,weapon_glock17 active=weapon_awp mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack2 weapon=weapon_awp t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-scope: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_famasg2,weapon_glock17 active=weapon_famasg2 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=firemode weapon=weapon_famasg2 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-firemode: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m61,weapon_flashbang active=weapon_m61 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_m61 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-pin: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_c4 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-c4: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61 active=weapon_ak47 mode=classic sp=0
+TFLOADOUTTEST multiplayer free-switch: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUTTEST multiplayer free-move: health 100 -> 95
+TFLOADOUTTEST multiplayer free-move: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUTTEST multiplayer free-use: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUTTEST multiplayer free-drop: ok
+TFLOADOUT equip player=1 why=spawn stripped=1 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.50
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer held-at-spawn: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=too-far dist=394.0 weapon-used=0 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer refuse-far: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=too-far dist=394.2 weapon-used=0 mode=classic sp=0 applied=0 same=0
+TFLOADOUT change player=1 verdict=allowed dist=393.6 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_awp active=weapon_awp mode=classic sp=0
+TFLOADOUTTEST multiplayer edge: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_awp,weapon_m61 active=weapon_awp mode=classic sp=0
+TFLOADOUT apply-ignored player=1 why=cooldown
+TFLOADOUT apply-ignored player=1 why=cooldown
+TFLOADOUTTEST multiplayer twice: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=0 applied=0 same=1
+TFLOADOUTTEST multiplayer same: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_awp active=weapon_awp mode=classic sp=0
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=1 kept-c4=0 map-equip=0 given=weapon_m4a1,weapon_hkusp,weapon_flashbang active=weapon_m4a1 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_m4a1 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer again: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp active=weapon_awp mode=classic sp=0
+TFLOADOUTTEST multiplayer respawn: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=no-spawn-point dist=0.0 weapon-used=0 mode=classic sp=0 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUTTEST multiplayer levelchange: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=not-playing dist=0.0 weapon-used=0 mode=classic sp=0 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUTTEST multiplayer not-playing: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=0
+TFLOADOUT change player=1 verdict=mode dist=0.0 weapon-used=0 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer mode: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m61 active=weapon_m61 mode=classic sp=0
+TFLOADOUTTEST multiplayer used-throw-setup: fire held until 12.57 (run used-throw-report 3 s later)
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_m61 t=0.03
+TFLOADOUT client state verdict=allowed event=1 tag=16988
+TFLOADOUT client state verdict=allowed event=1 tag=14454
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=9336
+TFLOADOUT client state verdict=weapon-used event=2 tag=9336
+TFLOADOUT client state verdict=weapon-used event=2 tag=54102
+TFLOADOUT client state verdict=weapon-used event=2 tag=36081
+TFLOADOUT client state verdict=weapon-used event=2 tag=36081
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=too-far event=2 tag=853
+TFLOADOUT client state verdict=too-far event=2 tag=853
+TFLOADOUT client state verdict=allowed event=1 tag=18144
+TFLOADOUT client state verdict=allowed event=1 tag=28972
+TFLOADOUT client state verdict=allowed event=0 tag=853
+TFLOADOUT client state verdict=allowed event=1 tag=18144
+TFLOADOUT client state verdict=allowed event=1 tag=23315
+TFLOADOUT client state verdict=weapon-used event=2 tag=23315
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=no-spawn-point event=2 tag=853
+TFLOADOUT client state verdict=not-playing event=2 tag=853
+TFLOADOUT client state verdict=mode event=2 tag=853
+TFLOADOUT client state verdict=allowed event=0 tag=48607
+TFLOADOUT client state verdict=weapon-used event=0 tag=48607
+TFLOADOUT recv player=1 src=apply primary=weapon_m4a1 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none suppressed=39
+TFLOADOUT change player=1 verdict=weapon-used dist=33.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-throw-report: ok
+===a bot joins (it never uses the change) 
+TFLOADOUT client state verdict=weapon-used event=2 tag=48607
+TFLOADOUT client state verdict=not-playing event=0 tag=48607
+TFLOADOUTTEST multiplayer bot-apply: ok
+===END 
+================================================================================
+================================================================================

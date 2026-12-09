@@ -1,0 +1,32 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl-p15aq3\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console -windowed -width 1600 -height 900 -noch +m_ignore 1 -nowriteconfig +maxplayers 4 +map fy_dust_c11 +exec p15aq3_real_mp.cfg 
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=0
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+TFLOADOUT recv player=2 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=2 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=0
+===REAL-MP harness: bind B , then B (tf_loadout_status + menu_tfloadout_ingame are what tf_loadout_menu queues) 
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+===REAL-MP accepted change: loadout 2 (the screen sets _tfl when its tab is chosen) , Use now 
+TFLOADOUT client apply wire=1,awp,hkusp,,,flashbang
+TFLOADOUT recv player=1 src=apply primary=weapon_awp secondary=weapon_hkusp melee=- explosive=- flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=allowed dist=33.0 weapon-used=0 mode=classic sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp,weapon_flashbang active=weapon_awp mode=classic sp=0
+TFLOADOUT client state verdict=allowed event=1 tag=21791
+===REAL-MP refusal after a weapon use: attack , then loadout 1 
+TFLOADOUT recv player=1 src=userinfo primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_awp t=54.14
+TFLOADOUT client state verdict=weapon-used event=0 tag=21791
+TFLOADOUT client apply wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT change player=1 verdict=weapon-used dist=33.0 weapon-used=1 mode=classic sp=0 applied=0 same=0
+TFLOADOUT client state verdict=weapon-used event=2 tag=21791
+===REAL-MP status 
+players :  2 active (4 max)
+===END 
+================================================================================
+================================================================================

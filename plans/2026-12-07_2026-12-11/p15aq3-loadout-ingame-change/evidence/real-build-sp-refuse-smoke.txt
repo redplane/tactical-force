@@ -1,0 +1,20 @@
+================================================================================
+================================================================================
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+===REAL-SP-B a weapon is used first (attack) , then B and loadout 2 are asked for: refused (a singleplayer screen pauses the game , so the attack comes first) 
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=9.80
+TFLOADOUT client state verdict=weapon-used event=0 tag=28139
+TFLOADOUT client state verdict=weapon-used event=0 tag=28139
+TFLOADOUT client apply wire=1,awp,hkusp,,,flashbang
+TFLOADOUT recv player=1 src=apply primary=weapon_awp secondary=weapon_hkusp melee=- explosive=- flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=weapon-used dist=33.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT client state verdict=weapon-used event=2 tag=28139
+===END 
+================================================================================
+================================================================================

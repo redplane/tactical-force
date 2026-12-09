@@ -1,0 +1,73 @@
+================================================================================
+================================================================================
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+===harness note: commands that a DLL queues (ClientCmd) run only after this whole script , so B and Use now are issued as the commands they queue: tf_loadout_status + menu_tfloadout_ingame , and tf_loadout_apply 
+===harness: leave the console (key destination game) as a player in the game is 
+TFMENU open ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=1 useNow=0 line="Change allowed" hint="This loadout is in use.
+TFMENU close ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=1 useNow=0 line="Change allowed" hint="This loadout is in use.
+===A right after the spawn: B opens the screen , choose tab 2 , Use now 
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFMENU state ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=1 useNow=0 line="Change allowed" hint="This loadout is in use.
+TFMENU tab ok Saved
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=2 rows=AWP|HK USP|Locked (none yet)|Empty|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Saved" server=allowed event=0 inuse=1 useNow=1 line="Change allowed" hint="Use now gives you the chosen loadout at once.
+TFLOADOUT recv player=1 src=userinfo primary=weapon_awp secondary=weapon_hkusp melee=- explosive=- flash=weapon_flashbang rejected=0 malformed=none
+TFMENU state ok Saved
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=2 rows=AWP|HK USP|Locked (none yet)|Empty|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Saved" server=allowed event=0 inuse=1 useNow=1 line="Change allowed" hint="Use now gives you the chosen loadout at once.
+TFMENU use ok Asked the server...
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=2 rows=AWP|HK USP|Locked (none yet)|Empty|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Asked the server..." server=allowed event=0 inuse=1 useNow=1 line="Change allowed" hint="Use now gives you the chosen loadout at once.
+TFLOADOUT client apply wire=1,awp,hkusp,,,flashbang
+TFLOADOUT change player=1 verdict=allowed dist=33.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp,weapon_flashbang active=weapon_awp mode=classic sp=1
+TFLOADOUT client state verdict=allowed event=1 tag=21791
+TFMENU state ok Loadout changed
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=2 rows=AWP|HK USP|Locked (none yet)|Empty|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Loadout changed" server=allowed event=1 inuse=2 useNow=0 line="Loadout changed" hint="Your weapons were replaced by this loadout."
+TFMENU key ok Loadout changed
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=2 rows=AWP|HK USP|Locked (none yet)|Empty|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Loadout changed" server=allowed event=1 inuse=2 useNow=0 line="Loadout changed" hint="Your weapons were replaced by this loadout."
+===B after a shot: locked , the chosen tab waits for the next spawn 
+TFLOADOUT equip player=1 why=spawn stripped=3 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp,weapon_flashbang active=weapon_awp mode=classic sp=1
+TFLOADOUTTEST single-player spawn: verdict=allowed
+TFLOADOUTTEST single-player spawn: ok
+TFLOADOUT client state verdict=allowed event=0 tag=21791
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_awp t=1.70
+TFLOADOUT client state verdict=weapon-used event=0 tag=21791
+TFLOADOUT client state verdict=weapon-used event=0 tag=21791
+TFMENU state ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=2 rows=AWP|HK USP|Locked (none yet)|Empty|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=weapon-used event=0 inuse=2 useNow=0 line="Locked: you have used a weapon" hint=""
+TFMENU tab ok Saved
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Saved" server=weapon-used event=0 inuse=2 useNow=0 line="Locked: you have used a weapon" hint="The chosen loadout will be used
+TFLOADOUT recv player=1 src=userinfo primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFMENU state ok Saved
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Saved" server=weapon-used event=0 inuse=2 useNow=0 line="Locked: you have used a weapon" hint="The chosen loadout will be used
+TFMENU use refused Not possible now: it will be used at your next spawn
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Not possible now: it will be used at your next spawn" server=weapon-used event=0 inuse=2 useNow=0 line="Locked: you have used a weapon" hint="The chosen loadout will be used
+TFLOADOUT client apply wire=1,ak47,glock17,,m61,flashbang
+TFMENU key ok Not possible now: it will be used at your next spawn
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Not possible now: it will be used at your next spawn" server=weapon-used event=0 inuse=2 useNow=0 line="Locked: you have used a weapon" hint="The chosen loadout will be used
+TFLOADOUT change player=1 verdict=weapon-used dist=33.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT client state verdict=weapon-used event=2 tag=21791
+===C too far from the spawn point 
+TFLOADOUT equip player=1 why=spawn stripped=3 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player spawn: verdict=allowed
+TFLOADOUTTEST single-player spawn: ok
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFLOADOUT client state verdict=too-far event=0 tag=28139
+TFLOADOUT client state verdict=too-far event=0 tag=28139
+TFMENU state ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=too-far event=0 inuse=1 useNow=0 line="Locked: more than 10 m from your spawn point" hint=""
+TFMENU use refused Not possible now: it will be used at your next spawn
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Not possible now: it will be used at your next spawn" server=too-far event=0 inuse=1 useNow=0 line="Locked: more than 10 m from your spawn point" hint=""
+TFLOADOUT client apply wire=1,ak47,glock17,,m61,flashbang
+TFMENU key ok Not possible now: it will be used at your next spawn
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="Not possible now: it will be used at your next spawn" server=too-far event=0 inuse=1 useNow=0 line="Locked: more than 10 m from your spawn point" hint=""
+TFLOADOUT change player=1 verdict=too-far dist=1346.2 weapon-used=0 mode=classic sp=1 applied=0 same=1
+TFLOADOUT client state verdict=too-far event=2 tag=28139
+===END 
+================================================================================
+================================================================================
