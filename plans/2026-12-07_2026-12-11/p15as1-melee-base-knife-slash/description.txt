@@ -51,7 +51,8 @@ Slash (primary attack)
   rules as bullets.
 - Given primary attack is held, then the knife keeps slashing at that rhythm.
 - Given a slash is playing, then a weapon switch (number key, mouse wheel, last-weapon key) is refused (human,
-  2026-12-09); in idle it is allowed.
+  2026-12-09); in idle it is allowed. The lock lasts the whole 1.2 s slash animation and a switch pressed during it is
+  queued, carried out when the lock ends (human, 2026-12-09, O1).
 
 Rules the knife is exempt from
 - The knife has no accuracy, no rate-of-fire range and no magazine: the sustained-accuracy, rate-of-fire and
@@ -99,8 +100,10 @@ OUT OF SCOPE
 - Other melee weapons (only the base is made ready for them); NPCs wielding a knife (the zombie keeps its own melee);
   a quick-knife key; knife throwing; a kill-feed icon beyond what kills already show.
 
-OPEN (left to the architect by the human, 2026-12-09)
-- Whether a weapon switch refused during a slash is ignored or carried out once the slash ends.
-- The refusal lasts while the slash animation plays (1.2 s in the model), which is longer than the 0.35-0.4 s slash
-  cycle; the human's words are "cannot holster while slashing". If the architect finds this blocks a switch for
-  too long in play, raise it with the human rather than shortening it.
+DECIDED (by the human, 2026-12-09; formerly OPEN)
+- O1: the weapon-switch lock after a slash lasts the whole 1.2 s slash animation (tf_melee::kSlashSwitchLock), and a
+  switch pressed during it is queued (carried out when the lock ends), not ignored.
+
+CHANGE NOTES
+- 2026-12-09 (product-owner): the human accepted the open default O1 (slash switch lock = the whole 1.2 s slash
+  animation, a switch pressed during it is queued); the OPEN section became DECIDED and the slash criterion says so.

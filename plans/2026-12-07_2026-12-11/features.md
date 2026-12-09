@@ -114,10 +114,10 @@ rewrite existing entries.
   droppable.
 - **Build order:** F15as.1 -> F15as.2 and F15as.3 (independent of each other, may run in parallel) -> F15as.4 (needs
   F15as.1 and F15as.3) -> F15as.5 (needs F15as.3; its bot evidence is richer after F15as.4).
-- **Still open (non-blocking):** whether a weapon switch refused during a slash or stab animation is ignored or queued
-  (left to the architect by the human); where the knife ranks
-  when the game picks the weapon in hand at spawn or after a drop (assumed: primary, secondary, knife, then grenades;
-  needs the human, see `p15as3-knife-loadout-spawn/description.txt`).
+- **Decided by the human 2026-12-09 (both former open points, defaults accepted):** O1, the weapon-switch lock after
+  a slash lasts the whole 1.2 s slash animation and a switch pressed during it is queued; O2, the auto-select and
+  spawn order is primary > secondary > knife > C4 > grenades (in bomb defuse with an empty loadout the knife is in
+  hand and the C4 carried). Details in `p15as-melee-knife/goal.md`. Nothing is still open.
 
 ### F15as.1: the melee base and the knife, draw / holster / slash (`p15as1-melee-base-knife-slash/`)
 

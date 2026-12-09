@@ -244,7 +244,17 @@ Each question has a **proposed answer** (my recommendation); "yes" to a proposal
   for the knife under `sound/weapons/knife/` by the import script (the zombie keeps its own copies). OK?
   - **Answer (human, 2026-12-09):** the proposal is accepted as written.
 
+## Decided after the answers
+
+- **O1, decided by the human 2026-12-09 (default accepted):** the weapon-switch lock after a slash lasts the whole
+  1.2 s slash animation (`tf_melee::kSlashSwitchLock`), and a switch pressed during it is **queued** (carried out
+  when the lock ends), not ignored. (The stab stages keep the rule of Q2: refused during `stab_start`, its reverse
+  and `stab_release`; the human named no other handling for them.)
+- **O2, decided by the human 2026-12-09 (default accepted):** the auto-select and spawn order (the weapon put in hand
+  at spawn and the next weapon after a drop or the last grenade) is **primary > secondary > knife > C4 > grenades**
+  (`kAutoSelectWeight` = 4 for the knife). In bomb defuse with an empty loadout, the knife is in hand and the C4 is
+  carried.
+
 ## Still open after the answers
 
-- From Q2: when a weapon switch is refused during a slash or stab animation, is it ignored or queued until the
-  animation ends? The human did not answer (2026-12-09); left to the architect. It does not block the goal.
+None.

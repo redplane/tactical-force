@@ -1,0 +1,1012 @@
+'vswhere.exe' is not recognized as an internal or external command,
+operable program or batch file.
+-- External vcpkg installation found at path: C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\vcpkg
+-- Running vcpkg install
+Fetching registry information from https://github.com/microsoft/vcpkg (HEAD)...
+Detecting compiler hash for triplet x64-windows...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+Detecting compiler hash for triplet x64-windows-static...
+Compiler found: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe
+The following packages will be built and installed:
+    fmt:x64-windows-static@10.1.0 -- git+https://github.com/microsoft/vcpkg@d8209382ca192426861c6aa91d217ea8512bda46
+    imgui:x64-windows-static@1.89.9 -- git+https://github.com/microsoft/vcpkg@37d78911bfdf98548568771acd72f7e6a88d1e58
+    physx:x64-windows-static@4.1.2#6 -- D:\big-projects\hl-crash\game\primext\./vcpkg-overlay/ports\physx
+    rapidjson:x64-windows-static@2025-02-26 -- git+https://github.com/microsoft/vcpkg@4297a243aa0e3ed6c3a4c307579914593da5751d
+  * vcpkg-cmake:x64-windows@2023-05-04 -- git+https://github.com/microsoft/vcpkg@88a7058fc7fa73a9c4c99cfcae9d79e2abf87a5a
+  * vcpkg-cmake-config:x64-windows@2022-02-06#1 -- git+https://github.com/microsoft/vcpkg@8d54cc4f487d51b655abec5f9c9c3f86ca83311f
+Additional packages (*) will be modified to complete this operation.
+Restored 6 package(s) from D:\big-projects\hl\.tools\vcpkg-cache in 2.7 s. Use --debug to see more details.
+Installing 1/6 vcpkg-cmake-config:x64-windows@2022-02-06#1...
+Elapsed time to handle vcpkg-cmake-config:x64-windows: 2.06 ms
+vcpkg-cmake-config:x64-windows package ABI: f408f78f06f166449f4f356498067414c62f2b1a30d501b1ad2dff0d481ec7fc
+Installing 2/6 vcpkg-cmake:x64-windows@2023-05-04...
+Elapsed time to handle vcpkg-cmake:x64-windows: 17.4 ms
+vcpkg-cmake:x64-windows package ABI: 19022a494e743ab08b5f49ecdd7615b7b71efed51e84aa4cee1116f5c0c325e4
+Installing 3/6 fmt:x64-windows-static@10.1.0...
+Elapsed time to handle fmt:x64-windows-static: 5.69 ms
+fmt:x64-windows-static package ABI: c60ac85b14147b63ad7fe6c1b2d6330a0c181f5731342b2592ce0ba700788e40
+Installing 4/6 imgui:x64-windows-static@1.89.9...
+Elapsed time to handle imgui:x64-windows-static: 3.92 ms
+imgui:x64-windows-static package ABI: 7f08513e72c69ae0b1501a3c554cf4af0f6057f396c75bc8b728346b21a9f4f7
+Installing 5/6 rapidjson:x64-windows-static@2025-02-26...
+Elapsed time to handle rapidjson:x64-windows-static: 11 ms
+rapidjson:x64-windows-static package ABI: fdbc9b1e6dbca442b1f1a499d0dd0686e19cb10b64b8a7ee773810f977e3345d
+Installing 6/6 physx:x64-windows-static@4.1.2#6...
+Elapsed time to handle physx:x64-windows-static: 45.6 ms
+physx:x64-windows-static package ABI: 57dab8d72244a3aa48f668e6ff843588a04a1f21114ea2a0c1861bf7b724cdf1
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+MIT
+The package fmt provides CMake targets:
+
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt)
+
+    # Or use the header-only version
+    find_package(fmt CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE fmt::fmt-header-only)
+
+imgui provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(imgui CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE imgui::imgui)
+
+rapidjson provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(RapidJSON CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE RapidJSON rapidjson)
+
+All requested installations completed successfully in: 87.4 ms
+-- Running vcpkg install - done
+-- The C compiler identification is MSVC 19.44.35230.0
+-- The CXX compiler identification is MSVC 19.44.35230.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for XASH_64BIT
+-- Looking for XASH_64BIT - found
+-- Looking for XASH_WIN32
+-- Looking for XASH_WIN32 - found
+-- Looking for XASH_X86
+-- Looking for XASH_X86 - not found
+-- Looking for XASH_AMD64
+-- Looking for XASH_AMD64 - found
+-- Looking for XASH_LITTLE_ENDIAN
+-- Looking for XASH_LITTLE_ENDIAN - found
+-- Library postfix: _amd64
+-- Building for 64-bit
+-- Looking for tgmath.h
+-- Looking for tgmath.h - found
+-- Found PhysX: optimized;D:/big-projects/hl-crash/.tools/build/primext-x64/vcpkg_installed/x64-windows-static/lib/PhysXCommon_static_64.lib;debug;D:/big-projects/hl-crash/.tools/build/primext-x64/vcpkg_installed/x64-windows-static/debug/lib/PhysXCommon_static_64.lib
+CMake Deprecation Warning at external/mainui_cpp/CMakeLists.txt:23 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Compiled binaries output directory: D:/big-projects/hl-crash/.tools/build/primext-x64/RelWithDebInfo/tactical-force/bin/
+-- Configuring done (15.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: D:/big-projects/hl-crash/.tools/build/primext-x64
+[1/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\BaseItem.cpp.obj
+[2/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\ColorPicker.cpp.obj
+[3/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Action.cpp.obj
+[4/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\BaseWindow.cpp.obj
+[5/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Bitmap.cpp.obj
+[6/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\BaseClientWindow.cpp.obj
+[7/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Framework.cpp.obj
+[8/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\CheckBox.cpp.obj
+[9/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\AnimatedBanner.cpp.obj
+[10/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\DropDown.cpp.obj
+[11/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\BackgroundBitmap.cpp.obj
+[12/813] Updating build info
+-- Build info updated: tf-base-180-8-g91e56cd
+[13/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Editable.cpp.obj
+[14/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\ItemsHolder.cpp.obj
+[15/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Field.cpp.obj
+[16/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\MessageBox.cpp.obj
+[17/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\PicButton.cpp.obj
+[18/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\MovieBanner.cpp.obj
+[19/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\PlayerModelView.cpp.obj
+[20/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Slider.cpp.obj
+[21/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\ScrollView.cpp.obj
+[22/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\TabView.cpp.obj
+[23/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\ProgressBar.cpp.obj
+[24/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Switch.cpp.obj
+[25/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\AdvancedControls.cpp.obj
+[26/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Audio.cpp.obj
+[27/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\YesNoMessageBox.cpp.obj
+[28/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\SpinControl.cpp.obj
+[29/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\controls\Table.cpp.obj
+[30/813] Building CXX object client\CMakeFiles\client.dir\hud_meter.cpp.obj
+[31/813] Building CXX object client\CMakeFiles\client.dir\tf_meter_selftest.cpp.obj
+[32/813] Building CXX object client\CMakeFiles\client.dir\ammohistory.cpp.obj
+[33/813] Building CXX object client\CMakeFiles\client.dir\ammo_secondary.cpp.obj
+[34/813] Building CXX object client\CMakeFiles\client.dir\ammo.cpp.obj
+[35/813] Building CXX object client\CMakeFiles\client.dir\death.cpp.obj
+[36/813] Building CXX object client\CMakeFiles\client.dir\scope_selftest.cpp.obj
+[37/813] Building CXX object client\CMakeFiles\client.dir\scope_math.cpp.obj
+[38/813] Building CXX object client\CMakeFiles\client.dir\hud_update.cpp.obj
+[39/813] Building CXX object client\CMakeFiles\client.dir\hud_redraw.cpp.obj
+[40/813] Building CXX object client\CMakeFiles\client.dir\geiger.cpp.obj
+[41/813] Building CXX object client\CMakeFiles\client.dir\health.cpp.obj
+[42/813] Building CXX object client\CMakeFiles\client.dir\tf_studio_blend_selftest.cpp.obj
+[43/813] Building CXX object client\CMakeFiles\client.dir\hud_spread_debug.cpp.obj
+[44/813] Building CXX object client\CMakeFiles\client.dir\hud.cpp.obj
+[45/813] Building CXX object client\CMakeFiles\client.dir\hud_panels_selftest.cpp.obj
+[46/813] Building CXX object client\CMakeFiles\client.dir\hud_style_selftest.cpp.obj
+[47/813] Building CXX object client\CMakeFiles\client.dir\hud_style.cpp.obj
+[48/813] Building CXX object client\CMakeFiles\client.dir\hud_minimap.cpp.obj
+[49/813] Building CXX object client\CMakeFiles\client.dir\hud_panels.cpp.obj
+[50/813] Building CXX object client\CMakeFiles\client.dir\hud_test_build_tag.cpp.obj
+[51/813] Building CXX object client\CMakeFiles\client.dir\hud_firemode.cpp.obj
+[52/813] Building CXX object client\CMakeFiles\client.dir\hud_msg.cpp.obj
+[53/813] Building CXX object client\CMakeFiles\client.dir\hud_glyph_bake.cpp.obj
+[54/813] Building CXX object client\CMakeFiles\client.dir\cdll_int.cpp.obj
+D:\big-projects\hl-crash\game\primext\public\build_enums.h(132): warning C4005: 'BIT': macro redefinition
+D:\big-projects\hl-crash\game\primext\game_shared\vector.h(26): note: see previous definition of 'BIT'
+[55/813] Building CXX object client\CMakeFiles\client.dir\crosshair_selftest.cpp.obj
+[56/813] Building CXX object client\CMakeFiles\client.dir\entity.cpp.obj
+[57/813] Building CXX object client\CMakeFiles\client.dir\tf_accuracy_selftest.cpp.obj
+[58/813] Building CXX object client\CMakeFiles\client.dir\tf_weapons_selftest.cpp.obj
+[59/813] Building CXX object client\CMakeFiles\client.dir\tf_grenade_selftest.cpp.obj
+[60/813] Building CXX object client\CMakeFiles\client.dir\hud_crosshair.cpp.obj
+[61/813] Building CXX object client\CMakeFiles\client.dir\tf_loadout_selftest.cpp.obj
+[62/813] Building CXX object client\CMakeFiles\client.dir\tf_flashbang_selftest.cpp.obj
+[63/813] Building CXX object client\CMakeFiles\client.dir\tf_melee_selftest.cpp.obj
+[64/813] Building CXX object client\CMakeFiles\client.dir\tf_occlusion_selftest.cpp.obj
+[65/813] Building CXX object client\CMakeFiles\client.dir\tf_nav_selftest.cpp.obj
+[66/813] Building CXX object client\CMakeFiles\client.dir\tf_bot_selftest.cpp.obj
+[67/813] Building CXX object client\CMakeFiles\client.dir\tf_trigger_selftest.cpp.obj
+[68/813] Building CXX object client\CMakeFiles\client.dir\tf_npc_selftest.cpp.obj
+[69/813] Building CXX object client\CMakeFiles\client.dir\tf_corpse_selftest.cpp.obj
+[70/813] Building CXX object client\CMakeFiles\client.dir\tf_weapon_anim_selftest.cpp.obj
+[71/813] Building CXX object client\CMakeFiles\client.dir\tf_view_tilt_selftest.cpp.obj
+[72/813] Building CXX object client\CMakeFiles\client.dir\tf_player_anim_selftest.cpp.obj
+[73/813] Building CXX object client\CMakeFiles\client.dir\tf_eye_height_selftest.cpp.obj
+[74/813] Building CXX object client\CMakeFiles\client.dir\tf_mode_selftest.cpp.obj
+[75/813] Building CXX object client\CMakeFiles\client.dir\hud_sniper_scope.cpp.obj
+[76/813] Building CXX object client\CMakeFiles\client.dir\tf_ground_fit.cpp.obj
+[77/813] Building CXX object client\CMakeFiles\client.dir\tf_bomb_notify.cpp.obj
+[78/813] Building CXX object client\CMakeFiles\client.dir\tf_bomb_selftest.cpp.obj
+[79/813] Building CXX object client\CMakeFiles\client.dir\hud_panels_draw.cpp.obj
+[80/813] Building CXX object client\CMakeFiles\client.dir\crosshair_math.cpp.obj
+[81/813] Building CXX object client\CMakeFiles\client.dir\tf_npc_ground_draw.cpp.obj
+[82/813] Building CXX object client\CMakeFiles\client.dir\tf_delayed_shells.cpp.obj
+[83/813] Building CXX object client\CMakeFiles\client.dir\minimap_selftest.cpp.obj
+[84/813] Building CXX object client\CMakeFiles\client.dir\tf_ground_weapon_draw.cpp.obj
+[85/813] Building CXX object client\CMakeFiles\client.dir\tf_loadout_client.cpp.obj
+[86/813] Building CXX object client\CMakeFiles\client.dir\tf_back_weapon_draw.cpp.obj
+[87/813] Building CXX object client\CMakeFiles\client.dir\tf_back_fit.cpp.obj
+[88/813] Building CXX object client\CMakeFiles\client.dir\tf_view_frame.cpp.obj
+[89/813] Building CXX object client\CMakeFiles\client.dir\tf_flash_effect.cpp.obj
+[90/813] Building CXX object client\CMakeFiles\client.dir\input_xash3d.cpp.obj
+[91/813] Building CXX object client\CMakeFiles\client.dir\hud_round_clock.cpp.obj
+[92/813] Building CXX object client\CMakeFiles\client.dir\input_mouse.cpp.obj
+[93/813] Building CXX object client\CMakeFiles\client.dir\hud_bomb_notify.cpp.obj
+[94/813] Building CXX object client\CMakeFiles\client.dir\hud_mission_result.cpp.obj
+[95/813] Building CXX object client\CMakeFiles\client.dir\hud_font_metrics.cpp.obj
+[96/813] Building CXX object client\CMakeFiles\client.dir\input.cpp.obj
+[97/813] Building CXX object client\CMakeFiles\client.dir\hud_progress_bar.cpp.obj
+[98/813] Building CXX object client\CMakeFiles\client.dir\motd.cpp.obj
+[99/813] Building CXX object client\CMakeFiles\client.dir\parsemsg.cpp.obj
+[100/813] Building CXX object client\CMakeFiles\client.dir\menu.cpp.obj
+[101/813] Building CXX object client\CMakeFiles\client.dir\message.cpp.obj
+[102/813] Building CXX object client\CMakeFiles\client.dir\minimap_markers.cpp.obj
+[103/813] Building CXX object client\CMakeFiles\client.dir\saytext.cpp.obj
+[104/813] Building CXX object client\CMakeFiles\client.dir\scoreboard.cpp.obj
+[105/813] Building CXX object client\CMakeFiles\client.dir\status_icons.cpp.obj
+[106/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\common.cpp.obj
+[107/813] Building CXX object client\CMakeFiles\client.dir\statusbar.cpp.obj
+[108/813] Building CXX object client\CMakeFiles\client.dir\postfx_parameters.cpp.obj
+[109/813] Building CXX object client\CMakeFiles\client.dir\tf_weapon_data.cpp.obj
+[110/813] Building CXX object client\CMakeFiles\client.dir\train.cpp.obj
+[111/813] Building CXX object client\CMakeFiles\client.dir\text_message.cpp.obj
+[112/813] Building CXX object client\CMakeFiles\client.dir\utils.cpp.obj
+[113/813] Building CXX object client\CMakeFiles\client.dir\r_view.cpp.obj
+[114/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bone_setup.cpp.obj
+[115/813] Building CXX object client\CMakeFiles\client.dir\postfx_controller.cpp.obj
+[116/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\ikcontext.cpp.obj
+[117/813] Building CXX object client\CMakeFiles\client.dir\client_weapon_layer_impl.cpp.obj
+[118/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\jigglebones.cpp.obj
+[119/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\material.cpp.obj
+[120/813] Building CXX object client\CMakeFiles\client.dir\visualizer\debug_visualizer.cpp.obj
+[121/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\mathlib.cpp.obj
+[122/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_game_mode.cpp.obj
+[123/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\matrix.cpp.obj
+[124/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_loadout_choice.cpp.obj
+[125/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_round_rules.cpp.obj
+[126/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\frustum.cpp.obj
+[127/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_teams.cpp.obj
+[128/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_tdm_rules.cpp.obj
+[129/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_mission_result.cpp.obj
+[130/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_ffa_rules.cpp.obj
+[131/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_bomb_rules.cpp.obj
+[132/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_eye_height.cpp.obj
+[133/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bounding_box.cpp.obj
+[134/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\seeded_random_generator.cpp.obj
+[135/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\procbones.cpp.obj
+[136/813] Building CXX object client\CMakeFiles\client.dir\__\public\crclib.cpp.obj
+[137/813] Building CXX object client\CMakeFiles\client.dir\weapon_predicting_context.cpp.obj
+[138/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\stringlib.cpp.obj
+[139/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\virtualfs.cpp.obj
+[140/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_radar_order.cpp.obj
+[141/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\meshdesc_factory.cpp.obj
+[142/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_eye_model.cpp.obj
+[143/813] Building CXX object client\CMakeFiles\client.dir\ui\vgui_support_int.cpp.obj
+[144/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\playermove.cpp.obj
+[145/813] Building CXX object client\CMakeFiles\client.dir\ui\imgui_window_system.cpp.obj
+[146/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\trace.cpp.obj
+[147/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapon_context.cpp.obj
+[148/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\tf_loadout_profile.cpp.obj
+[149/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\meshdesc.cpp.obj
+[150/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\filesystem_manager.cpp.obj
+[151/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\filesystem_utils.cpp.obj
+[152/813] Building CXX object client\CMakeFiles\client.dir\ui\ui_main.cpp.obj
+[153/813] Building CXX object client\CMakeFiles\client.dir\ui\ui_demo_window.cpp.obj
+[154/813] Building CXX object client\CMakeFiles\client.dir\ui\ui_material_editor.cpp.obj
+[155/813] Building CXX object client\CMakeFiles\client.dir\ui\imgui_manager.cpp.obj
+[156/813] Building CXX object client\CMakeFiles\client.dir\render\gl_cvars.cpp.obj
+[157/813] Building CXX object client\CMakeFiles\client.dir\ui\ui_postfx_menu.cpp.obj
+[158/813] Building CXX object client\CMakeFiles\client.dir\render\gl_debug_scope.cpp.obj
+[159/813] Building CXX object client\CMakeFiles\client.dir\render\gl_debug_overlay_2d.cpp.obj
+[160/813] Building CXX object client\CMakeFiles\client.dir\render\gl_cubemap.cpp.obj
+[161/813] Building CXX object client\CMakeFiles\client.dir\render\gl_cull.cpp.obj
+[162/813] Building CXX object client\CMakeFiles\client.dir\render\gl_aurora.cpp.obj
+[163/813] Building CXX object client\CMakeFiles\client.dir\render\gl_backend.cpp.obj
+D:\big-projects\hl-crash\game\primext\client\render\gl_backend.cpp(853): warning C4805: '==': unsafe mix of type 'GLboolean' and type 'bool' in operation
+[164/813] Building CXX object client\CMakeFiles\client.dir\render\gl_debug.cpp.obj
+[165/813] Building CXX object client\CMakeFiles\client.dir\render\gl_flash.cpp.obj
+[166/813] Building CXX object client\CMakeFiles\client.dir\render\gl_export.cpp.obj
+[167/813] Building CXX object client\CMakeFiles\client.dir\render\gl_dlight.cpp.obj
+[168/813] Building CXX object client\CMakeFiles\client.dir\render\gl_framebuffer.cpp.obj
+[169/813] Building CXX object client\CMakeFiles\client.dir\render\gl_debug_visualizer_backend.cpp.obj
+[170/813] Building CXX object client\CMakeFiles\client.dir\render\gl_decals.cpp.obj
+[171/813] Building CXX object client\CMakeFiles\client.dir\render\gl_grass.cpp.obj
+[172/813] Building CXX object client\CMakeFiles\client.dir\render\gl_imgui_backend.cpp.obj
+D:\big-projects\hl-crash\game\primext\public\build_enums.h(132): warning C4005: 'BIT': macro redefinition
+D:\big-projects\hl-crash\game\primext\game_shared\vector.h(26): note: see previous definition of 'BIT'
+[173/813] Building CXX object client\CMakeFiles\client.dir\render\gl_movie.cpp.obj
+[174/813] Building CXX object client\CMakeFiles\client.dir\render\gl_occlusion.cpp.obj
+[175/813] Building CXX object client\CMakeFiles\client.dir\render\gl_postprocess.cpp.obj
+[176/813] Building CXX object client\CMakeFiles\client.dir\render\gl_minimap.cpp.obj
+[177/813] Building CXX object client\CMakeFiles\client.dir\render\gl_lightmap.cpp.obj
+[178/813] Building CXX object client\CMakeFiles\client.dir\render\gl_primitive.cpp.obj
+[179/813] Building CXX object client\CMakeFiles\client.dir\render\gl_rmain.cpp.obj
+[180/813] Building CXX object client\CMakeFiles\client.dir\render\gl_rsurf.cpp.obj
+[181/813] Building CXX object client\CMakeFiles\client.dir\render\gl_rmisc.cpp.obj
+[182/813] Building CXX object client\CMakeFiles\client.dir\render\gl_rpart.cpp.obj
+[183/813] Building CXX object client\CMakeFiles\client.dir\render\gl_scene.cpp.obj
+[184/813] Building CXX object client\CMakeFiles\client.dir\render\gl_viewport.cpp.obj
+[185/813] Building CXX object client\CMakeFiles\client.dir\render\gl_sky.cpp.obj
+[186/813] Building CXX object client\CMakeFiles\client.dir\render\gl_shadowmap.cpp.obj
+[187/813] Building CXX object client\CMakeFiles\client.dir\render\gl_slight.cpp.obj
+[188/813] Building CXX object client\CMakeFiles\client.dir\render\gl_shader.cpp.obj
+[189/813] Building CXX object client\CMakeFiles\client.dir\render\gl_shadows.cpp.obj
+[190/813] Building CXX object client\CMakeFiles\client.dir\render\gl_sprite.cpp.obj
+[191/813] Building CXX object client\CMakeFiles\client.dir\render\texture_handle.cpp.obj
+[192/813] Building CXX object client\CMakeFiles\client.dir\render\gl_unit_cube.cpp.obj
+[193/813] Building CXX object client\CMakeFiles\client.dir\render\gl_subview.cpp.obj
+[194/813] Building CXX object client\CMakeFiles\client.dir\render\gl_studiodecal_new.cpp.obj
+[195/813] Building CXX object client\CMakeFiles\client.dir\render\gl_studiovbo.cpp.obj
+[196/813] Building CXX object client\CMakeFiles\client.dir\render\r_weather.cpp.obj
+[197/813] Building CXX object client\CMakeFiles\client.dir\render\gl_world_new.cpp.obj
+[198/813] Building CXX object client\CMakeFiles\client.dir\render\tri.cpp.obj
+[199/813] Building CXX object client\CMakeFiles\client.dir\events\ar10_fire_event.cpp.obj
+[200/813] Building CXX object client\CMakeFiles\client.dir\events\ak47_fire_event.cpp.obj
+[201/813] Building CXX object client\CMakeFiles\client.dir\render\gl_studio_draw.cpp.obj
+[202/813] Building CXX object client\CMakeFiles\client.dir\render\gl_studio_init.cpp.obj
+[203/813] Building CXX object client\CMakeFiles\client.dir\events\awp_fire_event.cpp.obj
+[204/813] Building CXX object client\CMakeFiles\client.dir\events\coltpython_fire_event.cpp.obj
+[205/813] Building CXX object client\CMakeFiles\client.dir\events\auga1_fire_event.cpp.obj
+[206/813] Building CXX object client\CMakeFiles\client.dir\entities\cl_env_dynlight.cpp.obj
+[207/813] Building CXX object client\CMakeFiles\client.dir\events\base_game_event.cpp.obj
+[208/813] Building CXX object client\CMakeFiles\client.dir\events\firemode_event.cpp.obj
+[209/813] Building CXX object client\CMakeFiles\client.dir\events\dragunov_fire_event.cpp.obj
+[210/813] Building CXX object client\CMakeFiles\client.dir\events\famasg2_fire_event.cpp.obj
+[211/813] Building CXX object client\CMakeFiles\client.dir\events\hkusp_fire_event.cpp.obj
+[212/813] Building CXX object client\CMakeFiles\client.dir\events\glock17_fire_event.cpp.obj
+[213/813] Building CXX object client\CMakeFiles\client.dir\events\game_event_manager.cpp.obj
+[214/813] Building CXX object client\CMakeFiles\client.dir\events\m3_fire_event.cpp.obj
+[215/813] Building CXX object client\CMakeFiles\client.dir\events\game_event_utils.cpp.obj
+[216/813] Building CXX object client\CMakeFiles\client.dir\events\mac10_fire_event.cpp.obj
+[217/813] Building CXX object client\CMakeFiles\client.dir\events\p90_fire_event.cpp.obj
+[218/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\ar10.cpp.obj
+[219/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\ak47.cpp.obj
+[220/813] Building CXX object client\CMakeFiles\client.dir\events\m4a1_fire_event.cpp.obj
+[221/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\aug_a1.cpp.obj
+[222/813] Building CXX object client\CMakeFiles\client.dir\events\mp7_fire_event.cpp.obj
+[223/813] Building CXX object client\CMakeFiles\client.dir\events\scope_zoom_event.cpp.obj
+[224/813] Building CXX object client\CMakeFiles\client.dir\events\xm1014_fire_event.cpp.obj
+[225/813] Building CXX object client\CMakeFiles\client.dir\events\sg552_fire_event.cpp.obj
+[226/813] Building CXX object client\CMakeFiles\client.dir\events\scout_fire_event.cpp.obj
+[227/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\c4.cpp.obj
+[228/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\awp.cpp.obj
+[229/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\dragunov.cpp.obj
+[230/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\colt_python.cpp.obj
+[231/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_aim_distance.cpp.obj
+[232/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\flashbang.cpp.obj
+[233/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\knife.cpp.obj
+[234/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\famas_g2.cpp.obj
+[235/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\hk_usp.cpp.obj
+[236/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_dev_primary.cpp.obj
+[237/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_dev_meter.cpp.obj
+[238/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\glock17.cpp.obj
+[239/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\mac10.cpp.obj
+[240/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_flashbang.cpp.obj
+[241/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\mp7.cpp.obj
+[242/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\m61.cpp.obj
+[243/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\m4a1.cpp.obj
+[244/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_ground_weapon.cpp.obj
+[245/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\p90.cpp.obj
+[246/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\m3.cpp.obj
+[247/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_map_filter.cpp.obj
+[248/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_item_push.cpp.obj
+[249/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_loadout.cpp.obj
+[250/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_map_loadout.cpp.obj
+[251/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_muzzle_flash.cpp.obj
+[252/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_accuracy.cpp.obj
+[253/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_occlusion.cpp.obj
+[254/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_player_anim.cpp.obj
+[255/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\sg552.cpp.obj
+[256/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_recoil.cpp.obj
+[257/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_net_models.cpp.obj
+[258/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_speed.cpp.obj
+[259/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\scout.cpp.obj
+[260/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_ammo.cpp.obj
+[261/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_weapon_select.cpp.obj
+[262/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_weapon_switch.cpp.obj
+[263/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_back_weapon.cpp.obj
+[264/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_armoury.cpp.obj
+[265/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_ballistics.cpp.obj
+[266/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_carry.cpp.obj
+[267/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_combat.cpp.obj
+[268/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_melee.cpp.obj
+[269/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_grenade.cpp.obj
+[270/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_goals.cpp.obj
+[271/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\nav\tf_nav_blockers.cpp.obj
+[272/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\nav\tf_nav_pwf.cpp.obj
+[273/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\nav\tf_nav_follow.cpp.obj
+[274/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_knowledge.cpp.obj
+[275/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_mission.cpp.obj
+[276/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_weapon_anim.cpp.obj
+[277/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_rate_of_fire.cpp.obj
+[278/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_grenade_weapon.cpp.obj
+[279/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_names.cpp.obj
+[280/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_quota.cpp.obj
+[281/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_melee_weapon.cpp.obj
+[282/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_scope.cpp.obj
+[283/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_profile.cpp.obj
+[284/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_sites.cpp.obj
+[285/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\nav\tf_nav_search.cpp.obj
+[286/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\nav\tf_nav_graph.cpp.obj
+[287/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_goto.cpp.obj
+[288/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_steer.cpp.obj
+[289/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_melee.cpp.obj
+[290/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_tasks.cpp.obj
+[291/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_aim.cpp.obj
+[292/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_break.cpp.obj
+[293/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_loadout.cpp.obj
+[294/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_team.cpp.obj
+[295/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_weapon_registry.cpp.obj
+[296/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_types.cpp.obj
+[297/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\tf_scoped_weapon.cpp.obj
+[298/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_player.cpp.obj
+[299/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\weapons\xm1014.cpp.obj
+[300/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_mission.cpp.obj
+[301/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\npc\tf_npc_weapon.cpp.obj
+[302/813] Building CXX object client\CMakeFiles\client.dir\__\game_shared\bot\tf_bot_loadout.cpp.obj
+[303/813] Building CXX object server\CMakeFiles\server.dir\animating.cpp.obj
+[304/813] Building CXX object server\CMakeFiles\server.dir\animation.cpp.obj
+[305/813] Building CXX object server\CMakeFiles\server.dir\defaultai.cpp.obj
+[306/813] Building CXX object server\CMakeFiles\server.dir\ggrenade.cpp.obj
+[307/813] Building CXX object server\CMakeFiles\server.dir\effects.cpp.obj
+[308/813] Building CXX object server\CMakeFiles\server.dir\cbase.cpp.obj
+[309/813] Building CXX object server\CMakeFiles\server.dir\base_tank.cpp.obj
+[310/813] Building CXX object server\CMakeFiles\server.dir\combat.cpp.obj
+[311/813] Building CXX object server\CMakeFiles\server.dir\client.cpp.obj
+[312/813] Building CXX object server\CMakeFiles\server.dir\ehandle.cpp.obj
+[313/813] Building CXX object server\CMakeFiles\server.dir\globals.cpp.obj
+[314/813] Building CXX object server\CMakeFiles\server.dir\h_ai.cpp.obj
+[315/813] Building CXX object server\CMakeFiles\server.dir\game.cpp.obj
+[316/813] Building CXX object server\CMakeFiles\server.dir\dll_int.cpp.obj
+[317/813] Building CXX object server\CMakeFiles\server.dir\items.cpp.obj
+[318/813] Building CXX object server\CMakeFiles\server.dir\lights.cpp.obj
+[319/813] Building CXX object server\CMakeFiles\server.dir\mapents.cpp.obj
+[320/813] Building CXX object server\CMakeFiles\server.dir\maprules.cpp.obj
+[321/813] Building CXX object server\CMakeFiles\server.dir\plats.cpp.obj
+[322/813] Building CXX object server\CMakeFiles\server.dir\scripted.cpp.obj
+[323/813] Building CXX object server\CMakeFiles\server.dir\ropes\CElectrifiedWire.cpp.obj
+[324/813] Building CXX object server\CMakeFiles\server.dir\skill.cpp.obj
+[325/813] Building CXX object server\CMakeFiles\server.dir\monsterstate.cpp.obj
+[326/813] Building CXX object server\CMakeFiles\server.dir\ropes\CRopeSegment.cpp.obj
+[327/813] Building CXX object server\CMakeFiles\server.dir\physic.cpp.obj
+[328/813] Building CXX object server\CMakeFiles\server.dir\ropes\CRope.cpp.obj
+[329/813] Building CXX object server\CMakeFiles\server.dir\schedule.cpp.obj
+[330/813] Building CXX object server\CMakeFiles\server.dir\monsters.cpp.obj
+[331/813] Building CXX object server\CMakeFiles\server.dir\soundent.cpp.obj
+[332/813] Building CXX object server\CMakeFiles\server.dir\nodes.cpp.obj
+D:\big-projects\hl-crash\game\primext\public\build_enums.h(132): warning C4005: 'BIT': macro redefinition
+D:\big-projects\hl-crash\game\primext\game_shared\vector.h(26): note: see previous definition of 'BIT'
+[333/813] Building CXX object server\CMakeFiles\server.dir\player.cpp.obj
+[334/813] Building CXX object server\CMakeFiles\server.dir\spectator.cpp.obj
+[335/813] Building CXX object server\CMakeFiles\server.dir\stats.cpp.obj
+[336/813] Building CXX object server\CMakeFiles\server.dir\sound.cpp.obj
+[337/813] Building CXX object server\CMakeFiles\server.dir\saverestore.cpp.obj
+[338/813] Building CXX object server\CMakeFiles\server.dir\user_messages.cpp.obj
+[339/813] Building CXX object server\CMakeFiles\server.dir\subs.cpp.obj
+[340/813] Building CXX object server\CMakeFiles\server.dir\strings.cpp.obj
+[341/813] Building CXX object server\CMakeFiles\server.dir\sv_materials.cpp.obj
+[342/813] Building CXX object server\CMakeFiles\server.dir\tf_loadout_test.cpp.obj
+[343/813] Building CXX object server\CMakeFiles\server.dir\triggers.cpp.obj
+[344/813] Building CXX object server\CMakeFiles\server.dir\server_weapon_layer_impl.cpp.obj
+[345/813] Building CXX object server\CMakeFiles\server.dir\tf_bullets.cpp.obj
+[346/813] Building CXX object server\CMakeFiles\server.dir\tf_item_push_server.cpp.obj
+[347/813] Building CXX object server\CMakeFiles\server.dir\tf_player_melee.cpp.obj
+[348/813] Building CXX object server\CMakeFiles\server.dir\util.cpp.obj
+[349/813] Building CXX object server\CMakeFiles\server.dir\tf_flash_trace.cpp.obj
+[350/813] Building CXX object server\CMakeFiles\server.dir\tf_melee_test.cpp.obj
+[351/813] Building CXX object server\CMakeFiles\server.dir\tf_bomb.cpp.obj
+[352/813] Building CXX object server\CMakeFiles\server.dir\tf_occlusion.cpp.obj
+[353/813] Building CXX object server\CMakeFiles\server.dir\tf_radar.cpp.obj
+[354/813] Building CXX object server\CMakeFiles\server.dir\tf_bomb_vis.cpp.obj
+[355/813] Building CXX object server\CMakeFiles\server.dir\tf_player_grenade.cpp.obj
+[356/813] Building CXX object server\CMakeFiles\server.dir\weapons.cpp.obj
+[357/813] Building CXX object server\CMakeFiles\server.dir\tf_eye_server.cpp.obj
+[358/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\common.cpp.obj
+[359/813] Building CXX object server\CMakeFiles\server.dir\tf_corpse_support.cpp.obj
+[360/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_game_mode.cpp.obj
+[361/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\plane.cpp.obj
+[362/813] Building CXX object server\CMakeFiles\server.dir\tf_loadout_server.cpp.obj
+[363/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\mathlib.cpp.obj
+[364/813] Building CXX object server\CMakeFiles\server.dir\tf_map_reset.cpp.obj
+[365/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_teams.cpp.obj
+[366/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_bomb_rules.cpp.obj
+[367/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_mission_result.cpp.obj
+[368/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_round_rules.cpp.obj
+[369/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_loadout_choice.cpp.obj
+[370/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\material.cpp.obj
+[371/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_ffa_rules.cpp.obj
+[372/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_tdm_rules.cpp.obj
+[373/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\stringlib.cpp.obj
+[374/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\ikcontext.cpp.obj
+[375/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\matrix.cpp.obj
+[376/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bone_setup.cpp.obj
+[377/813] Building CXX object server\CMakeFiles\server.dir\world.cpp.obj
+[378/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_eye_height.cpp.obj
+[379/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\seeded_random_generator.cpp.obj
+[380/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\playermove.cpp.obj
+[381/813] Building CXX object server\CMakeFiles\server.dir\__\public\crclib.cpp.obj
+[382/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\virtualfs.cpp.obj
+[383/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\vector.cpp.obj
+[384/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_radar_order.cpp.obj
+[385/813] Building CXX object server\CMakeFiles\server.dir\physx\collision_filter_data.cpp.obj
+[386/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\tf_eye_model.cpp.obj
+[387/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\meshdesc_factory.cpp.obj
+[388/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\trace.cpp.obj
+[389/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\filesystem_utils.cpp.obj
+[390/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\filesystem_manager.cpp.obj
+[391/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapon_context.cpp.obj
+[392/813] Building CXX object server\CMakeFiles\server.dir\physx\assert_handler.cpp.obj
+[393/813] Building CXX object server\CMakeFiles\server.dir\physx\event_handler.cpp.obj
+[394/813] Building CXX object server\CMakeFiles\server.dir\physx\error_stream.cpp.obj
+[395/813] Building CXX object server\CMakeFiles\server.dir\physx\debug_renderer.cpp.obj
+[396/813] Building CXX object server\CMakeFiles\server.dir\physx\decomposed_shape.cpp.obj
+[397/813] Building CXX object server\CMakeFiles\server.dir\physx\contact_modify_callback.cpp.obj
+[398/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\meshdesc.cpp.obj
+[399/813] Building CXX object server\CMakeFiles\server.dir\entities\aiscripted_sequence.cpp.obj
+[400/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_12gauge.cpp.obj
+[401/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_338mag.cpp.obj
+[402/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_45acp.cpp.obj
+[403/813] Building CXX object server\CMakeFiles\server.dir\physx\io_streams.cpp.obj
+[404/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_357mag.cpp.obj
+[405/813] Building CXX object server\CMakeFiles\server.dir\physx\holdable_item_controller.cpp.obj
+[406/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_556nato.cpp.obj
+[407/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_762nato.cpp.obj
+[408/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_762x39.cpp.obj
+[409/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_46x30.cpp.obj
+[410/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_57mm.cpp.obj
+[411/813] Building CXX object server\CMakeFiles\server.dir\entities\bullsquid_split.cpp.obj
+[412/813] Building CXX object server\CMakeFiles\server.dir\entities\ammo_9mm.cpp.obj
+[413/813] Building CXX object server\CMakeFiles\server.dir\entities\button_target.cpp.obj
+[414/813] Building CXX object server\CMakeFiles\server.dir\entities\apache_rocket.cpp.obj
+[415/813] Building CXX object server\CMakeFiles\server.dir\entities\armoury_entity.cpp.obj
+[416/813] Building CXX object server\CMakeFiles\server.dir\entities\beam.cpp.obj
+[417/813] Building CXX object server\CMakeFiles\server.dir\entities\controller_energy_ball.cpp.obj
+[418/813] Building CXX object server\CMakeFiles\server.dir\entities\bigmomma_mortar.cpp.obj
+[419/813] Building CXX object server\CMakeFiles\server.dir\entities\controller_head_ball.cpp.obj
+[420/813] Building CXX object server\CMakeFiles\server.dir\entities\conveyor_setspeed.cpp.obj
+[421/813] Building CXX object server\CMakeFiles\server.dir\physx\physx_impl.cpp.obj
+[422/813] Building CXX object server\CMakeFiles\server.dir\entities\cycler_sprite.cpp.obj
+[423/813] Building CXX object server\CMakeFiles\server.dir\entities\cycler.cpp.obj
+[424/813] Building CXX object server\CMakeFiles\server.dir\entities\env_beam.cpp.obj
+[425/813] Building CXX object server\CMakeFiles\server.dir\entities\env_blood.cpp.obj
+[426/813] Building CXX object server\CMakeFiles\server.dir\entities\env_counter.cpp.obj
+[427/813] Building CXX object server\CMakeFiles\server.dir\entities\env_bubbles.cpp.obj
+[428/813] Building CXX object server\CMakeFiles\server.dir\entities\env_explosion.cpp.obj
+[429/813] Building CXX object server\CMakeFiles\server.dir\entities\cycler_wreckage.cpp.obj
+[430/813] Building CXX object server\CMakeFiles\server.dir\entities\env_customize.cpp.obj
+[431/813] Building CXX object server\CMakeFiles\server.dir\entities\env_funnel.cpp.obj
+[432/813] Building CXX object server\CMakeFiles\server.dir\entities\env_fade.cpp.obj
+[433/813] Building CXX object server\CMakeFiles\server.dir\entities\env_beverage.cpp.obj
+[434/813] Building CXX object server\CMakeFiles\server.dir\entities\env_glow.cpp.obj
+[435/813] Building CXX object server\CMakeFiles\server.dir\entities\env_global.cpp.obj
+[436/813] Building CXX object server\CMakeFiles\server.dir\entities\env_laser.cpp.obj
+[437/813] Building CXX object server\CMakeFiles\server.dir\entities\env_message.cpp.obj
+[438/813] Building CXX object server\CMakeFiles\server.dir\entities\env_particle.cpp.obj
+[439/813] Building CXX object server\CMakeFiles\server.dir\entities\env_local.cpp.obj
+[440/813] Building CXX object server\CMakeFiles\server.dir\entities\env_model.cpp.obj
+[441/813] Building CXX object server\CMakeFiles\server.dir\entities\env_postfx_controller.cpp.obj
+[442/813] Building CXX object server\CMakeFiles\server.dir\entities\env_physbox.cpp.obj
+[443/813] Building CXX object server\CMakeFiles\server.dir\entities\env_shake.cpp.obj
+[444/813] Building CXX object server\CMakeFiles\server.dir\entities\env_rainmodify.cpp.obj
+[445/813] Building CXX object server\CMakeFiles\server.dir\entities\env_rain.cpp.obj
+[446/813] Building CXX object server\CMakeFiles\server.dir\entities\env_smoker.cpp.obj
+[447/813] Building CXX object server\CMakeFiles\server.dir\entities\env_sky.cpp.obj
+[448/813] Building CXX object server\CMakeFiles\server.dir\entities\env_render.cpp.obj
+[449/813] Building CXX object server\CMakeFiles\server.dir\entities\env_static.cpp.obj
+[450/813] Building CXX object server\CMakeFiles\server.dir\entities\env_static_decal.cpp.obj
+[451/813] Building CXX object server\CMakeFiles\server.dir\entities\env_sprite.cpp.obj
+[452/813] Building CXX object server\CMakeFiles\server.dir\entities\env_shooter.cpp.obj
+[453/813] Building CXX object server\CMakeFiles\server.dir\entities\env_spark.cpp.obj
+[454/813] Building CXX object server\CMakeFiles\server.dir\entities\env_time.cpp.obj
+[455/813] Building CXX object server\CMakeFiles\server.dir\entities\env_warpball.cpp.obj
+[456/813] Building CXX object server\CMakeFiles\server.dir\entities\fireanddie.cpp.obj
+[457/813] Building CXX object server\CMakeFiles\server.dir\entities\fader.cpp.obj
+[458/813] Building CXX object server\CMakeFiles\server.dir\entities\func_clock.cpp.obj
+[459/813] Building CXX object server\CMakeFiles\server.dir\entities\func_break.cpp.obj
+[460/813] Building CXX object server\CMakeFiles\server.dir\entities\func_button.cpp.obj
+[461/813] Building CXX object server\CMakeFiles\server.dir\entities\func_conveyor.cpp.obj
+[462/813] Building CXX object server\CMakeFiles\server.dir\entities\func_door_rotating.cpp.obj
+[463/813] Building CXX object server\CMakeFiles\server.dir\entities\func_door.cpp.obj
+[464/813] Building CXX object server\CMakeFiles\server.dir\entities\func_friction.cpp.obj
+[465/813] Building CXX object server\CMakeFiles\server.dir\entities\func_ladder.cpp.obj
+[466/813] Building CXX object server\CMakeFiles\server.dir\entities\func_illusionary.cpp.obj
+[467/813] Building CXX object server\CMakeFiles\server.dir\entities\func_healthcharger.cpp.obj
+[468/813] Building CXX object server\CMakeFiles\server.dir\entities\func_light.cpp.obj
+[469/813] Building CXX object server\CMakeFiles\server.dir\entities\func_guntarget.cpp.obj
+[470/813] Building CXX object server\CMakeFiles\server.dir\entities\func_monitor.cpp.obj
+[471/813] Building CXX object server\CMakeFiles\server.dir\entities\func_mortar_field.cpp.obj
+[472/813] Building CXX object server\CMakeFiles\server.dir\entities\func_monsterclip.cpp.obj
+[473/813] Building CXX object server\CMakeFiles\server.dir\entities\func_platrot.cpp.obj
+[474/813] Building CXX object server\CMakeFiles\server.dir\entities\func_platform.cpp.obj
+[475/813] Building CXX object server\CMakeFiles\server.dir\entities\func_pushable.cpp.obj
+[476/813] Building CXX object server\CMakeFiles\server.dir\entities\func_portal.cpp.obj
+[477/813] Building CXX object server\CMakeFiles\server.dir\entities\func_rotating.cpp.obj
+[478/813] Building CXX object server\CMakeFiles\server.dir\entities\func_tank.cpp.obj
+[479/813] Building CXX object server\CMakeFiles\server.dir\entities\func_recharge.cpp.obj
+[480/813] Building CXX object server\CMakeFiles\server.dir\entities\func_screenmovie.cpp.obj
+[481/813] Building CXX object server\CMakeFiles\server.dir\entities\func_pendulum.cpp.obj
+[482/813] Building CXX object server\CMakeFiles\server.dir\entities\func_tankcontrols.cpp.obj
+[483/813] Building CXX object server\CMakeFiles\server.dir\entities\func_rot_button.cpp.obj
+[484/813] Building CXX object server\CMakeFiles\server.dir\entities\func_tankmortar.cpp.obj
+[485/813] Building CXX object server\CMakeFiles\server.dir\entities\func_tanklaser.cpp.obj
+[486/813] Building CXX object server\CMakeFiles\server.dir\entities\func_tankrocket.cpp.obj
+[487/813] Building CXX object server\CMakeFiles\server.dir\entities\func_trackchange.cpp.obj
+[488/813] Building CXX object server\CMakeFiles\server.dir\entities\func_trackautochange.cpp.obj
+[489/813] Building CXX object server\CMakeFiles\server.dir\entities\func_tracktrain.cpp.obj
+[490/813] Building CXX object server\CMakeFiles\server.dir\entities\func_traincontrols.cpp.obj
+[491/813] Building CXX object server\CMakeFiles\server.dir\entities\func_train.cpp.obj
+[492/813] Building CXX object server\CMakeFiles\server.dir\entities\func_wall_toggle.cpp.obj
+[493/813] Building CXX object server\CMakeFiles\server.dir\entities\func_transporter.cpp.obj
+[494/813] Building CXX object server\CMakeFiles\server.dir\entities\func_traindoor.cpp.obj
+[495/813] Building CXX object server\CMakeFiles\server.dir\entities\func_wall.cpp.obj
+[496/813] Building CXX object server\CMakeFiles\server.dir\entities\game_counter.cpp.obj
+[497/813] Building CXX object server\CMakeFiles\server.dir\entities\game_counter_set.cpp.obj
+[498/813] Building CXX object server\CMakeFiles\server.dir\entities\game_end.cpp.obj
+[499/813] Building CXX object server\CMakeFiles\server.dir\entities\game_player_equip.cpp.obj
+[500/813] Building CXX object server\CMakeFiles\server.dir\entities\game_player_team.cpp.obj
+[501/813] Building CXX object server\CMakeFiles\server.dir\entities\game_player_hurt.cpp.obj
+[502/813] Building CXX object server\CMakeFiles\server.dir\entities\game_team_set.cpp.obj
+[503/813] Building CXX object server\CMakeFiles\server.dir\entities\game_score.cpp.obj
+[504/813] Building CXX object server\CMakeFiles\server.dir\entities\game_team_master.cpp.obj
+[505/813] Building CXX object server\CMakeFiles\server.dir\entities\game_text.cpp.obj
+[506/813] Building CXX object server\CMakeFiles\server.dir\entities\gargantua_stomp.cpp.obj
+[507/813] Building CXX object server\CMakeFiles\server.dir\entities\info_target.cpp.obj
+[508/813] Building CXX object server\CMakeFiles\server.dir\entities\inout_register.cpp.obj
+[509/813] Building CXX object server\CMakeFiles\server.dir\entities\game_zone_player.cpp.obj
+[510/813] Building CXX object server\CMakeFiles\server.dir\entities\generator.cpp.obj
+[511/813] Building CXX object server\CMakeFiles\server.dir\entities\info_bigmomma.cpp.obj
+[512/813] Building CXX object server\CMakeFiles\server.dir\entities\item_airtank.cpp.obj
+[513/813] Building CXX object server\CMakeFiles\server.dir\entities\item_healthkit.cpp.obj
+[514/813] Building CXX object server\CMakeFiles\server.dir\entities\item_antidote.cpp.obj
+[515/813] Building CXX object server\CMakeFiles\server.dir\entities\item_generic.cpp.obj
+[516/813] Building CXX object server\CMakeFiles\server.dir\entities\gibshooter.cpp.obj
+[517/813] Building CXX object server\CMakeFiles\server.dir\entities\item_longjump.cpp.obj
+[518/813] Building CXX object server\CMakeFiles\server.dir\entities\momentary_door.cpp.obj
+[519/813] Building CXX object server\CMakeFiles\server.dir\entities\item_security.cpp.obj
+[520/813] Building CXX object server\CMakeFiles\server.dir\entities\item_sodacan.cpp.obj
+[521/813] Building CXX object server\CMakeFiles\server.dir\entities\monster_snark.cpp.obj
+[522/813] Building CXX object server\CMakeFiles\server.dir\entities\monster_furniture.cpp.obj
+[523/813] Building CXX object server\CMakeFiles\server.dir\entities\multi_switcher.cpp.obj
+[524/813] Building CXX object server\CMakeFiles\server.dir\entities\momentary_rot_button.cpp.obj
+[525/813] Building CXX object server\CMakeFiles\server.dir\entities\nihilanth_energy_ball.cpp.obj
+[526/813] Building CXX object server\CMakeFiles\server.dir\entities\path_track.cpp.obj
+[527/813] Building CXX object server\CMakeFiles\server.dir\entities\monster_tripmine.cpp.obj
+[528/813] Building CXX object server\CMakeFiles\server.dir\entities\physboxmaker.cpp.obj
+[529/813] Building CXX object server\CMakeFiles\server.dir\entities\multi_manager.cpp.obj
+[530/813] Building CXX object server\CMakeFiles\server.dir\entities\multi_watcher.cpp.obj
+[531/813] Building CXX object server\CMakeFiles\server.dir\entities\multisource.cpp.obj
+[532/813] Building CXX object server\CMakeFiles\server.dir\entities\path_corner.cpp.obj
+[533/813] Building CXX object server\CMakeFiles\server.dir\entities\monstermaker.cpp.obj
+[534/813] Building CXX object server\CMakeFiles\server.dir\entities\scripted_sentence.cpp.obj
+[535/813] Building CXX object server\CMakeFiles\server.dir\entities\rpg_rocket.cpp.obj
+[536/813] Building CXX object server\CMakeFiles\server.dir\entities\pushablemaker.cpp.obj
+[537/813] Building CXX object server\CMakeFiles\server.dir\entities\shot.cpp.obj
+[538/813] Building CXX object server\CMakeFiles\server.dir\entities\scripted_sequence.cpp.obj
+[539/813] Building CXX object server\CMakeFiles\server.dir\entities\target_cdaudio.cpp.obj
+[540/813] Building CXX object server\CMakeFiles\server.dir\entities\tf_map_markers.cpp.obj
+[541/813] Building CXX object server\CMakeFiles\server.dir\entities\streak_spiral.cpp.obj
+[542/813] Building CXX object server\CMakeFiles\server.dir\entities\scripted_trainsequence.cpp.obj
+[543/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_autosave.cpp.obj
+[544/813] Building CXX object server\CMakeFiles\server.dir\entities\spark_shower.cpp.obj
+[545/813] Building CXX object server\CMakeFiles\server.dir\entities\train_setspeed.cpp.obj
+[546/813] Building CXX object server\CMakeFiles\server.dir\entities\tf_planted_c4.cpp.obj
+[547/813] Building CXX object server\CMakeFiles\server.dir\entities\tf_bomb_target.cpp.obj
+[548/813] Building CXX object server\CMakeFiles\server.dir\entities\tf_removed_item.cpp.obj
+[549/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_auto.cpp.obj
+[550/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_camera.cpp.obj
+[551/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_bounce.cpp.obj
+[552/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_changelevel.cpp.obj
+[553/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_cdaudio.cpp.obj
+[554/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_changeparent.cpp.obj
+[555/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_changetarget.cpp.obj
+[556/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_command.cpp.obj
+[557/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_hurt.cpp.obj
+[558/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_gravity.cpp.obj
+[559/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_gravity_field.cpp.obj
+[560/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_endsection.cpp.obj
+[561/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_hideweapon.cpp.obj
+[562/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_impulse.cpp.obj
+[563/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_dsp_zone.cpp.obj
+[564/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_counter.cpp.obj
+[565/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_inout.cpp.obj
+[566/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_multiple.cpp.obj
+[567/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_monsterjump.cpp.obj
+[568/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_playerfreeze.cpp.obj
+[569/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_onsight.cpp.obj
+[570/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_once.cpp.obj
+[571/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_startpatrol.cpp.obj
+[572/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_relay.cpp.obj
+[573/813] Building CXX object server\CMakeFiles\server.dir\monsters\aflockspawn.cpp.obj
+[574/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_transition.cpp.obj
+[575/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_teleport_point.cpp.obj
+[576/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_teleport.cpp.obj
+[577/813] Building CXX object server\CMakeFiles\server.dir\entities\trigger_push.cpp.obj
+[578/813] Building CXX object server\CMakeFiles\server.dir\monsters\babyheadcrab.cpp.obj
+[579/813] Building CXX object server\CMakeFiles\server.dir\monsters\aflock.cpp.obj
+[580/813] Building CXX object server\CMakeFiles\server.dir\monsters\barnacle.cpp.obj
+[581/813] Building CXX object server\CMakeFiles\server.dir\monsters\bigmomma.cpp.obj
+[582/813] Building CXX object server\CMakeFiles\server.dir\monsters\apache.cpp.obj
+[583/813] Building CXX object server\CMakeFiles\server.dir\monsters\agrunt.cpp.obj
+[584/813] Building CXX object server\CMakeFiles\server.dir\monsters\barney.cpp.obj
+[585/813] Building CXX object server\CMakeFiles\server.dir\monsters\baseturret.cpp.obj
+[586/813] Building CXX object server\CMakeFiles\server.dir\monsters\bullsquid.cpp.obj
+[587/813] Building CXX object server\CMakeFiles\server.dir\monsters\flyingmonster.cpp.obj
+[588/813] Building CXX object server\CMakeFiles\server.dir\monsters\gman.cpp.obj
+[589/813] Building CXX object server\CMakeFiles\server.dir\monsters\hassassin.cpp.obj
+[590/813] Building CXX object server\CMakeFiles\server.dir\monsters\controller.cpp.obj
+[591/813] Building CXX object server\CMakeFiles\server.dir\monsters\genericmonster.cpp.obj
+[592/813] Building CXX object server\CMakeFiles\server.dir\monsters\bloater.cpp.obj
+[593/813] Building CXX object server\CMakeFiles\server.dir\monsters\headcrab.cpp.obj
+[594/813] Building CXX object server\CMakeFiles\server.dir\monsters\hgrunt.cpp.obj
+[595/813] Building CXX object server\CMakeFiles\server.dir\monsters\gargantua.cpp.obj
+[596/813] Building CXX object server\CMakeFiles\server.dir\monsters\houndeye.cpp.obj
+[597/813] Building CXX object server\CMakeFiles\server.dir\monsters\hornet.cpp.obj
+[598/813] Building CXX object server\CMakeFiles\server.dir\monsters\tempmonster.cpp.obj
+[599/813] Building CXX object server\CMakeFiles\server.dir\monsters\ichthyosaur.cpp.obj
+[600/813] Building CXX object server\CMakeFiles\server.dir\monsters\leech.cpp.obj
+[601/813] Building CXX object server\CMakeFiles\server.dir\monsters\islave.cpp.obj
+[602/813] Building CXX object server\CMakeFiles\server.dir\monsters\mortar.cpp.obj
+[603/813] Building CXX object server\CMakeFiles\server.dir\monsters\miniturret.cpp.obj
+[604/813] Building CXX object server\CMakeFiles\server.dir\monsters\rat.cpp.obj
+[605/813] Building CXX object server\CMakeFiles\server.dir\monsters\osprey.cpp.obj
+[606/813] Building CXX object server\CMakeFiles\server.dir\monsters\playermonster.cpp.obj
+[607/813] Building CXX object server\CMakeFiles\server.dir\monsters\roach.cpp.obj
+[608/813] Building CXX object server\CMakeFiles\server.dir\monsters\sentry.cpp.obj
+[609/813] Building CXX object server\CMakeFiles\server.dir\monsters\scientist.cpp.obj
+[610/813] Building CXX object server\CMakeFiles\server.dir\monsters\squadmonster.cpp.obj
+[611/813] Building CXX object server\CMakeFiles\server.dir\monsters\spritemonster.cpp.obj
+[612/813] Building CXX object server\CMakeFiles\server.dir\monsters\nihilanth.cpp.obj
+[613/813] Building CXX object server\CMakeFiles\server.dir\monsters\talkmonster.cpp.obj
+[614/813] Building CXX object server\CMakeFiles\server.dir\monsters\xen.cpp.obj
+[615/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_ar10.cpp.obj
+[616/813] Building CXX object server\CMakeFiles\server.dir\weapons\cycler_weapon.cpp.obj
+[617/813] Building CXX object server\CMakeFiles\server.dir\monsters\tentacle.cpp.obj
+[618/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_ak47.cpp.obj
+[619/813] Building CXX object server\CMakeFiles\server.dir\monsters\turret.cpp.obj
+[620/813] Building CXX object server\CMakeFiles\server.dir\monsters\zombie.cpp.obj
+[621/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_auga1.cpp.obj
+[622/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_coltpython.cpp.obj
+[623/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_c4.cpp.obj
+[624/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_meter.cpp.obj
+[625/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_tf_devprimary.cpp.obj
+[626/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_dragunov.cpp.obj
+[627/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_flashbang.cpp.obj
+[628/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_famasg2.cpp.obj
+[629/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_awp.cpp.obj
+[630/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_hkusp.cpp.obj
+[631/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_glock17.cpp.obj
+[632/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_knife.cpp.obj
+[633/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_m3.cpp.obj
+[634/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_mp7.cpp.obj
+[635/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_mac10.cpp.obj
+[636/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_scout.cpp.obj
+[637/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_sg552.cpp.obj
+[638/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_p90.cpp.obj
+[639/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_m61.cpp.obj
+[640/813] Building CXX object server\CMakeFiles\server.dir\gamerules\gamerules.cpp.obj
+[641/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_xm1014.cpp.obj
+[642/813] Building CXX object server\CMakeFiles\server.dir\weapons\weapon_m4a1.cpp.obj
+[643/813] Building CXX object server\CMakeFiles\server.dir\gamerules\tf_respawn_protect.cpp.obj
+[644/813] Building CXX object server\CMakeFiles\server.dir\gamerules\tf_ffa_mode.cpp.obj
+[645/813] Building CXX object server\CMakeFiles\server.dir\gamerules\singleplay_gamerules.cpp.obj
+[646/813] Building CXX object server\CMakeFiles\server.dir\gamerules\tf_tdm_mode.cpp.obj
+[647/813] Building CXX object server\CMakeFiles\server.dir\gamerules\multiplay_gamerules.cpp.obj
+[648/813] Building CXX object server\CMakeFiles\server.dir\gamerules\tf_mode.cpp.obj
+[649/813] Building CXX object server\CMakeFiles\server.dir\gamerules\tf_match_mode.cpp.obj
+[650/813] Building CXX object server\CMakeFiles\server.dir\gamerules\tf_team_mode.cpp.obj
+[651/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\flashbang.cpp.obj
+[652/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\aug_a1.cpp.obj
+[653/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\knife.cpp.obj
+[654/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\c4.cpp.obj
+[655/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\dragunov.cpp.obj
+[656/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\awp.cpp.obj
+[657/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_aim_distance.cpp.obj
+[658/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\hk_usp.cpp.obj
+[659/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\glock17.cpp.obj
+[660/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\m61.cpp.obj
+[661/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\famas_g2.cpp.obj
+[662/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\ak47.cpp.obj
+[663/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\colt_python.cpp.obj
+[664/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_dev_meter.cpp.obj
+[665/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\ar10.cpp.obj
+[666/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_dev_primary.cpp.obj
+[667/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_flashbang.cpp.obj
+[668/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_ground_weapon.cpp.obj
+[669/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\mac10.cpp.obj
+[670/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\m3.cpp.obj
+[671/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_item_push.cpp.obj
+[672/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\p90.cpp.obj
+[673/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\m4a1.cpp.obj
+[674/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_loadout.cpp.obj
+[675/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_map_filter.cpp.obj
+[676/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_map_loadout.cpp.obj
+[677/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_muzzle_flash.cpp.obj
+[678/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\mp7.cpp.obj
+[679/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_ammo.cpp.obj
+[680/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_accuracy.cpp.obj
+[681/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_recoil.cpp.obj
+[682/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_player_anim.cpp.obj
+[683/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_occlusion.cpp.obj
+[684/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_net_models.cpp.obj
+[685/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_speed.cpp.obj
+[686/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_weapon_switch.cpp.obj
+[687/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_back_weapon.cpp.obj
+[688/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\scout.cpp.obj
+[689/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_carry.cpp.obj
+[690/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_weapon_select.cpp.obj
+[691/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_ballistics.cpp.obj
+[692/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_armoury.cpp.obj
+[693/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_grenade.cpp.obj
+[694/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\sg552.cpp.obj
+[695/813] Building CXX object server\CMakeFiles\server.dir\nav\tf_nav_debug.cpp.obj
+[696/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_break.cpp.obj
+[697/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_aim.cpp.obj
+[698/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_melee.cpp.obj
+[699/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_grenade_weapon.cpp.obj
+[700/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\nav\tf_nav_follow.cpp.obj
+[701/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\nav\tf_nav_blockers.cpp.obj
+[702/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\nav\tf_nav_search.cpp.obj
+[703/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_melee.cpp.obj
+[704/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_goto.cpp.obj
+[705/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\nav\tf_nav_pwf.cpp.obj
+[706/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_team.cpp.obj
+[707/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_loadout.cpp.obj
+[708/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_rate_of_fire.cpp.obj
+[709/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\nav\tf_nav_graph.cpp.obj
+[710/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_weapon_anim.cpp.obj
+[711/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_scope.cpp.obj
+[712/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_weapon_registry.cpp.obj
+[713/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_dev_player.cpp.obj
+[714/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_melee_weapon.cpp.obj
+[715/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_combat.cpp.obj
+[716/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_mission.cpp.obj
+[717/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\tf_scoped_weapon.cpp.obj
+[718/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_types.cpp.obj
+[719/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\weapons\xm1014.cpp.obj
+[720/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_player.cpp.obj
+[721/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_goals.cpp.obj
+[722/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_knowledge.cpp.obj
+[723/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_mission.cpp.obj
+[724/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_quota.cpp.obj
+[725/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_profile.cpp.obj
+[726/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_names.cpp.obj
+[727/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\npc\tf_npc_weapon.cpp.obj
+[728/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_sites.cpp.obj
+[729/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_tasks.cpp.obj
+[730/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_steer.cpp.obj
+[731/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_base_nav.cpp.obj
+[732/813] Building CXX object server\CMakeFiles\server.dir\npc\tf_npc_break_server.cpp.obj
+[733/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_blackops.cpp.obj
+[734/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_base_ai.cpp.obj
+[735/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_base.cpp.obj
+[736/813] Building CXX object server\CMakeFiles\server.dir\npc\tf_npc_spawner.cpp.obj
+[737/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_human.cpp.obj
+[738/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_player.cpp.obj
+[739/813] Building CXX object server\CMakeFiles\server.dir\npc\npc_zombie.cpp.obj
+[740/813] Building CXX object server\CMakeFiles\server.dir\__\game_shared\bot\tf_bot_loadout.cpp.obj
+[741/813] Building CXX object server\CMakeFiles\server.dir\nav\tf_nav_world.cpp.obj
+[742/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Configuration.cpp.obj
+[743/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot.cpp.obj
+[744/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\ConnectionWarning.cpp.obj
+[745/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\ConnectionProgress.cpp.obj
+[746/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_brain.cpp.obj
+[747/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_loadout_run.cpp.obj
+[748/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Controls.cpp.obj
+[749/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_ammo.cpp.obj
+[750/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_manager.cpp.obj
+[751/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_map.cpp.obj
+[752/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_mission_run.cpp.obj
+[753/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_nav.cpp.obj
+[754/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Credits.cpp.obj
+[755/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\CreateGame.cpp.obj
+[756/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\ColorPickerDialog.cpp.obj
+[757/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_team.cpp.obj
+[758/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\CustomGame.cpp.obj
+[759/813] Building CXX object server\CMakeFiles\server.dir\bot\tf_bot_perception.cpp.obj
+[760/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Gyro.cpp.obj
+[761/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\InputDevices.cpp.obj
+[762/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\GameOptions.cpp.obj
+[763/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\LoadGame.cpp.obj
+[764/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\FileDialog.cpp.obj
+[765/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Main.cpp.obj
+[766/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Multiplayer.cpp.obj
+[767/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\PlayerIntroduceDialog.cpp.obj
+[768/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Gamepad.cpp.obj
+[769/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\NewGame.cpp.obj
+[770/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\PlayerSetup.cpp.obj
+[771/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\SaveLoad.cpp.obj
+[772/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\ServerBrowser.cpp.obj
+[773/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\font\FreeTypeFont.cpp.obj
+[774/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\font\StbFont.cpp.obj
+[775/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Touch.cpp.obj
+[776/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\VideoOptions.cpp.obj
+[777/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\TouchEdit.cpp.obj
+[778/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Video.cpp.obj
+[779/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\TouchOptions.cpp.obj
+[780/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\VideoModes.cpp.obj
+[781/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\ServerInfo.cpp.obj
+[782/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\TouchButtons.cpp.obj
+[783/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\Zoo.cpp.obj
+[784/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\font\BitmapFont.cpp.obj
+[785/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\dynamic\ScriptMenu.cpp.obj
+[786/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\miniutl\bitstring.cpp.obj
+[787/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\menus\WorldMap.cpp.obj
+[788/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\font\WinAPIFont.cpp.obj
+[789/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\font\BaseFontBackend.cpp.obj
+[790/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\miniutl\generichash.cpp.obj
+[791/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\miniutl\strtools.cpp.obj
+[792/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\Btns.cpp.obj
+[793/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\miniutl\utlmemory.cpp.obj
+[794/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\EngineCallback.cpp.obj
+[795/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\EventSystem.cpp.obj
+[796/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\BaseMenu.cpp.obj
+[797/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\font\FontManager.cpp.obj
+[798/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\Scissor.cpp.obj
+[799/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\CFGScript.cpp.obj
+[800/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\__\__\game_shared\tf_loadout_choice.cpp.obj
+[801/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\WindowSystem.cpp.obj
+[802/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\MenuStrings.cpp.obj
+[803/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\Utils.cpp.obj
+[804/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\udll_int.cpp.obj
+[805/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\utflib.cpp.obj
+[806/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\miniutl\utlbuffer.cpp.obj
+[807/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\miniutl\utlstring.cpp.obj
+[808/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\__\__\menu\tf_loadout_menu.cpp.obj
+[809/813] Building CXX object external\mainui_cpp\CMakeFiles\menu.dir\__\__\game_shared\tf_loadout_profile.cpp.obj
+[810/813] Linking CXX shared library RelWithDebInfo\tactical-force\bin\client_amd64.dll
+[811/813] Linking CXX shared library external\mainui_cpp\menu_amd64.dll
+[812/813] Linking CXX shared library RelWithDebInfo\tactical-force\bin\server_amd64.dll
+[812/813] Install the project...
+-- Install configuration: "RelWithDebInfo"
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/client_amd64.pdb
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/client_amd64.lib
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/client_amd64.dll
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/server_amd64.pdb
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/server_amd64.lib
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/server_amd64.dll
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/menu_amd64.lib
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/menu_amd64.dll
+-- Installing: D:/big-projects/hl-crash/dist/x64/tactical-force/bin/menu_amd64.pdb
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\models\v_awp.mdl
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\models\p_awp.mdl
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\sound\weapons\awp1.wav
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\sound\weapons\awp\boltback.wav
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\sound\weapons\awp\boltforward.wav
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\sound\weapons\awp\draw.wav
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\sound\weapons\awp\magin.wav
+MISSING source: C:\Users\Techbank Software\Downloads\cso2_awp_on_unkn0wn_animation\sound\weapons\awp\magout.wav
+HASH MISMATCH, skipped: C:\Users\Techbank Software\Downloads\fy_dust_c11\fy_dust_c11.bsp
+repaired the data length of Hecate_boltup.wav into sound\weapons\select-fire-mode.wav (source and output hashes match the pins)
+MISSING source: C:\Users\Techbank Software\Downloads\famasrel\v_famas.mdl
+MISSING source: C:\Users\Techbank Software\Downloads\famasrel\p_famas.mdl
+MISSING source: C:\Users\Techbank Software\Downloads\famasrel\sound\famas-1.wav
+MISSING source: C:\Users\Techbank Software\Downloads\famasrel\sound\famas_magout.wav
+MISSING source: C:\Users\Techbank Software\Downloads\famasrel\sound\famas_magin.wav
+MISSING source: C:\Users\Techbank Software\Downloads\famasrel\sound\famas_boltpull.wav
+FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1_unsil-1.wav
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1\m4a1_deploy.wav
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1\m4a1_boltpull.wav
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1\m4a1_clipout.wav
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1\m4a1_clipin.wav
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1\m4a1_magin.wav
+MISSING source: C:\Users\Techbank Software\Downloads\_3895-\sound\weapons\m4a1\m4a1_boltrelease.wav
+M4A1 skipped: a source is missing or differs; no M4A1 sound or icon installed
+MISSING source: C:\Users\Techbank Software\Downloads\this_cannot_be_god_until_you_relea\original drop\v_c4.mdl
+MISSING source: C:\Users\Techbank Software\Downloads\this_cannot_be_god_until_you_relea\original drop\p_c4.mdl
+MISSING source: C:\Users\Techbank Software\Downloads\this_cannot_be_god_until_you_relea\sounder\c4_click.wav
+C4 skipped: a source is missing or differs; no C4 file installed
+converted m-61_explosion.wav into sound\weapons\m-61\explosion_m-61.wav (16-bit PCM mono; source and output hashes match the pins)
+skin hk-usp: v_hk-usp.mdl copied (sha256 9df4606e793609b9)
+skin hk-usp: p_hk-usp.mdl copied (sha256 7f14b90262e5025e)
+skin glock-17: v_glock-17.mdl copied (sha256 9feebeef33f5363f)
+skin glock-17: p_glock-17.mdl copied (sha256 df14880a16083b46)
+skin sg-552: v_sg-552.mdl copied (sha256 057f158911f2e4be)
+skin sg-552: p_sg-552.mdl copied (sha256 9de16d5c1624cec7)
+skin m4a1: v_m4a1.mdl copied (sha256 ad2170afddbd65f2)
+skin m4a1: p_m4a1.mdl copied (sha256 e371f57cce9b01e8)
+skin scout: v_scout.mdl copied (sha256 87fb3a237e5318b7)
+skin scout: p_scout.mdl copied (sha256 30e6d8dac7117868)
+skin ak-47: v_ak-47.mdl copied (sha256 a91e6a60c5552933)
+skin ak-47: p_ak-47.mdl copied (sha256 073929b19cde1d60)
+skin aug-a1: v_aug-a1.mdl copied (sha256 8a787582b373813a)
+skin aug-a1: p_aug-a1.mdl copied (sha256 058e286980646ca5)
+skin awp: v_awp.mdl copied (sha256 ea9ab99a5dde3536)
+SKIP skin awp: p_awp.mdl not found in "D:\big-projects\tactical-force\skins\build_awp", the old model stays
+skin ar-10: v_ar-10.mdl copied (sha256 5a86d7e3c0bf2d85)
+skin ar-10: p_ar-10.mdl copied (sha256 e8ef6af2500bbd87)
+skin m-61: v_m-61.mdl copied (sha256 f923a585f285fec0)
+skin m-61: p_m-61.mdl copied (sha256 d028b2b270e2ee2a)
+skin mp7: v_mp7.mdl copied (sha256 3f0249edf3a7b468)
+SKIP skin mp7: p_mp7.mdl not found in "D:\big-projects\tactical-force\skins\build_mp7", the old model stays
+skin m-3: v_m-3.mdl copied (sha256 c90fc16454f6779d)
+SKIP skin m-3: p_m3.mdl not found in "D:\big-projects\tactical-force\skins\build_m3", the old model stays
+skin p-90: v_p-90.mdl copied (sha256 8e42d6af4735b7c2)
+SKIP skin p-90: p_p90.mdl not found in "D:\big-projects\tactical-force\skins\build_p90", the old model stays
+skin flashbang: v_flashbang.mdl copied (sha256 79fb0a24124c2a32)
+skin flashbang: p_flashbang.mdl copied (sha256 e8b027d0092a1d28)
+skin xm-1014: v_xm-1014.mdl copied (sha256 79713f91857bb534)
+SKIP skin xm-1014: p_xm-1014.mdl not found in "D:\big-projects\tactical-force\skins\build_xm-1014", the old model stays
+skin famas-g2: v_famas-g2.mdl copied (sha256 a8685cec6ee4e40a)
+SKIP skin famas-g2: p_famas-g2.mdl not found in "D:\big-projects\tactical-force\skins\build_famas-g2", the old model stays
+skin mac-10: v_mac-10.mdl copied (sha256 aea1b183781c4983)
+skin mac-10: p_mac-10.mdl copied (sha256 52bbe44780c8ddb1)
+skin dragunov: v_dragunov.mdl copied (sha256 7f3f5bb17f0cbeae)
+SKIP skin dragunov: p_dragunov.mdl not found in "D:\big-projects\tactical-force\skins\build_dragunov", the old model stays
+skin knife: v_knife.mdl copied (sha256 48a9241e4c465d7c)
+skin knife: p_knife.mdl copied (sha256 adb9555df2b69b29)
+skin sound: sound\weapons\hk-usp\hk-usp.wav copied
+skin sound: sound\weapons\usp_cloth.wav copied
+skin sound: sound\weapons\usp_slideback.wav copied
+skin sound: sound\weapons\usp_sliderelease.wav copied
+skin sound: sound\weapons\usp_clipout.wav copied
+skin sound: sound\weapons\usp_clipin.wav copied
+import-dev-assets: 254 of 293 files copied to D:\big-projects\hl-crash\dist\x64\tactical-force
+WARNING: dev assets not imported (see scripts\import-dev-assets.bat)
+build-game: kind=game
+GAME x64 OK
