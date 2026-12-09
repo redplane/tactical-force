@@ -1,0 +1,39 @@
+# SP de_dust2_cz, test build, worktree dist, TF_LOADOUT_DIR scratch
+tf_accuracy_selftest: 364 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_bot_selftest: 409 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+tf_loadout_selftest: 203 passed, 0 failed
+tf_melee_selftest: 168 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+tf_scope_selftest: 161 passed, 0 failed
+tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 703 passed, 0 failed
+tf_view_tilt_selftest: 28 passed, 0 failed
+tf_weapon_anim_selftest: 152 passed, 0 failed
+PASS P15au.1 gun base: one context per registry weapon (a new weapon must be added here)
+PASS P15au.1 gun base: IsGun() equals the registry weapon class (pistol, submachine gun, rifle, shotgun, sniper, marksman, plus the meter)
+PASS P15au.1 gun base: 18 registry guns (USP, Colt Python, Glock 17, AWP, M3, FAMAS G2, AUG A1, AR-10, MP7, P90, Dragunov, XM1014, AK-47, MAC-10, SG 552, M4A1, Scout, meter)
+PASS P15au.1 gun base: AsGun() of a gun is the gun itself, const and non-const
+PASS P15au.1 gun base: the knife, the dev melee, every grenade and the C4 are not guns (AsGun() is nullptr, both overloads)
+PASS P15au.1 gun base: BurstRounds() is 3 for the FAMAS G2 and the SG 552 and 0 for every other gun; SupportsBurst() agrees
+PASS P15au.1 gun base: the test-build dev primary is a gun by inheritance
+PASS P15au.1 gun base: MakeBurst defaults to 3 rounds; a named 2 is kept
+PASS P15au.1 gun base: a mode table with no Burst reports 0 rounds; BurstDef{} stays 0
+PASS P15au.1 gun base: a mode table with a 2-round Burst reports 2 and is valid
+PASS P15au.1 gun base: a burst table without the Burst flag reports 0
+PASS P15au.1 gun base: a burst is valid with 2 or 3 rounds only (the 2-bit net field)
+PASS P15au.1 gun base: the FAMAS G2 and SG 552 burst is unchanged (3 rounds, 0.05 / 0.10 s, 0.55 s cycle)
+PASS P15au.1 gun base: SameBurst notices a change in each of the four fields
+tf_weapons_selftest: 1037 passed, 0 failed
+tf_npc_server_selftest: 8 passed, 0 failed

@@ -99,3 +99,33 @@ it waits.
 | P15as.3: the knife in every loadout and at spawn, melee unlocked | `p15as3-knife-loadout-spawn/` | READY after P15as.1 (parallel with P15as.2) |
 | P15as.4: bots slash with the knife (49 vs a human, 35 otherwise), MP | `p15as4-bot-knife-slash/` | READY after P15as.1 and P15as.3 |
 | P15as.5: fy_ / aim_ maps give only the melee weapon, SP and MP | `p15as5-fy-aim-melee-only/` | READY after P15as.3 (after P15as.4 for the bot evidence) |
+
+## P15au - MP5 and the gun base class (architect 2026-12-10; requested by the human directly; Q1-Q3 answered and P15au.3 approved by the human 2026-12-10)
+
+Requested 2026-12-10 without a product-owner round; the two `description.txt` files were written by the architect and the F15au entry in
+`features.md` is still to be added by the product-owner. Class layout: `CBaseWeaponContext` <- **`CBasePlayerGun`** (new, `game_shared/weapons/tf_gun_weapon.h`:
+every gun; read-only `BurstRounds()`, default 3 through `tf_trigger::MakeBurst`; `AsGun()` on the base) <- every gun context (12 direct guns and
+`CScopedWeaponContext`); `CPlayerBaseMelee`, `CGrenadeWeaponContext`, the C4 and the cycler stay on `CBaseWeaponContext`. The rounds per burst stay in
+the type's `tf_trigger::BurstDef` (one source of truth with the burst timing); `BurstDef{}` keeps `rounds = 0` ("no burst"). Migration in two steps:
+P15au.1 re-parents every gun with no data move and no behaviour change; the data move (chamber, sustained accuracy, rate of fire, burst state, accuracy
+state, shoot-animation gate, kick direction) is a proposed follow-up P15au.3.
+
+The MP5 is `weapon_mp5navy` (code `mp5`, id 39, HUD position 16 with `MAX_WEAPON_POSITIONS` 16 -> 32), the CS MP5 Navy numbers, 9 mm (shared with the
+Glock 17), Full-Auto + 2-round Burst, chamber 30 + 1, sustained-accuracy defaults, armoury item 0 (the MP7 moves to its own Tactical Force armoury item 100, labelled `weapon_mp7 [TF]`; human 2026-12-10).
+`weapon_mp5` is not used: it is Half-Life's MP5, tombstoned since P11a.
+
+Module map additions:
+
+| Module | Where | Change |
+|---|---|---|
+| `CBasePlayerGun` | `game_shared/weapons/tf_gun_weapon.{h,cpp}`, `game_shared/weapon_context.h` | the gun base, `AsGun()` / `IsGun()` |
+| `tf_trigger` (pure) | `game_shared/weapons/tf_trigger_mode.h` | `kDefaultBurstRounds` 3, `MakeBurst`, `BurstRoundsOf`, `SameBurst` |
+| MP5 | `game_shared/weapons/mp5.{h,cpp}`, `server/weapons/weapon_mp5navy.*`, `client/events/mp5_fire_event.*` | the weapon |
+| tables | `tf_weapon_registry`, `tf_loadout_choice`, `tf_armoury`, `tf_accuracy`, `tf_ballistics`, `tf_carry`, `tf_bot_loadout`, `tf_occlusion`, `item_info.h` | the MP5 rows; the MP7's armoury item 0 -> 100 (`tf_armoury::kTfItemBase`, a Tactical Force item) |
+| HUD | `client/ammohistory.h` | `MAX_WEAPON_POSITIONS` 32 |
+
+| Task | Folder | Status |
+|---|---|---|
+| P15au.1: `CBasePlayerGun`, every gun re-parented, the burst-rounds property (default 3), no behaviour change | `p15au1-gun-base-burst-rounds/` | READY once the human confirms the design (no existing test changes) |
+| P15au.2: the MP5 (CS MP5 Navy, Full-Auto + 2-round Burst), loadout row, armoury item 0 (MP7 on TF item 100), FGD | `p15au2-mp5/` | READY after P15au.1 (updated 2026-12-10: the human answered Q1 (his own `build_mp5\p_mp5.mdl`), Q2 (v_ model recompiled, sounds under `sound/weapons/mp5/mp5_<role>.wav`) and Q3; Q4-Q7 defaults kept; the existing-test changes of design 8.2 not objected to, re-listed at the plan gate). Non-blocking: the draw / retract sound sources (design D12) and the reading of Q3 (D11) |
+| P15au.3: move the gun state from `CBaseWeaponContext` into `CBasePlayerGun` | `p15au3-gun-state-move/` | approved by the human 2026-12-10; description.txt written by the product-owner (from the P15au.1 design section 7). **Architecture design pending: written after P15au.2 is done**; it changes four self-test probes (confirmation at its own design gate) |

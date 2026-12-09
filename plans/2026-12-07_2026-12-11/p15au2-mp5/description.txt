@@ -1,0 +1,60 @@
+P15au.2: the MP5 (Counter-Strike MP5 Navy handling, 2-Round Burst and Full-Auto), loadout and armoury_entity
+
+Feature: F15au (MP5 and the gun base). Requested by the human 2026-12-10, brought straight to the architect (no
+product-owner round). This description was written by the ARCHITECT from the human's request; the product-owner is
+asked to review it and to add the F15au entry to features.md.
+Depends on: P15au.1 (the gun base CBasePlayerGun and the burst-rounds property).
+
+THE HUMAN'S REQUEST (2026-12-10)
+1. Add the MP5 weapon, "the same as the one in Counter-Strike" (CS MP5 Navy stats and handling), with
+   armoury_entity support.
+   - v_ model: D:\big-projects\tactical-force\skins\build_mp5 (v_mp5.mdl with exactly the 11 named sequences:
+     idle, idle_empty, draw, draw_initial, draw_empty, shoot, shoot_empty, reload, reload_empty, holster,
+     holster_empty).
+   - Sounds: C:\Users\Techbank Software\Downloads\mp5package\sound\weapons\ (mp5-1.wav, mp5-2.wav,
+     mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav), mapped onto the
+     project's asset convention and installed only by scripts\import-dev-assets.bat, never committed.
+2. The loadout can choose it (Primary slot), and armoury_entity gives it (FGD updated, CRLF kept).
+3. Fire modes: 2-Round Burst and Full-Automatic only.
+4. The MP5 sets the gun's burst-rounds property to 2 (P15au.1; the default is 3).
+
+ACCEPTANCE CRITERIA
+- The MP5 fires, reloads, draws and holsters like the Counter-Strike MP5 Navy: 30-round magazine of 9 mm, damage
+  26, range modifier 0.84, the CS MP5 Navy spread and recoil, 0.075 s between rounds in Full-Auto; it keeps a
+  round in the chamber (a reload with a round loaded gives 30 + 1, from empty 30).
+- It has two fire modes, Full-Auto and 2-Round Burst, switched with T; no Semi. One pull in Burst fires 2
+  rounds. It is born in Full-Auto and an armoury MP5 is in Full-Auto.
+- Sustained-fire accuracy uses the defaults (drop 1 % per round, every burst round counts; min 70 %; 1.5 s).
+- All 11 named animations play from the human's v_ model; the view tilts by its target_view bone.
+- It can be chosen in the Primary slot of a loadout and is given at spawn from it; it is dropped, picked up and
+  carried on the back like every primary; it lies on the ground with its p_ model.
+- An armoury_entity with item 0 (CS MP5 Navy) gives the MP5; the FGD shows it.
+- The MP7 keeps an armoury item of its own, labelled as the MP7 (weapon_mp7), no longer presented as the CS
+  MP5 Navy (the human, 2026-12-10: "Change mp7 in armoury entity to weapon_mp7 instead of weapon_mp5"): it moves to
+  Tactical Force armoury item 100, labelled "weapon_mp7 [TF]". Consequence: on a retail CS map, an item-0 armoury (or
+  one with no item key) now gives the MP5; an MP7 armoury exists only on TF-FGD maps or via tf_dev_armoury 100.
+- Identity: class weapon_mp5navy, wire token mp5navy, display name "MP5".
+- Stand-in sounds (installed at the model's paths, sound/weapons/mp5/mp5_<role>.wav, an accepted deviation from the
+  <role>_mp5.wav convention): fire <- mp5-1.wav; bolt release <- mp5_boltslap; draw <- CS de_deploy.wav;
+  retract <- mp5_safety.
+- Burst timing (defaults kept): the 2nd round comes 0.075 s after the 1st; the next pull comes 0.55 s after the 1st
+  round. The HUD shows 3 bullet icons in Burst mode.
+- Ammo: 9 mm, shared with the Glock 17 (max carry 120; the weapon gives 30 + 90 reserve). Movement speed comes from the
+  real weight, 3.4 kg, through tf_speed, never from a CS number.
+- Data files and assets: weapon_mp5navy.json with the back and ground rows; the line call :skin mp5 in
+  scripts\import-dev-assets.bat; screenshots for the human (back: right side and behind-right; ground: standing view
+  and close side view).
+- The p_ model is the human's own build_mp5\p_mp5.mdl (idle, idle_empty); the v_ model's sounds live under
+  sound/weapons/mp5/ (the human recompiled the model, 2026-12-10).
+- Bots can use it (the sub-machine gunner class); bots are multiplayer only.
+- Everything behaves the same in single-player and multiplayer.
+
+OUT OF SCOPE
+- Suppressor, sights or attachments; a Semi mode; a per-weapon fire-mode switch sound.
+- NPCs carrying the MP5.
+
+EDGE CASES
+- A CS map's weapon_mp5navy (placed or in game_player_equip) gives the TF MP5; weapon_mp5 stays Half-Life's tombstoned MP5.
+- On fy_ / aim_ maps the MP5 is not given at spawn (melee only) but can be picked up.
+- Picking it up while carrying another primary follows the slot rule, in single-player and multiplayer.
+- A missing sound file only prints a warning.
