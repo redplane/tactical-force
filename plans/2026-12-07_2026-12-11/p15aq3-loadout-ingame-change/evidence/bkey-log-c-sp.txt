@@ -1,0 +1,19 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+===harness: leave the console , then B 
+===B while allowed: the screen opens (decision=open 
+TFLOADOUT client B decision=open verdict=allowed
+===HUD and slot keys after B 
+TFLOADOUTTEST client-sync: ok bits=4 table=4 want=4 dead=0
+TFSLOT slot=2 action=select reason=select weapon=weapon_glock17
+===B after a shot: nothing 
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=1.70
+TFLOADOUT client B decision=nothing verdict=weapon-used
+TFSLOT slot=4 action=select reason=select weapon=weapon_m61
+===B more than 10 m from the spawn point: nothing 
+TFLOADOUT client B decision=nothing verdict=too-far
+===END 
+================================================================================
+================================================================================
