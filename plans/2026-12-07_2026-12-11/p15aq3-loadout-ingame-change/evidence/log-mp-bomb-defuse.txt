@@ -1,0 +1,85 @@
+================================================================================
+================================================================================
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=bomb-defuse sp=0
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFLOADOUT equip player=1 why=round round=1 stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=bomb-defuse sp=0
+TFROUND give-c4 player=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=0
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+===MPBOMB players 
+TFROUND late-join player=2 into=26.8 spawn=0 (waits for the next round)
+TFROUND late-join player=3 into=26.8 spawn=0 (waits for the next round)
+TFMENU open ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=1 useNow=0 line="Change allowed" hint="This loadout is in use.
+TFMENU close ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=1 useNow=0 line="Change allowed" hint="This loadout is in use.
+===MPBOMB the C4 plant attempt locks 
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_c4 t=0.00
+TFLOADOUT recv player=1 src=apply primary=weapon_m4a1 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=bomb-defuse sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer used-c4: ok
+===MPBOMB bot never uses it 
+TFLOADOUTTEST multiplayer bot-apply: ok
+===MPBOMB attack held through the respawn 
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=1 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.50
+TFLOADOUT recv player=1 src=apply primary=weapon_m4a1 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=bomb-defuse sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer held-at-spawn: ok
+===MPBOMB round: a human who used a weapon in round 1 is re-equipped , the latch and the spawn point are the new round ' s 
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_m61,weapon_flashbang active=weapon_glock17 mode=bomb-defuse sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_glock17 t=0.00
+TFLOADOUTTEST multiplayer latch-round-setup: latch=1 spawn=(-544 -800 177); restart the round (tf_dev_round_restart), then run latch-round-report
+TFLOADOUTTEST multiplayer latch-round-setup: ok
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=0 tag=13961
+TFMENU state ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=weapon-used event=0 inuse=0 useNow=0 line="Locked: you have used a weapon" hint="The chosen loadout will be used
+TFROUND end winner=draw why=dev round=1 score=0-0 t=34.3
+TFROUND client phase=3 left=5 round=1 winner=3 wins=0-0 limit=0
+TFROUND restart removed bombs=0 boxes=4 armouries=0 bodies=4
+TFLOADOUT equip player=1 why=round round=2 stripped=3 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_m61,weapon_flashbang active=weapon_glock17 mode=bomb-defuse sp=0
+TFROUND give-c4 player=3
+TFROUND start round=2 players=3 rebels=2 t=40.3
+TFROUND live round=2 clock=150 t=40.3
+TFROUND client phase=2 left=150 round=2 winner=0 wins=0-0 limit=0
+TFLOADOUT client state verdict=allowed event=0 tag=13961
+===MPBOMB after the restart the screen is still open and shows the new round 
+TFMENU state ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=0 useNow=1 line="Change allowed" hint="Use now gives you the chosen loadout at once.
+TFMENU key ok 
+TFMENUSTATE mode=ingame profiles=1 profile=Linh tab=1 rows=AK-47|Glock 17|Locked (none yet)|M61|Flashbang removeShown=00000 filter=All cards=0 catalogueShown=0 status="" server=allowed event=0 inuse=0 useNow=1 line="Change allowed" hint="Use now gives you the chosen loadout at once.
+TFLOADOUTTEST multiplayer latch-round-report: alive=1 latch=0 verdict=allowed items=weapon_glock17,weapon_flashbang,weapon_m61, spawn=(-448 -704 161) equip-lines=6 (before 5)
+TFLOADOUTTEST multiplayer latch-round-report: ok
+TFLOADOUTTEST multiplayer round-c4: carrier=3 bot=1 items=weapon_xm1014,weapon_hkusp,weapon_c4, active=weapon_xm1014
+TFLOADOUTTEST multiplayer round-c4: ok
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none suppressed=1
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47 active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUT recv player=1 src=apply primary=weapon_awp secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=3 kept-c4=0 map-equip=0 given=weapon_awp,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_awp mode=bomb-defuse sp=0
+TFLOADOUTTEST multiplayer change: ok
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT recv player=1 src=apply primary=weapon_m4a1 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=bomb-defuse sp=0 applied=0 same=0
+TFLOADOUTTEST multiplayer refuse-shot: clip 30 -> 30
+TFLOADOUTTEST multiplayer refuse-shot: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=bomb-defuse sp=0
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=bomb-defuse sp=0 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp active=weapon_awp mode=bomb-defuse sp=0
+TFLOADOUTTEST multiplayer respawn: ok
+===END 
+================================================================================
+================================================================================

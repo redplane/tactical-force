@@ -1,0 +1,20 @@
+================================================================================
+================================================================================
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+===REAL-SP harness: bind B , then B (tf_loadout_status + menu_tfloadout_ingame are what tf_loadout_menu queues) 
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+===REAL-SP accepted change: loadout 2 (the screen sets _tfl when its tab is chosen) , Use now 
+TFLOADOUT client apply wire=1,awp,hkusp,,,flashbang
+TFLOADOUT recv player=1 src=apply primary=weapon_awp secondary=weapon_hkusp melee=- explosive=- flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=allowed dist=33.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp,weapon_flashbang active=weapon_awp mode=classic sp=1
+TFLOADOUT client state verdict=allowed event=1 tag=21791
+===END 
+================================================================================
+================================================================================

@@ -1,0 +1,192 @@
+================================================================================
+================================================================================
+TFLOADOUT client wire=1,ak47,glock17,,m61,flashbang
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUT client state verdict=allowed event=0 tag=28139
+TFBINDS key b bound to tf_loadout_menu
+===SELFTEST 
+PASS P15aq.3 action: IN_ATTACK is the attack action
+PASS P15aq.3 action: IN_ATTACK2 (scope / zoom) is an action
+PASS P15aq.3 action: IN_RELOAD is an action
+PASS P15aq.3 action: IN_ALT1 (the fire-mode key) is an action
+PASS P15aq.3 action: priority attack first
+PASS P15aq.3 action: then attack2
+PASS P15aq.3 action: then reload, then the fire-mode key
+PASS P15aq.3 action: other buttons do not hide an action
+PASS P15aq.3 action: no button, use, jump, duck, movement, turning, run and score are not weapon actions
+PASS P15aq.3 action: names (out of range -> empty)
+PASS P15aq.3 rule: every condition good -> Allowed
+PASS P15aq.3 rule: not playing alone -> NotPlaying
+PASS P15aq.3 rule: the mode forbids alone -> ModeForbids
+PASS P15aq.3 rule: a weapon was used alone -> WeaponUsed
+PASS P15aq.3 rule: no spawn point alone -> NoSpawnPoint
+PASS P15aq.3 rule: 500 u alone -> TooFar
+PASS P15aq.3 rule: all fail -> NotPlaying first
+PASS P15aq.3 rule: then ModeForbids
+PASS P15aq.3 rule: then WeaponUsed
+PASS P15aq.3 rule: then NoSpawnPoint
+PASS P15aq.3 rule: then TooFar
+PASS P15aq.3 rule: 0 and 393.7 u are allowed (the radius is 10 m x 39.37)
+PASS P15aq.3 rule: 393.71, 394 and the next float above 393.7 are TooFar
+PASS P15aq.3 rule: a NaN or negative distance is TooFar (never a free change)
+PASS P15aq.3 cooldown: 0.49 s after the last apply is refused
+PASS P15aq.3 cooldown: 0.5 s after is allowed
+PASS P15aq.3 cooldown: much later is allowed
+PASS P15aq.3 cooldown: the first apply (last = long ago) is allowed
+PASS P15aq.3 cooldown: a clock that went back (a new map) counts as over
+PASS P15aq.3 cooldown: constants 0.5 s and 0.25 s
+PASS P15aq.3 text: every verdict has a distinct name and status text
+PASS P15aq.3 text: the status lines of the description
+PASS P15aq.3 text: too far and mode lines
+PASS P15aq.3 text: the log names
+PASS P15aq.3 text: out of range -> empty
+PASS P15aq.3 state: a good text parses
+PASS P15aq.3 state: null, empty, junk and a short text are 'waiting'
+PASS P15aq.3 state: out-of-range fields are 'waiting'
+PASS P15aq.3 state: -1 is the waiting verdict
+PASS P15aq.3 state: waiting line
+PASS P15aq.3 state: allowed and refused lines
+PASS P15aq.3 state: an Applied event says the loadout changed
+PASS P15aq.3 state: Use now is enabled only for an Allowed verdict
+PASS P15aq.3 state: the wire tag is stable, distinct for two loadouts, never 0 (0 = none)
+tf_loadout_selftest: 129 passed, 0 failed
+===BIND 
+===STAGES-SP 
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT recv player=1 src=apply primary=weapon_awp secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=3 kept-c4=0 map-equip=0 given=weapon_awp,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_awp mode=classic sp=1
+TFLOADOUTTEST single-player change: ok
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_glock17 melee=- explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=4 kept-c4=0 map-equip=0 given=none active=none mode=classic sp=1
+TFLOADOUTTEST single-player change-empty: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player refuse-shot: clip 30 -> 30
+TFLOADOUTTEST single-player refuse-shot: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-dryfire: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=reload weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=reload weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-reload: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_awp,weapon_glock17 active=weapon_awp mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack2 weapon=weapon_awp t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-scope: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_famasg2,weapon_glock17 active=weapon_famasg2 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=firemode weapon=weapon_famasg2 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-firemode: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m61,weapon_flashbang active=weapon_m61 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_m61 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-pin: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_c4 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-c4: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_m61 active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player free-switch: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player free-move: health 100 -> 95
+TFLOADOUTTEST single-player free-move: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player free-use: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player free-drop: ok
+TFLOADOUT equip player=1 why=spawn stripped=1 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.50
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player held-at-spawn: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=too-far dist=394.0 weapon-used=0 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player refuse-far: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=too-far dist=394.2 weapon-used=0 mode=classic sp=1 applied=0 same=0
+TFLOADOUT change player=1 verdict=allowed dist=393.6 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_awp active=weapon_awp mode=classic sp=1
+TFLOADOUTTEST single-player edge: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_awp,weapon_m61 active=weapon_awp mode=classic sp=1
+TFLOADOUT apply-ignored player=1 why=cooldown
+TFLOADOUT apply-ignored player=1 why=cooldown
+TFLOADOUTTEST single-player twice: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=1 applied=0 same=1
+TFLOADOUTTEST single-player same: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_awp active=weapon_awp mode=classic sp=1
+TFLOADOUT change player=1 verdict=allowed dist=0.0 weapon-used=0 mode=classic sp=1 applied=1 same=0
+TFLOADOUT equip player=1 why=change stripped=1 kept-c4=0 map-equip=0 given=weapon_m4a1,weapon_hkusp,weapon_flashbang active=weapon_m4a1 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_m4a1 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player again: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=0.00
+TFLOADOUT change player=1 verdict=weapon-used dist=0.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_awp,weapon_hkusp active=weapon_awp mode=classic sp=1
+TFLOADOUTTEST single-player respawn: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=no-spawn-point dist=0.0 weapon-used=0 mode=classic sp=1 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player levelchange: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=not-playing dist=0.0 weapon-used=0 mode=classic sp=1 applied=0 same=0
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUTTEST single-player not-playing: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17 active=weapon_ak47 mode=classic sp=1
+TFLOADOUT change player=1 verdict=mode dist=0.0 weapon-used=0 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player mode: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m61 active=weapon_m61 mode=classic sp=1
+TFLOADOUTTEST single-player used-throw-setup: fire held until 12.48 (run used-throw-report 3 s later)
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_m61 t=0.03
+TFLOADOUT client state verdict=allowed event=1 tag=16988
+TFLOADOUT client state verdict=allowed event=1 tag=14454
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=9336
+TFLOADOUT client state verdict=weapon-used event=2 tag=9336
+TFLOADOUT client state verdict=weapon-used event=2 tag=54102
+TFLOADOUT client state verdict=weapon-used event=2 tag=36081
+TFLOADOUT client state verdict=weapon-used event=2 tag=36081
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=too-far event=2 tag=853
+TFLOADOUT client state verdict=too-far event=2 tag=853
+TFLOADOUT client state verdict=allowed event=1 tag=18144
+TFLOADOUT client state verdict=allowed event=1 tag=28972
+TFLOADOUT client state verdict=allowed event=0 tag=853
+TFLOADOUT client state verdict=allowed event=1 tag=18144
+TFLOADOUT client state verdict=allowed event=1 tag=23315
+TFLOADOUT client state verdict=weapon-used event=2 tag=23315
+TFLOADOUT client state verdict=weapon-used event=2 tag=853
+TFLOADOUT client state verdict=no-spawn-point event=2 tag=853
+TFLOADOUT client state verdict=not-playing event=2 tag=853
+TFLOADOUT client state verdict=mode event=2 tag=853
+TFLOADOUT client state verdict=allowed event=0 tag=48607
+TFLOADOUT client state verdict=weapon-used event=0 tag=48607
+TFLOADOUT recv player=1 src=apply primary=weapon_m4a1 secondary=- melee=- explosive=- flash=- rejected=0 malformed=none suppressed=39
+TFLOADOUT change player=1 verdict=weapon-used dist=33.0 weapon-used=1 mode=classic sp=1 applied=0 same=0
+TFLOADOUTTEST single-player used-throw-report: ok
+===END 
+================================================================================
+================================================================================
