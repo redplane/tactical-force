@@ -1,0 +1,83 @@
+================================================================================
+================================================================================
+TFSWITCH instant from=hk-usp to=sg-552 side=server p=2
+===SMOKE give-knife 
+TFSWITCH instant from=aug-a1 to=knife side=server p=1
+TFMELEE set w=knife model=read missing=none side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFSWITCH instant from=knife to=ak-47 side=server p=1
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFMELEE set w=knife model=read missing=none side=client t=18.066
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=18.066
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=18.083
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+===SMOKE full-stab 
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=19.299
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=19.699
+TFMELEE stab hold w=knife side=client t=19.716
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=19.899
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=miss target=0 dist=0.0 reach=48.0 elapsed=0.384 progress=0.000 dmg=0 hp=0->0
+TFMELEE stab end w=knife why=thrust side=client t=21.050
+TFMELEE stab end w=knife why=thrust side=server p=1
+===SMOKE cancel 
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=21.066
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab cancel w=knife reverse=0.1734 frame=6.1 side=client t=21.233
+TFMELEE stab cancel w=knife reverse=0.1670 frame=5.8 side=server p=1
+TFMELEE stab end w=knife why=cancel side=client t=21.400
+TFMELEE stab end w=knife why=cancel side=client t=21.416
+TFMELEE stab end w=knife why=cancel side=server p=1
+===SMOKE hold-then-switch-to-the-gun 
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=22.400
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=22.800
+TFMELEE stab hold w=knife side=client t=22.816
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFMELEE stab cancel w=knife why=holster state=hold side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+===SMOKE switch-during-the-thrust-queued 
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=25.666
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=25.683
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=26.900
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=27.300
+TFMELEE stab hold w=knife side=client t=27.316
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=27.500
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFSWITCH defer from=knife to=ak-47 busy=0.943 state=busy side=server p=1
+TFMELEE stab p=1 w=knife result=miss target=0 dist=0.0 reach=48.0 elapsed=0.383 progress=0.000 dmg=0 hp=0->0
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=client t=28.650
+TFMELEE stab end w=knife why=thrust side=client t=28.650
+TFSWITCH defer-due from=knife to=ak-47 side=server p=1
+TFMELEE holster w=knife seq=5 len=0.4333 src=model side=server p=1
+TFMELEE stab end w=knife why=thrust side=server p=1
+TFSWITCH holster-start from=knife to=ak-47 len=0.4333 side=server p=1
+TFSWITCH complete from=knife to=ak-47 side=server p=1
+===SMOKE knife-again-then-G 
+TFSWITCH holster-start from=ak-47 to=knife len=0.4333 side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=29.800
+TFSWITCH complete from=ak-47 to=knife side=server p=1
+TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=client t=31.033
+TFMELEE stab windup w=knife seq=3 len=0.4000 src=model side=server p=1
+TFMELEE stab hold w=knife side=client t=31.433
+TFMELEE stab hold w=knife side=client t=31.450
+TFMELEE stab hold w=knife side=server p=1
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=client t=31.700
+TFMELEE stab thrust w=knife seq=4 len=1.1429 src=model side=server p=1
+TFMELEE stab p=1 w=knife result=miss target=0 dist=0.0 reach=48.0 elapsed=0.384 progress=0.000 dmg=0 hp=0->0
+TFMELEE stab end w=knife why=thrust side=client t=32.850
+TFMELEE stab end w=knife why=thrust side=server p=1
+================================================================================
+================================================================================

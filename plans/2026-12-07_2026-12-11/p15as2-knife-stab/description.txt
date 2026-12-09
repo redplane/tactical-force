@@ -1,0 +1,82 @@
+P15as.2: the knife stab: hold secondary attack to wind up, release to thrust (up to 80), release early to cancel
+
+Feature: F15as.2 (P15as melee weapons). Goal: ../p15as-melee-knife/goal.md (approved by the human 2026-12-09).
+Depends on: 1 (P15as.1, the melee base and the knife). Independent of P15as.3; the two may run in parallel.
+The stab lives in the shared melee base (CPlayerBaseMelee), so later melee weapons get it too.
+
+USER STORY
+As a player, I want to wind up a stab by holding secondary attack and thrust when I let go, with the damage depending
+on how close the target is and how far the thrust had got, and to back out by letting go early, so that a stab is a
+deliberate, powerful attack I can cancel.
+
+THE ANIMATIONS (from the knife model)
+- stab_start: the wind-up, 15 frames at 35 fps (0.43 s); its last frames are the hold pose.
+- stab_release: the thrust and the return to idle, 41 frames at 35 fps (1.17 s); its first frame is the hold pose.
+- Lengths are read from the model, never hard-coded except as a fallback when the model cannot be read.
+
+ACCEPTANCE CRITERIA
+Wind-up and hold
+- Given the knife in idle, when the player presses and holds secondary attack, then stab_start plays.
+- Given stab_start has finished and the button is still held, then the knife stays in the hold pose for as long as
+  the button is held: no time limit, no automatic release, no automatic cancel (human, 2026-12-09, Q2).
+- Given the player is winding up or holding, then he moves at his normal speed (no slowdown).
+
+Release: the thrust
+- Given stab_start has finished (the release comes on its last frame or later), when the player releases secondary
+  attack, then stab_release plays (human, 2026-12-09, Q1 (c): a release exactly on the last frame is a full wind-up).
+- Given the thrust, then the hit is looked for during the thrust part of stab_release only (not during the return
+  to idle); the first player, NPC or breakable the blade reaches along the aim line is hit, one target per stab.
+- Damage = 80 x progress x distance factor, rounded to whole points, at least 1 on a hit:
+  - progress: set by the frame of the thrust on which the blade first reaches the target, 50 % at the start of the
+    thrust rising linearly to 100 % at full extension (a target so close it is touched early gets less);
+  - distance factor: 1 within the stab reach of 1.2 m (48 u), 0 beyond it (a miss).
+- Given a target at full extension within reach, then it takes 80.
+- No backstab bonus, no headshot or body-part multiplier; armour reduces it like bullet damage; friendly fire
+  follows the bullet rules.
+- Given a hit, then the stab sound plays; given a wall within reach, then the wall-hit sound and a decal; given
+  nothing, then no hit sound.
+- Given stab_release has finished, then the knife is in idle and can slash or stab again.
+
+Release early: the cancel
+- Given stab_start has not finished, when the player releases secondary attack, then stab_start plays backwards from
+  the frame it had reached back to idle (taking as long as it had played forward), and the stab is cancelled: no
+  stab_release, no thrust, no damage, no hit sound (human, 2026-12-09, Q1 (a)).
+- Given the reverse is playing, then primary attack (slash) and secondary attack (a new stab) do nothing until it has
+  reached idle (Q1 (b)).
+
+Other inputs during a stab
+- Given a wind-up, a hold, a reverse or a thrust, then primary attack does nothing (no slash mid-stab).
+- Given the hold (stab_start finished, button held), when the player switches weapon, then the switch happens (the
+  knife holsters) and the stab is cancelled with no damage (human, 2026-12-09, Q2 and Q3).
+- Given stab_start, its reverse or stab_release is playing, then a weapon switch is refused (Q2). Together with
+  P15as.1: a switch is allowed only in idle and during the hold.
+- Given the player presses G during any stab stage, then nothing happens (the knife is not droppable).
+
+Parity and builds
+- Every rule above behaves the same in single-player and multiplayer and is shown in both, including the
+  non-trivial cases: a stab on a player (MP) and on an NPC (SP and MP), a close target (less than full damage), a
+  target at full extension (80), a target just out of reach (0), a cancel at a mid wind-up frame, a release exactly
+  on the last wind-up frame, a holster from the hold, a refused switch during the thrust.
+- Self-tests (test build) cover the damage formula (progress and distance, rounding, minimum 1, 0 out of reach), the
+  stage rules (which inputs each stage accepts or refuses), the reverse timing and the cancel; evidence runs use the
+  test build with TF_LOADOUT_DIR set to a scratch folder; a real-build smoke run shows a full stab and a cancel.
+
+EDGE CASES AND ERROR HANDLING
+- The player dies, is stripped (round restart, loadout change) or the knife is removed during any stab stage: the
+  stab ends with no damage; nothing hangs; the next knife starts in idle.
+- The target moves into or out of reach during the thrust: the hit is decided by where the blade first reaches a
+  target during the thrust; a target that left reach is not hit.
+- Tapping secondary attack very briefly: a very short reverse, no damage.
+- Pressing secondary attack again during the reverse: ignored; the player must press it again once in idle.
+- Lag (MP): the server decides the stages and the damage; the client shows the animations at once and never shows
+  a thrust the server cancelled for more than a moment.
+- Holding secondary attack while the knife is drawing: the wind-up starts only once the draw has ended (or the
+  press is ignored; the architect decides, consistently with the slash).
+
+OUT OF SCOPE
+- Bots stabbing (bots slash only, P15as.4). Backstab. Stab damage multipliers for bots.
+- A charge meter or HUD indicator for the stab.
+
+OPEN (left to the architect by the human, 2026-12-09)
+- Whether a weapon switch refused during stab_start, its reverse or stab_release is ignored or carried out once the
+  animation ends.

@@ -63,3 +63,39 @@ to the server); command `tf_loadout_apply <wire>` and `tf_loadout_status`; user 
 | P15aq.1: the server equips the chosen loadout (strip, full carry), every mode, SP and MP; profile file + `_tfl` + dev commands | `p15aq1-loadout-server-equip/` | READY: approved [human] 2026-12-09 (NQ-1, NQ-2 defaults; NQ-5: every bomb-defuse round start re-equips every human, bots unchanged; wiring rules approved) |
 | P15aq.2: profiles and the two-panel Loadouts screen in the menu | `p15aq2-loadout-profiles-menu/` | READY after P15aq.1: approved [human] 2026-12-09 (NQ-3 Option B, NQ-4, NQ-7 defaults; menu-fork wiring text approved) |
 | P15aq.3: change with B (no weapon used since spawn: attack, attack2, reload, fire-mode, pin, throw, C4 plant ([human] 2026-12-09, replaces OQ-C), within 10 m, alive); in game the screen is read-only: choose one of the 3 loadouts only, no Remove, no catalogue ([human] 2026-12-09) | `p15aq3-loadout-ingame-change/` | READY after P15aq.1 and P15aq.2: approved [human] 2026-12-09 (NQ-6 default; read-only in-game screen) |
+
+## P15as - Melee weapons, starting with the knife (architect 2026-12-09; design approval delegated by the human)
+
+Goal approved 2026-12-09 (`p15as-melee-knife/goal.md`, Q1-Q16). Class layout (the human's fixed names placed in the existing two-layer weapon design):
+`CBaseWeaponContext` <- `CPlayerBaseMelee` (shared melee behaviour: slash, stab state machine, the **droppable** property, switch lock, net state)
+<- `CPlayerMeleeKnife` (constants, models). The server entity `CKnife : CBasePlayerWeapon` (`weapon_knife`) only spawns and precaches; the server swing
+(traces, damage, sounds) is `tf_player_melee`. The slot rule of `tf_loadout` follows the weapon's own droppable property (`DropOverride`).
+
+Module map additions:
+
+| Module | Where | Change |
+|---|---|---|
+| `tf_melee` (pure) | `game_shared/weapons/tf_melee.{h,cpp}` | one row per melee weapon, slash / stab rules, `Step`, `BusyLeft`, stab damage, bot bonus, `kAutoSelectWeight`, `kSlashSwitchLock` |
+| `CPlayerBaseMelee`, `CPlayerMeleeKnife` | `game_shared/weapons/tf_melee_weapon.{h,cpp}`, `knife.{h,cpp}` | the melee contexts (server and predicting client) |
+| `tf_weapon_anim`, `CBaseWeaponContext` | `game_shared/weapons/tf_weapon_anim.*`, `game_shared/weapon_context.*` | the 6-sequence melee set (`idle slash draw stab_start stab_release holster`), deploy / holster branches, `DropOverride`, `ViewFrameOverride` (the reversed wind-up) |
+| `tf_weapon_registry` | `game_shared/weapons/tf_weapon_registry.*` | `WeaponClass::Melee` (9), column `meleeAnims`, `weapon_knife` (id 38), test-build `weapon_devmelee` (id 59, droppable) |
+| `tf_loadout` | `game_shared/weapons/tf_loadout.*` | `DropOverride`, `CanDropItem`, override-aware `ChooseDeathDrops` / `DecideGive`; the bot default gains the knife |
+| `tf_player_melee` | `server/tf_player_melee.{h,cpp}`, `server/weapons/weapon_knife.*` | line + hull trace (CS), `TakeDamage( DMG_SLASH )` with no hit-group multiplier, sounds, decals, `TFMELEE` log |
+| loadout (P15aq) | `tf_loadout_choice`, `tf_loadout_profile`, `tf_loadout_server`, `menu/tf_loadout_menu.cpp` | the knife row, melee unlocked, every loadout always has a melee weapon, spawn select by weight |
+| `tf_map_loadout` (pure) | `game_shared/weapons/tf_map_loadout.{h,cpp}` | `fy_` / `aim_` prefix -> melee-only spawn |
+| bots | `game_shared/bot/tf_bot_combat.*`, `server/bot/tf_bot_brain.cpp`, `tf_bot_loadout_run.cpp` | the melee fight branch (slash only), usable-weapon rule, no rolled primary on melee-only maps |
+| client view | `client/tf_view_frame.{h,cpp}`, `client/r_view.cpp`, `client/tf_view_tilt.h` | the reversed `stab_start` frame; `stab` tilts |
+
+Open with the human (non-blocking, each one constant): **O1** the switch lock after a slash (assumed: the whole 1.2 s animation,
+`tf_melee::kSlashSwitchLock`); **O2** the knife's auto-select rank (assumed primary > secondary > knife > grenades, `tf_melee::kAutoSelectWeight = 4`;
+the knife also ranks above the C4). Low: O3 (the slash is not tilted), O4 (the stab's minimum blade reach 16 u). Decided by the architect: a switch
+refused during a slash or stab animation is **queued and carried out when it ends** (the grenade's D16 deferred switch), and no new attack starts while
+it waits.
+
+| Task | Folder | Status |
+|---|---|---|
+| P15as.1: the melee base, the knife, draw / holster / slash 35, not droppable, exemptions, the 6-sequence set | `p15as1-melee-base-knife-slash/` | READY |
+| P15as.2: the stab (hold, release up to 80, cancel by the reversed wind-up) | `p15as2-knife-stab/` | READY after P15as.1 (parallel with P15as.3) |
+| P15as.3: the knife in every loadout and at spawn, melee unlocked | `p15as3-knife-loadout-spawn/` | READY after P15as.1 (parallel with P15as.2) |
+| P15as.4: bots slash with the knife (49 vs a human, 35 otherwise), MP | `p15as4-bot-knife-slash/` | READY after P15as.1 and P15as.3 |
+| P15as.5: fy_ / aim_ maps give only the melee weapon, SP and MP | `p15as5-fy-aim-melee-only/` | READY after P15as.3 (after P15as.4 for the bot evidence) |
