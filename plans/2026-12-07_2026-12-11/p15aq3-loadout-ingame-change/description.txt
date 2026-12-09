@@ -1,0 +1,102 @@
+P15aq.3: choose another of the 3 loadouts in a match with B (before using any weapon, within 10 m of the spawn point; contents read-only)
+
+Feature: F15aq.3 (P15aq inventory loadouts). Goal: ../p15aq-inventory-loadouts/goal.md (approved by the human 2026-12-09).
+Depends on: P15aq.1 (equipping, strip then give), P15aq.2 (the loadout screen and the profiles it edits).
+
+HUMAN DECISION THAT APPLIES (2026-12-09)
+"In the in-game menu, there will be no Remove button, player can only remove the inventory when he is in the game
+launcher, when he joins the game, he cannot change anything in the selected loadout." In game the screen is
+read-only for loadout contents: the player only chooses which of the 3 loadouts of their selected profile to use.
+Adding and removing weapons and managing profiles happen only in the menu before joining (P15aq.2).
+
+USER STORY
+As a player who has just spawned, I want to press B to open the loadout screen and switch to another of my 3
+loadouts, and get its weapons at once, so that I can adapt to the map without waiting for the next spawn, as long as
+I have not started fighting.
+
+ACCEPTANCE CRITERIA
+Opening the screen
+- Given a human player in a game (single-player or multiplayer, any mode), when they press B, then the loadout
+  screen opens over the game showing the 3 loadouts of the profile selected at join (tabs 1-3 and the slots of each
+  loadout, as in P15aq.2), with the loadout currently in use marked; B or Esc closes it.
+- Given the screen in game, then the loadout contents are read-only: there is no Remove button on any slot, weapons
+  cannot be placed into a slot (the catalogue is hidden or disabled in game, whichever the architect picks), and
+  profiles cannot be created, renamed, deleted or switched. The only choice is which loadout (1, 2 or 3) to use.
+- Given the player tries to change a slot in game (click, drag or any other input), then nothing changes in the
+  loadout, on screen or in the saved profile.
+- Given a fresh install, then B is bound to this by default; the player can rebind it in the controls settings.
+- Given the screen is open, then the player does not move, turn or fire through it; the game keeps running in
+  multiplayer (it is not paused); in single-player it behaves like the game's other in-game menus.
+
+When a change is allowed
+- A change is accepted only when all of these hold at the moment it is applied:
+  1. the game mode allows it (assumption OQ-B: every mode does);
+  2. the player has not used a weapon since their last spawn (human, 2026-12-09, OQ-C: "As long as the weapon is
+     triggered like reload, mid-throw, ..., the load out cannot be changed anymore"). Any weapon act locks the
+     change until the next spawn: a shot or a dry-fire click, a reload (started, even if not finished), pulling a
+     grenade pin, a throw, a C4 plant attempt, scoping / zooming, a fire-mode switch. It is a latch: once locked
+     it stays locked after the act ends (a finished reload, a pin put back) until the next spawn. Assumption the
+     human may correct: switching weapons (draw / holster, including the first draw after the spawn), moving,
+     looking, jumping, crouching and taking damage do not lock; scoping and the fire-mode switch do;
+  3. the player is no more than 10 m (393.7 u) from the point where they last spawned;
+  4. the player is alive and not a spectator (a pulled pin has already locked the change under 2).
+- Given the conditions hold, when the player confirms a different loadout number (another tab), then everything
+  they carry is removed (never dropped on the ground) and they get that loadout, exactly as saved, with a full carry
+  (P15aq.1 rules: empty slots give nothing, the C4 is kept). The chosen number is also used at the next spawn and is
+  remembered as the profile's selected loadout (assumption OQ-G); the loadout contents never change.
+- Given the player confirms the loadout already in use, then nothing happens (no strip, no refill).
+- Given any condition fails, when the player presses B, then the screen still opens (to look and to choose for the
+  next spawn), it states why an immediate change is not possible ("Locked: you have used a weapon", "too far from your spawn
+  point", "not allowed in this mode"), and a confirmed choice of another loadout number is used from the next spawn;
+  the weapons in hand do not change.
+- Given the player confirms while still allowed but a condition fails before the server applies it (they walked past
+  10 m, fired), then the server refuses the immediate change and says why; the server is the judge, not the client.
+- Given the player has changed once, then they may change again under the same conditions (the spawn point and the
+  weapon-use lock are still those of their last spawn; the change itself does not reset them, and the weapons it
+  gives start unused).
+- Given a respawn, then the weapon-use lock is cleared and the 10 m is measured from the new spawn point.
+- Given each locking act alone (a shot, a dry-fire click, a reload started then cancelled by a weapon switch, a pin
+  pulled then put back by a holster, a throw, a C4 plant attempt, a zoom in and out, a fire-mode switch), then B shows
+  "Locked: you have used a weapon" and an immediate change is refused for the rest of that life.
+- Given only weapon switches, moving, jumping, crouching or taking damage since the spawn, then the change is still
+  allowed (within 10 m).
+- Given a bomb-defuse round start, then the round's strip and re-equip (P15aq.1) happen whatever the lock state, even
+  mid-reload or mid-throw, and the new spawn clears the lock.
+
+Parity, bots and builds
+- Single-player and multiplayer behave the same, shown in both: a change right after spawn, a change after only weapon switches, a refusal after a shot, a refusal after a reload,
+  a refusal after a pin pulled and put back,
+  a refusal past 10 m, a change while carrying picked-up weapons (they are stripped, not dropped), a change to an
+  empty loadout, and an attempt to edit a slot in game that changes nothing.
+- Bots never use it.
+- Self-tests (test build) cover the allow / refuse rule (each condition alone, each locking act and each non-locking
+  action alone, the latch staying on after the act ends, the 10 m boundary: 393.7 u allowed,
+  just above refused); a real-build smoke run shows one accepted change and one refusal with the TF log lines.
+
+EDGE CASES
+- The player is pushed, falls or rides a lift past 10 m without walking: still refused (distance from the spawn
+  point, however they got there).
+- 10 m is the straight-line distance in the world (height included).
+- Pressing B many times quickly, or confirming twice: one change, no duplicate weapons, no weapon box left behind.
+- Changing mid-draw (a weapon switch): allowed; the strip ends the draw. Changing while reloading cannot happen:
+  starting the reload has already locked the change.
+- The selected profile was deleted on disk during the match: the screen says so; the weapons in hand are kept.
+- A bomb-defuse round restarts while the screen is open: the screen stays usable and the new round's rules apply
+  (the round start strips and gives the selected loadout to every human player, P15aq.1 / OQ-A; the spawn point and
+  weapon-use lock are those of the new round's spawn).
+
+OUT OF SCOPE
+- Editing loadout contents in a match (no Remove, no placing weapons: human, 2026-12-09); switching profiles in a
+  match; creating, renaming or deleting profiles in a match.
+- A buy-time window, money, prices; a server option to forbid the change.
+- Choosing a melee weapon.
+
+CHANGE NOTES
+- 2026-12-09 (product-owner): the human answered OQ-A (every bomb-defuse round start re-equips every human player
+  with their loadout); the round-restart edge case now says so.
+- 2026-12-09 (product-owner): the human decided the in-game screen is read-only for loadout contents (no Remove
+  button, no placing weapons; edits only in the menu before joining). The title, user story, opening criteria,
+  change criteria, evidence list and out-of-scope now say B only chooses which of the 3 loadouts to use.
+- 2026-12-09 (product-owner): the human answered OQ-C: any weapon act (shot, dry fire, reload, pin, throw, C4 plant
+  attempt, zoom, fire-mode switch) locks the B change until the next spawn, as a latch; weapon switches do not
+  (assumption). Condition 2 and 4, the refusal text, the lock criteria, evidence, self-tests and edge cases updated.

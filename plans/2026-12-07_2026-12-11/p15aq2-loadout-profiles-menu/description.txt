@@ -1,0 +1,83 @@
+P15aq.2: profiles and the two-panel loadout screen in the game's menu (engine menu change allowed)
+
+Feature: F15aq.2 (P15aq inventory loadouts). Goal: ../p15aq-inventory-loadouts/goal.md (approved by the human 2026-12-09).
+Depends on: P15aq.1 (the stored profiles and loadouts, their checking rules, and their delivery to the server).
+
+HUMAN DECISION THAT APPLIES (2026-12-09)
+The human chose to edit Xash3D so the game's menu has an option to set up the loadout. This overrides, for this
+feature, the rule "Never edit the engine submodule". Keep the engine change as small as possible; when it lands,
+CLAUDE.md and the "Project wiring - hl" block of every agent must be updated to describe the exception and the
+engine fork flow (that update belongs to the task that lands the engine change, not to the product-owner).
+
+USER STORY
+As a player, I want a screen in the game's menu where I create profiles and fill the 3 loadouts of a profile from a
+catalogue of the game's weapons, and select the profile I play with, so that I set up my weapons once and get them
+every time I join a game.
+
+ACCEPTANCE CRITERIA
+Reaching the screen
+- Given the game's main menu (before joining any game), then there is an entry that opens the loadout screen; it
+  works with the mouse alone; Esc or a Back button returns to the menu.
+- Given the loadout screen, when the player starts a single-player game or joins / creates a multiplayer game, then
+  the selected profile's selected loadout is the one sent (P15aq.1).
+
+Profiles
+- Given no profile exists, when the player opens the screen, then they are asked to create one (a name) and can
+  then edit it; a player who never creates one plays with nothing (P15aq.1).
+- Given profiles exist, then the player can create, rename, delete and select a profile; the selected profile is
+  preselected the next time the game starts.
+- Given up to 10 profiles, names 1-24 characters, unique (assumption OQ-F): a duplicate or empty name, or an 11th
+  profile, is refused with a message; deleting asks for confirmation; deleting the selected profile selects another
+  one or none.
+
+Left panel: the loadouts of the selected profile
+- Given a profile, then the left panel shows tabs 1, 2 and 3 (one per loadout) and the selected tab is the loadout
+  that will be used; choosing a tab selects that loadout and it is remembered.
+- Given the selected loadout, then the panel shows one row per slot: primary, secondary, melee, and a row of 2
+  grenade slots (explosive, flashbang). A filled row shows the weapon's name and a Remove button; an empty row says it
+  is empty.
+- Given the melee row, then it is shown, locked and empty: nothing can be put into it.
+- Given Remove on a row, then that slot becomes empty and the change is saved.
+
+Right panel: the catalogue
+- Given the catalogue, then it lists every weapon a player may choose in the real game: the 14 primaries, the 3
+  secondaries, the M61 and the flashbang; never a dev weapon, the C4 or an NPC weapon; each card shows the weapon's
+  name.
+- Given the filter buttons All, Primary, Secondary, Melee and Grenade, then the list shows only that kind (Melee shows
+  an empty list with a short note that no melee weapon is available yet: an empty result, not an error).
+- Given a weapon that is already in loadout N of the selected profile, then its card shows a mark "Loadout N" (several
+  marks when it is in several loadouts).
+- Given the player puts a catalogue weapon into the selected loadout (by click or drag; any way that works with the
+  mouse alone), then it goes into the slot of its own kind, replacing what was there; it can never go into a slot of
+  another kind (a pistol never into the primary slot). The same weapon may be in several loadouts.
+
+Remembering
+- Given any change (profile, tab, slot), then it is saved at once: closing the game (also by closing the window) and
+  starting it again shows the same profiles, loadouts and selections.
+- Given the saved data on the player's machine is missing or unreadable, then the screen starts with no profile and
+  says the saved loadouts could not be read; the game does not crash; it never silently overwrites a file it could
+  not read without telling the player.
+
+Builds and evidence
+- The screen exists in the real game and the test build; screenshots of the screen (both panels, a filled loadout,
+  the marks, an empty loadout, the locked melee row) are part of the evidence; a real-build smoke run shows a profile
+  made in the screen being sent and equipped in single-player and multiplayer.
+
+EDGE CASES
+- Long profile names and the longest weapon name fit in the panels at the 1600x900 window and at the smallest window
+  size the engine's menu supports.
+- Many profiles: the profile list stays usable (scrolls or fits).
+- A weapon that a newer save names but this version does not know: shown as an empty slot with a note; it is not
+  sent.
+- Two copies of the game running on the same Windows user: the last save wins; neither crashes.
+
+OUT OF SCOPE
+- Weapon pictures, class badges and a details view on the cards (maybe a later task).
+- Choosing another loadout number in a match (P15aq.3). Editing loadout contents or profiles is possible only in
+  this menu screen before joining; the in-game screen is read-only for contents (human, 2026-12-09).
+- Profiles stored on a server or shared between machines; more than 3 loadouts per profile.
+- Choosing a melee weapon; buying, money, unlocks; the CrossFire art or branding (layout reference only).
+
+CHANGE NOTES
+- 2026-12-09 (product-owner): the human decided loadout contents (Remove, placing weapons) and profiles are edited
+  only here in the menu before joining; the in-game B screen only chooses among the 3 loadouts. Out of scope updated.
