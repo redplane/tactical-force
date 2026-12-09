@@ -1,0 +1,53 @@
+P15as.5: fy_ and aim_ maps give only the melee weapon of the loadout, SP and MP, every mode
+
+Feature: F15as.5 (P15as melee weapons). Goal: ../p15as-melee-knife/goal.md (approved by the human 2026-12-09, Q13).
+Depends on: 3 (P15as.3, the knife in every loadout and at spawn). Bot fights on these maps need 4 (P15as.4); build
+it after 4 so the evidence shows bots knifing.
+
+USER STORY
+As a player on an fy_ or aim_ map, I want to spawn with only my melee weapon, so that the round starts as a knife
+fight and the guns are won from the floor and the armoury.
+
+ACCEPTANCE CRITERIA
+Which maps
+- Given a map whose file name starts with fy_ or aim_, in any letter case (fy_dust_c11, FY_x, Aim_map), then it is a
+  melee-only map.
+- Given any other map (de_dust2_cz, a map with no prefix, a name that only contains fy_ or aim_ later in the name),
+  then the full loadout is given as today.
+- The rule is always on: no server setting turns it off (human, 2026-12-09).
+
+What is given
+- Given a human player spawns on a melee-only map, then he gets only the melee weapon of his loadout (today the
+  knife): no primary, no secondary, no grenades, no spare ammo; the knife is in his hand.
+- Given a bot spawns on a melee-only map, then it gets only the knife (no HK USP default).
+- Given weapons lying on the ground, armoury entities and map-placed items (including a map's game_player_equip),
+  then they stay available and work as on any other map.
+
+When it applies
+- Every spawn (first spawn, respawn), every new game (SP new game or map, MP map change, a Team deathmatch or
+  Free-for-all match restart, a new bomb-defuse match), every bomb-defuse round re-equip, and every B loadout change
+  (which gives only the new loadout's melee weapon, under P15aq.3's B rules).
+- Every game mode, single-player and multiplayer alike.
+
+Parity and builds
+- Every rule above behaves the same in single-player and multiplayer and is shown in both on fy_dust_c11, including
+  the non-trivial cases: a full loadout reduced to the knife, a respawn while carrying picked-up weapons (stripped,
+  not dropped; knife only afterwards), picking up a ground or armoury weapon after spawning, a B change, a
+  bomb-defuse round re-equip on a melee-only map if one is available (otherwise shown with a test-build way to
+  treat a map as melee-only), and a bot spawning knife-only (MP).
+- The same full loadout is given on a non-prefixed map (de_dust2_cz) in the same run, to show the rule is limited to
+  the prefixes.
+- Self-tests (test build) cover the map classification (prefixes, letter case, near misses, empty name) and what is
+  given; evidence runs use the test build with TF_LOADOUT_DIR set to a scratch folder; a real-build smoke run shows a
+  knife-only spawn on fy_dust_c11 and a full spawn on de_dust2_cz.
+
+EDGE CASES AND ERROR HANDLING
+- A map name with a path or extension (maps/fy_x.bsp): classified by the map's own name.
+- A changelevel from an fy_ map to a non-prefixed map in single-player: the next new game on that map follows its own
+  prefix; a level change inside a campaign keeps what the player carries (as P15aq).
+- A player whose loadout data is missing or unreadable: he still gets the knife (P15as.3 fallback).
+- The bomb-defuse mode gives the C4 on its own; this rule does not remove it.
+
+OUT OF SCOPE
+- A server setting to turn the rule off; other prefixes (ka_, awp_, he_, ...); a per-map list.
+- Buying, money, or giving weapons later in the round.
