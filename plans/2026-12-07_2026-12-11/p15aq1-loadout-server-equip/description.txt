@@ -1,0 +1,113 @@
+P15aq.1: the server equips a player with their chosen loadout (strip, then give with a full carry), in every mode, SP and MP
+
+Feature: F15aq.1 (P15aq inventory loadouts). Goal: ../p15aq-inventory-loadouts/goal.md (approved by the human 2026-12-09).
+Depends on: none (builds on merged P11c/P11d loadout and slot rules, P12m, P15b-P15f and P15y game modes, P15ac grenades).
+Later tasks P15aq.2 (menu: profiles and the loadout screen) and P15aq.3 (in-game change with B) build on this one.
+
+USER STORY
+As a player, I want the game to send my selected loadout to the server when I join, and the server to give me exactly
+those weapons with full ammo every time I spawn, so that I start each game with the weapons I chose, the same in
+single-player and multiplayer.
+
+WHAT A LOADOUT IS
+- Slots: primary, secondary, melee, explosive grenade, flashbang. Each slot is empty or holds one weapon.
+- Primary: one of AK-47, AR-10, AUG A1, AWP, Dragunov, FAMAS G2, M3, M4A1, MAC-10, MP7, P90, Scout, SG 552, XM1014.
+- Secondary: one of HK USP, Colt Python, Glock 17.
+- Melee: always empty for now (no melee weapon exists; the slot exists so a later task can fill it).
+- Explosive grenade: empty or the M61. Flashbang: empty or the flashbang.
+- Test-build-only dev weapons, the C4 and any non-weapon item are never valid in a loadout.
+- The loadout comes from the player's selected profile on their own machine (profiles: 3 loadouts each, one of them
+  selected). This task stores and reads that data and sends it; the screen that edits it is P15aq.2. Until then the
+  test build offers console commands to set the slots of a loadout and select the profile and loadout.
+
+ACCEPTANCE CRITERIA
+Delivery and checking
+- Given a player with a selected profile whose selected loadout is AK-47 / Glock 17 / M61 / flashbang, when they join
+  a multiplayer server or start a single-player game, then the server knows that loadout (a TF log line names the
+  player and each slot).
+- Given the loadout data on the player's machine, when the game is restarted, then the same loadout is sent (it is
+  remembered).
+- Given a loadout that names a weapon the server does not know, a weapon in the wrong slot (a pistol as the primary,
+  the M61 as the flashbang), a dev weapon, the C4, or a melee weapon, then that slot is treated as empty, the rest of
+  the loadout is kept, the player sees a message naming the weapon that was not given, and the server logs it.
+- Given a loadout that is malformed or too long, then the server treats the whole loadout as empty, logs it, and
+  never crashes or stalls; other players are unaffected.
+- Given the player changes their loadout data while connected (P15aq.3), then the server uses the new one from the
+  next equip (this task: the server accepts an updated loadout at any time and keeps the latest valid one).
+
+Equipping
+- Given a human player who spawns (first spawn, respawn after death) in any mode (Classic, Bomb defuse, Team
+  deathmatch, Free-for-all) and in single-player, then everything they carry is removed first (never dropped on
+  the ground: no weapon box appears), and then they get each weapon of their loadout.
+- Given the loadout, then each gun is given with a full magazine and the full reserve its ammo type allows, and each
+  grenade type at its carry limit (2 M61, 2 flashbangs).
+- Given two loadout guns that share an ammo type (MAC-10 and HK USP share .45 ACP), then the reserve of that type is
+  full (not doubled, not short).
+- Given an empty loadout, or a player who has no profile at all (a brand-new player), then they spawn with nothing:
+  the old HK USP default is no longer given to human players.
+- Given a loadout with an empty secondary (or any empty slot), then nothing is given for that slot.
+- Given the player spawns, then the weapon in hand afterwards is the primary if there is one, else the secondary,
+  else a grenade (explosive first), else nothing; it plays its first draw.
+- Given a new game starts (a new map or a new match: single-player new game or `map`, a multiplayer map change, a
+  Team deathmatch or Free-for-all match restart, a new bomb-defuse match), then every human player is reset to their
+  loadout (strip, then give).
+- Bomb-defuse rounds (human, 2026-12-09, OQ-A: survivors no longer keep what they carry):
+  - Given a bomb-defuse round starts (round 1 and every later round of the match), then every human player, whether
+    they survived the last round or died in it, is stripped (removed, never dropped: no weapon box appears) and given
+    exactly their selected loadout with a full carry.
+  - Given a human player survived a round carrying a weapon they picked up (not in their loadout), when the next
+    round starts, then that weapon is gone and they have only their loadout weapons.
+  - Given a survivor whose loadout weapons were used up (ammo spent, grenades thrown) or dropped, when the next round
+    starts, then they again have a full carry of their loadout.
+  - Given a human player with an empty loadout survives a round carrying picked-up weapons, when the next round
+    starts, then they have nothing.
+  - Given the round start, then no weapon box is left on the floor by the strip, and the round's C4 is still handed
+    out by the mode as today (the strip happens before the mode gives the C4, or the C4 is kept: OQ-D).
+  - Given a bot, then bots keep today's round behaviour (survivors keep what they carry; a random primary per round).
+  - Single-player has no rounds: this rule is multiplayer bomb defuse only. It is the same strip-and-give rule SP
+    already gets at spawn and at a new game, so SP/MP parity holds; the evidence shows it in an MP bomb-defuse match
+    across at least two rounds (a survivor with a picked-up weapon, a survivor with spent grenades, a player who died).
+- Given the bomb-defuse mode gives a player the C4, then the C4 is not removed by a loadout strip (assumption OQ-D).
+- Given a single-player level change inside a campaign, or loading a saved game, then the player keeps what they
+  carry; that is not a new game (assumption OQ-E).
+
+Bots, NPCs and everything else
+- Given a bot, then the loadout never applies: bots keep getting weapons exactly as today (random primary, plus what
+  they get today).
+- NPCs are unchanged.
+- Given a player with their loadout, then dropping (G, the hold drop with the reserve), picking up map weapons,
+  the death drop and the slot limits work exactly as today.
+
+Parity and builds
+- Every rule above behaves the same in single-player and multiplayer, and is shown in both, including the
+  non-trivial cases: a full loadout (4 weapons), a partial loadout, an empty loadout, a respawn while the player
+  still carries picked-up weapons (they are stripped, not dropped), and a shared-ammo pair.
+- Self-tests (test build) cover the checking of a loadout (valid, wrong slot, unknown, dev weapon, C4, melee,
+  malformed, empty) and the full-carry amounts for every loadout weapon; evidence runs use the test build; a
+  real-build smoke run shows a spawn with a loadout and the TF log lines.
+
+EDGE CASES AND ERROR HANDLING
+- The loadout data on the player's machine is missing, empty, unreadable or edited by hand into nonsense: the player
+  joins normally with an empty loadout; the game does not crash; a message says the loadout could not be read.
+- A weapon name with different letter case or extra spaces: treated as unknown unless the architect defines a
+  forgiving match; never matched to a different weapon.
+- A player sends loadouts very often (spam): the server keeps working and keeps the latest valid one; it never
+  floods the log.
+- A spawn while the player holds a pulled-pin grenade (for example a round restart): the grenade is removed with the
+  rest, never released live by the strip.
+- A round starts while a human player is mid-reload, mid-throw or holding the drop key: the strip cancels it; nothing
+  is dropped and nothing carries over into the new round.
+- Spectators and dead players are not equipped until they actually spawn.
+- A server running an older or newer mod version that lacks a weapon: that slot is empty with the message above.
+
+OUT OF SCOPE
+- The menu screen, profile creation and editing (P15aq.2); the in-game B change (P15aq.3).
+- Choosing a melee weapon; any new weapon.
+- A server option to turn loadouts off or to limit them; buying, money, unlocks.
+- Changes to bots or NPCs.
+- Changes to the engine (this task is game code only).
+
+CHANGE NOTES
+- 2026-12-09 (product-owner): the human answered OQ-A: at every bomb-defuse round start every human player is
+  stripped and given their loadout; survivors no longer keep what they carry or picked up. The "survivor keeps"
+  criterion was replaced by the bomb-defuse round criteria above, and a round-start edge case was added.
