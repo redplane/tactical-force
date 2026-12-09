@@ -23,6 +23,8 @@ If a requirement conflicts with it, record that as an open question.
   `plans/2026-11-23_2026-11-27/primext-investigation.md`.
 - **Source layout:** `game/primext/` (game code), `content/tactical-force/` (mod content),
   `scripts/` (build/run).
+- **New weapon -> add a loadout catalogue row (P15aq.1):** the loadout a player chooses is validated against one table, `game_shared/tf_loadout_choice.cpp` (class name, wire token, loadout slot, display name). Every new weapon (not the C4, tools or dev weapons) adds its row there, in the slot of its kind (primary, secondary, explosive grenade, flashbang); `TestLoadoutCatalogueCoversRegistry` fails without it. A weapon with no row cannot be chosen. A human spawns with his chosen loadout (nothing when he has none), a bot with the default (HK USP): an evidence run that needs a weapon gives it (`tf_test_give`, `give`) or sets a scratch profile.
+- **Evidence runs set `TF_LOADOUT_DIR` (P15aq.1):** the player's loadout profiles live in `%APPDATA%\TacticalForce\loadouts.json`; an agent's evidence or smoke run sets the environment variable `TF_LOADOUT_DIR` to a scratch folder (for example `<worktree>\.tools\loadout`) so it never reads or writes the human's profiles.
 - **Test build vs real game:** `scripts\build-game.bat [x64]` builds the real game; `scripts\build-game.bat x64 test` (CMake
   `TF_TEST_BUILD=ON`, macro `TF_DEV_TESTS`, `tf_build::kTestBuild`) builds the test game. Every self-test, `tf_test_*` / `tf_dev_*`
   command, dev weapon, debug cvar and debug drawing is compiled only in the test build (`#ifdef TF_DEV_TESTS`; readers use

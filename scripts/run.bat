@@ -5,6 +5,7 @@ rem Half-Life data is read (read-only) from %HL_ROOT%\valve; default HL_ROOT is 
 rem x86 is deferred (investigation P1 F3b).
 rem Env: TF_EXPECT_KIND=game|test  refuse to run (exit 1) when the installed build kind (bin\BUILD_KIND.txt, P14e) differs.
 rem      TF_WINDOW_SIZE=WxH         the window size (default 1600x900, windowed; the engine flags -width / -height).
+rem      TF_LOADOUT_DIR=<folder>    P15aq.1: the folder of the player's loadouts.json (default %APPDATA%\TacticalForce). Agents' evidence and smoke runs set it to a scratch folder; the variable passes through the environment (no logic here).
 rem      TF_NO_MOUSE=1              opt-in (evidence and smoke runs): start with the stock engine cvar m_ignore 1 (and -nowriteconfig, so the setting is not saved), so the game neither grabs nor hides the mouse
 rem                                 (the cursor stays free in the window), and starts the window without activating it (scripts\start-unfocused.ps1 hands the foreground back to the window that had it).
 rem                                 run.bat then waits until the game exits. Your own play is unchanged when it is unset.
