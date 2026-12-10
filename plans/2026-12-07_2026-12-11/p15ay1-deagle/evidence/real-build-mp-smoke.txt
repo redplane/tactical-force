@@ -1,0 +1,29 @@
+# REAL build (BUILD_KIND game), de_dust2_cz mp: spawn with the Desert Eagle from the scratch profile, three rounds, reload 4 -> 8; no tf_dev_* command, no self-test output, no Host_Error
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=full
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFLOADOUT equip player=1 why=round round=1 stripped=5 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=ful
+P15AY1_REAL_BEGIN 
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=client t=10.172
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=server p=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=13.158
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=13.658
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=14.159
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFRELOADQ queued w=deagle left=0.566 t=14.659 side=client
+TFRELOADQ queued w=deagle left=0.567 t=14.676 side=server p=1
+TFWANIM reload w=deagle role=reload seq=7 len=1.9286 src=model side=client t=15.226
+TFRELOADQ start w=deagle late=0.001 clip=4 reserve=35 t=15.226 side=client
+TFRELOAD start clip=4 reserve=35 target=8 load=4
+TFWANIM reload w=deagle role=reload seq=7 len=1.9286 src=model side=server p=1
+TFRELOADQ start w=deagle late=0.001 clip=4 reserve=35 t=15.243 side=server p=1
+TFRELOAD done clip=8 reserve=31
+P15AY1_REAL_DEV_ABSENT 
+P15AY1_REAL_END 
+Host_Error / Sys_Error lines: 0
+selftest result lines: 0

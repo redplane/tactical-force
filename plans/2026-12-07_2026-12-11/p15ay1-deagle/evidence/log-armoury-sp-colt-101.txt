@@ -1,0 +1,31 @@
+# SP de_dust2_cz, test build: armoury items 101 and 29 (item 101 refused with the Desert Eagle held, gives the Colt Python with the secondary slot free; item 29 refused with the Colt Python held)
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+P15AY1_ARM_BEGIN 
+P15AY1_ARM_101_WITH_DEAGLE_HELD 
+TFARMOURY kept item=101 (Colt Python) count=1 (ignored, quantity 1) at (-832 -800 128.031)
+TFARMOURY refused item=101 weapon=weapon_coltpython player=Player reason=refuse-slot-full count=1
+P15AY1_ARM_DROP_DEAGLE 
+TFDROP weapon_deagle dropped, now holding weapon_tmp
+TFDROP weapon_deagle clip=7 reserve-packed=0 reserve-left=35 (single-player: stays)
+P15AY1_ARM_101_FREE_SLOT 
+TFARMOURY kept item=101 (Colt Python) count=1 (ignored, quantity 1) at (-632 -800 128.031)
+TFCARRY new weapon_coltpython clip=6 reserve=0->30 carry=30 cap=60
+TFPICKUP weapon_coltpython added, still holding weapon_tmp (no auto-switch)
+TFARMOURY take item=101 weapon=weapon_coltpython player=Player result=take-weapon left=0
+P15AY1_ARM_29_WITH_COLT_HELD 
+TFARMOURY kept item=29 (Desert Eagle) count=1 (ignored, quantity 1) at (-432 -800 108.032)
+TFARMOURY refused item=29 weapon=weapon_deagle player=Player reason=refuse-slot-full count=1
+P15AY1_ARM_DROP_COLT 
+TFDROP weapon_coltpython dropped, now holding weapon_tmp
+TFDROP weapon_coltpython clip=6 reserve-packed=0 reserve-left=30 (single-player: stays)
+TFDROP box refused: the dropper Player cannot take it back for 0.53 s more
+TFPICKUP weapon_coltpython added, still holding weapon_tmp (no auto-switch)
+TFDROP box taken: weapon_coltpython by Player
+P15AY1_ARM_29_FREE_SLOT 
+TFARMOURY kept item=29 (Desert Eagle) count=1 (ignored, quantity 1) at (-232 -800 58.0322)
+P15AY1_ARM_END 

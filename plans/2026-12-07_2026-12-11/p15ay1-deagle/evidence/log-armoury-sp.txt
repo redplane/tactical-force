@@ -1,0 +1,19 @@
+# SP de_dust2_cz, test build: item 29 with the secondary slot free (the Desert Eagle dropped first) gives the Desert Eagle (take-weapon); item 29 again with it held is refused-at-cap (the same weapon: ammo only, the carry is full)
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+P15AY1_ARM2_BEGIN 
+TFDROP weapon_deagle dropped, now holding weapon_tmp
+TFDROP weapon_deagle clip=7 reserve-packed=0 reserve-left=35 (single-player: stays)
+P15AY1_ARM2_29_FREE_SLOT 
+TFARMOURY kept item=29 (Desert Eagle) count=1 (ignored, quantity 1) at (-632 -800 128.031)
+TFCARRY new weapon_deagle clip=7 reserve=35->35 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFARMOURY take item=29 weapon=weapon_deagle player=Player result=take-weapon left=0
+P15AY1_ARM2_29_AGAIN_HELD 
+TFARMOURY kept item=29 (Desert Eagle) count=1 (ignored, quantity 1) at (-632 -800 128.031)
+TFARMOURY refused item=29 weapon=weapon_deagle player=Player reason=refuse-at-cap count=1
+P15AY1_ARM2_END 

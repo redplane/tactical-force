@@ -1,0 +1,499 @@
+# MP listen server (+maxplayers 4) de_dust2_cz, test build, a second client (player 2) joined, scratch TF_LOADOUT_DIR: the host selects the Desert Eagle, held pull, pulls, T refused, reload with rounds left, empty reload, the second client fires (third person screenshots), ammo_50ae +7 up to 35 (TF ammo pickup), armoury items 29 and 101
+TFTEAM join player=1 team=rebel reason=auto
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=full
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+TFLOADOUT equip player=1 why=round round=1 stripped=5 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=ful
+TFPICKUP weapon_c4 added, still holding weapon_tmp (no auto-switch)
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFMODELSOUND weapons/tmp_slideback.wav
+P15AY1_MP_WAIT 
+TFTEAM join player=2 team=sf reason=auto
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=2
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+TFLOADOUT equip player=2 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=full
+TFTRIGGER drop w=tmp mode=full-auto player=2
+TFDROP weapon_tmp clip=30 reserve-packed=120 reserve-left=0 staytime=300 (0 = never)
+TFTRIGGER drop w=deagle mode=semi player=2
+TFDROP weapon_deagle clip=7 reserve-packed=35 reserve-left=0 staytime=300 (0 = never)
+TFDROP death: 2 weapon(s) dropped
+P15AY1_MP_STATUS 
+TFROUND end winner=draw why=dev round=1 score=0-0 t=77.2
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+TFLOADOUT equip player=1 why=round round=2 stripped=5 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=ful
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=2
+TFCARRY new weapon_deagle clip=7 reserve=0->21 carry=21 cap=35
+TFPICKUP weapon_deagle added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_tmp (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_tmp (no auto-switch)
+TFLOADOUT equip player=2 why=round round=2 stripped=0 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=bomb-defuse sp=0 map-rule=ful
+TFPICKUP weapon_c4 added, still holding weapon_tmp (no auto-switch)
+TFROUND start round=2 players=2 rebels=1 t=83.2
+TFMODELSOUND weapons/tmp_slideback.wav
+TFSHOT fire clip=29 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=472 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=28 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=467 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=27 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=478 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=26 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=465 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=25 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=474 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=24 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=481 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=23 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=475 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=22 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=466 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=21 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=476 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=20 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=455 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=19 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=480 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFSHOT fire clip=18 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=465 damage=17
+TFSOUND weapons/tmp/tmp.wav ent=2
+TFRELOADQ queued w=tmp left=0.274 t=87.934 side=server p=2
+TFRELOAD start clip=18 reserve=120 target=31 load=13
+TFWANIM reload w=tmp role=reload seq=7 len=2.0571 src=model side=server p=2
+TFPANIM reload start seq=21 seconds=2.000 rate=0.9722 duration=2.057 weapon=40 p=2
+TFRELOADQ start w=tmp late=0.000 clip=18 reserve=120 t=88.217 side=server p=2
+TFRELOAD done clip=31 reserve=107
+TFPANIM reload end why=done t=2.065 weapon=40 p=2
+TFWANIM holster w=tmp role=holster seq=9 len=0.4667 src=model side=server p=2
+TFSWITCH holster-start from=tmp to=deagle len=0.4667 side=server p=2
+TFSWITCH complete from=tmp to=deagle side=server p=2
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=server p=2
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFRELOADQ queued w=deagle left=0.567 t=97.238 side=server p=2
+P15AY1_MP_SELECT 
+TFWANIM holster w=tmp role=holster seq=9 len=0.4667 src=model side=server p=1
+TFSWITCH holster-start from=tmp to=deagle len=0.4667 side=server p=1
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=client t=97.738
+TFSWITCH complete from=tmp to=deagle side=server p=1
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=server p=1
+TFMODELSOUND weapons/deagle_draw.wav
+TFRELOAD start clip=0 reserve=35 target=7 load=7
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=server p=2
+TFPANIM reload start seq=21 seconds=2.000 rate=0.8936 duration=2.238 weapon=41 p=2
+TFRELOADQ start w=deagle late=0.000 clip=0 reserve=35 t=97.804 side=server p=2
+TFMODELSOUND weapons/deagle_slideforward.wav
+TFRELOAD done clip=7 reserve=28
+TFPANIM reload end why=done t=2.253 weapon=41 p=2
+P15AY1_MP_HELD 
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=100.640
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1215 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1215 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+P15AY1_MP_PULLS 
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=103.975
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=104.476
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFSOUND weapons/deagle/deagle.wav ent=2
+P15AY1_MP_MODEKEY 
+TFTRIGGER switch-refused w=deagle reason=animation side=client
+TFTRIGGER switch-refused w=deagle reason=animation side=server
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+P15AY1_MP_RELOAD_LEFT 
+TFRELOADQ queued w=deagle left=0.232 t=105.310 side=client
+TFRELOADQ queued w=deagle left=0.233 t=105.326 side=server p=1
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFWANIM reload w=deagle role=reload seq=7 len=1.9286 src=model side=client t=105.544
+TFRELOADQ start w=deagle late=0.001 clip=4 reserve=35 t=105.544 side=client
+TFRELOAD start clip=4 reserve=35 target=8 load=4
+TFWANIM reload w=deagle role=reload seq=7 len=1.9286 src=model side=server p=1
+TFPANIM reload start seq=21 seconds=2.000 rate=1.0370 duration=1.929 weapon=41 p=1
+TFRELOADQ start w=deagle late=0.001 clip=4 reserve=35 t=105.560 side=server p=1
+TFMODELSOUND weapons/deagle_clipout.wav
+TFRELOADQ queued w=deagle left=0.567 t=105.978 side=server p=2
+TFMODELSOUND weapons/deagle_clipthrow.wav
+TFRELOAD start clip=0 reserve=28 target=7 load=7
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=server p=2
+TFPANIM reload start seq=21 seconds=2.000 rate=0.8936 duration=2.238 weapon=41 p=2
+TFRELOADQ start w=deagle late=0.001 clip=0 reserve=28 t=106.545 side=server p=2
+TFMODELSOUND weapons/deagle_clipin.wav
+TFRELOAD done clip=8 reserve=31
+TFPANIM reload end why=done t=1.935 weapon=41 p=1
+P15AY1_MP_EMPTY 
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=108.695
+TFSHOT fire clip=7
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFRELOAD done clip=7 reserve=21
+TFPANIM reload end why=done t=2.249 weapon=41 p=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=109.195
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=109.696
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1212 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=110.196
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1213 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=110.696
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=111.197
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1213 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=111.697
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=client t=112.198
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=1
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT dry click (clip 0) latch=1
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1212 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFEMPTY hold w=deagle clip=0 reserve=31 owner=player reason=no-auto-reload
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=client t=113.532
+TFRELOAD start clip=0 reserve=31 target=7 load=7
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=server p=1
+TFPANIM reload start seq=21 seconds=2.000 rate=0.8936 duration=2.238 weapon=41 p=1
+TFMODELSOUND weapons/deagle_clipout.wav
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFMODELSOUND weapons/deagle_clipthrow.wav
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFRELOADQ queued w=deagle left=0.566 t=114.700 side=server p=2
+TFMODELSOUND weapons/deagle_clipin.wav
+TFMODELSOUND weapons/deagle_slideforward.wav
+TFRELOAD start clip=0 reserve=21 target=7 load=7
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=server p=2
+TFPANIM reload start seq=21 seconds=2.000 rate=0.8936 duration=2.238 weapon=41 p=2
+TFRELOADQ start w=deagle late=0.001 clip=0 reserve=21 t=115.266 side=server p=2
+TFRELOAD done clip=7 reserve=24
+TFPANIM reload end why=done t=2.252 weapon=41 p=1
+TFRELOAD done clip=7 reserve=14
+TFPANIM reload end why=done t=2.252 weapon=41 p=2
+P15AY1_MP_WATCH_CLIENT 
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFRELOADQ queued w=deagle left=0.566 t=122.242 side=server p=2
+TFRELOAD start clip=0 reserve=14 target=7 load=7
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=server p=2
+TFPANIM reload start seq=21 seconds=2.000 rate=0.8936 duration=2.238 weapon=41 p=2
+TFRELOADQ start w=deagle late=0.000 clip=0 reserve=14 t=122.743 side=server p=2
+TFRELOAD done clip=7 reserve=7
+TFPANIM reload end why=done t=2.252 weapon=41 p=2
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1215 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1211 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1209 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFRELOADQ queued w=deagle left=0.568 t=128.181 side=server p=2
+TFRELOAD start clip=0 reserve=7 target=7 load=7
+TFWANIM reload w=deagle role=reload_empty seq=8 len=2.2381 src=model side=server p=2
+TFPANIM reload start seq=21 seconds=2.000 rate=0.8936 duration=2.238 weapon=41 p=2
+TFRELOADQ start w=deagle late=0.000 clip=0 reserve=7 t=128.181 side=server p=2
+TFRELOAD done clip=7 reserve=0
+TFPANIM reload end why=done t=2.250 weapon=41 p=2
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1216 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=3
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1212 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=2
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFSHOT fire clip=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+P15AY1_MP_DROP 
+TFSHOT fire clip=0
+TFWANIM shoot w=deagle role=shoot_empty seq=6 len=1.0667 src=model side=server p=2
+TFSHOT hit worldspawn hitgroup=0 distance=1210 damage=32
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/deagle/deagle.wav ent=2
+TFEMPTY hold w=deagle clip=0 reserve=0 owner=player reason=no-auto-switch
+TFRELOADQ queued w=deagle left=0.566 t=135.451 side=server p=2
+TFRELOADQ nothing w=deagle late=0.001 clip=0 reserve=0 t=136.021 side=server p=2
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+P15AY1_MP_AMMO 
+TFSHOT dry click (clip 0) latch=1
+TF ammo pickup: .50 AE 24 -> 31
+TF ammo pickup: .50 AE 31 -> 35
+TFWANIM draw w=tmp role=draw seq=2 len=1.0000 src=model side=server p=2
+TFDROP weapon_deagle dropped, now holding weapon_tmp
+TFTRIGGER drop w=deagle mode=semi player=2
+TFDROP weapon_deagle clip=0 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+P15AY1_MP_ARMOURY 
+TFARMOURY kept item=29 (Desert Eagle) count=0 (ignored, quantity 1) at (-768 -800 128.031)
+TFARMOURY kept item=101 (Colt Python) count=0 (ignored, quantity 1) at (-768 -800 128.031)
+P15AY1_MP_END 
