@@ -1,0 +1,72 @@
+G1-selftests 
+tf_locked_rules_selftest: 37 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_version_selftest: 33 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+tf_bot_selftest: 409 passed, 0 failed
+tf_weapons_selftest: 1041 passed, 0 failed
+Spawn Server: fy_dust_c11
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=fy_dust_c11 setting="ffa"
+TFFFA start match=1 players=1 timelimit=10 fraglimit=30 t=1.0
+TFBOT add slot=2 name=Echo team=none difficulty=normal personality=normal why=command
+TFBOT add slot=3 name=Bravo team=none difficulty=normal personality=normal why=command
+G1-ffa 
+TFFFA end match=1 winner=1 why=frag-limit top=30 t=5.5
+TFFFA match handover t=6.5
+TFMATCH handover mode=free-for-all captured=1
+TFFFA start match=2 players=3 timelimit=10 fraglimit=30 t=6.5
+TFFFA end match=2 winner=2 why=time-first-reach top=5 t=0.0
+TFFFA match handover t=6.5
+TFMATCH handover mode=free-for-all captured=1
+TFFFA start match=3 players=3 timelimit=10 fraglimit=30 t=6.5
+TFFFA end match=3 winner=draw why=time-draw top=0 t=0.0
+TFFFA match handover t=6.5
+TFMATCH handover mode=free-for-all captured=1
+TFFFA start match=4 players=3 timelimit=10 fraglimit=30 t=6.5
+tf_test_ffa: 39 passed, 0 failed
+TFLOCKEDTEST multiplayer ok the table has 8 rows
+TFLOCKED cvar=mp_falldamage tried="1" kept=0 when=test
+TFLOCKED cvar=mp_weaponstay tried="1" kept=0 when=test
+TFLOCKED cvar=mp_forcerespawn tried="0" kept=1 when=test
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=test
+TFLOCKED cvar=mp_autocrosshair tried="1" kept=0 when=test
+TFLOCKED cvar=mp_fraglimit tried="1" kept=0 when=test
+TFLOCKED cvar=mp_timelimit tried="5" kept=0 when=test
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=test
+TFLOCKEDTEST multiplayer ok Enforce puts every wrong value back (one TFLOCKED line per cvar)
+TFLOCKEDTEST multiplayer ok every locked cvar reads its locked value afterwards (mp_footsteps 1, sv_aim 0, mp_falldamage 0, mp_forcerespawn 1, ...)
+TFLOCKEDTEST multiplayer ok a second call logs and changes nothing
+TFLOCKEDTEST multiplayer ok mp_footsteps 1.000000 is the locked value (no log line)
+TFLOCKEDTEST multiplayer ok fall damage is the flat 10, whatever the fall speed
+TFLOCKEDTEST multiplayer ok auto crosshair is off
+TFLOCKEDTEST multiplayer ok the rule constants are the locked values
+tf_test_locked: 8 passed, 0 failed
+G1-sp 
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3
+Spawn Server: fy_dust_c11
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=setting map=fy_dust_c11 setting="ffa"
+TFLOCKEDTEST single-player ok the table has 8 rows
+TFLOCKED cvar=mp_falldamage tried="1" kept=0 when=test
+TFLOCKED cvar=mp_weaponstay tried="1" kept=0 when=test
+TFLOCKED cvar=mp_forcerespawn tried="0" kept=1 when=test
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=test
+TFLOCKED cvar=mp_autocrosshair tried="1" kept=0 when=test
+TFLOCKED cvar=mp_fraglimit tried="1" kept=0 when=test
+TFLOCKED cvar=mp_timelimit tried="5" kept=0 when=test
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=test
+TFLOCKEDTEST single-player ok Enforce puts every wrong value back (one TFLOCKED line per cvar)
+TFLOCKEDTEST single-player ok every locked cvar reads its locked value afterwards (mp_footsteps 1, sv_aim 0, mp_falldamage 0, mp_forcerespawn 1, ...)
+TFLOCKEDTEST single-player ok a second call logs and changes nothing
+TFLOCKEDTEST single-player ok mp_footsteps 1.000000 is the locked value (no log line)
+TFLOCKEDTEST single-player ok fall damage is the flat 10, whatever the fall speed
+TFLOCKEDTEST single-player ok auto crosshair is off
+TFLOCKEDTEST single-player ok the rule constants are the locked values
+tf_test_locked: 8 passed, 0 failed
+TFLOCKED cvar=mp_falldamage tried="1" kept=0 when=frame
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=frame
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=frame
+tf_test_tp: client 1 moved to client 1
+TFFALL speed=685 damage=10 rules=singleplay
+G1-sp-done 

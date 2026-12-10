@@ -1,0 +1,58 @@
+Spawn Server: de_dust2_cz
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFTEAM join player=1 team=rebel reason=auto
+TFROUND target=5
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFTEAM join player=2 team=sf reason=bot
+TFBOT add slot=2 name=Hotel team=Special Force difficulty=normal personality=rusher why=command
+TFTEAM join player=3 team=rebel reason=bot
+TFBOT add slot=3 name=Xray team=Rebel difficulty=normal personality=careful why=command
+E-locked-mp 
+TFLOCKEDTEST multiplayer ok the table has 8 rows
+TFLOCKED cvar=mp_falldamage tried="1" kept=0 when=test
+TFLOCKED cvar=mp_weaponstay tried="1" kept=0 when=test
+TFLOCKED cvar=mp_forcerespawn tried="0" kept=1 when=test
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=test
+TFLOCKED cvar=mp_autocrosshair tried="1" kept=0 when=test
+TFLOCKED cvar=mp_fraglimit tried="1" kept=0 when=test
+TFLOCKED cvar=mp_timelimit tried="5" kept=0 when=test
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=test
+TFLOCKEDTEST multiplayer ok Enforce puts every wrong value back (one TFLOCKED line per cvar)
+TFLOCKEDTEST multiplayer ok every locked cvar reads its locked value afterwards (mp_footsteps 1, sv_aim 0, mp_falldamage 0, mp_forcerespawn 1, ...)
+TFLOCKEDTEST multiplayer ok a second call logs and changes nothing
+TFLOCKEDTEST multiplayer ok mp_footsteps 1.000000 is the locked value (no log line)
+TFLOCKEDTEST multiplayer ok fall damage is the flat 10, whatever the fall speed
+TFLOCKEDTEST multiplayer ok auto crosshair is off
+TFLOCKEDTEST multiplayer ok the rule constants are the locked values
+tf_test_locked: 8 passed, 0 failed
+E-typed-attempts 
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=frame
+TFLOCKED cvar=mp_timelimit tried="5" kept=0 when=frame
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=frame
+TFLOCKED cvar=mp_falldamage tried="1" kept=0 when=frame
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=frame
+TFLOCKED cvar=mp_autocrosshair tried="1" kept=0 when=frame
+TFLOCKED cvar=mp_timelimit tried="7" kept=0 when=frame
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=frame
+"mp_footsteps" is "1" ( "1" )
+"sv_aim" is "0" ( "1" )
+E-r1-rebel 
+TFROUND end winner=rebel why=dev round=1 score=1-0 t=10.8
+TFROUND start round=2 players=3 rebels=2 t=12.8
+E-r2-sf 
+TFROUND end winner=sf why=dev round=2 score=1-1 t=1.2
+TFROUND start round=3 players=3 rebels=2 t=15.1
+E-r3-draw 
+TFROUND end winner=draw why=dev round=3 score=1-1 t=1.7
+TFROUND start round=4 players=3 rebels=2 t=18.0
+E-r4-rebel 
+TFROUND end winner=rebel why=dev round=4 score=2-1 t=1.3
+TFROUND start round=5 players=3 rebels=2 t=20.3
+E-r5-sf 
+TFROUND end winner=sf why=dev round=5 score=2-2 t=2.0
+TFROUND match end rounds=5 score=2-2 target=5 winner=draw why=rounds
+TFMATCH handover mode=bomb-defuse
+E-after-5 
+E-end 
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3

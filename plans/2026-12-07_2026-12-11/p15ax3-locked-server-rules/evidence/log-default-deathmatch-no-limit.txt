@@ -1,0 +1,12 @@
+Spawn Server: fy_dust_c11
+TFLOCKED cvar=mp_fraglimit tried="1" kept=0 when=map-start
+TFLOCKED cvar=mp_timelimit tried="1" kept=0 when=map-start
+TFGAMERULES rules=multiplay deathmatch=1 mode=classic source=setting map=fy_dust_c11 setting="classic"
+TFBOT add slot=2 name=Echo team=none difficulty=normal personality=normal why=command
+TFBOT add slot=3 name=Alpha team=none difficulty=normal personality=normal why=command
+G3-classic-start 
+G3-classic-after-long-run 
+"mp_timelimit" is "0"
+"mp_fraglimit" is "0"
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3

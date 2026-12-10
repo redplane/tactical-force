@@ -1,0 +1,72 @@
+P15ax.3: locked server rules (the removed Adv. Options values) and bomb-defuse matches as best of N rounds
+
+Feature: F15ax.3 (features.md, P15ax). Goal: goal.md in this sprint's root, approved by the human 2026-12-10 (point 7, OQ4, OQ5,
+OQ16, D3).
+Depends on: none.
+
+USER STORY
+As a player, I want every Tactical Force server to play with the same fixed rules (footsteps always on, no aim assist, no
+fall-damage or weapon-stay variants), and a bomb-defuse match to be a best of N rounds, so that every match plays the same
+whoever hosts it.
+
+ACCEPTANCE CRITERIA
+Locked values
+- Given any server, however it was started (the menu, a console command, a config file such as server.cfg / game.cfg, the
+  command line), when a match runs, then it plays with:
+  - realistic fall damage OFF (the stock flat fall damage);
+  - weapons stay after pick-up OFF (a picked-up weapon is gone from its spot until it respawns);
+  - force respawn ON (a dead player respawns by himself);
+  - footstep sounds ON (every player's footsteps are heard, per today's walk / run rule);
+  - auto crosshair (Half-Life's aim assist) OFF;
+  - no frag limit;
+  - no time limit in Default (a Default deathmatch never ends by frags or time; bomb defuse ends by its rounds, below).
+- Given a player or operator tries to change any of these values (console command, config file, command line, rcon), when the
+  match runs, then the locked value still applies; a log line names the attempt and the value kept.
+- Team Deathmatch and Free for all keep their own built-in end conditions (time limit and kill / frag limit, today's ranges).
+- Single-player (started from the console) and multiplayer behave the same for every rule that exists in both (fall damage,
+  footsteps, aim assist); self-tests and evidence cover both.
+
+Bomb defuse: best of N rounds
+- Given a bomb-defuse match (Default on a `de_` map), the server has a round target N, one of 5, 7, 9, 11, 13; default 9.
+- When one team has won the majority of N (N / 2 + 1, rounded down: 3 of 5, 4 of 7, 5 of 9, 6 of 11, 7 of 13), then the match
+  ends at once and that team wins; no further round is played.
+- When N rounds have been played (a drawn round, with no winner, counts as played) and no team has the majority, then the match
+  ends: the team with more round wins wins; at equal wins the match is a draw.
+- Given a value outside the list is set, the server uses the default 9 and logs it.
+- The round target is what P15ax.4's Target row sets; until then it is set by a server setting.
+
+Map change when a match ends (human 2026-12-10)
+- Given a match ends (bomb defuse by the rules above; Team Deathmatch or Free for all by their built-in limit), then after the
+  end-of-match pause the server changes to a random installed map of the same kind as the current map, and the mode (Default,
+  Team Deathmatch, Free for all) stays the same:
+  - the kind is the map's name prefix (letter case ignored): Default on a `de_` map -> a random `de_` map; on a `cs_` map -> a
+    random `cs_` map; `fy_` -> a random `fy_` map; `aim_` -> a random `aim_` map; any other prefix -> a map of the same prefix;
+  - Team Deathmatch and Free for all use the same rule on the current map's prefix.
+- The next map is never the current map when another map of that kind is installed.
+- When no other map of that kind is installed, the server restarts the same map (same mode, same round target), with scores reset.
+- The players stay connected through the change; the server keeps its name, password, player count and round target.
+- A Default deathmatch (no limit) never ends by itself, so it never changes map by itself.
+
+EDGE CASES
+- A server started before a value was locked (old config file) still plays with the locked values from the first round.
+- A tied score cannot end a best-of-N match early; a drawn round never counts as a win but counts as played, so a match never
+  lasts more than N rounds.
+- A map with no prefix: its "kind" is the maps with no prefix; the architect states what counts as a prefix (the text up to and
+  including the first underscore) and the design self-test pins it.
+- The random choice is fair among the candidates; a map that fails to load is skipped (the server tries another candidate, then
+  restarts the current map).
+- A player joining mid-match sees the current round score and the target N on the HUD as today (no new HUD in this task unless
+  today's HUD cannot show N).
+- Bots play under the same locked values.
+
+OUT OF SCOPE
+- The Create server form (P15ax.4) and the handshake (P15ax.5).
+- Hostage rescue (future): a `cs_` map under Default plays deathmatch as today.
+- Any change to the walk / run footstep rule itself, or to fall damage amounts.
+- A map cycle file or a host-chosen rotation (the random same-kind map is the only rule for now).
+
+CHANGE HISTORY
+- 2026-12-10 (product-owner, before any development started): the human answered the architect's drawn-round question: a
+  best-of-N match ends after N rounds played (draws count as played) or earlier at the majority, a tie after N is a draw; when
+  any match ends the server changes to a random installed map of the same prefix (never the same map twice in a row if another
+  exists; the same map is restarted if none), the mode unchanged. Added the "Map change when a match ends" criteria and edge cases.
