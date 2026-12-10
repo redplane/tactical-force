@@ -1,0 +1,65 @@
+P15ax.4: the Create server form, and Loadouts moved into it
+
+Feature: F15ax.4 (features.md, P15ax). Goal: goal.md in this sprint's root, approved by the human 2026-12-10 (point 7, D1-D4, OQ9,
+OQ12, OQ15-OQ22, OQ33, OQ34, OQ36).
+Depends on: P15ax.2 (main menu and Multiplayer screen), P15ax.3 (locked server rules and best of N rounds).
+
+USER STORY
+As a host, I want one form with my room name, the mode, the map, the rounds, the player count and a password, and my loadouts at
+hand, so that I can start a Tactical Force server that players on my LAN and on the Internet can find.
+
+ACCEPTANCE CRITERIA
+Form layout (the human's reference: labelled rows, labels on the left, controls on the right; exact look from the UI design)
+- Given Multiplayer > Create server, the screen shows these rows, top to bottom:
+  1. Room name: text, default "Tactical Force".
+  2. Mode: a drop-down list with exactly Default, Team Deathmatch, Free for all; default Default.
+  3. Map: every installed map; each entry shows what Default plays on it, for example "de_dust2: bomb defuse"
+     (a `de_` map: bomb defuse; every other map, `cs_` and no prefix included: deathmatch; `fy_` / `aim_`: deathmatch with the
+     melee-only spawn; exact labels from the UI design).
+  4. Type: a checkbox "Rounds".
+  5. Target: one choice of 5 / 7 / 9 / 11 / 13 rounds (best of N), default 9.
+  6. Players: one choice of 2 / 4 / 6 / 8 / 10 / 12 / 14 / 16, default 8.
+  7. Password: text, empty by default.
+  and the buttons Loadouts, OK, Cancel.
+- Type and Target are active only when Mode is Default and the chosen map is a `de_` map; for every other choice they are
+  greyed out (or hidden, per the UI design) and have no effect.
+- There is no Adv. Options button or page, no Frag limit, Time limit, Realistic fall damage, Weapons stay, Force respawn, Footstep
+  sounds or Auto crosshair control, no NAT bypass, no Spectator mode and no View all row.
+
+Starting the server
+- When the host presses OK, then a server starts with: Room name as the server name (the name shown in Join server), the chosen
+  mode and map, the round target (bomb defuse only), the player count, the password, and the locked rules of P15ax.3.
+- The server is listed both for players on the same LAN and on the Internet server list; there is no option to make it private;
+  NAT bypass is always off (a host behind a router forwards the port himself).
+- Mode Default plays by the map prefix: `de_` bomb defuse (best of the Target rounds); `fy_` / `aim_` deathmatch with the
+  melee-only spawn; every other map deathmatch (a `cs_` map plays deathmatch until hostage rescue exists).
+- Mode Team Deathmatch or Free for all plays that mode on any map, `de_`, `cs_`, `fy_` and `aim_` included; on a `fy_` / `aim_`
+  map the melee-only spawn still applies.
+- Cancel (or Escape) returns to the Multiplayer screen without starting anything.
+- Given a game is already running, when the host presses OK, then he is asked to confirm leaving the current game (as today).
+
+Loadouts
+- The Loadouts button opens today's loadout screen, unchanged in content and behaviour; closing it returns to the Create server
+  form with the host's entries kept.
+- Loadouts is no longer on the main menu (P15ax.2 left it there until this task).
+- The loadout screen's in-game read-only texts that named the main menu now name the new path, for example
+  "Edit weapons and profiles in Multiplayer > Create server > Loadouts." and "Read-only in a game: change your weapons in
+  Multiplayer > Create server > Loadouts"; no other text or behaviour of the loadout screen changes.
+
+EDGE CASES
+- Room name empty or only spaces: OK uses "Tactical Force" (or refuses with a message, per the UI design); a very long name is cut to
+  the longest name the server list can carry, without breaking the form.
+- Password with spaces or non-ASCII characters: either accepted and required as typed, or refused with a message; never silently
+  changed.
+- No map installed: OK is refused with a message; the form does not crash.
+- The last choices (mode, map, target, players, room name) are remembered for the next visit, the password is not (or per the UI
+  design; say which in the design).
+- A map name with no prefix, upper-case prefix (`DE_`, `FY_`) or an unusual one (`as_`, `es_`, `awp_`) gets its label by the same
+  rule as the server (letter case ignored, as P15as.5).
+- The same form and result in the test build and the real build.
+
+OUT OF SCOPE
+- Bots on the form (bots stay as today).
+- A private or LAN-only option; spectator and view-all options (future).
+- Hostage rescue (future); loadouts for Join server (future).
+- Any other change to the loadout screen.

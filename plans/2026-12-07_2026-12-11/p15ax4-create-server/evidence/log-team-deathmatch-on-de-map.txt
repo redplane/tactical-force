@@ -1,0 +1,18 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFCREATE open ok
+TFCREATE room ok
+TFCREATE mode ok
+TFCREATE map ok
+TFCREATE players ok
+TFCREATE state ok TFCREATESTATE room="TDM room" mode=tdm map=de_dust2_cz label="de_dust2_cz: bomb defuse" type=grey target=grey players=6 password=empty
+J2-ok 
+TFCREATE start map=de_dust2_cz mode=tdm target=9 players=6 room="TDM room" password=empty
+TFCREATE 3.5 ok started
+TFSERVER hostname="TDM room" password=empty maxplayers=6 public=1 mode=tdm target=9
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=de_dust2_cz setting="tdm"
+TFLOADOUT map-rule map=de_dust2_cz rule=full source=name
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=team-deathmatch sp=0 map-rule=full
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=team-deathmatch sp=0 map-rule=full
+TFTDM start match=1 players=1 rebels=1 sf=0 timelimit=10 killlimit=100 t=1.0
+J2-after-start 

@@ -1,0 +1,18 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFCREATE open ok
+TFCREATE room ok
+TFCREATE mode ok
+TFCREATE map ok
+TFCREATE players ok
+TFCREATE state ok TFCREATESTATE room="FFA room" mode=ffa map=fy_dust_c11 label="fy_dust_c11: deathmatch, melee only" type=grey target=grey players=10 password=empty
+J3-ok 
+TFCREATE start map=fy_dust_c11 mode=ffa target=9 players=10 room="FFA room" password=empty
+TFCREATE FFA room ok started
+TFSERVER hostname="FFA room" password=empty maxplayers=10 public=1 mode=ffa target=9
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=fy_dust_c11 setting="ffa"
+TFLOADOUT map-rule map=fy_dust_c11 rule=melee-only source=name
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=free-for-all sp=0 map-rule=melee-only
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=free-for-all sp=0 map-rule=melee-only
+TFFFA start match=1 players=1 timelimit=10 fraglimit=30 t=1.0
+J3-after-start 

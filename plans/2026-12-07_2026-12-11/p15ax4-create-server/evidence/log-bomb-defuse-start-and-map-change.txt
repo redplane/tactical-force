@@ -1,0 +1,33 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFCREATE open ok
+TFCREATE room ok
+TFCREATE mode ok
+TFCREATE map ok
+TFCREATE target ok
+TFCREATE players ok
+TFCREATE password ok
+TFCREATE state ok TFCREATESTATE room="P15ax evidence" mode=default map=de_dust2_cz label="de_dust2_cz: bomb defuse" type=on target=5 players=4 password=set
+J1-ok 
+TFCREATE start map=de_dust2_cz mode=default target=5 players=4 room="P15ax evidence" password=set
+TFCREATE exec ok started
+TFSERVER hostname="P15ax evidence" password=set maxplayers=4 public=1 mode=default target=5
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFLOADOUT map-rule map=de_dust2_cz rule=full source=name
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=bomb-defuse sp=0 map-rule=full
+TFROUND target=5
+TFLOADOUT equip player=1 why=round round=1 stripped=1 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=bomb-defuse sp=0 map-rule=full
+J1-after-start 
+J1-r1 
+TFLOADOUT equip player=1 why=round round=2 stripped=1 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=bomb-defuse sp=0 map-rule=full
+TFLOADOUT equip player=1 why=round round=3 stripped=1 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=bomb-defuse sp=0 map-rule=full
+TFROUND match end rounds=3 score=3-0 target=5 winner=rebel why=majority
+TFNEXTMAP current=de_dust2_cz kind=de_ candidates=2 skipped=0 next=de_scratch2 why=random
+TFSERVER hostname="P15ax evidence" password=set maxplayers=4 public=1 mode=default target=5
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_scratch2 setting=""
+TFLOADOUT map-rule map=de_scratch2 rule=full source=name
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=bomb-defuse sp=0 map-rule=full
+TFROUND target=5
+TFLOADOUT equip player=1 why=round round=1 stripped=1 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=bomb-defuse sp=0 map-rule=full
+J1-after-map-change 
+TFCREATE state ok TFCREATESTATE room="P15ax evidence" mode=default map=de_dust2_cz label="de_dust2_cz: bomb defuse" type=on target=5 players=4 password=set

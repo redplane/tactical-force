@@ -1,0 +1,19 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+K-selftests 
+tf_create_server_selftest: 34 passed, 0 failed
+tf_locked_rules_selftest: 37 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_version_selftest: 33 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+K-main 
+TFMENUITEMS menu=CMenuMain focus= items=Options|Multiplayer|Quit
+TFMENUITEMS menu=CMenuMultiplayer focus= items=Create server|Join server|Customize|Controls|Done
+TFCREATE open ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" mode=default map=de_dust2_cz label="de_dust2_cz: bomb defuse" type=on target=9 players=8 password=empty
+TFCREATE opendrop ok
+TFCREATE mode ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" mode=tdm map=de_dust2_cz label="de_dust2_cz: bomb defuse" type=grey target=grey players=8 password=empty
+TFCREATE cancel ok
+TFMENUITEMS menu=CMenuMultiplayer focus= items=Create server|Join server|Customize|Controls|Done
