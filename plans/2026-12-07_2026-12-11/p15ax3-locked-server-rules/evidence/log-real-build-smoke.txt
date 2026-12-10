@@ -1,0 +1,18 @@
+Spawn Server: fy_dust_c11
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=default map=fy_dust_c11 setting=""
+R-sp-typed 
+TFLOCKED cvar=mp_falldamage tried="1" kept=0 when=frame
+TFLOCKED cvar=mp_footsteps tried="0" kept=1 when=frame
+TFLOCKED cvar=sv_aim tried="1" kept=0 when=frame
+Spawn Server: de_dust2_cz
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFTEAM join player=1 team=rebel reason=auto
+TFROUND target invalid="8" used=9
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFTEAM join player=2 team=sf reason=bot
+TFBOT add slot=2 name=Golf team=Special Force difficulty=normal personality=normal why=command
+TFTEAM join player=3 team=rebel reason=bot
+TFBOT add slot=3 name=Whiskey team=Rebel difficulty=normal personality=normal why=command
+R-mp-done 
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3

@@ -1,0 +1,30 @@
+Spawn Server: de_dust2_cz
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFTEAM join player=1 team=rebel reason=auto
+TFROUND target=5
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFTEAM join player=2 team=sf reason=bot
+TFBOT add slot=2 name=Yankee team=Special Force difficulty=normal personality=rusher why=quota
+TFTEAM join player=3 team=rebel reason=bot
+TFBOT add slot=3 name=Victor team=Rebel difficulty=normal personality=rusher why=quota
+tf_test_tp: client 1 moved to client 1
+TFROUND end winner=rebel why=dev round=1 score=1-0 t=8.9
+TFROUND start round=2 players=3 rebels=2 t=10.9
+TFROUND end winner=rebel why=dev round=2 score=2-0 t=4.0
+TFROUND start round=3 players=3 rebels=2 t=15.9
+TFROUND end winner=rebel why=dev round=3 score=3-0 t=4.0
+TFROUND match end rounds=3 score=3-0 target=5 winner=rebel why=majority
+TFMATCH handover mode=bomb-defuse
+TFNEXTMAP current=de_dust2_cz kind=de_ candidates=2 skipped=0 next=de_scratch2 why=random
+CHANGE LEVEL: de_scratch2
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3
+Spawn Server: de_scratch2 []
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_scratch2 setting=""
+TFTEAM join player=1 team=rebel reason=auto
+TFROUND target=5
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFTEAM join player=2 team=sf reason=bot
+TFBOT add slot=2 name=Tango team=Special Force difficulty=normal personality=normal why=quota
+TFTEAM join player=3 team=rebel reason=bot
+TFBOT add slot=3 name=Kilo team=Rebel difficulty=normal personality=normal why=quota

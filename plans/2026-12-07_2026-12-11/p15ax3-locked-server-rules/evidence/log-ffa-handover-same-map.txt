@@ -1,0 +1,16 @@
+Spawn Server: fy_dust_c11
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=fy_dust_c11 setting="ffa"
+TFFFA start match=1 players=1 timelimit=10 fraglimit=30 t=1.0
+TFBOT add slot=2 name=Falcon team=none difficulty=normal personality=normal why=command
+TFBOT add slot=3 name=Harbor team=none difficulty=normal personality=rusher why=command
+G4-ffa 
+TFFFA end match=1 winner=draw why=dev top=0 t=7.4
+TFFFA match handover t=13.4
+TFMATCH handover mode=free-for-all
+TFNEXTMAP current=fy_dust_c11 kind=fy_ candidates=0 skipped=0 next=fy_dust_c11 why=same-map
+CHANGE LEVEL: fy_dust_c11
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3
+Spawn Server: fy_dust_c11 []
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=fy_dust_c11 setting="ffa"
+G4-after 
