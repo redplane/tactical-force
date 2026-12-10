@@ -1,0 +1,12 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+J-R5-other-game 
+TFJOIN open ok
+TFHANDSHAKE client addr=172.27.32.1:27015 state=no-answer tries=1 ms=419 version=- accepts=-..- gameplay=- verdict=- waiters=1
+TFJOIN state ok
+TFJOINSTATE tab=0 rows=0 shown=0 pending=0 removed=1 note="No Tactical Force servers found"
+J-R5-add 
+TFJOIN add checking 127.0.0.1:27015
+TFJOIN add ok checking
+TFHANDSHAKE client addr=127.0.0.1:27015 state=no-answer tries=1 ms=13 version=- accepts=-..- gameplay=- verdict=- waiters=1
+TFJOIN add refused no-answer

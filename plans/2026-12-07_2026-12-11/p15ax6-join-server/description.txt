@@ -1,0 +1,52 @@
+P15ax.6: Join server, Tactical Force servers only (LAN and Internet list, mode and version columns, Add server / History /
+Favorites through the handshake)
+
+Feature: F15ax.6 (features.md, P15ax). Goal: goal.md in this sprint's root, approved by the human 2026-12-10 (points 5-6, D5-D7,
+OQ7, OQ8, OQ24-OQ27, OQ31, OQ32, OQ35).
+Depends on: P15ax.2 (the Multiplayer screen), P15ax.5 (the handshake).
+
+USER STORY
+As a player, I want a server list that shows only Tactical Force servers, on my LAN and on the Internet, with what each one plays
+and its version, so that I can pick a match I can actually join.
+
+ACCEPTANCE CRITERIA
+The list
+- Given Multiplayer > Join server, the list holds servers found on the LAN and on the Internet server list (how the two are shown,
+  tabs or one list marking LAN servers, per the UI design).
+- Columns: Name, Mode, Map, Version, Players, Ping. Mode shows the full game-play name from the handshake: "Team Deathmatch",
+  "Free for all", "Bomb defuse", or the deathmatch label for Default elsewhere.
+- Every found server is asked for the handshake; while its answer is pending, its row shows "..." in Mode (and Version); a server
+  that gives no answer (2 s, one retry) disappears from the list. A server of another game or mod is never listed.
+- The player can filter the list by mode (All, or one of the values the Mode column can show) and sort it by mode (and by the
+  other columns, as today).
+- A server whose accepted range does not include the player's version is shown greyed out with the reason, for example
+  "Your version 2.0.0 is too new for this server (1.0.0 to 1.x)" or "... too old ..."; Join on it is refused with the same message.
+- Refresh repeats the search and the handshakes.
+
+Joining
+- When the player joins a listed server, the handshake runs again first; if the server's mode or version changed since the list was
+  filled, the player sees a notice with the new values and chooses to join or not; if the server no longer answers, he sees
+  "This is not a Tactical Force server (no answer)." and nothing joins.
+- A password-protected server asks for the password as today.
+
+Add server, History, Favorites
+- Add server (typed address), History and Favorites stay; every address from them goes through the handshake before it is listed or
+  joined.
+- A typed address that gives no answer is refused with "This is not a Tactical Force server (no answer)." and is not added.
+- A History or Favorites entry that gives no answer is refused with the same message and removed from History and Favorites.
+
+EDGE CASES
+- No server found (no network, master list unreachable, nothing on the LAN): an empty list with a short "No Tactical Force servers
+  found" note, not an error.
+- The same server seen on both the LAN and the Internet list appears once (or once per tab), never twice in the same list.
+- Hundreds of Internet servers: the list fills as answers arrive, the menu stays responsive, and the handshakes do not flood the
+  network (paced, per the design).
+- A typed address with no port uses the default port; a malformed address is refused with a message before any request is sent.
+- A Tactical Force server that is only offline when the player tries it also gives no answer, so it is removed from History and
+  Favorites too (decided by the human); the player can add it again later.
+- The same in the test build and the real build.
+
+OUT OF SCOPE
+- Loadouts for Join server (future work; the in-game B change of P15aq.3 is unchanged).
+- Blocking the console `connect` command (accepted by the human).
+- Spectating a server; server-browser filters other than mode (beyond what exists today).
