@@ -1,0 +1,32 @@
+P15ax.1: the Tactical Force version (semantic version and accepted client range, shown in the main menu)
+
+Feature: F15ax.1 (features.md, P15ax). Goal: goal.md in this sprint's root, approved by the human 2026-12-10 (D7, OQ28, OQ30).
+Depends on: none.
+
+USER STORY
+As a player, I want to see which Tactical Force version I run, and as the human releasing the mod I want each build to carry its
+version and the range of client versions it accepts, so that players and servers of incompatible releases can be told apart.
+
+ACCEPTANCE CRITERIA
+- Given any build (test or real, client and server side), when it is asked for its Tactical Force version, then it reports one
+  semantic version major.minor.patch; today 1.0.0.
+- Given any build, when it is asked which client versions it accepts, then it reports a range: from its minimum allowed client
+  version (today 1.0.0) up to, not including, the next major version of the build (today >= 1.0.0 and < 2.0.0).
+- Given the rule "accepted", when a client version is compared with a range, then: 1.0.0, 1.0.1, 1.5.0 and 1.99.99 are accepted by
+  today's range; 0.9.9 is too old; 2.0.0 and 3.1.0 are too new. A self-test pins these cases (and malformed versions, below).
+- Given a release, the version and the minimum client version are each set in one single place, and only when the human says so
+  (the human decides when the version is raised; only the minimum is set by hand, the upper bound always follows the major version).
+- Given the main menu (outside a game and while playing), when it is shown, then a corner shows the player's own Tactical Force
+  version, for example "Tactical Force 1.0.0" (exact wording and corner from the UI design), without covering the engine's own
+  version line or any menu button.
+- The test build and the real build report the same version.
+
+EDGE CASES
+- A version string that is not three whole numbers (empty, "1.0", "1.0.0-beta", letters, negative) is never accepted and never
+  crashes the comparison.
+- Numbers compare as numbers, not text: 1.10.0 is newer than 1.9.0.
+- The minimum can never be above the build's own version (a build always accepts itself); a self-test checks it.
+
+OUT OF SCOPE
+- The handshake that sends the version to other machines (P15ax.5) and the server list (P15ax.6).
+- An automatic version bump (per build, per commit).
