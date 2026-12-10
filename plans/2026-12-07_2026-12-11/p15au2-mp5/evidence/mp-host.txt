@@ -1,0 +1,63 @@
+TFPICKUP weapon_c4 added, still holding weapon_knife (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_hkusp (no auto-switch)
+TFBOT add slot=3 name=Juliet team=Rebel difficulty=normal personality=normal why=command
+TFPICKUP weapon_xm1014 added, still holding weapon_hkusp (no auto-switch)
+TFDROP weapon_xm1014 clip=7 reserve-packed=32 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=100 reserve-left=0 staytime=300 (0 = never)
+TFPICKUP weapon_mp5navy added, still holding weapon_knife (no auto-switch)
+EV_MP5_FULLAUTO 
+TFSHOT fire clip=29 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=28 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=27 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=26 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=25 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=24 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=23 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=22 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFSHOT fire clip=21 mode=full-auto
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+EV_MP5_BURST 
+TFTRIGGER switch w=mp5-navy from=full-auto to=burst side=client
+TFTRIGGER switch w=mp5-navy from=full-auto to=burst side=server
+TFBURST start w=mp5-navy left=1 spread=0.0000 side=client
+TFSHOT fire clip=20 mode=burst
+TFBURST start w=mp5-navy left=1 spread=0.0000 side=server
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFBURST round w=mp5-navy left=0 late=0.001 side=client
+TFBURST done w=mp5-navy side=client
+TFSHOT fire clip=19 mode=burst
+TFBURST round w=mp5-navy left=0 late=0.001 side=server
+TFBURST done w=mp5-navy side=server
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFBURST start w=mp5-navy left=1 spread=0.0000 side=client
+TFSHOT fire clip=18 mode=burst
+TFBURST start w=mp5-navy left=1 spread=0.0000 side=server
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFBURST round w=mp5-navy left=0 late=0.001 side=client
+TFBURST done w=mp5-navy side=client
+TFSHOT fire clip=17 mode=burst
+TFBURST round w=mp5-navy left=0 late=0.001 side=server
+TFBURST done w=mp5-navy side=server
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFBURST start w=mp5-navy left=1 spread=0.0000 side=client
+TFSHOT fire clip=16 mode=burst
+TFBURST start w=mp5-navy left=1 spread=0.0000 side=server
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+TFBURST round w=mp5-navy left=0 late=0.001 side=client
+TFBURST done w=mp5-navy side=client
+TFSHOT fire clip=15 mode=burst
+TFBURST round w=mp5-navy left=0 late=0.001 side=server
+TFBURST done w=mp5-navy side=server
+TFSOUND weapons/mp5-navy/mp5-navy.wav ent=1
+EV_MP5_DROP 
+TFDROP weapon_mp5navy dropped, now holding weapon_knife
+TFDROP weapon_mp5navy clip=15 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+EV_DONE 

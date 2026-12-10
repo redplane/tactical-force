@@ -37,8 +37,9 @@ rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zo
 rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha256 2e4a5bca...; converted to 16-bit PCM mono by scripts\convert-wav-pcm16.ps1). Default: %USERPROFILE%\Downloads\m-61_explosion.wav
 rem   TF_M4A1_SOUND_DIR the M4A1 sound pack's sound\weapons folder (holds m4a1_unsil-1.wav and m4a1\m4a1_*.wav; P15ao, the pack the human's v_ model came from; read as data only). Default: %USERPROFILE%\Downloads\_3895-\sound\weapons
 rem   TF_SCOUT_SOUND_DIR the Scout sound pack's sound\weapons folder (holds scout_fire-1.wav and scout_*.wav; P15ap, "By: Ritual Ent., Ja_To_On_098/Ja_Exe/Gaben_WT", no licence: personal dev install only; read as data only). Default: %USERPROFILE%\Downloads\scoutnew11\V_models\czero_addon\sound\weapons
+rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 293 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 303 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -49,6 +50,7 @@ set DST=%ROOT%\dist\%ARCH%\tactical-force
 if "%TF_USP_ADDON_DIR%"=="" set TF_USP_ADDON_DIR=%USERPROFILE%\Downloads\01_usp_compact\czero_addon
 if "%TF_M61_EXPLOSION_WAV%"=="" set "TF_M61_EXPLOSION_WAV=%USERPROFILE%\Downloads\m-61_explosion.wav"
 if "%TF_SKINS_DIR%"=="" set "TF_SKINS_DIR=D:\big-projects\tactical-force\skins"
+if "%TF_MP5_PACKAGE_DIR%"=="" set "TF_MP5_PACKAGE_DIR=%USERPROFILE%\Downloads\mp5package"
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
 if "%TF_M3_ADDON_DIR%"=="" set TF_M3_ADDON_DIR=%USERPROFILE%\Downloads\benelli_super_90
@@ -336,15 +338,15 @@ call :check "%CS%\models\pshell.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796
 call :check "%CSV%\w_9mmarclip.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
 call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
 if not "!M3OK!"=="1" goto mp7_skipped
-call :row "%G%\models\v_mp5.mdl" "models\weapons\mp7\v_mp7.mdl" f5b48d5e8806a636a77d9c3a50eebc3ae0741353709cde62d386e8b9596163eb
-call :row "%G%\models\p_mp5.mdl" "models\weapons\mp7\p_mp7.mdl" abbc962ddd329651101657ddc9d0cbaa0366a5ef39764ba3e6b6d40b1c131dd5
+call :row "%G%\models\v_mp5.mdl" "models\weapons\mp-7\v_mp-7.mdl" f5b48d5e8806a636a77d9c3a50eebc3ae0741353709cde62d386e8b9596163eb
+call :row "%G%\models\p_mp5.mdl" "models\weapons\mp-7\p_mp-7.mdl" abbc962ddd329651101657ddc9d0cbaa0366a5ef39764ba3e6b6d40b1c131dd5
 call :row "%G%\sound\tmp_clipout.wav" "sound\weapons\mp5_clipout.wav" a7a7628f320cea685bd10295b3d57ba732a92faf34226671c951f110146b9483
 call :row "%G%\sound\tmp_clipin.wav" "sound\weapons\mp5_clipin.wav" c1f583aee36d8f994ea7b7a82e744426899b273381139546bb66bc86faeeaaa2
 call :row "%G%\sound\tmp_slideback.wav" "sound\weapons\mp5_slideback.wav" 6da35f8b1caf35da7654598995aea1541e20e3225fc1a8b988e247aa092aa575
-call :row "%TF_MP7_SOUND_DIR%\MP7-1.wav" "sound\weapons\mp7\mp7.wav" 5d79edb13ce4a7039d1b0a09acf3f29116f9ba84d3720f6dd2184ee28f12aa88
-call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mp7\dryfire_mp7.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\mp7\select_mp7.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
-call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\mp7\select-active_mp7.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :row "%TF_MP7_SOUND_DIR%\MP7-1.wav" "sound\weapons\mp-7\mp-7.wav" 5d79edb13ce4a7039d1b0a09acf3f29116f9ba84d3720f6dd2184ee28f12aa88
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mp-7\dryfire_mp-7.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\mp-7\select_mp-7.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\mp-7\select-active_mp-7.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
 call :row "%CS%\sprites\640hud7.spr" "sprites\ammo\46x30\hud_46x30.spr" 41236e6356118f9edee860c11ecd5dcae7be17978f2e94fa95ffe3c927998916
 call :row "%CS%\models\pshell.mdl" "models\ammo\46x30\shell_46x30.mdl" 5cff2c288600c5861e1fd84b64b7c9964327a4aa796ed1a578bf965d0f7691cc
 call :row "%CSV%\w_9mmarclip.mdl" "models\ammo\46x30\w_46x30.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33d744126cee97cbddf7d2
@@ -353,6 +355,40 @@ goto mp7_done
 :mp7_skipped
 echo HK MP7 skipped: a source is missing or differs; no MP7 file installed
 :mp7_done
+
+rem ---- MP5 (P15au.2). The v_ and p_ models are the human's own (the "call :skin mp5-navy mp5" line at the end: build_mp5\v_mp5.mdl and p_mp5.mdl installed as models\weapons\mp5-navy\{v,p}_mp5-navy.mdl, right-handed, the named 11-animation set).
+rem The sounds: the fire sound and the mechanical clicks are the human's "mp5package" download (TF_MP5_PACKAGE_DIR\sound\weapons; mp5-2.wav is byte-identical to mp5-1.wav and unused); the draw sound is
+rem Counter-Strike's generic de_deploy.wav; the dry-fire click and the select icons are from the Counter-Strike install. The 9 mm HUD icon and shell come from the Glock 17 block (install it too).
+rem The v_ model plays its sounds from baked paths weapons/mp5/mp5_<role>.wav (mp5_draw, mp5_retract, mp5_boltpull, mp5_boltrelease, mp5_clipout, mp5_clipin), so those six files stay in sound\weapons\mp5\ (NOT mp5-navy, unless the model is recompiled) and follow the model, not the
+rem <role>_mp5.wav convention (accepted deviation, design D12). Stand-ins the human may replace: draw <- de_deploy.wav, retract <- mp5_safety.wav, bolt release <- mp5_boltslap.wav.
+rem ALL-OR-NOTHING like the MP7: all 10 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied. A missing sound only prints a console warning in the game.
+set P=%TF_MP5_PACKAGE_DIR%\sound\weapons
+set M3OK=1
+call :check "%P%\mp5-1.wav" f2ee7ff08b05aefe0906834b0ab7666f39404da8da2ec1bf0746c1fb7655e233
+call :check "%P%\mp5_boltpull.wav" 074849452fdfac9c59b9fbf0172d1b033903f42b2736f5155c4b0babc8af6671
+call :check "%P%\mp5_boltslap.wav" 48dc0c888572f5fe170f9cf3aaa9f21eaf283a7d8b9f42e94faa36de023b55ce
+call :check "%P%\mp5_clipout.wav" 761fdb5d17037a10ed6ba20e77545d2301d9731eb2fc9300fcac7eb328ed4ce6
+call :check "%P%\mp5_clipin.wav" 389834d96ca2ba9463ecb736e089c51b0097bfd1ec3ca8c2f6933e8d9ec1d5e8
+call :check "%P%\mp5_safety.wav" a75692ac253de5e73a80041df152b326fa60b875503fe2d38888ab1196651e0e
+call :check "%CS%\sound\weapons\de_deploy.wav" ee25642d00d071694c0ef8a89e75eb524ec90a79df8908df76911435571b6884
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+if not "!M3OK!"=="1" goto mp5_skipped
+call :row "%P%\mp5-1.wav" "sound\weapons\mp5-navy\mp5-navy.wav" f2ee7ff08b05aefe0906834b0ab7666f39404da8da2ec1bf0746c1fb7655e233
+call :row "%P%\mp5_boltpull.wav" "sound\weapons\mp5\mp5_boltpull.wav" 074849452fdfac9c59b9fbf0172d1b033903f42b2736f5155c4b0babc8af6671
+call :row "%P%\mp5_boltslap.wav" "sound\weapons\mp5\mp5_boltrelease.wav" 48dc0c888572f5fe170f9cf3aaa9f21eaf283a7d8b9f42e94faa36de023b55ce
+call :row "%P%\mp5_clipout.wav" "sound\weapons\mp5\mp5_clipout.wav" 761fdb5d17037a10ed6ba20e77545d2301d9731eb2fc9300fcac7eb328ed4ce6
+call :row "%P%\mp5_clipin.wav" "sound\weapons\mp5\mp5_clipin.wav" 389834d96ca2ba9463ecb736e089c51b0097bfd1ec3ca8c2f6933e8d9ec1d5e8
+call :row "%P%\mp5_safety.wav" "sound\weapons\mp5\mp5_retract.wav" a75692ac253de5e73a80041df152b326fa60b875503fe2d38888ab1196651e0e
+call :row "%CS%\sound\weapons\de_deploy.wav" "sound\weapons\mp5\mp5_draw.wav" ee25642d00d071694c0ef8a89e75eb524ec90a79df8908df76911435571b6884
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\mp5-navy\dryfire_mp5-navy.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\mp5-navy\select_mp5-navy.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\mp5-navy\select-active_mp5-navy.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+goto mp5_done
+:mp5_skipped
+echo MP5 skipped: a source is missing or differs; no MP5 file installed
+:mp5_done
 
 rem ---- FN P90 (P13c, P15aj: the code is p-90; the v_ model is replaced by the human's, the "call :skin p-90 p90" line at the end; the download's p_ stays as p_p-90.mdl). The model download is the third-party "Short Fuse's P90 on IIopn anims" (no credits or licence file: personal use, dev install only, never committed or copied).
 rem The dry-fire click, the select icons, the 5.7x28 HUD icon and the shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the MP7 block).
@@ -873,8 +909,10 @@ rem 2026-12-05 (P15ab): the AR-10 v_ and p_ models on the named 11-animation set
 call :skin ar-10
 rem 2026-12-05 (P15ac): the M61 grenade v_ and p_ models (build_m-61), the grenade 5-animation set
 call :skin m-61
-rem 2026-12-07 (P15ah): the MP7 v_ model on the named 11-animation set (build_mp7\v_mp7.mdl), over the CZ MP7 model above; the skins folder has no p_mp7.mdl yet, so that line prints SKIP and the CZ p_ model stays
-call :skin mp7
+rem 2026-12-07 (P15ah): the MP7 v_ model on the named 11-animation set (build_mp7\v_mp7.mdl installed as v_mp-7.mdl, P15au.2: the asset code is mp-7), over the CZ MP7 model above; the skins folder has no p_mp7.mdl yet, so that line prints SKIP and the CZ p_ model stays
+call :skin mp-7 mp7
+rem 2026-12-10 (P15au.2): the MP5 v_ and p_ models on the named 11-animation set (build_mp5\v_mp5.mdl and p_mp5.mdl, installed as mp5-navy); the p_ model is also the world model
+call :skin mp5-navy mp5
 rem 2026-12-07 (P15ai): the M3 v_ model on the 14-animation shotgun set (build_m3\v_m3.mdl installed as v_m-3.mdl), over the download's model above; the skins folder has no p_m3.mdl, so that line prints SKIP and the download's p_ stays at p_m-3.mdl
 call :skin m-3 m3
 rem 2026-12-08 (P15aj): the P90 v_ model on the named 11-animation set (build_p90\v_p90.mdl installed as v_p-90.mdl), over the download's model above; the skins folder has no p_p90.mdl, so that line prints SKIP and the download's p_ stays at p_p-90.mdl
@@ -901,7 +939,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 293 files copied to %DST%
+echo import-dev-assets: %COPIED% of 303 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
