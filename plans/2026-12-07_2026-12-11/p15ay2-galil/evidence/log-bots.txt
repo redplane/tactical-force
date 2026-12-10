@@ -1,0 +1,85 @@
+# bots (MP only), tf_bot_add - - rifleman x42, kicks between: a rifleman rolled weapon_galil and drew it
+TFBOT sites map=de_dust2_cz count=2 A=3 (pwf) B=2 (pwf)
+TFWANIM draw w=galil role=draw_initial seq=3 len=1.1429 src=model side=server p=1
+TFWANIM draw w=galil role=draw_initial seq=3 len=1.1429 src=model side=server p=1
+P15AY2_BOTS_BEGIN 
+TFBOT add slot=2 name=Charlie team=Special Force difficulty=normal personality=normal why=command
+TFBOT class slot=2 class=rifleman p=65
+TFBOT loadout slot=2 class=rifleman p=65 roll=0.96 preferred=0 weapon=weapon_m3 stripped=none why=spawn
+TFBOT bombknow slot=2 kind=carried source=server
+TFBOT mission slot=2 role=hunt site=-
+TFBOT task slot=2 task=normal goal=-1
+TFBOT reserve spawn slot=2 weapon=weapon_m3 magazines=1 reserve=8 (was 32)
+TFBOT reserve spawn slot=2 weapon=weapon_hkusp magazines=1 reserve=12 (was 100)
+TFBOT bombknow slot=2 kind=carried source=server
+TFBOT task slot=2 task=hunt goal=68
+TFBOT mission slot=2 role=defend site=A
+TFBOT add slot=3 name=Cobalt team=Rebel difficulty=normal personality=rusher why=command
+TFBOT class slot=3 class=rifleman p=56
+TFBOT loadout slot=3 class=rifleman p=56 roll=0.71 preferred=0 weapon=weapon_xm1014 stripped=none why=spawn
+TFBOT bombknow slot=3 kind=carried source=server
+TFBOT mission slot=3 role=escort site=-
+TFBOT task slot=3 task=move goal=-1
+TFBOT reserve spawn slot=3 weapon=weapon_xm1014 magazines=2 reserve=14 (was 32)
+TFBOT reserve spawn slot=3 weapon=weapon_hkusp magazines=1 reserve=12 (was 100)
+TFBOT bombknow slot=3 kind=carried source=server
+TFBOT plan weights=0.70,0.30 recent=-1,-1
+TFBOT plan team=rebel site=A by=3 carrier=1
+TFBOT add refused why=no-slot
+TFBOT task slot=2 task=camp goal=1
+TFBOT kick slot=2 name=Charlie why=command
+TFBOT kick slot=3 name=Cobalt why=command
+TFBOT add slot=4 name=Kilo team=Special Force difficulty=normal personality=rusher why=command
+TFBOT class slot=4 class=rifleman p=54
+TFWANIM draw w=galil role=draw_initial seq=3 len=1.1429 src=model side=server p=4
+TFBOT loadout slot=4 class=rifleman p=54 roll=0.11 preferred=1 weapon=weapon_galil stripped=none why=spawn
+TFBOT bombknow slot=4 kind=carried source=server
+TFBOT mission slot=4 role=hunt site=-
+TFBOT task slot=4 task=normal goal=-1
+TFBOT reserve spawn slot=4 weapon=weapon_galil magazines=1 reserve=35 (was 105)
+TFBOT reserve spawn slot=4 weapon=weapon_hkusp magazines=1 reserve=12 (was 100)
+TFBOT bombknow slot=4 kind=carried source=server
+TFBOT task slot=4 task=hunt goal=102
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT kick slot=4 name=Kilo why=command
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+TFBOT add refused why=engine
+P15AY2_BOTS_END 
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3
+TFBOT disconnect slot=4
