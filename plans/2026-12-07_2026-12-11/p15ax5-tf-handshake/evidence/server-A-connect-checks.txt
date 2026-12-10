@@ -1,0 +1,10 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+Spawn Server: de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" id=ae7ebda601392eed
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFHANDSHAKE accept name="Linh Nguyen" version=1.0.0
+TFHANDSHAKE refuse name="Linh Nguyen (1)" version="0.9.0" verdict=too-old
+TFHANDSHAKE refuse name="Linh Nguyen (1)" version="2.0.0" verdict=too-new
+TFHANDSHAKE refuse name="Linh Nguyen (1)" version="abc" verdict=malformed
+TFHANDSHAKE accept name="Linh Nguyen (1)" version=1.0.0

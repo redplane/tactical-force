@@ -1,0 +1,40 @@
+P15ax.5: the Tactical Force handshake (is it a Tactical Force server, which version, which clients, what it plays)
+
+Feature: F15ax.5 (features.md, P15ax). Goal: goal.md in this sprint's root, approved by the human 2026-12-10 (D6, D7, OQ23, OQ24,
+OQ29, OQ31, OQ35).
+Depends on: P15ax.1 (the version and accepted range), P15ax.3 (the modes and game play a server reports).
+
+USER STORY
+As a player, I want my game to ask a server whether it is a Tactical Force server, which version it runs, which clients it accepts
+and what it plays before I join, and a server to refuse an incompatible client, so that I never land on another game's server or
+an incompatible release.
+
+ACCEPTANCE CRITERIA
+Server side
+- Given a running Tactical Force server (listen or dedicated, LAN or Internet), when it receives a handshake request, then it
+  answers with: its Tactical Force version; its accepted client range (minimum, and the upper bound below the next major); the
+  game play it hosts: "Team Deathmatch", "Free for all", or for Default the game play really running ("Bomb defuse" on a `de_`
+  map, a deathmatch label elsewhere; "Hostage rescue" once it exists).
+- The answer always reflects the current map and mode (after a map change it reports the new game play).
+- Given a client joins (from the menu or the console `connect` command), when its version is outside the server's accepted range,
+  then the server refuses it, and the player sees a message naming both versions and whether he is too old or too new.
+- A client of an accepted version joins as today.
+
+Client side
+- Given an address, when the client asks for the handshake, then it waits up to 2 seconds, asks once more if no answer came, and
+  then treats the server as "not a Tactical Force server (no answer)"; an offline server and another game's server give the same
+  result.
+- Given an answer, the client decides: accepted (its version is in the server's range), too old, or too new.
+- Handshake requests do not slow the server down noticeably when many clients ask at once (a server list refreshes many servers);
+  an answer is small.
+
+EDGE CASES
+- A malformed or partial answer (missing field, bad version) counts as no answer.
+- A server of another game that happens to answer some other query is never taken for a Tactical Force server.
+- Many requests from one address in a short time (a flood) do not stop the server from playing; it may ignore the excess.
+- The test build and the real build answer and check the same way; the same in LAN and Internet.
+
+OUT OF SCOPE
+- The server list, Add server, History, Favorites and their messages (P15ax.6).
+- Blocking the console `connect` command from reaching a non-Tactical Force server (accepted by the human: it cannot be done without
+  an engine change). The server-side version check above still applies to Tactical Force servers.
