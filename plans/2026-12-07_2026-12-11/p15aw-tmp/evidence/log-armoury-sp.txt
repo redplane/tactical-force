@@ -1,0 +1,24 @@
+# SP de_dust2_cz, test build: armoury item 16 (item_kevlar) is removed, item 1 gives the TMP in Full-Auto (take-weapon), a second take only gives ammo
+P15AW_ARM_BEGIN 
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFPICKUP weapon_hkusp added, still holding weapon_knife (no auto-switch)
+TFSWITCH instant from=knife to=hk-usp side=server p=1
+tf_dev_armoury: player at (256 2464 -91.9688) angles (0 -105.002) ground=1
+TFARMOURY removed item=16 at (256 2464 -127.969)
+tf_dev_armoury: item 16 count 1 -> removed
+P15AW_ARM_ITEM1_SEPARATE 
+tf_dev_armoury: player at (256 2464 -91.9688) angles (0 -105.002) ground=1
+TFARMOURY kept item=1 (TMP) count=1 (ignored, quantity 1) at (256 2464 -127.969)
+TFTRIGGER armoury-default w=tmp mode=full-auto default=full-auto
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFPICKUP weapon_tmp added, still holding weapon_hkusp (no auto-switch)
+TFARMOURY take item=1 weapon=weapon_tmp player=Player result=take-weapon left=0
+tf_dev_armoury: item 1 count 1 -> kept
+P15AW_ARM_SECOND_TAKE_REFUSED 
+tf_dev_armoury: player at (256 2464 -91.9688) angles (0 -105.002) ground=1
+TFARMOURY kept item=1 (TMP) count=1 (ignored, quantity 1) at (256 2464 -127.969)
+TFTRIGGER armoury-default w=tmp mode=full-auto default=full-auto
+TFCARRY duplicate weapon_tmp clip=30 reserve=90->120 carry=90 cap=120
+TFARMOURY take item=1 weapon=weapon_tmp player=Player result=take-ammo left=0
+tf_dev_armoury: item 1 count 1 -> kept
+P15AW_ARM_END 

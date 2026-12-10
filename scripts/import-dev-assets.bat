@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -39,7 +39,7 @@ rem   TF_M4A1_SOUND_DIR the M4A1 sound pack's sound\weapons folder (holds m4a1_u
 rem   TF_SCOUT_SOUND_DIR the Scout sound pack's sound\weapons folder (holds scout_fire-1.wav and scout_*.wav; P15ap, "By: Ritual Ent., Ja_To_On_098/Ja_Exe/Gaben_WT", no licence: personal dev install only; read as data only). Default: %USERPROFILE%\Downloads\scoutnew11\V_models\czero_addon\sound\weapons
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 303 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 310 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -390,6 +390,33 @@ goto mp5_done
 :mp5_skipped
 echo MP5 skipped: a source is missing or differs; no MP5 file installed
 :mp5_done
+
+rem ---- TMP (P15aw). The v_ and p_ models are the human's own (the "call :skin tmp" line at the end: build_tmp\v_tmp.mdl and p_tmp.mdl installed as models\weapons\tmp\{v,p}_tmp.mdl, right-handed, the named 11-animation set).
+rem Every sound and icon comes from the installed Counter-Strike (human, 2026-12-10: "get the tmp sound from my installed Counter-Strike game, but the gun shoot sound will be taken from mp5-1, rename it"): the fire sound is the CS
+rem mp5-1.wav renamed to sound\weapons\tmp\tmp.wav. The installed Counter-Strike has NO TMP reload sounds (its tmp-1.wav / tmp-2.wav are the suppressed fire sound the human replaced by mp5-1), so the sounds the v_ model plays from its
+rem baked flat paths (weapons/tmp_clipout.wav, tmp_clipin.wav, tmp_slideback.wav) are the CS MP5's mp5_clipout / mp5_clipin / mp5_slideback under the TMP names (design D12; the MP7 download holds genuine TMP ones, in the MP7 block).
+rem The dry-fire click is the CS rifle click; the select icons are the CS TMP cell of 640hud2 / 640hud5 (0 0 170 45). The 9 mm HUD icon and shell come from the Glock 17 block (install it too).
+rem ALL-OR-NOTHING like the MP5: all 7 sources are checked (existence and SHA-256) first, only if all pass are the 7 files copied. A missing sound only prints a console warning in the game.
+set M3OK=1
+call :check "%CS%\sound\weapons\mp5-1.wav" f448c5ede6b657e8e54a0dc95cf4df9335e59d81c67fe623ef7849d298fac87f
+call :check "%CS%\sound\weapons\mp5_clipout.wav" f357d3fd26da3ccaee2583b4b9bdb24f268d023a94863efbec034da1a8dd7d09
+call :check "%CS%\sound\weapons\mp5_clipin.wav" 0dbe2052f70ee80f6f3815dc9eabb13a934caee0c3f5bdc31d107557307ae8ca
+call :check "%CS%\sound\weapons\mp5_slideback.wav" d7639d5cfc915f37f723c52a1557e2be9fd6a869153740d336572d012ed99a7d
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud2.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :check "%CS%\sprites\640hud5.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+if not "!M3OK!"=="1" goto tmp_skipped
+call :row "%CS%\sound\weapons\mp5-1.wav" "sound\weapons\tmp\tmp.wav" f448c5ede6b657e8e54a0dc95cf4df9335e59d81c67fe623ef7849d298fac87f
+call :row "%CS%\sound\weapons\mp5_clipout.wav" "sound\weapons\tmp_clipout.wav" f357d3fd26da3ccaee2583b4b9bdb24f268d023a94863efbec034da1a8dd7d09
+call :row "%CS%\sound\weapons\mp5_clipin.wav" "sound\weapons\tmp_clipin.wav" 0dbe2052f70ee80f6f3815dc9eabb13a934caee0c3f5bdc31d107557307ae8ca
+call :row "%CS%\sound\weapons\mp5_slideback.wav" "sound\weapons\tmp_slideback.wav" d7639d5cfc915f37f723c52a1557e2be9fd6a869153740d336572d012ed99a7d
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\tmp\dryfire_tmp.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud2.spr" "sprites\weapons\tmp\select_tmp.spr" 465187f66fa38d4fcc93a2026968af85baff09887255843126e428c02aca61d4
+call :row "%CS%\sprites\640hud5.spr" "sprites\weapons\tmp\select-active_tmp.spr" 80d03d13bedf261bbe20753e26540746dc4c59addd2cce1273bf14b0d15a321c
+goto tmp_done
+:tmp_skipped
+echo TMP skipped: a source is missing or differs; no TMP file installed
+:tmp_done
 
 rem ---- FN P90 (P13c, P15aj: the code is p-90; the v_ model is replaced by the human's, the "call :skin p-90 p90" line at the end; the download's p_ stays as p_p-90.mdl). The model download is the third-party "Short Fuse's P90 on IIopn anims" (no credits or licence file: personal use, dev install only, never committed or copied).
 rem The dry-fire click, the select icons, the 5.7x28 HUD icon and the shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the MP7 block).
@@ -933,6 +960,8 @@ rem 2026-12-09 (P15as): the knife v_ and p_ models on the 6-animation melee set 
 call :skin knife
 rem 2026-12-10 (P15av): the Colt Python v_ and p_ models on the named 11-animation set (build_colt-python\{v,p}_colt-python.mdl, right-handed), over the P11i download's Deagle-reskin models above; the models play weaponsull_draw.wav and bull_reload.wav (installed above)
 call :skin colt-python
+rem 2026-12-10 (P15aw): the TMP v_ and p_ models on the named 11-animation set (build_tmp\{v,p}_tmp.mdl, right-handed; the skins folder uses the code itself); a TMP has no old model, so a missing skins folder prints SKIP and no TMP model is installed
+call :skin tmp
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -942,7 +971,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 303 files copied to %DST%
+echo import-dev-assets: %COPIED% of 310 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

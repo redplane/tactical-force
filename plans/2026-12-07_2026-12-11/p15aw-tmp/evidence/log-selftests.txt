@@ -1,0 +1,110 @@
+# test build, de_dust2_cz, worktree dist, TF_LOADOUT_DIR scratch
+tf_accuracy_selftest: 364 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_bot_selftest: 409 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+tf_loadout_selftest: 203 passed, 0 failed
+tf_melee_selftest: 168 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+tf_scope_selftest: 161 passed, 0 failed
+tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 780 passed, 0 failed
+tf_view_tilt_selftest: 28 passed, 0 failed
+tf_weapon_anim_selftest: 160 passed, 0 failed
+tf_weapons_selftest: 1071 passed, 0 failed
+FAIL lines: 0
+PASS loadout: Sub-machine gunner = MP7, P90, MAC-10, TMP (P15aw)
+PASS P15aq loadout: the catalogue has 22 rows (P15aw: the TMP)
+PASS P15as.3 loadout: 16 primary (P15aw: the TMP), 3 secondary, 1 melee (the knife), 1 explosive, 1 flash
+PASS TMP ItemInfo: id 40, slot 0 (primary), position 17, clip 30, weight 25, 9mm, max 120
+PASS TMP: born in Full-Auto, modes 3 (Semi and Full-Auto), speed penalty from 1.8 kg (real speeds)
+PASS TMP: weapon id 40, item slot 1, the dry-fire click path, the p_ model, 30 rounds in a new weapon
+PASS TMP sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no override
+PASS TMP sustained fire: the HUD registry agrees with the context (every round is one drop of 1)
+PASS TMP KickFor: air first (1.1, even moving), then moving (0.8), ducking (0.7), standing (0.725)
+PASS TMP: the kick direction round-trips through WriteNetExtra / ReadNetExtra (iuser3)
+PASS TMP: switch_fire_mode / SetTriggerMode accepts Semi and Full-Auto and refuses Burst, 0 and 3 (P15j)
+PASS TMP: the T cycle is Full-Auto -> Semi -> Full-Auto (no Burst, P15j)
+PASS P15aw TMP: named set; FallbackAnimLength shoot / shoot_empty 0.667 s, draw / draw_empty 1.0 s, draw_initial 2.233 s, reload 2.057 s, reload_empty 2.371 s, holster 0.467 s, idle 0 (used only when the model 
+PASS TMP Full-Auto: Fire held 1 s -> 13 to 15 rounds, each at least 0.07 s (+-1 frame) after the last
+PASS TMP Full-Auto: every round counts as a shot for the accuracy
+PASS TMP Full-Auto: sustained accuracy fell 1 per round and not below the 70 % floor
+PASS TMP Full-Auto: Fire held to the end fires the 30 rounds and stops (the dry click does not fire)
+PASS TMP: 30 rounds held reach the 70 % floor and stay there
+PASS TMP reload with rounds missing: the reload starts
+PASS TMP reload with 10 left: clip 10 -> 31 (chambered round, P15j), reserve 90 -> 69
+PASS TMP empty reload: clip 0 -> 30, reserve 90 -> 60
+PASS TMP: a reload at 30 starts (P15j: the chamber takes one more)
+PASS TMP reload at 30: clip 31, reserve 90 -> 89
+PASS TMP: no reload at 31 (full with the chamber)
+PASS TMP: no reload without a reserve
+PASS TMP: a standing first round kicks up 0.725 (CS up_base)
+PASS TMP: the 2nd round kicks up 2 x 0.15 + 0.725 more (CS up_mod, shots 2)
+PASS TMP empty: no round fires, the dry click latches until the trigger is released
+PASS P15aw TMP: the first Deploy waits draw_initial (2.233 s), a second one draw (1.0 s)
+PASS P15aw TMP: a shot sets the shoot-animation end to the shoot length (the reload waits for it)
+PASS P15aw TMP: a gun with no burst mode
+PASS P15j TMP: born in Full-Auto, modes Semi + Full-Auto, no Burst, the registry row agrees
+PASS P15j TMP: SetMode accepts Semi and Full-Auto
+PASS P15j TMP: SetMode refuses Burst, 0 and 3 and keeps the mode
+PASS P15j TMP: the T cycle is Full-Auto -> Semi -> Full-Auto
+PASS P15j TMP: an armoury NEW weapon starts in Full-Auto
+PASS P15j TMP: a saved Semi stays Semi; Burst (4) is not supported and becomes the default Full-Auto
+PASS P15j TMP: switch_fire_mode while idle: Full-Auto -> Semi -> Full-Auto
+PASS P15j TMP: switch_fire_mode refused right after a shot (cycle timer)
+PASS P15j TMP: switch_fire_mode refused with Fire held
+PASS P15j TMP: switch_fire_mode refused while reloading
+PASS P15j TMP: switch_fire_mode refused during the deploy delay
+PASS P15j TMP: Semi, Fire held 1 s -> exactly 1 round
+PASS P15j TMP: Semi: releasing and pressing again fires the next round
+PASS P15j TMP: Semi, empty clip, Fire held -> no round, one dry click latched until release
+PASS P15j TMP: Semi, a click every 0.02 s for 1 s: rounds never closer than the cycle time
+PASS P15j TMP: Semi clicks inside the 0.3 s hold lose accuracy exactly like Full-Auto (one drop per click, floor 70)
+PASS P15j TMP: then 2 s standing still with no shot: back to 100
+PASS P15j TMP: Semi clicks 0.6 s apart standing: every click starts from 100 (the recovery ran between clicks)
+PASS P15j TMP: Semi clicks 0.6 s apart while moving (200 u/s): no recovery, the drop accumulates
+PASS P15aw TMP reload: clip 10 -> 31, reserve 90 -> 69
+PASS P15aw TMP reload: clip 30 -> 31, reserve 90 -> 89
+PASS P15aw TMP reload: clip 31 -> no reload
+PASS P15aw TMP reload: clip 0 -> 30 (no chambered round from empty), reserve 90 -> 60
+PASS P15aw TMP reload: clip 10, no reserve -> no reload
+PASS P15aw TMP reload: clip 10, reserve 1 -> 11
+PASS P15aw TMP: the HUD shows a clip of 31 (three cells)
+PASS P15p migrated model: tmp v_ model has all 11 animations (missing: none)
+PASS P15p / P15q / P15u / P15w / P15aa / P15ab / P15ah / P15aj / P15am / P15an / P15ao / P15ap / P15ar registry: the HK USP, the Glock 17, the SG 552, the AK-47, the AUG A1, the AWP, the AR-10, the MP7, the MP5
+PASS P15aw TMP: named set, the fallback lengths per role (draw 1.0, draw_initial 2.233, shoot 0.667, reload 2.057, reload_empty 2.371, holster 0.467, idle 0)
+PASS P15aw TMP installed model: draw 1.0, draw_initial 2.233, draw_empty 1.0, shoot 0.667, shoot_empty 0.667, reload 2.057, reload_empty 2.371, holster 0.467, holster_empty 0.467 s (within 1 ms)
+PASS armoury: item 4 links to the registry row; 16 (item_kevlar) stays unmapped; 1 is the TMP since P15aw (8 is the Scout since P15ap, 3 is the MAC-10 since P14w, 5 the SG 552 since P15q, 6 the M4A1 since P15ao
+PASS armoury: item 3 links to the registry row; 16 (item_kevlar) stays unmapped; 1 is the TMP since P15aw (8 is the Scout since P15ap, 5 is the SG 552 since P15q, 6 the M4A1 since P15ao)
+PASS armoury: item 7 links to the registry row; 16 (item_kevlar) stays unmapped; 1 is the TMP since P15aw (6 is the M4A1 since P15ao, 8 the Scout since P15ap)
+PASS armoury: item 100 links to the registry row; 16 (item_kevlar) stays unmapped; 1 is the TMP since P15aw (3 is the MAC-10 since P14w)
+PASS armoury: item 2 links to the registry row; 16 (item_kevlar) stays unmapped; 1 is the TMP since P15aw (3 is the MAC-10 since P14w)
+PASS armoury: item 9 links to the registry row; 16 (item_kevlar) stays unmapped; 1 is the TMP since P15aw (8 is the Scout since P15ap)
+PASS P13p tmp: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
+PASS armoury: Find( 100 ) -> weapon_mp7 (a Tactical Force item, At( 7 )); 1 (the CS TMP), 99 and 101 stay unmapped
+PASS TMP constants: id 40, clip 30 (+1 chambered), give 30, carry 90, weight 25 / 1.8 kg, damage 20, range modifier 0.85, cycle 0.07, reload 2.12, 9 mm (ReGameDLL 1f16a7f2 wpn_tmp.cpp / weapons.h / weapontype.h
+PASS TMP asset names follow the convention with the code tmp (v_ and p_ only, no w_)
+PASS TMP asset paths are shorter than 64 characters
+PASS registry: tmp -> weapon_tmp, id 40, TMP, Semi and Full-Auto (born Full-Auto, no burst), SubmachineGun, named set, p_ model, 1.8 kg, hold onehanded
+PASS TMP: id 40 fits the back weapon id (6 bits), the floor tag and the playerclass carrier
+PASS TMP: the existing 9 mm row shared with the Glock 17 and the MP5 (max carry 120), DefaultCarry 90, no new ammo type
+PASS TMP chamber: a reload with rounds left gives 31, from empty 30
+PASS GetBulletDef 9MM_TMP -> 20 / 0.85 / 8192, appended after the MP5 bullet
+PASS TMP: the Glock 17 (28 / 0.75) and MP5 (26 / 0.84) bullet rows are different rows and stay
+PASS TMP: its own Rifle accuracy profile (rest 0.2, 0.55 + shots / 200, max 1.4, air 0.25, ground 0.03); SMG muzzle flash
+PASS armoury: Find( 1 ) -> weapon_tmp (p_ model), TMP, appended at index 20 (At( 0..19 ) keep their indices)
+PASS armoury TMP: a new TMP from a display starts in Full-Auto
+PASS armoury TMP: primary free -> TakeWeapon, another primary -> RefuseSlotFull, held -> TakeAmmo (the slot rule)
+PASS TMP ItemInfo: Primary (slot 0), position 17 (below MAX_WEAPON_POSITIONS), clip 30, id 40, weight 25, 9 mm max 120, select-on-empty
+PASS TMP context: named set, p_ model, dry-fire sound, a new weapon holds 30, born in Full-Auto, a gun with no burst
+PASS P15au.1 gun base: 20 registry guns (USP, Colt Python, Glock 17, AWP, M3, FAMAS G2, AUG A1, AR-10, MP7, MP5, TMP (P15aw), P90, Dragunov, XM1014, AK-47, MAC-10, SG 552, M4A1, Scout, meter)

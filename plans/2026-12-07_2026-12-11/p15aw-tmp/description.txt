@@ -1,0 +1,61 @@
+P15aw: the TMP (Counter-Strike TMP handling, Semi and Full-Auto, round in the chamber), loadout and armoury_entity
+
+Feature: none yet (the product-owner is asked to add a P15aw entry to features.md). Requested by the human 2026-12-10 and brought
+straight to the architect (no product-owner round, as P15au.2 the MP5); this description was written by the ARCHITECT from the
+human's request. The human said "I only care about the final result": the requirement and the design are approved with this request.
+Depends on: P15au.1 (the gun base CBasePlayerGun) and P15au.2 (the MP5: MAX_WEAPON_POSITIONS 32, the 9 mm SMG pattern, the latest
+new-weapon template). Independent of P15au.3 (the gun-state move) and of P15av (the Colt Python): whichever merges later rebases.
+
+THE HUMAN'S REQUEST (2026-12-10)
+"I have TMP models in D:\big-projects\tactical-force\skins\build_tmp. Refer to Counter-Strike and bring this weapon to the game. This
+weapon supports semi-auto and auto firing mode. It has a built-in chamber. For now, just get the tmp sound from my installed
+Counter-Strike game, but the gun shoot sound will be taken from mp5-1 in C:\Games\Counter-Strike Half-Life Edition\cstrike\sound\weapons
+(remember to rename it). This weapon must support armoury entity too."
+
+WHAT THE ARCHITECT FOUND (2026-12-10)
+- build_tmp holds v_tmp.mdl (right-handed, exactly the named 11-animation set, target_view attachments, attachment 0 muzzle and 1 shell
+  ejection) and p_tmp.mdl (idle and idle_empty, on the CS player Bip01 skeleton). It also holds p_tmp_silencer.mdl and a silencer\
+  folder: the human did not ask for a suppressor; it is out of scope (a possible follow-up).
+- The v_ model's sound events play weapons/tmp_slideback.wav (draw_initial, reload_empty), weapons/tmp_clipout.wav and
+  weapons/tmp_clipin.wav (both reloads). The installed Counter-Strike has NO tmp_clipout / tmp_clipin / tmp_slideback: its only TMP
+  sounds are tmp-1.wav and tmp-2.wav (the suppressed fire sound, replaced by mp5-1 at the human's request). It has mp5_clipout,
+  mp5_clipin and mp5_slideback.
+
+SCOPE AND ACCEPTANCE CRITERIA
+- The TMP fires, reloads, draws and holsters with the Counter-Strike TMP numbers: 30-round magazine of 9 mm, damage 20, range modifier
+  0.85, distance 8192, 0.07 s between rounds, the CS TMP spread and recoil tables; it keeps a round in the chamber (a reload with a
+  round loaded gives 30 + 1, from empty 30).
+- Two fire modes, Semi and Full-Auto, switched with T; it is born in Full-Auto (as the CS TMP), and an armoury TMP gives Full-Auto.
+- Sustained-fire accuracy uses the defaults (drop 1 % per round, min 70 %, stable 1.5 s, 1.2 s crouched); no rate-of-fire range.
+- All 11 named animations play from the human's v_ model; the view tilts by its target_view bone.
+- Identity: class weapon_tmp (the Counter-Strike class name), asset code tmp, wire token tmp, display name "TMP", weapon id 40,
+  Primary slot (key 1, HUD position 17), third-person hold "onehanded" (the CS TMP / MAC-10 hold), weapon class SubmachineGun.
+  Assets: models/weapons/tmp/{v,p}_tmp.mdl (installed by "call :skin tmp"), sound/weapons/tmp/tmp.wav (the fire sound, from the CS
+  mp5-1.wav, renamed), sound/weapons/tmp/dryfire_tmp.wav, sprites/weapons/tmp/{select,select-active}_tmp.spr.
+- The model's own sounds (baked flat paths weapons/tmp_clipout.wav, tmp_clipin.wav, tmp_slideback.wav) are installed from the
+  installed Counter-Strike's mp5_clipout.wav, mp5_clipin.wav and mp5_slideback.wav under the TMP names (the CS install has no TMP
+  reload sounds). All sounds reach a dev install only through scripts\import-dev-assets.bat and are never committed.
+- Not suppressed: the human's TMP has its suppressor removed into a separate model and fires the loud MP5 sound, so it has a normal gun
+  volume, a bright muzzle flash and tracers (the CS TMP is integrally suppressed; Tactical Force's is not).
+- It can be chosen in the Primary slot of a loadout and is given at spawn from it; it is dropped, picked up and carried on the back like
+  every primary (back row); it lies on the ground with its p_ model (ground row); both rows in
+  content/tactical-force/data/weapons/weapon_tmp.json, tuned on screenshots (back: right side and behind-right, standing; ground:
+  standing view and close side view).
+- armoury_entity: Counter-Strike item 1 (TMP) gives the TMP in Full-Auto; the FGD content/tactical-force/tactical-force-cs.fgd lists
+  "1: weapon_tmp (CS TMP) [TF]", its header comment lists item 1 among the kept items, and game_player_equip's weapon_tmp key reads
+  "Give TMP [TF]" (CRLF kept).
+- Ammo: 9 mm, shared with the Glock 17 and the MP5 (max carry 120; a new TMP brings 30 + 90 reserve). Movement speed comes from its real
+  weight through tf_speed, never from a CS number.
+- Bots can use it (the sub-machine gunner class); bots are multiplayer only.
+- Everything behaves the same in single-player and multiplayer.
+- Evidence: self-tests green in the test build; SP and MP runs (worktree install, TF_LOADOUT_DIR scratch); screenshots; real-build smoke.
+
+OUT OF SCOPE
+- The suppressor (p_tmp_silencer.mdl, silencer\): a possible follow-up when the human asks.
+- NPCs carrying the TMP; a per-weapon fire-mode switch sound.
+
+EDGE CASES
+- A CS map's weapon_tmp (placed, or a game_player_equip key) gives the TF TMP (same class name, as weapon_mp5navy and weapon_knife).
+- On fy_ / aim_ maps the TMP is not given at spawn (melee only) but can be picked up from an armoury or the floor.
+- Picking it up while carrying another primary follows the slot rule, in single-player and multiplayer.
+- A missing sound file only prints a console warning (no crash, no Host_Error).

@@ -1,0 +1,9 @@
+# P15aw: a bot of the sub-machine gunner class (MP only) given a TMP by the loadout roll; 18 add / kick cycles, three bots rolled
+TFBOT loadout slot=2 class=smg p=67 roll=0.15 preferred=1 weapon=weapon_mac10 stripped=none why=spawn
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFPICKUP weapon_tmp added, still holding weapon_hkusp (no auto-switch)
+TFWANIM set w=tmp model=read missing=none side=server p=3
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=3
+TFBOT loadout slot=3 class=smg p=43 roll=0.38 preferred=1 weapon=weapon_tmp stripped=none why=spawn
+TFBOT reserve spawn slot=3 weapon=weapon_tmp magazines=1 reserve=30 (was 90)
+TFBOT loadout slot=4 class=smg p=57 roll=0.35 preferred=1 weapon=weapon_mac10 stripped=none why=spawn

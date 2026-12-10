@@ -1,0 +1,19 @@
+# real build (BUILD_KIND game), MP listen server +maxplayers 4 +tf_mode classic, a second client connected: the same sequence
+P15AW_REAL_BEGIN 
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFTRIGGER switch w=tmp from=full-auto to=semi side=server
+TFTRIGGER switch w=tmp from=semi to=full-auto side=server
+TFRELOAD start clip=16 reserve=90 target=31 load=15
+TFWANIM reload w=tmp role=reload seq=7 len=2.0571 src=model side=server p=1
+TFRELOAD done clip=31 reserve=75
+TFRELOAD start clip=0 reserve=75 target=30 load=30
+TFWANIM reload w=tmp role=reload_empty seq=8 len=2.3714 src=model side=server p=1
+TFRELOAD done clip=30 reserve=45
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFDROP weapon_tmp dropped, now holding weapon_hkusp
+TFTRIGGER drop w=tmp mode=full-auto player=1
+TFDROP weapon_tmp clip=30 reserve-packed=0 reserve-left=45 staytime=300 (0 = never)
+P15AW_REAL_END 
+second client connected: 1
+Host_Error / Sys_Error lines (host + client): 0 / 0
