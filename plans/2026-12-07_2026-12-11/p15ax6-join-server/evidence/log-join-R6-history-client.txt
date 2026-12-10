@@ -1,0 +1,12 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+J-R6-history 
+TFJOIN open ok
+TFHANDSHAKE client addr=192.168.100.11:27015 state=answered tries=1 ms=75 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" verdict=accepted waiters=1
+TFJOIN tab ok
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=9 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" verdict=accepted waiters=1
+TFHANDSHAKE client addr=127.0.0.1:27999 state=no-answer tries=2 ms=4134 version=- accepts=-..- gameplay=- verdict=- waiters=1
+TFJOIN state ok
+TFJOINSTATE tab=2 rows=1 shown=1 pending=0 removed=1 note="1 removed: not a Tactical Force server (no answer)."
+TFJOINROW addr=127.0.0.1:27015 name="P15ax evidence" mode="Bomb defuse" map=de_dust2_cz version=1.0.0 players=1/4 ping=4 state=ok lan=1 lock=1 fav=0
+TFJOIN done ok

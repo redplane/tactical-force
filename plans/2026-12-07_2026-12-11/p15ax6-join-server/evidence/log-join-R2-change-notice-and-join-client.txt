@@ -1,0 +1,16 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+J-R2-list 
+TFJOIN open ok
+TFHANDSHAKE client addr=172.27.32.1:27015 state=answered tries=1 ms=13 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" verdict=accepted waiters=1
+TFJOIN state ok
+TFJOINSTATE tab=0 rows=1 shown=1 pending=0 removed=0 note=none
+TFJOINROW addr=172.27.32.1:27015 name="P15ax evidence" mode="Bomb defuse" map=de_dust2_cz version=1.0.0 players=1/4 ping=198 state=ok lan=1 lock=1 fav=0
+J-R2-join 
+TFJOIN join checking 172.27.32.1:27015
+TFJOIN join ok
+TFHANDSHAKE client addr=172.27.32.1:27015 state=answered tries=1 ms=13 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team Deathmatch" verdict=accepted waiters=1
+TFJOIN join changed This server now plays Team Deathmatch (was Bomb defuse). Join anyway?
+TFJOIN confirm ok
+TFJOIN connect 172.27.32.1:27015
+TFJOIN password ok

@@ -1,0 +1,17 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+J-R4-open 
+TFJOIN open ok
+TFHANDSHAKE client addr=172.27.32.1:27015 state=answered tries=1 ms=108 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" verdict=too-old waiters=1
+TFJOIN state ok
+TFJOINSTATE tab=0 rows=1 shown=1 pending=0 removed=0 note="Your version 0.9.0 is too old for this server (it accepts 1.0.0 to below 2.0.0)."
+TFJOINROW addr=172.27.32.1:27015 name="P15ax evidence" mode="Bomb defuse" map=de_dust2_cz version=1.0.0 players=1/4 ping=6 state=greyed lan=1 lock=0 fav=0
+TFJOIN select ok
+J-R4-join-trusting-the-old-list 
+TFJOIN join checking 172.27.32.1:27015
+TFJOIN join ok
+TFHANDSHAKE client addr=172.27.32.1:27015 state=answered tries=1 ms=13 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" verdict=too-old waiters=1
+TFJOIN join trusted not-accepted (test build)
+TFJOIN connect 172.27.32.1:27015
+Server was reject the connection: Your Tactical Force 0.9.0 is too old for this server (it accepts 1.0.0 to below 2.0.0).
+Server was reject the connection: Your Tactical Force 0.9.0 is too old for this server (it accepts 1.0.0 to below 2.0.0).

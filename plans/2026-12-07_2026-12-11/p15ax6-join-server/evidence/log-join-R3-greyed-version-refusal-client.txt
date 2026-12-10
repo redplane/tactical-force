@@ -1,0 +1,13 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+J-R3-greyed 
+TFJOIN open ok
+TFHANDSHAKE client addr=192.168.100.11:27015 state=answered tries=1 ms=36 version=2.1.0 accepts=2.0.0..3.0.0 gameplay="Bomb defuse" verdict=too-old waiters=1
+TFJOIN state ok
+TFJOINSTATE tab=0 rows=1 shown=1 pending=0 removed=0 note="Your version 1.0.0 is too old for this server (it accepts 2.0.0 to below 3.0.0)."
+TFJOINROW addr=192.168.100.11:27015 name="P15ax evidence" mode="Bomb defuse" map=de_dust2_cz version=2.1.0 players=0/4 ping=107 state=greyed lan=1 lock=1 fav=0
+TFJOIN select ok
+TFJOIN join checking 192.168.100.11:27015
+TFJOIN join ok
+TFHANDSHAKE client addr=192.168.100.11:27015 state=answered tries=1 ms=13 version=2.1.0 accepts=2.0.0..3.0.0 gameplay="Bomb defuse" verdict=too-old waiters=1
+TFJOIN join refused not-accepted

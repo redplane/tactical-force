@@ -1,0 +1,10 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+B-legacy-200-rows-over-8-servers 
+TFHANDSHAKE legacy on
+TFHANDSHAKE burst done answered=176 no-answer=24
+B-queue-200-rows-over-8-servers 
+TFHANDSHAKE legacy off
+TFHANDSHAKE burst done answered=200 no-answer=0
+B-queue-1600-rows-over-8-servers 
+TFHANDSHAKE burst done answered=1600 no-answer=0
