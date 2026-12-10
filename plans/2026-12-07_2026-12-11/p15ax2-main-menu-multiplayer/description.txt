@@ -1,0 +1,44 @@
+P15ax.2: main menu and Multiplayer screen (Options, Multiplayer, Quit; Create server and Join server)
+
+Feature: F15ax.2 (features.md, P15ax). Goal: goal.md in this sprint's root, approved by the human 2026-12-10 (points 1-6, OQ1-OQ3,
+OQ6, OQ9, OQ11, OQ14).
+Depends on: none. (P15ax.1 adds the version line to the main menu; whichever merges later rebases.)
+
+USER STORY
+As a player, I want a main menu with only Options, Multiplayer and Quit, and a Multiplayer screen with Create server and Join
+server, so that starting or finding a Tactical Force match is two clicks and I can never leave the mod by mistake.
+
+ACCEPTANCE CRITERIA
+Main menu
+- Given the game has started and no game is running, when the main menu shows, then its items are exactly, top to bottom:
+  Options, Multiplayer, Quit. (Loadouts stays on the main menu, below Multiplayer, only until P15ax.4 moves it into Create
+  server; P15ax.4 removes it from here.)
+- Given a game is running (multiplayer, or a single-player map started from the console), when the player opens the menu, then
+  it also shows Resume Game and Disconnect, and nothing else beyond the items above: no Save Game, no Load Game.
+- Console, New Game, Training Room, Load Game, Change game and Previews are never shown, in the test build or the real build.
+- The `~` key still opens the console in both builds (only the button goes).
+- There is no menu path to switch to another game or mod; the game is always Tactical Force.
+- There is no menu path to start, load or save a single-player game (single-player stays reachable from the console only).
+- Options opens today's Options screen, unchanged. Quit quits as today.
+
+Multiplayer screen
+- Given the main menu, when the player picks Multiplayer, then the screen titled "Multiplayer" shows exactly, top to bottom:
+  Create server, Join server, Customize (player name and model), Controls, Done.
+- Internet game and LAN game are no longer shown anywhere in the menu.
+- Every label, title and hint that named the multiplayer screen ("Multiplayer game" and similar) reads "Multiplayer".
+- Create server opens the create-server screen; Join server opens the server list (their contents are P15ax.4 and P15ax.6; until
+  then they open today's create-game screen and today's Internet server list, or the closest equivalent). Customize and Controls
+  open today's screens. Done returns to the main menu.
+
+EDGE CASES
+- Escape on the Multiplayer screen behaves like Done.
+- Keyboard and mouse navigation skip no item and reach no removed item (no hidden or greyed leftovers).
+- A menu opened during a running game and then closed with Resume Game returns to the game unchanged.
+- Disconnect while in a game returns to the main menu showing exactly Options, Multiplayer, Quit (plus Loadouts until P15ax.4).
+- The real build and the test build show the same items.
+
+OUT OF SCOPE
+- The Create server form and the Loadouts move (P15ax.4); the Join server list (P15ax.6).
+- Blocking the engine from being started for another game from outside the mod (command line, another shortcut).
+- Removing the console itself or the `~` key.
+- A visual restyle (background, logo, fonts).
