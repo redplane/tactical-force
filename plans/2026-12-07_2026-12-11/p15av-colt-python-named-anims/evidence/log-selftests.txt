@@ -1,0 +1,43 @@
+# test build, de_dust2_cz, worktree dist, TF_LOADOUT_DIR scratch
+tf_accuracy_selftest: 364 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_bot_selftest: 409 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+tf_loadout_selftest: 203 passed, 0 failed
+tf_melee_selftest: 168 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+tf_scope_selftest: 161 passed, 0 failed
+tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 726 passed, 0 failed
+tf_view_tilt_selftest: 28 passed, 0 failed
+tf_weapon_anim_selftest: 157 passed, 0 failed
+tf_weapons_selftest: 1055 passed, 0 failed
+FAIL lines: 0
+PASS last shot registry: USP, Glock 17 and SG 552 -1 (named set), every row -1 (P15av: the Colt joins the named set), the others (the C4 included) -1 (no last-shot sequence)
+PASS last shot registry: the Colt and the USP declare none (P15p / P15av: the named set owns its last shot)
+PASS P15av last shot: no registry row declares a last-shot index (every lastShotAnim == -1); the named set owns the last shot
+PASS P15av Colt: the first Deploy waits draw_initial (1.6 s), a second one draw (0.567 s)
+PASS P15av Colt: a shot sets the shoot-animation end to the shoot length (the reload waits for it)
+PASS P15av Colt: the next shot comes at the 0.75 s cycle
+PASS P15av Colt: the round that empties the cylinder uses no P14i last-shot pose (the named set plays shoot_empty)
+PASS P15av Colt reload 3 -> 6: clip 6 reserve 27 (wanted 6 / 27), never 7
+PASS P15av Colt reload 0 -> 6: clip 6 reserve 24 (wanted 6 / 24), never 7
+PASS P15av Colt reload 6 refused: clip 6 reserve 30 (wanted 6 / 30), never 7
+PASS P15av Colt reload no reserve refused: clip 3 reserve 0 (wanted 3 / 0), never 7
+PASS P15av Colt reload 5 + 1 -> 6: clip 6 reserve 0 (wanted 6 / 0), never 7
+PASS P15p / P15q / P15u / P15w / P15aa / P15ab / P15ah / P15aj / P15am / P15an / P15ao / P15ap / P15ar registry: the HK USP, the Glock 17, the SG 552, the AK-47, the AUG A1, the AWP, the AR-10, the MP7, the MP5 (P15au.2), the P90,
+PASS P15p non-migrated weapon (C4, P15av): no named set, no holster wait, StartHolster refuses (instant switch as today)
+PASS P15av: the Colt Python context runs on the named set
+PASS P15av Colt: named set, the fallback lengths per role (draw 0.567, draw_initial 1.6, shoot 0.743, reload 2.853, holster 0.433, idle 0)
+PASS P15av Colt installed model: draw 0.567, draw_initial 1.6, draw_empty 0.567, shoot 0.743, shoot_empty 0.743, reload 2.853, reload_empty 2.853, holster 0.433, holster_empty 0.433 s (within 1 ms)
+PASS P15av Colt: COLTPYTHON_NAMED_ANIMS, no last-shot index (-1), the registry row says namedAnims

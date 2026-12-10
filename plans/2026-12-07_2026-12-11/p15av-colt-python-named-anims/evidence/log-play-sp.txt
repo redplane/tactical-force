@@ -1,0 +1,75 @@
+# P15av SP (de_dust2_cz, test build, scratch TF_LOADOUT_DIR): Colt Python on the human models, server-side TFWANIM / TFRELOAD / TFSWITCH lines
+P15AV_SP_BEGIN 
+TFSWITCH instant from=knife to=colt-python side=server p=1
+TFWANIM set w=colt-python model=read missing=none side=server p=1
+TFWANIM draw w=colt-python role=draw_initial seq=3 len=1.6000 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AV_SP_FIRE 
+TFSHOT fire clip=5
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=4
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=3
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=2
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=1
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=0
+TFWANIM shoot w=colt-python role=shoot_empty seq=6 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+P15AV_SP_EMPTY_POSE 
+P15AV_SP_SWITCH_EMPTY 
+TFSWITCH instant from=colt-python to=mp5-navy side=server p=1
+TFWANIM set w=mp5-navy model=read missing=none side=server p=1
+TFWANIM draw w=mp5-navy role=draw_initial seq=3 len=2.1892 src=model side=server p=1
+TFWANIM idle w=mp5-navy role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM holster w=mp5-navy role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=mp5-navy to=colt-python len=0.4333 side=server p=1
+TFSWITCH complete from=mp5-navy to=colt-python side=server p=1
+TFWANIM draw w=colt-python role=draw_empty seq=4 len=0.5667 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+TFWANIM holster w=colt-python role=holster_empty seq=10 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=colt-python to=mp5-navy len=0.4333 side=server p=1
+TFSWITCH complete from=colt-python to=mp5-navy side=server p=1
+TFWANIM draw w=mp5-navy role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM idle w=mp5-navy role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM holster w=mp5-navy role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=mp5-navy to=colt-python len=0.4333 side=server p=1
+TFSWITCH complete from=mp5-navy to=colt-python side=server p=1
+TFWANIM draw w=colt-python role=draw_empty seq=4 len=0.5667 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+P15AV_SP_RELOAD_EMPTY 
+TFRELOAD start clip=0 reserve=30 target=6 load=6
+TFWANIM reload w=colt-python role=reload_empty seq=8 len=2.8529 src=model side=server p=1
+TFRELOAD done clip=6 reserve=24
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AV_SP_FIRE2 
+TFSHOT fire clip=5
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=4
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AV_SP_RELOAD_PARTIAL 
+TFRELOAD start clip=4 reserve=24 target=6 load=2
+TFWANIM reload w=colt-python role=reload seq=7 len=2.8529 src=model side=server p=1
+TFRELOAD done clip=6 reserve=22
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AV_SP_SWITCH 
+TFWANIM holster w=colt-python role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=colt-python to=mp5-navy len=0.4333 side=server p=1
+TFSWITCH complete from=colt-python to=mp5-navy side=server p=1
+TFWANIM draw w=mp5-navy role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM idle w=mp5-navy role=idle seq=0 len=0.0000 src=model side=server p=1
+TFWANIM holster w=mp5-navy role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=mp5-navy to=colt-python len=0.4333 side=server p=1
+TFSWITCH complete from=mp5-navy to=colt-python side=server p=1
+TFWANIM draw w=colt-python role=draw seq=2 len=0.5667 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AV_SP_END 

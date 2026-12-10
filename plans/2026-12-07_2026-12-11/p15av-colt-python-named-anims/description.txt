@@ -1,0 +1,62 @@
+P15av: the Colt Python on the human's new v_ and p_ models and the named 11-animation set
+
+Feature: none yet (the product-owner is asked to add a P15av entry to features.md). Requested by the human 2026-12-10 and brought
+straight to the architect (no product-owner round, as P15au.2); this description was written by the ARCHITECT from the human's
+request. The human said "I only care about the final result": the requirement and the design are approved with this request.
+Depends on: P11i (the Colt Python), P15p / P15u (the named 11-animation set, TestMigratedModelsComplete), P15r (target_view tilt),
+P13p (p_ model as the world model, ground rows), P15au.1 (the gun base CBasePlayerGun, which the Colt already derives from).
+
+THE HUMAN'S REQUEST (2026-12-10)
+"I have updated the colt python model in D:\big-projects\tactical-force\skins\build_colt-python. Bring it to the game."
+
+WHAT THE ARCHITECT FOUND (2026-12-10)
+- The build folder holds v_colt-python.mdl and p_colt-python.mdl (both compiled 2026-12-10 09:22 / 09:25), their QCs, SMDs,
+  v_sequences.json and compile logs. It is a third-party derived asset: never committed.
+- The installed Colt Python today is still the P11i download (a CS Desert Eagle reskin, models v_deagle.mdl / p_deagle.mdl renamed
+  to v_colt-python.mdl / p_colt-python.mdl by the pinned rows of scripts\import-dev-assets.bat). There is NO "call :skin" line for
+  the Colt Python, so the human's models have never reached an install.
+- The new v_ model is right-handed and holds exactly the named 11-animation set, found by name: idle, idle_empty, draw, draw_initial,
+  draw_empty, shoot, shoot_empty, reload, reload_empty, holster, holster_empty; a target_view bone (attachments 4-6). Its sound events
+  play weapons/bull_draw.wav and weapons/bull_reload.wav, the two files the P11i block already installs; the shot event 5001 keeps
+  muzzle-flash option 33.
+- The new p_ model has idle (six live rounds) and idle_empty (six spent cases), on the CS player Bip01 skeleton with a gun bone
+  "python" (the old one was the Deagle's "deserteagl"): its geometry and placement differ from the old p_ model.
+- The code (game_shared/weapons/colt_python.{h,cpp}) still picks sequences by the old Deagle index enum (idle1 0, shoot1-2,
+  shoot_empty 3, reload 4, draw 5) and is the last gun with a P14i last-shot index (3). On the new model that plays the wrong
+  animations.
+
+SCOPE
+- The Colt Python moves to the named 11-animation set (CLAUDE.md rule, P15u): no index enum, COLTPYTHON_NAMED_ANIMS true in the
+  registry row; DefaultDeploy / DefaultReload with tf_weapon_anim::kFromSet, SendNamedShootAnim, NamedWeaponIdle, FallbackAnimLength.
+  Template: the HK USP / Glock 17 (pistols on the named set) and the Dragunov migration (P15ar).
+- Revolver rules unchanged: COLTPYTHON_CHAMBER false (6 rounds, never 7), no shell ejection, Semi only.
+- Everything else unchanged: class weapon_coltpython, code colt-python, id 26, Secondary slot (key 2, position 1), damage, cone,
+  Half-Life .357 recoil and 0.75 s cycle, accuracy profile, ammo 357mag, carry 30, armoury item 29, loadout row, the two fire sounds.
+- scripts\import-dev-assets.bat installs both of the human's models with one line "call :skin colt-python" after the pinned rows
+  (the P11i block stays: its sounds, icons and ammo files are still needed; its two model rows are overwritten by the skin line).
+- The ground row in content/tactical-force/data/weapons/weapon_coltpython.json is redone for the new p_ model (the Colt is a
+  Secondary: it has no back row).
+
+ACCEPTANCE CRITERIA
+- Every self-test suite passes in the test build; TestMigratedModelsComplete passes on the installed v_colt-python.mdl.
+- SP and MP, the same in both: draw_initial on the first draw, draw afterwards (draw_empty when empty); shoot on a round, shoot_empty
+  on the round that empties the cylinder, then idle_empty; reload with rounds left (reload, to 6) and from empty (reload_empty, to 6,
+  never 7); switching to another carried weapon plays holster / holster_empty first; the first-person view tilts during draw, reload
+  and holster when the model's target_view bone moves. Logged sequences in evidence/log-play-sp.txt and log-play-mp.txt.
+- The animation lengths come from the model (the rule of every migrated weapon): draw 0.567 s, draw_initial 1.6 s, reload and
+  reload_empty 2.853 s, holster 0.433 s; the shot keeps the 0.75 s cycle.
+- The Colt lies on the ground with the new p_ model, centred and resting on the floor (TestGroundModelSingleSource), tuned on
+  screenshots (standing view and close side view); third-person screenshot of a player holding it.
+- Real-build smoke run (SP and MP): draw, fire, both reloads, no Host_Error.
+- Runs use a separate install (worktree dist) and TF_LOADOUT_DIR set to a scratch folder; the human's dist\x64 is not touched.
+
+OUT OF SCOPE
+- Removing the now unused P14i last-shot index mechanism from the shared code (a follow-up; see the design, D5).
+- Any handling change (damage, recoil, cycle, accuracy) or a new sound.
+
+EDGE CASES
+- A Colt picked up empty (0 rounds) draws with draw_empty and idles with idle_empty.
+- A reload with 6 rounds loaded or no reserve is refused, as today.
+- A dev install that has not re-run the import keeps the Deagle model: the named set finds only the roles the Deagle names (with the
+  base-role aliases), missing roles use the FallbackAnimLength constants (no crash), and TestMigratedModelsComplete fails naming the
+  missing sequences, so the import has to be re-run.

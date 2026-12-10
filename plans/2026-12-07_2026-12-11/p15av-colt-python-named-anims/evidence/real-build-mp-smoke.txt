@@ -1,0 +1,37 @@
+# real build (BUILD_KIND game), MP listen server +maxplayers 4 +tf_mode classic, a second client connected: the same sequence
+P15AV_REAL_BEGIN 
+TFWANIM set w=colt-python model=read missing=none side=server p=1
+TFWANIM draw w=colt-python role=draw_initial seq=3 len=1.6000 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=5
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=4
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=3
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=2
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=1
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=0
+TFWANIM shoot w=colt-python role=shoot_empty seq=6 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+TFRELOAD start clip=0 reserve=30 target=6 load=6
+TFWANIM reload w=colt-python role=reload_empty seq=8 len=2.8529 src=model side=server p=1
+TFRELOAD done clip=6 reserve=24
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=5
+TFWANIM shoot w=colt-python role=shoot seq=5 len=0.7429 src=model side=server p=1
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+TFRELOAD start clip=5 reserve=24 target=6 load=1
+TFWANIM reload w=colt-python role=reload seq=7 len=2.8529 src=model side=server p=1
+TFRELOAD done clip=6 reserve=23
+TFWANIM idle w=colt-python role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AV_REAL_END 
+second client connected: 1
+Host_Error / Sys_Error lines (host + client): 0 / 0

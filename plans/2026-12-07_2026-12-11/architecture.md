@@ -129,3 +129,30 @@ Module map additions:
 | P15au.1: `CBasePlayerGun`, every gun re-parented, the burst-rounds property (default 3), no behaviour change | `p15au1-gun-base-burst-rounds/` | READY once the human confirms the design (no existing test changes) |
 | P15au.2: the MP5 (CS MP5 Navy, Full-Auto + 2-round Burst), loadout row, armoury item 0 (MP7 on TF item 100), FGD | `p15au2-mp5/` | READY after P15au.1 (updated 2026-12-10: the human answered Q1 (his own `build_mp5\p_mp5.mdl`), Q2 (v_ model recompiled, sounds under `sound/weapons/mp5/mp5_<role>.wav`) and Q3; Q4-Q7 defaults kept; the existing-test changes of design 8.2 not objected to, re-listed at the plan gate). Non-blocking: the draw / retract sound sources (design D12) and the reading of Q3 (D11) |
 | P15au.3: move the gun state from `CBaseWeaponContext` into `CBasePlayerGun` | `p15au3-gun-state-move/` | approved by the human 2026-12-10; description.txt written by the product-owner (from the P15au.1 design section 7). **Architecture design pending: written after P15au.2 is done**; it changes four self-test probes (confirmation at its own design gate) |
+
+## P15av / P15aw - the Colt Python on the human's models, and the TMP (architect 2026-12-10; requested by the human directly, approved with the request)
+
+Requested 2026-12-10 without a product-owner round (as P15au.2); the `description.txt` files were written by the architect and the `features.md`
+entries are still to be added by the product-owner. The human: "I only care about the final result" (requirement and design approved with the request).
+
+- **P15av** moves the Colt Python (`weapon_coltpython`, id 26, Secondary) to the named 11-animation set on the human's right-handed `build_colt-python`
+  v_ and p_ models (`call :skin colt-python`), retunes its ground row for the new p_ model, and keeps every revolver rule (no chamber, 6 rounds, no shells).
+  It removes the last P14i last-shot index from the registry; the P14i code path stays, unused, and its removal is proposed as a follow-up.
+- **P15aw** adds the TMP: `weapon_tmp` (code `tmp`, id 40, Primary position 17), the CS TMP numbers (9 mm shared with the Glock 17 and the MP5, damage
+  20 / 0.85, 0.07 s), Semi + Full-Auto (born Full-Auto), chamber 30 + 1, sustained-accuracy defaults, not suppressed, CS armoury item 1 (the old "item 1
+  unmapped" self-test probe moves to item 16), the human's `build_tmp` models, fire sound = CS `mp5-1.wav` renamed, the model's baked `tmp_*` reload sounds
+  from the CS MP5 clicks. The suppressor in `build_tmp` is out of scope.
+
+| Module | Where | Change |
+|---|---|---|
+| Colt Python | `game_shared/weapons/colt_python.{h,cpp}`, registry row | named set, no index enum |
+| TMP | `game_shared/weapons/tmp.{h,cpp}`, `server/weapons/weapon_tmp.*`, `client/events/tmp_fire_event.*` | the weapon |
+| tables | `tf_weapon_registry`, `tf_loadout_choice`, `tf_armoury`, `tf_accuracy`, `tf_ballistics`, `tf_carry`, `tf_bot_loadout`, `tf_occlusion`, `item_info.h` | the TMP rows (armoury item 1, `BULLET_PLAYER_9MM_TMP`) |
+
+| Task | Folder | Status |
+|---|---|---|
+| P15av: the Colt Python on the human's v_ / p_ models and the named set | `p15av-colt-python-named-anims/` | READY (approved with the request; the self-test changes of design 6.2 are re-listed at the plan) |
+| P15aw: the TMP (CS TMP, Semi + Full-Auto, chamber), loadout, armoury item 1, FGD | `p15aw-tmp/` | READY (approved with the request; the self-test changes of design 8.2 are re-listed at the plan) |
+
+Order: P15av, then P15aw (both touch `TestNonMigratedUnchanged`, the registry and the skin lines; serialised to avoid conflicts), then P15au.3 so its gun-state
+move covers both. Any order works; whichever merges later rebases.
