@@ -1,0 +1,24 @@
+# MP listen server (+maxplayers 4 +tf_mode classic), test build: the same
+P15AW_ARM_BEGIN 
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFPICKUP weapon_hkusp added, still holding weapon_knife (no auto-switch)
+TFSWITCH instant from=knife to=hk-usp side=server p=1
+tf_dev_armoury: player at (-736 -896 164.031) angles (0 169.997) ground=1
+TFARMOURY removed item=16 at (-736 -896 128.031)
+tf_dev_armoury: item 16 count 1 -> removed
+P15AW_ARM_ITEM1_SEPARATE 
+tf_dev_armoury: player at (-736 -896 164.031) angles (0 169.997) ground=1
+TFARMOURY kept item=1 (TMP) count=1 (ignored, quantity 1) at (-736 -896 128.031)
+TFTRIGGER armoury-default w=tmp mode=full-auto default=full-auto
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFPICKUP weapon_tmp added, still holding weapon_hkusp (no auto-switch)
+TFARMOURY take item=1 weapon=weapon_tmp player=Player result=take-weapon left=0
+tf_dev_armoury: item 1 count 1 -> kept
+P15AW_ARM_SECOND_TAKE_REFUSED 
+tf_dev_armoury: player at (-736 -896 164.031) angles (0 169.997) ground=1
+TFARMOURY kept item=1 (TMP) count=1 (ignored, quantity 1) at (-736 -896 128.031)
+TFTRIGGER armoury-default w=tmp mode=full-auto default=full-auto
+TFCARRY duplicate weapon_tmp clip=30 reserve=90->120 carry=90 cap=120
+TFARMOURY take item=1 weapon=weapon_tmp player=Player result=take-ammo left=0
+tf_dev_armoury: item 1 count 1 -> kept
+P15AW_ARM_END 

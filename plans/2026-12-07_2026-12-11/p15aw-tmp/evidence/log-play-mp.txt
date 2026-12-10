@@ -1,0 +1,156 @@
+# MP listen server + a second client (+maxplayers 4 +tf_mode classic), test build, scratch TF_LOADOUT_DIR: TMP sequence, p=1 is the host
+P15AW_MP_BEGIN 
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFPICKUP weapon_hkusp added, still holding weapon_knife (no auto-switch)
+TFSWITCH instant from=knife to=hk-usp side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=120
+TFPICKUP weapon_tmp added, still holding weapon_hkusp (no auto-switch)
+TFSWITCH instant from=hk-usp to=tmp side=server p=1
+TFWANIM set w=tmp model=read missing=none side=server p=1
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_HOLD 
+P15AW_MP_FULLAUTO 
+TFSHOT fire clip=29 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=28 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=27 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=26 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=25 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=24 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=23 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=22 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=21 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=20 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=19 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=18 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_TO_SEMI 
+TFTRIGGER switch w=tmp from=full-auto to=semi side=server
+TFSHOT fire clip=17 mode=semi
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=16 mode=semi
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=15 mode=semi
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSHOT fire clip=14 mode=semi
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_TO_FULL 
+TFTRIGGER switch w=tmp from=semi to=full-auto side=server
+P15AW_MP_RELOAD_PARTIAL 
+TFRELOAD start clip=14 reserve=90 target=31 load=17
+TFWANIM reload w=tmp role=reload seq=7 len=2.0571 src=model side=server p=1
+TFRELOAD done clip=31 reserve=73
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_EMPTY 
+TFSHOT fire clip=30 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=29 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=28 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=27 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=26 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=25 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=24 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=23 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=22 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=21 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=20 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=19 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=18 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=17 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=16 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=15 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=14 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=13 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=12 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=11 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=10 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=9 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=8 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=7 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=6 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=5 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=4 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=3 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=2 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=1 mode=full-auto
+TFWANIM shoot w=tmp role=shoot seq=5 len=0.6667 src=model side=server p=1
+TFSHOT fire clip=0 mode=full-auto
+TFWANIM shoot w=tmp role=shoot_empty seq=6 len=0.6667 src=model side=server p=1
+TFSHOT dry click (clip 0) latch=1
+TFWANIM idle w=tmp role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+TFSHOT dry click (clip 0) latch=1
+P15AW_MP_RELOAD_EMPTY 
+TFRELOAD start clip=0 reserve=73 target=30 load=30
+TFWANIM reload w=tmp role=reload_empty seq=8 len=2.3714 src=model side=server p=1
+TFRELOAD done clip=30 reserve=43
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_SWITCH_BACK 
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFWANIM holster w=tmp role=holster seq=9 len=0.4667 src=model side=server p=1
+TFSWITCH holster-start from=tmp to=hk-usp len=0.4667 side=server p=1
+TFSWITCH complete from=tmp to=hk-usp side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSLOT slot=1 action=select reason=select weapon=weapon_tmp
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=tmp len=0.4333 side=server p=1
+TFSWITCH complete from=hk-usp to=tmp side=server p=1
+TFWANIM draw w=tmp role=draw seq=2 len=1.0000 src=model side=server p=1
+TFWANIM idle w=tmp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_DROP 
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFDROP weapon_tmp dropped, now holding weapon_hkusp
+TFTRIGGER drop w=tmp mode=full-auto player=1
+TFDROP weapon_tmp clip=30 reserve-packed=0 reserve-left=43 staytime=300 (0 = never)
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+P15AW_MP_PICKUP 
+TFPICKUP weapon_tmp added, still holding weapon_hkusp (no auto-switch)
+TFDROP box taken: weapon_tmp by Player
+TFTRIGGER pickup w=tmp mode=full-auto player=1 source=box
+P15AW_MP_END 
