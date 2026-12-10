@@ -1,0 +1,44 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFCREATE open ok
+J4-refusals 
+TFCREATE room ok
+TFCREATE password ok
+TFCREATE start refused bad-password
+TFCREATE ok refused bad-password
+TFCREATE password ok
+TFCREATE start refused bad-password
+TFCREATE ok refused bad-password
+J4-nomap 
+TFCREATE password ok
+TFCREATE nomap ok
+TFCREATE state ok TFCREATESTATE room="   " mode=default map= label=": deathmatch" type=grey target=grey players=8 password=empty
+TFCREATE start refused no-map
+TFCREATE ok refused no-map
+J4-reopen-restores-maps 
+TFCREATE open ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" mode=default map=de_dust2_cz label="de_dust2_cz: bomb defuse" type=on target=9 players=8 password=empty
+TFCREATE mode ok
+TFCREATE map ok
+TFCREATE target ok
+TFCREATE players ok
+TFCREATE room ok
+TFCREATE password ok
+J4-start 
+TFCREATE start map=fy_dust_c11 mode=ffa target=13 players=14 room="Remember me" password=set
+TFCREATE 3.5 ok started
+TFSERVER hostname="Remember me" password=set maxplayers=14 public=1 mode=ffa target=9
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=fy_dust_c11 setting="ffa"
+TFLOADOUT map-rule map=fy_dust_c11 rule=melee-only source=name
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=free-for-all sp=0 map-rule=melee-only
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=free-for-all sp=0 map-rule=melee-only
+TFFFA start match=1 players=1 timelimit=10 fraglimit=30 t=1.0
+J5-reopen-remembered 
+TFCREATE open ok
+TFCREATE state ok TFCREATESTATE room="Remember me" mode=ffa map=fy_dust_c11 label="fy_dust_c11: deathmatch, melee only" type=grey target=grey players=14 password=empty
+J6-loadouts-in-game 
+TFCREATE loadouts
+TFCREATE loadouts ok
+TFMENUITEMS menu=CTFLoadoutMenu focus= items=LOADOUTS|No profile|Back|No profile.
+TFMENUITEMS menu=CTFCreateServerMenu focus= items=Create server|OK|Loadouts|Cancel|Room name|Mode|Map|Type|Target|Players|Password|Rounds
+TFCREATE state ok TFCREATESTATE room="Remember me" mode=ffa map=fy_dust_c11 label="fy_dust_c11: deathmatch, melee only" type=grey target=grey players=14 password=empty
