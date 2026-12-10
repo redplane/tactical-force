@@ -1,0 +1,12 @@
+P15ay.4: the Galil gets a Semi fire mode (Semi and Full-Auto, switched with T)
+
+Feature: F15ay.4 (features.md). Requested by the human 2026-12-11, verbatim: "Galil must have semi-auto firing mode". Small follow-up decided by the
+coordinator: no architect round. Depends on P15ay.2 (the Galil), P15aw (the TMP) and P15au.2 (the MP5 Semi), whose mode handling it copies.
+This SUPERSEDES the P15ay.2 description's "Full-Auto only; the fire-mode key is refused" rule (p15ay2-galil/description.txt, acceptance criterion 2).
+
+ACCEPTANCE CRITERIA
+- The Galil has two fire modes, Semi and Full-Auto, switched with T (switch_fire_mode), exactly like the TMP and the MP5's Semi.
+- Born in Full-Auto (as the CS Galil); an armoury Galil gives Full-Auto.
+- Semi fires one round per trigger pull (holding the trigger fires one round) at the same cycle (0.0875 s) and the same CS numbers (damage, range, spread, recoil).
+- The sustained-fire accuracy drop is applied once per round, in both modes.
+- The same in single-player and multiplayer. Bots keep their current behaviour.

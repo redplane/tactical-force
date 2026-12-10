@@ -312,3 +312,10 @@ rewrite existing entries.
   - Armoury item 22 gives the Galil; the FGD lists it (CRLF kept). Rifleman bots can carry it (multiplayer).
   - The same in SP and MP.
 - **Out of scope:** optics variations, a fold sound, Semi or Burst modes, NPCs with the Galil.
+
+### F15ay.4: the Galil gets a Semi fire mode (`p15ay4-galil-semi/`)
+
+- **Priority:** Must. **Depends on:** F15ay.2. Requested by the human 2026-12-11: "Galil must have semi-auto firing mode" (no architect round).
+- **User story:** As a player, I want to switch the Galil between Semi and Full-Auto with T, as on the TMP and the MP5, so that I can fire it one round at a time.
+- **Acceptance criteria (summary; full list in `description.txt`):** modes Semi and Full-Auto, born in Full-Auto, an armoury Galil gives Full-Auto; Semi fires one round per
+  trigger pull at the same cycle and CS numbers; sustained-accuracy drop once per round; SP and MP the same; bots unchanged. Supersedes the P15ay.2 fire-mode rule.
