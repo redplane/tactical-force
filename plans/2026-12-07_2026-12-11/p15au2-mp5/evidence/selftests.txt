@@ -1,23 +1,11 @@
-# test build, de_dust2_cz, worktree dist
-PASS table: MP5 ground spread by shot 0..10
-PASS table: MP5 maximum air 0.15, TF moving 0.045, ducking 0.015
-PASS table: MP5 air is x5 of ground
-PASS sequence: MP5 30 shots hit the 0.0300 cap from the 10th shot
-PASS sequence: MP5 0.2 s pause is unchanged
-PASS sequence: MP5 0.6 s pause is partial (kEff 7, 0.0269)
-PASS sequence: MP5 0.8 s pause is resting (spread 0)
-PASS frame rate: MP5 burst identical across 30/60/144/1000 Hz stepping (1e-6)
-PASS P13b MP7 standing spread by shot 0..10 equals the CS MP5 Navy table (0, 0.0182 .. 0.0296, 0.0300)
-PASS P13b MP7 equals the MP5 Navy fixture in every tier, shot count and age; Secondary equals Primary (one bullet mode)
+# test build, de_dust2_cz (separate dist), after the Semi change
 tf_accuracy_selftest: 364 passed, 0 failed
 tf_bomb_selftest: 288 passed, 0 failed
 tf_bot_selftest: 409 passed, 0 failed
 tf_corpse_selftest: 35 passed, 0 failed
-PASS DetectShot message with shots increased and spread 0 (MP5 first shot) -> shot
 tf_crosshair_selftest: 211 passed, 0 failed
 tf_eye_selftest: 71 passed, 0 failed, 0 skipped
 tf_grenade_selftest: 181 passed, 0 failed
-PASS weapon table: the Scout's ItemInfo ( when the client knows it ) is slot 0, position 15, inside the table (P15au.2: the table has 32 positions now, the MP5 is 16)
 tf_hud_selftest: 200 passed, 0 failed
 tf_loadout_selftest: 203 passed, 0 failed
 tf_melee_selftest: 168 passed, 0 failed
@@ -27,48 +15,11 @@ tf_mode_selftest: 165 passed, 0 failed
 tf_nav_selftest: 145 passed, 0 failed
 tf_npc_selftest: 372 passed, 0 failed
 tf_occlusion_selftest: 54 passed, 0 failed
-PASS P14w the MP7 keeps the MP5 hold
 tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
 tf_scope_selftest: 161 passed, 0 failed
 tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
-PASS MP5: born in Full-Auto, modes Full-Auto and Burst, no Semi
-PASS MP5: rounds per burst is 2 (CBasePlayerGun::BurstRounds; the default of the property is 3)
-PASS MP5: T toggles Full-Auto -> Burst -> Full-Auto (the missing Semi is skipped)
-PASS MP5 sustained-fire accuracy: the defaults (1 % per round, 70 %, 1.5 s); a burst of 2 drops 2 points
-PASS MP5: named set; FallbackAnimLength from the v_ model's frame counts (used only when the model cannot be read)
-PASS MP5: SetTriggerMode refuses Semi, 0 and 3; accepts Burst and Full-Auto
-PASS MP5 Full-Auto: Fire held 1 s -> 12 to 14 rounds, each at least 0.075 s (+-1 frame) after the last
-PASS MP5 Burst: Fire held 2 s -> one burst of 2 rounds, clip 31 -> 29
-PASS MP5 Burst: the 2nd round comes 0.075 s after the 1st (+-1 frame)
-PASS MP5 Burst: a burst counts as one shot for the spread, nothing is left running after it
-PASS MP5 Burst: a pull at 0.30 s (inside the 0.55 s cycle) fires nothing more
-PASS MP5 Burst: a pull after 0.55 s starts the next burst (1 round left to fire)
-PASS MP5 Burst: one round left -> 1 round, the burst ends silently at the empty clip
-PASS MP5 Burst: Holster mid-burst ends the burst
-PASS MP5 Burst: a standing pull kicks up 0.25 (the CS MP5 Navy up_base), round 2 adds nothing
-PASS MP5 tactical reload: clip 20 -> 31 (30 + the chambered round), reserve 90 -> 79
-PASS MP5 empty reload: clip 0 -> 30, reserve 90 -> 60
-PASS MP5 Burst: 31 rounds (30 + chambered) are all fired, the last burst ends on the empty clip
-tf_trigger_selftest: 721 passed, 0 failed
+tf_trigger_selftest: 723 passed, 0 failed
 tf_view_tilt_selftest: 28 passed, 0 failed
-PASS P15p / P15q / P15u / P15w / P15aa / P15ab / P15ah / P15aj / P15am / P15an / P15ao / P15ap / P15ar registry: the HK USP, the Glock 17, the SG 552, the AK-47, the AUG A1, the AWP, the AR-10, the MP7, the MP5 (P15au.2), the P90, the FAMAS G2, the MAC-10, the M4A1, the Scout and the Dragunov run on the named set; the other weapons keep their index lists
 tf_weapon_anim_selftest: 153 passed, 0 failed
-PASS Count 15 (P15q: the SG 552 is appended), At( 4 ) is item 20, At( 5 ) is item 7, At( 6 ) is item 21, At( 7 ) is item 100 (P15au.2: the MP7 is a TF item), At( 8 ) is item 2, At( 9 ) is item 9
-PASS registry: weapon_mp5navy and mp5-navy -> the MP5 row (never the MP7's); mp5navy and mp5 are no registry names (P15au.2, was OQ-M1)
-PASS MP5 constants: id 39, clip 30 (+1 chambered), give 30, carry 90, weight 25 / 3.4 kg, damage 26, range modifier 0.84, cycle 0.075, reload 2.63, 9 mm, 2-round burst
-PASS MP5 asset names follow the convention with the code mp5-navy (v_ and p_ only, no w_)
-PASS MP5: id 39 fits the back weapon id (6 bits), the floor tag and the playerclass carrier
-PASS MP5: the existing 9 mm row shared with the Glock 17 (max carry 120), DefaultCarry 90, no new ammo type
-PASS MP5 chamber: a reload with rounds left gives 31, from empty 30
-PASS GetBulletDef 9MM_MP5 -> 26 / 0.84 / 8192, appended after the Scout bullet
-PASS MP5: the Glock 17 bullet row (28 / 0.75) is a different row and stays
-PASS MP5: its own accuracy profile with the MP7's CS MP5 Navy numbers; SMG muzzle flash
-PASS armoury: Find( 0 ) -> weapon_mp5navy (p_ model), MP5 Navy, appended at index 19
-PASS armoury MP5: a new MP5 from a display starts in Full-Auto (no Semi to prefer)
-PASS armoury MP5: primary free -> TakeWeapon, another primary -> RefuseSlotFull, held -> TakeAmmo (the slot rule)
-PASS MP5 ItemInfo: Primary (slot 0), position 16 (below MAX_WEAPON_POSITIONS), clip 30, id 39, weight 25, 9 mm max 120, select-on-empty
-PASS MP5: MAX_WEAPON_POSITIONS is 32 (positions 0-15 are taken)
-PASS MP5 context: named set, p_ model, dry-fire sound, a new weapon holds 30, born in Full-Auto, a gun with 2 rounds per burst
-PASS P15au.1 gun base: BurstRounds() is 3 for the FAMAS G2 and the SG 552, 2 for the MP5 (P15au.2) and 0 for every other gun; SupportsBurst() agrees
 tf_weapons_selftest: 1054 passed, 0 failed
 tf_npc_server_selftest: 8 passed, 0 failed

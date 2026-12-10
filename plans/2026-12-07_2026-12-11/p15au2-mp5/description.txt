@@ -1,4 +1,4 @@
-P15au.2: the MP5 (Counter-Strike MP5 Navy handling, 2-Round Burst and Full-Auto), loadout and armoury_entity
+P15au.2: the MP5 (Counter-Strike MP5 Navy handling, Semi, 2-Round Burst and Full-Auto), loadout and armoury_entity
 
 Feature: F15au (MP5 and the gun base). Requested by the human 2026-12-10, brought straight to the architect (no
 product-owner round). This description was written by the ARCHITECT from the human's request; the product-owner is
@@ -15,14 +15,15 @@ THE HUMAN'S REQUEST (2026-12-10)
      mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav), mapped onto the
      project's asset convention and installed only by scripts\import-dev-assets.bat, never committed.
 2. The loadout can choose it (Primary slot), and armoury_entity gives it (FGD updated, CRLF kept).
-3. Fire modes: 2-Round Burst and Full-Automatic only.
+3. Fire modes: Semi, 2-Round Burst and Full-Automatic (the human added Semi on 2026-12-10, after the first design said "Burst and Full-Auto only").
 4. The MP5 sets the gun's burst-rounds property to 2 (P15au.1; the default is 3).
 
 ACCEPTANCE CRITERIA
 - The MP5 fires, reloads, draws and holsters like the Counter-Strike MP5 Navy: 30-round magazine of 9 mm, damage
   26, range modifier 0.84, the CS MP5 Navy spread and recoil, 0.075 s between rounds in Full-Auto; it keeps a
   round in the chamber (a reload with a round loaded gives 30 + 1, from empty 30).
-- It has two fire modes, Full-Auto and 2-Round Burst, switched with T; no Semi. One pull in Burst fires 2
+- It has three fire modes, Semi, Full-Auto and 2-Round Burst, switched with T in the FAMAS order Semi -> Full-Auto ->
+  Burst -> Semi (from the default Full-Auto, T gives Burst, then Semi). One pull in Semi fires 1 round; one pull in Burst fires 2
   rounds. It is born in Full-Auto and an armoury MP5 is in Full-Auto.
 - Sustained-fire accuracy uses the defaults (drop 1 % per round, every burst round counts; min 70 %; 1.5 s).
 - All 11 named animations play from the human's v_ model; the view tilts by its target_view bone.
@@ -58,7 +59,7 @@ ACCEPTANCE CRITERIA
 - Everything behaves the same in single-player and multiplayer.
 
 OUT OF SCOPE
-- Suppressor, sights or attachments; a Semi mode; a per-weapon fire-mode switch sound.
+- Suppressor, sights or attachments; a per-weapon fire-mode switch sound.
 - NPCs carrying the MP5.
 
 EDGE CASES
