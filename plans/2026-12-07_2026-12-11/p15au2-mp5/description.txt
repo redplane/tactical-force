@@ -1,4 +1,4 @@
-P15au.2: the MP5 (Counter-Strike MP5 Navy handling, 2-Round Burst and Full-Auto), loadout and armoury_entity
+P15au.2: the MP5 (Counter-Strike MP5 Navy handling, Semi, 2-Round Burst and Full-Auto), loadout and armoury_entity
 
 Feature: F15au (MP5 and the gun base). Requested by the human 2026-12-10, brought straight to the architect (no
 product-owner round). This description was written by the ARCHITECT from the human's request; the product-owner is
@@ -15,14 +15,15 @@ THE HUMAN'S REQUEST (2026-12-10)
      mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav), mapped onto the
      project's asset convention and installed only by scripts\import-dev-assets.bat, never committed.
 2. The loadout can choose it (Primary slot), and armoury_entity gives it (FGD updated, CRLF kept).
-3. Fire modes: 2-Round Burst and Full-Automatic only.
+3. Fire modes: Semi, 2-Round Burst and Full-Automatic (the human added Semi on 2026-12-10, after the first design said "Burst and Full-Auto only").
 4. The MP5 sets the gun's burst-rounds property to 2 (P15au.1; the default is 3).
 
 ACCEPTANCE CRITERIA
 - The MP5 fires, reloads, draws and holsters like the Counter-Strike MP5 Navy: 30-round magazine of 9 mm, damage
   26, range modifier 0.84, the CS MP5 Navy spread and recoil, 0.075 s between rounds in Full-Auto; it keeps a
   round in the chamber (a reload with a round loaded gives 30 + 1, from empty 30).
-- It has two fire modes, Full-Auto and 2-Round Burst, switched with T; no Semi. One pull in Burst fires 2
+- It has three fire modes, Semi, Full-Auto and 2-Round Burst, switched with T in the FAMAS order Semi -> Full-Auto ->
+  Burst -> Semi (from the default Full-Auto, T gives Burst, then Semi). One pull in Semi fires 1 round; one pull in Burst fires 2
   rounds. It is born in Full-Auto and an armoury MP5 is in Full-Auto.
 - Sustained-fire accuracy uses the defaults (drop 1 % per round, every burst round counts; min 70 %; 1.5 s).
 - All 11 named animations play from the human's v_ model; the view tilts by its target_view bone.
@@ -33,15 +34,23 @@ ACCEPTANCE CRITERIA
   MP5 Navy (the human, 2026-12-10: "Change mp7 in armoury entity to weapon_mp7 instead of weapon_mp5"): it moves to
   Tactical Force armoury item 100, labelled "weapon_mp7 [TF]". Consequence: on a retail CS map, an item-0 armoury (or
   one with no item key) now gives the MP5; an MP7 armoury exists only on TF-FGD maps or via tf_dev_armoury 100.
-- Identity: class weapon_mp5navy, wire token mp5navy, display name "MP5".
-- Stand-in sounds (installed at the model's paths, sound/weapons/mp5/mp5_<role>.wav, an accepted deviation from the
+- Identity: class weapon_mp5navy, wire token mp5navy, display name "MP5". Asset code (the human, 2026-12-10, overriding the
+  first design): mp5-navy (class = weapon_ + code without hyphens, so the registry naming rule holds with no exception):
+  models/weapons/mp5-navy/{v,p}_mp5-navy.mdl, sound/weapons/mp5-navy/mp5-navy.wav, sprites/weapons/mp5-navy/<role>_mp5-navy.spr,
+  import line "call :skin mp5-navy mp5" (the human's source folder stays build_mp5). The compiled v_ model still plays its
+  sounds from baked paths weapons/mp5/mp5_<role>.wav, so those six files stay in sound/weapons/mp5/ until the human recompiles
+  the model with weapons/mp5-navy/ paths.
+- The MP7's asset code becomes mp-7 (the human, 2026-12-10; class weapon_mp7 stays): models/weapons/mp-7/{v,p}_mp-7.mdl, its
+  sounds and sprites under weapons/mp-7/, "call :skin mp-7 mp7". Paths baked into the MP7's v_ model (weapons/mp5_clipout.wav,
+  mp5_clipin.wav, mp5_slideback.wav) are left as they are. The MP7 behaves and sounds exactly as before.
+- Stand-in sounds (installed at the model's paths, sound/weapons/mp5/mp5_<role>.wav (the model's baked folder, not mp5-navy), an accepted deviation from the
   <role>_mp5.wav convention): fire <- mp5-1.wav; bolt release <- mp5_boltslap; draw <- CS de_deploy.wav;
   retract <- mp5_safety.
 - Burst timing (defaults kept): the 2nd round comes 0.075 s after the 1st; the next pull comes 0.55 s after the 1st
   round. The HUD shows 3 bullet icons in Burst mode.
 - Ammo: 9 mm, shared with the Glock 17 (max carry 120; the weapon gives 30 + 90 reserve). Movement speed comes from the
   real weight, 3.4 kg, through tf_speed, never from a CS number.
-- Data files and assets: weapon_mp5navy.json with the back and ground rows; the line call :skin mp5 in
+- Data files and assets: weapon_mp5navy.json with the back and ground rows; the line call :skin mp5-navy mp5 in
   scripts\import-dev-assets.bat; screenshots for the human (back: right side and behind-right; ground: standing view
   and close side view).
 - The p_ model is the human's own build_mp5\p_mp5.mdl (idle, idle_empty); the v_ model's sounds live under
@@ -50,7 +59,7 @@ ACCEPTANCE CRITERIA
 - Everything behaves the same in single-player and multiplayer.
 
 OUT OF SCOPE
-- Suppressor, sights or attachments; a Semi mode; a per-weapon fire-mode switch sound.
+- Suppressor, sights or attachments; a per-weapon fire-mode switch sound.
 - NPCs carrying the MP5.
 
 EDGE CASES
