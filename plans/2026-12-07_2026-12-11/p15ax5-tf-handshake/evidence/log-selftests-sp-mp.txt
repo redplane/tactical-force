@@ -1,0 +1,49 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+F-selftests 
+tf_handshake_selftest: 24 passed, 0 failed
+tf_version_selftest: 33 passed, 0 failed
+tf_locked_rules_selftest: 37 passed, 0 failed
+tf_create_server_selftest: 34 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+F-sp 
+Spawn Server: fy_dust_c11
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Deathmatch" id=5e16774673b38295
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=default map=fy_dust_c11 setting=""
+TFHANDSHAKE accept name="Linh Nguyen" version=1.0.0
+TFHANDSHAKETEST single-player ok sv_tf_handshake is 1
+TFHANDSHAKETEST single-player ok version 1.0.0, accepts 1.0.0 to below 2.0.0
+TFHANDSHAKETEST single-player ok sv_tf_gameplay names the game play really running
+TFHANDSHAKETEST single-player ok sv_tf_id has 16 characters
+TFHANDSHAKETEST single-player ok the published values parse as a valid answer
+TFLOCKED cvar=sv_tf_version tried="9.9.9" kept=1.0.0 when=frame
+TFLOCKED cvar=sv_tf_gameplay tried="Free for all" kept=Deathmatch when=frame
+TFHANDSHAKETEST single-player ok a hand-set sv_tf_gameplay and sv_tf_version are put back
+TFHANDSHAKETEST single-player ok 1.0.0 is accepted
+TFHANDSHAKETEST single-player ok 0.9.0 is refused as too old, both versions named
+TFHANDSHAKETEST single-player ok 2.0.0 is refused as too new, both versions named
+TFHANDSHAKETEST single-player ok no or malformed version is refused
+TFHANDSHAKETEST single-player ok a null edict is accepted
+tf_test_handshake: 11 passed, 0 failed
+F-mp 
+Spawn Server: de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" id=5e16774673b38295
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFHANDSHAKE accept name="Linh Nguyen" version=1.0.0
+TFHANDSHAKETEST multiplayer ok sv_tf_handshake is 1
+TFHANDSHAKETEST multiplayer ok version 1.0.0, accepts 1.0.0 to below 2.0.0
+TFHANDSHAKETEST multiplayer ok sv_tf_gameplay names the game play really running
+TFHANDSHAKETEST multiplayer ok sv_tf_id has 16 characters
+TFHANDSHAKETEST multiplayer ok the published values parse as a valid answer
+TFLOCKED cvar=sv_tf_version tried="9.9.9" kept=1.0.0 when=frame
+TFLOCKED cvar=sv_tf_gameplay tried="Free for all" kept=Bomb defuse when=frame
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_gameplay and sv_tf_version are put back
+TFHANDSHAKETEST multiplayer ok 1.0.0 is accepted
+TFHANDSHAKETEST multiplayer ok 0.9.0 is refused as too old, both versions named
+TFHANDSHAKETEST multiplayer ok 2.0.0 is refused as too new, both versions named
+TFHANDSHAKETEST multiplayer ok no or malformed version is refused
+TFHANDSHAKETEST multiplayer ok a bot is not checked
+TFHANDSHAKETEST multiplayer ok a null edict is accepted
+tf_test_handshake: 12 passed, 0 failed

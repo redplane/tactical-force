@@ -1,0 +1,14 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+B-handshake-bomb 
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=13 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" verdict=accepted
+B-handshake-nothing 
+TFHANDSHAKE client addr=127.0.0.1:27999 state=no-answer tries=2 ms=4044 version=- accepts=-..- gameplay="-" verdict=-
+B-handshake-tdm 
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=8 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team Deathmatch" verdict=accepted
+B-client-too-new 
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=9 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team Deathmatch" verdict=too-new
+B-client-too-old 
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=13 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team Deathmatch" verdict=too-old
+B-handshake-other-game 
+TFHANDSHAKE client addr=127.0.0.1:27015 state=no-answer tries=1 ms=13 version=- accepts=-..- gameplay="-" verdict=-
