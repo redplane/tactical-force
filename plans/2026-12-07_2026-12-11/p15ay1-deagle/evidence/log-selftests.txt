@@ -1,0 +1,85 @@
+# test build, de_dust2_cz, worktree dist, TF_LOADOUT_DIR scratch
+tf_accuracy_selftest: 370 passed, 0 failed
+tf_bomb_selftest: 288 passed, 0 failed
+tf_bot_selftest: 409 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_hud_selftest: 200 passed, 0 failed
+tf_loadout_selftest: 203 passed, 0 failed
+tf_melee_selftest: 168 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+tf_scope_selftest: 161 passed, 0 failed
+tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 806 passed, 0 failed
+tf_view_tilt_selftest: 28 passed, 0 failed
+tf_weapon_anim_selftest: 163 passed, 0 failed
+tf_weapons_selftest: 1088 passed, 0 failed
+FAIL lines: 0
+PASS GetProfile 41 -> the Desert Eagle, Pistol archetype
+PASS the Desert Eagle profile equals the P10a kFixtureDeagle numbers (air 1.5, move 0.25, duck 0.115, stand 0.13, acc 0.55 .. 0.9, window 0.4, rate 0.35)
+PASS Desert Eagle resting (accuracy 0.9): stand 0.0130, duck 0.0115, move 0.0250, air 0.1500
+PASS Desert Eagle maximum (accuracy 0.55): stand 0.0585, duck 0.0518, move 0.1125, air 0.6750
+PASS Desert Eagle secondary tier equals primary (one bullet mode)
+PASS Desert Eagle sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no SustainedFor row
+PASS P15aq loadout: the catalogue has 23 rows (P15aw: the TMP; P15ay.1: the Desert Eagle)
+PASS P15as.3 loadout: 16 primary (P15aw: the TMP), 4 secondary (P15ay.1: the Desert Eagle), 1 melee (the knife), 1 explosive, 1 flash
+PASS P15as.3 filter: All 23, Primary 16, Secondary 4 (P15ay.1: the Desert Eagle), Melee 1 (the knife), Grenade 2
+PASS Desert Eagle ItemInfo: id 41, slot 1 (secondary, key 2), position 3, clip 7, weight 7, 50ae, max 35, select-on-empty
+PASS Desert Eagle: Semi only (no Burst), a gun with no burst, speed penalty from 2.2 kg (real speeds)
+PASS Desert Eagle: weapon id 41, server item slot 2, the dry-fire click path, the p_ model, 7 rounds in a new weapon
+PASS Desert Eagle sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no override
+PASS Desert Eagle sustained fire: the HUD registry agrees with the context
+PASS Desert Eagle: named set, the fallback shoot / draw length 1.0667 s
+PASS Desert Eagle Semi: Fire held 3 s gives exactly 1 round
+PASS Desert Eagle Semi: releasing and pressing again fires the next round
+PASS Desert Eagle Semi: a click every 0.02 s for 1 s fires 4 or 5 rounds, never closer than 0.225 s
+PASS Desert Eagle: the fire-mode key is refused (Semi only)
+PASS Desert Eagle: the switch_fire_mode button changes nothing
+PASS Desert Eagle: a new weapon from an armoury is Semi
+PASS Desert Eagle empty: no round fires, the dry click latches until the trigger is released
+PASS Desert Eagle: a round kicks the view up 2 degrees (CS punchangle.x -= 2)
+PASS Desert Eagle: the second round adds another 2 degrees
+PASS Desert Eagle reload with rounds missing: the reload starts
+PASS Desert Eagle reload with 3 left: clip 3 -> 8 (chambered round), reserve 21 -> 16
+PASS Desert Eagle reload at 7: clip 8, reserve 21 -> 20
+PASS Desert Eagle: no reload at 8 (full with the chamber)
+PASS Desert Eagle empty reload: clip 0 -> 7 (no chambered round from empty), reserve 21 -> 14
+PASS Desert Eagle: no reload without a reserve
+PASS Desert Eagle: clip 3, reserve 1 -> 4
+PASS Desert Eagle: the first Deploy waits draw_initial (1.367 s), a second one draw (1.067 s)
+PASS Desert Eagle: a shot sets the shoot-animation end to the shoot length (the reload waits for it)
+PASS Desert Eagle: R during the shoot animation does not start the reload at once (queued)
+PASS Desert Eagle: the queued R starts when the shoot animation ends
+PASS P15p migrated model: deagle v_ model has all 11 animations (missing: none)
+PASS P15ay.1 Desert Eagle: named set, the fallback lengths per role (draw 1.067, draw_initial 1.367, shoot 1.067, reload 1.929, reload_empty 2.238, holster 0.433, idle 0)
+PASS P15ay.1 Desert Eagle installed model: draw 1.067, draw_initial 1.367, draw_empty 1.067, shoot 1.067, shoot_empty 1.067, reload 1.929, reload_empty 2.238, holster 0.433, holster_empty 0.433 s (within 1 ms)
+PASS tf_ammo::ById 0, 1..12 (old HL range), 15, 32, -1 -> nullptr (28 is .50 AE since P15ay.1)
+PASS tf_ammo::ById 17 -> 357mag, 16 -> 45acp, 15 -> nullptr (below the TF range; 28 is .50 AE since P15ay.1)
+PASS tf_ammo has sixteen rows in the test build: eleven (P15ay.1: .50 AE), the M61 and flashbang grenade counts and the three dev grenades (P15ac; the integrity loop covers all)
+PASS Find: 10 awp, 11 m3, 25 hkusp, 29 deagle (P15ay.1: the Desert Eagle again)
+PASS registry link: awp 18, m3 21, hkusp 16, deagle 41
+PASS armoury: Find( 101 ) -> weapon_coltpython (Colt Python, At( 21 ), its p_ model, registry id 26); 102 stays unmapped
+PASS P13p deagle: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
+PASS Desert Eagle constants: id 41, clip 7 (+1 chambered), give 7, carry 21, weight 7 / 2.2 kg, damage 54, range modifier 0.81, distance 4096, cycle 0.225, punch -2, reload 2.2, .50 AE (ReGameDLL 1f16a7f2 wpn_deagle.cpp / weapons.
+PASS Desert Eagle asset names follow the convention with the code deagle (v_ and p_ only, no w_; the .50 AE shell)
+PASS Desert Eagle asset paths are shorter than 64 characters
+PASS registry: deagle -> weapon_deagle, id 41, DESERT EAGLE, Semi only, Pistol, named set, p_ model, 2.2 kg, hold onehanded
+PASS Desert Eagle: id 41 fits the back weapon id (6 bits), the floor tag and the playerclass carrier
+PASS tf_ammo 50ae: id 28, max 35, box 7, ammo_50ae, .50 AE, CS name 50AE, pick-up model; the Desert Eagle brings 21 (<= the carry limit)
+PASS Desert Eagle chamber: a reload with rounds left gives 8, from empty 7
+PASS Desert Eagle: its own Pistol accuracy profile (the CS numbers); the pistol muzzle flash (10)
+PASS armoury: Find( 29 ) -> weapon_deagle (p_ model), Desert Eagle, index 3 (At( 0..20 ) keep their indices)
+PASS armoury Desert Eagle: a new Desert Eagle from a display is Semi
+PASS armoury Desert Eagle: secondary free -> TakeWeapon, another secondary -> RefuseSlotFull, held -> TakeAmmo (the slot rule)
+PASS Desert Eagle ItemInfo: Secondary (slot 1), position 3 (below MAX_WEAPON_POSITIONS), clip 7, id 41, weight 7, .50 AE max 35, select-on-empty
+PASS Desert Eagle context: named set, p_ model, dry-fire sound, a new weapon holds 7, Semi, a gun with no burst
+PASS loadout catalogue: deagle is a Secondary choice named Desert Eagle
+PASS P15au.1 gun base: 21 registry guns (USP, Colt Python, Glock 17, Desert Eagle (P15ay.1), AWP, M3, FAMAS G2, AUG A1, AR-10, MP7, MP5, TMP (P15aw), P90, Dragunov, XM1014, AK-47, MAC-10, SG 552, M4A1, Scout, meter)

@@ -276,3 +276,39 @@ rewrite existing entries.
   - Every self-test stays green; the four test probes that use the gun API on the weapon base change only with the
     human's confirmation at the design gate.
 - **Out of scope:** any gameplay change; new gun properties; a shield or any new weapon.
+
+## P15ay: the Desert Eagle and the Galil (Counter-Strike handling, the human's models); armoury item 29 back to the Desert Eagle, the Colt Python to item 101
+
+- **Source:** the human, 2026-12-10, brought straight to the architect (no product-owner round, as P15aw and P15au.2); the requirement and the design are approved with
+  the request. Descriptions written by the architect.
+- **Build order:** F15ay.1 -> F15ay.2 (stacked).
+
+### F15ay.1: the Desert Eagle, .50 AE, armoury item 29; the Colt Python moves to item 101 (`p15ay1-deagle/`)
+
+- **Priority:** Must. **Depends on:** P15aw, P15av, P15au.1.
+- **User story:** As a player, I want the Desert Eagle with Counter-Strike handling, chosen in my loadout or picked from an item-29 armoury, so that I have the
+  classic heavy pistol in single-player and multiplayer, while the Colt Python stays available from its own armoury item.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - CS Desert Eagle numbers (7 rounds of the new .50 AE ammo, damage 54, range modifier 0.81, distance 4096, 0.225 s cycle, CS spread and 2 degree kick), Semi
+    only, a chambered round (7 + 1), sustained-accuracy defaults, movement speed from its real weight.
+  - The named 11-animation set from the human's v_ model (recompiled with Desert-Eagle-named sound paths), its p_ model in third person and on the ground (ground row
+    tuned on screenshots); sounds from the human's download.
+  - Chosen in the Secondary slot of a loadout and given at spawn (not on fy_/aim_ maps); dropped and picked up like every secondary.
+  - Armoury item 29 gives the Desert Eagle; the Colt Python is the Tactical Force item 101, labelled `weapon_coltpython [TF]`; the FGD shows both (CRLF kept).
+  - The same in SP and MP.
+- **Out of scope:** the Galil (F15ay.2); a shield; NPCs or bots with the Desert Eagle; a Colt Python icon of its own.
+
+### F15ay.2: the Galil, armoury item 22, rifleman bots (`p15ay2-galil/`)
+
+- **Priority:** Must. **Depends on:** F15ay.1.
+- **User story:** As a player, I want the Galil with Counter-Strike handling, chosen in my loadout or picked from an item-22 armoury, so that I have another
+  assault rifle in single-player and multiplayer.
+- **Acceptance criteria (summary; full list in `description.txt`):**
+  - CS Galil numbers (35 rounds of 5.56 NATO shared with the other 5.56 rifles, damage 30, range modifier 0.98, 0.0875 s cycle, CS spread and recoil), Full-Auto
+    only, a chambered round (35 + 1), sustained-accuracy defaults, movement speed from its real weight.
+  - The named 11-animation set from the human's v_ model (recompiled with Galil sound paths); a p_ model built from it on the CS Galil hold, shown in third person,
+    on the back and on the ground (back and ground rows tuned on screenshots); sounds from the human's download.
+  - Chosen in the Primary slot of a loadout and given at spawn (not on fy_/aim_ maps); dropped, picked up and carried like every primary.
+  - Armoury item 22 gives the Galil; the FGD lists it (CRLF kept). Rifleman bots can carry it (multiplayer).
+  - The same in SP and MP.
+- **Out of scope:** optics variations, a fold sound, Semi or Burst modes, NPCs with the Galil.

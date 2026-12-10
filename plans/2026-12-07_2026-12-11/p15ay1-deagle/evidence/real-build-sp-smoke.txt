@@ -1,0 +1,27 @@
+# REAL build (BUILD_KIND game), de_dust2_cz sp: spawn with the Desert Eagle from the scratch profile, three rounds, reload 4 -> 8; no tf_dev_* command, no self-test output, no Host_Error
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=1
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_tmp,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang active=weapon_tmp mode=classic sp=1 map-rule=full
+P15AY1_REAL_BEGIN 
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=client t=9.828
+TFWANIM draw w=deagle role=draw_initial seq=3 len=1.3667 src=model side=server p=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=12.697
+TFSHOT fire clip=6
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=13.197
+TFSHOT fire clip=5
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=client t=13.698
+TFSHOT fire clip=4
+TFWANIM shoot w=deagle role=shoot seq=5 len=1.0667 src=model side=server p=1
+TFRELOADQ queued w=deagle left=0.564 t=14.199 side=client
+TFRELOADQ queued w=deagle left=0.565 t=14.216 side=server p=1
+TFWANIM reload w=deagle role=reload seq=7 len=1.9286 src=model side=client t=14.766
+TFRELOADQ start w=deagle late=0.001 clip=4 reserve=35 t=14.766 side=client
+TFRELOAD start clip=4 reserve=35 target=8 load=4
+TFWANIM reload w=deagle role=reload seq=7 len=1.9286 src=model side=server p=1
+TFRELOADQ start w=deagle late=0.001 clip=4 reserve=35 t=14.783 side=server p=1
+TFRELOAD done clip=8 reserve=31
+P15AY1_REAL_DEV_ABSENT 
+P15AY1_REAL_END 
+Host_Error / Sys_Error lines: 0
+selftest result lines: 0
