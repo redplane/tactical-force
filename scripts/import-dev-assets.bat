@@ -110,6 +110,7 @@ call :row "%AMMO%\w_9mmclip.mdl" "models\ammo\45acp\w_45acp.mdl" 2afde7ef1e3d987
 call :row "%AMMO%\w_9mmclipt.mdl" "models\ammo\45acp\w_45acpT.mdl" 18ce87d7f1e23f69f479a99a2e5c49ee5ea95e2712ade3b4c6496fbc172bae3d
 
 rem ---- Colt Python (P11i). The download is a CS Desert Eagle reskin; the files are renamed to the weapon-code convention.
+rem P15av: its v_ and p_ models are replaced by the human's (the "call :skin colt-python" line at the end); the sounds, icons and the 357mag files are still used.
 set C=%TF_COLT_ADDON_DIR%
 set HLV=%HL_ROOT%\valve
 if not exist "%HLV%\models\w_357ammobox.mdl" set HLV=%CS_ROOT%\valve
@@ -930,6 +931,8 @@ rem 2026-12-09 (P15ar): the Dragunov v_ model on the named 11-animation set (bui
 call :skin dragunov
 rem 2026-12-09 (P15as): the knife v_ and p_ models on the 6-animation melee set (build_knife\{v,p}_knife.mdl); a knife has no old model, so a missing skins folder prints SKIP and no knife model is installed
 call :skin knife
+rem 2026-12-10 (P15av): the Colt Python v_ and p_ models on the named 11-animation set (build_colt-python\{v,p}_colt-python.mdl, right-handed), over the P11i download's Deagle-reskin models above; the models play weaponsull_draw.wav and bull_reload.wav (installed above)
+call :skin colt-python
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
