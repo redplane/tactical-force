@@ -1,0 +1,75 @@
+TFBUILD kind=test side=server
+TFVERSION server 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+TFVERSION menu 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+TFBUILD kind=test side=client
+TFVERSION client 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+PASS constants: kVersion is 1.0.0
+PASS constants: kMinClient is 1.0.0
+PASS constants: BuildRange is [1.0.0, 2.0.0)
+PASS constants: the minimum is not above the build's own version
+PASS constants: a build accepts itself
+PASS constants: the client claims its own version when the override is empty
+PASS Check: 1.0.0, 1.0.1, 1.5.0, 1.99.99 are accepted
+PASS Check: 0.9.9 is too old
+PASS Check: 2.0.0 and 3.1.0 are too new
+PASS Compare: 1.10.0 is newer than 1.9.0 (numbers, not text)
+PASS Compare: 1.0.10 is newer than 1.0.9
+PASS Compare: major dominates
+PASS Compare: equal versions give 0
+PASS Parse / Check: nullptr and 16 malformed texts are Malformed, Parse false, output untouched
+PASS Parse: 65535 is the largest field
+PASS Parse: 01.0.0 reads 1.0.0
+PASS Parse: 0.0.0 is valid
+PASS Parse: 12.34.56 fields
+PASS Format: 1.0.0
+PASS Format: 12.34.56 round trips through Parse
+PASS Format: a 3-byte buffer returns 0
+PASS Format: 5 bytes has no room for the terminating zero
+PASS Format: 6 bytes fits
+PASS Format: nullptr buffer and size 0 return 0
+PASS UpperBound: 1.4.2 -> 2.0.0
+PASS range 1.5.0 / 2.1.0: accepts 1.5.0 and 2.9.9
+PASS range 1.5.0 / 2.1.0: 1.4.9 too old, 3.0.0 too new
+PASS Check: the Version overload agrees with the text overload
+PASS Label: Tactical Force 1.0.0, built once
+PASS VerdictName: the four names
+PASS VerdictName: out of range is empty
+PASS InfoLine: the log line
+PASS InfoLine: too small a buffer returns 0 and an empty string
+tf_version_selftest: 33 passed, 0 failed
+TFVERSION client 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+TFVERSION client 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+PASS constants: kVersion is 1.0.0
+PASS constants: kMinClient is 1.0.0
+PASS constants: BuildRange is [1.0.0, 2.0.0)
+PASS constants: the minimum is not above the build's own version
+PASS constants: a build accepts itself
+PASS constants: the client claims its own version when the override is empty
+PASS Check: 1.0.0, 1.0.1, 1.5.0, 1.99.99 are accepted
+PASS Check: 0.9.9 is too old
+PASS Check: 2.0.0 and 3.1.0 are too new
+PASS Compare: 1.10.0 is newer than 1.9.0 (numbers, not text)
+PASS Compare: 1.0.10 is newer than 1.0.9
+PASS Compare: major dominates
+PASS Compare: equal versions give 0
+PASS Parse / Check: nullptr and 16 malformed texts are Malformed, Parse false, output untouched
+PASS Parse: 65535 is the largest field
+PASS Parse: 01.0.0 reads 1.0.0
+PASS Parse: 0.0.0 is valid
+PASS Parse: 12.34.56 fields
+PASS Format: 1.0.0
+PASS Format: 12.34.56 round trips through Parse
+PASS Format: a 3-byte buffer returns 0
+PASS Format: 5 bytes has no room for the terminating zero
+PASS Format: 6 bytes fits
+PASS Format: nullptr buffer and size 0 return 0
+PASS UpperBound: 1.4.2 -> 2.0.0
+PASS range 1.5.0 / 2.1.0: accepts 1.5.0 and 2.9.9
+PASS range 1.5.0 / 2.1.0: 1.4.9 too old, 3.0.0 too new
+PASS Check: the Version overload agrees with the text overload
+PASS Label: Tactical Force 1.0.0, built once
+PASS VerdictName: the four names
+PASS VerdictName: out of range is empty
+PASS InfoLine: the log line
+PASS InfoLine: too small a buffer returns 0 and an empty string
+tf_version_selftest: 33 passed, 0 failed
