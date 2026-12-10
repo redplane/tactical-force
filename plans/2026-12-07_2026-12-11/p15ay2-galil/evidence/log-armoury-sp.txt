@@ -1,0 +1,51 @@
+# SP armoury item 22 (cfg p15ay2_arm.cfg): Galil held -> refused (cap); AK-47 held -> refuse-slot-full; slot free -> take-weapon, Full-Auto; item 16 removed
+TFCARRY new weapon_galil clip=35 reserve=0->105 carry=105 cap=180
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFPICKUP weapon_hkusp added, still holding weapon_galil (no auto-switch)
+TFPICKUP weapon_knife added, still holding weapon_galil (no auto-switch)
+TFPICKUP weapon_m61 added, still holding weapon_galil (no auto-switch)
+TFPICKUP weapon_flashbang added, still holding weapon_galil (no auto-switch)
+P15AY2_ARM_BEGIN 
+P15AY2_ARM_22_WITH_GALIL_HELD 
+TFARMOURY kept item=22 (Galil) count=1 (ignored, quantity 1) at (-832 -800 128.031)
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-at-cap count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-at-cap count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-at-cap count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-at-cap count=1
+P15AY2_ARM_DROP_GALIL_GIVE_AK 
+TFDROP weapon_galil dropped, now holding weapon_hkusp
+TFTRIGGER drop w=galil mode=full-auto player=1
+TFDROP weapon_galil clip=35 reserve-packed=0 reserve-left=180 (single-player: stays)
+TFTRIGGER armoury-default w=galil mode=full-auto default=full-auto
+TFCARRY new weapon_galil clip=35 reserve=180->180 carry=105 cap=180
+TFPICKUP weapon_galil added, still holding weapon_hkusp (no auto-switch)
+TFARMOURY take item=22 weapon=weapon_galil player=Player result=take-weapon left=0
+TFDROP weapon_galil dropped, now holding weapon_hkusp
+TFTRIGGER drop w=galil mode=full-auto player=1
+TFDROP weapon_galil clip=35 reserve-packed=0 reserve-left=180 (single-player: stays)
+TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+TFPICKUP weapon_ak47 added, still holding weapon_hkusp (no auto-switch)
+P15AY2_ARM_22_WITH_AK_HELD 
+TFARMOURY kept item=22 (Galil) count=1 (ignored, quantity 1) at (-632 -800 128.031)
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-slot-full count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-slot-full count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-slot-full count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-slot-full count=1
+P15AY2_ARM_DROP_AK 
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-slot-full count=1
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFTRIGGER drop w=ak-47 mode=full-auto player=1
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=90 (single-player: stays)
+TFTRIGGER armoury-default w=galil mode=full-auto default=full-auto
+TFCARRY new weapon_galil clip=35 reserve=180->180 carry=105 cap=180
+TFPICKUP weapon_galil added, still holding weapon_hkusp (no auto-switch)
+TFARMOURY take item=22 weapon=weapon_galil player=Player result=take-weapon left=0
+P15AY2_ARM_22_FREE_SLOT 
+TFARMOURY kept item=22 (Galil) count=1 (ignored, quantity 1) at (-432 -800 108.032)
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-at-cap count=1
+TFARMOURY refused item=22 weapon=weapon_galil player=Player reason=refuse-at-cap count=1
+P15AY2_ARM_16_REMOVED 
+TFARMOURY removed item=16 at (-432 -800 108.032)
+P15AY2_ARM_SHOW 
+TFARMOURY kept item=22 (Galil) count=1 (ignored, quantity 1) at (-242 -800 60.5322)
+P15AY2_ARM_END 
