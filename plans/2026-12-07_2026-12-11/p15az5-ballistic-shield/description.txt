@@ -1,0 +1,54 @@
+P15az.5: the shield base class CBasePlayerShield and the ballistic shield, carried in the Primary slot
+
+Feature: F15az.5. Requested by the human 2026-12-11, brought straight to the architect (no product-owner round); the architect split the request and wrote
+this description. Depends on: P15az.4 (the gun state leaves the weapon base, so a shield carries no gun data). The damage protection is P15az.6.
+
+THE HUMAN'S REQUIREMENT (verbatim, item 5 of 6, the parts for this task; the damage part is P15az.6)
+"I have a ballistic shield which could be found at: D:\big-projects\tactical-force\skins\build_ballistic-shield. Unlike the Counter-Strike shield, the
+user will equip the shield like a primary weapon. So there should be a class named CBasePlayerShield and the ballistic shield will inherit it. [...] The
+number 80 is stored in a property of CBasePlayerShield (like "damage reduction"). When the player is not holding the shield, it becomes a back weapon
+(like other primary weapons) [...]"
+
+THE HUMAN'S REQUIREMENT (verbatim, item 6 of 6)
+"A shield class has a "bashable" property. The ballistic shield cannot bash; later there will be other shields that can bash."
+
+USER STORY
+As a player, I want to carry the ballistic shield in my Primary slot, hold it in front of me or carry it on my back, choose it in my loadout or pick it
+from an armoury, so that I can take cover behind it (the protection itself is P15az.6).
+
+ACCEPTANCE CRITERIA
+1. Classes: CBasePlayerShield is the base of every shield (a weapon context next to the gun, melee and grenade bases); it has the properties "damage
+   reduction" (whole damage points, read-only, set by the constructor) and "bashable" (read-only, set by the constructor). The ballistic shield
+   (weapon_ballisticshield, asset code ballistic-shield) derives from it with damage reduction 80 and bashable false. A shield carries no gun state
+   (no magazine, no ammo, no chamber, no accuracy, no rate of fire, no fire modes beyond the single one).
+2. Slot: the Primary slot (key 1, HUD slot 1), one weapon per slot like every primary: it replaces a carried primary on pick-up by the existing slot rule;
+   it is dropped (G) and picked up like a primary; it lies on the ground as its p_ model.
+3. Held: the v_ model (the human's v_ballistic-shield.mdl) plays draw, idle and holster from the new shield animation set; the first-person view tilts with
+   its target_view bone during draw and holster (automatic); other players see the p_ model on the left hand with the third-person "shielded" hold
+   (ref_aim_shielded / crouch_aim_shielded of the player models). Attack, attack 2 and reload do nothing for a shield that cannot bash: no animation, no
+   sound, no dry-fire click. A bashable shield (none yet) would play bash; the bash damage is out of scope.
+4. Not held: it is drawn on the player's back with its p_ model (data/weapons/weapon_ballisticshield.json backWeapon slot 0 row, tuned on screenshots:
+   right side and behind-right, standing).
+5. Ground: the p_ model lies on the floor (ground row in the same file, tuned on screenshots: standing view and close side view).
+6. Speed: the held shield slows the player by its real weight (8.0 kg, the tf_speed weight rule); on the back it costs nothing (as every primary).
+7. HUD: no ammo numbers (like the knife); no crosshair while it is held; its name in the weapon list; an icon if Counter-Strike's shield HUD sprite is
+   installed, else none.
+8. Loadout: chosen in the Primary slot of a loadout (catalogue row "Ballistic Shield"), given at spawn with the rest of the loadout (not on fy_ / aim_
+   maps, melee only there); bots never get it and never pick it up.
+9. Map: the armoury item 19 (Counter-Strike's tactical shield, ReGameDLL numbering) gives the ballistic shield; the FGD lists
+   "19: weapon_ballisticshield (CS Tactical Shield) [TF]" and the header comment names it (CRLF kept).
+10. Assets: scripts\import-dev-assets.bat gets "call :skin ballistic-shield" (models from the skins folder, never committed).
+11. Self-tests (test build): the shield animation set (TestShieldModelsComplete), the registry, the class properties (TestShieldBase), the gun base list
+   (the shield is not a gun), the loadout catalogue, the back and ground data files, the armoury item, the chamber rule (the shield is a no-chamber
+   weapon with no magazine). Every existing self-test stays green.
+12. The same in single-player and multiplayer.
+13. Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder): screenshots of the first-person draw / idle, the third-person hold
+    (another client or tf_dev third person), the back (right side and behind-right) and the ground (standing and close side), each checked against a
+    reference; the loadout spawn with the shield; the armoury 19 pick-up; drop and re-pick; attack / reload presses doing nothing (no TFEMPTY, no sound);
+    SP and MP; a real-build smoke run.
+
+OUT OF SCOPE
+- The damage protection (P15az.6).
+- A shield bash (a later bashable shield).
+- Firing a pistol while holding the shield (the Counter-Strike shield combination).
+- NPCs with a shield; bots using a shield.

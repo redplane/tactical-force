@@ -1,0 +1,17 @@
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=classic sp=1 map-rule=melee-only
+TFGIVE player=1 code=ballistic-shield slot=0 action=DropThenGive
+TFSHIELD set w=ballistic-shield model=read missing=none side=server p=1
+TFSHIELD draw w=ballistic-shield seq=1 len=0.4667 src=model side=server p=1
+TFSHIELD set w=ballistic-shield model=read missing=none side=client t=6.298
+TFSHIELD holster w=ballistic-shield seq=3 len=0.4667 src=model side=server p=1
+TFSHIELD set w=ballistic-shield model=read missing=none side=server p=1
+TFSHIELD draw w=ballistic-shield seq=1 len=0.4667 src=model side=server p=1
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ballisticshield,weapon_hkusp,weapon_knife active=weapon_ballisticshield mode=bomb-defuse sp=0 map-rule=full
+TFSHIELD set w=ballistic-shield model=read missing=none side=server p=1
+TFSHIELD draw w=ballistic-shield seq=1 len=0.4667 src=model side=server p=1
+TFLOADOUT equip player=1 why=round round=1 stripped=3 kept-c4=0 map-equip=0 given=weapon_ballisticshield,weapon_hkusp,weapon_knife active=weapon_ballisticshield mode=bomb-defuse sp=0 map-rule=full
+TFSHIELD set w=ballistic-shield model=read missing=none side=client t=1.505
+TFGIVE player=1 code=ballistic-shield slot=0 action=DropThenGive
+TFSHIELD set w=ballistic-shield model=read missing=none side=server p=1
+TFSHIELD draw w=ballistic-shield seq=1 len=0.4667 src=model side=server p=1
+BUILD_KIND game; SP fy_dust_c11 and MP de_dust2_cz loaded, the shield given, held and attacked, no Host_Error, no HUD sprite error

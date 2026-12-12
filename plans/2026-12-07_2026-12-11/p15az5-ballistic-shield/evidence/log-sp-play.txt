@@ -1,0 +1,65 @@
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_ballisticshield,weapon_hkusp,weapon_knife active=weapon_ballisticshield mode=classic sp=1 map-rule=full
+TFSPEED max=117.532 penalty=29.9683 weapon=43
+TFPANIM ext=knife->shielded zoomed=0
+TFNET server player=1 weaponmodel=84 models/weapons/ballistic-shield/p_ballistic-shield.mdl viewmodel=83 models/weapons/ballistic-shield/v_ballistic-shield.mdl
+TFBACK player=1 id=39->0 model=0 -
+TFLOADOUT client state verdict=allowed event=1 tag=13995
+TFANIMSYNC from=0 to=1 side=client
+TFSHIELD set w=ballistic-shield model=read missing=none side=client t=6.097
+SP-SPAWNED 
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ballisticshield t=7.20
+TFLOADOUT client state verdict=weapon-used event=0 tag=13995
+SP-HOLSTER 
+TFSHIELD holster w=ballistic-shield seq=3 len=0.4667 src=model side=server p=1
+TFSWITCH holster-start from=ballistic-shield to=hk-usp len=0.4667 side=server p=1
+TFANIMSYNC from=0 to=3 side=client
+TFWANIM set w=hk-usp model=read missing=none side=client t=10.998
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=client t=10.998
+TFSWITCH complete from=ballistic-shield to=hk-usp side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+TFSPEED max=144.129 penalty=3.37143 weapon=16
+TFPANIM ext=shielded->onehanded zoomed=0
+TFNET server player=1 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFBACK player=1 id=0->43 model=84 models/weapons/ballistic-shield/p_ballistic-shield.mdl
+GL_UploadTexture: *tfhud_ad0 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad1 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad2 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad3 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad4 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad5 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad6 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad7 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad8 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_ad9 s&3 [13 x 22]
+GL_UploadTexture: *tfhud_slash s&3 [9 x 22]
+TFHUD ammo glyphs digits 13x22 (baked) slash 9x22
+TFHUD ammo panel weapon_hkusp icon=24x17 digits 13x22
+TFHUD box ammo x=1427 y=842 w=160 h=45 radius=8 screen=1600x900
+TFHUD bullet glyph 23x8
+TFHUD firemode semi mode=1 bullets=1
+TFMODELSOUND weapons/usp_cloth.wav
+TFMODELSOUND weapons/usp_slideback.wav
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=ballistic-shield len=0.4333 side=server p=1
+TFANIMSYNC from=3 to=9 side=client
+TFSHIELD draw w=ballistic-shield seq=1 len=0.4667 src=model side=client t=12.527
+TFSWITCH complete from=hk-usp to=ballistic-shield side=server p=1
+TFSHIELD draw w=ballistic-shield seq=1 len=0.4667 src=model side=server p=1
+TFSPEED max=117.532 penalty=29.9683 weapon=43
+TFPANIM ext=onehanded->shielded zoomed=0
+TFNET server player=1 weaponmodel=84 models/weapons/ballistic-shield/p_ballistic-shield.mdl viewmodel=83 models/weapons/ballistic-shield/v_ballistic-shield.mdl
+TFBACK player=1 id=43->0 model=0 -
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFDROP weapon_ballisticshield dropped, now holding weapon_hkusp
+TFTRIGGER drop w=ballistic-shield mode=semi player=1
+TFGROUND box=57 weapon=43 model=84 models/weapons/ballistic-shield/p_ballistic-shield.mdl tag=0x202b
+TFDROP weapon_ballisticshield clip=-1 reserve-packed=0 reserve-left=0 (single-player: stays)
+TFSPEED max=144.129 penalty=3.37143 weapon=16
+TFPANIM ext=shielded->onehanded zoomed=0
+TFNET server player=1 weaponmodel=11 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=10 models/weapons/hk-usp/v_hk-usp.mdl
+TFANIMSYNC from=0 to=2 side=client
+TFMODELSOUND weapons/usp_cloth.wav
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=14.715
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+SP-DROPPED 
