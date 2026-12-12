@@ -20,10 +20,11 @@ ACCEPTANCE CRITERIA
 1. Bomb defuse (a de_ map in multiplayer): at the top centre, the same three frames and style as the team deathmatch display: "SF" and the Special Force
    round wins on the left, the round target N of the best of N in the middle frame, "REB" and the Rebel round wins on the right, in the team colours.
    Shown while a round is in its freeze, live or ended phase; hidden while the mode is idle (nobody on a team). It updates when a round ends (TFRound).
-2. Deathmatch on a Default map in multiplayer (fy_, aim_, cs_ and every other non-de_ map): at the top centre, the free-for-all frames: "YOU" and the local
-   player's frags, an empty middle frame (a Default deathmatch has no frag limit), "TOP" and the highest frags of any connected player; the own number is
-   gold while the local player leads (has the highest frags, ties included, and more than 0). Shown whenever the local player is in the game (alive or
-   dead), hidden in the intermission.
+2. fy_, aim_ and cs_ maps in multiplayer play team rounds (Elimination mode, P15az.7) and show the same team display as bomb defuse:
+   "SF" and the Special Force round wins | the best-of target | "REB" and the Rebel round wins, in the team colours, shown and hidden as in
+   criterion 1. (Changed by the human 2026-12-12: default game play on fy_/aim_/cs_/de_ is team rounds. This criterion first read: a Default
+   deathmatch on fy_, aim_, cs_ and every other non-de_ map shows the free-for-all frames "YOU" | empty | "TOP" with the own number gold while
+   leading. A deathmatch that is not team rounds on any other map keeps that YOU | empty | TOP display.)
 3. Team deathmatch and free-for-all keep their display unchanged.
 4. The round clock stays at the bottom centre ("do not change the round time position", human 2026-12-04), "BEST OF N" stays under it.
 5. The Tab scoreboard and the death notices start below the display whenever it is shown (as in team deathmatch and free-for-all).
@@ -36,6 +37,11 @@ ACCEPTANCE CRITERIA
    map, team deathmatch unchanged, and SP fy_dust_c11 with no display. A real-build smoke run (SP and MP, no Host_Error).
 
 OUT OF SCOPE
-- Team rounds on fy_, aim_ or cs_ maps (see the question in the report).
+- Team rounds on fy_, aim_ or cs_ maps themselves (delivered by P15az.7; this task only shows their score).
 - A frag or time limit for a Default deathmatch.
 - Changes to the Tab scoreboard itself.
+
+CHANGE NOTE (product-owner, 2026-12-12)
+Acceptance criterion 2 rewritten: the human decided on 2026-12-12 that default game play on fy_/aim_/cs_/de_ is team rounds (P15az.7, Elimination
+mode in multiplayer; single-player stays classic), so those maps show the team display (SF wins | best-of | REB wins), not YOU / TOP. The out-of-scope
+line about team rounds was updated to match. Delivered as PR #231 (tf-base-201) with the team display keyed on team-round mode.

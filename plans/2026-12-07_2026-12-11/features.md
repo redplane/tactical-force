@@ -264,6 +264,8 @@ rewrite existing entries.
 
 ### F15au.3: the gun state moves into the gun base, no behaviour change (`p15au3-gun-state-move/`)
 
+- **Status:** absorbed by P15az.4 (F15az.4, hl PR #233, PrimeXT tag tf-base-203); not delivered on its own.
+
 - **Priority:** Should (approved by the human 2026-12-10, after the MP5). **Depends on:** F15au.1, F15au.2.
 - **User story:** As a developer, I want the gun-only state (chamber, sustained accuracy, rate of fire, burst state,
   accuracy state, shoot-animation reload gate, recoil kick direction) to live in `CBasePlayerGun`, so that a knife,
@@ -319,3 +321,53 @@ rewrite existing entries.
 - **User story:** As a player, I want to switch the Galil between Semi and Full-Auto with T, as on the TMP and the MP5, so that I can fire it one round at a time.
 - **Acceptance criteria (summary; full list in `description.txt`):** modes Semi and Full-Auto, born in Full-Auto, an armoury Galil gives Full-Auto; Semi fires one round per
   trigger pull at the same cycle and CS numbers; sustained-accuracy drop once per round; SP and MP the same; bots unchanged. Supersedes the P15ay.2 fire-mode rule.
+
+## P15az: team-round end and score display, loadout quick keys, the gun state, the ballistic shield, team rounds on the default maps
+
+- **Source:** the human, 2026-12-11 (six items), brought straight to the architect (no product-owner goal round); the architect split them into
+  P15az.1-P15az.6 and wrote the descriptions; P15az.7 followed the human's decision that the default maps play team rounds. Designs: the P15az
+  section of `architecture.md` and each task's `architecture-design.md`.
+- **Status:** all seven delivered and merged (hl PRs #230-#236, PrimeXT tags tf-base-200 to tf-base-206).
+
+### F15az.1: a team round ends when a team is wiped out, even a team of one (`p15az1-round-end-team-wiped/`)
+
+- **Status:** delivered, hl PR #232, PrimeXT tag tf-base-202.
+- **Result:** a round ends as soon as every player of a team is dead, also when that team has a single player (a lone Rebel dead with no bomb planted
+  -> Special Force win; a lone Special Force dead -> Rebel win; a planted bomb still decides).
+
+### F15az.2: the top-centre team score display (`p15az2-top-scoreboard/`)
+
+- **Status:** delivered, hl PR #231, PrimeXT tag tf-base-201.
+- **Result:** in team-round mode the top centre shows SF round wins | best-of target | REB round wins in the team colours, keyed on team-round mode
+  (so fy_/aim_/cs_/de_ in multiplayer show it); single-player shows none. Acceptance criterion 2 updated 2026-12-12 (see the change note in
+  `description.txt`).
+
+### F15az.3: the see-through B loadout screen and the 1/2/3 quick keys (`p15az3-loadout-quick-keys/`)
+
+- **Status:** delivered, hl PR #230, PrimeXT tag tf-base-200.
+- **Result:** the in-game loadout screen (B) lets the world show through; keys 1, 2 and 3 apply that loadout (the screen closes when applied, stays open
+  on a refusal).
+
+### F15az.4: the gun state in `CBasePlayerGun` with clip and reserve properties (`p15az4-gun-state-clip-ammo/`)
+
+- **Status:** delivered, hl PR #233, PrimeXT tag tf-base-203. Absorbs F15au.3.
+- **Result:** every gun-only member lives in `CBasePlayerGun`, which offers clip / magazine / full load and reserve / max reserve / rounds-to-reload
+  properties; no behaviour change in SP or MP.
+
+### F15az.5: `CBasePlayerShield` and the ballistic shield (`p15az5-ballistic-shield/`)
+
+- **Status:** delivered, hl PR #234, PrimeXT tag tf-base-204.
+- **Result:** a shield base `CBasePlayerShield` and the ballistic shield, a Primary-slot weapon with damage reduction 80 that is not bashable, with
+  its loadout, armoury, back and ground rows.
+
+### F15az.6: the shield protects its holder (`p15az6-shield-protection/`)
+
+- **Status:** delivered, hl PR #236, PrimeXT tag tf-base-206.
+- **Result:** a hit on the shield takes 80 off its damage; the shield covers the front while held and the back while carried; the hit test uses the
+  p_ model's shield hitbox as drawn.
+
+### F15az.7: fy_, aim_ and cs_ maps play team rounds in multiplayer (`p15az7-team-rounds-default-maps/`)
+
+- **Status:** delivered, hl PR #235, PrimeXT tag tf-base-205.
+- **Result:** in multiplayer, fy_, aim_ and cs_ maps play team rounds (Elimination mode) like de_ maps play bomb-defuse rounds; single-player stays
+  classic. Decided by the human 2026-12-12: default game play on fy_/aim_/cs_/de_ is team rounds.

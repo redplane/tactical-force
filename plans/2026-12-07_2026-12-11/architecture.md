@@ -156,3 +156,51 @@ entries are still to be added by the product-owner. The human: "I only care abou
 
 Order: P15av, then P15aw (both touch `TestNonMigratedUnchanged`, the registry and the skin lines; serialised to avoid conflicts), then P15au.3 so its gun-state
 move covers both. Any order works; whichever merges later rebases.
+
+## P15az - Default-map score display and round end, loadout keys, the gun state, shields (architect 2026-12-11; requested by the human directly, no product-owner round)
+
+The human's six items of 2026-12-11, split into six tasks. Each folder has `description.txt` (the human's words for that task plus acceptance criteria)
+and `architecture-design.md`.
+
+- **P15az.1** (item 2): `tf_round_rules::Decide` ends a bomb-defuse round when every player of a team is dead also when the other team has nobody (a lone
+  Rebel dead with no bomb -> Special Force win; a lone Special Force dead -> Rebel win; a lone Rebel dead with the bomb planted -> the bomb decides). The
+  "(for now, round is not ended)" of the request is today's behaviour, pinned by two self-test checks that change.
+- **P15az.2** (item 1): a pure rule `tf_score_panel::PanelFor` picks the top-centre display: bomb defuse = the team frames (SF wins | best-of target | REB
+  wins); a Default deathmatch in MP (fy_, aim_, cs_, other maps) = YOU | empty | TOP; team deathmatch and free-for-all unchanged; SP none.
+- **P15az.3** (item 3): the in-game loadout screen sets the engine cvar `ui_renderworld 1` while open (restored on close) and uses translucent colours;
+  1 / 2 / 3 select a tab and apply it (close on "Applied", stay open on a refusal). No engine or mainui change.
+- **P15az.4** (item 4, absorbs P15au.3): `CBasePlayerGun` (a weapon context, not the server entity `CBasePlayerWeapon`, see its D1) owns every gun-only
+  member and offers `Clip` / `SetClip` / `MagazineSize` / `FullLoad` and `ReserveAmmo` / `SetReserveAmmo` / `MaxReserveAmmo` / `RoundsToReload`; the clip
+  storage stays the generic item field and the reserve stays in the player (shared per ammo type).
+- **P15az.5** (items 5 and 6): `CBasePlayerShield` (context; `DamageReduction()`, `IsBashable()`), `weapon_ballisticshield` (code `ballistic-shield`, id 43,
+  Primary position 19, `WeaponClass::Shield`, 8.0 kg, hold `shielded`), the new 4-role **shield animation set** (idle, draw, holster, bash; bash required
+  only for a bashable shield), back and ground rows, loadout row, armoury item 19, FGD, `call :skin ballistic-shield`.
+- **P15az.6** (item 5, damage): `tf_shield` (pure: reduction, oriented box, segment test) and `tf_shield_server`: bullets stop at the first shield box on
+  their path (falloff at the shield, then `max( 0, d - 80 )` to the holder as a generic hit); melee and blasts test the line source -> holder against the
+  holder's own box. The box is the p_ model's `shield` bone hitbox posed as drawn (held: `Bip01 L Hand`; back: `Bomb` x the back row). **No hitbox is
+  added to the player models** (the answer to the human's question, section 0 of that design). The pure JSON parsers move to `game_shared` so the server
+  reads the back row.
+
+| Module | Where | Change |
+|---|---|---|
+| round rules (pure) | `game_shared/tf_round_rules.cpp` | P15az.1: rows 4-6 of `Decide` |
+| score panel (pure) | `game_shared/tf_score_panel.{h,cpp}` (new) | P15az.2 |
+| HUD | `client/hud_round_clock.cpp`, `client/hud_panels_draw.cpp` | P15az.2 |
+| loadout screen | `menu/tf_loadout_menu.*`, `menu/tf_menu_style.h`, `game_shared/tf_loadout_choice.*` | P15az.3 |
+| weapon base / gun base | `game_shared/weapon_context.*`, `game_shared/weapons/tf_gun_weapon.*`, every gun context, `server/client.cpp`, `server/weapons.cpp`, `client/weapon_predicting_context.cpp` | P15az.4 |
+| shield base / ballistic shield | `game_shared/weapons/tf_shield_weapon.*`, `ballistic_shield.*`, `tf_weapon_anim.*`, `tf_weapon_registry.*`, `server/weapons/weapon_ballisticshield.*` | P15az.5 |
+| shield protection | `game_shared/weapons/tf_shield.*`, `server/tf_shield_server.*`, `server/tf_bullets.cpp`, `server/player.cpp`, `game_shared/tf_weapon_data_parse.*` | P15az.6 |
+
+| Task | Folder | Status |
+|---|---|---|
+| P15az.1: a team round ends when a team is wiped out, even alone (every team-round map; shared `Eliminated`) | `p15az1-round-end-team-wiped/` | READY (test changes approved 2026-12-11) |
+| P15az.2: top-centre score display on the default maps (team display keyed on `PlaysTeamRounds`) | `p15az2-top-scoreboard/` | READY, in development |
+| P15az.3: see-through in-game loadout screen, keys 1 / 2 / 3 | `p15az3-loadout-quick-keys/` | READY |
+| P15az.4: the gun state and the clip / reserve properties in `CBasePlayerGun` (absorbs P15au.3) | `p15az4-gun-state-clip-ammo/` | READY (test changes approved 2026-12-11) |
+| P15az.5: `CBasePlayerShield` and the ballistic shield | `p15az5-ballistic-shield/` | READY (test changes and the shield-set convention approved 2026-12-11) |
+| P15az.6: shield damage reduction, front held / back carried | `p15az6-shield-protection/` | READY after P15az.5 |
+| P15az.7: fy_, aim_, cs_ play team rounds (new mode `Elimination`, shared `CTeamRoundModeBase`, SP stays classic) | `p15az7-team-rounds-default-maps/` | READY after P15az.1 (its test changes are the consequence of the human's answer, design 8.2) |
+
+Order (updated 2026-12-11 after the human's answers): P15az.2 (in development) and P15az.3 independent; P15az.1 -> P15az.7; P15az.4 -> P15az.5 -> P15az.6.
+The human chose team rounds on fy_ / aim_ / cs_ ("Default game play is team round"): P15az.7. `features.md` entries
+for F15az.1-6 and the "P15au.3 absorbed by P15az.4" note are the product-owner's to add.
