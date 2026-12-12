@@ -1,0 +1,151 @@
+# MP listen server (maxplayers 4) de_dust2_cz, test build: host + a second client (userid 2, own dist copy, client port 27016, own TF_LOADOUT_DIR) + a bot (slot 3); cfg p15az4_mp.cfg
+TFC4 carrier body=1 player=1
+P15AZ4_MP_READY
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFBOT add slot=3 name=India team=Rebel difficulty=normal personality=careful why=command
+TFDROP weapon_mac10 clip=30 reserve-packed=100 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 00:46    0    0
+# 2 "Player (1)" 2 c4e5f8d6c2520a633e42508f7c725016   0 00:34   25    0 127.0.0.1:51705
+# 3  "India" 3 BOT   0 00:48    0    0
+P15AZ4_MP_BEGIN
+TFGUNPROPS w=knife gun=0
+P15AZ4_MP_REMOTE_CLIENT_AK47
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=2
+TFGUNPROPS w=knife gun=0
+TFGUNPROPS w=ak-47 clip=25 mag=30 full=31 reserve=90 max=180 reload=6
+P15AZ4_MP_PISTOL_USP
+TFRELOAD start clip=25 reserve=90 target=31 load=6
+TFGUNPROPS w=hk-usp clip=12 mag=12 full=13 reserve=100 max=100 reload=1
+TFRELOAD done clip=31 reserve=84
+TFGUNPROPS w=hk-usp clip=9 mag=12 full=13 reserve=100 max=100 reload=4
+TFRELOAD start clip=9 reserve=100 target=13 load=4
+TFRELOAD done clip=13 reserve=96
+TFGUNPROPS w=hk-usp clip=13 mag=12 full=13 reserve=96 max=100 reload=0
+P15AZ4_MP_RIFLE_AK47
+TFRELOAD start clip=26 reserve=84 target=31 load=5
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=90 max=180 reload=1
+TFRELOAD done clip=31 reserve=79
+TFGUNPROPS w=ak-47 clip=25 mag=30 full=31 reserve=90 max=180 reload=6
+TFRELOAD start clip=25 reserve=90 target=31 load=6
+TFRELOAD done clip=31 reserve=84
+TFGUNPROPS w=ak-47 clip=31 mag=30 full=31 reserve=84 max=180 reload=0
+P15AZ4_MP_RIFLE_EMPTY_RELOAD
+TFRELOAD start clip=26 reserve=79 target=31 load=5
+TFRELOAD done clip=31 reserve=74
+TFGUNPROPS w=ak-47 clip=0 mag=30 full=31 reserve=84 max=180 reload=30
+TFRELOAD start clip=0 reserve=84 target=30 load=30
+TFRELOAD done clip=30 reserve=54
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=54 max=180 reload=1
+P15AZ4_MP_DROP_RIFLE_WHILE_PISTOL_CARRIED
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=54 staytime=300 (0 = never)
+TFGUNPROPS w=hk-usp clip=13 mag=12 full=13 reserve=96 max=100 reload=0
+TFDROP weapon_hkusp dropped, now holding weapon_knife
+TFDROP weapon_hkusp clip=13 reserve-packed=0 reserve-left=96 staytime=300 (0 = never)
+TFRELOAD start clip=26 reserve=74 target=31 load=5
+TFGUNPROPS w=knife gun=0
+P15AZ4_MP_SHOTGUN_M3
+TFGUNPROPS w=m-3 clip=8 mag=8 full=8 reserve=32 max=64 reload=0
+TFRELOAD done clip=31 reserve=69
+TFGUNPROPS w=m-3 clip=6 mag=8 full=8 reserve=32 max=64 reload=2
+TFRELOAD m3 idle->start clip=6 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 idle->start clip=6 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 start->insert clip=6 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 start->insert clip=6 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 insert->insert clip=7 reserve=31 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 insert->insert clip=7 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=30 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=30 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD start clip=26 reserve=69 target=31 load=5
+TFRELOAD done clip=31 reserve=64
+TFGUNPROPS w=m-3 clip=8 mag=8 full=8 reserve=30 max=64 reload=0
+TFDROP weapon_m3 dropped, now holding weapon_knife
+TFDROP weapon_m3 clip=8 reserve-packed=0 reserve-left=30 staytime=300 (0 = never)
+P15AZ4_MP_COLT
+TFGUNPROPS w=colt-python clip=6 mag=6 full=6 reserve=30 max=60 reload=0
+TFGUNPROPS w=colt-python clip=5 mag=6 full=6 reserve=30 max=60 reload=1
+TFRELOAD start clip=5 reserve=30 target=6 load=1
+TFRELOAD start clip=26 reserve=64 target=31 load=5
+TFRELOAD done clip=31 reserve=59
+TFRELOAD done clip=6 reserve=29
+TFGUNPROPS w=colt-python clip=6 mag=6 full=6 reserve=29 max=60 reload=0
+TFDROP weapon_coltpython dropped, now holding weapon_knife
+TFDROP weapon_coltpython clip=6 reserve-packed=0 reserve-left=29 staytime=300 (0 = never)
+P15AZ4_MP_BOT
+TFRELOAD start clip=26 reserve=59 target=31 load=5
+TFGUNPROPS w=ak-47 clip=26 mag=30 full=31 reserve=59 max=180 reload=5
+P15AZ4_MP_AUG_RATE
+TFROFTEST multiplayer: ok   a given AUG A1 has a picked rpm in 650..750
+TFROFTEST multiplayer: ok   the USP (no range) has no rpm
+TFROFTEST multiplayer: AUG rpm 720
+TFDROP weapon_auga1 dropped, now holding weapon_hkusp
+TFDROP weapon_auga1 clip=30 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+TFROFTEST multiplayer: ok   the dropped box holds the same AUG instance with the same rpm
+TFROFTEST multiplayer: ok   the USP is still carried and in hand after the drop
+TFROFTEST multiplayer: ok   the re-picked AUG is the same instance with the same rpm (kept, not re-rolled)
+TFROFTEST multiplayer: ok   a second weapon_auga1 while carrying one leaves the carried rpm unchanged
+TFROFTEST multiplayer: ok   30 strip + give cycles: every rpm is in range and at least 2 distinct values appear (random)
+TFROFTEST multiplayer: 26 distinct rpm values in 30 picks
+TFROFTEST multiplayer: ok   tf_dev_rof_force 712 -> a fresh give has rpm 712
+TFROFTEST multiplayer: ok   tf_dev_rof_force 900 -> clamped to 750
+TFDROP weapon_auga1 dropped, now holding weapon_hkusp
+TFDROP weapon_auga1 clip=30 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+TFROFTEST multiplayer: ok   another player picking up the dropped AUG keeps its rpm (same instance)
+TFROFTEST multiplayer: PASS
+TFC4 carrier body=0 player=1
+P15AZ4_MP_KNIFE
+TFGUNPROPS w=knife gun=0
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=118.601
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=client t=119.114
+TFMELEE slash w=knife seq=1 len=1.1818 src=model side=server p=1
+P15AZ4_MP_C4
+TFC4 carrier body=1 player=1
+TFC4 carrier body=0 player=1
+TFGUNPROPS w=c4 gun=0
+P15AZ4_MP_M61
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFGREN new w=weapon_devgrenade2 offered=1 count=0->1 max=2
+TFGREN new w=weapon_devgrenade3 offered=1 count=0->1 max=2
+TFGUNPROPS w=m-61 gun=0
+P15AZ4_MP_FLASHBANG
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFGREN new w=weapon_flashbang offered=1 count=0->1 max=2
+TFFLASHTEST multiplayer: setup flashbang=2 m61=1
+TFGREN pullpin w=flashbang count=2 seq=1 len=1.5244 src=model side=server p=1
+TFGUNPROPS w=flashbang gun=0
+TFGREN new w=weapon_flashbang offered=1 count=0->1 max=2
+TFFLASHTEST multiplayer: ok   give flashbang: 1 grenade, selected
+TFFLASHTEST multiplayer: ok   give flashbang again: 2 grenades
+TFFLASHTEST multiplayer: ok   give flashbang at max carry (2): ignored, still 2
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFFLASHTEST multiplayer: ok   multi-item: an M61 and 2 flashbangs are carried together (two grenade slots under key 4)
+TFFLASHTEST multiplayer: ok   multi-item: each type has its own grenade context
+TFFLASHTEST multiplayer: ok   multi-item: key 4 reaches the M61
+TFFLASHTEST multiplayer: ok   multi-item: ... and the flashbang
+TFDROP weapon_flashbang dropped, now holding weapon_m61
+TFDROP weapon_flashbang clip=-1 reserve-packed=2 reserve-left=0 staytime=300 (0 = never)
+TFFLASHTEST multiplayer: ok   multi-item: dropping the flashbang puts both in a box and the M61 stays carried
+TFGREN new w=weapon_flashbang offered=1 count=0->1 max=2
+TFFLASHTEST multiplayer: ok   multi-item: a flashbang given back, the M61 count is untouched
+TFFLASHTEST multiplayer: ok   armoury item 14 is the flashbang
+TFFLASHTEST multiplayer: ok   the flashbang row is a Flash blast with the effect-time property
+TFFLASHTEST multiplayer: skip the path and blast checks (they need the map tf_flashtest, this is de_dust2_cz)
+TFFLASHTEST multiplayer: ok
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 02:12    0    0
+# 2 "Player (1)" 2 c4e5f8d6c2520a633e42508f7c725016   0 02:00   25    0 127.0.0.1:51705
+# 3  "India" 3 BOT   0 02:14    0    0
+P15AZ4_MP_END

@@ -1,0 +1,51 @@
+P15az.4: the gun class CBasePlayerGun owns the gun state and has the magazine and reserve-ammo properties (absorbs P15au.3)
+
+Feature: F15az.4. Requested by the human 2026-12-11, brought straight to the architect (no product-owner round); the architect split the request and wrote
+this description. Depends on: P15au.1 (CBasePlayerGun exists, every gun derives from it), P15au.2, P15aw, P15ay.1, P15ay.2, P15ay.4 (the MP5, TMP, Desert
+Eagle and Galil are guns moved here). It ABSORBS P15au.3 (p15au3-gun-state-move/description.txt, approved by the human 2026-12-10 and never designed):
+every acceptance criterion of P15au.3 is part of this task, and P15au.3 is not built on its own.
+
+THE HUMAN'S REQUIREMENT (verbatim, item 4 of 6)
+"Create class for guns (consider using name CBasePlayerGun) which inherits CBasePlayerWeapon. This class will have properties for gun clip, gun
+backpack ammo, ... and weapons like HK USP, Famas, ... will inherit this class."
+
+HOW THE ARCHITECT READS IT (architecture-design.md, decisions D1 to D3)
+- CBasePlayerGun already exists (P15au.1, tf-base-185) and every gun already inherits it. In this code the weapon behaviour lives in the weapon CONTEXT
+  (CBaseWeaponContext, shared by the server and the predicting client); CBasePlayerWeapon is the thin server entity that holds a context. So
+  CBasePlayerGun is, and stays, a context deriving from CBaseWeaponContext; it does not derive from the server entity (that would take every gun out of
+  client prediction).
+- "Gun clip" = the rounds in the magazine (and the chamber); "gun backpack ammo" = the reserve rounds of the gun's ammo type the player carries.
+
+USER STORY
+As a developer, I want every gun to be a CBasePlayerGun that owns all gun-only state and offers its magazine and reserve ammo as properties, so that a
+knife, grenade, C4 or shield carries no gun data and gun rules are written once.
+
+ACCEPTANCE CRITERIA
+1. Everything P15au.3 lists (its ACCEPTANCE CRITERIA and EDGE CASES, unchanged): the chamber and shell flags and the chamber reload fill, the sustained
+   accuracy properties, the rate-of-fire range and the picked rate, the burst state and operations, the accuracy state, the shoot-animation reload gate
+   and the recoil kick direction are owned by CBasePlayerGun; non-guns no longer carry them; generic code reaches them only through the gun base; no
+   behaviour change for any weapon in SP and MP; the networked weapon data layout and the save fields are unchanged.
+2. NEW, the magazine and reserve-ammo properties on CBasePlayerGun:
+   - Clip (rounds loaded, chamber included) and SetClip; MagazineSize (the magazine without the chamber round); FullLoad (MagazineSize + 1 when the gun
+     chambers a round, else MagazineSize); IsClipEmpty;
+   - ReserveAmmo (the reserve rounds of the gun's ammo type the player carries) and SetReserveAmmo (clamped to 0..MaxReserveAmmo); MaxReserveAmmo (the
+     carry limit of the ammo type); AmmoTypeName; HasReserveAmmo;
+   - RoundsToReload (how many rounds a reload would move from the reserve to the magazine now: the P11f chamber rule, limited by the reserve).
+3. Every gun context (HK USP, Colt Python, Glock 17, Desert Eagle, M3, XM1014, FAMAS G2, MP7, MP5, TMP, P90, MAC-10, AK-47, Galil, SG 552, M4A1, AWP,
+   AUG A1, AR-10, Dragunov, Scout, and the test-build meter and dev primary) reads and writes its magazine and reserve through these properties, not
+   through the raw fields.
+4. The reserve stays per player and per ammo type (two 5.56 rifles share one reserve, as today); the clip count stays the generic item field that the HUD,
+   the weapon box and the network use (-1 for a weapon with no magazine).
+5. No behaviour change: every gun fires, reloads (magazine + 1 with a round left where the gun chambers, from empty the magazine; M3, XM1014 and Colt
+   Python unchanged), switches mode, bursts, loses and recovers accuracy and kicks as before; ammo pick-up, drop, the weapon box, the loadout top-up and
+   the HUD counts are unchanged.
+6. Every self-test stays green; a new self-test covers the new properties for every gun (including the chamber and no-chamber cases and the reserve
+   clamp). The four existing probes that use the gun API on the weapon base change to use the gun base, with the human's confirmation.
+7. x64 test build and real build succeed; evidence as P15au.3 (every gun fired, reloaded, mode-switched; the knife, both grenades and the C4 used; SP and
+   MP with a second client and bots; no Host_Error) plus a reload log of three guns (one chambered, the M3, the Colt Python) showing the property values
+   before and after; a real-build smoke run.
+
+OUT OF SCOPE
+- Any gameplay change, any new gun property beyond those above, any new weapon.
+- Moving the reserve out of the player (it is shared by every gun of the same ammo type).
+- Renaming CBasePlayerGun or CPlayerBaseMelee.

@@ -1,0 +1,45 @@
+# P15az.4 self-tests, test build, worktree dist, TF_LOADOUT_DIR scratch, de_dust2_cz; fork rebased onto master 72248b11 (tf-base-202)
+PASS P15az.4 gun properties: Clip() reads and SetClip() writes the generic item field; IsClipEmpty()
+PASS P15az.4 gun properties: FullLoad() is the magazine + 1 for the chambered guns and the magazine for the M3, XM1014 and Colt Python
+PASS P15az.4 gun properties: MagazineSize() is the item info max clip for every gun
+PASS P15az.4 gun properties: MaxReserveAmmo() and AmmoTypeName() are the item info values
+PASS P15az.4 gun properties: ReserveAmmo() reads the player's ammo of the gun's type; HasReserveAmmo()
+PASS P15az.4 gun properties: RoundsToReload() (empty, one left, full magazine, full load, over full, small reserve, no reserve)
+PASS P15az.4 gun properties: RoundsToReload() is tf_reload::RoundsToLoad (one formula)
+PASS P15az.4 gun properties: SetClip() clamps to 0..FullLoad()
+PASS P15az.4 gun properties: SetReserveAmmo( -1 ) gives 0, a normal value is stored in the player's ammo
+PASS P15az.4 gun properties: SetReserveAmmo() clamps to the carry limit
+PASS P15az.4 gun properties: a gun with no magazine and no ammo (the test meter) has no magazine size, load or ammo type
+PASS P15az.4 gun properties: a write through one gun is seen by the other
+PASS P15az.4 gun properties: an unknown ammo type (-1) reads 0 and ignores a write
+PASS P15az.4 gun properties: the knife, M61 and C4 are not guns: no gun base, the chamber and shell views answer false
+PASS P15az.4 gun properties: two guns of one ammo type (M4A1, SG 552: 5.56) share one reserve
+tf_accuracy_selftest: 374 passed, 0 failed
+tf_bomb_selftest: 299 passed, 0 failed
+tf_bot_selftest: 409 passed, 0 failed
+tf_corpse_selftest: 35 passed, 0 failed
+tf_create_server_selftest: 34 passed, 0 failed
+tf_crosshair_selftest: 211 passed, 0 failed
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_handshake_selftest: 24 passed, 0 failed
+tf_hud_selftest: 212 passed, 0 failed
+tf_loadout_selftest: 211 passed, 0 failed
+tf_locked_rules_selftest: 37 passed, 0 failed
+tf_melee_selftest: 168 passed, 0 failed
+tf_meter_selftest: 61 passed, 0 failed
+tf_minimap_selftest: 122 passed, 0 failed
+tf_mode_selftest: 165 passed, 0 failed
+tf_nav_selftest: 145 passed, 0 failed
+tf_npc_selftest: 372 passed, 0 failed
+tf_npc_server_selftest: 8 passed, 0 failed
+tf_occlusion_selftest: 54 passed, 0 failed
+tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+tf_scope_selftest: 161 passed, 0 failed
+tf_server_list_selftest: 38 passed, 0 failed
+tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
+tf_trigger_selftest: 853 passed, 0 failed
+tf_version_selftest: 33 passed, 0 failed
+tf_view_tilt_selftest: 28 passed, 0 failed
+tf_weapon_anim_selftest: 166 passed, 0 failed
+tf_weapons_selftest: 1120 passed, 0 failed

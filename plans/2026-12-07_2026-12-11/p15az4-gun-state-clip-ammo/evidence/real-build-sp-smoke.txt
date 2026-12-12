@@ -1,0 +1,29 @@
+# REAL build (TFBUILD kind=game, no tf_test_* command), SP de_dust2_cz, cfg p15az4_real_sp.cfg: give + fire + reload + drop for the USP, AK-47, M3; no Host_Error / Sys_Error / crash
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+P15AZ4_REAL_SP_BEGIN
+TFSHOT fire clip=11
+TFSHOT fire clip=10
+TFRELOAD start clip=10 reserve=100 target=13 load=3
+TFRELOAD done clip=13 reserve=97
+TFSHOT fire clip=29 mode=full-auto
+TFSHOT fire clip=28 mode=full-auto
+TFSHOT fire clip=27 mode=full-auto
+TFSHOT fire clip=26 mode=full-auto
+TFSHOT fire clip=25 mode=full-auto
+TFRELOAD start clip=25 reserve=90 target=31 load=6
+TFRELOAD done clip=31 reserve=84
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=31 reserve-packed=0 reserve-left=84 (single-player: stays)
+TFSHOT fire m3 clip=7 p=1
+TFRELOAD m3 idle->start clip=7 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 idle->start clip=7 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 start->insert clip=7 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 start->insert clip=7 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=31 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=31 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+TFDROP weapon_m3 dropped, now holding weapon_hkusp
+TFDROP weapon_m3 clip=8 reserve-packed=0 reserve-left=31 (single-player: stays)
+P15AZ4_REAL_SP_END
