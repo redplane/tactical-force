@@ -1,0 +1,41 @@
+P15az.2: a score display at the top centre of the screen on the default maps (fy_, aim_, cs_, de_)
+
+Feature: F15az.2. Requested by the human 2026-12-11, brought straight to the architect (no product-owner round); the architect split the request and wrote
+this description. Depends on: nothing new (builds on P15s / P15y, the top-centre score display of team deathmatch and free-for-all; P15f / P15ax.3, the
+bomb-defuse round scores and the best-of-N target). Independent of P15az.1.
+
+THE HUMAN'S REQUIREMENT (verbatim, item 1 of 6)
+"Have scoreboard (top center of the screen) for default game play (fy_, aim_, cs_, de_) map."
+
+HOW THE ARCHITECT READS IT (architecture-design.md, decision D1)
+- "Default game play" = the Create server mode Default (tf_mode unset): a de_ map plays bomb defuse, a fy_ / aim_ map deathmatch with the melee-only spawn,
+  a cs_ map (and every other map) deathmatch (P15ax.4, approved). The top-centre display today exists only in team deathmatch and free-for-all.
+- Bomb defuse shows the team round wins; deathmatch (no teams) shows the player's own frags and the leader's frags.
+
+USER STORY
+As a player of a Default game, I want the score at the top centre of my screen, so that I always know how the match stands without opening the Tab
+scoreboard.
+
+ACCEPTANCE CRITERIA
+1. Bomb defuse (a de_ map in multiplayer): at the top centre, the same three frames and style as the team deathmatch display: "SF" and the Special Force
+   round wins on the left, the round target N of the best of N in the middle frame, "REB" and the Rebel round wins on the right, in the team colours.
+   Shown while a round is in its freeze, live or ended phase; hidden while the mode is idle (nobody on a team). It updates when a round ends (TFRound).
+2. Deathmatch on a Default map in multiplayer (fy_, aim_, cs_ and every other non-de_ map): at the top centre, the free-for-all frames: "YOU" and the local
+   player's frags, an empty middle frame (a Default deathmatch has no frag limit), "TOP" and the highest frags of any connected player; the own number is
+   gold while the local player leads (has the highest frags, ties included, and more than 0). Shown whenever the local player is in the game (alive or
+   dead), hidden in the intermission.
+3. Team deathmatch and free-for-all keep their display unchanged.
+4. The round clock stays at the bottom centre ("do not change the round time position", human 2026-12-04), "BEST OF N" stays under it.
+5. The Tab scoreboard and the death notices start below the display whenever it is shown (as in team deathmatch and free-for-all).
+6. Single-player: no display (single-player has no teams, no rounds and no other player to score against; bomb defuse is multiplayer only, human
+   2026-12-03). The same game code runs; only what the HUD shows differs, because single-player has no score.
+7. Hidden with the rest of the HUD (HIDEHUD_ALL) and in the main menu.
+8. Self-test: the pure rule that picks the display (mode, phase, multiplayer) and the leader computation are covered in every branch (test build).
+9. Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder): screenshots at 1600x900 of de_dust2_cz (MP, a bot each side, after
+   a round end: the score changed), fy_dust_c11 (MP, a second client or a bot, after a kill: YOU / TOP), a cs_ map if one is installed, else any non-de_
+   map, team deathmatch unchanged, and SP fy_dust_c11 with no display. A real-build smoke run (SP and MP, no Host_Error).
+
+OUT OF SCOPE
+- Team rounds on fy_, aim_ or cs_ maps (see the question in the report).
+- A frag or time limit for a Default deathmatch.
+- Changes to the Tab scoreboard itself.
