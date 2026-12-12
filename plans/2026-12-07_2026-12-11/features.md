@@ -376,3 +376,13 @@ rewrite existing entries.
 
 - **Status:** delivered, hl PR #242, PrimeXT PR #211, tag tf-base-210.
 - **Result:** the crouched top speed is max( maxspeed x 0.333, 49.1 u/s ) (`tf_speed::CrouchMoveScale` in shared PM_Duck); the ballistic shield crouched ran at 3.9 u/s (its 39 u/s wish speed is under the friction stall), now 48.9. Human 2026-12-12.
+
+### F15az.12: the walk key has no effect while crouched (`p15az12-crouch-no-walk/`)
+
+- **Status:** delivered, hl PR #243, PrimeXT PR #212, tag tf-base-211.
+- **Result:** a crouched player always moves at the crouch speed, 49.1 u/s at full input (`tf_speed::CrouchCommandScale` in shared PM_Duck); crouch + the walk key stalled at 4 to 6 u/s (the walk-shrunk wish speed under the friction stall). Human 2026-12-13: "Crouch-walking: Fix it, player cannot walk while crouching".
+
+### F15az.13: explosions never count as a head hit (`p15az13-blast-no-headshot/`)
+
+- **Status:** delivered, hl PR #243, PrimeXT PR #212, tag tf-base-211.
+- **Result:** a blast (`DMG_BLAST`, every `RadiusDamage`) takes no hit group: x1, never head x4 (`tf_ballistics::EffectiveHitgroup`; player, human NPC and monster `TraceAttack`); a 120 blast on a head trace did 480, now 120 (40 through the ballistic shield, was 400); bullets keep their groups. Human 2026-12-13: "The explosive will not counted as head hit".
