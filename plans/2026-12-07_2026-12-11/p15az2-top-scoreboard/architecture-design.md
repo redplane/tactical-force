@@ -4,15 +4,17 @@
 - **Depends on:** none new. Builds on P15s / P15y (`HUD_DrawTdmScorePanel`, `HUD_DrawFfaScorePanel`, `ScoreAnchor`, `HUD_ScoreboardTop`), P15f / P15ax.3
   (`TFRound` bytes 5 to 7: Rebel wins, Special Force wins, the round target). Independent of P15az.1 (either order).
 - **Branches:** fork `tf/p15az2-top-score` from the latest `tf-base-N`; hl `features/p15az2-top-score` (gitlink, TACTICAL_FORCE.md, plan).
-- **Status: READY** (no existing test changes; one open question for the human about rounds on fy_/aim_/cs_ maps does not block this task: whichever the
-  answer, the de_ display is the same and a deathmatch map shows the deathmatch display).
+- **Status: READY** (in development). **Update 2026-12-11:** the human chose team rounds on fy_ / aim_ / cs_ (P15az.7). The team display is keyed on
+  "a team-round mode", not on de_: `PanelFor` answers Teams for every mode for which `tf_game_mode::PlaysTeamRounds( mode )` is true (BombDefuse today,
+  Elimination once P15az.7 adds it; if P15az.2 merges first it adds `PlaysTeamRounds` returning BombDefuse only, and P15az.7 extends it). The Deathmatch
+  display then remains for Default deathmatch maps (every map that is not de_ / fy_ / aim_ / cs_) and `tf_mode classic`.
 - **Author:** architect agent, 2026-12-11. No production code.
 
 ## 0. Decisions
 
 | # | Point | Decision | Why |
 |---|---|---|---|
-| D1 | What fy_ / aim_ / cs_ show | They play deathmatch under the mode Default (P15ax.4, approved by the human, labels "deathmatch, melee only" / "deathmatch" in the Create server form). They show the free-for-all style frames: YOU, an empty middle frame, TOP. | No teams and no rounds exist there; the frag counts are what the scoreboard holds. If the human wants team rounds on those maps, that is a new mode (question in the report), and that mode would use the team display of D2. |
+| D1 | What fy_ / aim_ / cs_ show | **Superseded 2026-12-11:** they play team rounds after P15az.7 and show the team display of D2 (see Status). The original text follows. They play deathmatch under the mode Default (P15ax.4, approved by the human, labels "deathmatch, melee only" / "deathmatch" in the Create server form). They show the free-for-all style frames: YOU, an empty middle frame, TOP. | No teams and no rounds exist there; the frag counts are what the scoreboard holds. If the human wants team rounds on those maps, that is a new mode (question in the report), and that mode would use the team display of D2. |
 | D2 | What de_ shows | The team deathmatch frames: SF wins, round target N, REB wins. | The same look the human approved for team deathmatch; the data is already in `TFRound`. |
 | D3 | Where the display rule lives | A pure function `tf_score_panel::PanelFor` in `game_shared` (both DLLs), so the self-test covers every branch and the HUD, the Tab scoreboard offset and the death notices ask one place. | Today the "shown" test is repeated in `hud_round_clock.cpp` and `HUD_ScoreboardTop` (mode 2 / 3 literals). |
 | D4 | The leader in deathmatch | Computed by the client from the scoreboard data it already has (`g_PlayerExtraInfo[i].frags` of every connected player, `ScoreInfo`); no new message. | Classic deathmatch does not send `TFRound`. |
@@ -37,7 +39,7 @@ namespace tf_score_panel
 enum class Panel : unsigned char { None = 0, Teams, FreeForAll, Deathmatch };	// Teams: SF | limit or target | REB; FreeForAll: YOU | frag limit | TOP; Deathmatch: YOU | empty | TOP
 // mode = tf_game_mode::Mode wire value (gHUD.m_tfMode), phase = tf_round_rules::Phase wire value, multiplayer = more than one client slot,
 // intermission = the stock intermission is on (gHUD.m_iIntermission)
-// Classic + multiplayer -> Deathmatch (not in the intermission); BombDefuse -> Teams in Freeze / Live / Ended; TeamDeathmatch -> Teams in Live / Ended;
+// Classic + multiplayer -> Deathmatch (not in the intermission); tf_game_mode::PlaysTeamRounds( mode ) -> Teams in Freeze / Live / Ended; TeamDeathmatch -> Teams in Live / Ended;
 // FreeForAll -> FreeForAll in Live / Ended (the P15s / P15y rule, unchanged); single-player or an unknown mode -> None
 Panel PanelFor( int mode, int phase, bool multiplayer, bool intermission );
 // The middle number of a Teams panel: the kill limit (team deathmatch) or the round target (bomb defuse); both ride in TFRound byte 7. 0 = empty frame.

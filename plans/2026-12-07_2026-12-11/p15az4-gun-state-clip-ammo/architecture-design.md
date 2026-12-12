@@ -5,8 +5,7 @@
   separately. The product-owner should mark P15au.3 "absorbed by P15az.4" in `features.md` (the architect does not edit it).
 - **Depends on:** P15au.1 (the class), P15au.2, P15aw, P15ay.1, P15ay.2, P15ay.4 (all merged, tf-base-199).
 - **Branches:** fork `tf/p15az4-gun-state` from the latest `tf-base-N`; hl `features/p15az4-gun-state`.
-- **Status: BLOCKED - awaiting human confirmation** of the four existing self-test probes that change (section 7.2; the same four P15au.1 section 7
-  announced).
+- **Status: READY.** The human approved the four existing self-test probe changes of section 7.2 on 2026-12-11 (answer to question 1).
 - **Author:** architect agent, 2026-12-11. No production code.
 
 ## 0. Decisions
@@ -153,7 +152,7 @@ For every gun context of `TestGunBase`'s list (built on a `CClientWeaponLayerImp
 - the moved state: a knife, M61, flashbang, C4 context has `AsGun() == nullptr` (unchanged check) and compiles without any gun member (a
   `static_assert( !std::is_base_of_v<CBasePlayerGun, CPlayerMeleeKnife> )` style check for each non-gun).
 
-### 7.2 Existing tests that must change (needs the human's confirmation)
+### 7.2 Existing tests that must change (approved by the human 2026-12-11)
 
 | Test | Today | After | Why |
 |---|---|---|---|
