@@ -1,0 +1,50 @@
+P15az.7: fy_, aim_ and cs_ maps play team rounds (two teams, no respawn until the round ends, elimination and the round clock decide)
+
+Feature: F15az.7. Requested by the human 2026-12-11 (answer to the architect's question 2 on P15az.2), relayed by the coordinator; the architect wrote this
+description. Depends on: P15az.1 (the elimination rows of the round decision, a team of one included). P15az.2 (the score display) keys its team display on
+"a team-round mode", so it shows on these maps once this task lands.
+
+THE HUMAN'S REQUIREMENT (verbatim, as relayed)
+"Default game play is team round" on fy_, aim_, cs_ and de_ maps (Counter-Strike style: two teams, no respawn until the round ends, a team wiped out loses,
+even a team of one).
+(Context: requirement 2 of 2026-12-11: "In default map, round ends if game mission accomplished (as today's behavior), a team completely killed (the alive
+team will win), even with 1 player, if he dies, check the mission to see whether mission is successful or failed".)
+
+USER STORY
+As a player of a multiplayer game on a fy_, aim_ or cs_ map with the Default mode, I want Counter-Strike team rounds, so that every map of the default
+kinds plays the same way as a de_ map, without the bomb.
+
+ACCEPTANCE CRITERIA
+1. Which maps: with the server mode Default (tf_mode unset or "auto"), a map whose name starts with fy_, aim_ or cs_ (any letter case) plays team rounds
+   in multiplayer. de_ maps keep bomb defuse (which is also team rounds, with the bomb mission). Every other map (awp_, as_, es_, no prefix...) keeps
+   deathmatch. A forced tf_mode (classic, de, tdm, ffa) still wins over the map name; a new setting word forces team rounds on any map.
+2. Teams: Rebel and Special Force, as in bomb defuse (the same team choice, auto-assignment, player models, team spawn points, friendly-fire rule).
+3. Rounds: the same phases, settings and rules as bomb defuse without the bomb: freeze time (mp_freezetime), round clock (mp_roundtime), restart delay, best
+   of N rounds (tf_rounds_target), the map cleaned and the armouries back at every restart, the dead wait for the next round (no respawn), a player who
+   joins in the first 20 s of a round plays it, the match end hands over to the next map of the same kind.
+4. Round decision (no mission on these maps): every player of a team dead and a player of the other team alive, or the other team empty -> the other team
+   wins the round (a team of one included); every player of both teams dead -> draw; the round clock runs out -> draw ("Round draw").
+5. Mission result: the winners see "mission success", the losers "mission failed", a draw shows "Round draw" (as bomb defuse).
+6. No C4, no bomb sites, no bomb icon on these maps (as today outside bomb defuse).
+7. fy_ and aim_ keep the melee-only spawn rule: at every round start every human and bot gets only the melee weapon (no primary, secondary, grenades or
+   ammo); armouries and weapons on the floor work as usual and the armouries come back each round. cs_ maps give the full loadout. A surviving bot keeps
+   its weapons; a surviving human is re-equipped with his loadout (the P15aq.1 round rule, unchanged).
+8. Bots (multiplayer): they join teams and fight the other team; with no bomb mission they hunt and roam; they respect the freeze and the round
+   restart; the round primary roll is unchanged (and skipped on fy_ / aim_ as today).
+9. HUD: the round clock (bottom centre, "BEST OF N" under it) as in bomb defuse; the team score display at the top centre (P15az.2).
+10. Create server form (P15ax.4): each map entry names what Default plays: "bomb defuse" (de_), "team rounds, melee only" (fy_, aim_), "team rounds" (cs_),
+    "deathmatch" (every other map); the Type ("Rounds") and Target rows are active for Default on a de_, fy_, aim_ or cs_ map.
+11. Single-player: unchanged (deathmatch-style classic play with NPCs, the melee-only spawn on fy_ / aim_ still applies). Team rounds are multiplayer only,
+    like bomb defuse (recorded exception to the SP/MP parity rule, see the design); a log line says so.
+12. Logs: the TFGAMERULES line names the new mode; TFROUND lines as in bomb defuse (end winner=<rebel|sf|draw> why=<sf-eliminated|rebels-eliminated|
+    all-dead|time-up>).
+13. Self-tests (test build): the mode resolution (prefixes, setting words, SP downgrade), the round decision without a mission, the Create server labels and
+    the Rounds rows; the existing checks that pin "fy_ / aim_ / cs_ = deathmatch" change (approved in principle by the human's answer; listed in the design).
+14. Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder): MP fy_dust_c11 with bots on both teams: rounds start, the dead wait,
+    a team wiped out loses, knives only at each round start, armouries back; the host alone on a team dies -> the round ends; the clock running out ->
+    draw; a cs_ map (or a renamed copy of a test map) with the full loadout; the Create server form labels; SP fy_dust_c11 unchanged. Real-build smoke run.
+
+OUT OF SCOPE
+- Hostages on cs_ maps (a later mission); VIP (as_) and escape (es_) maps.
+- Money, a buy menu, a spectator mode.
+- Team rounds in single-player.

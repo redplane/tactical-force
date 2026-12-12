@@ -1,0 +1,20 @@
+# P15az.7 evidence
+
+Test build (`TF_EXPECT_KIND=test`), `TF_NO_MOUSE=1` (no mouse grab, no focus), `TF_LOADOUT_DIR` a scratch folder, the worktree dist (never the human's), 1600x900.
+`run_all.sh` runs every cfg in `cfg/` through `runone.sh` (copies the cfgs into the dist, runs `scripts\run.bat`, keeps `engine.log`). Logs are `log-<run>.txt`; screenshots
+(1200x675 jpg copies of the 1600x900 shots) are in `shots/`. fy_dust_c11 has no armoury C4 and no hostages; the cs_ map is `cs_tftest.bsp`, a copy of `de_dust2_cz.bsp` renamed in the worktree dist only (not committed).
+
+| Run | Log / shots | Shows |
+|---|---|---|
+| Self-tests | `log-st.txt` | every `tf_*_selftest` 0 failed (list in the plan result); `tf_mode_selftest` 178, `tf_bomb_selftest` 316, `tf_hud_selftest` 215, `tf_create_server_selftest` 35, `tf_handshake_selftest` 25 |
+| fy_dust_c11 MP, 1 Rebel bot + 2 SF bots + host Rebel (`cfg/az7_r1.cfg`) | `log-r1.txt`, `shots/fy-bots-*.jpg` | `TFGAMERULES mode=elimination source=prefix`; round 1 starts (`TFROUND start round=1`), knives only (`TFLOADOUT equip ... map-rule=melee-only`, `TFBOT loadout ... skipped why=melee-only-map`); top centre `SF 0 / 9 / REB 0`, bottom `02:15` and `BEST OF 9`; a killed bot stays dead 15 s later (`tf_bot_list`: `task=dead health=0`, no spawn line); `tf_bot_kill sf` -> `TFROUND end winner=rebel why=sf-eliminated`, MISSION SUCCESS, score `0 / 9 / 1`; next round after the 5 s delay (`TFROUND restart ... armouries=4`, knives again); Rebels wiped -> `winner=sf why=rebels-eliminated`, MISSION FAILED, `1 / 9 / 1`; everybody dead -> `winner=draw why=all-dead` ("Round draw"); `tf_dev_round_time 2` -> `winner=draw why=time-up` ("Round draw", shot `fy-bots-7`) |
+| host alone, no bot (`cfg/az7_r2.cfg`) | `log-r2.txt`, `shots/fy-alone-*.jpg` | host alone on Rebel + `tf_dev_kill 1` -> `winner=sf why=rebels-eliminated`, MISSION FAILED; alone on SF -> `winner=rebel why=sf-eliminated`; clock out -> `why=time-up` draw |
+| best of 5 (`+tf_rounds_target 5`, `cfg/az7_r3.cfg`) | `log-r3.txt`, `shots/fy-bestof5-*.jpg` | three `tf_dev_round_restart rebel` -> `TFROUND match end rounds=3 score=3-0 target=5 winner=rebel why=majority`, `TFMATCH handover mode=elimination`, `TFNEXTMAP kind=fy_` (a new match on the same map, the only fy_ map installed) |
+| cs_ map (`cs_tftest`, `cfg/az7_cs.cfg`) | `log-cs.txt`, `shots/cs-map-*.jpg` | `TFGAMERULES mode=elimination`, `TFMODE prefix=cs_ mode=hostage not implemented, using elimination`; `map-rule=full` (the bots roll full primaries: `TFBOT loadout ... weapon=weapon_xm1014`; the host has only the knife because the scratch `TF_LOADOUT_DIR` holds no profile); `sf-eliminated` round end |
+| SP fy_dust_c11 (`cfg/az7_sp.cfg`) | `log-sp.txt`, `shots/sp-fy-*.jpg` | `TFGAMERULES rules=singleplay mode=classic`, `TFMODE singleplayer: elimination is multiplayer only, using classic`; knife only (`map-rule=melee-only`), no top-centre display, the dead host respawns (stock) |
+| de_dust2_cz bomb defuse (`cfg/az7_de.cfg`) | `log-de.txt`, `shots/de-bomb-*.jpg` | round 1: `tf_dev_bomb_plant a`, bomb clock `00:08` with the bomb icon, `TFMODE bomb exploded`, `TFROUND end winner=rebel why=target-bombed`, MISSION SUCCESS; round 2 as Special Force: `TFBOMB defuse start`, `TFBOMB defused`, `TFROUND end winner=sf why=bomb-defused` (log lines unchanged) |
+| forced `+tf_mode tdm` on fy_ (`cfg/az7_tdm.cfg`) | `log-tdm.txt`, `shots/fy-tdm-0.jpg` | `mode=team-deathmatch source=setting`, `SF 0 / 100 / REB 0`, clock `09:30`: unchanged |
+| forced `+tf_mode classic` on fy_ (`cfg/az7_classic.cfg`) | `log-classic.txt`, `shots/fy-classic-0.jpg` | `mode=classic source=setting`, no rounds, the killed host respawns (the new wiring note) |
+| real build (`TF_EXPECT_KIND=game`) | `real-build-*.txt` | see the plan result |
+
+`fy-bots-0..7` in order: live round (top score, clock, knife); live round with a dead player in the kill list; SF wiped (MISSION SUCCESS); the end screen; the next round live; Rebels wiped (MISSION FAILED, scoreboard with round wins); the all-dead draw; the time-up draw.
