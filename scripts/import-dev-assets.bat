@@ -41,7 +41,7 @@ rem   TF_DEAGLE_SOUND_DIR the Desert Eagle sound download's sound\weapons folder
 rem   TF_GALIL_SOUND_DIR the Galil sound download's sound\weapons folder (holds galil-1.wav, galil_boltpull.wav, galil_clipout.wav, galil_clipin.wav; P15ay.2; read as data only). Default: %USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 330 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 332 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -989,6 +989,11 @@ call :row "%CS%\sound\weapons\knife_deploy1.wav" "sound\weapons\knife\deploy_kni
 call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\knife\select_knife.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
 call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\knife\select-active_knife.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
 
+rem ---- Ballistic shield (P15az.5). The v_ and p_ models are the human's own (the "call :skin ballistic-shield" line at the end: build_ballistic-shield\v_ballistic-shield.mdl, idle / draw / bash / holster, and p_ballistic-shield.mdl, idle and a shield bone with one hitbox).
+rem No sounds (the model has no events). The two HUD cells are the Counter-Strike shield cells of 640hud10 / 640hud11 (sprites\weapon_shield.txt, y 90): the same sheets as the knife's, each copied under the shield's own name (the active cell is active_ballistic-shield: the HUD path limit is 63 characters, select-active_ would make it 67). Plain rows.
+call :row "%CS%\sprites\640hud10.spr" "sprites\weapons\ballistic-shield\select_ballistic-shield.spr" 65c570f7c51618557569f4f11624744ae83cd9230fb7c80d229da2f81c55b843
+call :row "%CS%\sprites\640hud11.spr" "sprites\weapons\ballistic-shield\active_ballistic-shield.spr" c37897eea6139c7ee0ae98fe064fb689d34c0eb2a9c42baf8aeb6d5710f2ebc7
+
 rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
 call :skin hk-usp
 rem P15q: the Glock 17 and the SG 552; the skins folder keeps its own names (build_glock17\v_glock17.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-17 and sg-552
@@ -1036,6 +1041,8 @@ rem 2026-12-10 (P15ay.1): the Desert Eagle v_ and p_ models on the named 11-anim
 call :skin deagle
 rem 2026-12-11 (P15ay.2): the Galil v_ and p_ models on the named 11-animation set (build_galil\{v,p}_galil.mdl, right-handed; the v_ model was recompiled with the Galil-named sound paths, the p_ model was built by make_p_galil.py)
 call :skin galil
+rem 2026-12-12 (P15az.5): the ballistic shield v_ and p_ models on the shield set (build_ballistic-shield\{v,p}_ballistic-shield.mdl); a shield has no old model, so a missing skins folder prints SKIP and no shield model is installed
+call :skin ballistic-shield
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -1045,7 +1052,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 330 files copied to %DST%
+echo import-dev-assets: %COPIED% of 332 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
