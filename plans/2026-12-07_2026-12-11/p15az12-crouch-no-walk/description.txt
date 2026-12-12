@@ -1,0 +1,18 @@
+P15az.12: the walk key has no effect while crouched (a crouched player can always move)
+
+Feature: F15az.12. Requested by the human 2026-12-13, brought straight to the developer (no product-owner or architect round); the developer wrote this description and the design.
+Depends on: P15az.11 (tf_speed::kCrouchFactor, kMinCrouchSpeed, CrouchMoveScale).
+
+THE HUMAN'S REQUIREMENT (verbatim)
+"Crouch-walking: Fix it, player cannot walk while crouching"
+
+Finding (P15az.11): the walk key shrinks the command to 68.75; crouched, that is a wish speed of 23 to 29 u/s, below what friction allows (sv_stopspeed 100, sv_friction 4, sv_accelerate 10: anything under about 40 u/s stalls), so a player who crouches and holds walk moves at 2 to 3 u/s.
+
+Reading adopted (the literal one): you cannot walk while crouched. The walk key has no effect crouched; a crouched player always moves at the crouch speed, tf_speed::CrouchMoveScale of maxspeed (49.1 u/s at full input), so crouching never stalls.
+
+ACCEPTANCE
+- Crouch + walk key + forward moves at the crouch speed (49.1 u/s), the same as crouch + forward without the walk key; empty-handed and with the shield alike.
+- Crouch without the walk key is unchanged (49.1). Standing walk (68.75) and standing run are unchanged.
+- The plant / defuse freeze (maxspeed 1) and maxspeed 0 are unchanged.
+- Footsteps are not louder (49.1 is below kRunThreshold 75).
+- Single-player, multiplayer (server and client prediction) and bots agree (shared pmove).

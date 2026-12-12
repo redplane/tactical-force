@@ -1,0 +1,25 @@
+AZ13 begin
+TFSHIELDTEST multiplayer setup: ok   shield carried, active weapon_hkusp, back weapon id 43, health 1000
+AZ13 no shield in hand: a blast hit with the trace hit group head 1 , chest 2 , stomach 3 , leg 6 (expect 120 each , hit group 0) , a bullet of 30 keeps x4 / x1 / x1.25 / x0.75
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 1 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 120 (expected 120, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 2 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 120 (expected 120, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 3 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 120 (expected 120, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 6 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 120 (expected 120, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a bullet of 30 with trace hit group 1 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 120 (expected 120, x4.00), m_LastHitGroup 1
+TFSHIELDTEST multiplayer blastdirect: ok   a bullet of 30 with trace hit group 2 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 30 (expected 30, x1.00), m_LastHitGroup 2
+TFSHIELDTEST multiplayer blastdirect: ok   a bullet of 30 with trace hit group 3 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 37 (expected 37, x1.25), m_LastHitGroup 3
+TFSHIELDTEST multiplayer blastdirect: ok   a bullet of 30 with trace hit group 6 from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 22 (expected 22, x0.75), m_LastHitGroup 6
+AZ13 real RadiusDamage blasts of 120 from 100 u , at 60 , 45 , 25 and 0 degrees
+TFSHIELDTEST multiplayer blastradius: ok   60 blasts of 120 from 100 u at elevation 60: the damage taken 90..90 (a blast is at most 120), m_LastHitGroup above generic 0 times; sample traces met hit groups head 60 chest 0 stomach 0 legs 0
+TFSHIELDTEST multiplayer blastradius: ok   60 blasts of 120 from 100 u at elevation 45: the damage taken 87..89 (a blast is at most 120), m_LastHitGroup above generic 0 times; sample traces met hit groups head 60 chest 0 stomach 0 legs 0
+TFSHIELDTEST multiplayer blastradius: ok   60 blasts of 120 from 100 u at elevation 25: the damage taken 120..120 (a blast is at most 120), m_LastHitGroup above generic 0 times; sample traces met hit groups head 21 chest 0 stomach 0 legs 0
+TFSHIELDTEST multiplayer blastradius: ok   60 blasts of 120 from 100 u at elevation 0: the damage taken 120..120 (a blast is at most 120), m_LastHitGroup above generic 0 times; sample traces met hit groups head 0 chest 14 stomach 0 legs 0
+TFSHIELDTEST multiplayer setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+AZ13 shield held: the blast hit on the shield side is the blast minus 80 (120 -> 40) whatever the hit group
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 1 from the front at the box: STOPPED (carry hand, reduction 80, before 120 after 40), the holder lost 40 (expected 40, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 2 from the front at the box: STOPPED (carry hand, reduction 80, before 120 after 40), the holder lost 40 (expected 40, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 3 from the front at the box: STOPPED (carry hand, reduction 80, before 120 after 40), the holder lost 40 (expected 40, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blastdirect: ok   a blast of 120 with trace hit group 6 from the front at the box: STOPPED (carry hand, reduction 80, before 120 after 40), the holder lost 40 (expected 40, x1.00), m_LastHitGroup 0
+TFSHIELDTEST multiplayer blast: ok   a 120 point blast 100 u from the front at the box: STOPPED (carry hand, reduction 80, before 120 after 40), the holder lost 40
+TFSHIELDTEST multiplayer blast: ok   a 120 point blast 100 u from the behind at the body: not stopped (carry hand, reduction 80, before 0 after 0), the holder lost 81
+AZ13 end
