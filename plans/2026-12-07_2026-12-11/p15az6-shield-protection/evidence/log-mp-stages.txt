@@ -1,0 +1,44 @@
+AZ6 begin 
+TFSHIELDTEST multiplayer setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELDTEST multiplayer tele: ok   the holder is moved
+TFSHIELD model=ballistic-shield box=ok bone=shield parent=Bip01 L Hand mins=(-3.5 -3.8 -7.7) maxs=(13.7 0.0 14.8) back=row
+TFSHIELDTEST multiplayer status: ok   carry hand, reduction 80, centre (-810.4 -895.4 178.1) half (8.6 1.9 11.2), holder at (-832.0 -896.0 164.0) yaw 360
+TFSHIELD fx spark=(-808 -895 179) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=14(info_target) dist=498 before=26 reduction=80 after=0 t=11.13
+TFSHIELDTEST multiplayer shot: ok   usp box from the front at 500 u: STOPPED by the hand shield at 498 u, falloff damage 26, reduction 80 -> expected 0, the holder lost 0
+TFSHIELD fx spark=(-808 -895 179) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=19(info_target) dist=498 before=113 reduction=80 after=33 t=11.13
+TFSHIELDTEST multiplayer shot: ok   awp box from the front at 500 u: STOPPED by the hand shield at 498 u, falloff damage 113, reduction 80 -> expected 33, the holder lost 33
+TFSHIELDTEST multiplayer shot: ok   awp body from the side at 120 u: NOT stopped (carry hand), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST multiplayer shot: ok   awp body from the behind at 120 u: NOT stopped (carry hand), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST multiplayer shot: ok   awp body from the front at 120 u: NOT stopped (carry hand), hit group 5 x1.00, the holder lost 114 (expected 114..114, the full hit)
+TFSHIELD fx spark=(-808 -895 179) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=melee attacker=23(info_target) dist=58 before=35 reduction=80 after=0 t=11.13
+TFSHIELDTEST multiplayer melee: ok   a 35 point slash at the box from the front: STOPPED (carry hand, reduction 80), the holder lost 0
+TFSHIELDTEST multiplayer melee: ok   a 35 point slash at the body from the side: not stopped (carry hand, reduction 80), the holder lost 35
+TFSHIELDTEST multiplayer melee: ok   a 35 point slash at the body from the behind: not stopped (carry hand, reduction 80), the holder lost 35
+TFSHIELD fx spark=(-808 -895 180) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=blast attacker=54(info_target) dist=98 before=75 reduction=80 after=0 t=11.13
+TFSHIELDTEST multiplayer blast: ok   a 120 point blast 100 u from the front at the box: STOPPED (carry hand, reduction 80, before 75 after 0), the holder lost 0
+TFSHIELDTEST multiplayer blast: ok   a 120 point blast 100 u from the behind at the body: not stopped (carry hand, reduction 80, before 0 after 0), the holder lost 120
+TFSHIELDTEST multiplayer setup: ok   shield carried, active weapon_hkusp, back weapon id 43, health 1000
+TFSHIELDTEST multiplayer tele: ok   the holder is moved
+TFSHIELDTEST multiplayer status: ok   carry back, reduction 80, centre (-837.1 -901.5 174.6) half (8.6 1.9 11.2), holder at (-832.0 -896.0 164.0) yaw 360
+TFSHIELD fx spark=(-838 -903 177) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=bullet attacker=10(info_target) dist=98 before=32 reduction=80 after=0 t=14.18
+TFSHIELDTEST multiplayer shot: ok   usp box from the behind at 100 u: STOPPED by the back shield at 98 u, falloff damage 32, reduction 80 -> expected 0, the holder lost 0
+TFSHIELD fx spark=(-838 -903 177) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=bullet attacker=11(info_target) dist=98 before=114 reduction=80 after=34 t=14.18
+TFSHIELDTEST multiplayer shot: ok   awp box from the behind at 100 u: STOPPED by the back shield at 98 u, falloff damage 114, reduction 80 -> expected 34, the holder lost 34
+TFSHIELDTEST multiplayer shot: ok   awp body from the front at 120 u: NOT stopped (carry back), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST multiplayer shot: ok   awp body from the left at 70 u: NOT stopped (carry back), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELD fx spark=(-838 -903 177) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=melee attacker=19(info_target) dist=58 before=35 reduction=80 after=0 t=14.18
+TFSHIELDTEST multiplayer melee: ok   a 35 point slash at the box from the behind: STOPPED (carry back, reduction 80), the holder lost 0
+TFSHIELDTEST multiplayer melee: ok   a 35 point slash at the body from the front: not stopped (carry back, reduction 80), the holder lost 35
+TFSHIELD fx spark=(-838 -902 177) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=blast attacker=21(info_target) dist=98 before=81 reduction=80 after=1 t=14.18
+TFSHIELDTEST multiplayer blast: ok   a 120 point blast 100 u from the behind at the box: STOPPED (carry back, reduction 80, before 81 after 1), the holder lost 1
+TFSHIELDTEST multiplayer blast: ok   a 120 point blast 100 u from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 86
+TFSHIELDTEST multiplayer dropped: ok   the dropped shield (on the ground, in a weapon box) protects nobody
+AZ6 end 

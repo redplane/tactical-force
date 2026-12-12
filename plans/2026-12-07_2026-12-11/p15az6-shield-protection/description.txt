@@ -1,0 +1,48 @@
+P15az.6: the shield protects its holder: 80 damage taken off every hit it stops, in front while held, behind while on the back
+
+Feature: F15az.6. Requested by the human 2026-12-11, brought straight to the architect (no product-owner round); the architect split the request and wrote
+this description. Depends on: P15az.5 (CBasePlayerShield, its damage-reduction property, the ballistic shield, its back-weapon row).
+
+THE HUMAN'S REQUIREMENT (verbatim, item 5 of 6, the parts for this task)
+"The ballistic shield reduces damage to the player by 80: if a weapon causes less than 80 damage, the damage is negated (becomes 0); if it causes more
+(after the distance reduction), subtract 80 from that damage and the result is the damage done to the shield holder. The number 80 is stored in a property
+of CBasePlayerShield (like "damage reduction"). When the player is not holding the shield, it becomes a back weapon (like other primary weapons) and it
+protects the player from damage from behind. The human asks: can we trace hits against the p_ model instead of a hitbox, or do we need to create a shield
+hitbox on the player's back? Answer this explicitly in your report, with your recommendation and why."
+
+USER STORY
+As a player carrying the ballistic shield, I want hits that strike my shield to lose 80 damage, whether I hold it in front of me or carry it on my back,
+so that the shield protects me where it is.
+
+ACCEPTANCE CRITERIA
+1. Where the shield is: held -> the shield is where the p_ model is drawn on the holder's left hand (in front of him); on the back -> where the p_ model is
+   drawn on his back (the backWeapon row). The protected area is the shield's own shape taken from its p_ model (no hitbox is added to the player models).
+   Dead holders, a shield lying on the ground and a shield in a weapon box protect nobody.
+2. Bullets (every gun, players, bots and NPCs alike): a bullet whose path crosses a shield before it reaches anything else stops at the shield. Its damage
+   is the weapon's damage after the distance reduction at the shield (the range falloff of the weapon), then the reduction: below or equal to 80 -> 0; above
+   80 -> damage - 80. That result is dealt to the shield's holder (no head / limb multiplier on it; his armour works on it as on any hit). A bullet that
+   misses every shield is unchanged. A shotgun pellet is a bullet (each pellet is reduced on its own). The shooter's own shield never stops his own bullets.
+3. Melee (the knife slash and stab, and an NPC's melee hit): when the line from the attacker to the holder crosses the holder's shield, the same reduction
+   applies to the melee damage.
+4. Explosions (the M61 frag grenade, the C4): when the line from the explosion to the holder crosses the holder's shield, the same reduction applies to the
+   blast damage after its distance falloff.
+5. Not reduced: falls, drowning, the world (trigger_hurt and the like), and the flashbang's blinding (not damage). A hit that does not cross the shield
+   (from the side, or from behind while the shield is held) is unchanged.
+6. When the reduction leaves 0, the holder takes no damage, no pain sound, no blood, no screen punch; a spark and a metal ricochet sound show the hit on the
+   shield (seen and heard by everyone). When some damage is left, the hit also shows on the shield (spark) and the holder takes the rest.
+7. The value 80 is read from the carried shield's damage-reduction property (CBasePlayerShield); nothing else holds the number.
+8. The same in single-player (NPC fire and grenades against the player) and multiplayer (players and bots).
+9. Log (both builds): one TFSHIELD line per stopped hit with the holder, front/back, the kind (bullet, melee, blast), the damage before and after.
+10. Test build: a debug draw of every shield's protected area (to check it against the model on screenshots), and a server test command that fires known
+    shots at a shield holder and prints the results; pure self-tests of the reduction rule and the geometry.
+11. Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder): screenshots of the debug draw over the held shield and over the back
+    shield (front, side, behind) matching the model; logs of: a pistol shot at the held shield -> 0 damage; an AWP shot at the held shield -> damage - 80; the
+    same AWP shot at the holder's side -> full damage; a shot from behind while the shield is held -> full damage; a shot from behind at the back shield ->
+    reduced; a knife slash and stab at the held shield -> 0; an M61 exploding in front of a holder -> reduced; in SP an NPC shooting the held shield ->
+    reduced; a real-build smoke run.
+
+OUT OF SCOPE
+- Bullets going through walls or players (TF has no penetration).
+- The shooter's own first-person impact effect moving onto the shield (the shooter's client may still draw its predicted impact behind the shield; the
+  server's spark and sound are on the shield). Recorded as a known limitation.
+- Shield durability, a shield that breaks, a bash.

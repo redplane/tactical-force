@@ -1,0 +1,85 @@
+AZ6 begin 
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELD model=ballistic-shield box=ok bone=shield parent=Bip01 L Hand mins=(-3.5 -3.8 -7.7) maxs=(13.7 0.0 14.8) back=row
+TFSHIELDTEST single-player status: ok   carry hand, reduction 80, centre (278.1 2464.0 -78.3) half (8.6 1.9 11.2), holder at (256.0 2464.0 -92.0) yaw 360
+TFSHIELD fx spark=(280 2464 -77) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=30(info_target) dist=148 before=31 reduction=80 after=0 t=10.06
+TFSHIELDTEST single-player shot: ok   usp box from the front at 150 u: STOPPED by the hand shield at 148 u, falloff damage 31, reduction 80 -> expected 0, the holder lost 0
+TFSHIELD fx spark=(280 2464 -77) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=40(info_target) dist=148 before=114 reduction=80 after=34 t=10.06
+TFSHIELDTEST single-player shot: ok   awp box from the front at 150 u: STOPPED by the hand shield at 148 u, falloff damage 114, reduction 80 -> expected 34, the holder lost 34
+TFSHIELDTEST single-player shot: ok   awp body from the side at 120 u: NOT stopped (carry hand), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST single-player shot: ok   awp body from the behind at 120 u: NOT stopped (carry hand), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELD fx spark=(280 2464 -77) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=melee attacker=45(info_target) dist=58 before=35 reduction=80 after=0 t=10.06
+TFSHIELDTEST single-player melee: ok   a 35 point slash at the box from the front: STOPPED (carry hand, reduction 80), the holder lost 0
+TFSHIELDTEST single-player melee: ok   a 35 point slash at the body from the behind: not stopped (carry hand, reduction 80), the holder lost 35
+TFSHIELD fx spark=(280 2464 -77) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=blast attacker=47(info_target) dist=98 before=306 reduction=80 after=226 t=10.06
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the front at the box: STOPPED (carry hand, reduction 80, before 306 after 226), the holder lost 226
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the behind at the body: not stopped (carry hand, reduction 80, before 0 after 0), the holder lost 82
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_hkusp, back weapon id 43, health 1000
+TFSHIELDTEST single-player status: ok   carry back, reduction 80, centre (293.6 2505.1 -81.4) half (8.6 1.9 11.2), holder at (299.1 2512.0 -92.0) yaw 0
+TFSHIELD fx spark=(293 2504 -80) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=bullet attacker=10(info_target) dist=148 before=31 reduction=80 after=0 t=13.08
+TFSHIELDTEST single-player shot: ok   usp box from the behind at 150 u: STOPPED by the back shield at 148 u, falloff damage 31, reduction 80 -> expected 0, the holder lost 0
+TFSHIELD fx spark=(293 2504 -80) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=bullet attacker=22(info_target) dist=148 before=114 reduction=80 after=34 t=13.08
+TFSHIELDTEST single-player shot: ok   awp box from the behind at 150 u: STOPPED by the back shield at 148 u, falloff damage 114, reduction 80 -> expected 34, the holder lost 34
+TFSHIELDTEST single-player shot: ok   awp body from the front at 120 u: NOT stopped (carry back), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELD fx spark=(293 2504 -80) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=melee attacker=30(info_target) dist=58 before=35 reduction=80 after=0 t=13.08
+TFSHIELDTEST single-player melee: ok   a 35 point slash at the box from the behind: STOPPED (carry back, reduction 80), the holder lost 0
+TFSHIELD fx spark=(293 2504 -80) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=back kind=blast attacker=40(info_target) dist=98 before=81 reduction=80 after=1 t=13.08
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the behind at the box: STOPPED (carry back, reduction 80, before 81 after 1), the holder lost 1
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 86
+TFSHIELDTEST single-player dropped: ok   the dropped shield (on the ground, in a weapon box) protects nobody
+AZ6 npc awp 
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELDTEST single-player tele: ok   the holder is moved
+TFNPC spawn idx=10 type=blackops weapon=awp ability=walk|run health=100 team=12 head=2 node=2 wmodel=71 acc=90-100 reserve=-1
+TFSHIELD fx spark=(-810 -893 184) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=212 before=114 reduction=80 after=34 t=17.90
+TFSHIELD fx spark=(-808 -895 174) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=19.40
+TFSHIELD fx spark=(-809 -896 177) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=20.90
+TFSHIELD fx spark=(-809 -895 178) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=22.40
+TFSHIELD fx spark=(-808 -895 173) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=23.90
+TFSHIELD fx spark=(-809 -895 176) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=25.40
+TFSHIELD fx spark=(-808 -896 183) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=26.90
+TFSHIELD fx spark=(-808 -897 180) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=209 before=114 reduction=80 after=34 t=28.40
+TFSHIELD fx spark=(-808 -897 182) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=29.90
+TFSHIELD fx spark=(-808 -895 185) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=31.40
+TFSHIELDTEST single-player status: ok   carry hand, reduction 80, centre (-810.6 -895.8 177.8) half (8.6 1.9 11.2), holder at (-832.0 -896.0 164.0) yaw 0
+AZ6 zombie 
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELDTEST single-player tele: ok   the holder is moved
+TFSHIELD fx spark=(-809 -895 175) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=34.80
+TFSHIELD fx spark=(-808 -894 182) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=36.30
+TFNPC spawn idx=30 type=zombie model=models/npc/zombie/zombie.mdl ability=walk|run|crouch|jump|swim|drop health=100 team=13 mission=hunt node=2 weapon=0 wmodel=0
+TFSHIELD fx spark=(-809 -890 179) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=211 before=114 reduction=80 after=34 t=39.27
+TFSHIELD fx spark=(-809 -895 185) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=211 before=114 reduction=80 after=34 t=40.77
+TFSHIELD fx spark=(-809 -895 180) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=211 before=114 reduction=80 after=34 t=42.27
+TFSHIELD fx spark=(-807 -897 186) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=43.77
+TFSHIELD fx spark=(-809 -896 172) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=45.27
+TFSHIELD fx spark=(-808 -896 181) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=46.77
+TFSHIELD fx spark=(-808 -896 185) sound=weapons/ballistic-shield/hit_ballistic-shield.wav
+TFSHIELD hit holder=1 carry=hand kind=bullet attacker=10(npc_blackops) dist=210 before=114 reduction=80 after=34 t=48.27
+AZ6 end 
