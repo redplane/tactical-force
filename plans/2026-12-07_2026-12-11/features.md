@@ -371,3 +371,8 @@ rewrite existing entries.
 - **Status:** delivered, hl PR #235, PrimeXT tag tf-base-205.
 - **Result:** in multiplayer, fy_, aim_ and cs_ maps play team rounds (Elimination mode) like de_ maps play bomb-defuse rounds; single-player stays
   classic. Decided by the human 2026-12-12: default game play on fy_/aim_/cs_/de_ is team rounds.
+
+### F15az.11: a crouched player never runs slower than the empty-handed crouch run (`p15az11-shield-crouch-speed/`)
+
+- **Status:** delivered, hl PR #242, PrimeXT PR #211, tag tf-base-210.
+- **Result:** the crouched top speed is max( maxspeed x 0.333, 49.1 u/s ) (`tf_speed::CrouchMoveScale` in shared PM_Duck); the ballistic shield crouched ran at 3.9 u/s (its 39 u/s wish speed is under the friction stall), now 48.9. Human 2026-12-12.
