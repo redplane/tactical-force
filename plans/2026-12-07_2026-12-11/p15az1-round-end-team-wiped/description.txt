@@ -1,0 +1,50 @@
+P15az.1: a team round ends when a team is wiped out, even when that team is one player alone (every team-round map)
+
+Feature: F15az.1. Requested by the human 2026-12-11, brought straight to the architect (no product-owner round); the architect split the request and wrote
+this description. Depends on: nothing new (builds on P15f rounds, P15h mission-result image, P15ax.3 best of N).
+
+THE HUMAN'S REQUIREMENT (verbatim, item 2 of 6)
+"In default map, round ends if game mission accomplished (as today's behavior), a team completely killed (the alive team will win), even with 1 player, if
+he dies, check the mission to see whether mission is successful or failed (for now, round is not ended)."
+
+HOW THE ARCHITECT READS IT (recorded in architecture-design.md, decision D1)
+- "Default map" = every team-round map: de_ (bomb defuse, today) and, after P15az.7, fy_, aim_ and cs_ (team rounds without a mission; the human's
+  answer of 2026-12-11: "Default game play is team round"). This task puts the elimination rule in the shared round decision; P15az.7 uses it on the
+  maps with no mission.
+- "(for now, round is not ended)" describes today's behaviour: the self-test pins "a lone Rebel dead -> no decision" and "a lone Special Force dead -> no
+  decision". This task changes that: the round ends.
+
+USER STORY
+As a player on a de_ map, I want the round to end as soon as my team is wiped out, even when I am alone on my team and nobody is on the other team, so
+that I see my mission result and the next round starts instead of waiting for the clock.
+
+ACCEPTANCE CRITERIA
+1. Unchanged: the bomb exploded -> Rebel win; the bomb defused -> Special Force win; the clock ran out with no bomb planted -> Special Force win; every
+   player of both teams dead with no bomb planted -> draw; a planted bomb stops the clock.
+2. Both teams have players: unchanged (all Special Force dead and a Rebel alive -> Rebel win, also with the bomb planted; all Rebels dead, a Special Force
+   alive, no bomb planted -> Special Force win; all Rebels dead with the bomb planted -> the bomb decides).
+3. NEW, one team has players and the other team has none:
+   a. every Rebel of the round is dead and no bomb is planted -> the round ends at once, Special Force win (rebels-eliminated);
+   b. every Rebel of the round is dead and the bomb is planted -> the round goes on until the bomb decides (nobody can defuse it: it explodes, Rebel
+      win, target-bombed);
+   c. every Special Force player of the round is dead -> the round ends at once, Rebel win (sf-eliminated).
+3d. The same elimination rows (3a without the bomb, 3c, and the both-teams rows of 2) are one shared function that the no-mission round decision of
+   P15az.7 (fy_, aim_, cs_) also uses, so a team of one wiped out loses there too.
+4. "Check the mission": at the end of such a round every human on a team sees the mission-result image of his team (P15h): the lone dead Rebel of 3a sees
+   "mission failed", the lone Rebel whose bomb exploded (3b) sees "mission success", the lone dead Special Force of 3c sees "mission failed". The round
+   wins, the TFRound message, the best-of-N match end and the restart work as for any other round end.
+5. Multiplayer only (team rounds are multiplayer only, human decision 2026-12-03 for bomb defuse, extended to team rounds in P15az.7: a single-player
+   de_, fy_, aim_ or cs_ map is classic). Bots count as players exactly as
+   today.
+6. Log lines unchanged in form: TFROUND end winner=<..> why=<rebels-eliminated|sf-eliminated|target-bombed> ...
+7. Self-test tf_bomb_selftest TestRoundDecide covers 3a, 3b and 3c (and keeps every other case); the two existing checks that pin today's behaviour
+   ("a lone Rebel dead -> no decision", "a lone Special Force dead -> no decision") change, with the human's confirmation.
+8. Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder): de_dust2_cz, maxplayers 4, one human alone on Rebel with no bot:
+   tf_dev_kill -> TFROUND end winner=sf why=rebels-eliminated and the mission-failed image; the same alone on Special Force -> winner=rebel
+   why=sf-eliminated; alone on Rebel, plant the bomb, die -> the round ends on the explosion, mission success; a normal 1 v 1 with a bot still ends on
+   the elimination. A real-build smoke run (SP and MP map load, no Host_Error).
+
+OUT OF SCOPE
+- Making fy_, aim_ and cs_ play team rounds (P15az.7, which depends on this task).
+- Team deathmatch and free-for-all (they have their own end rules).
+- A spectator mode.
