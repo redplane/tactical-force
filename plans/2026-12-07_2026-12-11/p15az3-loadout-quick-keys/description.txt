@@ -1,0 +1,44 @@
+P15az.3: the in-game loadout screen (B) is see-through, and keys 1, 2, 3 pick and use a loadout
+
+Feature: F15az.3. Requested by the human 2026-12-11, brought straight to the architect (no product-owner round); the architect split the request and wrote
+this description. Depends on: nothing new (builds on P15aq.2 the loadout screen, P15aq.3 the B change and "Use now").
+
+THE HUMAN'S REQUIREMENT (verbatim, item 3 of 6)
+"For bag selection, I want the menu to be a bit transparent so I can still see the game, also I want to use key 1, 2, 3 to select the inventory, such
+as: B then 1 to select inventory 1, B then 2 to select inventory 2 (for now I need to click on Use now)."
+
+("Bag" / "inventory" = the loadout screen B opens in a game, and its Loadout 1, 2, 3 tabs.)
+
+USER STORY
+As a player in a game, I want to press B and then 1, 2 or 3 to switch to that loadout at once while I still see the game behind the screen, so that I
+change my weapons quickly without clicking.
+
+ACCEPTANCE CRITERIA
+1. Transparency: while the loadout screen is open over a running game (opened by B or by the Esc menu's Loadouts entry), the game world is drawn behind
+   it, darkened (the standard in-game menu shade), and the screen's panels, rows and buttons are drawn partly transparent so the game shows through them;
+   every text stays readable (screenshot check). The look outside a game (main menu, Create server > Loadouts) is unchanged.
+2. When the screen closes (B, Esc, the Back button, a key 1-3 that changed the loadout, a disconnect), the player's own setting for drawing the world
+   behind menus is exactly what it was before the screen opened.
+3. Keys: while the screen is open over a game and no name is being edited, pressing 1, 2 or 3 (the number row or the keypad End / Down / PgDn keys)
+   selects Loadout 1, 2 or 3 and asks the server to use it, exactly as clicking that tab and then "Use now":
+   a. the server allows it -> the loadout is given (the P15aq.3 rule) and the screen closes by itself when the server reports "Loadout changed";
+   b. the chosen loadout is already in use -> nothing is asked, the screen closes;
+   c. the change is not allowed now (weapon used, more than 10 m from the spawn point, not playing, mode, no spawn point) -> the tab is selected (kept for
+      the next spawn, as today), the screen stays open and shows the reason in red, as "Use now" does today;
+   d. the profile has no loadout on that tab (no profile) -> nothing happens;
+   e. no answer from the server within 1 second of the request -> the screen closes anyway (a refusal is then still shown by the server in the centre
+      of the screen, as today).
+4. The mouse path is unchanged: clicking a tab only selects it, "Use now" still applies it (and the screen stays open, as today).
+5. Outside a game (main menu, Create server > Loadouts), 1, 2, 3 select the tab only (no server, nothing applied), while no name is being edited.
+6. B still closes the screen; Esc still closes it; B still opens it only while a change is allowed (P15aq.3, unchanged).
+7. The same in single-player (the engine pauses the game behind the screen; the frozen world is visible) and multiplayer (the game runs behind it).
+8. Self-test / dev tooling: tf_dev_loadoutmenu key 1|2|3 drives the key path; the pure key mapping is covered by a self-test (test build).
+9. Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder with a three-loadout profile): screenshots at 1600x900 of the screen
+   over the game in SP and MP (the world visible behind); the log of B, 2 -> TFLOADOUT change ... applied=1, the screen closed (TFMENUSTATE), the weapons
+   of loadout 2 in hand; 1 on the loadout in use -> closed, no change; 3 after a shot -> refused, screen open with the red line; ui_renderworld back to its
+   value after each close. A real-build smoke run (SP and MP, no Host_Error).
+
+OUT OF SCOPE
+- Changing the loadout contents in a game (still read-only, human 2026-12-09).
+- Making the main menu or the Esc menu transparent.
+- A buy menu or money.
