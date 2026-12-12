@@ -1,6 +1,6 @@
 ================================================================================
 Xash3D FWGS 0.21 (4255, bc1b4515, master, win32-amd64)
-Game started at Dec12 2026 [09:42.19]
+Game started at Dec12 2026 [09:52.13]
 ================================================================================
 Console initialized.
 SDL: [Error] Unknown sensor type
@@ -157,13 +157,13 @@ GL_UploadTexture: gfx/shell/cb_over s&3 [19 x 19]
 GL_UploadTexture: gfx/shell/cb_down s&3 [19 x 19]
 GL_UploadTexture: gfx/shell/cb_checked s&3 [19 x 19]
 GL_UploadTexture: gfx/shell/cb_disabled s&3 [19 x 19]
-Rendering Trebuchet MS(30, 500) took 0.002677 seconds
-Rendering Trebuchet MS(23, 500) took 0.002317 seconds
-Rendering Trebuchet MS(46, 500) took 0.004179 seconds
-Rendering Trebuchet MS(30, 1000) took 0.002440 seconds
-Rendering Trebuchet MS(30, 500) took 0.006692 seconds
-Rendering Trebuchet MS(30, 500) took 0.008029 seconds
-Rendering Tahoma(21, 500) took 0.002369 seconds
+Rendering Trebuchet MS(30, 500) took 0.002543 seconds
+Rendering Trebuchet MS(23, 500) took 0.002350 seconds
+Rendering Trebuchet MS(46, 500) took 0.004279 seconds
+Rendering Trebuchet MS(30, 1000) took 0.002521 seconds
+Rendering Trebuchet MS(30, 500) took 0.006412 seconds
+Rendering Trebuchet MS(30, 500) took 0.007955 seconds
+Rendering Tahoma(21, 500) took 0.003121 seconds
 AVI: Not supported
 Using SDL audio driver: directsound @ 44100 Hz
 VGui_ProbeLegacyAPI: initialized legacy API in client module
@@ -183,10 +183,8 @@ CL: hull2, player_mins: 0 0 0, player_maxs: 0 0 0
 Warning: CL_CvarGetPointer: client tried to get non-existent cvar "cl_draw_beams"
 TFLOADOUT client wire=(empty)
 TFVERSION client 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield is not drawn on the back
-TFDATA loaded 19 files, 1 problems
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield lies on the ground with the automatic row
-TFDATA ground: 31 rows, 1 problems
+TFDATA loaded 20 files, 0 problems
+TFDATA ground: 32 rows, 0 problems
 GL_CheckExtension: OpenGL 1.1.0 - enabled
 GL_CheckExtension: OpenGL 2.0 - enabled
 GL_VERSION: 46
@@ -308,7 +306,7 @@ Warning: Unknown command "hisound"
 Warning: Unknown command "s_a3d"
 Warning: Unknown command "s_eax"
 execing az7_st.cfg
-Time to first frame: 1.758 seconds
+Time to first frame: 1.430 seconds
 SV_SetStringArrayMode(0) 0
 1.33 Mb alloced by server packet entities
 Spawn Server: de_dust2_cz
@@ -326,7 +324,7 @@ TFLOCKED cvar=sv_aim tried="1.000000" kept=0 when=map-start
 TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=1 public=0 mode=default target=9
 
 GAME SKILL LEVEL:1
-TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Deathmatch" id=b2e73a89af368bda
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Deathmatch" id=019ee4536f7fbaf6
 TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
 TFMODE singleplayer: bomb-defuse is multiplayer only, using classic map=de_dust2_cz source=prefix
 TF ammo registry: 45acp at index 16
@@ -461,8 +459,8 @@ loading models/weapons/flashbang/p_flashbang.mdl
 Warning: Invalid normals found in submodel "p_flashbang_reference" of "models/weapons/flashbang/p_flashbang.mdl", this may cause visual artifacts.
 loading models/weapons/knife/v_knife.mdl
 loading models/weapons/knife/p_knife.mdl
-Error: Could not load model models/weapons/ballistic-shield/v_ballistic-shield.mdl from disk
-Error: Could not load model models/weapons/ballistic-shield/p_ballistic-shield.mdl from disk
+loading models/weapons/ballistic-shield/v_ballistic-shield.mdl
+loading models/weapons/ballistic-shield/p_ballistic-shield.mdl
 loading sprites/zerogxplode.spr
 loading sprites/WXplo1.spr
 loading sprites/steam1.spr
@@ -517,7 +515,7 @@ TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 N
 TF map filter: removed bomb sites mode=classic func_bomb_target=2 info_bomb_target=0 weapon_c4=0
 SV_SetStringArrayMode(1) 0
 Game started
-level loaded at 2.51 sec
+level loaded at 2.69 sec
 Connected devices: joy 
 Trying to connect with modern protocol
 LoadBackground: found steam background in base directory
@@ -620,8 +618,6 @@ Error: Could not load sound sound/debris/concrete4.wav
 Error: Could not load model models/ammo/556nato/shell_556nato.mdl from disk
 Error: Could not load model models/ammo/556nato/w_556nato.mdl from disk
 Error: Could not load model sprites/weapons/c4/glow_c4.spr from disk
-Error: Could not load model models/weapons/ballistic-shield/v_ballistic-shield.mdl from disk
-Error: Could not load model models/weapons/ballistic-shield/p_ballistic-shield.mdl from disk
 Setting up renderer...
 SKY:  dustrt, dustbk, dustlf, dustft, dustup, dustdn. done
 GL_UploadTexture: *exposure_storage0 s&3 [1 x 1]
@@ -664,13 +660,13 @@ TFMELEE draw w=knife seq=2 len=1.0000 src=model side=server p=1
 TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife active=weapon_knife mode=classic sp=1 map-rule=full
 ucmd->spawn()
 CL_SignonReply: 1
-142 memory pools, totalling: 102.99 Mb
-total allocated size: 104.17 Mb
+144 memory pools, totalling: 103.26 Mb
+total allocated size: 104.45 Mb
 ucmd->begin()
 TFNET server player=1 weaponmodel=135 models/weapons/knife/p_knife.mdl viewmodel=134 models/weapons/knife/v_knife.mdl
 CL_SignonReply: 2
 Signon network traffic:  19.410 Kb from server, 237 bytes to server
-client connected at 0.28 sec
+client connected at 0.33 sec
 TFEYE client key=20.25,12,18.5,20.25 src=physinfo
 TFANIMSYNC from=6619242 to=2 side=client
 Clearing rain data
@@ -691,14 +687,14 @@ Error: Could not load HUD sprite sprites/weapons/m4a1/select-active_m4a1.spr
 Error: Could not load HUD sprite sprites/ammo/556nato/hud_556nato.spr
 Error: Could not load HUD sprite sprites/ammo/556nato/hud_556nato.spr
 TFLOADOUT client state verdict=allowed event=0 tag=7385
-GL_BackendStartFrame: shaders compiled in 455.8 msec
-GL_BackendStartFrame: VBO created in 293 msec
+GL_BackendStartFrame: shaders compiled in 521.5 msec
+GL_BackendStartFrame: VBO created in 314 msec
 GL_BackendStartFrame: VL cache created in 0.0 msec
-GL_BackendStartFrame: total building time = 0.74856 seconds
+GL_BackendStartFrame: total building time = 0.83551 seconds
 GL_UploadTexture: *minimap_full_color s&3 [1665 x 1910]
 GL_UploadTexture: *minimap_full_depth s&3 [1665 x 1910]
 GL_LoadGPUBinaryShader: loaded "forward/scene_bmodel" from "cache/glsl/EAF45465.bin"
-Minimap: world 1665x1910 texels (t=3.0) full pass 26.0 ms
+Minimap: world 1665x1910 texels (t=3.0) full pass 27.0 ms
 peak used uniforms: 1629
 TFSCOPE viewmodel hidden=0
 TFBINDS key b bound to tf_loadout_menu
@@ -729,21 +725,21 @@ GL_UploadTexture: *tfcross_a8 s&3 [2 x 1]
 GL_UploadTexture: *tfcross_a9 s&3 [2 x 1]
 GL_UploadTexture: *tfcross_a10 s&3 [2 x 1]
 GL_UploadTexture: *tfcross_a11 s&3 [2 x 1]
-GL_BackendStartFrame: shaders compiled in 11.8 msec
+GL_BackendStartFrame: shaders compiled in 11.2 msec
 GL_UploadTexture: *minimap_band_color s&3 [1665 x 1910]
 GL_UploadTexture: *minimap_band_depth s&3 [1665 x 1910]
 GL_UploadTexture: *minimap_slice_0 s&3 [1665 x 1910]
-Minimap: band 3 (z -513..-9) cpu 18.6 ms gpu 8.6 ms synced 28.6 ms, cache 1/6
+Minimap: band 3 (z -513..-9) cpu 17.5 ms gpu 9.7 ms synced 28.6 ms, cache 1/6
 TFMINIMAP style diameter=216 border=4 ringInner=108.0 ringOuter=112.0 centre=128.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
 TFRADARBOMB client=1 team=0 alive=1 bomb=none entry=none
 TFRADARRX bomb=none entries=0
 GL_UploadTexture: *minimap_slice_1 s&3 [1665 x 1910]
-Minimap: band 2 (z -577..-73) cpu 0.6 ms gpu 5.8 ms synced 7.2 ms, cache 2/6
+Minimap: band 2 (z -577..-73) cpu 0.5 ms gpu 6.3 ms synced 7.7 ms, cache 2/6
 GL_UploadTexture: *minimap_slice_2 s&3 [1665 x 1910]
-Minimap: band 4 (z -449..55) cpu 1.1 ms gpu 9.4 ms synced 10.5 ms, cache 3/6
+Minimap: band 4 (z -449..55) cpu 1.1 ms gpu 10.8 ms synced 13.2 ms, cache 3/6
 GL_UploadTexture: *minimap_slice_3 s&3 [1665 x 1910]
-Minimap: band 1 (z -641..-137) cpu 0.7 ms gpu 5.8 ms synced 7.5 ms, cache 4/6
-TFMELEE set w=knife model=read missing=none side=client t=2.048
+Minimap: band 1 (z -641..-137) cpu 0.8 ms gpu 6.0 ms synced 7.6 ms, cache 4/6
+TFMELEE set w=knife model=read missing=none side=client t=2.011
 TF: drop is bound to (nothing)
 ===SELFTESTS 
 PASS GetProfile ids 0..31 -> nullptr except 16 (USP), 17 (FAMAS G2), 18 (AWP), 19 (AUG A1), 20 (AR-10), 21 (M3), 22 (MP7), 23 (P90), 24 (Dragunov), 28 (AK-47), 29 (MAC-10) and 26 (Colt Python)
@@ -4476,11 +4472,11 @@ PASS P15az.5 shield base: a probe shield reports the damage reduction and bashab
 PASS P15az.5 shield base: attack calls Bash() of a bashable shield, never of one that cannot bash; attack 2 and reload never do
 PASS P15az.5 shield base: the constructor clamps the damage reduction to 0..1000
 PASS P15az.5 shield: deploy plays draw (0.4667 s fallback length), no magazine
-FAIL P15az.5 shield: after the draw the idle plays once (WeaponIdle)
+PASS P15az.5 shield: after the draw the idle plays once (WeaponIdle)
 PASS P15az.5 shield: attack, attack 2 and reload send no animation and play no empty sound
 PASS P15az.5 shield: the attack timers are not touched and no reload starts
 PASS P15az.5 shield: PlayEmptySound is a no-op
-FAIL P15az.5 shield: the 4 s idle is sent again at its end
+PASS P15az.5 shield: the 4 s idle is sent again at its end
 PASS P15az.5 shield: the shield animation set only
 PASS P15az.5 shield: the fallback lengths are the model's (draw / holster 22 frames at 45 fps, idle 49 at 12, bash 29 at 40)
 PASS P15az.5 anims: the four shield labels in order, empty out of range
@@ -4494,8 +4490,10 @@ PASS P15az.5 anims: a header with the 4 names in a shuffled order resolves by na
 PASS P15az.5 anims: a model without bash is complete for a shield that cannot bash and incomplete for a bashable one
 PASS P15az.5 anims: a model missing idle, draw or holster is incomplete even when the shield cannot bash
 PASS P15az.5 anims: a gun model has idle, draw and holster but not bash
-SKIP TestShieldModelsComplete: ballistic-shield v_ model not installed (run scripts\import-dev-assets.bat)
-SKIP TestShieldModelsComplete (p_ model): the ballistic shield p_ model is not installed
+PASS P15az.5 shield model: ballistic-shield v_ model has the required animations idle, draw, holster (missing: none)
+PASS P15az.5 shield model: draw and holster 0.467 s, idle 4.0 s (the fallback lengths are the model's)
+PASS P15az.5 shield model: draw and holster tilt the view (P15r target_view camera bone)
+PASS P15az.5 shield model: the p_ ballistic shield model has idle (no idle_empty needed)
 PASS P15az.5 registry: the row (id 43, class Shield, p_ model, hold shielded, 8.0 kg, no last-shot animation)
 PASS P15az.5 registry: the row sets the shield set only
 PASS P15az.5 registry: no row has two animation sets
@@ -4504,7 +4502,7 @@ PASS P15az.5 player anim: the shield class has a hold set (the deploy extension)
 PASS P15az.5 registry: one shield row today (the ballistic shield)
 PASS P15az.5 armoury: item 19 gives the ballistic shield (its p_ model); item 16 (the kevlar) stays unmapped
 PASS P15az.5 loadout: the catalogue row is in the Primary slot (token ballisticshield, name Ballistic Shield)
-tf_shield_selftest: 39 passed, 2 failed
+tf_shield_selftest: 45 passed, 0 failed
 PASS P14j none, no alpha -> Opaque
 PASS P14j none, alpha -> Opaque
 PASS P14j flat/chrome/fullbright alone -> Opaque
@@ -5067,7 +5065,6 @@ PASS ChooseShootAnim: the last-shot sequence only on the last round of a weapon 
 PASS last shot registry: USP, Glock 17 and SG 552 -1 (named set), every row -1 (P15av: the Colt joins the named set), the others (the C4 included) -1 (no last-shot sequence)
 PASS last shot registry: the Colt and the USP declare none (P15p / P15av: the named set owns its last shot)
 PASS last shot rule: a weapon id with no registry row has none (-1), never holds a pose
-SKIP installed model: ballistic-shield last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
 SKIP installed model: dev-melee last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
 SKIP installed model: dev-grenade-1 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
 SKIP installed model: dev-grenade-2 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
@@ -5108,7 +5105,7 @@ NOTE installed model: scout runs on the named set (P15p), its last shot is check
 PASS installed model: m-61 v_ model last-shot sequence -1 equals the declared last-shot animation -1
 PASS installed model: flashbang v_ model last-shot sequence -1 equals the declared last-shot animation -1
 PASS installed model: knife v_ model last-shot sequence -1 equals the declared last-shot animation -1
-SKIP installed model: ballistic-shield last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+PASS installed model: ballistic-shield v_ model last-shot sequence -1 equals the declared last-shot animation -1
 SKIP installed model: dev-melee last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
 SKIP installed model: dev-grenade-1 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
 SKIP installed model: dev-grenade-2 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
@@ -5421,7 +5418,7 @@ PASS P15k XM1014: bot policy: the same empty weapon reloads by itself and fills 
 PASS P15k XM1014: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
 PASS P15k XM1014: player: empty with no reserve stays empty, R does nothing
 PASS naming: tf_trigger::TriggerMode (how the trigger works) is a different type from tf_accuracy::FireMode (primary or secondary attack)
-tf_trigger_selftest: 853 passed, 0 failed
+tf_trigger_selftest: 854 passed, 0 failed
 PASS P15r names: target_view and view_target (any case) are the camera bone
 PASS P15r names: other bones are not the camera bone
 PASS P15r names: draw, draw_initial, draw_empty, reload, reload_empty, holster, holster_empty tilt the view
@@ -6353,7 +6350,7 @@ PASS back weapon: id 31 (the highest) is shown
 PASS back weapon: every primary shows with the pistol in hand and is hidden when selected
 PASS back weapon: PlacementFor( unknown ) returns the default row (weaponId 0)
 PASS back weapon: PlacementFor( AWP ) is the AWP row; HasOwnPlacement is false for the default and an unknown id
-FAIL back weapon: every non-pistol registry weapon has its own placement row (a new Primary-slot weapon adds one)
+PASS back weapon: every non-pistol registry weapon has its own placement row (a new Primary-slot weapon adds one)
 PASS back weapon: every placement value is finite and in range, and no weapon has two rows
 PASS back weapon: the render tag never collides with a weapon id and round-trips the id
 PASS back weapon: the anchor bone chain is Bomb, Bip01 Spine2, Bip01 Spine
@@ -6384,16 +6381,14 @@ PASS P13l Parse: no slot 0, a duplicate slot and slot 2 are errors
 PASS P13l Parse: an origin with 2 or 4 numbers, a string, 1e9, exactly +-200 or not an array is an error with its reason
 PASS P13l Parse: angles outside +-360, with 2 or 4 numbers or a string are an error with their reason
 PASS P13l Parse: the range limits are inclusive for angles, exclusive for origins; a cut buffer is an error, not a crash
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield is not drawn on the back
-TFDATA reloaded 19 files, 1 problems
-FAIL P13l the installed data/weapons files load with no problem (tf_weapondata_reload)
+TFDATA reloaded 20 files, 0 problems
+PASS P13l the installed data/weapons files load with no problem (tf_weapondata_reload)
 PASS P13l the eight weapons' slot 0 rows equal the tf-base-61 constants bit for bit (no visual change)
 PASS P13l weapon_tf_devprimary.json equals the default row
 PASS P13l a missing file: the warning names the file and the weapon is not drawn
 PASS P13l a deleted file warns (missing) and does not crash; the same file loaded before it was deleted
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield is not drawn on the back
-TFDATA reloaded 19 files, 1 problems
-FAIL P13l tf_weapondata_reload: 0 problems and the rows are still there
+TFDATA reloaded 20 files, 0 problems
+PASS P13l tf_weapondata_reload: 0 problems and the rows are still there
 PASS P13l SaveBackRow: the saved file parses back to the same slot 0 row and keeps the slot 1 row
 PASS P13l SaveBackRow: unknown keys (top level, backWeapon, slot object) are preserved
 PASS P13l SaveBackRow: a new file is written with version, class and slot 0
@@ -6501,19 +6496,16 @@ PASS P13p MatrixAngles: the inverse of the matrix3x4( origin, angles ) construct
 PASS P13p armoury: ModelFor is the registry row's p_ model for every item (no w_ path)
 PASS P13p registry: every row has a p_ model path and no w_ path
 PASS P13p armoury: the AWP and the USP use their header's <W>_P_MODEL
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield lies on the ground with the automatic row
-TFDATA ground: 31 rows, 1 problems
-FAIL P13p the installed data/weapons files all hold a ground row (LoadAllGround: 0 problems)
-FAIL P13p every registry weapon (pistols too) and the dev primary has its own ground row
-FAIL P13p a missing ground file warns (missing, automatic row) and leaves no row
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield lies on the ground with the automatic row
-TFDATA ground: 31 rows, 1 problems
-FAIL P13p a bad reload keeps the previous ground row
-Warning: TFDATA data/weapons/weapon_ballisticshield.json: missing; weapon_ballisticshield lies on the ground with the automatic row
-TFDATA ground: 31 rows, 1 problems
-FAIL P13p the restored file loads again with no problem
+TFDATA ground: 32 rows, 0 problems
+PASS P13p the installed data/weapons files all hold a ground row (LoadAllGround: 0 problems)
+PASS P13p every registry weapon (pistols too) and the dev primary has its own ground row
+PASS P13p a missing ground file warns (missing, automatic row) and leaves no row
+TFDATA ground: 32 rows, 0 problems
+PASS P13p a bad reload keeps the previous ground row
+TFDATA ground: 32 rows, 0 problems
+PASS P13p the restored file loads again with no problem
 PASS P13p SaveGroundRow: the saved ground row parses back and the other keys stay
-FAIL P13p precache: the client's model list holds the p_ model of every registry weapon
+PASS P13p precache: the client's model list holds the p_ model of every registry weapon
 PASS P13p precache: no weapon w_ model is precached (models/weapons/<code>/w_<code>.mdl)
 TFGROUND placed hk-usp: centre (-0.0 -0.0) low -0.0 high 1.4
 PASS P13p hk-usp: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
@@ -6565,7 +6557,8 @@ TFGROUND placed flashbang: centre (-0.0 0.1) low 0.1 high 2.8
 PASS P13p flashbang: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
 TFGROUND placed knife: centre (-0.0 0.0) low 0.0 high 0.7
 PASS P13p knife: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
-SKIP P13p placed mesh ballistic-shield: models/weapons/ballistic-shield/p_ballistic-shield.mdl is not loaded (run it in a map)
+TFGROUND placed ballistic-shield: centre (0.0 0.0) low -0.0 high 2.2
+PASS P13p ballistic-shield: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
 TFGROUND placed dev-melee: centre (-0.0 0.0) low 0.0 high 0.7
 PASS P13p dev-melee: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
 TFGROUND placed dev-grenade-1: centre (0.1 0.1) low 0.0 high 3.6
@@ -6787,7 +6780,7 @@ PASS P14p keys: the Controls list has no Previous/Next weapon rows
 PASS P14p keys: the default layout binds nothing to invprev / invnext
 PASS P14p keys: slot1..slot5 are still listed and bound
 PASS P14p keys: lastinv (Q) is still listed and bound
-tf_weapons_selftest: 1111 passed, 9 failed
+tf_weapons_selftest: 1121 passed, 0 failed
 PASS ModeName: Default, Team Deathmatch, Free for all, empty out of range
 PASS ModeSetting: "", tdm, ffa
 PASS ModeFromSaved: the three names
@@ -7037,6 +7030,8 @@ TFLOADENT fallback site=studio model=models/weapons/flashbang/v_flashbang.mdl re
 TFLOADENT fallback site=studio model=models/weapons/flashbang/p_flashbang.mdl reason=no-entities
 TFLOADENT fallback site=studio model=models/weapons/knife/v_knife.mdl reason=no-entities
 TFLOADENT fallback site=studio model=models/weapons/knife/p_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/v_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/p_ballistic-shield.mdl reason=no-entities
 TFLOADENT fallback site=studio model=models/grenade.mdl reason=no-entities
 TFLOADENT fallback site=studio model=models/player.mdl reason=no-entities
 TFLOADENT fallback site=studio model=models/player/terror/terror.mdl reason=no-entities
@@ -7067,5 +7062,5 @@ Press Enter to continue...
 
 ================================================================================
 Xash3D FWGS 0.21 (4255, bc1b4515, master, win32-amd64)
-Stopped with reason "command" at Dec12 2026 [09:42.36]
+Stopped with reason "command" at Dec12 2026 [09:52.30]
 ================================================================================
