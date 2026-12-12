@@ -1,0 +1,15 @@
+P15az.13: explosions never count as a head hit
+
+Feature: F15az.13. Requested by the human 2026-12-13, brought straight to the developer (no product-owner or architect round); the developer wrote this description and the design.
+Depends on: P11c (hit group multipliers), P15az.6 (shield protection).
+
+THE HUMAN'S REQUIREMENT (verbatim)
+"The explosive will not counted as head hit"
+
+ACCEPTANCE
+- Blast damage (grenades, flashbang damage, the C4, every RadiusDamage) gets no hit group multiplier: x1, never head x4, never the stomach or leg multipliers.
+- A blast at head height does the same damage as at chest height.
+- A blast on a shield holder is the blast damage minus the shield reduction (80), with no x4.
+- A bullet headshot still gives x4; melee is unchanged.
+- A blast is never recorded as a head hit (m_LastHitGroup: the head death animation); no kill feed or headshot icon reports it as a headshot.
+- Single-player and multiplayer behave the same (the same TraceAttack code).
