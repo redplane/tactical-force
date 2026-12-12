@@ -1,0 +1,65 @@
+# REAL build, listen server (maxplayers 4) de_dust2_cz with a bot, cfg p15az4_real_mp.cfg: same weapons; no Host_Error / Sys_Error / crash
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFBOT add slot=2 name=Alpha team=Special Force difficulty=normal personality=rusher why=command
+P15AZ4_REAL_MP_BEGIN
+players :  1 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 4f234dbeec610ef315aa50bcc2363bd2   0 00:15    0    0
+# 2  "Alpha" 2 BOT   0 00:16    0    0
+TFSHOT fire clip=11
+TFSHOT fire clip=10
+TFRELOAD start clip=10 reserve=100 target=13 load=3
+TFRELOAD done clip=13 reserve=97
+TFSHOT fire clip=29 mode=full-auto
+TFSHOT fire clip=28 mode=full-auto
+TFSHOT fire clip=27 mode=full-auto
+TFSHOT fire clip=26 mode=full-auto
+TFSHOT fire clip=25 mode=full-auto
+TFRELOAD start clip=25 reserve=90 target=31 load=6
+TFRELOAD done clip=31 reserve=84
+TFDROP weapon_ak47 dropped, now holding weapon_hkusp
+TFDROP weapon_ak47 clip=31 reserve-packed=0 reserve-left=84 staytime=300 (0 = never)
+TFSHOT fire m3 clip=7 p=1
+TFRELOAD m3 idle->start clip=7 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 idle->start clip=7 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 start->insert clip=7 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 start->insert clip=7 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=31 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=31 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+TFSHOT fire clip=29 mode=full-auto
+TFSHOT fire clip=28 mode=full-auto
+TFSHOT fire clip=27 mode=full-auto
+TFSHOT fire clip=26 mode=full-auto
+TFSHOT fire clip=25 mode=full-auto
+TFSHOT fire clip=24 mode=full-auto
+TFSHOT fire clip=23 mode=full-auto
+TFSHOT fire clip=22 mode=full-auto
+TFSHOT fire clip=21 mode=full-auto
+TFSHOT fire clip=20 mode=full-auto
+TFSHOT fire clip=19 mode=full-auto
+TFSHOT fire clip=18 mode=full-auto
+TFSHOT fire clip=17 mode=full-auto
+TFSHOT fire clip=16 mode=full-auto
+TFSHOT fire clip=15 mode=full-auto
+TFSHOT fire clip=14 mode=full-auto
+TFSHOT fire clip=13 mode=full-auto
+TFSHOT fire clip=12 mode=full-auto
+TFSHOT fire clip=11 mode=full-auto
+TFSHOT fire clip=10 mode=full-auto
+TFSHOT fire clip=9 mode=full-auto
+TFSHOT fire clip=8 mode=full-auto
+TFSHOT fire clip=7 mode=full-auto
+TFSHOT fire clip=6 mode=full-auto
+TFSHOT fire clip=5 mode=full-auto
+TFDROP weapon_m3 dropped, now holding weapon_hkusp
+TFDROP weapon_m3 clip=8 reserve-packed=0 reserve-left=31 staytime=300 (0 = never)
+TFSHOT fire clip=11
+TFSHOT fire clip=10
+players :  1 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 4f234dbeec610ef315aa50bcc2363bd2   0 00:52    0    0
+# 2  "Alpha" 2 BOT   0 00:54    0    0
+P15AZ4_REAL_MP_END

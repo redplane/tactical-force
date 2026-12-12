@@ -1,0 +1,46 @@
+# TFGUNPROPS w=<code> clip= mag= full= reserve= max= reload=  (tf_test_gunprops, the gun the client holds), before and after a reload; TFRELOAD lines are the server arithmetic
+## one chambered gun, a rifle: AK-47 (magazine 30 + 1 chamber). Reload from 25 -> 31, then from 27 -> 31 (one round in the chamber stays)
+P15AZ4_RIFLE_AK47
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=90 max=180 reload=1
+TFGUNPROPS w=ak-47 clip=25 mag=30 full=31 reserve=90 max=180 reload=6
+P15AZ4_RIFLE_RELOAD
+TFRELOAD start clip=25 reserve=90 target=31 load=6
+TFRELOAD done clip=31 reserve=84
+TFGUNPROPS w=ak-47 clip=31 mag=30 full=31 reserve=84 max=180 reload=0
+P15AZ4_RIFLE_RELOAD_ONE_LEFT
+TFGUNPROPS w=ak-47 clip=27 mag=30 full=31 reserve=84 max=180 reload=4
+TFRELOAD start clip=27 reserve=84 target=31 load=4
+TFRELOAD done clip=31 reserve=80
+TFGUNPROPS w=ak-47 clip=31 mag=30 full=31 reserve=80 max=180 reload=0
+## the M3 (tube, no chamber): shell by shell 6 -> 8
+P15AZ4_SHOTGUN_M3
+TFGUNPROPS w=m-3 clip=8 mag=8 full=8 reserve=32 max=64 reload=0
+TFGUNPROPS w=m-3 clip=6 mag=8 full=8 reserve=32 max=64 reload=2
+P15AZ4_SHOTGUN_RELOAD
+TFRELOAD m3 idle->start clip=6 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 idle->start clip=6 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 start->insert clip=6 reserve=32 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 start->insert clip=6 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 insert->insert clip=7 reserve=31 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 insert->insert clip=7 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 insert->after clip=8 reserve=30 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 insert->after clip=8 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+TFRELOAD m3 after->idle clip=8 reserve=30 interrupt=0 fromEmpty=0 side=client
+TFRELOAD m3 after->idle clip=8 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+TFGUNPROPS w=m-3 clip=8 mag=8 full=8 reserve=30 max=64 reload=0
+TFGUNPROPS w=knife gun=0
+## the Colt Python (revolver, no chamber): 5 -> 6
+P15AZ4_COLT
+TFGUNPROPS w=colt-python clip=6 mag=6 full=6 reserve=30 max=60 reload=0
+TFGUNPROPS w=colt-python clip=5 mag=6 full=6 reserve=30 max=60 reload=1
+TFRELOAD start clip=5 reserve=30 target=6 load=1
+TFRELOAD done clip=6 reserve=29
+TFGUNPROPS w=colt-python clip=6 mag=6 full=6 reserve=29 max=60 reload=0
+## MP host, the AK-47 reloaded from EMPTY: the magazine only, no chamber round (0 -> 30; reload=30 before, 1 after = the chamber round still to come)
+P15AZ4_MP_RIFLE_EMPTY_RELOAD
+TFRELOAD start clip=26 reserve=79 target=31 load=5   <- the bot (slot 3), not the host
+TFRELOAD done clip=31 reserve=74   <- the bot
+TFGUNPROPS w=ak-47 clip=0 mag=30 full=31 reserve=84 max=180 reload=30
+TFRELOAD start clip=0 reserve=84 target=30 load=30
+TFRELOAD done clip=30 reserve=54
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=54 max=180 reload=1
