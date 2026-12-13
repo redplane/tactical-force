@@ -1,0 +1,80 @@
+TFVIP pick none (no Special Force player) round=1
+TFBOT add slot=2 name=Zulu team=Special Force difficulty=normal personality=normal why=quota
+TFBOT add slot=3 name=Papa team=Rebel difficulty=normal personality=rusher why=quota
+TFBOT add slot=4 name=Hotel team=Special Force difficulty=normal personality=normal why=quota
+TFBOT add slot=5 name=Foxtrot team=Rebel difficulty=normal personality=careful why=quota
+TFBOT add slot=6 name=Granite team=Special Force difficulty=normal personality=normal why=quota
+TFBOT add slot=7 name=Oscar team=Rebel difficulty=normal personality=careful why=quota
+TFBOT add slot=8 name=November team=Special Force difficulty=normal personality=rusher why=quota
+TFBOT add slot=9 name=Charlie team=Rebel difficulty=normal personality=rusher why=quota
+TFBOT vip-zone nodes=1 source=goal zones=1 map=as_oilrig list=[ 82 ]
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=60.0
+TFVIP pick player=1 name="Player" bot=0 candidates=5 round=2
+TFBOT mission slot=2 role=escort goal=vip-route vip=1
+TFBOT mission slot=4 role=escort goal=vip-route vip=1
+TFBOT mission slot=6 role=escort goal=vip-route vip=1
+TFBOT mission slot=8 role=guard goal=zone vip=1
+TFBOT mission slot=6 role=escort goal=vip vip=1
+TFBOT mission slot=4 role=escort goal=vip vip=1
+TFBOT mission slot=4 role=guard goal=zone vip=1
+TFBOT mission slot=6 role=guard goal=zone vip=1
+TFBOT mission slot=2 role=guard goal=zone vip=1
+TFROUND end winner=rebel why=vip-not-escaped round=2 score=1-0 t=60.0
+TFBOT mission slot=4 role=none goal=none vip=1
+TFBOT mission slot=6 role=none goal=none vip=1
+TFBOT mission slot=8 role=none goal=none vip=1
+TFBOT mission slot=2 role=none goal=none vip=1
+TFVIP pick player=6 name="Granite" bot=1 candidates=5 round=3
+TFBOT mission slot=2 role=escort goal=vip-route vip=6
+TFBOT mission slot=4 role=escort goal=vip-route vip=6
+TFBOT mission slot=6 role=vip-escape goal=zone vip=6
+TFBOT vip slot=6 heads for the escape zone nodes=1
+TFBOT vip-move slot=6 node=82 dist=1642 goalnode=-1 inzone=0
+TFBOT mission slot=8 role=guard goal=zone vip=6
+TFBOT mission slot=2 role=escort goal=vip vip=6
+TFBOT vip-move slot=6 node=82 dist=1406 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1355 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1594 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1833 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1767 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1638 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1500 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1180 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1330 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1536 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1188 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1362 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1643 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1624 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1817 goalnode=82 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1794 goalnode=82 inzone=0
+TFBOT mission slot=9 role=hunt goal=none vip=6
+TFBOT vip-move slot=6 node=82 dist=1827 goalnode=-1 inzone=0
+TFBOT vip-move slot=6 node=82 dist=1904 goalnode=82 inzone=0
+TFROUND end winner=rebel why=vip-not-escaped round=3 score=2-0 t=60.0
+TFBOT mission slot=6 role=none goal=none vip=6
+TFBOT mission slot=8 role=none goal=none vip=6
+TFBOT mission slot=9 role=none goal=none vip=6
+TFBOT mission slot=2 role=none goal=none vip=6
+TFBOT mission slot=4 role=none goal=none vip=6
+TFVIP pick player=2 name="Zulu" bot=1 candidates=5 round=4
+TFBOT mission slot=2 role=vip-escape goal=zone vip=2
+TFBOT vip slot=2 heads for the escape zone nodes=1
+TFBOT vip-move slot=2 node=82 dist=1642 goalnode=-1 inzone=0
+TFBOT mission slot=4 role=escort goal=vip-route vip=2
+TFBOT mission slot=6 role=escort goal=vip-route vip=2
+TFBOT mission slot=8 role=guard goal=zone vip=2
+TFBOT mission slot=6 role=escort goal=vip vip=2
+TFBOT vip-move slot=2 node=82 dist=1407 goalnode=82 inzone=0
+TFBOT mission slot=4 role=escort goal=vip vip=2
+TFBOT vip-move slot=2 node=82 dist=1320 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1566 goalnode=82 inzone=0
+TFBOT mission slot=9 role=hunt goal=none vip=2
+TFBOT vip-move slot=2 node=82 dist=1850 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1837 goalnode=-1 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1664 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1612 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1325 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1159 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1465 goalnode=82 inzone=0
+TFBOT vip-move slot=2 node=82 dist=1329 goalnode=82 inzone=0
