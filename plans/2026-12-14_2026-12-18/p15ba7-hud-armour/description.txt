@@ -1,0 +1,24 @@
+P15ba.7 — HUD armour readout shows the player's real armour (requested by the human on 2026-12-13)
+
+Requirement (human's words): "Fix it in a stacked PR" (the HUD AC field still shows 0, so the VIP does not see his 200).
+
+Background
+  P12f (2026-11-29) made the AC row of the bottom-left health panel a fixed placeholder that always shows 0
+  (kArmorPlaceholder in client/hud_panels.h), because TF had no armour then. Armour now exists: the server keeps
+  pev->armorvalue (it absorbs damage in server/player.cpp), and since P15ba.3 the VIP has 200 (cap 200 for the VIP only,
+  100 for everyone else). The aim readout over another player already shows "Armor: N%", but the player's own HUD never
+  receives the value.
+
+Acceptance criteria
+  1. The AC row shows the local player's current armour (pev->armorvalue rounded down), in SP and MP alike.
+  2. It updates when the armour changes: damage absorbed, a spawn kit (VIP 200), an armour pickup or give, death, respawn,
+     map change. A dead player or one with no armour reads 0.
+  3. The VIP on an as_ map reads 200 at round start, and the number drops as his armour soaks damage.
+  4. A spectator sees 0 (or the spectated player's armour only if the existing spectator HUD already follows that player's
+     health; never another player's armour otherwise).
+  5. The P12f/P12k layout, colours, digit size and the 0..1000 clamp are unchanged; 200 fits.
+  6. The self-test that pins "AC always 0" is replaced by checks of the real value (sent value shown, clamp, reset on death,
+     respawn and map change).
+  7. Evidence (test build): screenshots of the AC row at 0 (normal player, no armour), at 200 (VIP), and after the VIP takes
+     damage, in MP as_oilrig; an SP run showing a non-zero value after an armour give. Real-build smoke run.
+  8. TACTICAL_FORCE.md: the P12f "AC is a fixed placeholder" sentence is updated.
