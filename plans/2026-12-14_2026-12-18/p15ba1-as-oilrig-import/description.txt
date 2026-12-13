@@ -1,0 +1,29 @@
+F15ba.1 - as_oilrig and VIP assets on a dev install (Must)
+Feature: F15ba.1 (P15ba VIP assassination)
+Depends on: none
+
+As a player, I want Condition Zero's as_oilrig, the VIP model and the as_oilrig bot waypoints on my
+install so that I can play VIP rounds with bots.
+- Given a dev install, when `import-dev-assets` runs, then `as_oilrig` (map and its companion
+  files), the CZ VIP player model and the SyPB waypoint for as_oilrig are installed; none of them is
+  committed to any repository.
+- Given the CZ install or the waypoint download is missing, when the import runs, then it reports
+  which asset is missing and the rest of the import still completes.
+- Given the imported map, when a multiplayer game starts on as_oilrig, then it loads with no crash
+  and is judged playable from screenshots (spawns for both teams, escape zone present); CZ-only data
+  the game does not support is ignored.
+- Given as_oilrig, when the server starts it, then the map is no longer reported as a missing mode.
+- Edge: missing textures or models found on the map become a separate follow-up task (not blocking).
+
+Common rules (all P15ba tasks):
+- "VIP round" = a multiplayer team round on a map whose name starts with as_ (any case). In
+  single-player an as_ map plays as a normal SP map with NPCs and no VIP rule (goal Q11); bots are
+  multiplayer only.
+- Third-party assets (CZ map, CZ VIP model, SyPB waypoints) reach a dev install only through
+  scripts\import-dev-assets.bat and are never committed.
+- Evidence runs use the test build, set TF_LOADOUT_DIR to a scratch folder, and run in the
+  default 1600x900 window; every PR also gets a real-build smoke run.
+- Source: goal ../p15ba-vip-assassination/goal.md (approved 2026-12-13), ../features.md.
+
+Out of scope: other as_ maps, CS money/buy menu, VIP voice lines, a VIP radar marker, smarter bot
+tactics, engine changes.

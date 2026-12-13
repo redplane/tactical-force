@@ -1,0 +1,22 @@
+Program args: D:\big-projects\hl-p15ba1\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig +exec p15ba1_vip_selftest.cfg +map as_oilrig 
+execing p15ba1_vip_selftest.cfg
+PASS P15ba.1 IsVipMapName: as_oilrig, AS_X, maps/as_oilrig.bsp, maps/As_y are VIP maps (any case, path stripped)
+PASS P15ba.1 IsVipMapName: cs_office, das_x, as, empty, nullptr are not
+PASS P15ba.1 FromMapName: as_oilrig -> VipAssassination, nothing missing
+PASS P15ba.1 FromSetting: vip, AS, assassination -> VipAssassination (known)
+PASS P15ba.1 FromSetting: vips is unknown
+PASS P15ba.1 Resolve: as_x multiplayer -> VipAssassination / prefix, not downgraded
+PASS P15ba.1 Resolve: as_x single-player -> Classic, downgraded, requested VipAssassination
+PASS P15ba.1 Resolve: vip on de_x single-player -> Classic downgraded
+PASS P15ba.1 Resolve: vip on de_x multiplayer -> VipAssassination / setting
+PASS P15ba.1 Resolve: classic on as_x -> Classic
+PASS P15ba.1 Name / HasTeams / PlaysTeamRounds / KeepsBombSites for VipAssassination
+PASS P15ba.1 FromMapName: es_ keeps Classic + Escape
+PASS P15ba.1 DefaultPlayFor: as_ maps are VIP rounds
+PASS P15ba.1 DefaultPlayLabel: VipRounds is VIP assassination
+PASS P15ba.1 MapEntry: as_oilrig: VIP assassination
+PASS P15ba.1 RoundsActive: Default on an as_ map only
+PASS P15ba.1 assets: as_oilrig.bsp is a BSP version 30
+PASS P15ba.1 assets: vip.mdl has 111 sequences including ref_aim_shielded
+PASS P15ba.1 assets: as_oilrig.pwf parses for as_oilrig and has a goal node
+tf_vip_selftest: 19 passed, 0 failed, 0 skipped
