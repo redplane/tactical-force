@@ -1,0 +1,33 @@
+PASS shield: RateWeapon( 10, ... ) is 0 (out of the table)
+PASS shield: WeaponUsable( shield, ... ) is false in every combination
+PASS shield: a bot never carries one by default (BotMayCarry stays false)
+PASS shield: every other class keeps its rule
+PASS vip target: a C4 carrier doubles as before
+PASS vip target: equal VIP and C4 flags -> a tie keeps the first
+PASS vip target: the double is not unbounded: a VIP at 1900 u loses to a shooter at 100 u
+PASS vip target: the nearer one without a VIP
+PASS vip target: two seen enemies at 500 and 300 u, the farther one the VIP -> the VIP is picked
+PASS vip: Ended and Idle -> no order
+PASS vip: Freeze -> no order
+PASS vip: RoleName, VipEscape = vip-escape, the others keep their log names
+PASS vip: Special Force with no VIP -> no VIP role
+PASS vip: Special Force with the VIP dead -> no VIP role
+PASS vip: a Rebel -> Hunt
+PASS vip: a Rebel hunts even without a zone
+PASS vip: a Rebel with the VIP dead -> no order
+PASS vip: a Special Force bot farther than 500 u -> Escort / Vip
+PASS vip: a Special Force bot nearVip him -> Escort / VipRoute
+PASS vip: a dead bot -> no order
+PASS vip: a duel that lasts 5 s -> he runs on at 92 (above FightEnemy even when hit, 90)
+PASS vip: a human VIP still for 3 s -> Guard / Zone
+PASS vip: a rusher -> Guard / Zone
+PASS vip: a six-value MissionFacts has no VIP round
+PASS vip: an enemy within 800 u (or a hit) lowers the desire below FightEnemy 85
+PASS vip: an escort without a zone -> no order
+PASS vip: exactly 500 u -> the route (the farVip rule is strictly above)
+PASS vip: no VIP round -> no order (the bomb table is untouched)
+PASS vip: no team -> no order
+PASS vip: still for 2.9 s -> still an escort
+PASS vip: the VIP himself keeps walking whatever the facts say about vipAlive
+PASS vip: the VIP without a zone -> no order
+PASS vip: the bot VIP -> VipEscape / MoveToPosition / Zone at 88

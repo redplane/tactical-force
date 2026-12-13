@@ -98,14 +98,14 @@ Other as_ maps than as_oilrig, CS money/buy menu, VIP voice lines, a VIP radar m
 tactics, engine changes. Bots stay multiplayer only.
 
 ### Priority and build order
-| Order | Task | Feature | MoSCoW | Depends on |
-|---|---|---|---|---|
-| 1 | p15ba1-as-oilrig-import | F15ba.1 | Must | none |
-| 2 | p15ba2-vip-rounds | F15ba.2 | Must | 1 |
-| 3 | p15ba3-vip-equipment | F15ba.3 | Must | 2 |
-| 4 | p15ba4-as-weapon-ban | F15ba.4 | Must | 2, 3 |
-| 5 | p15ba5-vip-hud | F15ba.5 | Should | 2 |
-| 6 | p15ba6-vip-bots | F15ba.6 | Should | 1, 2, 3, 4 |
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15ba1-as-oilrig-import | F15ba.1 | Must | none | done (hl #244, PrimeXT #213, tf-base-212) |
+| 2 | p15ba2-vip-rounds | F15ba.2 | Must | 1 | done (hl #245, PrimeXT #214, tf-base-213) |
+| 3 | p15ba3-vip-equipment | F15ba.3 | Must | 2 | done (hl #246, PrimeXT #215, tf-base-214) |
+| 4 | p15ba4-as-weapon-ban | F15ba.4 | Must | 2, 3 | done (hl #248, PrimeXT #217, tf-base-216) |
+| 5 | p15ba5-vip-hud | F15ba.5 | Should | 2 | done (hl #247, PrimeXT #216, tf-base-215) |
+| 6 | p15ba6-vip-bots | F15ba.6 | Should | 1, 2, 3, 4 | done (hl #249, PrimeXT #218, tf-base-217) |
 Tasks 3 and 5 can run in parallel after 2.
 
 ### Open questions
