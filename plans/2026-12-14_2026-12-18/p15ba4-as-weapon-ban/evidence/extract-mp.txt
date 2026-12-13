@@ -1,0 +1,60 @@
+1:================================================================================
+4:================================================================================
+1121:TFLOADOUT vip-ban player=1 slot=primary weapon=weapon_awp
+1122:TFLOADOUT vip-ban player=1 slot=explosive weapon=weapon_m61
+1132:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 mode=vip-assassination sp=0 map-rule=full
+1147:TFLOADOUT vip-ban player=1 slot=primary weapon=weapon_awp
+1148:TFLOADOUT vip-ban player=1 slot=explosive weapon=weapon_m61
+1158:TFLOADOUT equip player=1 why=round round=1 stripped=3 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 mode=vip-assassination sp=0 map-rule=full
+1679:TFBOT loadout pool vip-ban removed=4
+5010:===SELFTESTS 
+5083:tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+5494:tf_bot_selftest: 410 passed, 0 failed
+5706:tf_loadout_selftest: 211 passed, 0 failed
+5707:===SETUP 
+6022:TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+6225:TFLOADOUT vip-ban player=1 slot=primary weapon=weapon_awp
+6226:TFLOADOUT vip-ban player=1 slot=explosive weapon=weapon_m61
+6236:TFLOADOUT equip player=1 why=round round=2 stripped=0 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 mode=vip-assassination sp=0 map-rule=full
+6280:TFBOT loadout pool vip-ban removed=4
+7725:TFVIPTEST multiplayer status: ok mode=vip-assassination round=2 phase=2 vip=2 name="India" state=alive zones=1 forced=0
+7726:===A spawn without the banned weapons 
+7727:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_awp banned=1 mode=vip-assassination vip=0
+7728:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_ballisticshield banned=1 mode=vip-assassination vip=0
+7729:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_m61 banned=1 mode=vip-assassination vip=0
+7730:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_scout banned=1 mode=vip-assassination vip=0
+7731:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_dragunov banned=1 mode=vip-assassination vip=0
+7732:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_ar10 banned=1 mode=vip-assassination vip=0
+7733:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_auga1 banned=0 mode=vip-assassination vip=0
+7734:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_sg552 banned=0 mode=vip-assassination vip=0
+7735:TFVIPTEST multiplayer ban: ok player=1 weapon=weapon_flashbang banned=0 mode=vip-assassination vip=0
+7736:TFVIPTEST multiplayer ban: ok player=2 weapon=weapon_m61 banned=0 mode=vip-assassination vip=1
+7737:TFLOADOUT vip-ban player=1 slot=primary weapon=weapon_awp
+7738:TFLOADOUT vip-ban player=1 slot=explosive weapon=weapon_m61
+7748:TFLOADOUT equip player=1 why=test stripped=3 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 mode=vip-assassination sp=0 map-rule=full
+7749:TFVIPTEST multiplayer banspawn: ok holds=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 wrong=none
+7913:===B pickups: loose weapon , box , armoury 
+7915:TFVIP ban refused player=1 weapon=weapon_awp via=pickup
+7916:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_awp kind=weapon banned=1 taken=0 slot-freed=0
+7921:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_awp kind=armoury banned=1 taken=0 slot-freed=0
+7923:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_ballisticshield kind=weapon banned=1 taken=0 slot-freed=0
+7928:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_ballisticshield kind=armoury banned=1 taken=0 slot-freed=0
+7934:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_m61 kind=box banned=1 taken=0 slot-freed=1
+7936:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_m61 kind=weapon banned=1 taken=0 slot-freed=0
+7938:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_scout kind=weapon banned=1 taken=0 slot-freed=0
+7943:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_ar10 kind=armoury banned=1 taken=0 slot-freed=0
+7948:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_auga1 kind=weapon banned=0 taken=1 slot-freed=0
+7952:TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_flashbang kind=weapon banned=0 taken=1 slot-freed=0
+7953:===C give by console 
+7954:TFLOADOUT vip-ban player=1 slot=primary weapon=weapon_awp
+7955:TFLOADOUT vip-ban player=1 slot=explosive weapon=weapon_m61
+7965:TFLOADOUT equip player=1 why=test stripped=4 kept-c4=0 map-equip=0 given=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 mode=vip-assassination sp=0 map-rule=full
+7966:TFVIPTEST multiplayer banspawn: ok holds=weapon_glock17,weapon_knife,weapon_flashbang active=weapon_glock17 wrong=none
+7967:TFVIPTEST multiplayer banbot: ok 5 living non-VIP bots, 0 carry a banned weapon
+8241:TFVIP ban refused player=1 weapon=weapon_m61 via=pickup
+8380:===D the VIP is exempt 
+8381:TFVIPTEST multiplayer ban: ok player=2 weapon=weapon_awp banned=0 mode=vip-assassination vip=1
+8382:TFVIPTEST multiplayer kit: ok complete=1() active=weapon_deagle deagle-reserve=35/35 m61=1 flashbang=1 armour=200 cap=200
+8512:TFVIP ban refused player=1 weapon=weapon_m61 via=pickup
+8652:================================================================================
+8655:================================================================================

@@ -1,0 +1,28 @@
+F15ba.4 - Weapon ban on as_ maps (Must)
+Feature: F15ba.4 (P15ba VIP assassination)
+Depends on: p15ba2-vip-rounds, p15ba3-vip-equipment (the VIP exemption)
+
+As a player on an as_ map, I want shields, explosive grenades and sniper rifles out of the game so
+that the round is about escorting and hunting the VIP.
+- Banned on VIP rounds, for everyone except the VIP: every shield, every explosive grenade, and the
+  sniper rifles AWP, Scout, Dragunov and AR-10 (AUG A1 and SG552 stay allowed).
+- Given a non-VIP player's loadout holds a banned weapon, when he spawns, then he spawns without it
+  (the slot stays empty, no replacement) and keeps the rest of his loadout.
+- Given a banned weapon on the ground or in an armoury, then a non-VIP player cannot pick it up.
+- Given the loadout menu during a VIP round, then banned weapons are shown as unavailable and cannot
+  be chosen for this map.
+- Given a non-as_ map, then nothing is banned (behaviour unchanged).
+- Edge: the VIP's own shield and M61 are not affected; a flashbang is not an explosive grenade.
+
+Common rules (all P15ba tasks):
+- "VIP round" = a multiplayer team round on a map whose name starts with as_ (any case). In
+  single-player an as_ map plays as a normal SP map with NPCs and no VIP rule (goal Q11); bots are
+  multiplayer only.
+- Third-party assets (CZ map, CZ VIP model, SyPB waypoints) reach a dev install only through
+  scripts\import-dev-assets.bat and are never committed.
+- Evidence runs use the test build, set TF_LOADOUT_DIR to a scratch folder, and run in the
+  default 1600x900 window; every PR also gets a real-build smoke run.
+- Source: goal ../p15ba-vip-assassination/goal.md (approved 2026-12-13), ../features.md.
+
+Out of scope: other as_ maps, CS money/buy menu, VIP voice lines, a VIP radar marker, smarter bot
+tactics, engine changes.
