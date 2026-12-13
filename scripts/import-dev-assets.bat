@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11 and de_dust2_cz with its SyPB waypoint file) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -12,6 +12,7 @@ rem   TF_AWP_ADDON_DIR  the AWP download folder (holds models and sound subfolde
 rem   TF_M3_ADDON_DIR   the M3 download folder (holds v_m3.mdl, p_m3.mdl and the sounds subfolder). Default: %USERPROFILE%\Downloads\benelli_super_90
 rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites folder (scope_awp.spr). Default: %USERPROFILE%\Downloads\high_resolution_scopes_f1905\High resolution scopes\1main\sprites
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
+rem   TF_CZ_ROOT        a Condition Zero install (its cstrike folder holds maps\as_oilrig.bsp, tswad.wad, gfx\env\blue*.tga, models\orange.mdl, models\orangeT.mdl and models\player\vip\vip.mdl; P15ba.1). Default: C:\Games\Counter-Strike Condition Zero
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
@@ -31,7 +32,7 @@ rem   TF_PLAYER_MODEL_SAS_DIR the folder holding sas.mdl (the Counter-Strike Spe
 rem   TF_TFM_TGA_DIR   the Counter Strike RED cstrike\TFM_TGA folder (holds MISSION_MESSAGE\MISSION_SUCCESS.tga and MISSION_FAILED.tga, the mission-result images, P15h; P15g's bomb notification images are there too). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
-rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a). Default: %USERPROFILE%\Downloads
+rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a; as_oilrig.pwf, P15ba.1). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
 rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha256 2e4a5bca...; converted to 16-bit PCM mono by scripts\convert-wav-pcm16.ps1). Default: %USERPROFILE%\Downloads\m-61_explosion.wav
@@ -41,7 +42,7 @@ rem   TF_DEAGLE_SOUND_DIR the Desert Eagle sound download's sound\weapons folder
 rem   TF_GALIL_SOUND_DIR the Galil sound download's sound\weapons folder (holds galil-1.wav, galil_boltpull.wav, galil_clipout.wav, galil_clipin.wav; P15ay.2; read as data only). Default: %USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 332 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units).
+rem Exit codes: 0 all 344 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -65,6 +66,7 @@ if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
 if "%TF_BLACKOPS_MODEL_DIR%"=="" set "TF_BLACKOPS_MODEL_DIR=%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models"
 if "%TF_ZOMBIE_DIR%"=="" set "TF_ZOMBIE_DIR=%USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main"
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
+if "%TF_CZ_ROOT%"=="" set "TF_CZ_ROOT=C:\Games\Counter-Strike Condition Zero"
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
 if "%TF_AUGA1_SOUND_DIR%"=="" set TF_AUGA1_SOUND_DIR=%USERPROFILE%\Downloads\twinke_masta_aug_on_drzoidburg_anima\sound\weapons
@@ -923,6 +925,42 @@ echo de_dust2_cz skipped: a source is missing or differs; no de_dust2_cz map fil
 :d2cz_done
 rem The SyPB waypoint file (Apache-2.0, github.com/CCNHsK-Dev/SyPB_Waypoint, Waypoints/de_dust2_cz.pwf) sits next to its map; its own unit so a missing download does not block the map.
 call :row "%TF_NAV_WAYPOINT_DIR%\de_dust2_cz.pwf" "maps\de_dust2_cz.pwf" 67888927203d89357ffddae28f33507b508a0aff5abc68c30d2052c5957bcb70
+
+rem ---- Test map as_oilrig (P15ba.1): the Condition Zero VIP assassination map. ALL-OR-NOTHING (10 files): the BSP, tswad.wad (27 textures; the other 28 are in the
+rem HL base halflife.wad / liquids.wad), the blue sky (6 tga) and the helicopter model orange.mdl with its texture file orangeT.mdl (the engine appends T to the name; without it the renderer crashes on the model). Not imported: as_oilrig.nav (CZ bots; SyPB waypoints are used),
+rem as_oilrig.txt (briefing), the six ambient sounds (HL sounds in the P11k quarantine, OQ-1.1). The bluebk row has the same destination and hash as the fy_dust_c11 one (harmless, kept so the unit stands alone).
+set Z=%TF_CZ_ROOT%\cstrike
+set M3OK=1
+call :check "%Z%\maps\as_oilrig.bsp" 132f48a1cac7aba9e48fae2db24e5d810223bf13ae3bacabca76aa8e39d1638f
+call :check "%Z%\tswad.wad" 4cb59442fd0310d4dc601c626a5dfdaf1995a0f89412989819911d7107b70c30
+call :check "%Z%\gfx\env\bluebk.tga" 7010077572958f1dde891e9bc610b871ecaee03a61091efe7f76ea1b96403542
+call :check "%Z%\gfx\env\bluedn.tga" 7ff8e3cefd6533b519f54647109b406cadb39488dfbd2ba0761223cb7eb15014
+call :check "%Z%\gfx\env\blueft.tga" 28dcfda74548cd8483c74f0c1c89ebd0bdff71c90910d92f44a8ef8a80d7107e
+call :check "%Z%\gfx\env\bluelf.tga" bebcbb243a31a4be1165c7279f2de6c0271c20d448a5f8bad8d9178f04ebd20c
+call :check "%Z%\gfx\env\bluert.tga" 65011f382aba0b59a926bae42de4e287b84c7e015033bcd3e06e28a54681861a
+call :check "%Z%\gfx\env\blueup.tga" 7feade919622dca601b48cf9f4ae22f22f17c8cbd5c3ab4784c56c98741a7c58
+call :check "%Z%\models\orange.mdl" a0d966a613a07719f3c16a16dc56e066e67a37f783004a6b98d0606a7d7b7c2e
+call :check "%Z%\models\orangeT.mdl" 1af4daafab2661cea253dd1c5f5cce5d7144d56cb76706820773c678cac8ee35
+if not "!M3OK!"=="1" goto asoil_skipped
+call :row "%Z%\maps\as_oilrig.bsp" "maps\as_oilrig.bsp" 132f48a1cac7aba9e48fae2db24e5d810223bf13ae3bacabca76aa8e39d1638f
+call :row "%Z%\tswad.wad" "tswad.wad" 4cb59442fd0310d4dc601c626a5dfdaf1995a0f89412989819911d7107b70c30
+call :row "%Z%\gfx\env\bluebk.tga" "gfx\env\bluebk.tga" 7010077572958f1dde891e9bc610b871ecaee03a61091efe7f76ea1b96403542
+call :row "%Z%\gfx\env\bluedn.tga" "gfx\env\bluedn.tga" 7ff8e3cefd6533b519f54647109b406cadb39488dfbd2ba0761223cb7eb15014
+call :row "%Z%\gfx\env\blueft.tga" "gfx\env\blueft.tga" 28dcfda74548cd8483c74f0c1c89ebd0bdff71c90910d92f44a8ef8a80d7107e
+call :row "%Z%\gfx\env\bluelf.tga" "gfx\env\bluelf.tga" bebcbb243a31a4be1165c7279f2de6c0271c20d448a5f8bad8d9178f04ebd20c
+call :row "%Z%\gfx\env\bluert.tga" "gfx\env\bluert.tga" 65011f382aba0b59a926bae42de4e287b84c7e015033bcd3e06e28a54681861a
+call :row "%Z%\gfx\env\blueup.tga" "gfx\env\blueup.tga" 7feade919622dca601b48cf9f4ae22f22f17c8cbd5c3ab4784c56c98741a7c58
+call :row "%Z%\models\orange.mdl" "models\orange.mdl" a0d966a613a07719f3c16a16dc56e066e67a37f783004a6b98d0606a7d7b7c2e
+call :row "%Z%\models\orangeT.mdl" "models\orangeT.mdl" 1af4daafab2661cea253dd1c5f5cce5d7144d56cb76706820773c678cac8ee35
+goto asoil_done
+:asoil_skipped
+echo as_oilrig skipped: a source is missing or differs (TF_CZ_ROOT=%TF_CZ_ROOT%); no as_oilrig map file installed
+:asoil_done
+rem the VIP player model (CS layout models\player\vip\vip.mdl, a documented exception like terror / sas; the engine draws models/player/<key>/<key>.mdl), a plain row: a missing model does not block the map
+call :row "%Z%\models\player\vip\vip.mdl" "models\player\vip\vip.mdl" bb32c89556f0dd19a178008d20046b288415a8c680c3b87d7e71ba178b09aff0
+rem the SyPB waypoint (Apache-2.0, github.com/CCNHsK-Dev/SyPB_Waypoint, Waypoints/as_oilrig.pwf, 487 nodes), a plain row next to its map
+if not exist "%TF_NAV_WAYPOINT_DIR%\as_oilrig.pwf" echo as_oilrig.pwf is missing: download https://raw.githubusercontent.com/CCNHsK-Dev/SyPB_Waypoint/main/Waypoints/as_oilrig.pwf into %TF_NAV_WAYPOINT_DIR%
+call :row "%TF_NAV_WAYPOINT_DIR%\as_oilrig.pwf" "maps\as_oilrig.pwf" 190e134f2fe187fd7570da33cae2832a616630e1163087c62ea9173627041b17
 rem The Counter-Strike decals.wad (Q2, decided by the human): it carries the bombsite decals {siteA / {siteB and all 222 Half-Life decal names. A game-folder decals.wad replaces the Half-Life one on EVERY map.
 call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6e6cafe9f1b1e5e6b3bf80850c
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
@@ -1054,7 +1092,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 332 files copied to %DST%
+echo import-dev-assets: %COPIED% of 344 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
