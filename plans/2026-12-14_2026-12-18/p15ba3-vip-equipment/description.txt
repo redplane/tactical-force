@@ -1,0 +1,31 @@
+F15ba.3 - VIP equipment and restrictions (Must)
+Feature: F15ba.3 (P15ba VIP assassination)
+Depends on: p15ba2-vip-rounds
+
+As the VIP, I want a fixed protective kit and no way to change it so that the round is balanced.
+- Given a player becomes the VIP, then he spawns with exactly: ballistic shield, Desert Eagle with
+  full spare ammo, 1 explosive grenade (M61), 1 flashbang, the knife and 200 armour; his own loadout
+  profile is ignored for that round.
+- Given the VIP, then his armour can be 200 (the 100 cap is raised for the VIP only); every other
+  player keeps the 100 cap.
+- Given the VIP, then he cannot open or change his loadout (menu and quick keys refused for the
+  round), but he can switch in hand between shield + Desert Eagle (held together), the explosive
+  grenade, the flashbang and the knife.
+- Given the VIP, then he cannot drop any weapon and cannot pick up any weapon or item from the
+  ground or an armoury.
+- Given the VIP throws his grenades, then he does not get more during the round.
+- Given the next round picks another VIP, then the former VIP spawns with his normal loadout and
+  normal limits.
+
+Common rules (all P15ba tasks):
+- "VIP round" = a multiplayer team round on a map whose name starts with as_ (any case). In
+  single-player an as_ map plays as a normal SP map with NPCs and no VIP rule (goal Q11); bots are
+  multiplayer only.
+- Third-party assets (CZ map, CZ VIP model, SyPB waypoints) reach a dev install only through
+  scripts\import-dev-assets.bat and are never committed.
+- Evidence runs use the test build, set TF_LOADOUT_DIR to a scratch folder, and run in the
+  default 1600x900 window; every PR also gets a real-build smoke run.
+- Source: goal ../p15ba-vip-assassination/goal.md (approved 2026-12-13), ../features.md.
+
+Out of scope: other as_ maps, CS money/buy menu, VIP voice lines, a VIP radar marker, smarter bot
+tactics, engine changes.
