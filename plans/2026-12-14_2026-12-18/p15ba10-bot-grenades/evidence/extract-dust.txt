@@ -1,0 +1,165 @@
+================================================================================
+================================================================================
+TFBOT grenades slot=2 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=3 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=4 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=5 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=6 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=7 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=8 m61=2 flashbang=2 why=spawn banned=0
+TFBOT grenades slot=9 m61=2 flashbang=2 why=spawn banned=0
+===FRIEND team mode: a teammate beside the target makes the frag landing invalid 
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 ok
+TFBOTGRENTEST stage=scan mode=frag node=39 bot=(1322 633 -14) target=(1185 1009 37) dist=400 placed=1 frag=2 flash=2 ok
+TFBOTGRENTEST stage=friend mate=4 before=1 after=0 (team-blast) ok
+TFBOTGRENTEST stage=reset every bot is a target again ok
+===SPAM team mode: a teammate beside the thrower , one M61 target: one throw per spot 
+TFBOTGRENTEST stage=strip removed=weapon_flashbang ok
+TFBOTGRENTEST stage=scan mode=frag node=39 bot=(1322 633 -14) target=(1122 286 37) dist=400 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=twin bot 4 beside bot 2 ok
+TFBOTGRENTEST stage=known team-mate report at (1122 286 37) ok
+TFBOT throw-plan slot=2 kind=frag why=hunt target=-1 land=(1122 286 2) dist=400 pitch=-13.7 impact-err=4
+TFBOT throw-arc slot=2 eye=(1322 633 3) view=(-13.7 -120.0) impact=(1151 337 0) aim=(1152 338 2)
+TFBOT throw slot=2 kind=frag result=thrown why=hunt target=-1 land=(1122 286 2) fuse=4.0
+TFGREN explode ent=22 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=1 owner=2 kind=frag at=(1109 265 8)
+TFBOT push slot=2 after=frag until=19.3
+TFBOTGRENTEST stage=spamcheck bot 2 thrown=1 bot 4 thrown=0 total=1 (one throw per spot per 4 s) ok
+TFBOTGRENTEST stage=reset every bot is a target again ok
+===PLAY bomb rounds with 8 bots , the once-per-opportunity roll forced to win 
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 ok
+TFBOT test route-enemy slot=3 at=(1339 1081 0) ahead=576 role=none task=fight
+TFBOTGRENTEST stage=routeknown ahead=450 task=fight role=none ok
+TFBOT test route-enemy slot=5 at=(-1064 -699 128) ahead=574 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=6 at=(-1465 2260 0) ahead=473 role=defend task=camp
+TFBOTGRENTEST stage=routeknown ahead=450 task=camp role=defend ok
+TFBOT test route-enemy slot=7 at=(-832 -800 128) ahead=616 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=9 at=(-1983 -315 47) ahead=649 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=3 at=(1339 1081 0) ahead=576 role=none task=fight
+TFBOTGRENTEST stage=routeknown ahead=450 task=fight role=none ok
+TFBOT test route-enemy slot=5 at=(-614 -921 134) ahead=461 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=6 at=(-2095 2306 0) ahead=482 role=defend task=camp
+TFBOTGRENTEST stage=routeknown ahead=450 task=camp role=defend ok
+TFBOT test route-enemy slot=7 at=(-244 -893 61) ahead=626 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=9 at=(-1699 -662 128) ahead=481 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=3 at=(1339 1081 0) ahead=623 role=none task=fight
+TFBOTGRENTEST stage=routeknown ahead=450 task=fight role=none ok
+TFBOT test route-enemy slot=5 at=(-4 -836 1) ahead=490 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=6 at=(-1773 2773 85) ahead=544 role=defend task=camp
+TFBOTGRENTEST stage=routeknown ahead=450 task=camp role=defend ok
+TFBOT test route-enemy slot=7 at=(131 -591 0) ahead=546 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT test route-enemy slot=9 at=(-933 -720 128) ahead=701 role=none task=hunt
+TFBOTGRENTEST stage=routeknown ahead=450 task=hunt role=none ok
+TFBOT throw-skip slot=3 why=hunt target=8 frag-landing=0 flash-landing=0 dist=2084
+TFBOT throw-skip slot=5 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=688
+TFBOT throw-skip slot=7 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=569
+TFBOT throw-skip slot=9 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=1314
+TFBOT throw-skip slot=5 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=389
+TFBOT throw-skip slot=7 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=274
+TFBOT throw-skip slot=9 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=1016
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=192
+TFBOT throw-skip slot=9 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=805
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=262
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=192
+TFBOT throw-skip slot=9 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=669
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=262
+TFBOT grenades slot=2 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=3 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=4 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=5 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=6 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=7 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=8 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=9 m61=2 flashbang=2 why=round banned=0
+TFBOTGRENTEST stage=total thrown=1 m61=2 flashbang=2 task=camp ok
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=887
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=880
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=887
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=804
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=608
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=497
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=493
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=881
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=485
+TFBOT throw-skip slot=8 why=hunt target=7 frag-landing=0 flash-landing=0 dist=1322
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=886
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=307
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=887
+TFBOT throw-skip slot=4 why=hunt target=9 frag-landing=0 flash-landing=0 dist=601
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=245
+TFBOT throw-skip slot=9 why=route target=4 frag-landing=0 flash-landing=0 dist=544
+TFBOT throw-skip slot=3 why=group target=2 frag-landing=0 flash-landing=0 dist=887
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=751
+TFBOT throw-skip slot=8 why=group target=3 frag-landing=0 flash-landing=0 dist=1315
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=243
+TFBOT throw-skip slot=3 why=group target=2 frag-landing=0 flash-landing=0 dist=884
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=576
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=235
+TFBOT throw-skip slot=8 why=hunt target=3 frag-landing=0 flash-landing=0 dist=1323
+TFBOT throw-skip slot=3 why=group target=2 frag-landing=0 flash-landing=0 dist=890
+TFBOT throw-skip slot=7 why=group target=2 frag-landing=0 flash-landing=0 dist=403
+TFBOT throw-skip slot=5 why=group target=2 frag-landing=0 flash-landing=0 dist=234
+TFBOT grenades slot=2 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=3 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=4 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=5 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=6 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=7 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=8 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=9 m61=2 flashbang=2 why=round banned=0
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=fight ok
+TFBOT throw-skip slot=8 why=group target=3 frag-landing=0 flash-landing=0 dist=875
+TFBOT throw-skip slot=7 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=820
+TFBOT throw-skip slot=3 why=route target=8 frag-landing=0 flash-landing=0 dist=956
+TFBOT throw-skip slot=8 why=group target=3 frag-landing=0 flash-landing=0 dist=802
+TFBOT throw-skip slot=9 why=hunt target=8 frag-landing=0 flash-landing=0 dist=736
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=camp ok
+TFBOT throw-skip slot=7 why=hunt target=4 frag-landing=0 flash-landing=0 dist=802
+TFBOT throw-skip slot=7 why=hunt target=4 frag-landing=0 flash-landing=0 dist=730
+TFBOT throw-plan slot=9 kind=flash why=hunt target=4 land=(1265 2596 130) dist=345 pitch=-27.2 impact-err=7
+TFBOT throw slot=9 kind=flash result=aborted why=blocked
+TFBOT throw-skip slot=9 why=hunt target=4 frag-landing=0 flash-landing=0 dist=494
+TFBOT throw-skip slot=5 why=hunt target=4 frag-landing=0 flash-landing=0 dist=366
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=hunt ok
+TFBOT grenades slot=2 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=3 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=4 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=5 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=6 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=7 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=8 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=9 m61=2 flashbang=2 why=round banned=0
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=camp ok
+TFBOT throw-skip slot=8 why=hunt target=9 frag-landing=0 flash-landing=0 dist=642
+TFBOT throw-skip slot=9 why=route target=8 frag-landing=0 flash-landing=0 dist=619
+TFBOT grenades slot=2 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=3 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=4 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=5 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=6 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=7 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=8 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=9 m61=2 flashbang=2 why=round banned=0
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=move ok
+TFBOT throw-skip slot=2 why=hunt target=5 frag-landing=0 flash-landing=0 dist=573
+TFBOT throw-plan slot=2 kind=flash why=hunt target=5 land=(-1500 2502 2) dist=518 pitch=-9.3 impact-err=3
+TFBOT grenades slot=2 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=3 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=4 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=5 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=6 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=7 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=8 m61=2 flashbang=2 why=round banned=0
+TFBOT grenades slot=9 m61=2 flashbang=2 why=round banned=0
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=hunt ok
+TFBOTGRENTEST stage=total thrown=0 m61=2 flashbang=2 task=hunt ok
+===DONE 
+================================================================================
+================================================================================

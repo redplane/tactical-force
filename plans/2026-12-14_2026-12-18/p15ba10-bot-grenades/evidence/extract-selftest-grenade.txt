@@ -1,0 +1,54 @@
+PASS grenade decide: a hunt with both landings and a push after it throws the flashbang first
+PASS grenade decide: not a live round: none
+PASS grenade decide: the round is frozen: none
+PASS grenade decide: the bot is blind: none
+PASS grenade decide: a task that must not be interrupted runs: none
+PASS grenade decide: no opportunity: none
+PASS grenade decide: the roll was lost: none
+PASS grenade decide: no flash landing: the frag
+PASS grenade decide: the flashbang cools down: the frag
+PASS grenade decide: no flashbang carried: the frag
+PASS grenade decide: no frag landing: the flashbang
+PASS grenade decide: no landing at all: none
+PASS grenade decide: no push follows: the frag, never the flashbang
+PASS grenade decide: no push and the frag cools down: none
+PASS grenade decide: a group is a frag even with both landings
+PASS grenade decide: a group and no M61: none (never a flashbang at a group in view)
+PASS grenade decide: the shield opportunity (P15ba.8) decides like a hunt
+PASS grenade decide: the log names
+PASS frag safe: the bot at 346 u (radius + 32 = 346.96) is not safe
+PASS frag safe: the bot at 347 u is safe
+PASS frag safe: a teammate inside radius + 32 of the landing: not safe
+PASS frag safe: a teammate outside: safe
+PASS frag safe: the second teammate inside: not safe
+PASS frag safe: a NaN distance (the bot's or a teammate's) is never safe
+PASS flash landing: bot eye blocked, enemy eye clear, no teammate, reachable: valid
+PASS flash landing: the bot's eye is clear within 590 u: the bot would see the flash
+PASS flash landing: the bot's eye is clear but beyond 590.55 u: valid
+PASS flash landing: the enemy's eye does not see the burst: not valid
+PASS flash landing: a teammate within 590 u with a clear eye line: not valid
+PASS flash landing: the flight does not reach it: not valid
+PASS flash landing: the nearest valid one to the enemy wins (an unreachable nearer one is skipped)
+PASS flash landing: a NaN distance and an empty list: none
+PASS grenade pitch: the M61 and the flashbang reach every point up to 350 u at or below the eye (and some farther)
+PASS grenade pitch: the real flight at the returned pitch meets the height of the point within 8 u of the asked distance (M61, flashbang, 150-450 u, dz -64 / 0 / 64)
+PASS grenade pitch: 600 u is beyond the 12 m throw: false
+PASS grenade pitch: not a grenade, zero or NaN distance: false
+PASS grenade arc: no grenade or no room: 0 points; the cap is 41 points (2 s)
+PASS aim point: the landing pulled 15 % of the horizontal distance toward the thrower
+PASS grenade pitch: the worst height error is a number
+PASS throw will: Easy 0.3, Normal 0.6, Hard 0.85, Expert 1.0
+PASS throw task: desire 88, above a fight (85), below the plant (89)
+PASS throw task: the push desire is 89
+PASS team spot: inside 300 u of a live spot: taken
+PASS team spot: outside 300 u: free
+PASS team spot: an expired spot (until 3 s at 5 s): free
+PASS team spot: an empty table: free
+PASS team spot: 4 s, 300 u; own cooldown 8 s
+PASS grenade give: a bot carries 2 M61 and 2 flashbangs
+PASS grenade give: the as_ ban: no M61, 2 flashbangs
+PASS grenade give: a melee-only map: nothing
+PASS grenade give: the VIP keeps his fixed kit (1 + 1)
+PASS grenade give: a survivor holding 1 + 1 is topped up to 2 + 2
+PASS grenade give: never above the max carry
+PASS grenade give: banned on a melee-only map: nothing
