@@ -1,0 +1,52 @@
+TFVIP pick none (no Special Force player) round=1
+TFLOADOUT equip player=1 why=round round=1 stripped=5 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_knife,weapon_m61,weapon_flashbang active=weapon_ak47 mode=vip-assassination sp=0 map-rule=full
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFVIPTEST multiplayer pick: ok next VIP forced to client 1 (then tf_dev_round_restart draw)
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=2
+TFVIP kit player=1 why=round given=weapon_ballisticshield,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang deagle-reserve=35 m61=1 flashbang=1 armour=200 active=weapon_deagle profile-ignored=1
+TFROUND start round=2 players=7 rebels=3 t=25.7
+TFVIPTEST multiplayer status: ok mode=vip-assassination round=2 phase=2 vip=1 name="Player" state=alive zones=1 forced=0
+TFVIPTEST multiplayer kit: ok complete=1() active=weapon_deagle deagle-reserve=35/35 m61=1 flashbang=1 armour=200 cap=200
+TFVIPTEST multiplayer armour: ok TakeArmor(300): VIP -> 200 (cap 200), client 2 -> 100 (cap 100)
+TFVIP drop refused player=1 weapon=weapon_deagle
+TFVIPTEST multiplayer drop: ok items 5 -> 5, boxes 0 -> 0 ()
+TFVIP pickup refused player=1 what=weapon_awp
+TFVIPTEST multiplayer pickup: ok kind=weapon items 5 -> 5 
+TFVIPTEST multiplayer pickup: ok kind=box items 5 -> 5 box of client 2, killme=0
+TFVIPTEST multiplayer pickup: ok kind=ammo items 5 -> 5 338mag 0 -> 0
+TFVIPTEST multiplayer pickup: ok kind=armoury items 5 -> 5 
+TFVIPTEST multiplayer give: ok give weapon_ak47 refused, items 5 -> 5
+TFVIPTEST multiplayer change: ok apply result=2 verdict=mode kit=intact
+TFVIPTEST multiplayer switch: ok 5 of 5 kit items became active in turn
+TFSHIELDTEST multiplayer shot: ok   usp box from the behind at 150 u: STOPPED by the back shield at 146 u, falloff damage 31, reduction 80 -> expected 0, the holder lost 0
+TFVIPTEST multiplayer kit: ok complete=1() active=weapon_deagle deagle-reserve=35/35 m61=1 flashbang=1 armour=200 cap=200
+TFVIP pickup refused player=1 what=weapon_m61
+TFVIPTEST multiplayer throw-1: ok after the throw the grenade slot is empty (M61 reserve 0)
+TFVIP pickup refused player=1 what=weapon_m61
+TFVIP pickup refused player=1 what=weapon_m61
+TFVIP pickup refused player=1 what=weapon_m61
+TFVIP pickup refused player=1 what=weapon_m61
+TFVIP pickup refused player=1 what=weapon_m61
+TFVIPTEST multiplayer throw: ok 5 s with an M61 at his feet: the grenade slot stays empty
+TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+TFVIP pick player=2 name="November" bot=1 candidates=4 round=3
+TFLOADOUT equip player=1 why=round round=3 stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_knife,weapon_m61,weapon_flashbang active=weapon_ak47 mode=vip-assassination sp=0 map-rule=full
+TFVIP kit player=2 why=round given=weapon_ballisticshield,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang deagle-reserve=35 m61=1 flashbang=1 armour=200 active=weapon_deagle profile-ignored=0
+TFBOT loadout slot=2 skipped why=vip
+TFROUND start round=3 players=7 rebels=3 t=50.1
+TFVIPTEST multiplayer status: ok mode=vip-assassination round=3 phase=2 vip=2 name="November" state=alive zones=1 forced=0
+TFVIPTEST multiplayer kit: ok complete=1() active=weapon_deagle deagle-reserve=35/35 m61=1 flashbang=1 armour=200 cap=200
+TFVIPTEST multiplayer armour: ok TakeArmor(300): VIP -> 200 (cap 200), client 1 -> 100 (cap 100)
+TFVIP drop refused player=2 weapon=weapon_deagle
+TFVIPTEST multiplayer drop: ok items 5 -> 5, boxes 0 -> 0 ()
+TFVIP pickup refused player=2 what=weapon_awp
+TFVIPTEST multiplayer pickup: ok kind=weapon items 5 -> 5 
+TFVIPTEST multiplayer pickup: ok kind=box items 5 -> 5 box of client 3, killme=0
+TFVIPTEST multiplayer switch: ok 5 of 5 kit items became active in turn
+TFSHIELDTEST multiplayer shot: ok   usp box from the behind at 150 u: STOPPED by the back shield at 146 u, falloff damage 31, reduction 80 -> expected 0, the holder lost 0
+TFVIPTEST multiplayer next: ok former VIP 1: vip=0 cap=100 armour=0 has weapon_ak47=1 shield=0
+TFVIPTEST multiplayer pick: ok next VIP forced to client 1 (then tf_dev_round_restart draw)
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=4
+TFVIP kit player=1 why=round given=weapon_ballisticshield,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang deagle-reserve=35 m61=1 flashbang=1 armour=200 active=weapon_deagle profile-ignored=1
+TFROUND start round=4 players=7 rebels=3 t=61.3
+TFVIPTEST multiplayer next: ok former VIP 2: vip=0 cap=100 armour=0 has weapon_hkusp=1 shield=0

@@ -1,0 +1,13 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFMODE singleplayer: vip-assassination is multiplayer only, using classic map=as_oilrig source=prefix
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_knife,weapon_m61,weapon_flashbang active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFDROP weapon_ak47 dropped, now holding weapon_glock17
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=180 (single-player: stays)
+TFDROP weapon_ak47 dropped, now holding weapon_glock17
+TFDROP weapon_ak47 clip=30 reserve-packed=0 reserve-left=180 (single-player: stays)
+TFVIPTEST single-player kit: FAIL not a VIP round (mode=classic)
+TFVIP status mode=classic zones=1 starts=1 map=as_oilrig
+TFVIPTEST single-player status: ok mode=classic (no VIP round, no VIP)
+TFDROP weapon_awp dropped, now holding weapon_glock17
+TFDROP weapon_awp clip=10 reserve-packed=0 reserve-left=30 (single-player: stays)
