@@ -110,7 +110,7 @@ tactics, engine changes. Bots stay multiplayer only.
 | 8 | p15ba9-bot-blindness | F15ba.9 (split from p15ba8, human 2026-12-13) | Should | P15ag, 6 | done (PrimeXT #220, tf-base-219; hl PR number in the PR) |
 | 9 | p15ba10-bot-grenades | F15ba.10 (split from p15ba8, human 2026-12-13) | Should | P15ba.9, P15ac, P15ag | done (PrimeXT #221, tf-base-220; hl PR number in the PR) |
 | 10 | p15ba8-bot-shield-tactics | F15ba.8 | Should | P15ba.9, P15ba.10, 3, 4, 6 | done (hl #254, PrimeXT #222, tf-base-221) |
-| 11 | p15ba11-bot-grenade-tuning | (human request 2026-12-13, "Allow to tune"; tunes F15ba.10) | Should | P15ba.10, P15ba.8 | done (PrimeXT #223, tf-base-222; hl PR number in the PR) |
+| 11 | p15ba11-bot-grenade-tuning | (human request 2026-12-13, "Allow to tune"; tunes F15ba.10) | Should | P15ba.10, P15ba.8 | done (hl #255, PrimeXT #223, tf-base-222) |
 Tasks 3 and 5 can run in parallel after 2.
 
 ### Open questions
