@@ -1,0 +1,23 @@
+F15ba.5 - VIP feedback on HUD and scoreboard (Should)
+Feature: F15ba.5 (P15ba VIP assassination)
+Depends on: p15ba2-vip-rounds (can run in parallel with p15ba3)
+
+As any player, I want to know who the VIP is and how the round ended.
+- Given a VIP round starts, then every player sees a message naming the VIP.
+- Given the scoreboard, then the current VIP has a VIP marker.
+- Given the round ends, then every player sees "The VIP has escaped", "The VIP has been
+  assassinated", or the existing team-wiped / time-out message.
+- No radar marker for the VIP (out of scope; anti-wallhack culling unchanged).
+
+Common rules (all P15ba tasks):
+- "VIP round" = a multiplayer team round on a map whose name starts with as_ (any case). In
+  single-player an as_ map plays as a normal SP map with NPCs and no VIP rule (goal Q11); bots are
+  multiplayer only.
+- Third-party assets (CZ map, CZ VIP model, SyPB waypoints) reach a dev install only through
+  scripts\import-dev-assets.bat and are never committed.
+- Evidence runs use the test build, set TF_LOADOUT_DIR to a scratch folder, and run in the
+  default 1600x900 window; every PR also gets a real-build smoke run.
+- Source: goal ../p15ba-vip-assassination/goal.md (approved 2026-12-13), ../features.md.
+
+Out of scope: other as_ maps, CS money/buy menu, VIP voice lines, a VIP radar marker, smarter bot
+tactics, engine changes.

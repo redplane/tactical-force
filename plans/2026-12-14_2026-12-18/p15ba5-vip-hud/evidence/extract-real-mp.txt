@@ -1,0 +1,19 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFVIP map zones=1 starts=1 map=as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFVIP client vip=0
+TFVIP client vip=0
+TFVIP sent vip=0 to=1
+TFMODE client mode=5
+TFVIP client vip=0
+TFMODELSOUND weapons/p90_boltpull.wav
+TFVIP pick player=1 name="Player" bot=0 candidates=1 round=2
+TFVIP spawn player=1 spot=vip-start model=vip
+TFVIP kit player=1 why=round given=weapon_ballisticshield,weapon_deagle,weapon_knife,weapon_m61,weapon_flashbang deagle-reserve=35 m61=1 flashbang=1 armour=200 
+TFVIP announce player=1 round=2
+TFVIP client vip=0
+TFVIP client vip=1
+TFMODELSOUND weapons/deagle_draw.wav
+TFMODELSOUND weapons/deagle_slideforward.wav
+TFVIP announce player=1 round=2
