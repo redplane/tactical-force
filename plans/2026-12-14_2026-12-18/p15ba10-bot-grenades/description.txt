@@ -1,0 +1,19 @@
+P15ba.10 — Bots carry explosive grenades and flashbangs and use them to flank and push (split out of P15ba.8 by the architect on 2026-12-13; the human's answer to OQ-8.3)
+
+Feature: F15ba.10. Bots are multiplayer only.
+Depends on: P15ba.9 (bots are blinded: a bot must not flash itself or its team), P15ac / P15ag (grenades), P15ba.4 (the as_ ban), P15as.5
+(melee-only maps), P15o phases A to D (bots). Built before P15ba.8 (the shield tactics use the throw).
+
+Requirement (human's words, 2026-12-13, answer to OQ-8.3): "Bot is like human, they can carry grenades and flashbang, they should utily them
+to flank a position"
+
+Acceptance criteria
+  1. Bots carry explosive grenades (M61) and flashbangs like a human who chose them in his loadout, subject to the same rules: the as_ ban
+     (no M61 for anyone but the VIP), the fy_ / aim_ melee-only maps (no grenades), the bot VIP's fixed kit.
+  2. A bot that flanks or pushes a position where an enemy is known (hunting him, moving to a mission goal past him, a duel that does not end, a
+     group of enemies) throws a flashbang so it blinds the enemy but not itself or its team, or an M61 where the enemy is, then pushes in.
+  3. A bot never throws a grenade that would hurt itself or a teammate (blast radius, friendly flash), never throws while the round is frozen,
+     and does not spam (a cooldown, one grenade at a spot per team at a time).
+  4. The throw uses the real grenade (the same pull-pin / throw states and physics as a human); it lands where the bot aimed (within a small error).
+  5. Self-tests for the throw decision, the aim (pitch) and the safety rules; evidence (test build, MP): a bot flashing a corner and pushing, a
+     bot throwing an M61 at a known enemy, no self-flash and no friendly blast in the logs; the as_ ban respected on as_oilrig. Real-build smoke.

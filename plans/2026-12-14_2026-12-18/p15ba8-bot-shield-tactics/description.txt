@@ -1,0 +1,46 @@
+P15ba.8 — Bots use the ballistic shield as cover and fight shield holders sensibly (requested by the human on 2026-12-13)
+
+Requirement (human's words): "about the ballistic shield, when bot holds it, if it is pushing to a position, it should
+utilies the shield as cover, if bots attack other who holds the shield, if he can see the body parts that can take damage,
+he will try to attack. If he has sniper rifle or grenade or flashbang that can damage the shield holder, he should ultilies
+them to damage the shield holder. Otherwise, if he holds a weapon that cannot damage the shield holder, he needs to fallback
+to safe point but should not turn his back to shield holder"
+
+Scope: every bot, every map where a shield can be carried (the VIP on as_ maps today; anyone elsewhere). Bots are MP only.
+
+Acceptance criteria
+  1. Bot carrying the shield, moving to a position (objective, escape zone, enemy): it keeps the shield deployed and turned
+     toward the known or likeliest threat while it advances, so the shield covers it.
+  2. Bot fighting a shield holder: it aims at the body parts the shield does not cover and that take damage (exposed head,
+     legs, side, back, as the shield holder's facing and stance leave them), and fires only when such a part is visible.
+  3. If it carries a weapon or item that can hurt or disable the shield holder through or around the shield (a sniper rifle
+     that penetrates the shield, an explosive grenade, a flashbang), it switches to it and uses it against the shield holder.
+     The architect states which of today's weapons actually damage a shield holder (shield penetration and blast rules as
+     implemented) and uses only those.
+  4. Otherwise (nothing it carries can hurt the shield holder and no damageable part is visible), it falls back to a safe
+     point (out of the shield holder's line of fire, on the nav/waypoint graph) while facing the shield holder: it never
+     turns its back on him during the retreat, and it re-engages when a damageable part becomes visible or the holder
+     turns away.
+  5. Self-tests cover the decision rules (which part to aim at, which weapon to pick, when to fall back, facing during the
+     retreat). Evidence (test build, MP as_oilrig): bot VIP advancing behind the shield; a Rebel bot shooting an exposed part;
+     a bot with a frag/flashbang using it on the shield holder; a bot with only a rifle backing off while facing him.
+     Real-build smoke run.
+
+Human decisions on the architect's open questions (2026-12-13)
+  OQ-8.1: "Bot can use shield" -> the bot VIP raises the shield while it moves and lowers it to fight (reverses OQ-3.2).
+  OQ-8.2: approved (frag and AWP evidence on de_dust2_cz with tf_mode classic; the rest on as_oilrig).
+  OQ-8.3: "Bot is like human, they can carry grenades and flashbang, they should utily them to flank a position"
+          -> bots carry explosive grenades and flashbangs like humans (subject to the as_ ban) and use them when they
+          flank or push a position, not only against a shield holder.
+  OQ-8.4: approved (new gun -> tf_ballistics::BulletForWeapon row; rule in CLAUDE.md and the agent wiring blocks).
+  OQ-8.5: "Bot now can be blinded, once they blinded, they can whether try to retreat to a safe position or if they have
+          weapon that contains many bullets, they can try attacking blindly while retreat to a safe position"
+          -> a flashbang blinds bots too; a blinded bot retreats to a safe position, and if its weapon holds many rounds
+          it may fire blindly toward the threat while it retreats. The flashbang therefore counts against a bot holder.
+  OQ-8.6: approved (no bot gets or picks up a shield except the VIP).
+
+Human decision on the revised design (2026-12-13)
+  "For as_ map, even face the shield, bot will try to attack if the shield holder is VIP"
+  -> on an as_ map, a bot facing the VIP's shield never falls back: it keeps attacking him (exposed parts first, then any
+     weapon or grenade that works, else it keeps firing at / pressing the VIP). The fallback applies only to non-VIP
+     shield holders. Everything else in the three designs (P15ba.8, P15ba.9, P15ba.10) is approved.

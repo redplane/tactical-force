@@ -1,0 +1,18 @@
+P15ba.9 — Bots are blinded by flashbangs (split out of P15ba.8 by the architect on 2026-12-13; the human's answer to OQ-8.5)
+
+Feature: F15ba.9. Bots are multiplayer only.
+Depends on: P15ag (flashbang), P15o phases A to D (bots). Built before P15ba.10 and P15ba.8 (both use it).
+
+Requirement (human's words, 2026-12-13, answer to OQ-8.5): "Bot now can be blinded, once they blinded, they can whether try to retreat to a
+safe position or if they have weapon that contains many bullets, they can try attacking blindly while retreat to a safe position"
+
+Acceptance criteria
+  1. A flashbang blinds a bot by the same rule as a human (range, walls, glass, facing, effect time = strength x 5 s): the same strength the
+     server computes for a human in the bot's place. While it is blinded the bot gets no new sightings (it cannot see), and while its ears ring
+     (the muffle a human gets) it hears nothing; it keeps what it already remembered.
+  2. A blinded bot retreats to a safe position (out of the threat's line of fire, on the waypoint graph) while facing the threat (never turning
+     its back on it).
+  3. If the weapon in its hands holds many rounds, it may fire blindly toward the threat while it retreats (never at a teammate in the line).
+  4. When its sight returns it fights, hunts or follows its mission as before.
+  5. Humans are unchanged (same white screen, ring and muffle). Self-tests for the blind rules and the retreat facing; evidence (test build, MP):
+     a bot flashed by a human, retreating while facing him, a bot with a rifle firing blindly, a bot behind a wall not blinded. Real-build smoke.
