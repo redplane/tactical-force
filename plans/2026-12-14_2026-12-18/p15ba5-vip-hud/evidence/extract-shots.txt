@@ -1,0 +1,66 @@
+================================================================================
+================================================================================
+tf_vip_selftest: 58 passed, 0 failed, 0 skipped
+TFVIP client vip=0
+TFVIP client vip=0
+TFVIP sent vip=0 to=1
+TFVIP client vip=0
+TFVIP sent vip=0 to=2
+TFVIP sent vip=0 to=3
+===A a bot is the VIP: the host sees the name 
+TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=1 score=0-0 t=24.8
+TFVIP announce player=2 round=2
+TFVIP client vip=0
+TFVIP client vip=2
+TFVIPTEST multiplayer status: ok mode=vip-assassination round=2 phase=2 vip=2 name="Bravo" state=alive zones=1 forced=0
+TFVIP sent vip=2 to=1
+TFVIPTEST multiplayer hud: ok TFVip=2 sent to 1 humans, announced round time=26.8
+TFVIP client vip=2
+===B the host is the VIP 
+TFVIPTEST multiplayer pick: ok next VIP forced to client 1 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=2 score=0-0 t=6.2
+TFVIP announce player=1 round=3
+TFVIP client vip=0
+TFVIP client vip=1
+TFVIP sent vip=1 to=1
+TFVIPTEST multiplayer hud: ok TFVip=1 sent to 1 humans, announced round time=34.0
+TFVIP client vip=1
+===C the VIP escapes 
+TFVIP end-text why=vip-escaped
+TFROUND end winner=sf why=vip-escaped round=3 score=0-1 t=5.4
+TFVIPTEST multiplayer escape: ok winner=sf why=vip-escaped state=escaped gone= escaped=1
+TFVIP announce player=2 round=4
+TFVIP client vip=0
+TFVIP client vip=2
+===D the VIP is killed (the marker stays on the dead VIP) 
+TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=4 score=0-1 t=4.0
+TFVIP announce player=2 round=5
+TFVIP client vip=0
+TFVIP client vip=2
+TFVIP end-text why=vip-assassinated
+TFROUND end winner=rebel why=vip-assassinated round=5 score=1-1 t=3.6
+TFVIPTEST multiplayer kill: ok winner=rebel why=vip-assassinated state=dead gone=killed escaped=0
+TFVIP announce player=1 round=6
+TFVIP client vip=0
+TFVIP client vip=1
+===E the clock runs out with the VIP alive 
+TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=6 score=1-1 t=3.2
+TFVIP announce player=2 round=7
+TFVIP client vip=0
+TFVIP client vip=2
+TFROUND end winner=rebel why=vip-not-escaped round=7 score=2-1 t=4.6
+TFVIP announce player=2 round=8
+TFVIP client vip=0
+TFVIP client vip=2
+===F a long freeze: the print is repeated when play starts 
+TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=8 score=2-1 t=2.1
+TFVIP announce player=2 round=9
+TFVIP client vip=0
+TFVIP client vip=2
+TFVIP announce player=2 round=9
+================================================================================
+================================================================================
