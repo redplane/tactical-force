@@ -1,0 +1,34 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFVIP map zones=1 starts=1 map=as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFMODE client mode=5
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFVIPTEST multiplayer pick: ok next VIP forced to client 1 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=1 score=0-0 t=25.4
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=2
+TFVIP spawn player=1 spot=vip-start model=vip
+TFROUND start round=2 players=7 rebels=3 t=32.4
+TFVIP escaped player=1 t=3.9
+TFROUND end winner=sf why=vip-escaped round=2 score=0-1 t=3.9
+TFMISSION round=2 winner=sf success=1 failed=0
+TFVIPTEST multiplayer escape: ok winner=sf why=vip-escaped state=escaped gone= escaped=1
+TFVIP pick player=6 name="Oscar" bot=1 candidates=4 round=3
+TFVIP spawn player=1 spot=team model=sas former-vip=1
+TFVIP spawn player=6 spot=vip-start model=vip
+TFROUND start round=3 players=7 rebels=3 t=42.3
+TFVIP gone player=6 why=killed killer=self
+TFROUND end winner=rebel why=vip-assassinated round=3 score=1-1 t=1.0
+TFMISSION round=3 winner=rebel success=0 failed=1
+TFVIPTEST multiplayer kill: ok winner=rebel why=vip-assassinated state=dead gone=killed escaped=0
+TFVIP pick player=2 name="Cobalt" bot=1 candidates=4 round=4
+TFVIP spawn player=2 spot=vip-start model=vip
+TFVIP spawn player=6 spot=team model=sas former-vip=1
+TFROUND start round=4 players=7 rebels=3 t=49.3
+TFROUND end winner=sf why=rebels-eliminated round=4 score=1-2 t=5.0
+TFMISSION round=4 winner=sf success=1 failed=0
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=5
+TFVIP spawn player=1 spot=vip-start model=vip
+TFVIP spawn player=2 spot=team model=sas former-vip=1
+TFROUND start round=5 players=7 rebels=3 t=60.3

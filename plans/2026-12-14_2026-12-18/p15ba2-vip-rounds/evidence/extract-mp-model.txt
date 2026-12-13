@@ -1,0 +1,14 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFVIP map zones=1 starts=1 map=as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFMODE client mode=5
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+TFROUND end winner=draw why=dev round=1 score=0-0 t=23.4
+TFVIP pick player=2 name="Quebec" bot=1 candidates=4 round=2
+TFVIP spawn player=2 spot=vip-start model=vip
+TFROUND start round=2 players=7 rebels=3 t=25.4
+TFVIP status mode=vip-assassination zones=1 starts=1 map=as_oilrig
+TFVIPTEST multiplayer status: ok mode=vip-assassination round=2 phase=2 vip=2 name="Quebec" state=alive zones=1 forced=0

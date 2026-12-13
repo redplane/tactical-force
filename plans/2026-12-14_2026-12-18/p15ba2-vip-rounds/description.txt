@@ -1,0 +1,34 @@
+F15ba.2 - VIP rounds: VIP pick, escape and win rules (Must)
+Feature: F15ba.2 (P15ba VIP assassination)
+Depends on: p15ba1-as-oilrig-import
+
+As a Special Force player, I want one of us chosen as the VIP each round and the round decided by
+his fate so that as_ maps play like CS VIP assassination.
+- Given a VIP round starts with at least one Special Force player, then exactly one Special Force
+  player, picked at random (humans and bots alike), is the VIP for that round and wears the VIP
+  model.
+- Given Special Force is empty at round start, then there is no VIP and the round plays as team
+  elimination; a VIP is picked at the next round start once Special Force has a player.
+- Given the VIP dies (any cause, including suicide or falling), then the round ends at once and the
+  Rebels win.
+- Given the VIP enters the map's VIP escape zone alive, then the round ends at once and Special
+  Force wins; any other player in the zone has no effect.
+- Given every Rebel is dead, then Special Force wins at once, even if the VIP has not escaped.
+- Given the round timer runs out with the VIP alive and not escaped, then the Rebels win.
+- Given the VIP is the last Special Force player alive, then the round continues (no early end).
+- Given the VIP disconnects or changes team mid-round, then the round ends as if the VIP died
+  (Rebels win). *(Assumption: equivalent to Q6/Q4 defaults; the architect flags it if it conflicts.)*
+- Given single-player on an as_ map, then no VIP is picked and no VIP rule applies.
+
+Common rules (all P15ba tasks):
+- "VIP round" = a multiplayer team round on a map whose name starts with as_ (any case). In
+  single-player an as_ map plays as a normal SP map with NPCs and no VIP rule (goal Q11); bots are
+  multiplayer only.
+- Third-party assets (CZ map, CZ VIP model, SyPB waypoints) reach a dev install only through
+  scripts\import-dev-assets.bat and are never committed.
+- Evidence runs use the test build, set TF_LOADOUT_DIR to a scratch folder, and run in the
+  default 1600x900 window; every PR also gets a real-build smoke run.
+- Source: goal ../p15ba-vip-assassination/goal.md (approved 2026-12-13), ../features.md.
+
+Out of scope: other as_ maps, CS money/buy menu, VIP voice lines, a VIP radar marker, smarter bot
+tactics, engine changes.
