@@ -1,0 +1,120 @@
+TFBOTFLASHTEST stage=god godmode=1 ok
+TFBOTFLASHTEST stage=god godmode=1 ok
+TFBOTFLASHTEST stage=god godmode=1 ok
+===S1 open , rifle , forced blind fire 
+TFBOTFLASHTEST stage=give weapon=weapon_ak47 clip=30 ok
+TFBOTFLASHTEST stage=setup mode=open dist=260 yaw=180 placed=1 ok
+TFBOTFLASHTEST stage=seecontrol seen-count=2 can-aim=1 ok
+TFBOTFLASHTEST stage=flash human-img=0.887 human-tin=0.887 blocked=0 ok
+TFBOT flashed slot=2 img=0.887 tin=0.887 dur=4.43 from=(67 -710 36) blindfire=1
+TFBOT flashed slot=3 img=0.715 tin=0.715 dur=3.58 from=(67 -710 36) blindfire=0
+TFBOT sight slot=2 blind t=23.12
+TFBOTFLASHTEST stage=flashcheck bot-img=0.887 human-img=0.887 blind=1 wall=0 ok
+TFBOTFLASHTEST stage=deaf deaf=1 sound-at=23.23 ok
+TFBOTFLASHTEST stage=nosee blind=1 seen-count=0 can-aim=0 new-seen-note=0 ok
+TFBOTFLASHTEST stage=deafcheck deaf=1 heard=0 ok
+TFBOTFLASHTEST stage=retreat walking ok
+TFBOT retreat slot=2 why=blind threat=3 node=13 cover=1 away=68
+TFBOT retreat step slot=2 t=0.56 view-off=0 speed=0 away-speed=0 node=13
+TFBOT retreat step slot=2 t=0.83 view-off=1 speed=136 away-speed=-48 node=13
+TFBOT blindfire slot=2 rounds=4 clip=15
+TFBOT retreat step slot=2 t=1.11 view-off=1 speed=135 away-speed=57 node=13
+TFBOT retreat step slot=2 t=1.39 view-off=3 speed=132 away-speed=83 node=13
+TFBOT retreat step slot=2 t=1.66 view-off=1 speed=131 away-speed=100 node=13
+TFBOT blindfire slot=2 rounds=5 clip=10
+TFBOT retreat step slot=2 t=1.98 view-off=2 speed=131 away-speed=109 node=13
+TFBOT retreat step slot=2 t=2.27 view-off=0 speed=131 away-speed=114 node=13
+TFBOT sight slot=2 dazzled t=25.72
+TFBOT retreat end slot=2 why=sight max-back=3
+TFBOTFLASHTEST stage=retreatcheck started=1 active=0 node=13 cover=1 max-back=3 task=fight end=sight ok
+TFBOTFLASHTEST stage=blindfire bursts=2 ok
+TFBOT sight slot=2 clear t=26.94
+TFBOTFLASHTEST stage=recover end=sight task=fight ok
+===S2 behind (back to the thrower) 
+TFBOTFLASHTEST stage=setup mode=behind dist=260 yaw=360 placed=1 ok
+TFBOTFLASHTEST stage=flash human-img=0.887 human-tin=0.887 blocked=0 ok
+TFBOT flashed slot=2 img=0.887 tin=0.887 dur=4.43 from=(96 -710 36) blindfire=0
+TFBOT flashed slot=3 img=0.666 tin=0.666 dur=3.33 from=(96 -710 36) blindfire=0
+TFBOT sight slot=2 blind t=30.68
+TFBOTFLASHTEST stage=flashcheck bot-img=0.887 human-img=0.887 blind=1 wall=0 ok
+TFBOTFLASHTEST stage=retreat walking ok
+TFBOT retreat step slot=2 t=0.05 view-off=4 speed=0 away-speed=0 node=-1
+TFBOT retreat slot=2 why=blind threat=3 node=-1 cover=0 away=0 note=no-node
+TFBOT retreat step slot=2 t=0.33 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=0.61 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=0.89 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=1.16 view-off=0 speed=131 away-speed=131 node=-1
+TFBOTFLASHTEST stage=retreatcheck started=1 active=1 node=-1 cover=0 max-back=0 task=retreat end=sight ok
+TFBOT retreat step slot=2 t=1.44 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=1.72 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=2.00 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat step slot=2 t=2.28 view-off=1 speed=144 away-speed=6 node=-1
+TFBOT sight slot=2 dazzled t=33.22
+TFBOT retreat end slot=2 why=sight max-back=1
+TFBOT sight slot=2 clear t=34.43
+TFBOTFLASHTEST stage=recover end=sight task=fight ok
+===S3 wall (not blinded) 
+TFBOTFLASHTEST stage=setup mode=wall dist=132 yaw=-75 placed=1 ok
+TFBOTFLASHTEST stage=flash human-img=0.000 human-tin=0.120 blocked=1 ok
+TFBOT flashed slot=2 img=0.000 tin=0.106 dur=0.53 from=(-115 -648 37) blindfire=0
+TFBOT flashed slot=3 img=0.842 tin=0.886 dur=4.43 from=(-115 -648 37) blindfire=0
+TFBOTFLASHTEST stage=flashcheck bot-img=0.887 human-img=0.000 blind=0 wall=1 ok
+===S4 pistol (no blind fire) 
+TFBOTFLASHTEST stage=give weapon=weapon_hkusp clip=12 ok
+TFBOTFLASHTEST stage=setup mode=open dist=260 yaw=180 placed=1 ok
+TFBOTFLASHTEST stage=flash human-img=0.887 human-tin=0.887 blocked=0 ok
+TFBOT flashed slot=2 img=0.887 tin=0.887 dur=4.43 from=(96 -710 36) blindfire=0
+TFBOT flashed slot=3 img=0.666 tin=0.666 dur=3.33 from=(96 -710 36) blindfire=0
+TFBOT sight slot=2 blind t=40.67
+TFBOTFLASHTEST stage=retreat walking ok
+TFBOT retreat step slot=2 t=0.09 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat slot=2 why=blind threat=3 node=-1 cover=0 away=0 note=no-node
+TFBOT retreat step slot=2 t=0.37 view-off=0 speed=131 away-speed=131 node=-1
+TFBOT retreat step slot=2 t=0.64 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=0.92 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=1.18 view-off=0 speed=144 away-speed=144 node=-1
+TFBOT retreat step slot=2 t=1.46 view-off=0 speed=144 away-speed=144 node=-1
+TFBOTFLASHTEST stage=pistol blindfire=0 bursts=0 ok
+TFBOTFLASHTEST stage=retreatcheck started=1 active=1 node=-1 cover=0 max-back=0 task=retreat end=sight ok
+TFBOT retreat step slot=2 t=1.74 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat step slot=2 t=2.02 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat step slot=2 t=2.29 view-off=1 speed=131 away-speed=5 node=-1
+TFBOT sight slot=2 dazzled t=43.19
+TFBOT retreat end slot=2 why=sight max-back=1
+TFBOT sight slot=2 clear t=44.54
+TFBOTFLASHTEST stage=recover end=sight task=fight ok
+===S5 rifle , roll lost (blindfire 0) 
+TFBOTFLASHTEST stage=give weapon=weapon_ak47 clip=30 ok
+TFBOTFLASHTEST stage=setup mode=open dist=260 yaw=180 placed=1 ok
+TFBOTFLASHTEST stage=flash human-img=0.887 human-tin=0.887 blocked=0 ok
+TFBOT flashed slot=2 img=0.887 tin=0.887 dur=4.43 from=(96 -710 36) blindfire=0
+TFBOT flashed slot=3 img=0.666 tin=0.666 dur=3.33 from=(96 -710 36) blindfire=0
+TFBOT sight slot=2 blind t=47.61
+TFBOTFLASHTEST stage=retreat walking ok
+TFBOT retreat step slot=2 t=0.09 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat slot=2 why=blind threat=3 node=-1 cover=0 away=0 note=no-node
+TFBOT retreat step slot=2 t=0.36 view-off=0 speed=131 away-speed=131 node=-1
+TFBOT retreat step slot=2 t=0.64 view-off=0 speed=131 away-speed=131 node=-1
+TFBOT retreat step slot=2 t=0.92 view-off=0 speed=131 away-speed=131 node=-1
+TFBOT retreat step slot=2 t=1.20 view-off=0 speed=131 away-speed=131 node=-1
+TFBOT retreat step slot=2 t=1.48 view-off=0 speed=131 away-speed=131 node=-1
+TFBOTFLASHTEST stage=pistol blindfire=0 bursts=0 ok
+TFBOT retreat step slot=2 t=1.76 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat step slot=2 t=2.04 view-off=0 speed=0 away-speed=0 node=-1
+TFBOT retreat step slot=2 t=2.32 view-off=1 speed=131 away-speed=5 node=-1
+TFBOT sight slot=2 dazzled t=50.12
+TFBOT retreat end slot=2 why=sight max-back=1
+TFBOT sight slot=2 clear t=51.41
+TFFLASHTEST multiplayer: ok   give flashbang: 1 grenade, selected
+TFFLASHTEST multiplayer: ok   give flashbang again: 2 grenades
+TFFLASHTEST multiplayer: ok   give flashbang at max carry (2): ignored, still 2
+TFFLASHTEST multiplayer: ok   multi-item: an M61 and 2 flashbangs are carried together (two grenade slots under key 4)
+TFFLASHTEST multiplayer: ok   multi-item: each type has its own grenade context
+TFFLASHTEST multiplayer: ok   multi-item: key 4 reaches the M61
+TFFLASHTEST multiplayer: ok   multi-item: ... and the flashbang
+TFFLASHTEST multiplayer: ok   multi-item: dropping the flashbang puts both in a box and the M61 stays carried
+TFFLASHTEST multiplayer: ok   multi-item: a flashbang given back, the M61 count is untouched
+TFFLASHTEST multiplayer: ok   armoury item 14 is the flashbang
+TFFLASHTEST multiplayer: ok   the flashbang row is a Flash blast with the effect-time property
+TFFLASHTEST multiplayer: skip the path and blast checks (they need the map tf_flashtest, this is de_dust2_cz)
+TFFLASHTEST multiplayer: ok

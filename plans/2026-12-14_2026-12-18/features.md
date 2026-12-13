@@ -107,6 +107,7 @@ tactics, engine changes. Bots stay multiplayer only.
 | 5 | p15ba5-vip-hud | F15ba.5 | Should | 2 | done (hl #247, PrimeXT #216, tf-base-215) |
 | 6 | p15ba6-vip-bots | F15ba.6 | Should | 1, 2, 3, 4 | done (hl #249, PrimeXT #218, tf-base-217) |
 | 7 | p15ba7-hud-armour | (human request 2026-12-13, no feature row) | Should | 3 | done (PrimeXT #219, tf-base-218; hl PR number in the PR) |
+| 8 | p15ba9-bot-blindness | F15ba.9 (split from p15ba8, human 2026-12-13) | Should | P15ag, 6 | done (PrimeXT #220, tf-base-219; hl PR number in the PR) |
 Tasks 3 and 5 can run in parallel after 2.
 
 ### Open questions
