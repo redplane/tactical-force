@@ -1,0 +1,41 @@
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 thrown=0 ok
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 thrown=0 ok
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 thrown=0 ok
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 thrown=0 ok
+TFBOTGRENTEST stage=strip removed=weapon_flashbang ok
+TFBOTGRENTEST stage=scan mode=frag node=39 bot=(1322 633 -14) target=(1185 1009 37) dist=400 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=known team-mate report at (1185 1009 37) ok
+TFBOT throw slot=2 kind=frag result=thrown why=hunt target=-1 land=(1185 1009 2) fuse=4.0
+TFGREN explode ent=51 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=1 owner=2 kind=frag at=(1176 1033 8)
+TFBOT push slot=2 after=frag until=21.8
+TFBOTGRENTEST stage=pushmark push-until=21.8 dist=161 task=fight ok
+TFBOTGRENTEST stage=fragcheck thrown=1 target-damage=459 target-flash-img=0.00 thrower-damage=0 thrower-flash-img=0.00 ok
+TFBOTGRENTEST stage=total thrown=1 m61=1 flashbang=0 task=fight ok
+TFBOTGRENTEST stage=strip removed=weapon_m61 ok
+TFBOTGRENTEST stage=scan mode=flash node=22 bot=(671 471 37) target=(978 729 37) dist=400 placed=1 frag=0 flash=2 ok
+TFBOTGRENTEST stage=known team-mate report at (978 729 37) ok
+TFBOT throw slot=3 kind=flash result=thrown why=hunt target=-1 land=(732 1025 2) fuse=1.5
+TFGREN explode ent=51 w=35 fuse=1.50 radius=590.5 dmg=15.0 hits=3 owner=3 kind=flash at=(722 937 8)
+TFBOT push slot=3 after=flash until=28.2
+TFBOTGRENTEST stage=pushmark push-until=28.2 dist=400 task=hunt ok
+TFBOTGRENTEST stage=pushmove dist=377 was=400 task=hunt ok
+TFBOTGRENTEST stage=flashcheck thrown=1 target-damage=6 target-flash-img=0.44 thrower-damage=0 thrower-flash-img=0.00 ok
+TFBOTGRENTEST stage=total thrown=1 m61=0 flashbang=1 task=hunt ok
+TFBOTGRENTEST stage=scan mode=ahead node=0 bot=(-832 -800 165) target=(-1218 -340 165) dist=600 placed=1 frag=1 flash=0 ok
+TFBOTGRENTEST stage=known team-mate report at (-1218 -340 165) ok
+TFBOT throw slot=2 kind=frag result=thrown why=hunt target=-1 land=(-1289 -538 130) fuse=4.0
+TFGREN explode ent=51 w=34 fuse=4.00 radius=315.0 dmg=150.0 hits=1 owner=2 kind=frag at=(-1355 -500 136)
+TFBOT push slot=2 after=frag until=40.7
+TFBOTGRENTEST stage=fragcheck thrown=1 target-damage=52 target-flash-img=0.00 thrower-damage=0 thrower-flash-img=0.00 ok
+TFBOTGRENTEST stage=total thrown=2 m61=0 flashbang=0 task=hunt ok
+TFBOTGRENTEST stage=strip removed=weapon_flashbang ok
+TFBOTGRENTEST stage=scan mode=near node=0 bot=(-832 -800 165) target=(-1005 -900 166) dist=200 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=probe expect=nofrag frag-landing=0 (self-blast) flash-landing=0 candidates=10 dist=200 ok
+TFBOTGRENTEST stage=known team-mate report at (-1005 -900 166) ok
+TFBOTGRENTEST stage=quiet thrown=0 active=0 ok
+TFBOTGRENTEST stage=strip removed=weapon_flashbang ok
+TFBOTGRENTEST stage=scan mode=frag node=39 bot=(1322 633 -14) target=(1185 1009 37) dist=400 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=known team-mate report at (1185 1009 37) ok
+TFBOTGRENTEST stage=abortnear target at 220 u in front, phase=2 active=1 ok
+TFBOT throw slot=5 kind=frag result=aborted why=enemy-near
+TFBOTGRENTEST stage=abortcheck thrown=0 active=0 m61=2 flashbang=0 (was 2+0) ok

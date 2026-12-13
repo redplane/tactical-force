@@ -1,0 +1,19 @@
+P15ba.11 — Bots throw grenades often enough to notice in ordinary play (requested by the human on 2026-12-13)
+
+Requirement (human's words): "Allow to tune" — answering the report that after P15ba.10 bots almost never throw in
+ordinary play (real-build runs: 8 bots, dust2 and as_oilrig, 3 min each, 0 throws), because the M61 reaches about 12 m
+and a frag must land at least about 9 m from the thrower, and flash opportunities are also rare.
+Original wish (OQ-8.3): "Bot is like human, they can carry grenades and flashbang, they should utily them to flank a position".
+
+Acceptance criteria
+  1. In ordinary play bots visibly use flashbangs when they push or flank a position (hunt to a last known position,
+     route near a known enemy, a duel that drags on, entering a room / site / choke where an enemy is believed).
+     Target: an 8-bot, 3-minute de_dust2_cz bomb round (tf_mode default) shows several flashbang throws per round on
+     average, measured over at least 3 rounds; as_oilrig the same for flashbangs (no M61 for non-VIP bots).
+  2. M61 throws happen whenever a safe landing exists; the M61 throw range (12 m / 15 m running) and blast radius are
+     human-set values and stay unchanged. Opportunities that can land a frag (e.g. at a choke or room ahead, not only
+     at a seen enemy) are used.
+  3. Every P15ba.10 safety rule stays: no self or team blast, no self or team flash, abort on enemy near, one throw
+     per team spot, server-only knowledge never used to aim.
+  4. Self-tests updated for any changed willingness / opportunity rule; evidence = throw counts per round from the
+     log (test build) plus a real-build smoke with the counts. A few screenshots of a flash push.
