@@ -1,0 +1,26 @@
+================================================================================
+extract of run-p15ba8-host.log: TFBOTSHIELDTEST|vsshield|TFBOT flank|throw-plan|TFBOT throw|TFBOT push|TFFLASH send
+================================================================================
+TFBOT throw-roll slot=4 why=hunt target=-1 will=1.00 won=1
+TFBOT throw-flash slot=4 why=hunt candidates=15 note=no-landing
+TFBOT throw-skip slot=4 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=683
+TFBOT throw-roll slot=2 why=hunt target=-1 will=1.00 won=1
+TFBOT throw-flash slot=2 why=hunt candidates=15 note=no-landing
+TFBOT throw-skip slot=2 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=678
+TFBOT throw-flash slot=4 why=hunt candidates=15 note=no-landing
+TFBOT throw-skip slot=4 why=hunt target=-1 frag-landing=0 flash-landing=0 dist=642
+TFBOTSHIELDTEST stage=kit kit=flash m61=0 flashbang=1 active=weapon_ak47 ok
+TFBOTSHIELDTEST stage=scan holder=1 dist=404 mode=front crouch=0 need=flash node=12 yaw=-85 shield-in-hand=1 ok
+TFBOT vsshield slot=3 target=1 carry=hand exposed=none tactic=throw-flash part=- weapon=weapon_ak47 dist=402 vip=1 through=0
+TFBOT throw-plan slot=3 kind=flash why=shield target=1 land=(43 258 -654) dist=448 pitch=-7.5 impact-err=4
+TFBOTSHIELDTEST stage=flash started holder-health=9999 clip=-1 thrown=0 off-facing=1 ok
+TFBOT throw slot=3 kind=flash result=aborted why=pin-timeout
+TFBOT vsshield slot=3 target=1 carry=hand exposed=none tactic=throw-flash part=- weapon=weapon_ak47 dist=406 vip=1 through=0
+TFBOT throw-plan slot=3 kind=flash why=shield target=1 land=(43 258 -654) dist=448 pitch=-7.7 impact-err=4
+TFBOT throw-arc slot=3 eye=(242 -140 -600) view=(-7.7 116.6) impact=(71 201 -656) aim=(73 199 -654)
+TFBOT throw slot=3 kind=flash result=thrown why=shield target=1 land=(43 258 -654) fuse=1.5
+TFFLASH send p=1 img=153 tin=161 T=5.00 dur=3.15
+TFBOT push slot=3 after=flash until=44.4 note=shield-flank
+TFBOT vsshield slot=3 target=1 carry=hand exposed=none tactic=throw-flash part=- weapon=weapon_ak47 dist=406 vip=1 through=0
+TFBOTSHIELDTEST stage=flashcheck thrown=1 holder-bot=0 holder-img=-1.00 thrower-img=0.00 flank-until=44.4 task=fight ok
+TFBOTSHIELDTEST stage=reset bots normal again ok

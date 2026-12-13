@@ -1,0 +1,25 @@
+================================================================================
+extract of run-p15ba8-parts.log: TFBOTSHIELDTEST|vsshield|shield-posture
+================================================================================
+TFBOT shield-posture slot=2 raise task=move why=task
+TFBOTSHIELDTEST stage=kit kit=rifle m61=0 flashbang=0 active=weapon_ak47 ok
+TFBOTSHIELDTEST stage=setup holder=2 dist=152 mode=side crouch=0 need=- node=-1 yaw=270 shield-in-hand=1 ok
+TFBOT vsshield slot=3 target=2 carry=hand exposed=head,chest,left-arm,right-arm,left-leg,right-leg tactic=aim-exposed part=chest weapon=weapon_ak47 dist=161 vip=1 through=0
+TFBOT vsshield slot=3 target=2 carry=hand exposed=head,chest,stomach,left-leg,right-leg tactic=aim-exposed part=chest weapon=weapon_ak47 dist=163 vip=1 through=0
+TFBOTSHIELDTEST stage=view holder=2 carry=1 mode=side crouch=0 exposed=[head,chest,stomach,right-arm,left-leg,right-leg] control=[head,chest,stomach,right-arm,left-leg,right-leg] melee-open=1 box=(126 160 -34) ok
+TFBOTSHIELDTEST stage=tactic expected=aim-exposed tactic=aim-exposed part=chest age=0.06 target=2 ok
+TFBOTSHIELDTEST stage=shoot started holder-health=9969 clip=23 thrown=0 off-facing=140 ok
+TFBOT vsshield slot=3 target=2 carry=hand exposed=head,chest,stomach,right-arm,left-leg,right-leg tactic=aim-exposed part=head weapon=weapon_ak47 dist=165 vip=1 through=0
+TFBOT vsshield slot=3 target=2 carry=hand exposed=head,stomach,right-arm,left-leg,right-leg tactic=aim-exposed part=stomach weapon=weapon_hkusp dist=165 vip=1 through=0
+TFBOT vsshield slot=3 target=2 carry=hand exposed=head,stomach,right-arm,left-leg,right-leg tactic=aim-exposed part=stomach weapon=weapon_ak47 dist=166 vip=1 through=0
+TFBOTSHIELDTEST stage=shootcheck fired=12 holder-lost=7 tactic=aim-exposed part=stomach over=4.6 s ok
+TFBOTSHIELDTEST stage=setup holder=2 dist=300 mode=front crouch=0 need=- node=-1 yaw=125 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=view holder=2 carry=1 mode=front crouch=0 exposed=[none] control=[head,chest,right-arm,left-leg,right-leg] melee-open=0 box=(138 -49 26) ok
+TFBOTSHIELDTEST stage=setup holder=2 dist=300 mode=front crouch=1 need=- node=-1 yaw=125 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=view holder=2 carry=1 mode=front crouch=1 exposed=[none] control=[chest,right-arm,left-leg,right-leg] melee-open=0 box=(141 -52 14) ok
+TFBOTSHIELDTEST stage=tactic expected=press tactic=press part=- age=0.01 target=2 ok
+TFBOTSHIELDTEST stage=setup holder=2 dist=300 mode=back crouch=0 need=- node=-1 yaw=305 shield-in-hand=1 ok
+TFBOT vsshield slot=3 target=2 carry=hand exposed=chest,stomach,left-arm,left-leg,right-leg tactic=aim-exposed part=chest weapon=weapon_ak47 dist=301 vip=1 through=0
+TFBOTSHIELDTEST stage=view holder=2 carry=1 mode=back crouch=0 exposed=[chest,stomach,left-arm,left-leg,right-leg] control=[chest,stomach,left-arm,left-leg,right-leg] melee-open=1 box=(164 -85 26) ok
+TFBOTSHIELDTEST stage=tactic expected=aim-exposed tactic=aim-exposed part=chest age=0.05 target=2 ok
+TFBOTSHIELDTEST stage=reset bots normal again ok

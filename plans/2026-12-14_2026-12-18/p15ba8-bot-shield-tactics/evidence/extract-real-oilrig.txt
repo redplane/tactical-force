@@ -1,0 +1,35 @@
+== real build smoke (kind game): MP as_oilrig 8 bots
+Spawn Server: as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFBOT add slot=2 name=Kilo team=Special Force difficulty=normal personality=normal why=quota
+TFBOT add slot=3 name=November team=Rebel difficulty=normal personality=normal why=quota
+TFBOT add slot=4 name=Lima team=Special Force difficulty=normal personality=normal why=quota
+TFBOT add slot=5 name=Golf team=Rebel difficulty=normal personality=normal why=quota
+TFBOT add slot=6 name=Falcon team=Special Force difficulty=normal personality=normal why=quota
+TFBOT add slot=7 name=Oscar team=Rebel difficulty=normal personality=careful why=quota
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=60.0
+TFVIP pick player=6 name="Falcon" bot=1 candidates=3 round=2
+TFBOT shield-posture slot=6 raise task=move why=task
+TFBOT shield-posture slot=6 lower task=fight why=task
+TFBOT vsshield slot=7 target=6 carry=hand exposed=none tactic=press part=- weapon=weapon_m3 dist=523 vip=1 through=0
+TFBOT vsshield slot=7 target=6 carry=back exposed=chest,left-arm,right-arm,left-leg,right-leg tactic=aim-exposed part=chest weapon=weapon_m3 dist=611 vip=1 through=0
+TFBOT shield-posture slot=6 raise task=move why=task
+TFBOT vsshield slot=7 target=6 carry=back exposed=head,right-arm,right-leg tactic=aim-exposed part=right-arm weapon=weapon_hkusp dist=609 vip=1 through=0
+TFROUND end winner=rebel why=vip-not-escaped round=2 score=1-0 t=60.0
+TFBOT shield-posture slot=6 lower task=fight why=near
+TFBOT shield-posture slot=6 lower task=fight why=near
+TFBOT vsshield slot=7 target=6 tactic=none note=no-holder
+TFBOT shield-posture slot=6 lower task=fight why=near
+TFBOT shield-posture slot=6 lower task=fight why=near
+TFVIP pick player=6 name="Falcon" bot=1 candidates=3 round=3
+TFBOT shield-posture slot=6 raise task=move why=task
+TFROUND end winner=rebel why=vip-not-escaped round=3 score=2-0 t=60.0
+TFVIP pick player=6 name="Falcon" bot=1 candidates=3 round=4
+TFBOT shield-posture slot=6 raise task=move why=task
+slot=2 name=Kilo team=Special Force difficulty=normal personality=normal class=shotgunner p=40 task=move health=100
+slot=3 name=November team=Rebel difficulty=normal personality=normal class=sniper p=63 task=hunt health=100
+slot=4 name=Lima team=Special Force difficulty=normal personality=normal class=smg p=58 task=move health=100
+slot=5 name=Golf team=Rebel difficulty=normal personality=normal class=rifleman p=42 task=hunt health=100
+slot=6 name=Falcon team=Special Force difficulty=normal personality=normal class=rifleman p=63 task=move health=100
+slot=7 name=Oscar team=Rebel difficulty=normal personality=careful class=shotgunner p=68 task=hunt health=100
+tf_bot_list: 6 bot(s)
