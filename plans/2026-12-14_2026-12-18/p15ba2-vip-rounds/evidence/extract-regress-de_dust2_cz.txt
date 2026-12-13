@@ -1,0 +1,13 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFMODE client mode=1
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFROUND end winner=draw why=dev round=1 score=0-0 t=23.6
+TFROUND start round=2 players=5 rebels=2 t=26.6
+TFROUND end winner=sf why=rebels-eliminated round=2 score=0-1 t=7.7
+TFMISSION round=2 winner=sf success=1 failed=0
+TFROUND start round=3 players=5 rebels=2 t=36.3
+TFROUND end winner=sf why=target-saved round=3 score=0-2 t=3.7
+TFMISSION round=3 winner=sf success=1 failed=0
+TFROUND start round=4 players=5 rebels=2 t=41.9

@@ -1,0 +1,11 @@
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFVIP map zones=1 starts=1 map=as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFMODE client mode=5
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=60.0
+TFVIP pick player=4 name="Cobalt" bot=1 candidates=3 round=2
+TFVIP spawn player=4 spot=vip-start model=vip
+TFROUND start round=2 players=5 rebels=2 t=63.0

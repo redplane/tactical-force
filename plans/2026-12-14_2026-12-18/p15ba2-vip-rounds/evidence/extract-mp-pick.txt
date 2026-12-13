@@ -1,0 +1,61 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFVIP map zones=1 starts=1 map=as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFMODE client mode=5
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFVIP status mode=vip-assassination zones=1 starts=1 map=as_oilrig
+TFVIPTEST multiplayer status: ok mode=vip-assassination round=1 phase=2 vip=0 name="" state=none zones=1 forced=0
+TFROUND end winner=draw why=dev round=1 score=0-0 t=24.7
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=2
+TFVIP spawn player=1 spot=vip-start model=vip
+TFROUND start round=2 players=7 rebels=3 t=26.7
+TFROUND end winner=draw why=dev round=2 score=0-0 t=4.0
+TFVIP pick player=2 name="Xray" bot=1 candidates=4 round=3
+TFVIP spawn player=1 spot=team model=sas former-vip=1
+TFVIP spawn player=2 spot=vip-start model=vip
+TFROUND start round=3 players=7 rebels=3 t=31.7
+TFROUND end winner=draw why=dev round=3 score=0-0 t=3.6
+TFVIP pick player=4 name="Papa" bot=1 candidates=4 round=4
+TFVIP spawn player=2 spot=team model=sas former-vip=1
+TFVIP spawn player=4 spot=vip-start model=vip
+TFROUND start round=4 players=7 rebels=3 t=36.3
+TFROUND end winner=draw why=dev round=4 score=0-0 t=3.6
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=5
+TFVIP spawn player=1 spot=vip-start model=vip
+TFVIP spawn player=4 spot=team model=sas former-vip=1
+TFROUND start round=5 players=7 rebels=3 t=40.9
+TFROUND end winner=draw why=dev round=5 score=0-0 t=3.7
+TFVIP pick player=4 name="Papa" bot=1 candidates=4 round=6
+TFVIP spawn player=1 spot=team model=sas former-vip=1
+TFVIP spawn player=4 spot=vip-start model=vip
+TFROUND start round=6 players=7 rebels=3 t=45.6
+TFROUND end winner=draw why=dev round=6 score=0-0 t=3.6
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=7
+TFVIP spawn player=1 spot=vip-start model=vip
+TFVIP spawn player=4 spot=team model=sas former-vip=1
+TFROUND start round=7 players=7 rebels=3 t=50.2
+TFROUND end winner=draw why=dev round=7 score=0-0 t=3.7
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=8
+TFVIP spawn player=1 spot=vip-start model=vip
+TFROUND start round=8 players=7 rebels=3 t=54.9
+TFROUND end winner=draw why=dev round=8 score=0-0 t=3.6
+TFVIP pick player=4 name="Papa" bot=1 candidates=4 round=9
+TFVIP spawn player=1 spot=team model=sas former-vip=1
+TFVIP spawn player=4 spot=vip-start model=vip
+TFROUND start round=9 players=7 rebels=3 t=59.5
+TFROUND end winner=draw why=dev round=9 score=0-0 t=3.6
+TFVIP pick player=6 name="Bravo" bot=1 candidates=4 round=10
+TFVIP spawn player=4 spot=team model=sas former-vip=1
+TFVIP spawn player=6 spot=vip-start model=vip
+TFROUND start round=10 players=7 rebels=3 t=64.2
+TFROUND end winner=draw why=dev round=10 score=0-0 t=3.6
+TFVIP pick player=1 name="Player" bot=0 candidates=4 round=11
+TFVIP spawn player=1 spot=vip-start model=vip
+TFVIP spawn player=6 spot=team model=sas former-vip=1
+TFROUND start round=11 players=7 rebels=3 t=68.8
+TFVIP status mode=vip-assassination zones=1 starts=1 map=as_oilrig
+TFVIPTEST multiplayer status: ok mode=vip-assassination round=11 phase=2 vip=1 name="Player" state=alive zones=1 forced=0
+TFVIPTEST multiplayer model: ok installed=1 key=vip model=models/player/vip/vip.mdl
+TFVIPTEST multiplayer spot: ok distance=3.97 origin=(144.0 104.0 -348.0) start=(144.0 104.0 -344.0)

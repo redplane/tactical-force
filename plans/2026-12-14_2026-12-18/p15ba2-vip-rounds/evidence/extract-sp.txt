@@ -1,0 +1,9 @@
+TFBUILD kind=test side=server
+TFBUILD kind=test side=client
+TFMODE singleplayer: vip-assassination is multiplayer only, using classic map=as_oilrig source=prefix
+TFMODE client mode=0
+TFVIP status mode=classic zones=1 starts=1 map=as_oilrig
+TFVIPTEST single-player status: ok mode=classic (no VIP round, no VIP)
+TFVIPTEST single-player escape: FAIL not a VIP round (mode=classic)
+TFVIP status mode=classic zones=1 starts=1 map=as_oilrig
+TFVIPTEST single-player status: ok mode=classic (no VIP round, no VIP)
