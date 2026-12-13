@@ -1,0 +1,42 @@
+PASS blind: level 1 at 0 and through the 15 % hold
+PASS blind: the level at 40 % of the duration is between the white and the frame
+PASS blind: the level at 99 % is almost 0
+PASS blind: 0 at 100 %, after the duration and before the flash
+PASS blind: a strength below kMinStrength (0.01) has no level
+PASS blind: BlindLevel is max( white, frame ) of the human overlay at every sampled time
+PASS blind: SightAt boundaries 0.5 and 0.15
+PASS blind: DeafAt before, at and after the muffle end
+PASS blind: the dazzle reaction x 2 and the Retreat desire 96
+PASS blind: Retreat 96 is above a fight while hit (90) and the defuse (95), below the bomb escape (100)
+PASS blind: a pushed Retreat runs over the fight
+PASS blind: ... and the fight resumes when it is removed
+PASS blindfire: a 30-round rifle with a full clip and a winning roll fires
+PASS blindfire: a 20-round magazine is enough (kBlindFireMinMag)
+PASS blindfire: a 17-round magazine (Glock) is not many bullets
+PASS blindfire: a 7-round pistol does not
+PASS blindfire: a 1-round weapon does not
+PASS blindfire: clip 10 is enough
+PASS blindfire: clip 9 is not
+PASS blindfire: not a gun (knife, grenade) never fires
+PASS blindfire: Rusher 0.8, Normal 0.5, Careful 0.25: a roll just under wins, at the chance loses
+PASS blindburst: blind, a clip, no friend: attack
+PASS blindburst: not blind any more: stop
+PASS blindburst: the round freeze: no attack (and no stop)
+PASS blindburst: a friend in the line: no attack
+PASS blindburst: clip 4 (< 5): stop
+PASS blindburst: clip 5 still fires
+PASS blindburst: the burst count reached: start the pause
+PASS blindburst: the pause is running: no attack
+PASS blindburst: the pause is over: attack
+PASS blindburst: bursts of 3 to 5, pauses 0.4 to 0.8 s, spread 6 degrees
+PASS retreat pick: too near, a ladder, unreachable and toward the threat are all rejected -> none
+PASS retreat pick: the nearest cover wins
+PASS retreat pick: no cover -> the largest distance from the threat
+PASS retreat pick: a cover node beats a nearer open one
+PASS retreat pick: no candidates -> -1
+PASS retreat pick: 64 u and away 100 degrees are the inclusive limits
+PASS retreat pick: away 100.5 degrees is toward the threat
+PASS faced look: the threat yaw when on and known, the move yaw otherwise (every move yaw 0..350)
+PASS faced look: the view is never more than 90 degrees off the threat after 1 s of a retreat (Easy turn rate)
+PASS faced look: walking away from the threat while facing him is backward input (forward < 0)
+PASS faced look: BackTurned above 90 degrees only, across the wrap
