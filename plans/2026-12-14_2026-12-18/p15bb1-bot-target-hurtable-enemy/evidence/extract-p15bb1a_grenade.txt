@@ -1,0 +1,36 @@
+P15bb.1a extract of p15bb1_grenade.log: TFBOTGRENTEST|TFBOT throw|throw-roll|throw-plan|^===
+================================================================================
+================================================================================
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 thrown=0 ok
+===GUNTARGET bot 2 pulls the pin at a hidden enemy (bot 3) , the enemy steps into plain view 600 u ahead 
+TFBOTGRENTEST stage=strip removed=weapon_flashbang ok
+TFBOTGRENTEST stage=scan mode=frag node=0 bot=(-832 -800 165) target=(-1089 -494 165) dist=400 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=known team-mate report at (-1089 -494 165) ok
+TFBOT throw-roll slot=2 why=hunt target=-1 will=0.90 won=1
+TFBOT throw-plan slot=2 kind=frag why=hunt target=-1 land=(-1171 -626 130) dist=385 pitch=-1.3 impact-err=4
+TFBOTGRENTEST stage=guntarget target in plain view 600 u in front, phase=2 active=1 ok
+TFBOT throw slot=2 kind=frag result=aborted why=gun-target
+TFBOTGRENTEST stage=guntargetcheck thrown=0 active=0 m61=2 flashbang=0 (was 2+0) target-lost=0 (the TFBOT fire lines show the shots) ok
+===GRACE bot 2 lost bot 3 0.2 s ago after a 4 s duel (he is behind cover) 
+TFBOTGRENTEST stage=place mode=frag node=-1 bot=(-832 -800 164) target=(-1089 -494 165) dist=400 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=grace duel of 4.0 s on 3 lost 0.2 s ago, grace=0.6 s ok
+TFBOTGRENTEST stage=graceshow target back in plain view ok
+TFBOTGRENTEST stage=gracecheck thrown=0 active=0 ok
+===GROUP bot 2 sees two enemies 100 u apart: a frag at the group is allowed 
+TFBOTGRENTEST stage=group two enemies 100 u apart in plain view ok
+TFBOT throw-skip slot=2 why=gun-target
+TFBOT throw-skip slot=2 why=gun-target
+TFBOT throw-skip slot=2 why=gun-target
+TFBOT throw-skip slot=2 why=gun-target
+TFBOTGRENTEST stage=groupcheck thrown=0 active=0 why=none FAIL
+TFBOTGRENTEST stage=reset every bot is a target again ok
+===GRACE-CONTROL the same duel , but he stays hidden: after the 0.6 s grace the Duel opportunity forms (a throw-roll why=duel line) 
+TFBOTGRENTEST stage=place mode=frag node=-1 bot=(-832 -800 164) target=(-1089 -494 165) dist=400 placed=1 frag=2 flash=0 ok
+TFBOTGRENTEST stage=grace duel of 4.0 s on 3 lost 0.2 s ago, grace=0.6 s ok
+TFBOT throw-roll slot=2 why=duel target=3 will=0.90 won=1
+TFBOT throw-plan slot=2 kind=frag why=duel target=3 land=(-1171 -626 130) dist=384 pitch=-1.5 impact-err=4
+TFBOT throw-arc slot=2 eye=(-832 -800 182) view=(-1.5 152.9) impact=(-1123 -651 128) aim=(-1120 -652 130)
+TFBOT throw slot=2 kind=frag result=thrown why=duel target=3 land=(-1171 -626 130) fuse=4.0
+===DONE 
+================================================================================
+================================================================================

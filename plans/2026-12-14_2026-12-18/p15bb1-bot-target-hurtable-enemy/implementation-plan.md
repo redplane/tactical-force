@@ -144,3 +144,15 @@ Screenshots (not committed, large): host view behind the shield with the enemy b
 
 ### Open point for the human (not changed)
 Q18 lets a bot throw at **2 or more enemies bunched within 150 u**. In the human's scene the human and the friendly bot stand next to each other, so an enemy bot may throw a Group frag at the pair instead of shooting (1 of 3 trials at 55 u, a Hunt throw in another). If the human wants guns only in that scene, the Group rule needs a refinement (for example: no Group throw at a pair when one of them is a gun target the bot is already shooting); this is a one-line change in `GrenadeStep`, not made without his decision.
+
+---
+
+## P15bb.1a: no Group throw while the bot has a gun target (human 2026-12-15, Q18 refined)
+
+The open point above is decided: a bot never plans or keeps a Group (bunched) grenade throw when it is already shooting a gun target. Fork PR https://github.com/redplane/PrimeXT/pull/225 (merged, tag `tf-base-224`).
+
+- **Change:** `GunVsGrenadeIn.shootingGroupMember` (`tf_bot_grenade.h/.cpp`): a Group is refused while it is set; `CTfBot::ShootingGunTarget` (`tf_bot_grenade_run.cpp`): the bot's current target is a Seen gun target within 2500 u, not a shield holder it cannot hurt (the 0.22 s reaction before the first shot counts: a first version that required a shot already fired still let a throw be planned in the first trial); used in `GrenadeStep` (no plan) and in `ThrowStep` (a Group throw aborts with `why=gun-target`).
+- **Test:** `TestBotGrenadeOverGun` +1 case; `tf_bot_selftest` 652 passed, 0 failed; the other self-tests unchanged (181 / 1147 / 211 / 72 / 179, all 0 failed).
+- **The human's scene**, friendly bot 55 to 74 u from the host, 3 trials (`evidence/extract-p15bb1a_scene.txt`): no `throw-plan` from either bot, both bots fire at each other in every trial (`TFBOT fire slot=2 target=3`, `slot=3 target=2`), no grenade thrown. One trial's `scenecheck` printed FAIL only because the friendly bot lost no health in 15 s (no hit), not because of a throw.
+- **The `group` stage** (two plain enemies 100 u apart in plain view): now no throw (`groupcheck ... thrown=0 FAIL` is the expected new result: the bot shoots them). A Group throw still happens only when the bot's target is not a gun target, for example every bunched enemy is a shield holder it cannot hurt; that case is covered by the pure self-test, not by a live stage.
+- **Real build smoke:** MP de_dust2_cz, bomb-defuse, 6 bots, 2 rounds: no Host_Error (`evidence/extract-p15bb1a_real_mp.txt`).

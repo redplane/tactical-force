@@ -1,0 +1,32 @@
+P15bb.1a extract of p15bb1_scene.log: TFBOTSHIELDTEST|throw-plan|TFBOT throw slot|TFBOT fire|^===
+================================================================================
+================================================================================
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+===the host (Rebel) crouches behind the shield , friendly bot 3 55 u beside him (bunched) , enemy bot 2 at 500 u 
+===TRIAL 1 
+TFBOTSHIELDTEST stage=setup holder=1 dist=500 mode=front crouch=0 need=- node=-1 yaw=-135 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=2 host=1 friend=3 friend-beside-host=55 u enemy-to-host=500 u ok
+TFBOT fire slot=3 target=2 seen-for=0.23 reaction=0.22 source=seen dist=522
+TFBOT fire slot=2 target=3 seen-for=0.23 reaction=0.22 source=seen dist=521
+TFBOT fire slot=3 target=2 seen-for=0.23 reaction=0.22 source=seen dist=519
+TFBOT fire slot=2 target=3 seen-for=0.23 reaction=0.22 source=seen dist=519
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=24 friend-fired=24 friend-lost=35 enemy-lost=26 thrown=0 throwing=0/0 enemy-target=3 friend-target=2 enemy-tactic=none over=15.0 s ok
+===TRIAL 2 
+TFBOTSHIELDTEST stage=setup holder=1 dist=500 mode=front crouch=0 need=- node=-1 yaw=-135 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=2 host=1 friend=3 friend-beside-host=74 u enemy-to-host=500 u ok
+TFBOT fire slot=3 target=2 seen-for=0.23 reaction=0.22 source=seen dist=553
+TFBOT fire slot=2 target=3 seen-for=0.23 reaction=0.22 source=seen dist=553
+TFBOT fire slot=2 target=3 seen-for=6.47 reaction=0.22 source=seen dist=541
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=6 friend-fired=6 friend-lost=0 enemy-lost=105 thrown=0 throwing=0/0 enemy-target=3 friend-target=2 enemy-tactic=none over=15.0 s FAIL
+===TRIAL 3 
+TFBOTSHIELDTEST stage=setup holder=1 dist=500 mode=front crouch=0 need=- node=-1 yaw=-135 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=2 host=1 friend=3 friend-beside-host=55 u enemy-to-host=500 u ok
+TFBOT fire slot=3 target=2 seen-for=0.23 reaction=0.22 source=seen dist=503
+TFBOT fire slot=2 target=3 seen-for=0.23 reaction=0.22 source=seen dist=503
+TFBOT fire slot=2 target=3 seen-for=6.47 reaction=0.22 source=seen dist=539
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=0 friend-fired=0 friend-lost=278 enemy-lost=454 thrown=0 throwing=0/0 enemy-target=3 friend-target=2 enemy-tactic=none over=15.1 s ok
+TFBOTSHIELDTEST stage=reset bots normal again ok
+===DONE 
+================================================================================
+================================================================================
