@@ -1,0 +1,43 @@
+P15bb.2: seconds from the first hit to the first aimed shot back (TFBOT hit-answer first-shot), per difficulty and bearing of the attacker. Budgets: easy 1.2, normal 0.8, hard 0.5, expert 0.5.
+
+== attacker = a bot, the hit is a bullet trace (TraceAttack path), 10 behind / 4 side / 4 front per difficulty
+difficulty mode   n   min    mean   max    budget  over-budget  no-hit-trials
+easy       behind   10  0.855  0.855  0.856  1.20    0           0
+easy       side      4  0.555  0.555  0.555  1.20    0           0
+easy       front     4  0.400  0.400  0.401  1.20    0           0
+normal     behind   10  0.555  0.556  0.560  0.80    0           0
+normal     side      4  0.355  0.356  0.361  0.80    0           0
+normal     front     4  0.250  0.250  0.251  0.80    0           0
+hard       behind   10  0.325  0.326  0.329  0.50    0           0
+hard       side      4  0.225  0.226  0.228  0.50    0           0
+hard       front     4  0.120  0.120  0.121  0.50    0           0
+expert     behind   10  0.235  0.235  0.236  0.50    0           0
+expert     side      4  0.185  0.185  0.185  0.50    0           0
+expert     front     4  0.080  0.080  0.080  0.50    0           0
+
+== attacker = the host (a human slot), the hit is a bullet trace, 10 behind / 4 side / 4 front per difficulty
+difficulty mode   n   min    mean   max    budget  over-budget  no-hit-trials
+easy       behind   10  0.855  0.855  0.857  1.20    0           0
+easy       side      4  0.555  0.555  0.555  1.20    0           0
+easy       front     4  0.400  0.400  0.400  1.20    0           0
+normal     behind   10  0.550  0.569  0.601  0.80    0           0
+normal     side      4  0.366  0.373  0.383  0.80    0           0
+normal     front     4  0.250  0.250  0.251  0.80    0           0
+hard       behind   10  0.325  0.326  0.329  0.50    0           0
+hard       side      4  0.225  0.226  0.227  0.50    0           0
+hard       front     4  0.120  0.121  0.125  0.50    0           0
+expert     behind   10  0.250  0.253  0.267  0.50    0           0
+expert     side      4  0.199  0.203  0.210  0.50    0           0
+expert     front     4  0.083  0.084  0.085  0.50    0           0
+
+== attacker = a bot that shoots with its own gun (live). A trial where its shots did not hit in 5 s (its own aim: P15bb.3), or hit so late that the check ran before the answer was due, is counted as no-hit
+difficulty mode   n   min    mean   max    budget  over-budget  no-hit-trials
+easy       behind    2  0.883  0.883  0.884  1.20    0           8
+easy       side      1  0.567  0.567  0.567  1.20    0           3
+easy       front     1  0.017  0.017  0.017  1.20    0           3
+normal     behind    2  0.550  0.575  0.600  0.80    0           8
+normal     side      2  0.366  0.374  0.383  0.80    0           2
+hard       behind    4  0.000  0.259  0.367  0.50    0           6
+expert     behind    9  0.000  0.202  0.268  0.50    0           1
+expert     side      4  0.200  0.200  0.201  0.50    0           0
+expert     front     4  0.000  0.000  0.000  0.50    0           0
