@@ -1,0 +1,54 @@
+extract of p15bb1_prefer.log: TFBOTSHIELDTEST|TFBOT target|vsshield|throw-plan|TFBOT throw slot|holdfire|sidestep|^===
+================================================================================
+================================================================================
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+===PREFER: bot 3 sees a crouching shield holder (bot 2 , 600 u) and a plain enemy (bot 4) 
+TFBOTSHIELDTEST stage=setup holder=2 dist=600 mode=front crouch=1 need=- node=-1 yaw=-130 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=prefer other=4 dist=600 holder=2 holder-dist=600 line=0 ok
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOTSHIELDTEST stage=prefercheck target=4 expect=4 fired=24 other-lost=139 thrown=0 throwing=0 demotes=0 sidesteps=0 holder-lost=0 over=10.0 s ok
+TFBOTSHIELDTEST stage=reset bots normal again ok
+===CLOSE: the holder 200 u away (very close) , the plain enemy farther 
+TFBOTSHIELDTEST stage=setup holder=2 dist=200 mode=front crouch=1 need=- node=-1 yaw=180 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=prefer other=4 dist=600 holder=2 holder-dist=200 line=0 ok
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOT target slot=3 pick=4 skipped-shield=2 why=prefer-hurtable
+TFBOT vsshield slot=3 demote=2 for=1.5 why=nothing note=gun-elsewhere
+TFBOTSHIELDTEST stage=prefercheck target=4 expect=4 fired=6 other-lost=35 thrown=0 throwing=0 demotes=7 sidesteps=0 holder-lost=0 over=10.0 s ok
+TFBOTSHIELDTEST stage=reset bots normal again ok
+===TEAMMATE: bot 2 has a teammate (bot 4) with the shield 300 u ahead and an enemy (bot 3) beyond 
+TFBOTSHIELDTEST stage=setup holder=4 dist=301 mode=front crouch=1 need=- node=-1 yaw=-85 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=prefer other=3 dist=700 holder=4 holder-dist=301 line=1 ok
+TFBOT holdfire slot=2 target=3 why=teammate-in-line
+TFBOT holdfire slot=2 target=3 why=teammate-in-line
+TFBOT holdfire slot=2 target=3 why=teammate-in-line
+TFBOT sidestep slot=2 target=3 why=teammate-in-line dir=left dist=64
+TFBOT holdfire slot=2 target=3 why=teammate-in-line
+TFBOTSHIELDTEST stage=prefercheck target=3 expect=3 fired=-7 other-lost=0 thrown=0 throwing=0 demotes=0 sidesteps=1 holder-lost=0 over=10.0 s ok
+TFBOTSHIELDTEST stage=reset bots normal again ok
+===DONE 
+================================================================================
+================================================================================

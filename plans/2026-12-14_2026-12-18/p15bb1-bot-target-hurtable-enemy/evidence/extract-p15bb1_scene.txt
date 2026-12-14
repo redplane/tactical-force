@@ -1,0 +1,36 @@
+extract of p15bb1_scene.log: TFBOTSHIELDTEST|TFBOT target|vsshield|throw-plan|TFBOT throw slot|TFBOT fire|holdfire|sidestep|^===
+================================================================================
+================================================================================
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+===the host (Rebel) crouches behind the shield , friendly bot 3 55 u beside him (bunched) , enemy bot 2 at 500 u 
+===TRIAL 1 
+TFBOTSHIELDTEST stage=setup holder=1 dist=500 mode=front crouch=0 need=- node=-1 yaw=-100 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=2 host=1 friend=3 friend-beside-host=55 u enemy-to-host=500 u ok
+TFBOT target slot=2 pick=3 skipped-shield=1 why=prefer-hurtable
+TFBOT throw-plan slot=2 kind=frag why=hunt target=3 land=(-523 2081 -126) dist=491 pitch=-12.7 impact-err=3
+TFBOT throw slot=2 kind=frag result=thrown why=hunt target=3 land=(-523 2081 -126) fuse=4.0
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=0 friend-fired=0 friend-lost=55 enemy-lost=0 thrown=1 throwing=0/0 enemy-target=-1 friend-target=-1 enemy-tactic=none over=15.0 s FAIL
+===TRIAL 2 
+TFBOTSHIELDTEST stage=setup holder=1 dist=500 mode=front crouch=0 need=- node=-1 yaw=-90 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=2 host=1 friend=3 friend-beside-host=55 u enemy-to-host=500 u ok
+TFBOT target slot=2 pick=3 skipped-shield=1 why=prefer-hurtable
+TFBOT fire slot=2 target=3 seen-for=0.23 reaction=0.22 source=seen dist=503
+TFBOT fire slot=3 target=2 seen-for=0.23 reaction=0.22 source=seen dist=503
+TFBOT throw-plan slot=2 kind=frag why=group target=1 land=(-404 2115 -126) dist=503 pitch=-14.4 impact-err=3
+TFBOT target slot=2 pick=3 skipped-shield=1 why=prefer-hurtable
+TFBOT throw slot=2 kind=frag result=thrown why=group target=1 land=(-404 2115 -126) fuse=4.0
+TFBOT target slot=2 pick=3 skipped-shield=1 why=prefer-hurtable
+TFBOT target slot=2 pick=3 skipped-shield=1 why=prefer-hurtable
+TFBOT fire slot=3 target=2 seen-for=6.47 reaction=0.22 source=seen dist=494
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=19 friend-fired=26 friend-lost=254 enemy-lost=123 thrown=1 throwing=0/0 enemy-target=3 friend-target=2 enemy-tactic=none over=15.0 s FAIL
+===TRIAL 3 
+TFBOTSHIELDTEST stage=setup holder=1 dist=500 mode=front crouch=0 need=- node=-1 yaw=-130 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=2 host=1 friend=3 friend-beside-host=97 u enemy-to-host=500 u ok
+TFBOT fire slot=2 target=3 seen-for=0.23 reaction=0.22 source=seen dist=437
+TFBOT fire slot=3 target=2 seen-for=0.23 reaction=0.22 source=seen dist=437
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=5 friend-fired=4 friend-lost=60 enemy-lost=0 thrown=0 throwing=0/0 enemy-target=3 friend-target=2 enemy-tactic=none over=15.0 s FAIL
+TFBOTSHIELDTEST stage=reset bots normal again ok
+===DONE 
+================================================================================
+================================================================================

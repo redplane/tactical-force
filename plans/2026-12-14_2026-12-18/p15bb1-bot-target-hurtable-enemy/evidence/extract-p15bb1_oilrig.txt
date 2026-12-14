@@ -1,0 +1,20 @@
+extract of p15bb1_oilrig.log: TFBOTSHIELDTEST|TFBOT target|vsshield|TFBOT fire|throw-plan|^===
+================================================================================
+================================================================================
+TFBOTSHIELDTEST stage=rifle m61=0 flashbang=2 active=weapon_ak47 ok
+===OILRIG: Rebel bot 3 (expert) sees the crouching VIP (bot 2 , shield) and an escort without a shield (bot 4) beside him 
+TFBOTSHIELDTEST stage=setup holder=2 dist=470 mode=front crouch=1 need=- node=-1 yaw=30 shield-in-hand=1 ok
+TFBOTSHIELDTEST stage=scene enemy bot=3 host=2 friend=4 friend-beside-host=97 u enemy-to-host=470 u ok
+TFBOT target slot=3 vip=2 dist=470 others=1 nearest-other=394
+TFBOT vsshield slot=3 target=2 carry=hand exposed=none tactic=press part=- weapon=weapon_ak47 dist=470 vip=1 through=0
+TFBOT fire slot=3 target=2 seen-for=0.13 reaction=0.12 source=seen dist=457
+TFBOT fire slot=4 target=3 seen-for=0.13 reaction=0.12 source=seen dist=394
+TFBOT vsshield slot=3 target=2 tactic=none note=no-holder
+TFBOT fire slot=3 target=4 seen-for=7.13 reaction=0.12 source=seen dist=431
+TFBOT target slot=3 vip=2 dist=631 others=1 nearest-other=420
+TFBOT fire slot=3 target=2 seen-for=7.23 reaction=0.12 source=seen dist=613
+TFBOTSHIELDTEST stage=scenecheck (clip change: reloads count) enemy-fired=24 friend-fired=23 friend-lost=33 enemy-lost=280 thrown=0 throwing=0/0 enemy-target=2 friend-target=3 enemy-tactic=press over=10.0 s ok
+TFBOTSHIELDTEST stage=reset bots normal again ok
+===DONE 
+================================================================================
+================================================================================
