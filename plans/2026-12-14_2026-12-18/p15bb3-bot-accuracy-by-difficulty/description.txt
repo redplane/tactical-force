@@ -1,0 +1,35 @@
+P15bb.3 - Bot accuracy by difficulty (F15bb.3; requested by the human 2026-12-14)
+
+Depends on: none.
+
+Human's words: "The BOT accuracy is low. Based on bot difficulty, bot accuracy must be increased; at most 90% for weapons other
+than bolt-action sniper rifles. For bolt action, accuracy can reach 100%. Mapping difficulty -> accuracy: 0: 40-60%,
+1: 60-70%, 2: 70-85%, 3: 85-100%."
+
+User story: As a player, I want a bot's accuracy to match its difficulty, so that hard and expert bots are a real threat and
+easy bots are not.
+
+Acceptance criteria
+  1. Given a bot fires an aimed gun shot, then its accuracy reads as the share of aimed shots that land on the target's body
+     at normal fighting range, before the weapon's spread and the sustained-fire drop (the architect states the range).
+  2. Given its difficulty, then its accuracy starts at the low value when it first sees a target and rises to the high value
+     while it stays on him: easy 40-60 %, normal 60-70 %, hard 70-85 %, expert 85-90 %.
+  3. Given an expert bot with the AWP or the Scout (the bolt-action rifles), then its accuracy goes from 85 to 100 %; every
+     other gun, the AR-10 and the Dragunov included, is capped at 90 %.
+  4. Given any gun (pistol, shotgun, SMG, rifle, sniper), then the same table applies; a shotgun pull is one aimed shot.
+  5. Given knife attacks, grenade throws, the headshot share (5 / 15 / 30 / 45 %) or tap-fire, then they are unchanged.
+  6. Given single-player NPCs, then their aim is unchanged.
+  7. A self-test measures the hit share per difficulty at normal range on a still target and finds it within the table; an
+     evidence run per difficulty shows it in game.
+
+Edge cases
+  - The weapon spread and the sustained-fire drop still apply on top: the real hit share in a long burst is lower.
+  - A moving target or a target at long range is hit less often than the table.
+
+Out of scope: reaction times (P15bb.2), target choice.
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.

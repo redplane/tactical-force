@@ -1,0 +1,54 @@
+P15bb.4 - Bots split the team across bomb sites and escape zones (F15bb.4; requested by the human 2026-12-14)
+
+Depends on: none in this group (builds on the existing mission code: P15o phase C bomb defuse, P15ba.2 VIP rounds,
+P15ba.6 VIP bots).
+
+Human's words: "'Split up' means, for mission gameplay like bomb defuse and VIP assassination, bots split the team to guard if
+there is more than 1 bomb site or VIP escape zone. Depending on their experience (could refer to the SyPB code) they decide
+whether to go to a specific target or split the team."
+
+User story: As a player, I want the bot team to decide each round whether to stack on one bomb site or escape zone or split
+across them, learning from past rounds, so that a map with several targets is played like a team that remembers where it
+lost.
+
+Acceptance criteria
+  1. Given a de_ map with 2 or more bomb sites, then each round the defending bots (CT) decide whether to guard one site with
+     most of the team or split across the sites, and the attacking bots (T) decide which site to attack (all together or
+     split).
+  2. Given an as_ map with 2 or more escape zones, then each round the Rebel bots decide whether to guard one zone or split
+     across the zones.
+  3. Given past rounds on this map, then the decision uses per-map experience in the style of SyPB's experience tables:
+     what happened at each site / zone (deaths, plants, defuses, VIP escapes and VIP kills), so the bots shift toward the
+     targets where their team lost.
+  4. Given a new map, then experience starts empty and the first rounds use an even split.
+  5. Given a map with a single bomb site or escape zone, then the bots behave as today.
+  6. The decision and the experience behind it are logged each round (a TF... log line), so an evidence run can show the
+     bots changing their split after losses at one site.
+  7. Self-tests cover the split decision from given experience, the update of experience after a round, and the single-
+     target case; evidence (test build, MP) on a 2-site de_ map and on as_oilrig if it has 2 or more escape zones (the
+     architect checks; otherwise state it).
+
+Edge cases
+  - Too few bots to split (1 bot): it picks one target.
+  - The bomb carrier, the defuser and the VIP and his escort keep their roles; the split applies to the other bots.
+  - A site or zone the waypoint graph cannot reach is never chosen; no waypoint file: behaviour as today, logged.
+
+Assumptions (approved with the change, 2026-12-14)
+  - Experience is per map, kept in memory and reset on map change (not saved to disk or across sessions).
+  - Every difficulty uses it: it is team strategy, not one of the hard-and-expert team tactics (Q20).
+  - SyPB (CCNHsK-Dev/SyPB @ 4c364fb, GPL-3.0) is a reference; its experience / danger tables were not ported in P15o, and
+    any part ported now is credited like the rest of the SyPB code.
+
+Out of scope: spreading fire over the enemies in view and flanking one enemy (the withdrawn earlier reading of this task),
+saving experience to disk.
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.
+
+Change note (2026-12-14, product owner): rewritten after the human corrected Q19. "Divide up" first read as spreading fire
+over enemies and flanking (hard and expert only, depending on task 1); the human said it means splitting the team across
+bomb sites / escape zones from experience. The folder was renamed from p15bb4-bot-divide-targets-flank, the dependency on
+task 1 removed, and the scope widened to every difficulty.

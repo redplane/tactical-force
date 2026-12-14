@@ -1,0 +1,29 @@
+P15bb.7 - Shield cover: a teammate bot follows the shield holder (F15bb.7; requested by the human 2026-12-14)
+
+Depends on: 5 (P15bb.5, spacing exception), 6 (P15bb.6, bot shield carriers).
+
+Human's words: "When a bot uses a shield, the nearby bot should use the shield as cover to attack." "... use equipment like
+the shield as cover ..."
+
+User story: As a player, I want a bot to use a teammate's shield as cover, so that a shield push is a team move.
+
+Acceptance criteria
+  1. Given a shield holder (bot or human) and a hard or expert bot teammate nearby, then one bot follows close behind him and
+     fires past him, never through him.
+  2. Given the holder already has a follower, then no second bot follows him.
+  3. Given the holder dies, then the follower fights normally.
+  4. Given easy or normal bots, then they do not follow.
+  5. Self-tests cover who follows, the single-follower rule and the end of following; evidence shows a bot behind a bot
+     shield holder and one behind a human shield holder, both firing past him.
+
+Edge cases
+  - as_ maps: an escort bot may follow the VIP's shield.
+  - The follower is the one exception to the P15bb.5 spacing.
+
+Out of scope: more than one follower.
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.

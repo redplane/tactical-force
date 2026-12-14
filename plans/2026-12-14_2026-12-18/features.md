@@ -116,3 +116,143 @@ Tasks 3 and 5 can run in parallel after 2.
 ### Open questions
 None. Both assumptions (VIP disconnecting or changing team mid-round ends the round as a Rebel win;
 the weapon ban is multiplayer only) were approved by the human on 2026-12-13.
+
+## P15bb - bots aim better, answer fire fast, split across targets and use the shield
+
+Goal: `p15bb-bot-aim-reaction-shields/goal.md` (approved by the human 2026-12-14, 23 of 23 questions
+resolved; Q16 "the VIP first" confirmed). Task folders: `p15bb1-...` to
+`p15bb7-...`. Status: **feature split approved by the human 2026-12-14** (task 4 redefined the same day).
+
+Shared terms: **bot** = a Tactical Force multiplayer bot (P15o); bots are multiplayer only, the agreed
+exception to SP/MP parity, and single-player NPCs do not change. **Difficulty** 0 easy, 1 normal,
+2 hard, 3 expert. **Gun target** = an enemy in view that the bot's current gun can hurt (not hidden
+behind a shield with nothing exposed, P15ba.8). **Team tactics** = spacing and shield cover: hard and
+expert bots only (Q20); the mission team split (F15bb.4) applies at every difficulty. Every feature keeps the project rules: the weapon's spread
+and the sustained-fire accuracy rule still apply, the as_ ban (P15ba.4) and the fy_ / aim_
+melee-only rule (P15as.5) still hold, and a bot never fires with a teammate in its line of fire.
+
+### F15bb.1 - Bots shoot the enemy they can hurt; no needless grenade (Bug B1 and request 4) (Must)
+As a player, I want a bot to shoot an enemy its gun can hurt instead of switching to a grenade
+because of a shield holder, so that fights with a shield on the field play sensibly.
+- Given a bot sees a shield holder and another enemy without a shield, then it attacks the one
+  without a shield, unless the shield holder is very close, is the only enemy shooting at it, or
+  the bot's gun hurts him through the shield (Q15).
+- Given a gun target in view, then the bot never switches to a grenade or stops shooting because
+  another enemy holds a shield.
+- Given a teammate holds a shield, then the bot never applies its vs-shield tactic to him.
+- Given a gun target in plain view at gun range, then the bot keeps shooting; it may use a grenade
+  instead only when 2 or more enemies are bunched together or the enemy is behind cover (Q18).
+- Given the human's scene (a human holding a shield, a friendly bot beside him, an enemy bot), then
+  the two bots shoot each other with guns.
+- Given an as_ map, the VIP holding his shield and a Rebel bot sees the VIP and an escort without a
+  shield, then it attacks the VIP first (Q16, confirmed by the human 2026-12-14).
+- Edge: only shield holders in view: P15ba.8 tactics as today. The friendly bot's grenade switch has
+  no known cause: the architect investigates and names it.
+
+### F15bb.2 - Bots answer an attack fast, also from behind (Must)
+As a player, I want a bot I shoot to turn and fire back quickly, so that attacking from behind is not
+a free kill on hard and expert.
+- Given a bot is hit by an enemy's shot, then its first aimed shot back comes within 0.5 s of the
+  first hit on hard and expert, 0.8 s on normal, 1.2 s on easy, when the attacker is in its line of
+  sight after it turns.
+- Given the attacker is behind or beside the bot (outside its view), then the bot turns toward where
+  the shot came from (it does not only remember the position), and fights if it then sees him.
+- Given the attacker stays hidden after the bot turns, then the bot takes cover and fires no blind
+  shots.
+- Given a bot on a mission (bomb carrier, defuser, VIP, escort), then it also shoots back, then
+  resumes its task.
+- Given damage with no shooter (a fall, world damage), then the bot does not turn.
+- Given the bot reacts, then its first shots back start at its low accuracy and rise as today.
+- Edge: a flashbanged bot keeps its P15ba.9 blind behaviour; hit by several attackers, it turns to
+  one it can fight.
+
+### F15bb.3 - Bot accuracy by difficulty (Must)
+As a player, I want a bot's accuracy to match its difficulty, so that hard and expert bots are a real
+threat and easy bots are not.
+- Given a bot fires an aimed gun shot, then its accuracy reads as the share of aimed shots that land
+  on the target's body at normal fighting range, before the weapon's spread and the sustained-fire
+  drop.
+- Given its difficulty, then the accuracy rises from the low to the high value while it stays on a
+  target: easy 40-60 %, normal 60-70 %, hard 70-85 %, expert 85-90 %.
+- Given an expert bot with the AWP or the Scout (bolt-action), then its accuracy goes from 85 to
+  100 %; every other gun (AR-10 and Dragunov included) is capped at 90 %.
+- Given any gun (pistol, shotgun, SMG, rifle, sniper), then the same table applies; a shotgun pull is
+  one aimed shot.
+- Given knife attacks, grenade throws, the headshot share or tap-fire, then they are unchanged.
+- Given single-player NPCs, then their aim is unchanged.
+- Edge: a self-test measures the hit share per difficulty at normal range on a still target.
+
+### F15bb.4 - Bots split the team across bomb sites and escape zones (Should)
+Changed by the human on 2026-12-14 (Q19): "split up" means the mission-level split below; the
+earlier reading (spread fire over enemies, flank one enemy) is withdrawn.
+As a player, I want the bot team to decide each round whether to stack on one bomb site or escape
+zone or split across them, learning from past rounds, so that a map with several targets is played
+like a team that remembers where it lost.
+- Given a de_ map with 2 or more bomb sites, then each round the defending bots (CT) decide whether
+  to guard one site with most of the team or split across the sites, and the attacking bots (T)
+  decide which site to attack (all together or split).
+- Given an as_ map with 2 or more escape zones, then each round the Rebel bots decide whether to
+  guard one zone or split across the zones.
+- Given past rounds on this map, then the decision uses per-map experience in the style of SyPB's
+  experience tables (deaths, plants, defuses, VIP escapes and kills at each site / zone), so the
+  bots shift toward the targets where their team lost.
+- Given a map with a single bomb site or escape zone, then the bots behave as today.
+- Given a new map, then experience starts empty and the first rounds use an even split.
+- Edge: too few bots to split (1 bot): it picks one target; the bomb carrier and VIP roles and the
+  P15ba VIP behaviour keep working.
+- Assumptions (approved with the change 2026-12-14): experience is per map, kept in memory and reset
+  on map change (not saved to disk); every difficulty uses it (team strategy, not a team tactic of
+  Q20); SyPB (CCNHsK-Dev, GPL-3.0, 4c364fb) is a reference, any ported part is credited.
+
+### F15bb.5 - Hard and expert bots keep apart in a fight (Should)
+As a player, I want bots not to bunch up, so that one grenade cannot take out several of them.
+- Given a fight, or an enemy known nearby, then hard and expert bots of a team keep about 4 m from
+  each other.
+- Given a narrow passage or doorway, then the spacing relaxes so the bots can pass.
+- Given no fight and no known enemy nearby, then no spacing rule applies.
+- Given a bot following a shield holder (F15bb.7), then it is the one exception.
+- Edge: bots never block each other or get stuck while spacing; easy and normal unchanged.
+
+### F15bb.6 - Bots carry and use the ballistic shield (Should)
+As a player, I want some bots to carry a shield in normal modes, so that they use the same equipment
+as human players.
+- Given team rounds, then at each round start each team gets 1 or 2 shield bots (drawn at random),
+  picked at random among its bots; given classic, the count is drawn at map start and a bot that
+  spawns while its team has fewer living shield carriers than the count takes the shield.
+- Given an as_ map, then only the VIP carries a shield (P15ba.4 ban unchanged); given an fy_ or aim_
+  map, then no bot has a shield (melee-only).
+- Given a shield bot, then it raises the shield while moving, lowers it to shoot with its pistol, and
+  leads the push toward the objective or the enemy (like the bot VIP).
+- Given a shield on the ground, a bot with a free Primary slot and its team under its count, then the
+  bot may pick it up (never on as_ maps).
+- Edge: any difficulty may carry one; human players do not count toward the bots' number.
+
+### F15bb.7 - Shield cover: a teammate follows the shield holder (Should)
+As a player, I want a bot to use a teammate's shield as cover, so that a shield push is a team move.
+- Given a shield holder (bot or human) and a hard or expert bot teammate nearby, then one bot
+  follows close behind him and fires past him, never through him.
+- Given the holder dies, then the follower fights normally.
+- Given a holder already has a follower, then no second bot follows him (spacing, F15bb.5).
+- Edge: as_ maps: the VIP's escort may follow the VIP's shield; easy and normal bots do not follow.
+
+### Out of scope / assumptions
+Single-player NPC changes, new weapons or shields, new difficulty levels, a bot buy menu, engine
+changes. Evidence runs are test-build multiplayer runs (with `TF_LOADOUT_DIR` set), plus a real-build
+smoke run per PR.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bb1-bot-target-hurtable-enemy | F15bb.1 (Bug B1, request 4) | Must | P15ba.8, P15ba.10 | done (hl #257, PrimeXT #224, tf-base-223) |
+| 2 | p15bb2-bot-fast-hit-reaction | F15bb.2 | Must | none | to do |
+| 3 | p15bb3-bot-accuracy-by-difficulty | F15bb.3 | Must | none | to do |
+| 4 | p15bb4-bot-mission-team-split | F15bb.4 (changed by the human 2026-12-14) | Should | P15ba.2, P15ba.6 (VIP), P15o phase C (bomb defuse) | to do |
+| 5 | p15bb5-bot-team-spacing | F15bb.5 | Should | none | to do |
+| 6 | p15bb6-bot-shield-carriers | F15bb.6 | Should | 1 | to do |
+| 7 | p15bb7-bot-shield-cover | F15bb.7 | Should | 5, 6 | to do |
+Tasks 2, 3, 4 and 5 can run in parallel. The target preference (request 4) moved into task 1 because
+Bug B1's acceptance needs it; the mission team split stays at position 4 (Q17 order otherwise kept).
+
+### Open questions
+Q16 (VIP vs an escort without a shield): "the VIP first", confirmed by the human 2026-12-14
+(none open).

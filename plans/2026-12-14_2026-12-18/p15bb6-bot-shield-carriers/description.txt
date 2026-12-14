@@ -1,0 +1,35 @@
+P15bb.6 - Bots carry and use the ballistic shield (F15bb.6; requested by the human 2026-12-14)
+
+Depends on: 1 (P15bb.1, how other bots treat a shield holder).
+
+Human's words: "I want BOT to use shield as well." "About the shield, in assassination only the VIP can carry it, but in other
+game modes a bot can equip a shield and use it." "How many shield bots: random, 1 or 2."
+
+User story: As a player, I want some bots to carry a shield in normal modes, so that they use the same equipment as human
+players.
+
+Acceptance criteria
+  1. Given team rounds, then at each round start each team gets 1 or 2 shield bots (the count drawn at random), picked at
+     random among its bots.
+  2. Given classic, then the count (1 or 2) is drawn per team at map start, and a bot that spawns while its team has fewer
+     living shield carriers than the count takes the shield.
+  3. Given an as_ map, then only the VIP carries a shield (P15ba.4 ban unchanged); given an fy_ or aim_ map, then no bot has a
+     shield (melee-only).
+  4. Given a shield bot, then it raises the shield while moving, lowers it to shoot with its pistol, and leads the push
+     toward the objective or the enemy, like the bot VIP.
+  5. Given a shield on the ground, a bot with a free Primary slot and its team under its count, then the bot may pick it up;
+     never on as_ maps.
+  6. Self-tests cover the count, the pick, the map-prefix rules and the pick-up rule; evidence shows a shield bot pushing
+     with the shield up and shooting with it lowered.
+
+Edge cases
+  - Any difficulty may carry a shield; human players do not count toward the bots' number.
+  - A team with fewer bots than the count: every bot of it may carry one.
+
+Out of scope: followers (P15bb.7).
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.
