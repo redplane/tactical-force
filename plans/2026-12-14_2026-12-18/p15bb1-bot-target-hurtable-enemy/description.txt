@@ -1,0 +1,41 @@
+P15bb.1 - Bots shoot the enemy they can hurt; no needless grenade (F15bb.1: Bug B1 and request 4; requested by the human 2026-12-14)
+
+Depends on: none in this group (builds on P15ba.8 shield tactics and P15ba.10/11 bot grenades, done).
+
+Bug B1 (human's words): "When I held a shield and there was a friendly bot nearby, both my friendly bot and the enemy bot
+changed to grenade, even though they could use guns to shoot each other."
+Request 4: "If a bot sees an enemy with a shield and another enemy without, the bot attacks the other instead of the shield
+holder."
+
+User story: As a player, I want a bot to shoot an enemy its gun can hurt instead of switching to a grenade because of a
+shield holder, so that fights with a shield on the field play sensibly.
+
+Acceptance criteria
+  1. Given a bot sees a shield holder and another enemy without a shield, then it attacks the one without a shield, unless
+     the shield holder is very close, is the only enemy shooting at it, or the bot's gun hurts him through the shield.
+  2. Given an enemy in view that its gun can hurt, then the bot never switches to a grenade or stops shooting because another
+     enemy holds a shield.
+  3. Given a teammate holds a shield, then the bot never applies its vs-shield tactic to him.
+  4. Given a gun target in plain view at gun range, then the bot keeps shooting; it may use a grenade instead only when 2 or
+     more enemies are bunched together or the enemy is behind cover.
+  5. Given the human's scene (a human holding a shield, a friendly bot beside him, an enemy bot), then the two bots shoot
+     each other with guns (evidence run).
+  6. Given an as_ map and a Rebel bot that sees the VIP (with his shield) and an escort without a shield, then it attacks the
+     VIP first (Q16, confirmed by the human 2026-12-14).
+  7. The architect finds and names why the friendly bot switched to a grenade (candidates: the P15ba.10/11 grenade
+     opportunity firing on an enemy stuck in its vs-shield tactic, or a vs-shield path that does not filter teammates), and
+     the fix covers it.
+  8. Self-tests cover the target choice and the gun-or-grenade decision for each case above.
+
+Edge cases
+  - Only shield holders in view: the P15ba.8 tactics as today.
+  - A shield holder with an exposed part counts as a gun target.
+  - The VIP and bomb carrier keep their priority.
+
+Out of scope: the mission team split across bomb sites and escape zones (P15bb.4), accuracy (P15bb.3).
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.
