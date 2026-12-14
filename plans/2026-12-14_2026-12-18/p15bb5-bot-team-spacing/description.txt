@@ -1,0 +1,27 @@
+P15bb.5 - Hard and expert bots keep apart in a fight (F15bb.5; requested by the human 2026-12-14)
+
+Depends on: none.
+
+Human's words: "... and not stand close to each other, to avoid a grenade hit."
+
+User story: As a player, I want bots not to bunch up, so that one grenade cannot take out several of them.
+
+Acceptance criteria
+  1. Given a fight, or an enemy known nearby, then hard and expert bots of one team keep about 4 m from each other.
+  2. Given a narrow passage or doorway, then the spacing relaxes so the bots can pass.
+  3. Given no fight and no known enemy nearby, then no spacing rule applies.
+  4. Given a bot following a shield holder (P15bb.7), then it is the one exception.
+  5. Given easy or normal bots, then their movement is unchanged.
+  6. Self-tests cover the distance rule and the exceptions; evidence shows bots in a fight standing apart.
+
+Edge cases
+  - Spacing never makes a bot block a teammate, get stuck or leave its mission.
+  - Spawn areas before contact: no spacing (no enemy known).
+
+Out of scope: bots dodging a thrown grenade.
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.

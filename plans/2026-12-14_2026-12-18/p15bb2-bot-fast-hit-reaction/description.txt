@@ -1,0 +1,35 @@
+P15bb.2 - Bots answer an attack fast, also from behind (F15bb.2; requested by the human 2026-12-14)
+
+Depends on: none.
+
+Human's words: "When a bot is attacked, it has a delay to detect the attacker; speed that up. For hard & expert, it should be
+0.5 second to notice and go back to attack." and "When I attacked a bot from behind, it took a long time to detect me (even on
+expert)."
+
+User story: As a player, I want a bot I shoot to turn and fire back quickly, so that attacking it from behind is not a free
+kill on hard and expert.
+
+Acceptance criteria
+  1. Given a bot is hit by an enemy's shot and the attacker is in its line of sight once it has turned, then its first aimed
+     shot back comes within 0.5 s of the first hit on hard and expert, 0.8 s on normal, 1.2 s on easy.
+  2. Given the attacker is behind or beside the bot (outside its view), then the bot turns toward where the shot came from
+     (not only remembering the position) and fights if it then sees him.
+  3. Given the attacker stays hidden after the bot has turned, then the bot takes cover and fires no blind shots.
+  4. Given a bot on a mission (bomb carrier, defuser, VIP, escort), then it also shoots back, then resumes its task.
+  5. Given damage with no shooter (a fall, world damage), then the bot does not turn.
+  6. Given the bot reacts, then its first shots back start at its low accuracy and rise as today.
+  7. Self-tests cover the times per difficulty and each case above; the evidence run shows a bot shot from behind on hard
+     and on expert turning and firing back within 0.5 s (logged times).
+
+Edge cases
+  - A flashbanged bot keeps its P15ba.9 blind behaviour.
+  - Hit by several attackers: it turns to one it can fight.
+  - A grenade's blast: the bot turns toward the thrower only if he is known (P15ba.10 behaviour otherwise unchanged).
+
+Out of scope: accuracy values (P15bb.3).
+
+Common rules (every task of P15bb): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs do
+not change. The weapon spread and the sustained-fire accuracy rule still apply; the as_ ban (P15ba.4) and the fy_/aim_
+melee-only rule (P15as.5) still hold; a bot never fires with a teammate in its line of fire. Self-tests in the test build,
+evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bb-bot-aim-reaction-shields/goal.md.
