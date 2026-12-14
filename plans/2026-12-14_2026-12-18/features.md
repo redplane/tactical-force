@@ -246,7 +246,7 @@ smoke run per PR.
 | 1 | p15bb1-bot-target-hurtable-enemy | F15bb.1 (Bug B1, request 4) | Must | P15ba.8, P15ba.10 | done (hl #257, PrimeXT #224, tf-base-223) |
 | 2 | p15bb2-bot-fast-hit-reaction | F15bb.2 | Must | none | done (hl #260, PrimeXT #226, tf-base-225) |
 | 3 | p15bb3-bot-accuracy-by-difficulty | F15bb.3 | Must | none | done (PrimeXT #227, tf-base-226; P15bb.3a burst control PrimeXT #228, tf-base-227) |
-| 4 | p15bb4-bot-mission-team-split | F15bb.4 (changed by the human 2026-12-14) | Should | P15ba.2, P15ba.6 (VIP), P15o phase C (bomb defuse) | to do |
+| 4 | p15bb4-bot-mission-team-split | F15bb.4 (changed by the human 2026-12-14) | Should | P15ba.2, P15ba.6 (VIP), P15o phase C (bomb defuse) | done (PrimeXT #229, tf-base-228) |
 | 5 | p15bb5-bot-team-spacing | F15bb.5 | Should | none | to do |
 | 6 | p15bb6-bot-shield-carriers | F15bb.6 | Should | 1 | to do |
 | 7 | p15bb7-bot-shield-cover | F15bb.7 | Should | 5, 6 | to do |
