@@ -46,3 +46,22 @@ The first shots of a trial follow the table; a held AK-47 trigger then sprays aw
 3. **Crouched target, 100 %.** A crouched player's hit boxes have a seam at the aim point (hit groups 6 / 7, the two legs): even a perfect aim lands about 9 rays in 10, so expert AWP / Scout against a crouched target settle at about 90 %, not 100 (the `ray` stage reports FAIL for that row; standing is the spec).
 4. **Test stage.** `tf_test_botaim` has `place [dist] [crouch] [weapon <code>] [tweapon <code>]`, `ray [n]`, `rayacc <n> <p>...` (calibration), `sil` (silhouette dump), `fire start [dist]` / `fire stop` (the real hit share is read from the `TFSHOT` log lines by `.tools/firesum.py`), not the `fire <s>` argument of the design 6.2.
 5. **Self-test sizes.** 718 bot self-tests (the design did not pin a count).
+
+## P15bb.3a: bot burst control (follow-up, approved by the main session 2026-12-15)
+
+Why: with the P15bb.3 aim table the real fight share at 20 m was about 15 % on every difficulty (AK-47, normal fight logic: no tap below `kTapDist` 1000 u, a full magazine sprayed; the spray left the target after about 3 rounds).
+
+Change (fork `tf/p15bb3a-bot-burst-control` from `tf-base-226`, PrimeXT #228, tag `tf-base-227`): `DifficultyRow` columns `burstRounds` and `burstResume` (easy 5 / 95 %, normal 4 / 96 %, hard 3 / 98 %, expert 3 / 99 %); `DecideFire` (full-auto, non-scoped, non-semi, non-burst-mode guns only) releases the trigger after `burstRounds` and returns `wait` until the weapon's own sustained accuracy is at or above `burstResume`, at most `kBurstMaxPause` 1 s (recovery runs only while standing). `CTfBot` counts rounds from the clip (`m_fbRounds`, `m_fbWait`). The weapon's accuracy drop and recovery are not touched; `kTapDist` stays; one rule for all ranges and for the hit answer (no longer burst needed in the tests).
+
+Tests: `TestBotProfile` columns 9-10 pinned, 13 new `DecideFire` burst checks (limit, pause, resume edge, max pause, off at 0, semi / scoped / burst-mode / no-sighting unchanged, tap rule on top, difficulty ordering): bot self-tests 731 pass, the other 11 suites unchanged and green.
+
+Fight measurement (test build, de_dust2_cz, AK-47 vs a standing rifle-holding target at 787 u, the bot's own fight logic, 6 x 10 s per difficulty; `evidence/extract-burst-fight.txt`):
+
+| difficulty | before: all / first 3 / later | after: all / first 3 / later | trigger runs after (mean length) |
+|---|---|---|---|
+| easy | 14.6 / 61 / 9.9 % | 37.2 / 39 / 37.0 % | 33 (4.7, max 5) |
+| normal | 16.3 / 89 / 9.2 % | 54.3 / 78 / 51.4 % | 43 (3.5, max 4) |
+| hard | 15.6 / 78 / 10.6 % | 65.3 / 72 / 64.4 % | 48 (3.0, max 3) |
+| expert | 13.5 / 50 / 9.6 % | 70.0 / 67 / 70.5 % | 48 (3.0, max 3) |
+
+Before: 8-10 trigger runs of 17-24 rounds (full magazines), no taps. After: ordered easy < normal < hard < expert, all clearly above 15 %. Hard and expert stay below the aim table (70-85 / 85-90) because the AK-47's own cone applies on top of the aim ray (first shot of a burst about 71 % on expert); N and X were not tuned further (the first-3 columns are 18 shots each, noisy). Real build smoke: MP de_dust2_cz 2 rounds with 7 bots, SP fy_dust_c11 loads, no Host_Error.
