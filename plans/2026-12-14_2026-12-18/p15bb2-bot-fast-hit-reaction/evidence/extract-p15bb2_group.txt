@@ -1,0 +1,11 @@
+TFBOTGRENTEST stage=give map=de_dust2_cz vip=0 m61=2 flashbang=2 expect=2+2 thrown=0 ok
+===GROUP bot 2 sees two plain enemies 100 u apart: it shoots them , no grenade (P15bb.1a) 
+TFBOTGRENTEST stage=group two enemies 100 u apart in plain view ok
+TFBOTGRENTEST stage=groupcheck thrown=0 active=0 target=-1 pair=3,5 (shot, not grenaded) FAIL
+TFBOTGRENTEST stage=reset every bot is a target again ok
+===GROUPSHIELD bot 2 sees two shield holders 100 u apart that its gun cannot hurt: a Group frag is still thrown 
+TFBOTSHIELDTEST stage=rifle m61=2 flashbang=2 active=weapon_ak47 ok
+TFBOTGRENTEST stage=groupshield two enemies 100 u apart in plain view, each behind a ballistic shield facing the bot ok
+TFBOTGRENTEST stage=groupshieldcheck thrown=0 active=0 why=none holders-ducking=1,1 FAIL
+TFBOTGRENTEST stage=reset every bot is a target again ok
+===DONE 

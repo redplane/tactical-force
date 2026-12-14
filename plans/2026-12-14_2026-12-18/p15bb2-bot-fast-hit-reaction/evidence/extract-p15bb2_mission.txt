@@ -1,0 +1,48 @@
+TFBOT task slot=3 task=move goal=-1
+TFBOT task slot=5 task=move goal=-1
+TFBOT task slot=4 task=camp goal=35
+===MISSION escort (hard): a bot with the escort role is shot from behind: it answers , the attacker dies , it goes back to its mission task 
+TFBOTHITTEST stage=shot victim=3 attacker=2 dist=500 mode=behind difficulty=hard budget=0.50 via=trace ok
+TFBOT hit-react slot=3 attacker=2 kind=bullet angle=180 seen=0 phase=turn
+TFBOT task slot=3 task=answer goal=344
+TFBOT task slot=3 task=fight goal=-1
+TFBOT hit-answer slot=3 attacker=2 first-shot=0.335 budget=0.50 difficulty=hard
+TFBOTHITTEST stage=missionmid role=escort answered=1 first-shot=0.335 task=fight phase=engage since-hit=0.50 ok
+TFBOTHITTEST stage=hideatk attacker=2 moved out of sight ok
+TFBOT task slot=3 task=move goal=-1
+TFBOTHITTEST stage=missioncheck role=escort answered=1 first-shot=0.335 task=move phase=idle since-hit=3.50 ok
+TFBOTHITTEST stage=reset all bots normal ok
+===MISSION escort (hard) second run: a bot with the escort role is shot from behind: it answers , the attacker dies , it goes back to its mission task 
+TFBOTHITTEST stage=shot victim=3 attacker=2 dist=500 mode=behind difficulty=hard budget=0.50 via=trace ok
+TFBOT hit-react slot=3 attacker=2 kind=bullet angle=180 seen=0 phase=turn
+TFBOT task slot=3 task=answer goal=344
+TFBOT task slot=3 task=fight goal=-1
+TFBOT hit-answer slot=3 attacker=2 first-shot=0.335 budget=0.50 difficulty=hard
+TFBOTHITTEST stage=missionmid role=escort answered=1 first-shot=0.335 task=fight phase=engage since-hit=0.50 ok
+TFBOTHITTEST stage=hideatk attacker=2 moved out of sight ok
+TFBOT task slot=3 task=move goal=-1
+TFBOTHITTEST stage=missioncheck role=escort answered=1 first-shot=0.335 task=move phase=idle since-hit=3.50 ok
+TFBOTHITTEST stage=reset all bots normal ok
+===MISSION defender (hard): a bot with the defend role is shot from behind: it answers , the attacker dies , it goes back to its mission task 
+TFBOTHITTEST stage=shot victim=4 attacker=3 dist=500 mode=behind difficulty=hard budget=0.50 via=trace ok
+TFBOT hit-react slot=4 attacker=3 kind=bullet angle=180 seen=0 phase=turn
+TFBOT task slot=4 task=answer goal=436
+TFBOT task slot=4 task=fight goal=-1
+TFBOT hit-answer slot=4 attacker=3 first-shot=0.335 budget=0.50 difficulty=hard
+TFBOTHITTEST stage=missionmid role=defend answered=1 first-shot=0.335 task=fight phase=engage since-hit=0.50 ok
+TFBOTHITTEST stage=hideatk attacker=3 moved out of sight ok
+TFBOT task slot=4 task=camp goal=-1
+TFBOTHITTEST stage=missioncheck role=defend answered=1 first-shot=0.335 task=camp phase=idle since-hit=3.50 ok
+TFBOTHITTEST stage=reset all bots normal ok
+===MISSION defender (hard) second run: a bot with the defend role is shot from behind: it answers , the attacker dies , it goes back to its mission task 
+TFBOTHITTEST stage=shot victim=4 attacker=3 dist=500 mode=behind difficulty=hard budget=0.50 via=trace ok
+TFBOT hit-react slot=4 attacker=3 kind=bullet angle=180 seen=0 phase=turn
+TFBOT task slot=4 task=answer goal=436
+TFBOT task slot=4 task=fight goal=-1
+TFBOT hit-answer slot=4 attacker=3 first-shot=0.335 budget=0.50 difficulty=hard
+TFBOTHITTEST stage=missionmid role=defend answered=1 first-shot=0.335 task=fight phase=engage since-hit=0.50 ok
+TFBOTHITTEST stage=hideatk attacker=3 moved out of sight ok
+TFBOT task slot=4 task=camp goal=-1
+TFBOTHITTEST stage=missioncheck role=defend answered=1 first-shot=0.335 task=camp phase=idle since-hit=3.50 ok
+TFBOTHITTEST stage=reset all bots normal ok
+===DONE 

@@ -1,0 +1,33 @@
+===HIDDEN (hard): the attacker has no line of sight 
+TFBOTHITTEST stage=hidden victim=2 attacker=3 seen-attacker=0 dist=700 difficulty=hard ok
+TFBOT hit-react slot=2 attacker=3 kind=bullet angle=180 seen=0 phase=turn
+TFBOT hit-cover slot=2 attacker=3 after=0.70
+TFBOTHITTEST stage=hiddencheck attacker=3 covered=1 attacks=0 phase=idle task=hunt ok
+TFBOTHITTEST stage=hidden victim=2 attacker=3 seen-attacker=0 dist=700 difficulty=hard ok
+TFBOT hit-react slot=2 attacker=3 kind=bullet angle=180 seen=0 phase=turn
+TFBOT hit-cover slot=2 attacker=3 after=0.68
+TFBOTHITTEST stage=hiddencheck attacker=3 covered=1 attacks=0 phase=idle task=hunt ok
+===WORLD (hard): a fall , then a teammate: no turn 
+TFBOT hit-ignored slot=2 why=world
+TFBOTHITTEST stage=world victim=2 teammate=4 ok
+TFBOTHITTEST stage=worldcheck phase=idle hit-at=-100.0 view-moved=0.0 ok
+===BLAST unknown thrower: no turn 
+TFBOTHITTEST stage=blast victim=2 thrower=3 known=0 difficulty=hard ok
+TFBOTHITTEST stage=blastcheck expect=no-turn turned=0 attacker=-1 kind=bullet ok
+===BLAST known thrower: turns 
+TFBOTHITTEST stage=blast victim=2 thrower=3 known=1 difficulty=hard ok
+TFBOT hit-react slot=2 attacker=3 kind=blast angle=180 seen=0 phase=turn
+TFBOT hit-ignored slot=5 why=self
+TFBOT hit-answer slot=2 attacker=3 first-shot=0.242 budget=0.50 difficulty=hard
+TFBOTHITTEST stage=blastcheck expect=turn turned=1 attacker=3 kind=blast ok
+===FLASH: a blind bot ignores the hit 
+TFBOT hit-ignored slot=2 why=blind
+TFBOTHITTEST stage=flash victim=2 attacker=3 sight=2 ok
+TFBOTHITTEST stage=flashcheck sight=2 phase=idle retreating=1 hit-at=-100.0 ok
+===MULTI: two attackers , one hidden , one in view: it fights the one in view 
+TFBOTHITTEST stage=multi victim=2 attacker=3 seen-attacker=5 dist=600 difficulty=hard ok
+TFBOT hit-react slot=2 attacker=5 kind=bullet angle=180 seen=0 phase=turn
+TFBOT hit-answer slot=2 attacker=5 first-shot=0.329 budget=0.50 difficulty=hard
+TFBOTHITTEST stage=multicheck chose=5 seen-one=5 hidden-one=3 answered=1 first-shot=0.329 ok
+TFBOTHITTEST stage=reset all bots normal ok
+===DONE 
