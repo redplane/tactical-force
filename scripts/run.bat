@@ -10,6 +10,9 @@ rem      TF_NO_MOUSE=1              opt-in (evidence and smoke runs): start with
 rem                                 (the cursor stays free in the window), and starts the window without activating it (scripts\start-unfocused.ps1 hands the foreground back to the window that had it).
 rem                                 The engine's crash handler stays on (P15at): on a crash start-unfocused.ps1 saves the Sys_Crash dialog text (crash-dialog.txt), dismisses it so the stack is written to engine.log, ends its own game process and exits 1.
 rem                                 run.bat then waits until the game exits. Your own play is unchanged when it is unset.
+rem      TF_INSTANCE=<name>         opt-in (P15bi.2): a second (third...) game instance from this checkout's dist: run.bat prepares %ROOT%\.tools\instance\<name>\ (copies the *.exe and *.dll of dist\<arch>,
+rem                                 junctions tactical-force and valve to dist\<arch>), launches from that folder (its own engine.log) with -port %TF_INSTANCE_PORT%. Letters, digits, - and _ only.
+rem      TF_INSTANCE_PORT=<port>    the instance's own server port (default 27016; only used with TF_INSTANCE) so two instances do not share one. Unset TF_INSTANCE: run.bat behaves as before.
 setlocal
 rem Resolve paths BEFORE any shift: shift also moves %0.
 for %%I in ("%~dp0..") do set ROOT=%%~fI
@@ -40,6 +43,20 @@ if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\scout\v_scout.mdl
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\fy_dust_c11.bsp" echo NOTE: fy_dust_c11 not imported (see scripts\import-dev-assets.bat)
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\maps\de_dust2_cz.bsp" echo NOTE: de_dust2_cz not imported (see scripts\import-dev-assets.bat)
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\npc\blackops\blackops.mdl" echo NOTE: the Black Ops NPC model is not imported, NPCs will not spawn (see scripts\import-dev-assets.bat)
+set RUNDIR=%ROOT%\dist\%ARCH%
+set PORTARG=
+if "%TF_INSTANCE%"=="" goto collectargs
+echo %TF_INSTANCE%| findstr /r /c:"^[A-Za-z0-9_-][A-Za-z0-9_-]*$" >nul || (echo run: TF_INSTANCE must be a simple name & exit /b 1)
+set RUNDIR=%ROOT%\.tools\instance\%TF_INSTANCE%
+if not exist "%RUNDIR%" mkdir "%RUNDIR%"
+xcopy /D /Y /Q "%ROOT%\dist\%ARCH%\*.exe" "%RUNDIR%\" >nul
+xcopy /D /Y /Q "%ROOT%\dist\%ARCH%\*.dll" "%RUNDIR%\" >nul
+if not exist "%RUNDIR%\tactical-force" mklink /J "%RUNDIR%\tactical-force" "%ROOT%\dist\%ARCH%\tactical-force" >nul
+if exist "%ROOT%\dist\%ARCH%\valve" if not exist "%RUNDIR%\valve" mklink /J "%RUNDIR%\valve" "%ROOT%\dist\%ARCH%\valve" >nul
+if "%TF_INSTANCE_PORT%"=="" set TF_INSTANCE_PORT=27016
+set PORTARG= -port %TF_INSTANCE_PORT%
+echo run: instance %TF_INSTANCE% in %RUNDIR% port %TF_INSTANCE_PORT%
+:collectargs
 set ARGS=
 :collect
 if "%~1"=="" goto launch
@@ -54,13 +71,13 @@ set WINH=
 for /f "tokens=1,2 delims=xX" %%A in ("%TF_WINDOW_SIZE%") do (set WINW=%%A& set WINH=%%B)
 if "%WINW%"=="" (echo run: TF_WINDOW_SIZE must be WxH, for example 1600x900 & exit /b 1)
 if "%WINH%"=="" (echo run: TF_WINDOW_SIZE must be WxH, for example 1600x900 & exit /b 1)
-cd /d "%ROOT%\dist\%ARCH%" || exit /b 1
+cd /d "%RUNDIR%" || exit /b 1
 set MOUSEARG=
 if "%TF_NO_MOUSE%"=="1" set MOUSEARG= +m_ignore 1 -nowriteconfig
 if not "%TF_NO_MOUSE%"=="1" goto normal
 rem opt-in evidence run: no mouse grab and no focus (start-unfocused.ps1: SW_SHOWNOACTIVATE, the foreground is handed back); runs until the game exits
 rem (not inside a parenthesised block: %ERRORLEVEL% there would be expanded before powershell ran, and a crash (exit 1) would read as 0)
-powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\scripts\start-unfocused.ps1" -Dir "%ROOT%\dist\%ARCH%" -ArgLine "-rodir \"%HL_ROOT%\" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%ARGS%"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\scripts\start-unfocused.ps1" -Dir "%RUNDIR%" -ArgLine "-rodir \"%HL_ROOT%\" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%PORTARG%%ARGS%"
 exit /b %ERRORLEVEL%
 :normal
-start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%ARGS%
+start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%PORTARG%%ARGS%

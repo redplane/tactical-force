@@ -1,0 +1,96 @@
+# e_two (hl-wt p15bi2, test build unless noted; TF_LOADOUT_DIR scratch; TF_NO_MOUSE=1; host port 27115, joiners through scripts\run.bat TF_INSTANCE)
+### host engine.log
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+339:TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_dust2_cz setting="ffa"
+522:TFINTERMISSION dev autospots requested=4 created=4
+542:TFHANDSHAKE accept name="Player" version=1.0.0
+678:TFMODE client mode=3
+686:client connected at 0.94 sec
+942:TFMELEE set w=knife model=read missing=none side=client t=2.075
+3343:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=12.048
+4129:TFINTERMISSION dev match-end mode=free-for-all
+4130:TFINTERMISSION server begin rules=multiplay mode=free-for-all map=de_dust2_cz spots=4
+4131:===STEP-host-1 
+4132:TFINTERMISSION client n=1 view=spot ent=33 spots=4/4 origin=-832.0 -896.0 256.0 angles=15.0 159.0 0.0 map=maps/de_dust2_cz.bsp eye=-
+4191:TFHANDSHAKE accept name="Player (1)" version=1.0.0
+4269:TFINTERMISSION join player=6 bot=0 team=none spot=info_player_deathmatch ent=111 origin=-736 -896 193 angles=0.0 170.0 0.0
+4280:TFINTERMISSION inithud player=6 bot=0
+4355:TFHANDSHAKE accept name="Player (2)" version=1.0.0
+4488:TFINTERMISSION join player=7 bot=0 team=none spot=info_player_deathmatch ent=116 origin=-1024 -896 193 angles=0.0 140.0 0.0
+4517:TFINTERMISSION inithud player=7 bot=0
+4654:TFINTERMISSION join player=8 bot=1 team=none spot=info_player_deathmatch ent=109 origin=-736 -704 177 angles=0.0 0.0 0.0
+4657:===STEP-host-2 
+4659:TFINTERMISSION inithud player=8 bot=1
+4668:TFINTERMISSION join player=9 bot=1 team=none spot=info_player_deathmatch ent=125 origin=-640 -800 177 angles=0.0 22.0 0.0
+4677:TFINTERMISSION join player=10 bot=1 team=none spot=info_player_deathmatch ent=113 origin=-544 -800 177 angles=0.0 165.0 0.0
+4681:TFINTERMISSION inithud player=9 bot=1
+4682:TFINTERMISSION inithud player=10 bot=1
+4936:TFINTERMISSIONJOIN held PASS player 6 (human): not drawn, not solid, no movement, no damage, nothing carried, alive
+4937:TFINTERMISSIONJOIN hud PASS player 6: the HUD start ran during the intermission
+4938:TFINTERMISSIONJOIN place PASS player 6 is at his hold origin (not the world origin)
+4939:TFINTERMISSIONJOIN held PASS player 7 (human): not drawn, not solid, no movement, no damage, nothing carried, alive
+4940:TFINTERMISSIONJOIN hud PASS player 7: the HUD start ran during the intermission
+4941:TFINTERMISSIONJOIN place PASS player 7 is at his hold origin (not the world origin)
+4942:TFINTERMISSIONJOIN held PASS player 8 (bot): not drawn, not solid, no movement, no damage, nothing carried, alive
+4943:TFINTERMISSIONJOIN place PASS player 8 is at his hold origin (not the world origin)
+4944:TFINTERMISSIONJOIN held PASS player 9 (bot): not drawn, not solid, no movement, no damage, nothing carried, alive
+4945:TFINTERMISSIONJOIN place PASS player 9 is at his hold origin (not the world origin)
+4946:TFINTERMISSIONJOIN held PASS player 10 (bot): not drawn, not solid, no movement, no damage, nothing carried, alive
+4947:TFINTERMISSIONJOIN place PASS player 10 is at his hold origin (not the world origin)
+4953:TFINTERMISSION join player=11 bot=1 team=none spot=info_player_deathmatch ent=109 origin=-736 -704 177 angles=0.0 0.0 0.0
+4956:TFINTERMISSIONJOIN bot-add PASS a bot added during the intermission is held and carries nothing after Add returned
+4957:===STEP-host-3 
+4959:TFINTERMISSION inithud player=11 bot=1
+5042:TFINTERMISSIONJOIN bot-still PASS 2 s later the held bot is at its hold place, carries nothing, presses nothing
+5044:TFINTERMISSIONJOIN kick PASS the test bot was kicked
+5098:TFINTERMISSION join player=12 bot=1 team=none spot=info_player_deathmatch ent=116 origin=-1024 -896 193 angles=0.0 140.0 0.0
+5101:TFINTERMISSIONJOIN kick PASS 1 s after the kick the intermission still runs (1), no other held player changed (1)
+5102:TFINTERMISSIONJOIN kick INFO slot-free=0
+5103:TFINTERMISSIONJOIN summary passed=16 failed=0 held=7 humans=3 bots=9
+5105:TFINTERMISSION inithud player=12 bot=1
+5465:TFHANDSHAKE accept name="Player (1)" version=1.0.0
+5492:TFINTERMISSION join player=6 bot=0 team=none spot=info_player_deathmatch ent=110 origin=-736 -800 177 angles=0.0 356.0 0.0
+5501:TFINTERMISSION inithud player=6 bot=0
+6239:TFNEXTMAP current=de_dust2_cz kind=de_ candidates=1 skipped=0 next=de_crossfire why=random
+6240:CHANGE LEVEL: de_crossfire
+6267:TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_crossfire setting="ffa"
+6300:TFINTERMISSION dev autospots requested=4 created=4
+6321:TFHANDSHAKE accept name="Player" version=1.0.0
+6357:TFHANDSHAKE accept name="Player" version=1.0.0
+6430:TFMODE client mode=3
+6437:client connected at 0.34 sec
+6742:TFMELEE set w=knife model=read missing=none side=client t=2.022
+10336:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=13.713
+### j1 engine.log
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+314:===STEP-j1-1 
+592:client connected at 5.87 sec
+612:TFMODE client mode=3
+616:TFINTERMISSION client n=1 view=spot ent=152 spots=4/4 origin=-736.0 -704.0 240.0 angles=15.0 0.0 0.0 map=maps/de_dust2_cz.bsp eye=-
+814:TFINTERMISSION dump total=4 present=4 latch has=1 kind=spot ent=152 serial=1
+815:===STEP-j1-2 
+943:===STEP-j1-3 
+### j2 engine.log
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+314:===STEP-j2-1 
+593:client connected at 6.85 sec
+607:TFMODE client mode=3
+611:TFINTERMISSION client n=1 view=spot ent=153 spots=4/4 origin=-736.0 -800.0 240.0 angles=15.0 -4.0 0.0 map=maps/de_dust2_cz.bsp eye=-
+663:TFINTERMISSION dump total=4 present=4 latch has=1 kind=spot ent=153 serial=1
+664:===STEP-j2-2 
+888:===STEP-j2-3 
+1005:client connected at 0.82 sec
+1022:TFMODE client mode=3
+1026:TFINTERMISSION client n=2 view=spot ent=33 spots=4/4 origin=-832.0 -896.0 256.0 angles=15.0 159.0 0.0 map=maps/de_dust2_cz.bsp eye=-
+1070:TFINTERMISSION dump total=4 present=4 latch has=1 kind=spot ent=33 serial=2
+1071:===STEP-j2-4 
+1457:client connected at 1.60 sec
+1459:TFMELEE set w=knife model=read missing=none side=client t=2.539
+1460:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=2.539
+1468:TFMODE client mode=3
+### screenshots taken (diff of scrshots before/after)
+> de_dust2_cz_shot0031.png
+> de_dust2_cz_shot0032.png

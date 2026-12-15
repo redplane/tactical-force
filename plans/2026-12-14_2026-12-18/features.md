@@ -620,7 +620,7 @@ the knife-only spawn rule, the map-change rules, the P15be.1 spot choice (reused
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
 | 1 | p15bi1-round-armoury-fy | F15bi.1 | Must | none (P15be.1 done) | to do |
-| 2 | p15bi2-intermission-late-joiner | F15bi.2 | Must | none (P15be.1 done); independent of task 1, can run in parallel | to do |
+| 2 | p15bi2-intermission-late-joiner | F15bi.2 | Must | none (P15be.1 done); independent of task 1, can run in parallel | done (hl PR, PrimeXT #248, tf-base-247) |
 
 ### Open questions
 None open (all 7 decided by the main session 2026-12-15; see the goal).

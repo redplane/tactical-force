@@ -1,0 +1,41 @@
+# s_sp (hl-wt p15bi2, test build unless noted; TF_LOADOUT_DIR scratch; TF_NO_MOUSE=1; host port 27115, joiners through scripts\run.bat TF_INSTANCE)
+### host engine.log
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+331:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=fy_dust_c11 setting=""
+642:TFHANDSHAKE accept name="Player" version=1.0.0
+763:client connected at 0.21 sec
+775:TFMODE client mode=0
+832:TFMELEE set w=knife model=read missing=none side=client t=2.006
+972:TFINTERMISSIONTEST send SKIP premise: no place outside the host PVS on this map
+973:TFINTERMISSIONTEST send PASS sent whatever the PVS: modelindex 0, EF_NODRAW, EFLAG_INTERMISSION, SOLID_NOT, MOVETYPE_NONE, origin equal
+974:TFINTERMISSIONTEST send PASS a spot with no target sends its map angles
+975:TFINTERMISSIONTEST angles PASS after Think the sent angles look at the target: pitch +45 (down), yaw 0
+976:TFINTERMISSIONTEST others PASS an info_target with EF_NODRAW and no model is not sent and is not a spot
+977:TFINTERMISSIONTEST others PASS IsSpot is true for the spot and false for an info_intermission given a model
+978:TFINTERMISSIONTEST culling SKIP single-player (P13q is multiplayer only)
+979:TFINTERMISSIONTEST summary passed=5 failed=0 rules=sp
+998:tf_intermission_selftest: 18 passed, 0 failed
+1011:tf_intermission_join_selftest: 12 passed, 0 failed
+1013:===STEP-host-1 
+1021:TFINTERMISSION server begin rules=singleplay mode=classic map=fy_dust_c11 spots=0
+1022:===STEP-host-2 
+1023:TFINTERMISSION client n=1 view=player-view ent=-1 spots=0/0 origin=-976.0 144.0 -23.7 angles=0.0 0.0 0.0 map=maps/fy_dust_c11.bsp eye=predicted
+1082:TFINTERMISSION dev sp-change map=fy_dust_c11
+1088:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=fy_dust_c11 setting=""
+1264:TFHANDSHAKE accept name="Player" version=1.0.0
+1376:client connected at 0.16 sec
+1387:TFMODE client mode=0
+1433:TFMELEE set w=knife model=read missing=none side=client t=2.008
+1548:TFINTERMISSION server begin rules=singleplay mode=classic map=fy_dust_c11 spots=0
+1549:===STEP-host-3 
+1550:TFINTERMISSION client n=2 view=player-view ent=-1 spots=0/0 origin=-976.0 144.0 -23.7 angles=0.0 0.0 0.0 map=maps/fy_dust_c11.bsp eye=predicted
+1609:TFINTERMISSION dev sp-change map=fy_dust_c11
+1615:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=fy_dust_c11 setting=""
+1775:TFINTERMISSION dev autospots requested=2 created=2
+1792:TFHANDSHAKE accept name="Player" version=1.0.0
+1904:client connected at 0.14 sec
+1905:TFMELEE set w=knife model=read missing=none side=client t=1.001
+1906:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=1.001
+1916:TFMODE client mode=0
+### screenshots taken (diff of scrshots before/after)

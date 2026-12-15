@@ -1,0 +1,77 @@
+# a_spots (hl-wt p15bi2, test build unless noted; TF_LOADOUT_DIR scratch; TF_NO_MOUSE=1; host port 27115, joiners through scripts\run.bat TF_INSTANCE)
+### host engine.log
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+339:TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_dust2_cz setting="ffa"
+522:TFINTERMISSION dev autospots requested=4 created=4
+542:TFHANDSHAKE accept name="Player" version=1.0.0
+678:TFMODE client mode=3
+686:client connected at 0.85 sec
+960:TFMELEE set w=knife model=read missing=none side=client t=2.040
+3562:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=12.998
+4081:TFINTERMISSION dev match-end mode=free-for-all
+4082:TFINTERMISSION server begin rules=multiplay mode=free-for-all map=de_dust2_cz spots=4
+4083:===STEP-host-1 
+4084:TFINTERMISSION client n=1 view=spot ent=33 spots=4/4 origin=-832.0 -896.0 256.0 angles=15.0 159.0 0.0 map=maps/de_dust2_cz.bsp eye=-
+4138:TFHANDSHAKE accept name="Player (1)" version=1.0.0
+4185:TFINTERMISSION join player=6 bot=0 team=none spot=info_player_deathmatch ent=117 origin=-1024 -800 177 angles=0.0 21.0 0.0
+4194:TFINTERMISSION inithud player=6 bot=0
+4313:TFINTERMISSION refuse cmd=jointeam player=6
+4329:===STEP-host-2 
+4347:TFINTERMISSION join player=7 bot=1 team=none spot=info_player_deathmatch ent=122 origin=-544 -704 177 angles=0.0 43.0 0.0
+4356:TFINTERMISSION join player=8 bot=1 team=none spot=info_player_deathmatch ent=123 origin=-544 -896 193 angles=0.0 43.0 0.0
+4365:TFINTERMISSION join player=9 bot=1 team=none spot=info_player_deathmatch ent=117 origin=-1024 -800 177 angles=0.0 21.0 0.0
+4368:TFINTERMISSION inithud player=7 bot=1
+4369:TFINTERMISSION inithud player=8 bot=1
+4370:TFINTERMISSION inithud player=9 bot=1
+4482:TFINTERMISSIONJOIN held PASS player 6 (human): not drawn, not solid, no movement, no damage, nothing carried, alive
+4483:TFINTERMISSIONJOIN hud PASS player 6: the HUD start ran during the intermission
+4484:TFINTERMISSIONJOIN place PASS player 6 is at his hold origin (not the world origin)
+4485:TFINTERMISSIONJOIN held PASS player 7 (bot): not drawn, not solid, no movement, no damage, nothing carried, alive
+4486:TFINTERMISSIONJOIN place PASS player 7 is at his hold origin (not the world origin)
+4487:TFINTERMISSIONJOIN held PASS player 8 (bot): not drawn, not solid, no movement, no damage, nothing carried, alive
+4488:TFINTERMISSIONJOIN place PASS player 8 is at his hold origin (not the world origin)
+4489:TFINTERMISSIONJOIN held PASS player 9 (bot): not drawn, not solid, no movement, no damage, nothing carried, alive
+4490:TFINTERMISSIONJOIN place PASS player 9 is at his hold origin (not the world origin)
+4496:TFINTERMISSION join player=10 bot=1 team=none spot=info_player_deathmatch ent=120 origin=-448 -800 161 angles=0.0 43.0 0.0
+4499:TFINTERMISSIONJOIN bot-add PASS a bot added during the intermission is held and carries nothing after Add returned
+4500:===STEP-host-3 
+4501:TFINTERMISSION inithud player=10 bot=1
+4540:TFINTERMISSIONJOIN bot-still PASS 2 s later the held bot is at its hold place, carries nothing, presses nothing
+4542:TFINTERMISSIONJOIN kick PASS the test bot was kicked
+4556:TFINTERMISSION join player=11 bot=1 team=none spot=info_player_deathmatch ent=111 origin=-736 -896 193 angles=0.0 170.0 0.0
+4559:TFINTERMISSION inithud player=11 bot=1
+4574:TFINTERMISSIONJOIN kick PASS 1 s after the kick the intermission still runs (1), no other held player changed (1)
+4575:TFINTERMISSIONJOIN kick INFO slot-free=0
+4576:TFINTERMISSIONJOIN summary passed=13 failed=0 held=6 humans=2 bots=9
+5415:TFNEXTMAP current=de_dust2_cz kind=de_ candidates=1 skipped=0 next=de_crossfire why=random
+5416:CHANGE LEVEL: de_crossfire
+5443:TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_crossfire setting="ffa"
+5476:TFINTERMISSION dev autospots requested=4 created=4
+5498:TFHANDSHAKE accept name="Player" version=1.0.0
+5533:TFHANDSHAKE accept name="Player" version=1.0.0
+5608:TFMODE client mode=3
+5615:client connected at 0.40 sec
+5921:TFMELEE set w=knife model=read missing=none side=client t=2.025
+10272:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=15.434
+### j1 engine.log
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+314:===STEP-j1-1 
+592:client connected at 2.54 sec
+619:TFMODE client mode=3
+624:TFINTERMISSION client n=1 view=spot ent=21 spots=4/4 origin=-832.0 -800.0 240.0 angles=15.0 10.0 0.0 map=maps/de_dust2_cz.bsp eye=-
+675:TFINTERMISSION dump total=4 present=4 latch has=1 kind=spot ent=21 serial=1
+677:===STEP-j1-2 
+679:TFLOADOUT client B decision=nothing verdict=not-playing
+712:===STEP-j1-3 
+1390:client connected at 1.05 sec
+1392:TFMELEE set w=knife model=read missing=none side=client t=2.124
+1393:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=2.124
+1408:TFMODE client mode=3
+5466:TFINTERMISSION dump total=4 present=4 latch has=0 kind=spot ent=21 serial=1
+5467:===STEP-j1-4 
+6046:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=21.353
+### screenshots taken (diff of scrshots before/after)
+> de_crossfire_shot0018.png
+> de_dust2_cz_shot0027.png
