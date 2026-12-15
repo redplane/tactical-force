@@ -1,0 +1,11 @@
+# BEFORE (tf-base-242 test build), suite run from the main menu (no map): the game dies
+start-unfocused: CRASH: the game exited with code 3221226505 (0xC0000409)
+# last lines the suite printed:
+PASS AR-10: the second shot adds up + punch.x * 0.25 (up 0.75 to 1.25)
+PASS AR-10 empty: no round fires, the dry click latches, the zoom stays
+# BEFORE, with a map (SP de_dust2_cz, AR-10 model installed): no crash
+tf_trigger_selftest: 900 passed, 0 failed
+
+# AFTER (this fix), main menu: no crash; the checks that need a loaded map fail and say so
+FAIL installed model: AR-10 shoot / shoot_empty length -1.0000 s is within 1 ms of the fallback constant 0.8857 (dev assets missing, run scripts\import-dev-assets.bat)
+tf_trigger_selftest: 848 passed, 40 failed

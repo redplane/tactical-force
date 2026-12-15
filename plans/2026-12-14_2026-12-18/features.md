@@ -546,3 +546,16 @@ The human's direct request to the architect (2026-12-15; first numbered P15be, r
 
 ### Open questions
 None blocking; see the task's implementation plan for the decisions taken.
+
+## P15bh - tf_trigger_selftest no longer crashes the game
+
+The human's request (2026-12-15). Task folder: `p15bh1-trigger-selftest-crash`.
+
+### F15bh.1 - A self-test message never crashes the game (Must)
+- Given `tf_trigger_selftest` run with a model it cannot read (main menu, or the asset missing), then it reports FAIL lines and its
+  summary instead of ending the game with 0xC0000409; with a map it passes in SP and MP.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bh1-trigger-selftest-crash | F15bh.1 | Must | none | done (PrimeXT #244, tf-base-243) |
