@@ -203,3 +203,9 @@ evidence; TACTICAL_FORCE.md updated.
 `client/tf_bot_selftest.cpp` (different tests and runner lines), `TACTICAL_FORCE.md` (a new section here; P15bc.1 edits the P15bb.6 section, this task one
 sentence of it: the D6 line, which P15bc.1 does not change), `server/bot/tf_bot_manager.cpp` (this task: registration and one test-frame call; P15bc.1: the
 shield-count code and a 1 s check in `Frame`, a few lines apart). The two tasks can run in parallel; the one merged second rebases on the first's tag.
+
+### Evidence thresholds thresholds: human decision (2026-12-15)
+Measured on de_dust2_cz, 3 matches of 8 min per configuration (see `implementation-plan.md`, "Implementation result"). **Accepted by the human
+2026-12-15:** cells-per-bot-min (the 1.3x target of `architecture-design.md` 5.4; measured 0.93x in team deathmatch and 0.94x in free-for-all: roaming bots pause on arrival, the baseline
+hunters run straight lines, so the cells crossed per minute do not rise; the distinct places visited do: 1.95x) and the free-for-all contact-cells (1.3x target, measured 1.16x:
+free-for-all first contacts were already spread over the map). The stuck criterion stays; a stuck fix was added (drop a roam destination after 3 stuck re-plans or 8 s without progress).
