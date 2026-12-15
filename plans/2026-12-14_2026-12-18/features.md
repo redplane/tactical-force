@@ -402,3 +402,117 @@ Raising the engine edict limit, engine changes, new settings, changes to what or
 
 ### Open questions
 None open (all 12 decided by the main session 2026-12-15; see the goal).
+
+## P15be - the end of a match never crashes the client
+
+Goal: `p15be-intermission-crash/goal.md` (approved by the main session 2026-12-15 on the human's
+authorization, 8 of 8 questions resolved). Task folder: `p15be1-intermission-view-crash`. Bug seen
+once in the P15bd.1 evidence run `ffa15` (free-for-all, de_dust2_cz, bots, test build): when the kill
+limit ended the match and the intermission began, the client crashed (access violation in
+`V_CalcIntermisionRefdef`, `client/r_view.cpp:684`). de_dust2_cz has no intermission spot, so the
+likely cause is the fallback or a spot pointer kept from an earlier intermission or map; the
+architect confirms it.
+
+Shared terms: **intermission** = the pause after a match (or a single-player level change) during
+which the scoreboard shows and the view is fixed; **intermission spot** = a place the map maker set
+for that view (`info_intermission`).
+
+### F15be.1 - The intermission view is always valid; a match end never crashes (Must)
+As a player, I want the end of a match to show the intermission and go on to the next match, so that
+the game never crashes when a match is won.
+- Given a map with one or more intermission spots, when an intermission begins, then the view goes to
+  one of them, chosen at random (each equally likely, never an invalid one), looking the way the spot
+  looks.
+- Given a map with no intermission spot (or a spot that cannot be read), when an intermission begins,
+  then the view stays at the player's own position and angles at that moment (idle sway, weapon
+  hidden); if even the player cannot be read, the view keeps the previous frame; never a crash.
+- Given a second intermission (the next match on the same map, a new map, a reconnect), then the spot
+  is chosen afresh and never reused from an earlier intermission or map; within one intermission the
+  view does not jump.
+- Given a map with intermission spots, then the spots reach the client (invisible, the anti-wallhack
+  culling P13q intact), unless the architect finds that a large change, in which case it is recorded
+  as a follow-up and the fallback above holds.
+- Given any match end (free-for-all, team deathmatch, classic on the kill limit and on the time
+  limit, a round mode at its map end), then neither the client nor the server crashes at the start,
+  during or at the end of the intermission, including the map change after it; any other crash cause
+  the architect finds at intermission is fixed or recorded as a follow-up.
+- Edge: maps with 0, 1 and several (more than 16 too) spots; two intermissions and map changes in a
+  row in one client session. Self-test (test build): the spot choice as a pure function (0 spots ->
+  player view, 1 -> it, n -> always one of them, every one reached over many draws, never out of
+  range, never NULL; a new intermission chooses again). Evidence (test build, `TF_LOADOUT_DIR` set):
+  at least 5 consecutive match ends with bots, each through the intermission and the map change, with
+  an intermission followed by a map change twice in a row; a log line per intermission naming the
+  spot or "player view"; screenshots of the view on a map with spots and one without; a single-player
+  level-change intermission only if a stock map in the dev install has one (else stated as skipped);
+  a real-build smoke run.
+
+### Out of scope / assumptions
+Engine changes, a new intermission screen or scoreboard, the match limits, the intermission length
+(`mp_chattime`), the map-change rules, the server's death-camera spot unless found involved.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15be1-intermission-view-crash | F15be.1 | Must | none (P15bd.1 done) | to do |
+
+### Open questions
+None open (all 8 decided by the main session 2026-12-15; see the goal).
+
+## P15bf - the UMP-45 (Counter-Strike 1.6 spread and damage)
+
+Goal: `p15bf-ump45/goal.md` (approved by the main session 2026-12-15 on the human's authorization, 12 of
+12 questions resolved, every recommendation accepted). Task folder: `p15bf1-ump45`. The human's request
+(2026-12-15): "I have D:\big-projects\tactical-force\skins\build_ump45, create UMP-45 (based on CS 1.6
+spread and damage), sound could be found at: C:\Users\Techbank Software\Downloads\acogump\sound". The
+human's models already hold every sequence the rules require (v_: the named 11-animation set; p_: idle,
+idle_empty); no model gap.
+
+### F15bf.1 - The UMP-45 sub-machine gun (Must)
+As a player, I want to choose and fight with a UMP-45 that shoots like the Counter-Strike 1.6 UMP45, so
+that I have a hard-hitting .45 sub-machine gun in my loadout.
+- Given a UMP-45 in hand, when I fire, then each hit does the CS UMP45 damage (30, range modifier 0.82,
+  distance 8192) with the CS UMP45 spread (0.04 x accuracy on the ground, 0.24 x accuracy in the air,
+  accuracy shotsFired^2 / 210 + 0.5 capped at 1.0) and the CS UMP45 recoil (air, moving, ducking and
+  standing tables), 0.1 s between rounds in Full-Auto; the values are verified against the pinned
+  ReGameDLL source and cited.
+- Given Full-Auto (the mode it is born in, and the mode of an armoury UMP-45), when I press T, then it
+  switches to Semi, and T again back to Full-Auto; one pull in Semi fires one round.
+- Given a 25-round magazine with at least one round left, when I reload, then it holds 25 + 1; from
+  empty, 25. Rounds come from the shared .45 ACP reserve (carry limit 100, with the HK USP and the
+  MAC-10); a new UMP-45 brings 25 loaded + 75 reserve.
+- Given sustained fire, then it loses accuracy with the defaults (1 % per round, min 70 %, stable 1.5 s,
+  1.2 s crouched); it has no rate-of-fire range.
+- Given it is carried, then the player's speed drops by its real weight (3.0 kg) through the real-life
+  speed rules, never a CS speed.
+- Given the human's v_ model, then all 11 named animations play (draw_initial the first time, draw,
+  draw_empty, shoot, shoot_empty, reload, reload_empty, idle, idle_empty, holster, holster_empty) and
+  the view tilts by its target_view bone; the model's reload and bolt sounds play, the fire sound is the
+  download's UMP-45 shot, an empty pull clicks.
+- Given the loadout menu, then the UMP-45 can be chosen in the Primary slot and is given at spawn from
+  it; it is dropped, picked up and carried on the back like every primary, and lies on the ground with
+  its p_ model; the back and ground placement is tuned by eye and approved from screenshots.
+- Given a map's armoury item 23 (or a `weapon_ump45` placed or given by game_player_equip), then it
+  gives the UMP-45; the FGD lists item 23 and the "Give UMP-45 [TF]" key.
+- Given a multiplayer match, then bots of the sub-machine gunner class can carry and use it.
+- Given single-player and multiplayer, then everything above behaves the same, including dropping it
+  while a secondary is carried (the secondary is selected).
+- Edge: on fy_ / aim_ maps it is not given at spawn (melee only) but can be picked up; picking it up
+  while another primary is carried follows the slot rule; it is not on the as_ ban list; a Full-Auto
+  burst that empties the magazine ends with shoot_empty and one dry click on the next press; a missing
+  sound file only prints a warning. Evidence (test build, `TF_LOADOUT_DIR` set): self-tests green; SP
+  and MP runs showing the animations, both modes, a 25 + 1 and a 25 reload, holster, drop and pick-up,
+  armoury item 23; back and ground screenshots compared with the MP5's; a bot using it; a real-build
+  smoke run.
+
+### Out of scope / assumptions
+The ACOG and any sight, suppressor or attachment; NPCs carrying the UMP-45; editing or recompiling the
+human's models; the unused download sounds (ump45_boltback, boltpull, boltrelease); wall penetration; a
+fire-mode switch sound.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bf1-ump45 | F15bf.1 | Must | P15aw, P15ay.2, P15az.5 (done) | to do |
+
+### Open questions
+None open (all 12 decided by the main session 2026-12-15; see the goal).

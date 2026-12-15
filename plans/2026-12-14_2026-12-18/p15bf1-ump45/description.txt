@@ -1,0 +1,91 @@
+P15bf.1: the UMP-45 (Counter-Strike 1.6 UMP45 spread, damage and handling, Semi and Full-Auto, .45 ACP, round in the chamber), loadout, bots and armoury item 23
+
+Feature: F15bf.1 (features.md, P15bf). Goal: ../p15bf-ump45/goal.md (approved by the main session 2026-12-15 on the human's authorization,
+12 of 12 questions resolved).
+Depends on: none open. Builds on done work: P15aw (the TMP: Semi / Full-Auto SMG template), P15ay.2 (the Galil: the latest new-weapon
+template, model-baked sound names), P15az.5 (the ballistic shield: weapon id 43 and HUD position 19 are the last taken), P15au.1 (the gun base).
+
+THE HUMAN'S REQUEST (2026-12-15)
+"I have D:\big-projects\tactical-force\skins\build_ump45, create UMP-45 (based on CS 1.6 spread and damage), sound could be found at:
+C:\Users\Techbank Software\Downloads\acogump\sound"
+
+USER STORY
+As a player, I want to choose and fight with a UMP-45 that shoots like the Counter-Strike 1.6 UMP45, so that I have a hard-hitting .45
+sub-machine gun in my loadout.
+
+WHAT EXISTS (read only; the human builds the models, we never edit them)
+- build_ump45\v_ump45.mdl: right-handed, exactly the named 11-animation set (idle, idle_empty, draw, draw_initial, draw_empty, shoot,
+  shoot_empty, reload, reload_empty, holster, holster_empty), attachment 0 muzzle, 1 shell ejection, target_view attachments. Its sound
+  events play baked flat paths: weapons/ump45_boltpull.wav and weapons/ump45_boltslap.wav (draw_initial), weapons/ump45_clipout.wav and
+  weapons/ump45_clipin.wav (reload, reload_empty), weapons/ump45_boltslap.wav (reload_empty). draw and holster are silent.
+- build_ump45\p_ump45.mdl: idle and idle_empty on the CS player skeleton.
+- Sounds in C:\Users\Techbank Software\Downloads\acogump\sound\weapons\ump45\: ump45-1.wav (fire, stereo), ump45_clipout.wav and
+  ump45_clipin.wav (stereo), ump45_boltpull.wav and ump45_boltslap.wav (mono); ump45_boltback.wav, boltpull.wav, boltrelease.wav are not
+  played by the model.
+
+ACCEPTANCE CRITERIA
+- Handling (all Counter-Strike 1.6 UMP45, verified against the pinned ReGameDLL source and cited per value; if that source is not on this
+  machine the architect may fetch ReGameDLL's UMP45 source, read only):
+  - a hit does damage 30 with range modifier 0.82 over distance 8192 (penetration is not modelled, as every TF gun); these are the UMP45's
+    own numbers, not the HK USP's or the MAC-10's .45 numbers;
+  - 0.1 s between rounds in Full-Auto;
+  - spread 0.04 x accuracy on the ground, 0.24 x accuracy in the air; accuracy = shotsFired^2 / 210 + 0.5, capped at 1.0, starting at 0;
+  - recoil (up_base, lat_base, up_mod, lat_mod, up_max, lat_max, dir_change): air 0.125, 0.65, 0.55, 0.0475, 5.5, 4.0, 10; moving 0.55,
+    0.3, 0.225, 0.03, 3.5, 2.5, 10; ducking 0.25, 0.175, 0.125, 0.02, 2.25, 1.25, 10; standing 0.275, 0.2, 0.15, 0.0225, 2.5, 1.5, 10;
+  - the CS reload time (3.5 s) and deploy time are only fallbacks: every animation length is read from the human's v_ model; dry-fire
+    delay 0.2 s.
+  (The values above are stated from the CS 1.6 UMP45; where the source differs, the source wins and the architect records the difference.)
+- Magazine 25 with a round in the chamber: a reload with at least 1 round loaded gives 25 + 1, from empty 25.
+- Fire modes: Semi and Full-Auto, switched with T; it is born in Full-Auto; an armoury UMP-45 is in Full-Auto; one pull in Semi fires one
+  round; holding the trigger in Full-Auto fires continuously.
+- Sustained-fire accuracy uses the defaults (drop 1 % per round, min 70 %, stable 1.5 s, 1.2 s crouched); no rate-of-fire range.
+- Ammo: .45 ACP, the one reserve shared with the HK USP and the MAC-10 (carry limit 100); a new UMP-45 brings 25 loaded + 75 reserve.
+- Movement speed: from its real weight, 3.0 kg (about 2.3 kg empty + a loaded 25-round magazine), through the real-life speed rules,
+  never a CS speed.
+- All 11 named animations play from the human's v_ model (draw_initial on the first draw); the view tilts by its target_view bone during
+  draw, reload and holster.
+- Identity: class weapon_ump45 (the Counter-Strike class name), asset code ump-45, wire token ump45, display name "UMP-45", weapon id 44,
+  Primary slot (key 1, HUD position 20), weapon class SubmachineGun, third-person hold "carbine" (the CS UMP45 hold). Assets:
+  models/weapons/ump-45/{v,p}_ump-45.mdl installed by "call :skin ump-45 ump45".
+- Sounds (installed only by scripts\import-dev-assets.bat, never committed):
+  - fire: ump45-1.wav as sound/weapons/ump-45/ump-45.wav;
+  - the model's sounds under its baked names (an accepted deviation from the naming rule, as the Galil and the TMP):
+    sound/weapons/ump45_clipout.wav, ump45_clipin.wav, ump45_boltpull.wav, ump45_boltslap.wav;
+  - the three stereo files (fire, clipout, clipin) are installed as 16-bit mono (the fire sound is a positional world sound; the engine
+    does not pan stereo);
+  - dry fire: the Counter-Strike rifle click as sound/weapons/ump-45/dryfire_ump-45.wav;
+  - ump45_boltback.wav, boltpull.wav and boltrelease.wav are not installed; draw and holster stay silent.
+- HUD: the Counter-Strike UMP45 cells of the installed CS 640hud sprites as sprites/weapons/ump-45/{select,select-active}_ump-45.spr; the
+  existing .45 ACP ammo icon and shell are used.
+- Loadout: a catalogue row in the Primary slot; it can be chosen in a loadout and is given at spawn from it.
+- Back and ground: content/tactical-force/data/weapons/weapon_ump45.json with a backWeapon slot 0 row and a ground row, tuned by eye in game
+  and approved from screenshots (back: right side and behind-right, standing; ground: standing view and close side view), checked side by
+  side against the MP5's before being reported as done.
+- Every gun's ballistics row: the UMP-45 has its row (weapon, bullet type, 1 pellet per pull), so bots know it hurts a shield holder as a
+  gun does.
+- armoury_entity: item 23 (ReGameDLL ARMOURY_UMP45) gives the UMP-45 in Full-Auto; the FGD content/tactical-force/tactical-force-cs.fgd
+  lists 23: "weapon_ump45 (CS UMP45) [TF]", its header comment adds item 23 to the added and kept items, and the weapon_ump45 key of
+  game_player_equip reads "Give UMP-45 [TF]" (CRLF kept).
+- Bots of the sub-machine gunner class can carry and use it (bots are multiplayer only); a bot's default spawn loadout stays the HK USP and
+  the knife.
+- Single-player and multiplayer behave the same, including dropping the UMP-45 while a secondary is carried (the secondary is selected) and
+  picking it up while another primary is carried.
+- Evidence: self-tests green in the test build (the model-completeness, catalogue, ballistics, chamber, back-weapon and ground tests cover
+  the UMP-45); test-build runs in single-player and multiplayer (worktree install, TF_LOADOUT_DIR scratch) showing draw_initial, firing in
+  Semi and Full-Auto, a 25 + 1 reload and a 25 reload, holster, drop and pick-up while a secondary is carried, armoury item 23; the back
+  and ground screenshots; a bot carrying it in a multiplayer match; a real-build smoke run.
+
+EDGE CASES
+- A CS map's weapon_ump45 (placed, or a game_player_equip key) gives the TF UMP-45 (same class name).
+- On fy_ / aim_ maps it is not given at spawn (melee only) but can be picked up from an armoury or the floor.
+- Picking it up while carrying another primary follows the slot rule (refused, the item stays), in single-player and multiplayer.
+- A Full-Auto burst that empties the magazine ends with shoot_empty and one dry click on the next press, never a click per frame.
+- The .45 ACP reserve is shared: firing the UMP-45 lowers the reserve the USP and the MAC-10 use; the carry limit stays 100 whatever is
+  carried.
+- On as_ maps it is not banned (it is neither a sniper rifle nor a shield).
+- A missing sound file only prints a console warning (no crash, no Host_Error).
+
+OUT OF SCOPE
+- The ACOG and any sight, suppressor or attachment (the download is an ACOG UMP; the human's model has the ACOG removed).
+- NPCs carrying the UMP-45; editing or recompiling the human's models; the unused download sounds; wall penetration; a fire-mode switch
+  sound; a 2-round burst mode.
