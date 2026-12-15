@@ -1,0 +1,45 @@
+# r_smoke (hl-wt p15bi2, test build unless noted; TF_LOADOUT_DIR scratch; TF_NO_MOUSE=1; host port 27115, joiners through scripts\run.bat TF_INSTANCE)
+### host engine.log
+72:TFBUILD kind=game side=server
+176:TFBUILD kind=game side=client
+340:TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_dust2_cz setting="ffa"
+539:TFHANDSHAKE accept name="Player" version=1.0.0
+675:TFMODE client mode=3
+683:client connected at 1.10 sec
+945:TFMELEE set w=knife model=read missing=none side=client t=2.042
+3733:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=11.582
+7167:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=24.008
+10299:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=35.567
+13812:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=48.725
+18591:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=65.704
+21697:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=76.113
+25828:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=89.995
+32368:TFMATCH handover mode=free-for-all
+32369:TFINTERMISSION server begin rules=multiplay mode=free-for-all map=de_dust2_cz spots=0
+32370:TFINTERMISSION client n=1 view=player-view ent=-1 spots=0/0 origin=118.5 2402.9 -100.0 angles=0.0 255.0 0.0 map=maps/de_dust2_cz.bsp eye=predicted
+32445:TFHANDSHAKE accept name="Player (1)" version=1.0.0
+32510:TFINTERMISSION join player=10 bot=0 team=none spot=info_player_deathmatch ent=123 origin=-544 -896 193 angles=0.0 43.0 0.0
+32521:TFINTERMISSION inithud player=10 bot=0
+33185:TFNEXTMAP current=de_dust2_cz kind=de_ candidates=1 skipped=0 next=de_crossfire why=random
+33186:CHANGE LEVEL: de_crossfire
+33212:TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_crossfire setting="ffa"
+33264:TFHANDSHAKE accept name="Player" version=1.0.0
+33298:TFHANDSHAKE accept name="Player" version=1.0.0
+33371:TFMODE client mode=3
+33378:client connected at 0.22 sec
+33379:TFMELEE set w=knife model=read missing=none side=client t=1.016
+33380:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=1.016
+37342:TFMELEE draw w=knife seq=2 len=1.0000 src=model side=client t=14.085
+### j1 engine.log
+72:TFBUILD kind=game side=server
+176:TFBUILD kind=game side=client
+315:===STEP-j1-1 
+593:client connected at 4.92 sec
+607:TFMODE client mode=3
+612:TFINTERMISSION client n=1 view=player-view ent=-1 spots=0/0 origin=-544.0 -896.0 211.2 angles=0.0 43.0 0.0 map=maps/de_dust2_cz.bsp eye=predicted
+667:===STEP-j1-2 
+1329:client connected at 1.10 sec
+1348:TFMODE client mode=3
+1585:TFMELEE set w=knife model=read missing=none side=client t=3.144
+### screenshots taken (diff of scrshots before/after)
+> de_dust2_cz_shot0033.png
