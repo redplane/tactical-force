@@ -1,0 +1,40 @@
+PASS tf_test_ffa HasTeams is false and every player is Unassigned (no team name, pev->team 0)
+PASS tf_test_ffa PlayerRelationship is GR_NOTTEAMMATE for bot-bot, bot-host and host-bot
+PASS tf_test_ffa a bot sees every other living player as hostile
+PASS tf_test_ffa a bot is never hostile to himself
+PASS tf_test_ffa a player damages every other player with mp_friendlyfire 0 (no teams)
+PASS tf_test_ffa FPlayerCanRespawn is always false
+PASS tf_test_ffa a dropped weapon stays 15 s in free-for-all (the setting is ignored)
+PASS tf_test_ffa a respawned player is protected
+PASS tf_test_ffa the glow shell is white, amount 16
+PASS tf_test_ffa an enemy cannot hurt the protected player
+PASS tf_test_ffa the protected player hurts an unprotected enemy (his damage counts)
+PASS tf_test_ffa the protection ends and the glow is cleared
+PASS tf_test_ffa after the protection an enemy hurts him
+PASS tf_test_ffa a kill of another player adds 1 frag and a later reach
+PASS tf_test_ffa a suicide changes no frags (never subtracts)
+PASS tf_test_ffa a world death changes no frags
+PASS tf_test_ffa a kill in the end screen changes no frags
+PASS tf_test_ffa the end screen blocks player damage
+PASS tf_test_ffa 16 spawn picks use spawn points of both classes (map has both)
+PASS tf_test_ffa a spawn pick away from the enemies finds a spot
+PASS tf_test_ffa jointeam is answered (no teams) and changes nothing
+PASS tf_test_ffa another command is not handled
+PASS tf_test_ffa a player at the frag limit ends the match at once and wins
+PASS tf_test_ffa the winner sees mission_success, every other human mission_failed
+PASS tf_test_ffa after the end pause the match hands over to the map change (one request, no restart on the same map)
+PASS tf_test_ffa the hand-over is asked for once
+PASS tf_test_ffa the next match (started by the self-test) zeroes frags and deaths
+PASS tf_test_ffa in the next match every player is respawned and protected
+PASS tf_test_ffa clock out, a tie: the player who reached the score first wins
+PASS tf_test_ffa a bot won: every human sees mission_failed
+PASS tf_test_ffa the tie-break win hands over to the map change too
+PASS tf_test_ffa clock out, nobody scored: a draw (no image)
+PASS tf_test_ffa a draw sends no mission image
+PASS tf_test_ffa the draw hands over to the map change
+PASS tf_test_ffa the self-test's own next match is live
+PASS tf_test_ffa the leader is the top scorer (TFRound top slot and score)
+PASS tf_test_ffa a protected bot is protected
+PASS tf_test_ffa a disconnect clears the protection, the glow, the reach and the model pick
+PASS tf_test_ffa the leader's disconnect hands the top slot on
+tf_test_ffa: 39 passed, 0 failed

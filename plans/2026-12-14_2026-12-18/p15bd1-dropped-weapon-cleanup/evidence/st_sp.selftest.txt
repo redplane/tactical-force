@@ -1,0 +1,37 @@
+tf_weapons_selftest: 1171 passed, 0 failed
+TFDROPTEST start all rules=sp
+TFDROPTEST cap PASS 130 drops -> CountDropped() == 128
+TFDROPTEST cap PASS the first 2 boxes are removed
+TFDROPTEST cap PASS the 3rd and the 130th box are live
+TFDROPTEST cap PASS exactly 2 cap removals
+TFDROPTEST redrop PASS the player took the 3rd-oldest box
+TFDROPTEST redrop PASS the re-dropped weapon is a new box with the newest drop sequence
+TFDROPTEST redrop PASS 128 counted after the re-drop
+TFDROPTEST redrop PASS one more drop removes the oldest original
+TFDROPTEST redrop PASS the re-dropped box stays
+TFDROPTEST redrop PASS still 128
+TFDROPTEST keep PASS the C4 box, the VIP box and a live grenade exist
+TFDROPTEST keep PASS the C4 box is never removed
+TFDROPTEST keep PASS the VIP's box is never removed
+TFDROPTEST keep PASS the live grenade stays
+TFDROPTEST keep PASS the carried weapon stays
+TFDROPTEST keep PASS the map's armoury items are unchanged
+TFDROPTEST keep PASS CountDropped() == 128 after 140 drops
+TFDROPTEST keep PASS the C4 box has no expiry think
+TFDROPTEST keep PASS the VIP's box has no expiry think
+TFDROPTEST rule PASS SP: no expiry think
+TFDROPTEST rule PASS the cap applies in this rules class too
+TFDROPCLEAN backstop used=1848 max=2048 margin=205 removed=3 left=17
+TFDROPTEST backstop PASS 5 edicts missing -> the 3 oldest boxes removed (low-edicts)
+TFDROPTEST backstop PASS one TFDROPCLEAN backstop event
+TFDROPTEST backstop PASS exactly the margin free -> nothing removed
+TFDROPTEST race PASS Remove returns true on a live box
+TFDROPTEST race PASS (a) removed first: the player gets nothing, the weapon entity is removed
+TFDROPTEST race PASS Remove on a removed box returns false
+TFDROPTEST race PASS (b) taken first: Remove returns false
+TFDROPTEST race PASS (b) the player holds exactly 1 and the weapon is not removed
+TFDROPTEST race PASS (c) take the oldest, then the 129th drop: one weapon owned, no duplicate
+TFDROPTEST race PASS (c) 128 counted, nothing else removed (the taken box already freed a slot)
+TFDROPTEST race PASS (c) the 129th drop first removes the oldest: the touch gives nothing
+TFDROPTEST race PASS (c) 128 counted
+TFDROPTEST summary passed=33 failed=0 rules=sp
