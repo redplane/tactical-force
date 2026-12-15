@@ -51,28 +51,37 @@ No schema change, no diagram change, no new environment variable.
 2. The stop rule: if `kpm` is below half the baseline, or any criterion still fails after the third match, I stop and report the numbers without tuning.
 3. Line numbers in the design are from tf-base-231 and will be re-read in the code; no behavioural deviation expected.
 
-## Implementation result (STOP RULE FIRED: not merged, not tagged)
+## Implementation result
 
-**Built as planned:** the pure files `tf_bot_roam.{h,cpp}`, `Memory::Best( now, includeServer )`, `RoamCandidate::pos`, `tf_bot_roam_run.{h,cpp}`, `tf_bot_roam_test.cpp`, the brain/PickGoal/nav/manager wiring, three self-tests, `TACTICAL_FORCE.md`. Fork branch `tf/p15bc2-bot-deathmatch-roaming` (rebased onto tf-base-232, pushed; no tag taken).
+**Built as planned:** `tf_bot_roam.{h,cpp}`, `Memory::Best( now, includeServer )`, `RoamCandidate::pos`, `tf_bot_roam_run.{h,cpp}`, `tf_bot_roam_test.cpp`, brain / PickGoal / nav / manager wiring, `TACTICAL_FORCE.md`.
+**Added by the human's decision 2026-12-15 (after the first evidence round):** a stuck fix. A roam destination is dropped (and avoided for 90 s) after **3 stuck re-plans on the same destination**
+(`RoamStuckCount`, `kRoamStuckLimit` 3) or after **8 s within 64 u of one spot while walking it** (`RoamProgress`; 8 s so it fires before the 15 s the tracker calls stuck). Log
+`TFBOT roam-abandon slot=<n> goal=<node> why=stuck|no-progress` (test build). Fork PR redplane/PrimeXT#234, tag tf-base-233.
 
-**Self-tests:** `tf_bot_selftest: 955 passed, 0 failed` (928 before the rebase = 908 + 20 new; 955 with P15bc.1's 27). No existing test changed.
+**Self-tests:** `tf_bot_selftest: 964 passed, 0 failed` (955 before the fix + 9: roam stuck count, roam progress, pick after a drop). No existing test changed.
 
-**Evidence (de_dust2_cz, test build, difficulty 1, 3 matches of 8 min per configuration, baseline = `tf_dev_bot_roam_legacy 1`; `evidence/summary-by-match.txt`):**
+**Evidence, de_dust2_cz, test build, difficulty 1, 8-minute matches, baseline = `tf_dev_bot_roam_legacy 1`** (`evidence/summary-by-match.txt`, `evidence/raw-summaries.txt`):
 
-| metric (3-match average) | TDM base | TDM roam | FFA base | FFA roam |
-|---|---|---|---|---|
-| server-hunts / follows | 276 / 109489 | 0 / 0 (ok) | 229 / 20757 | 0 / 0 (ok) |
-| cells | 79.7 | 155.3 (1.95x, ok) | 101.3 | 120.7 (1.19x, ok) |
-| cells-per-bot-min (need 1.3x) | 20.67 | 19.21 (0.93x, FAIL) | 17.59 | 16.53 (0.94x, FAIL) |
-| contact-cells (need 1.3x) | 14.7 | 37.0 (2.5x, ok) | 20.7 | 24.0 (1.16x, FAIL) |
-| contact-on-path | 96.9 % | 61.4 % (ok) | n/a | n/a |
-| kpm (need 0.5x) | 15.0 | 9.5 (0.63x, ok) | 33.0 | 29.0 (0.88x, ok) |
-| spread-ok (need 70 %) | 91 % (base) | 100 % (ok) | 83 % | 100 % (ok) |
-| stuck per 100 bot-min (base + 1) | 0 | 22.3 (FAIL) | 0 | 0.8 (ok) |
-| ping-pong of picks (5 %) | 2.3 % | 1.8 % (ok) | 0.5 % | 1.2 % (ok) |
+| 3-match average | TDM base | TDM roam (before fix) | TDM roam (with fix) | FFA base | FFA roam |
+|---|---|---|---|---|---|
+| server-hunts / follows | 276 / 109489 | 0 / 0 | 0 / 0 | 229 / 20757 | 0 / 0 |
+| distinct cells | 79.7 | 155.3 (1.95x) | 152 (1.9x) | 101.3 | 120.7 (1.19x) |
+| cells-per-bot-min | 20.67 | 19.21 (0.93x) | 21.6 (1.04x) | 17.59 | 16.53 (0.94x) |
+| contact-cells | 14.7 | 37.0 (2.5x) | 35.3 (2.4x) | 20.7 | 24.0 (1.16x) |
+| contact-on-path | 96.9 % | 61.4 % | 68.0 % (29 points lower) | n/a | n/a |
+| kills per minute | 15.0 | 9.5 (0.63x) | 10.7 (0.71x) | 33.0 | 29.0 (0.88x) |
+| spread-ok | 91 % | 100 % | 100 % | 83 % | 100 % |
+| stuck per 100 bot-min | 0 | 22.3 (FAIL) | **0, 0, 0 (ok)** | 0 | 0.8 |
+| ping-pong | 2.3 % | 1.8 % | ok | 0.5 % | 1.2 % |
 
-Difficulty 3 roam (1 match each): TDM cells 167, kpm 10.4, stuck 4.1; FFA cells 142, kpm 28.2, stuck 0. Classic: the match ends in `Host_Error: SV_AllocEdict: no free edicts (max is 2048)` (dropped weapons accumulate with no round cleanup); the legacy classic baseline run was queued to show whether this predates the change (see the final report).
+Stuck re-measure (TDM roam with the fix, 3 matches): 0 / 0 / 0 stuck, 3 / 2 / 1 abandons: passes (baseline + 1 = 1 per 100 bot-min). Difficulty 3 roam (1 match each, before the fix): TDM cells 167, kpm 10.4; FFA cells 142, kpm 28.2.
 
-**Failed criteria after the third match:** cells-per-bot-min in both modes (the baseline hunters run straight lines so they cross as many cells per minute as roaming bots, which pause on arrival: the 1.3x is structurally out of reach), TDM stuck, FFA contact-cells. Not tuned (design stop rule): the human decides.
+**Accepted by the human 2026-12-15:** cells-per-bot-min (1.3x target: 0.93x TDM / 0.94x FFA before the fix, 1.04x TDM after) and the free-for-all contact-cells (1.16x against 1.3x). Recorded in `goal.md`, `features.md` and `architecture-design.md`.
 
-**Not run (stopped first):** the mission-mode checks, the no-waypoint map, the real-build smoke, the live screenshots.
+**Other checks (with the fix):**
+- P15bb.7 follower (`tf_test_botcover auto`, TDM, 1 shield carrier): `follow2`: follower found, still 100 % good, fire ok, walk 92 % good, 0 flips, exempt-holder ok; the final `spacing` stage FAILs on "second bot at 140 u+" (32 %), and the same stage also fails with `tf_dev_bot_roam_legacy 1` (72 %): the second bot is a free roamer now near the pair (the P15bb.7 evidence had it hunting). The follower-spacing-moves stay 0 (exempt). A first run had a follower flip (6 then 4) and one `fire fired=0`: P15bb.7 follower code is unchanged.
+- P15bb.5 spacing: spacing moves (wait / side / slide / narrow) still happen in the roam runs, same code, same counters as the legacy run.
+- Mission modes unchanged: de_dust2_cz bomb defuse, 5 rounds: `spread-picks 0`, Server hunts 33 (today's rule), 1 plant, no `Host_Error`; as_oilrig 2+ rounds: `spread-picks 0`, VIP rounds end (`vip-assassination`, `vip-no...`), `TFBOT split skipped why=one-target` as before.
+- No-waypoint map (fy_dust_c11, `tf_mode tdm`): `TFBOT nav=none`, bots `task=hold`, no crash.
+- Real-build smoke (`TF_EXPECT_KIND=game`): TDM 8 bots 3.3 min (25 kills), FFA 2.5 min (74 kills), bomb defuse 2 rounds ended, SP fy_dust_c11 loads; no `Host_Error`.
+- Classic (out of scope, separate task): `Host_Error: SV_AllocEdict: no free edicts (max is 2048)` with roaming AND with the legacy baseline (`tf_dev_bot_roam_legacy 1`): not caused by this task. Dropped weapons pile up as ground entities (about 2200 `TFWPOSE ground` and 1800 pickups in the log, item edicts reach 2047) because classic has no round restart to clear them.

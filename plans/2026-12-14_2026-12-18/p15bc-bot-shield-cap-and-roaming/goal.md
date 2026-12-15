@@ -120,3 +120,9 @@ be 30%"; free-for-all and classic apply the table to the total player count on t
   roaming; the P15bb.5 spacing is unchanged (it only applies near a fight).
 - [x] **Q16. A map with no waypoints.** **Decided by the main session, 2026-12-15:** behaviour as
   today (the bot holds); no roaming is possible.
+
+### P15bc.2 evidence thresholds: human decision (2026-12-15)
+Measured on de_dust2_cz, 3 matches of 8 min per configuration (see `../p15bc2-bot-deathmatch-roaming/implementation-plan.md`, "Implementation result"). **Accepted by the human
+2026-12-15:** cells-per-bot-min (the 1.3x target of `architecture-design.md` 5.4; measured 0.93x in team deathmatch and 0.94x in free-for-all: roaming bots pause on arrival, the baseline
+hunters run straight lines, so the cells crossed per minute do not rise; the distinct places visited do: 1.95x) and the free-for-all contact-cells (1.3x target, measured 1.16x:
+free-for-all first contacts were already spread over the map). The stuck criterion stays; a stuck fix was added (drop a roam destination after 3 stuck re-plans or 8 s without progress).

@@ -1,4 +1,16 @@
-tf_bot_selftest: 955 passed, 0 failed
+tf_bot_selftest: 964 passed, 0 failed
+PASS roam: no candidates -> -1
+PASS roam: skips the current node and nodes nearer than 512 u
+PASS roam: the weights spread the roll over the far nodes in order
+PASS roam: no far node -> any node but the current one
+PASS roam: only the current node -> -1; another -> it
+PASS roam: Rusher prefers goals, Careful camps, Normal both alike
+PASS roam: NaN and out-of-range rolls are clamped
+PASS roam: a normal pause is 1 to 4 s
+PASS roam: a camp pause is 5 to 12 s
+PASS roam: Rusher and Careful plain pauses
+PASS roam: Rusher and Careful camp pauses
+PASS roam: a bad roll gives the shortest pause
 PASS roam modes: team deathmatch, free-for-all and classic roam freely
 PASS roam modes: bomb defuse, elimination and VIP rounds do not
 PASS roam news: a Server entry starts a hunt only with no role and outside the roam modes
@@ -19,3 +31,12 @@ PASS roam spread: only the current node -> -1; another -> it
 PASS roam spread: no candidates -> -1
 PASS roam spread: NaN and out-of-range rolls are clamped
 PASS roam spread: the same inputs give the same pick
+PASS roam stuck: the third stuck re-plan on the same destination drops it
+PASS roam stuck: the count restarts after a drop
+PASS roam stuck: another destination restarts the count
+PASS roam stuck: no destination resets the count
+PASS roam stuck: Reset (a new pick) clears the count
+PASS roam progress: 8 s within 64 u of one spot -> stuck
+PASS roam progress: the watch restarts after it fires
+PASS roam progress: moving 64 u or more restarts the 8 s
+PASS roam stuck: a destination left out of the candidates is never picked
