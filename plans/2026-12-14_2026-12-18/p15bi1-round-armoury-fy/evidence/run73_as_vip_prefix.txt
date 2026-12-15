@@ -1,0 +1,65 @@
+1:================================================================================
+4:================================================================================
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+339:TFGAMERULES rules=multiplay deathmatch=1 mode=vip-assassination source=prefix map=as_oilrig setting=""
+693:TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+704:TFROUND start round=1 players=1 rebels=1 t=1.0
+5365:===AS-VIP-IS-HOST 
+5366:TFVIPTEST multiplayer pick: ok next VIP forced to client 1 (then tf_dev_round_restart draw)
+5367:TFROUND end winner=draw why=dev round=1 score=0-0 t=42.0
+5550:TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+5605:TFROUND start round=2 players=3 rebels=1 t=44.0
+7813:TFVIPTEST multiplayer status: ok mode=vip-assassination round=2 phase=2 vip=1 name="Player" state=alive zones=1 forced=0
+7814:TFROUNDTEST premise taker=Papa primary-before=1 [weapon_xm1014 ] vip=Player other=Anchor
+7817:PASS tf_test_round an armoury is created
+7818:PASS tf_test_round an untouched armoury needs no reset
+7824:TFARMOURY refused item=4 weapon=weapon_ak47 player=Papa reason=refuse-slot-full count=1
+7825:PASS tf_test_round a different weapon in the slot refuses the take
+7826:PASS tf_test_round a refused take is not counted by the reset
+7832:TFARMOURY take item=4 weapon=weapon_ak47 player=Papa result=take-weapon left=0 ent=40
+7833:PASS tf_test_round taking the armoury hides it
+7834:PASS tf_test_round a second player cannot take it again
+7835:TFARMOURY reset ent=40 item=4 taken=1 moved=0
+7836:PASS tf_test_round the reset reports a taken armoury
+7837:PASS tf_test_round the reset shows it again and makes it touchable
+7838:PASS tf_test_round the reset leaves it at its place
+7840:PASS tf_test_round a slid armoury goes home (not counted as taken)
+7843:TFVIP pickup refused player=1 what=weapon_ak47
+7844:PASS tf_test_round the VIP takes nothing (not counted)
+7851:TFVIP ban refused player=2 weapon=weapon_awp via=pickup
+7852:PASS tf_test_round a banned weapon is left (not counted)
+7854:PASS tf_test_round an unknown item stays removed
+7859:TFROUNDTEST map=as_oilrig rules=mp mode=vip-assassination skipped=0
+7860:tf_test_round: 13 passed, 0 failed
+7861:===AS-VIP-IS-BOT2 
+7862:TFVIPTEST multiplayer pick: ok next VIP forced to client 2 (then tf_dev_round_restart draw)
+7863:TFROUND end winner=draw why=dev round=2 score=0-0 t=9.0
+8109:TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+8163:TFROUND start round=3 players=3 rebels=1 t=54.0
+10370:TFVIPTEST multiplayer status: ok mode=vip-assassination round=3 phase=2 vip=2 name="Papa" state=alive zones=1 forced=0
+10371:TFROUNDTEST premise taker=Player primary-before=0 [] vip=Papa other=Anchor
+10374:PASS tf_test_round an armoury is created
+10375:PASS tf_test_round an untouched armoury needs no reset
+10380:TFARMOURY refused item=4 weapon=weapon_ak47 player=Player reason=refuse-slot-full count=1
+10381:PASS tf_test_round a different weapon in the slot refuses the take
+10382:PASS tf_test_round a refused take is not counted by the reset
+10387:TFARMOURY take item=4 weapon=weapon_ak47 player=Player result=take-weapon left=0 ent=13
+10388:PASS tf_test_round taking the armoury hides it
+10389:PASS tf_test_round a second player cannot take it again
+10390:TFARMOURY reset ent=13 item=4 taken=1 moved=0
+10391:PASS tf_test_round the reset reports a taken armoury
+10392:PASS tf_test_round the reset shows it again and makes it touchable
+10393:PASS tf_test_round the reset leaves it at its place
+10395:PASS tf_test_round a slid armoury goes home (not counted as taken)
+10398:TFVIP pickup refused player=2 what=weapon_ak47
+10399:PASS tf_test_round the VIP takes nothing (not counted)
+10406:TFVIP ban refused player=1 weapon=weapon_awp via=pickup
+10407:PASS tf_test_round a banned weapon is left (not counted)
+10409:PASS tf_test_round an unknown item stays removed
+10410:TFROUNDTEST map=as_oilrig rules=mp mode=vip-assassination skipped=0
+10411:tf_test_round: 13 passed, 0 failed
+10412:===SELFTESTS-DONE 
+10914:================================================================================
+10917:================================================================================
+(TFARMOURY reset lines with taken=0 moved=1 omitted: 2)

@@ -1,0 +1,32 @@
+1:================================================================================
+4:================================================================================
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+329:TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=fy_dust_c11 setting=""
+766:TFARMOURY take item=0 weapon=weapon_mp5navy player=Player result=take-weapon left=0 ent=50
+818:===SP-ARMOURIES 
+881:TFARMOURY summary total=62 shown=61 taken=1 t=5.5
+882:===SP-SELFTEST 
+883:TFROUNDTEST premise taker=Player primary-before=1 [weapon_mp5navy ] vip=none other=none
+886:PASS tf_test_round an armoury is created
+887:PASS tf_test_round an untouched armoury needs no reset
+891:TFARMOURY refused item=4 weapon=weapon_ak47 player=Player reason=refuse-slot-full count=1
+892:PASS tf_test_round a different weapon in the slot refuses the take
+893:PASS tf_test_round a refused take is not counted by the reset
+898:TFARMOURY take item=4 weapon=weapon_ak47 player=Player result=take-weapon left=0 ent=106
+899:PASS tf_test_round taking the armoury hides it
+900:SKIP tf_test_round a second player cannot take it again: no second living player
+901:TFARMOURY reset ent=106 item=4 taken=1 moved=0
+902:PASS tf_test_round the reset reports a taken armoury
+903:PASS tf_test_round the reset shows it again and makes it touchable
+904:PASS tf_test_round the reset leaves it at its place
+906:PASS tf_test_round a slid armoury goes home (not counted as taken)
+907:SKIP tf_test_round the VIP takes nothing (not counted): no living VIP in this mode
+908:SKIP tf_test_round a banned weapon is left (not counted): the AWP is not banned in this mode
+910:PASS tf_test_round an unknown item stays removed
+914:TFROUNDTEST map=fy_dust_c11 rules=sp mode=classic skipped=3
+915:tf_test_round: 10 passed, 0 failed
+916:===SELFTESTS-DONE 
+1019:================================================================================
+1022:================================================================================
+(TFARMOURY reset lines with taken=0 moved=1 omitted: 1)
