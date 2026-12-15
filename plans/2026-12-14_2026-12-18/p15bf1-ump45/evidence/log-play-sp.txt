@@ -1,0 +1,82 @@
+681:TFWANIM draw w=ump-45 role=draw_initial seq=3 len=1.5000 src=model side=server p=1
+684:TFPICKUP weapon_hkusp added, still holding weapon_ump45 (no auto-switch)
+686:TFPICKUP weapon_knife added, still holding weapon_ump45 (no auto-switch)
+699:TFWANIM draw w=ump-45 role=draw_initial seq=3 len=1.5000 src=model side=client t=1.006
+792:===PLAY loadout 
+793:===PLAY full-auto 1 s 
+797:TFSHOT fire clip=24 mode=full-auto
+812:TFSHOT fire clip=23 mode=full-auto
+821:TFSHOT fire clip=22 mode=full-auto
+830:TFSHOT fire clip=21 mode=full-auto
+839:TFSHOT fire clip=20 mode=full-auto
+847:TFSHOT fire clip=19 mode=full-auto
+855:TFSHOT fire clip=18 mode=full-auto
+863:TFSHOT fire clip=17 mode=full-auto
+871:TFSHOT fire clip=16 mode=full-auto
+879:TFSHOT fire clip=15 mode=full-auto
+888:===PLAY to semi 
+889:TFTRIGGER switch w=ump-45 from=full-auto to=semi side=client
+890:TFTRIGGER switch w=ump-45 from=full-auto to=semi side=server
+893:===PLAY semi 3 pulls 
+896:TFSHOT fire clip=14 mode=semi
+904:TFSHOT fire clip=13 mode=semi
+912:TFSHOT fire clip=12 mode=semi
+920:===PLAY back to full-auto 
+921:TFTRIGGER switch w=ump-45 from=semi to=full-auto side=client
+922:TFTRIGGER switch w=ump-45 from=semi to=full-auto side=server
+925:===PLAY empty the magazine and hold 
+928:TFSHOT fire clip=11 mode=full-auto
+936:TFSHOT fire clip=10 mode=full-auto
+944:TFSHOT fire clip=9 mode=full-auto
+952:TFSHOT fire clip=8 mode=full-auto
+960:TFSHOT fire clip=7 mode=full-auto
+968:TFSHOT fire clip=6 mode=full-auto
+976:TFSHOT fire clip=5 mode=full-auto
+984:TFSHOT fire clip=4 mode=full-auto
+992:TFSHOT fire clip=3 mode=full-auto
+1000:TFSHOT fire clip=2 mode=full-auto
+1008:TFSHOT fire clip=1 mode=full-auto
+1016:TFSHOT fire clip=0 mode=full-auto
+1022:TFSHOT dry click (clip 0) latch=1
+1026:===PLAY reload from empty 
+1028:TFRELOAD start clip=0 reserve=100 target=25 load=25
+1035:TFRELOAD done clip=25 reserve=75
+1038:===PLAY fire 5 then reload with rounds left 
+1041:TFSHOT fire clip=24 mode=full-auto
+1049:TFSHOT fire clip=23 mode=full-auto
+1057:TFSHOT fire clip=22 mode=full-auto
+1065:TFSHOT fire clip=21 mode=full-auto
+1073:TFSHOT fire clip=20 mode=full-auto
+1082:TFRELOAD start clip=20 reserve=75 target=26 load=6
+1088:TFRELOAD done clip=26 reserve=69
+1091:===PLAY switch to usp fire reload shared reserve 
+1093:TFWANIM holster w=ump-45 role=holster seq=9 len=0.4333 src=model side=client t=47.995
+1094:TFWANIM holster w=ump-45 role=holster seq=9 len=0.4333 src=model side=server p=1
+1095:TFSWITCH holster-start from=ump-45 to=hk-usp len=0.4333 side=server p=1
+1097:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=client t=48.428
+1098:TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=client t=48.445
+1099:TFSWITCH complete from=ump-45 to=hk-usp side=server p=1
+1101:TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+1116:TFSHOT fire clip=11
+1120:TFSHOT punch pitch=-2 now=-2
+1129:TFRELOAD start clip=11 reserve=69 target=13 load=2
+1135:TFRELOAD done clip=13 reserve=67
+1138:===PLAY back to ump then drop 
+1140:TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=client t=58.202
+1141:TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+1142:TFSWITCH holster-start from=hk-usp to=ump-45 len=0.4333 side=server p=1
+1143:TFWANIM draw w=ump-45 role=draw seq=2 len=1.0333 src=model side=client t=58.635
+1144:TFWANIM draw w=ump-45 role=draw seq=2 len=1.0333 src=model side=client t=58.653
+1145:TFSWITCH complete from=hk-usp to=ump-45 side=server p=1
+1146:TFWANIM draw w=ump-45 role=draw seq=2 len=1.0333 src=model side=server p=1
+1155:TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+1156:TFDROP weapon_ump45 dropped, now holding weapon_hkusp
+1157:TFTRIGGER drop w=ump-45 mode=full-auto player=1
+1160:TFDROP weapon_ump45 clip=26 reserve-packed=0 reserve-left=67 (single-player: stays)
+1170:===PLAY after drop 
+1174:TFPICKUP weapon_mp5navy added, still holding weapon_hkusp (no auto-switch)
+1175:TFSWITCH instant from=hk-usp to=mp5-navy side=server p=1
+1177:TFWANIM draw w=mp5-navy role=draw_initial seq=3 len=2.1892 src=model side=server p=1
+1191:===PLAY walk over dropped ump with mp5 held 
+1197:TFDROP slot 0: weapon_ump45 refused (refuse)
+1200:===PLAY done 
