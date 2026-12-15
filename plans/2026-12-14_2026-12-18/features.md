@@ -624,3 +624,17 @@ the knife-only spawn rule, the map-change rules, the P15be.1 spot choice (reused
 
 ### Open questions
 None open (all 7 decided by the main session 2026-12-15; see the goal).
+
+## P15bj - no sprays
+
+The human's request (2026-12-15). Task folder: `p15bj1-remove-spray`.
+
+### F15bj.1 - Sprays are not supported (Must)
+- Given the Customize screen, then it shows the player name and the Crosshair section only (no spray image, no logo colour).
+- Given a player in SP or MP who presses the spray key (`impulse 201`), then nothing is painted and nothing is played; an uploaded
+  custom logo is never used; the Controls list has no spray row.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bj1-remove-spray | F15bj.1 | Must | P15bg.1 (done) | done (PrimeXT #245, tf-base-244) |
