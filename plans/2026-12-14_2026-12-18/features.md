@@ -453,7 +453,7 @@ Engine changes, a new intermission screen or scoreboard, the match limits, the i
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
-| 1 | p15be1-intermission-view-crash | F15be.1 | Must | none (P15bd.1 done) | to do |
+| 1 | p15be1-intermission-view-crash | F15be.1 | Must | none (P15bd.1 done) | done (PrimeXT #243, tf-base-242) |
 
 ### Open questions
 None open (all 8 decided by the main session 2026-12-15; see the goal).
