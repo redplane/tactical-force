@@ -1,0 +1,32 @@
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=maps/de_dust2_cz.spawns.cfg result=used reason=used lines=32 parsed=32 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=32 min=2
+TFSPAWNFILETEST map=de_dust2_cz mode=free-for-all rules=mp
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=maps/de_dust2_cz.spawns.cfg result=used reason=used lines=32 parsed=32 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=32 min=2
+PASS tf_test_spawnfile mode gate: active only in a file mode (multiplayer) with a valid file
+PASS tf_test_spawnfile modes without files keep the map spawns (off, no points)
+PASS tf_test_spawnfile points match the load and pass the world check
+PASS tf_test_spawnfile picks are file points (32 of 32, at least 4 distinct)
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile the spawn view is the file's view (pitch included, roll 0, fixangle), not the body angles
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile a 6-column point uses its body angles as the view
+PASS tf_test_spawnfile the spawn places the player on the file point (origin + 1 z, v_angle = angles, fixangle)
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=selftest result=fallback reason=empty lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile an empty text is no file (empty)
+PASS tf_test_spawnfile map spots keep the level view (v_angle 0, spot angles)
+PASS tf_test_spawnfile world check: a map spot is Ok
+PASS tf_test_spawnfile world check: a point 18 below the floor rest is Lifted to the rest origin
+PASS tf_test_spawnfile world check: a point outside the world is Solid
+PASS tf_test_spawnfile world check: a spot 2000 up is Solid or NoFloor
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile an occupied point is skipped (16 picks, only the free point)
+PASS tf_test_spawnfile all points occupied: the file gives no point (no telefrag)
+PASS tf_test_spawnfile all points occupied: the mode falls back to a map spot, nobody took damage
+SKIP tf_test_spawnfile team filter / team fallback: not team deathmatch
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=selftest result=fallback reason=too-few lines=1 parsed=1 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile invalid text: 1 good point -> too-few, no points
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=selftest result=fallback reason=empty lines=2 parsed=0 bad=2 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile invalid text: garbage -> empty, bad lines counted
+TFSPAWNFILE map=de_dust2_cz mode=free-for-all rules=mp file=maps/de_dust2_cz.spawns.cfg result=used reason=used lines=32 parsed=32 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=32 min=2
+PASS tf_test_spawnfile restored: the map's own file is loaded again
+tf_test_spawnfile: 19 passed, 0 failed
+tf_test_ffa: 39 passed, 0 failed
