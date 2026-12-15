@@ -512,7 +512,7 @@ fire-mode switch sound.
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
-| 1 | p15bf1-ump45 | F15bf.1 | Must | P15aw, P15ay.2, P15az.5 (done) | to do |
+| 1 | p15bf1-ump45 | F15bf.1 | Must | P15aw, P15ay.2, P15az.5 (done) | done (PrimeXT #241, tf-base-240) |
 
 ### Open questions
 None open (all 12 decided by the main session 2026-12-15; see the goal).
