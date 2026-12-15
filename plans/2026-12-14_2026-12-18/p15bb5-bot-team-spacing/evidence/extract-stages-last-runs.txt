@@ -1,0 +1,22 @@
+== stages
+TFBOTSPACINGTEST stage=pair started bots=6,4 enemy=5 difficulty=spacer,spacer gap=60 enemy-dist=800 ok
+TFBOTSPACINGTEST stage=pair started bots=2,4 enemy=3 difficulty=spacer,spacer gap=60 enemy-dist=800 ok
+TFBOTSPACINGTEST stage=pair t=6.7 gap=53 min=53 mean=91 fired=1,1 spacing-on=1,1 moves=11 FAIL
+TFBOTSPACINGTEST stage=exempt started bots=2,4 enemy=3 difficulty=spacer,spacer gap=60 enemy-dist=800 ok
+TFBOTSPACINGTEST stage=exempt t=5.0 b1-moves=0 b1-spacing-ever-on=0 (b2 moves 7) ok
+TFBOTSPACINGTEST stage=pair no open ground for the pair FAIL
+TFBOTSPACINGTEST stage=pair t=11.7 gap=60 min=58 mean=62 fired=1,1 spacing-on=0,1 moves=11 FAIL
+TFBOTSPACINGTEST stage=walk started bots=2,4 node=310 ok
+TFBOTSPACINGTEST stage=walk t=20.0 mean-gap=288 min-gap=38 reached=0,0 narrow-lines=0 moves=2 samples=78 FAIL
+TFBOTSPACINGTEST stage=narrow started bots=6,4 node=423 ok
+TFBOTSPACINGTEST stage=narrow t=20.0 mean-gap=115 min-gap=34 reached=0,0 narrow-lines=2 moves=14 samples=79 FAIL
+TFBOTSPACINGTEST stage=calm started bots=2,4 node=-1 ok
+TFBOTSPACINGTEST stage=calm t=15.0 moves=15 spacing-ever-on=1 FAIL
+== pair
+TFBOTSPACINGTEST stage=pair started bots=6,4 enemy=5 difficulty=spacer,spacer gap=60 enemy-dist=800 ok
+TFBOTSPACINGTEST stage=pair started bots=2,4 enemy=3 difficulty=spacer,spacer gap=60 enemy-dist=400 ok
+TFBOTSPACINGTEST stage=pair t=5.0 gap=72 min=42 mean=61 fired=0,1 spacing-on=1,1 moves=2 FAIL
+== shots
+TFBOTSPACINGTEST stage=pair started bots=6,4 enemy=5 difficulty=spacer,spacer gap=60 enemy-dist=800 ok
+TFBOTSPACINGTEST stage=pair started bots=2,4 enemy=3 difficulty=spacer,spacer gap=60 enemy-dist=800 ok
+TFBOTSPACINGTEST stage=pair t=10.6 gap=487 min=60 mean=187 fired=1,1 spacing-on=1,1 moves=16 ok
