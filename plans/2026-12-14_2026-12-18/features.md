@@ -559,3 +559,68 @@ The human's request (2026-12-15). Task folder: `p15bh1-trigger-selftest-crash`.
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
 | 1 | p15bh1-trigger-selftest-crash | F15bh.1 | Must | none | done (PrimeXT #244, tf-base-243) |
+
+## P15bi - the follow-ups left open by P15be.1 (round armoury test on fy_ maps, a player joining during the intermission)
+
+Goal: `p15bi-intermission-followups/goal.md` (approved by the main session 2026-12-15 on the human's
+authorization, 7 of 7 questions resolved; the human said "Fix the still open issues"). Task folders:
+`p15bi1-round-armoury-fy`, `p15bi2-intermission-late-joiner`. Source: the "Result (implemented)"
+section of `p15be1-intermission-view-crash/implementation-plan.md`.
+
+Shared terms: **intermission** = as in P15be; **armoury item** = a weapon the map maker placed on the
+floor (`armoury_entity`); **late joiner** = a player who connects, or finishes loading, while an
+intermission runs.
+
+### F15bi.1 - Armoury items on fy_ / aim_ maps are pickable and reset per round; the round test is right on every map kind (Must)
+As a player on a fy_ or aim_ map, I want to pick up the weapons lying on the map and find them back
+at the next round, so that the knife-only spawn still leads to a fight for the armoury weapons.
+- Given a fy_ or aim_ map (knife-only spawn, P15as.5), when a player touches an armoury item he can
+  take, then he gets the weapon and the item is hidden and not solid, as on every other map.
+- Given an armoury item taken during a round, when the next round starts, then it is back at its
+  place; an untaken item stays as it is; the same on every map kind.
+- Given `tf_test_round` failing 2 cases on fy_dust_c11 today ("taking the armoury hides it", "the
+  reset reports a taken armoury"), then the cause is found and stated: the game is fixed if the game
+  is wrong, the test if its premise does not hold on fy_ maps; the build before P15be.1 (tf-base-241)
+  is checked so the result states whether it is a regression.
+- Given `tf_test_round` in MP on de_dust2_cz, fy_dust_c11, an aim_ or cs_ map (only if one is
+  installed, else stated as skipped) and as_oilrig, then it passes with 0 failures; the pick-up and
+  reset are also shown in SP on fy_dust_c11.
+- Edge: the knife-only spawn itself is unchanged; an item a player cannot take (for example a weapon
+  of a slot he cannot hold, or a banned one on as_ maps) is left as today. Evidence (test build,
+  `TF_LOADOUT_DIR` set): the self-test runs above plus an in-game run on fy_dust_c11 with bots: a
+  player picks up a map armoury item, the next round starts, the item is back; a real-build smoke run.
+
+### F15bi.2 - A player who joins during the intermission sees the end-of-match view (Must)
+As a player who joins a server while a match has just ended, I want to see the same end-of-match
+screen as everyone else until the next map, so that I join cleanly and nothing breaks.
+- Given an intermission running, when a client connects, or finishes loading, then from the moment he
+  can see the game until the map change he sees the scoreboard and the fixed intermission camera like
+  everyone else: no weapon, no HUD beyond what the others see, he cannot move, shoot or spawn; his log
+  shows a `TFINTERMISSION client` line for that intermission.
+- Given a map with intermission spots, then his camera follows the P15be.1 rule (a random map spot,
+  not necessarily the one others see); given a map with none, the place he would be put at on
+  joining, standing still; never an invalid place, never a crash.
+- Given the intermission, then no team, class or loadout menu opens for him (it opens after the map
+  change, as for any new player); he is listed on the scoreboard with 0 kills; a bot added during the
+  intermission (bot quota) does not spawn or act until the map change.
+- Given the map change after the intermission, then the joiner and the players already in go on into
+  the next match normally, with no crash on either side; a joiner who disconnects during the
+  intermission leaves no crash.
+- Multiplayer only by nature (single-player has no second client): not a parity gap. Evidence (test
+  build, `TF_LOADOUT_DIR` set): a second client (a) connects during the intermission and (b)
+  connects before it and finishes loading during it, on a map with intermission spots and on one
+  without, each with its client log line and a screenshot of its view, through the map change with no
+  crash; a disconnect during the intermission; a real-build smoke run with one late join.
+
+### Out of scope / assumptions
+Engine changes, a new intermission screen or scoreboard, the intermission length (`mp_chattime`),
+the knife-only spawn rule, the map-change rules, the P15be.1 spot choice (reused, unchanged).
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bi1-round-armoury-fy | F15bi.1 | Must | none (P15be.1 done) | to do |
+| 2 | p15bi2-intermission-late-joiner | F15bi.2 | Must | none (P15be.1 done); independent of task 1, can run in parallel | to do |
+
+### Open questions
+None open (all 7 decided by the main session 2026-12-15; see the goal).

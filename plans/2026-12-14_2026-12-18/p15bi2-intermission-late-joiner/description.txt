@@ -1,0 +1,59 @@
+P15bi.2 - A player who joins during the intermission sees the end-of-match view (F15bi.2; left open by P15be.1, the human
+said "Fix the still open issues", 2026-12-15)
+
+Depends on: none in this group (P15be.1 is done, PrimeXT tf-base-242; this task reuses its intermission spot rule).
+Independent of P15bi.1.
+
+The problem: in the P15be.1 evidence (run 7.5) a second client joined during a 120 s intermission. It connected, played
+through the map change and did not crash, but its log shows no "TFINTERMISSION client" line during that intermission (its
+first one appears only at its next intermission). So a player who joins then apparently never sees the end-of-match view.
+Facts found so far (the architect confirms them): the stock multiplayer join path already sends the intermission message to
+one joining client when the match is over; why the joiner printed no client line (not sent at that moment, sent before the
+client can show it, the joiner sits in a team or loadout menu, or the log line is written only on a path the joiner does not
+take) is for the architect to find. Details: ../p15bi-intermission-followups/goal.md.
+
+User story: As a player who joins a server while a match has just ended, I want to see the same end-of-match screen as
+everyone else until the next map, so that I join cleanly and nothing breaks.
+
+Terms: intermission = the pause after a match during which the scoreboard shows and the view is fixed (as in P15be);
+late joiner = a player who connects, or finishes loading, while an intermission runs.
+
+Acceptance criteria
+  1. Given an intermission running, when a client connects, or connects before it and finishes loading during it, then from
+     the moment he can see the game until the map change he sees the end-of-match scoreboard and the fixed intermission camera
+     like everyone else (as in CS, not spectating): no weapon, no HUD beyond what the others see; he cannot move, shoot or
+     spawn.
+  2. Given a late joiner, then his log shows a "TFINTERMISSION client" line for that intermission.
+  3. Given a map with intermission spots, then his camera follows the P15be.1 rule: a random one of the map's spots (not
+     necessarily the one the others see), looking the way the spot looks. Given a map with none, his camera is the place he
+     would be put at on joining (his spawn or spectator start), standing still. Never an invalid place, never a crash.
+  4. Given the intermission, then no team, class or loadout menu opens for the late joiner; it opens after the map change, as
+     for any new player.
+  5. Given the intermission, then the late joiner is listed on the scoreboard with 0 kills, as a CS joiner is.
+  6. Given a bot added during the intermission (for example to fill the bot quota), then it does not spawn or act until the
+     map change, and nothing crashes.
+  7. Given the map change after the intermission, then the late joiner and the players already in go on into the next match
+     normally (the late joiner then gets the usual join flow), with no crash on either side.
+  8. Given a late joiner who disconnects during the intermission, then nothing crashes and the others' intermission goes on.
+  9. Evidence (test build, TF_LOADOUT_DIR set to a scratch folder for every client): a second client (a) connects during an
+     intermission and (b) connects before it and finishes loading during it, on a map with intermission spots and on one
+     without; each with its client log line (2) and a screenshot of its view; both clients through the map change into the
+     next match with no crash; a disconnect during the intermission (8); a bot joining during it (6); the P15be.1 intermission
+     self-test still passes; a real-build smoke run (TF_EXPECT_KIND=game) with one late join.
+
+Edge cases
+  - The client finishes loading in the last second of the intermission, or during the map change itself: no crash; he joins
+    the next map normally.
+  - Two clients join during the same intermission: each gets the view.
+  - An intermission that comes after a round-mode map end (team rounds on fy_, aim_, cs_, de_ maps) and after a free-for-all
+    or team deathmatch match end: the same behaviour.
+  - A client that reconnects during the intermission is treated as a late joiner.
+
+SP/MP parity: multiplayer only by nature (a single-player game has no second client joining); not a parity gap.
+
+Out of scope: engine changes, a new intermission screen or scoreboard, the intermission length (mp_chattime), the map-change
+rules, the P15be.1 spot choice (reused unchanged).
+
+Decisions: the intermission view for a late joiner (as in CS, not spectating), his camera (the P15be.1 rule, else his joining
+place), no menus and 0 kills on the scoreboard, bots wait for the map change, the evidence. All decided by the main session,
+2026-12-15, on the human's authorization. Goal and decisions: ../p15bi-intermission-followups/goal.md.
