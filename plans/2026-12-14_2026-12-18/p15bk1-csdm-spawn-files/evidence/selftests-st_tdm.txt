@@ -1,0 +1,87 @@
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=maps/de_dust2_cz.spawns.cfg result=used reason=used lines=32 parsed=32 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=32 min=2
+PASS P15bk.1 FileName: de_dust2_cz -> maps/de_dust2_cz.spawns.cfg
+PASS P15bk.1 FileName: null, empty and 65 characters refused, 64 accepted
+PASS P15bk.1 FileName: '/', '\', ':' and '..' refused
+PASS P15bk.1 FileName: a too small buffer is refused (exact fit accepted)
+PASS P15bk.1 ModeUsesFile: team deathmatch and free-for-all
+PASS P15bk.1 ModeUsesFile: classic, bomb defuse, team rounds and VIP rounds keep the map spawns
+PASS P15bk.1 ModeUsesFile: tdm and ffa in single-player resolve to classic, no file
+PASS P15bk.1 Parse: a 10-column line (origin, body, team any, view, line number)
+PASS P15bk.1 Parse: a 6-column line has no view, the body serves
+PASS P15bk.1 Parse: team 1 Rebel, 2 Special Force, 0 any
+PASS P15bk.1 Parse: decimals, signs and negatives
+PASS P15bk.1 Parse: no final newline
+PASS P15bk.1 Parse: LF ends, a final newline adds no line
+PASS P15bk.1 Parse: a UTF-8 BOM is skipped
+PASS P15bk.1 Parse: blank, whitespace, '[', ';', '#' and '//' lines are comments (line numbers kept)
+PASS P15bk.1 Parse: 5, 11 and 7 tokens are Columns
+PASS P15bk.1 Parse: 12abc, x, nan, inf, a lone sign, an exponent and a lone dot are Number
+PASS P15bk.1 Parse: |origin| above 65536 is Range (65536 itself is kept)
+PASS P15bk.1 Parse: a team other than 0, 1, 2 is Team
+PASS P15bk.1 Parse: a 300-character line is TooLong
+PASS P15bk.1 Parse: a long comment line is still a comment
+PASS P15bk.1 Parse: the first 4 bad lines are recorded in order, the rest only counted
+PASS P15bk.1 Parse: 130 good lines -> 128 points, 2 ignored
+PASS P15bk.1 Parse: a smaller maxOut is respected
+PASS P15bk.1 Parse: empty text and length 0 -> 0 points
+PASS P15bk.1 Parse: null text -> 0 points
+PASS P15bk.1 Parse: only `length` bytes are read
+PASS P15bk.1 Parse: a line cut by `length` is judged as cut
+PASS P15bk.1 Decide: a mode without files is Off whatever else
+PASS P15bk.1 Decide: a bad map name
+PASS P15bk.1 Decide: no file
+PASS P15bk.1 Decide: over 64 KiB is TooLarge, exactly 64 KiB is fine
+PASS P15bk.1 Decide: no parsed point is Empty
+PASS P15bk.1 Decide: 1 usable is TooFew, 2 is Used, 128 is Used
+PASS P15bk.1 ReasonName: every value, empty out of range
+PASS P15bk.1 LineErrorName: every value, empty out of range
+PASS P15bk.1 TeamAllows: free-for-all allows every team
+PASS P15bk.1 TeamAllows: a team 0 point is for both teams
+PASS P15bk.1 TeamAllows: a Rebel point only for Rebel
+PASS P15bk.1 TeamAllows: a Special Force point only for Special Force
+PASS P15bk.1 NormalizeAngle: (-180, 180]
+PASS P15bk.1 ViewFor: a 10-column point uses columns 8-10 (view pitch -3, not body pitch 10)
+PASS P15bk.1 ViewFor: a 6-column point uses its body angles, never disagrees
+PASS P15bk.1 ViewFor: pitch 120 -> 89 and -95 -> -89, flagged
+PASS P15bk.1 ViewFor: pitch 89 is not clamped
+PASS P15bk.1 ViewFor: a view roll becomes 0, flagged
+PASS P15bk.1 ViewFor: a body roll is flagged too
+PASS P15bk.1 ViewFor: a zero roll is not flagged
+PASS P15bk.1 ViewFor: body yaw 10 / view yaw 12 disagree
+PASS P15bk.1 ViewFor: body yaw 10 / view yaw 10.5 agree
+PASS P15bk.1 ViewFor: 179 and -179 are 2 degrees apart (wrap-around)
+tf_mode_selftest: 230 passed, 0 failed
+TFSPAWNFILETEST map=de_dust2_cz mode=team-deathmatch rules=mp
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=maps/de_dust2_cz.spawns.cfg result=used reason=used lines=32 parsed=32 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=32 min=2
+PASS tf_test_spawnfile mode gate: active only in a file mode (multiplayer) with a valid file
+PASS tf_test_spawnfile modes without files keep the map spawns (off, no points)
+PASS tf_test_spawnfile points match the load and pass the world check
+PASS tf_test_spawnfile picks are file points (32 of 32, at least 4 distinct)
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile the spawn view is the file's view (pitch included, roll 0, fixangle), not the body angles
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile a 6-column point uses its body angles as the view
+PASS tf_test_spawnfile the spawn places the player on the file point (origin + 1 z, v_angle = angles, fixangle)
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=fallback reason=empty lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile an empty text is no file (empty)
+PASS tf_test_spawnfile map spots keep the level view (v_angle 0, spot angles)
+PASS tf_test_spawnfile world check: a map spot is Ok
+PASS tf_test_spawnfile world check: a point 18 below the floor rest is Lifted to the rest origin
+PASS tf_test_spawnfile world check: a point outside the world is Solid
+PASS tf_test_spawnfile world check: a spot 2000 up is Solid or NoFloor
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile an occupied point is skipped (16 picks, only the free point)
+PASS tf_test_spawnfile all points occupied: the file gives no point (no telefrag)
+PASS tf_test_spawnfile all points occupied: the mode falls back to a map spot, nobody took damage
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile team filter: a team 1 point only for Rebel, a team 2 point only for Special Force
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+PASS tf_test_spawnfile team fallback: a team with no point of its own uses every point (logged once)
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=fallback reason=too-few lines=1 parsed=1 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile invalid text: 1 good point -> too-few, no points
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=selftest result=fallback reason=empty lines=2 parsed=0 bad=2 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile invalid text: garbage -> empty, bad lines counted
+TFSPAWNFILE map=de_dust2_cz mode=team-deathmatch rules=mp file=maps/de_dust2_cz.spawns.cfg result=used reason=used lines=32 parsed=32 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=32 min=2
+PASS tf_test_spawnfile restored: the map's own file is loaded again
+tf_test_spawnfile: 21 passed, 0 failed
+tf_test_tdm: 11 passed, 0 failed

@@ -1,0 +1,52 @@
+1:================================================================================
+4:================================================================================
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+338:TFGAMERULES rules=multiplay deathmatch=1 mode=vip-assassination source=prefix map=as_oilrig setting=""
+650:TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+661:TFROUND start round=1 players=1 rebels=1 t=1.0
+4788:===AS-1 
+4801:TFROUNDTEST premise taker=Player primary-before=0 [] vip=none other=Golf
+4804:PASS tf_test_round an armoury is created
+4805:PASS tf_test_round an untouched armoury needs no reset
+4809:TFARMOURY refused item=4 weapon=weapon_ak47 player=Player reason=refuse-slot-full count=1
+4810:PASS tf_test_round a different weapon in the slot refuses the take
+4811:PASS tf_test_round a refused take is not counted by the reset
+4816:TFARMOURY take item=4 weapon=weapon_ak47 player=Player result=take-weapon left=0 ent=115
+4817:PASS tf_test_round taking the armoury hides it
+4818:PASS tf_test_round a second player cannot take it again
+4819:TFARMOURY reset ent=115 item=4 taken=1 moved=0
+4820:PASS tf_test_round the reset reports a taken armoury
+4821:PASS tf_test_round the reset shows it again and makes it touchable
+4822:PASS tf_test_round the reset leaves it at its place
+4824:PASS tf_test_round a slid armoury goes home (not counted as taken)
+4825:SKIP tf_test_round the VIP takes nothing (not counted): no living VIP in this mode
+4830:TFVIP ban refused player=1 weapon=weapon_awp via=pickup
+4831:PASS tf_test_round a banned weapon is left (not counted)
+4833:PASS tf_test_round an unknown item stays removed
+4834:TFROUNDTEST map=as_oilrig rules=mp mode=vip-assassination skipped=1
+4835:tf_test_round: 12 passed, 0 failed
+4836:===AS-2 
+4837:TFROUNDTEST premise taker=Player primary-before=0 [] vip=none other=Golf
+4840:PASS tf_test_round an armoury is created
+4841:PASS tf_test_round an untouched armoury needs no reset
+4845:TFARMOURY refused item=4 weapon=weapon_ak47 player=Player reason=refuse-slot-full count=1
+4846:PASS tf_test_round a different weapon in the slot refuses the take
+4847:PASS tf_test_round a refused take is not counted by the reset
+4852:TFARMOURY take item=4 weapon=weapon_ak47 player=Player result=take-weapon left=0 ent=121
+4853:PASS tf_test_round taking the armoury hides it
+4854:PASS tf_test_round a second player cannot take it again
+4855:TFARMOURY reset ent=121 item=4 taken=1 moved=0
+4856:PASS tf_test_round the reset reports a taken armoury
+4857:PASS tf_test_round the reset shows it again and makes it touchable
+4858:PASS tf_test_round the reset leaves it at its place
+4860:PASS tf_test_round a slid armoury goes home (not counted as taken)
+4861:SKIP tf_test_round the VIP takes nothing (not counted): no living VIP in this mode
+4866:PASS tf_test_round a banned weapon is left (not counted)
+4868:PASS tf_test_round an unknown item stays removed
+4869:TFROUNDTEST map=as_oilrig rules=mp mode=vip-assassination skipped=1
+4870:tf_test_round: 12 passed, 0 failed
+4871:===SELFTESTS-DONE 
+5377:================================================================================
+5380:================================================================================
+(TFARMOURY reset lines with taken=0 moved=1 omitted: 2)

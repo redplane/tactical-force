@@ -1,0 +1,9 @@
+TFSPAWNFILE map=de_dust2_cz mode=bomb-defuse rules=mp file=maps/de_dust2_cz.spawns.cfg result=off reason=off lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+TFSPAWNFILETEST map=de_dust2_cz mode=bomb-defuse rules=mp
+TFSPAWNFILE map=de_dust2_cz mode=bomb-defuse rules=mp file=maps/de_dust2_cz.spawns.cfg result=off reason=off lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile mode gate: active only in a file mode (multiplayer) with a valid file
+PASS tf_test_spawnfile modes without files keep the map spawns (off, no points)
+SKIP tf_test_spawnfile file cases: not a file mode in multiplayer
+TFSPAWNFILE map=de_dust2_cz mode=bomb-defuse rules=mp file=maps/de_dust2_cz.spawns.cfg result=off reason=off lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile restored: the map's own file is loaded again
+tf_test_spawnfile: 3 passed, 0 failed
