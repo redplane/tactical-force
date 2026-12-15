@@ -530,10 +530,15 @@ The human's direct request to the architect (2026-12-15; first numbered P15be, r
 - Given the Crosshair section, when the player picks a type (Cross, Cross with dot, Circle), a colour or a size, then the in-game
   crosshair changes the same way in single-player and multiplayer and the choice is kept after a restart.
 
+### F15bg.2 - Customize follow-up (Must)
+- The circle type is labelled "Circle with dot" (drawing unchanged); "Use high quality models" is removed from Customize and
+  what `cl_himodels` does today is explained (the human's answers to the P15bg.1 decisions, 2026-12-15).
+
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
 | 1 | p15bg1-customize-crosshair | F15bg.1 | Must | P15ax.2, P15ax.4, P10b (done) | done (PrimeXT #237 and #238, tf-base-236 and tf-base-237) |
+| 2 | p15bg2-customize-followup | F15bg.2 | Must | P15bg.1 (done) | done (PrimeXT #239, tf-base-238) |
 
 ### Open questions
 None blocking; see the task's implementation plan for the decisions taken.
