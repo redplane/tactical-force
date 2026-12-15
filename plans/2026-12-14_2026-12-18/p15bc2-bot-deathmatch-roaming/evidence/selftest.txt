@@ -1,0 +1,21 @@
+tf_bot_selftest: 955 passed, 0 failed
+PASS roam modes: team deathmatch, free-for-all and classic roam freely
+PASS roam modes: bomb defuse, elimination and VIP rounds do not
+PASS roam news: a Server entry starts a hunt only with no role and outside the roam modes
+PASS roam news: a sighting never is news; heard, hit, team, last-seen entries start a hunt in every mode
+PASS roam news: a hunt follows a live Seen entry, a Server one only outside the roam modes
+PASS roam news: Best( now, false ) skips the newer Server entries; Best( now ) and Best( now, true ) are as before
+PASS roam news: only Server entries -> no news without them
+PASS roam news: a fresh sighting wins either way
+PASS roam spread: with nothing taken the pick equals PickRoamNode (the personality weights are kept)
+PASS roam spread: nodes nearer than 512 u are skipped when a far one exists (pass 1, nothing taken)
+PASS roam spread: every pick is at least 768 u from a taken destination when a far spread node exists (pass 1, nearest-taken reported)
+PASS roam spread: far nodes within 768 u but beyond 384 u of a taken spot -> pass 2
+PASS roam spread: no far spread node -> a near node that is spread (pass 3)
+PASS roam spread: no spread node at all -> a half-spread near node (pass 4)
+PASS roam spread: nothing spread -> a far node (pass 5)
+PASS roam spread: a small map -> any node but the current one (pass 6)
+PASS roam spread: only the current node -> -1; another -> it
+PASS roam spread: no candidates -> -1
+PASS roam spread: NaN and out-of-range rolls are clamped
+PASS roam spread: the same inputs give the same pick
