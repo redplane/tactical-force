@@ -1,0 +1,16 @@
+# real build (kind=game): menu smoke
+TFBUILD kind=game side=server
+TFVERSION server 1.0.0 accepts 1.0.0 to below 2.0.0 kind=game
+TFVERSION menu 1.0.0 accepts 1.0.0 to below 2.0.0 kind=game
+TFBUILD kind=game side=client
+TFVERSION client 1.0.0 accepts 1.0.0 to below 2.0.0 kind=game
+Warning: Unknown command "tf_minimap_debug"
+Write scrshots/_shot0000.png
+Write scrshots/_shot0001.png
+# real build: SP de_dust2_cz with tf_crosshair_style 2 / 250 50 50 / size 8 set in the cfg (red Large circle drawn, screenshot checked)
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+Write scrshots/de_dust2_cz_shot0000.png
+Note: Issuing host shutdown due to reason "command"
+Server shutdown

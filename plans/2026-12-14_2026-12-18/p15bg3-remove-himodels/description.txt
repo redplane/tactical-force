@@ -1,0 +1,11 @@
+P15bg.3 - Remove the "high model" feature (cl_himodels) from the game code (F15bg.3; the human's request, 2026-12-15, relayed by the
+coordinator)
+
+Depends on: P15bg.2 (done, tf-base-238).
+
+Request: remove every read / use of cl_himodels in PrimeXT (client renderer and anywhere else in game code), with the special case
+that skips it for the Rebel / Special Force / VIP models, so the game never switches a player model to a high-detail body. Players
+keep the body they draw today (team models look exactly the same, the C4 backpack body included). Never edit the engine: it still
+creates and saves the cvar. If the engine's own renderer draws player models anywhere in our setup, report it rather than work
+around it. Remove leftover mentions in TACTICAL_FORCE.md and the menu code.
+Evidence: test and real builds clean, existing self-tests pass, a screenshot of a team-model player looking as before, real-build smoke.
