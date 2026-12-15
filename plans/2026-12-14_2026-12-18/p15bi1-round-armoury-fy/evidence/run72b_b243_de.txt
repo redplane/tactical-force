@@ -1,0 +1,44 @@
+1:================================================================================
+4:================================================================================
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+337:TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+659:TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+673:TFROUND start round=1 players=1 rebels=1 t=1.0
+4042:===DE-PLAIN 
+4045:PASS tf_test_round an armoury is created
+4046:PASS tf_test_round an untouched armoury needs no reset
+4051:TFARMOURY take item=10 weapon=weapon_awp player=Player result=take-weapon left=0
+4052:PASS tf_test_round taking the armoury hides it
+4053:PASS tf_test_round the reset reports a taken armoury
+4054:PASS tf_test_round the reset shows it again and makes it touchable
+4055:PASS tf_test_round the reset leaves it at its place
+4056:PASS tf_test_round a slid armoury goes home (not counted as taken)
+4058:PASS tf_test_round an unknown item stays removed
+4059:tf_test_round: 8 passed, 0 failed
+4060:===DE-GIVE-M4A1 
+4500:PASS tf_test_round an armoury is created
+4501:PASS tf_test_round an untouched armoury needs no reset
+4502:TFARMOURY refused item=10 weapon=weapon_awp player=Player reason=refuse-slot-full count=1
+4503:FAIL tf_test_round taking the armoury hides it
+4504:FAIL tf_test_round the reset reports a taken armoury
+4505:PASS tf_test_round the reset shows it again and makes it touchable
+4506:PASS tf_test_round the reset leaves it at its place
+4507:PASS tf_test_round a slid armoury goes home (not counted as taken)
+4509:PASS tf_test_round an unknown item stays removed
+4510:tf_test_round: 6 passed, 2 failed
+4511:===DE-GIVE-AK47 
+4939:PASS tf_test_round an armoury is created
+4940:PASS tf_test_round an untouched armoury needs no reset
+4941:TFARMOURY refused item=10 weapon=weapon_awp player=Player reason=refuse-slot-full count=1
+4942:FAIL tf_test_round taking the armoury hides it
+4943:FAIL tf_test_round the reset reports a taken armoury
+4944:PASS tf_test_round the reset shows it again and makes it touchable
+4945:PASS tf_test_round the reset leaves it at its place
+4946:PASS tf_test_round a slid armoury goes home (not counted as taken)
+4948:PASS tf_test_round an unknown item stays removed
+4949:tf_test_round: 6 passed, 2 failed
+4950:===SELFTESTS-DONE 
+5476:================================================================================
+5479:================================================================================
+(TFARMOURY reset lines with taken=0 moved=1 omitted: 0)

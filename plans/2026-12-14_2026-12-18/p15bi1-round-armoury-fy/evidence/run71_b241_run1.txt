@@ -1,0 +1,26 @@
+1:================================================================================
+4:================================================================================
+72:TFBUILD kind=test side=server
+176:TFBUILD kind=test side=client
+337:TFGAMERULES rules=multiplay deathmatch=1 mode=elimination source=setting map=fy_dust_c11 setting="elimination"
+768:TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+778:TFROUND start round=1 players=1 rebels=1 t=1.0
+795:TFARMOURY take item=7 weapon=weapon_auga1 player=Player result=take-weapon left=0
+1369:TFARMOURY take item=0 weapon=weapon_mp5navy player=Whiskey result=take-weapon left=0
+1375:TFARMOURY take item=0 weapon=weapon_mp5navy player=Harbor result=take-weapon left=0
+4087:===FY-ARMOURIES-0 
+4088:===SELFTEST-1 
+4091:PASS tf_test_round an armoury is created
+4092:PASS tf_test_round an untouched armoury needs no reset
+4093:TFARMOURY refused item=10 weapon=weapon_awp player=Player reason=refuse-slot-full count=1
+4094:FAIL tf_test_round taking the armoury hides it
+4095:FAIL tf_test_round the reset reports a taken armoury
+4096:PASS tf_test_round the reset shows it again and makes it touchable
+4097:PASS tf_test_round the reset leaves it at its place
+4098:PASS tf_test_round a slid armoury goes home (not counted as taken)
+4100:PASS tf_test_round an unknown item stays removed
+4101:tf_test_round: 6 passed, 2 failed
+4102:===SELFTESTS-DONE 
+4607:================================================================================
+4610:================================================================================
+(TFARMOURY reset lines with taken=0 moved=1 omitted: 0)
