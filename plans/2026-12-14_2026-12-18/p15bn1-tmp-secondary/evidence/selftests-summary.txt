@@ -1,0 +1,30 @@
+selftests (test build, de_dust2_cz): PASS=4987 FAIL=1 SKIP=20
+FAIL P13p precache: the client's model list holds the p_ model of every registry weapon
+
+PASS registry: tmp -> weapon_tmp, id 40, TMP, Semi and Full-Auto (born Full-Auto, no burst), Pistol (machine pistol, P15bn.1), named set, p_ model, 1.8 kg, hold onehanded
+PASS P15bn.1 TMP: the loadout catalogue lists it in Secondary
+PASS P15bn.1 TMP: it is in no bot primary class
+PASS P15bn.1 TMP: no back-weapon row (a Secondary is never drawn on the back)
+PASS P15bn.1 TMP: with an M3 the primary is the spawn weapon (weight 7 below every primary)
+PASS P15bn.1 TMP: still allowed on as_ maps (Pistol class)
+PASS TMP ItemInfo: Secondary (slot 1, P15bn.1), position 5 (below MAX_WEAPON_POSITIONS), clip 30, id 40, weight 7, 9 mm max 120, select-on-empty
+PASS P15bn.1 HUD: no two registry weapons share (slot, position)
+PASS TMP ItemInfo: id 40, slot 1 (secondary, P15bn.1), position 5, clip 30, weight 7, 9mm, max 120
+PASS TMP: weapon id 40, item slot 2 (P15bn.1), the dry-fire click path, the p_ model, 30 rounds in a new weapon
+PASS P15as.3 loadout: 18 primary (P15bn.1: the TMP left it; P15bf.1: the UMP-45; P15aw: the TMP; P15ay.2: the Galil; P15az.5: the ballistic shield), 6 secondary (P15bn.1: the TMP; P15bl.1: the Five-seveN; P15ay.1: the Desert Eagle), 1 melee (the knife), 1 explosive, 1 flash
+PASS P15as.3 filter: All 27, Primary 18 (P15bn.1: the TMP left it; P15bf.1: the UMP-45; P15ay.2: the Galil; P15az.5: the ballistic shield), Secondary 6 (P15bn.1: the TMP; P15bl.1: the Five-seveN; P15ay.1: the Desert Eagle), Melee 1 (the knife), Grenade 2
+PASS P15bn.1 profile: reading moves the TMP stored as Primary in two profiles (2 moved)
+PASS P15bn.1 profile: Primary empty, Secondary = TMP (it replaced the USP), melee untouched
+PASS P15bn.1 profile: an unknown name stays, a right slot is untouched
+PASS P15bn.1 profile: the TMP already in Secondary is unchanged
+PASS P15bn.1 profile: the second profile is fixed too
+PASS P15bn.1 profile: a second pass moves nothing
+PASS P15bn.1 profile: an empty store moves nothing
+PASS loadout: the registry has 17 primaries (P15bn.1: the TMP is a secondary) (a new primary needs a class: update the table)
+PASS loadout: Sub-machine gunner = MP7, P90, MAC-10, UMP-45 (P15bf.1); the TMP left it in P15bn.1
+PASS P15bn.1 loadout: the TMP is in no bot class (it is a secondary)
+PASS P15bn.1 bot secondary: the TMP chance is 0.25
+PASS P15bn.1 bot secondary: rolls 0 and 0.2499 give the TMP
+PASS P15bn.1 bot secondary: rolls 0.25 (boundary) and 0.9999 give the HK USP
+PASS P15bn.1 bot secondary: -1 clamps to 0 (TMP), 2 to 1 (USP), NaN gives the HK USP
+PASS P15bn.1 bot secondary: every result is a catalogue Secondary row, never the Five-seveN, Glock 17, Colt Python or Desert Eagle
