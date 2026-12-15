@@ -1,0 +1,54 @@
+P15bi.1 - Armoury items on fy_ / aim_ maps are pickable and reset per round; the round test is right on every map kind
+(F15bi.1; left open by P15be.1, the human said "Fix the still open issues", 2026-12-15)
+
+Depends on: none in this group (P15be.1 is done, PrimeXT tf-base-242). Independent of P15bi.2.
+
+The problem: in the P15be.1 evidence, tf_test_round passed 8 of 8 on de_dust2_cz but failed 2 cases on fy_dust_c11
+(elimination):
+  FAIL tf_test_round taking the armoury hides it
+  FAIL tf_test_round the reset reports a taken armoury
+The P15be.1 developer guessed the knife-only spawn on fy_ / aim_ maps (P15as.5) causes it and did not check the build before
+P15be.1. Facts found so far (the architect confirms them): the test creates an AWP armoury item (CS item 10) at player 1's
+feet, makes him touch it, then expects the item hidden and not solid and the round reset to report it taken. The P15as.5 stage
+"tf_test_loadout ... melee-map-pickup" already shows an armoury item (the AK-47, CS item 4) can be picked up after a knife-only
+spawn, so no deliberate rule against armoury items on fy_ maps is known. The AWP is a sniper rifle, the AK-47 is not: worth
+checking. Details: ../p15bi-intermission-followups/goal.md.
+
+User story: As a player on a fy_ or aim_ map, I want to pick up the weapons lying on the map and find them back at the next
+round, so that the knife-only spawn still leads to a fight for the armoury weapons.
+
+Terms: armoury item = a weapon the map maker placed on the floor (armoury_entity); knife-only spawn = on a map whose name
+starts with fy_ or aim_, every player spawns with only the melee weapon of his loadout (P15as.5).
+
+Acceptance criteria
+  1. Given a fy_ or aim_ map, when a player touches an armoury item he can take, then he gets the weapon and the item is hidden
+     and not solid, exactly as on every other map.
+  2. Given an armoury item taken during a round, when the next round starts, then it is back at its place; an untaken item
+     stays as it is; the same on every map kind (de_, cs_, as_, fy_, aim_).
+  3. Given the 2 failing cases on fy_dust_c11, then the cause is found and stated in the result: if the game is wrong, the game
+     is fixed; if the test's premise does not hold on fy_ maps (the item it uses, what player 1 carries, or anything else), the
+     test is fixed so it checks the same rule on every map kind.
+  4. The build before P15be.1 (PrimeXT tf-base-241) is run on fy_dust_c11 and the result states whether the failure is a
+     regression of P15be.1.
+  5. tf_test_round passes with 0 failures in multiplayer on de_dust2_cz, fy_dust_c11, as_oilrig and an aim_ or cs_ map; the
+     aim_ / cs_ run happens only if such a map is installed, otherwise the result states it was skipped.
+  6. SP/MP parity: the pick-up and the per-round reset on fy_dust_c11 are shown in single-player too (the self-test or a
+     test-build command), not only in multiplayer.
+  7. The knife-only spawn (P15as.5) is unchanged: its tests (tf_test_loadout melee-map-*) still pass.
+  8. Evidence (test build, TF_LOADOUT_DIR set to a scratch folder): the runs in 5 and 6; an in-game run on fy_dust_c11 with bots
+     in which a player picks up a map armoury item, the next round starts and the item is back (log lines or a screenshot);
+     the other round and loadout suites still pass; a real-build smoke run (TF_EXPECT_KIND=game) on fy_dust_c11.
+
+Edge cases
+  - An item the player cannot take (for example a weapon of a slot he already fills, if that blocks a pick-up today, or a
+    banned weapon on as_ maps for a non-VIP, P15ba.4): it is left as today and is not counted as taken.
+  - Several players touch the same item in the same frame: only one gets it.
+  - An item taken in the last moment of a round: it is back at the next round start.
+  - A map change (not a new round): items are as the new map places them.
+
+Out of scope: the knife-only spawn rule itself, which items a map holds, the as_ ban list, engine changes.
+
+Decisions: armoury items on fy_ / aim_ maps are pickable and reset per round as on every other map; the game is fixed if
+wrong, the test if wrong, and the result says which; the tf-base-241 check; the coverage (aim_ / cs_ only if installed, else
+stated as skipped). All decided by the main session, 2026-12-15, on the human's authorization. Goal and decisions:
+../p15bi-intermission-followups/goal.md.
