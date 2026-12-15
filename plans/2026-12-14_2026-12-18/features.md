@@ -256,3 +256,86 @@ Bug B1's acceptance needs it; the mission team split stays at position 4 (Q17 or
 ### Open questions
 Q16 (VIP vs an escort without a shield): "the VIP first", confirmed by the human 2026-12-14
 (none open).
+
+## P15bc - shield bots capped by team size; deathmatch bots roam the map
+
+Goal: `p15bc-bot-shield-cap-and-roaming/goal.md` (approved by the main session 2026-12-15 on the
+human's authorization, 16 of 16 questions resolved). Task folders:
+`p15bc1-bot-shield-cap`, `p15bc2-bot-deathmatch-roaming`. Status: **feature split approved by the
+main session 2026-12-15** (on the human's authorization; elimination stays out of roaming).
+
+Shared terms: **bot** = a Tactical Force multiplayer bot (P15o); bots are multiplayer only, the
+agreed exception to SP/MP parity, and single-player NPCs and human players do not change.
+**People** = every human and bot on the team (in free-for-all and classic: every human and bot
+playing on the server); spectators and players not yet on a team do not count. **Respawn modes** =
+team deathmatch, free-for-all, classic; **round modes** = bomb defuse, elimination (VIP rounds
+never have shield bots). Every feature keeps the project rules: the as_ ban (P15ba.4, only the VIP
+has a shield) and the fy_ / aim_ melee-only rule (P15as.5) still hold.
+
+### F15bc.1 - The number of shield bots follows the team size (Must)
+As a player, I want only a few bots to carry a shield, more on a big team and sometimes none, so
+that a small team is not half shields.
+- Given a team (or, in free-for-all and classic, the whole server) of 1-3 people, then it has 1
+  shield bot with a 30 % chance, else none.
+- Given 4-8 people, then the count is drawn at random from 0 to 1; 9-16 people: 0 to 2; 17-24:
+  0 to 3; 25 or more: 0 to 4 (every whole number in the range equally likely).
+- Given the human's case (a team of 4 people, 1 of them human), then at most 1 bot of it carries a
+  shield, in every round.
+- Given round modes, then the count is drawn per team at every round start from the people on the
+  team at that moment; a join or leave during the round changes nothing until the next round.
+- Given respawn modes, then the count is drawn at the first bot kit of the map and redrawn when the
+  group's size moves into another row of the table; within the same row it is kept.
+- Given the count, then bot carriers (handed out at the round start or spawn, or picked up from the
+  ground) never exceed it: a bot takes or picks up a shield only while the group's living bot
+  carriers are fewer than the count; a count of 0 means no bot takes or picks up one.
+- Given more living bot carriers than a new, smaller count, then nobody loses a shield; no new bot
+  gets one until the carriers are below the count.
+- Given a human holding a shield, then he counts as a person but does not use up the bots' count.
+- Given an as_ map, then only the VIP has a shield (outside the count); given an fy_ or aim_ map,
+  then no bot has a shield.
+- Edge: a group with fewer eligible bots than the count gives a shield to every eligible bot; the
+  count log line shows the people count, the row and the drawn count; self-tests cover every row
+  and boundary (3/4, 8/9, 16/17, 24/25), the 30 % rate over many draws, the redraw on a row change
+  and the pick-up cap.
+
+### F15bc.2 - Bots roam the map in team deathmatch, free-for-all and classic (Must)
+As a player, I want the bots of a deathmatch to split up and roam the map, so that fights happen
+all over the map instead of on the shortest path between the teams.
+- Given a respawn mode and a bot with nothing to fight or check, then it walks to a destination
+  picked at random over the whole map, at least about 13 m (512 u) from where it stands when the
+  map allows, pauses briefly on arrival (by personality, as today) and picks another.
+- Given two bots of a team (any two bots in free-for-all and classic), then they pick destinations
+  away from each other's destinations when another choice exists, so bots leaving the same spawn
+  head in different directions.
+- Given an enemy the bot has not seen, heard or been hit by, then his position never chooses the
+  bot's destination or route (the server-wide knowledge of enemy positions does not drive its walk
+  in these modes).
+- Given the bot sees an enemy, then it fights as today; hit, it answers as P15bb.2; hearing a shot
+  or footsteps, or a teammate's report, it may go and check as today; afterwards it roams again with
+  a new random destination.
+- Given a shield carrier (P15bb.6), then it roams like any bot; given a shield follower (P15bb.7),
+  then it stays with its holder; the P15bb.5 spacing is unchanged.
+- Given bomb defuse, VIP rounds or elimination, then the bots move as today (P15bb.4 split kept).
+- Given any difficulty, then roaming is the same; personality keeps today's roam weighting.
+- Edge: a map without waypoints: the bot holds as today. Evidence on de_dust2_cz team deathmatch
+  and a free-for-all run (test build, `TF_LOADOUT_DIR` set) compared with today's baseline: the
+  bots visit clearly more distinct places of the map, first contacts are spread over the map rather
+  than on the line between the spawns, and fights still happen (kills per minute not below half the
+  baseline). Self-tests cover the destination pick (distance, spread between bots, independence
+  from unseen enemy positions).
+
+### Out of scope / assumptions
+Single-player NPC changes, the mission modes' movement, the bots' aim, reaction and target choice,
+new human-facing settings, engine changes. Evidence runs are test-build multiplayer runs (with
+`TF_LOADOUT_DIR` set), plus a real-build smoke run per PR.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bc1-bot-shield-cap | F15bc.1 | Must | P15bb.6 | approved |
+| 2 | p15bc2-bot-deathmatch-roaming | F15bc.2 | Must | P15bb.5, P15bb.7 | approved |
+Tasks 1 and 2 are independent and can run in parallel.
+
+### Open questions
+None open. Elimination (cs_ / fy_ / aim_ team rounds) stays out of roaming (Q13; confirmed
+2026-12-15: the human named only team deathmatch and free-for-all); a possible follow-up.

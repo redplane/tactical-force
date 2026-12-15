@@ -1,0 +1,51 @@
+P15bc.1 - The number of shield bots follows the team size (F15bc.1; requested by the human 2026-12-15)
+
+Depends on: none in this group (builds on P15bb.6, bot shield carriers, done).
+
+Human's words: "About the shield, I have tested and my team had 4 people (including me), there were 2 bots holding the
+shield. I want that: 4 - 8 people -> at most one bot holding shield; 8 - 16 -> at most 2; 16 - 24 -> at most 3; > 24 -> at
+most 4." Follow-up: within the cap the count is random from 0 to the cap; under 4 people "I don't want every round has shield
+holder, the rate of shield holder could be 30%"; free-for-all and classic use the total player count on the server.
+
+User story: As a player, I want only a few bots to carry a shield, more on a big team and sometimes none, so that a small team
+is not half shields.
+
+Terms: people = every human and bot on the team (in free-for-all and classic: every human and bot playing on the server);
+spectators and players not yet on a team do not count, dead players do. Respawn modes = team deathmatch, free-for-all,
+classic; round modes = bomb defuse, elimination.
+
+Acceptance criteria
+  1. Given a team (or, in free-for-all and classic, the whole server) of 1-3 people, then it has 1 shield bot with a 30 %
+     chance, else none.
+  2. Given 4-8 people, then the count is drawn at random from 0 to 1; 9-16 people: 0 to 2; 17-24: 0 to 3; 25 or more: 0 to 4
+     (every whole number in the range equally likely). This replaces the P15bb.6 "1 or 2".
+  3. Given the human's case (a team of 4 people, 1 of them human), then at most 1 bot of that team carries a shield, in every
+     round.
+  4. Given round modes, then the count is drawn per team at every round start from the people on the team at that moment; a
+     join or leave during the round changes nothing until the next round.
+  5. Given respawn modes, then the count is drawn at the first bot kit of the map and redrawn when the group's size moves into
+     another row of the table (a bot or a human joins, leaves or changes team); within the same row it is kept.
+  6. Given the count, then bot carriers (handed out at the round start or spawn, or picked up from the ground) never exceed
+     it: a bot takes or picks up a shield only while the group's living bot carriers are fewer than the count; a count of 0
+     means no bot takes or picks up a shield.
+  7. Given more living bot carriers than a new, smaller count, then nobody loses a shield; no new bot gets one until the
+     carriers are below the count.
+  8. Given a human holding a shield, then he counts as a person but does not use up the bots' count.
+  9. Given an as_ map, then only the VIP has a shield (outside the count); given an fy_ or aim_ map, then no bot has a shield.
+  10. The count log line shows the people count, the table row and the drawn count.
+  11. Self-tests cover every row and each boundary (3/4, 8/9, 16/17, 24/25), the 30 % rate and the uniform 0..cap draw over
+      many draws, the redraw on a row change, no stripping on a smaller count, and the pick-up cap. Evidence: test-build
+      multiplayer runs (TF_LOADOUT_DIR set to a scratch folder) with a 4-person team over several rounds (never more than 1
+      shield bot, some rounds with none) and a larger team, in a round mode and in team deathmatch; a real-build smoke run.
+
+Edge cases
+  - A group with fewer eligible bots than the count gives a shield to every eligible bot.
+  - A team with only humans: no draw matters (no bot to carry).
+  - The P15bb.6 carrier behaviour (posture, leading the push, pick-up rules other than the count) is unchanged.
+
+Out of scope: roaming (P15bc.2), followers (P15bb.7 unchanged), human players' shields, single-player NPCs.
+
+Common rules (every task of P15bc): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs and human
+players do not change. The as_ ban (P15ba.4) and the fy_/aim_ melee-only rule (P15as.5) still hold. Self-tests in the test
+build, evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bc-bot-shield-cap-and-roaming/goal.md.

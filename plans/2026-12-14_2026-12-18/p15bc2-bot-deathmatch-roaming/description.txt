@@ -1,0 +1,48 @@
+P15bc.2 - Bots roam the map in team deathmatch, free-for-all and classic (F15bc.2; requested by the human 2026-12-15)
+
+Depends on: none in this group (builds on P15bb.5 spacing and P15bb.7 shield cover, done). Independent of P15bc.1; the two can
+run in parallel.
+
+Human's words: "In team death match (I tested in de_dust2_cz), bots mostly chose the shortest path to meet each other, I want
+they separate, run randomly on the map because the mission of map is kill opponents. Same to Free for all."
+
+User story: As a player, I want the bots of a deathmatch to split up and roam the map, so that fights happen all over the map
+instead of on the shortest path between the teams.
+
+Modes: team deathmatch, free-for-all and classic ("respawn modes"). Not bomb defuse, VIP rounds or elimination.
+
+Acceptance criteria
+  1. Given a respawn mode and a bot with nothing to fight or check, then it walks to a destination picked at random over the
+     whole map, at least about 13 m (512 u) from where it stands when the map allows, pauses briefly on arrival (by
+     personality, as today) and picks another.
+  2. Given two bots of a team (any two bots in free-for-all and classic), then they pick destinations away from each other's
+     destinations when another choice exists, so bots leaving the same spawn head in different directions.
+  3. Given an enemy the bot has not seen, heard or been hit by, then his position never chooses the bot's destination or route
+     (the server-wide knowledge of enemy positions does not drive its walk in these modes).
+  4. Given the bot sees an enemy, then it fights as today; hit, it answers as P15bb.2; hearing a shot or footsteps, or a
+     teammate's report, it may go and check as today; afterwards it roams again with a new random destination.
+  5. Given a shield carrier (P15bb.6), then it roams like any bot; given a shield follower (P15bb.7), then it stays with its
+     holder instead of roaming; the P15bb.5 spacing is unchanged.
+  6. Given bomb defuse, VIP rounds or elimination, then the bots move as today (the P15bb.4 split is kept).
+  7. Given any difficulty, then roaming is the same; personality keeps today's roam weighting (a rusher prefers goal places and
+     pauses less, a careful bot prefers camp places and pauses longer).
+  8. Self-tests cover the destination pick: the minimum distance, the spread between bots' destinations, and the independence
+     from unseen enemy positions.
+  9. Evidence: test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder) on de_dust2_cz team deathmatch and a
+     free-for-all run, compared with today's behaviour as the baseline: the bots visit clearly more distinct places of the map,
+     first contacts are spread over the map rather than on the line between the spawns, and fights still happen (kills per
+     minute not below half the baseline); a real-build smoke run.
+
+Edge cases
+  - A map without waypoints: the bot holds as today.
+  - A small map with few far places: the 13 m rule relaxes (any place but the current one), and spread is kept when possible.
+  - A single bot in its group: it roams alone.
+  - Bots must not get stuck or oscillate between destinations.
+
+Out of scope: elimination (cs_ / fy_ / aim_ team rounds) stays out: the human named only team deathmatch and free-for-all
+(possible follow-up). Mission modes' movement, the bots' aim, reaction and target choice, the view pre-aim, single-player NPCs.
+
+Common rules (every task of P15bc): bots are multiplayer only (the agreed SP/MP parity exception); single-player NPCs and human
+players do not change. The as_ ban (P15ba.4) and the fy_/aim_ melee-only rule (P15as.5) still hold. Self-tests in the test
+build, evidence from test-build multiplayer runs (TF_LOADOUT_DIR set to a scratch folder), a real-build smoke run per PR.
+Goal and answers: ../p15bc-bot-shield-cap-and-roaming/goal.md.
