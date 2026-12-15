@@ -249,7 +249,7 @@ smoke run per PR.
 | 4 | p15bb4-bot-mission-team-split | F15bb.4 (changed by the human 2026-12-14) | Should | P15ba.2, P15ba.6 (VIP), P15o phase C (bomb defuse) | done (PrimeXT #229, tf-base-228) |
 | 5 | p15bb5-bot-team-spacing | F15bb.5 | Should | none | done (PrimeXT #230, tf-base-230) |
 | 6 | p15bb6-bot-shield-carriers | F15bb.6 | Should | 1 | done (PrimeXT #231, tf-base-229) |
-| 7 | p15bb7-bot-shield-cover | F15bb.7 | Should | 5, 6 | to do |
+| 7 | p15bb7-bot-shield-cover | F15bb.7 | Should | 5, 6 | done (PrimeXT #232, tf-base-231) |
 Tasks 2, 3, 4 and 5 can run in parallel. The target preference (request 4) moved into task 1 because
 Bug B1's acceptance needs it; the mission team split stays at position 4 (Q17 order otherwise kept).
 

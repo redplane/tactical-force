@@ -1,0 +1,72 @@
+# tf_test_botcover stages of the final runs (test build, de_dust2_cz tdm, 8 hard bots, tf_dev_bot_shieldcount 1; as_oilrig for vip)
+## bot3
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (2,2) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=mark follower=4 ok
+TFBOTCOVERTEST stage=still t=30.0 follower=4 other-follows=0 samples=86 good=100% in-slot=10.0/10.0 s flips=0 both-sides-blocked=0/48 ok
+TFBOTCOVERTEST stage=fire follower=4 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=0 flips=0 ok
+TFBOTCOVERTEST stage=mark follower=4 ok
+TFBOTCOVERTEST stage=walk t=40.0 follower=4 other-follows=0 samples=86 good=90% in-slot=6.9/10.0 s flips=0 both-sides-blocked=0/49 ok
+TFBOTCOVERTEST stage=fire follower=4 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=0 flips=0 ok
+TFBOTCOVERTEST stage=spacing follower=4 exempt-holder=1 follower-spacing-moves=0 second-bot-min-gap=97 FAIL
+TFBOTCOVERTEST stage=cam side gap=75 host=(-1838 -851 194) holder=(-1899 -737 164) follower=(-1856 -676 164) pitch=11 ok
+TFBOTCOVERTEST stage=cam side gap=75 host=(-1838 -851 194) holder=(-1899 -737 164) follower=(-1856 -676 164) pitch=11 ok
+TFBOTCOVERTEST stage=cam above gap=75 host=(-1655 -647 314) holder=(-1899 -737 164) follower=(-1856 -676 164) pitch=33 ok
+TFBOTCOVERTEST stage=cam above gap=75 host=(-1655 -647 314) holder=(-1899 -737 164) follower=(-1856 -676 164) pitch=33 ok
+## human
+TFBOTCOVERTEST stage=auto started holder=1 (human) bots=5,7 (2,2) enemy=4 enemy-dist=800 ok
+TFBOTCOVERTEST stage=mark follower=7 ok
+TFBOTCOVERTEST stage=still t=30.0 follower=7 other-follows=0 samples=86 good=100% in-slot=10.0/10.0 s flips=0 both-sides-blocked=0/48 ok
+TFBOTCOVERTEST stage=fire follower=7 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=0 flips=0 ok
+TFBOTCOVERTEST stage=mark follower=7 ok
+TFBOTCOVERTEST stage=walk t=40.0 follower=7 other-follows=0 samples=85 good=100% in-slot=7.2/9.9 s flips=0 both-sides-blocked=0/49 ok
+TFBOTCOVERTEST stage=fire follower=7 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=0 flips=0 ok
+TFBOTCOVERTEST stage=spacing follower=7 exempt-holder=1 follower-spacing-moves=1 second-bot-min-gap=40 second-bot-at-140u+=55% FAIL
+## easy
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (1,1) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=easy t=15.0 difficulty=1,1 follows=0,0 starts=0,0 ok
+TFBOTCOVERTEST stage=easy t=20.0 difficulty=1,1 follows=0,0 starts=0,0 ok
+## relA
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (2,2) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=trigger mission follower=6 dist=73 ok
+TFBOTCOVERTEST stage=release why=mission ends=1 ok
+TFBOTCOVERTEST stage=after-mission t=27.7 follower=4 other-follows=0 samples=64 good=58% in-slot=4.3/7.4 s flips=0 both-sides-blocked=0/36 FAIL
+TFBOTCOVERTEST stage=trigger far follower=4 dist=74 ok
+TFBOTCOVERTEST stage=release why=mission ends=0 FAIL
+## relB
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (2,2) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=trigger drop follower=4 dist=78 ok
+TFBOTCOVERTEST stage=release why=no-shield ends=1 ok
+## relC
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (2,2) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=trigger dead follower=4 dist=48 ok
+TFBOTCOVERTEST stage=release why=dead ends=1 ok
+## relD
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (2,2) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=trigger far follower=6 dist=1331 ok
+TFBOTCOVERTEST stage=release why=far ends=1 ok
+## vip
+TFBOTCOVERTEST stage=auto started holder=4 (bot) bots=2,6 (2,2) enemy=3 enemy-dist=800 ok
+TFBOTCOVERTEST stage=mark follower=2 ok
+TFBOTCOVERTEST stage=still t=30.0 follower=2 other-follows=0 samples=76 good=95% in-slot=8.1/8.9 s flips=0 both-sides-blocked=0/43 ok
+TFBOTCOVERTEST stage=vip holder-is-vip=1 follows=1,0 holder-maxspeed=117.5 ok
+TFBOTCOVERTEST stage=fire follower=2 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=1 flips=1 ok
+TFBOTCOVERTEST stage=walk t=35.0 follower=2 other-follows=0 samples=119 good=97% in-slot=12.4/13.9 s flips=0 both-sides-blocked=0/67 ok
+TFBOTCOVERTEST stage=fire follower=2 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=1 flips=1 ok
+TFBOTCOVERTEST stage=cam side gap=86 host=(371 -727 130) holder=(253 -594 100) follower=(339 -600 100) pitch=11 ok
+TFBOTCOVERTEST stage=cam side gap=118 host=(383 -747 130) holder=(253 -594 100) follower=(362 -639 100) pitch=11 ok
+TFBOTCOVERTEST stage=cam above gap=76 host=(489 -488 250) holder=(253 -594 100) follower=(327 -612 100) pitch=33 ok
+TFBOTCOVERTEST stage=cam above gap=76 host=(489 -488 250) holder=(253 -594 100) follower=(327 -612 100) pitch=33 ok
+## botfinal (final code, self-tests 908 passed / 0 failed)
+tf_bot_selftest: 908 passed, 0 failed
+TFBOTCOVERTEST stage=auto started holder=2 (bot) bots=4,6 (2,2) enemy=5 enemy-dist=800 ok
+TFBOTCOVERTEST stage=mark follower=4 ok
+TFBOTCOVERTEST stage=still t=30.0 follower=4 other-follows=0 samples=86 good=100% in-slot=10.0/10.0 s flips=0 both-sides-blocked=0/48 ok
+TFBOTCOVERTEST stage=fire follower=4 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=0 flips=0 ok
+TFBOTCOVERTEST stage=mark follower=4 ok
+TFBOTCOVERTEST stage=walk t=40.0 follower=4 other-follows=0 samples=86 good=88% in-slot=6.5/10.0 s flips=0 both-sides-blocked=0/49 ok
+TFBOTCOVERTEST stage=fire follower=4 fired=1 fire-through-by-follower=0 friendly-damage-on-holder-any=0 flips=0 ok
+TFBOTCOVERTEST stage=spacing follower=4 exempt-holder=1 follower-spacing-moves=0 second-bot-min-gap=359 second-bot-at-140u+=100% ok
+TFBOTCOVERTEST stage=cam side gap=76 host=(-1837 -851 194) holder=(-1898 -737 164) follower=(-1854 -676 164) pitch=11 ok
+TFBOTCOVERTEST stage=cam side gap=76 host=(-1837 -851 194) holder=(-1898 -737 164) follower=(-1854 -676 164) pitch=11 ok
+TFBOTCOVERTEST stage=cam above gap=76 host=(-1654 -647 314) holder=(-1898 -737 164) follower=(-1854 -676 164) pitch=33 ok
+TFBOTCOVERTEST stage=cam above gap=76 host=(-1654 -647 314) holder=(-1898 -737 164) follower=(-1854 -676 164) pitch=33 ok

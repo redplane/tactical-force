@@ -1,0 +1,35 @@
+## real build smoke: mp
+Host_Error lines: 0
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFBOT follow start slot=5 holder=3 holder-kind=bot dist=215
+TFBOT follow start slot=8 holder=2 holder-kind=bot dist=268
+TFBOT follow end slot=5 holder=3 why=reset time=21.9 in-slot=4.6 flips=0 samples=187 good=113 blocked-both=0/105
+TFBOT follow end slot=8 holder=2 why=dead time=23.0 in-slot=7.2 flips=0 samples=193 good=133 blocked-both=1/110
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=60.0
+TFROUND start round=2 players=9 rebels=5 t=69.0
+TFBOT follow start slot=5 holder=3 holder-kind=bot dist=487
+TFBOT follow start slot=4 holder=6 holder-kind=bot dist=406
+TFBOT follow end slot=4 holder=6 why=reset time=2.9 in-slot=0.0 flips=0 samples=0 good=0 blocked-both=0/0
+TFBOT follow end slot=5 holder=3 why=reset time=2.9 in-slot=0.0 flips=0 samples=0 good=0 blocked-both=0/0
+TFBOT follow start slot=2 holder=6 holder-kind=bot dist=104
+TFBOT follow start slot=4 holder=8 holder-kind=bot dist=779
+## real build smoke: oil
+Host_Error lines: 0
+TFGAMERULES rules=multiplay deathmatch=1 mode=vip-assassination source=prefix map=as_oilrig setting=""
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=60.0
+TFROUND start round=2 players=9 rebels=5 t=69.0
+TFBOT follow start slot=6 holder=2 holder-kind=vip dist=579
+TFBOT follow end slot=6 holder=2 why=far time=24.6 in-slot=0.0 flips=0 samples=210 good=0 blocked-both=4/119
+TFBOT follow start slot=4 holder=2 holder-kind=vip dist=631
+TFROUND end winner=rebel why=vip-not-escaped round=2 score=1-0 t=60.0
+TFBOT follow end slot=4 holder=2 why=inactive time=26.4 in-slot=3.1 flips=0 samples=225 good=50 blocked-both=24/128
+TFBOT follow start slot=4 holder=2 holder-kind=vip dist=331
+TFROUND start round=3 players=9 rebels=5 t=137.0
+TFBOT follow end slot=4 holder=2 why=reset time=4.5 in-slot=0.0 flips=0 samples=13 good=1 blocked-both=0/8
+TFBOT follow start slot=6 holder=8 holder-kind=vip dist=575
+TFBOT follow end slot=6 holder=8 why=far time=24.9 in-slot=0.0 flips=0 samples=213 good=0 blocked-both=6/120
+## real build smoke: sp
+Host_Error lines: 0
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=fy_dust_c11 setting=""
