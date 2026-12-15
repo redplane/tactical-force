@@ -534,11 +534,15 @@ The human's direct request to the architect (2026-12-15; first numbered P15be, r
 - The circle type is labelled "Circle with dot" (drawing unchanged); "Use high quality models" is removed from Customize and
   what `cl_himodels` does today is explained (the human's answers to the P15bg.1 decisions, 2026-12-15).
 
+### F15bg.3 - The game never switches a player to a high-detail body (Must)
+- The client renderer no longer reads `cl_himodels`; team models draw exactly as before (the human, 2026-12-15).
+
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
 | 1 | p15bg1-customize-crosshair | F15bg.1 | Must | P15ax.2, P15ax.4, P10b (done) | done (PrimeXT #237 and #238, tf-base-236 and tf-base-237) |
 | 2 | p15bg2-customize-followup | F15bg.2 | Must | P15bg.1 (done) | done (PrimeXT #239, tf-base-238) |
+| 3 | p15bg3-remove-himodels | F15bg.3 | Must | P15bg.2 (done) | done (PrimeXT #240, tf-base-239) |
 
 ### Open questions
 None blocking; see the task's implementation plan for the decisions taken.
