@@ -117,3 +117,14 @@ Status: implemented, self-tests and real-build smoke green; **not merged**: thre
 **Real build** (`extract-real-build-smoke.txt`): MP de_dust2_cz 3 rounds and as_oilrig 2 rounds with bots, `TFBOT spacing` lines present, no `Host_Error` / `Sys_Error`; SP fy_dust_c11 loads.
 **Not shown**: as_oilrig VIP never waiting (no `mode=wait` for the VIP was looked for in a dedicated run; the code skips waiting for the C4 carrier and the VIP); a ladder / jump / crouch link relaxing the radius is covered by `TestBotSpacingRadius` only, not by a live run.
 Files: see the fork PR. FGD, loadout, back / ground rows, version: not touched (no weapon).
+
+## Tuning round (2026-12-15, decision of the main session) and final result
+
+Changes: wait cap per mate 1.5 s -> 1.0 s; no wait and no step aside in a narrow place, while a stuck nudge or strafe runs; the lower-index bot never waits on a mate that is itself waiting (no mutual waits, `Mate.waiting`); a camping bot standing on a node a teammate is too close to picks another one (at most once per 5 s); the `pair` stage now starts in the widest open node of the map (fixed placement).
+
+**Stuck count** (`TFBOT stuck` first steps, hard bots, de_dust2_cz, 8 bots, same cfg; `extract-gap-stats-tuned.txt`): baseline (`tf_dev_bot_spacing 0`) 28, 24, 114, 41: mean 51.8, range 24-114. After (final code): 50, 61, 35: mean 48.7, range 35-61. The after mean is within 20 % of the baseline mean (below it); the baseline itself varies by a factor of 4.
+**Gap** (median / p10 of the in-fight gap): baseline medians 77, 77, 87, 79 (mean 80), p10 37, 34, 33, 33. After: medians 81, 97, 126 (mean 101), p10 37, 35, 39. The median improves by about 20 u on average (one run reached 126 u); the 120 u preference is not reached on average, and p10 is unchanged (bunching at spawns, doorways and in narrow places is relaxed by design).
+**Fight shares** (AK-47, mate 60 u away, 6 trials, spacing on; `extract-fight-share-tuned.txt`): hard 61.2 % of 165 shots, expert 63.7 % of 146 shots (no-mate reference 63.1 % / 68.4 %): within about 5 points, shot counts unchanged.
+**Screenshot** (open area, de_dust2_cz, two hard bots firing at an enemy at a door, `tf_test_botspacing cam 2 4 300 150`, checked by eye): at 155 u apart both bots are visible standing apart; the screenshot is not committed (size). The picture at 75 u apart shows one bot only.
+**Stages**: `exempt` passes in every run. `pair`, `walk`, `narrow`, `calm` stay **informational** (they pass in some runs and fail in others; `pair` passed at gap 155-302 u, and failed when one bot was still sliding or not yet firing at the check time).
+**Real build**: MP de_dust2_cz and as_oilrig 2 rounds each, no `Host_Error` / `Sys_Error`, `TFBOT spacing` lines present; SP fy_dust_c11 loads. Self-tests: `tf_bot_selftest` 819 passed, 0 failed.

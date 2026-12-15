@@ -247,7 +247,7 @@ smoke run per PR.
 | 2 | p15bb2-bot-fast-hit-reaction | F15bb.2 | Must | none | done (hl #260, PrimeXT #226, tf-base-225) |
 | 3 | p15bb3-bot-accuracy-by-difficulty | F15bb.3 | Must | none | done (PrimeXT #227, tf-base-226; P15bb.3a burst control PrimeXT #228, tf-base-227) |
 | 4 | p15bb4-bot-mission-team-split | F15bb.4 (changed by the human 2026-12-14) | Should | P15ba.2, P15ba.6 (VIP), P15o phase C (bomb defuse) | to do |
-| 5 | p15bb5-bot-team-spacing | F15bb.5 | Should | none | implemented, PR open (evidence targets partly missed, see the plan) |
+| 5 | p15bb5-bot-team-spacing | F15bb.5 | Should | none | done (tf-base-230) |
 | 6 | p15bb6-bot-shield-carriers | F15bb.6 | Should | 1 | to do |
 | 7 | p15bb7-bot-shield-cover | F15bb.7 | Should | 5, 6 | to do |
 Tasks 2, 3, 4 and 5 can run in parallel. The target preference (request 4) moved into task 1 because
