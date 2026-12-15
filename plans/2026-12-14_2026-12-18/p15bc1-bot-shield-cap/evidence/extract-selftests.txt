@@ -1,0 +1,135 @@
+# extract-selftests.txt (selftests, test build)
+PASS shield: WeaponUsable( shield, ... ) is false in every combination
+PASS shield: RateWeapon( 10, ... ) is 0 (out of the table)
+PASS shield: every other class keeps its rule
+PASS shield: a bot never carries one by default (BotMayCarry stays false)
+PASS shield parts: hit groups 1..7 map to head, chest, stomach, left arm, right arm, left leg, right leg
+PASS shield parts: hit group 0 (generic), 8 (the CS shield) and anything else are no body part
+PASS shield parts: the part names
+PASS shield parts: nothing exposed -> -1
+PASS shield parts: only the head exposed -> the head, either roll
+PASS shield parts: head and chest: the head with the roll, the chest without
+PASS shield parts: legs only -> a leg
+PASS shield parts: the full order chest, stomach, left arm, right arm, left leg, right leg, head
+PASS shield parts: bits above the seven parts are ignored
+PASS shield tactic: no shield on him: today's fight (none)
+PASS shield tactic: an open part wins over every weapon and grenade (aim-exposed, the chest)
+PASS shield tactic: the head roll picks the open head
+PASS shield tactic: his side open but no knife in hand: not aim-exposed
+PASS shield tactic: the knife in hand and his side open: aim-exposed with no part
+PASS shield tactic: the knife in hand, his side covered: not aim-exposed
+PASS shield tactic: a gun that works through the shield: shoot-through with its id, before the grenades
+PASS shield tactic: the M61 ready: throw-frag before the flashbang
+PASS shield tactic: the flashbang ready: throw-flash
+PASS shield tactic: our flash blinded him and the window runs: flank (no second flash)
+PASS shield tactic: the M61 too close to throw is no throw: the first tick of nothing gives no fallback
+PASS shield tactic: the M61 too close, the second tick of nothing: fallback
+PASS shield tactic: a grenade fails only on reach and his shield is in hand: close-in
+PASS shield tactic: the same with his shield on his back (he can shoot): no close-in, the first tick of nothing
+PASS shield tactic: the same, the second tick: fallback
+PASS shield tactic: nothing at all, the first tick: none (the fight is today's)
+PASS shield tactic: nothing, tick 6: fallback
+PASS shield tactic: the tactic names
+PASS shield pref: a blocked holder at 300 u facing and shooting loses to a plain enemy at 900 u
+PASS shield pref: the exception (very close / the only shooter) keeps the holder in the choice
+PASS shield pref: a holder at 200 u (within 250) is picked
+PASS shield pref: demoted beats the exception: the plain enemy
+PASS shield pref: the VIP is never demoted (Q16): the VIP at x2 wins
+PASS shield pref: a blocked C4 carrier is never skipped
+PASS shield pref: a blocked defuser is never skipped
+PASS shield pref: only blocked holders in view: nobody is skipped, the nearer wins
+PASS shield pref: every candidate demoted: all stay candidates (P15ba.8 as today)
+PASS shield pref: the VIP with a shield beats an escort at the same distance (x2, Q16)
+PASS shield pref: the bounded double is kept: a shielded VIP at 1900 u loses to a shooter at 100 u
+PASS shield pref: a holder with an exposed part (not blocked) is an ordinary gun target
+PASS shield pref: one hostile candidate is the target; an empty list gives -1
+PASS shield pref: no flags: the nearer wins as before
+PASS shield pref: no flags: the VIP double as before
+PASS shield posture: no shield -> keep
+PASS shield posture: move / hunt / cover / retreat / camp / roam / pickup with the shield away -> raise
+PASS shield posture: the same with the shield in hand -> keep
+PASS shield posture: a fight with a usable gun -> lower
+PASS shield posture: a fight with no usable gun -> keep
+PASS shield posture: a fight with the shield already away -> keep
+PASS shield posture: breaking an obstacle and throwing -> lower
+PASS shield posture: the bomb tasks leave it alone
+PASS shield posture: the 2 s hold keeps a raise waiting
+PASS shield posture: the 2 s hold keeps a lower waiting
+PASS shield posture: an enemy Seen within 400 u breaks the hold for a lower
+PASS shield posture: an enemy Seen at 450 u does not
+PASS shield posture: a near enemy never breaks the hold for a raise
+PASS shield posture: in a reload -> keep
+PASS shield posture: 2 s hold, 400 u, 2500 u threat range
+PASS shield bots: a melee-only map (fy_, aim_) -> none, in or out of a VIP round
+PASS shield bots: a VIP round (as_) -> none (only the VIP, P15ba.4)
+PASS shield bots: any other map and mode -> allowed
+PASS shield cap rows: 0-3 -> row 0, 4-8 -> 1, 9-16 -> 2, 17-24 -> 3, 25+ -> 4, a negative count -> row 0
+PASS shield cap rows: the boundaries 3/4 and 8/9
+PASS shield cap rows: the boundaries 16/17 and 24/25
+PASS shield cap rows: the caps are 1, 1, 2, 3, 4
+PASS shield cap rows: a row outside 0..4 is clamped
+PASS shield cap rows: the row names
+PASS shield cap rows: a row name outside 0..4 is clamped
+PASS shield cap rows: the largest cap is 4, five rows
+PASS shield count: 1-3 people, roll 0 and 0.2999 -> 1, roll 0.30 and 0.9999 -> 0
+PASS shield count: 1-3 people, 1000 evenly spread rolls -> 300 (+-1) shield bots, the 30 % rate
+PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+PASS shield count: a team of 4 (the human's case) never draws above 1
+PASS shield count: NaN and a negative roll -> 0 (no shield)
+PASS shield count: a roll of 1 or more -> the row's top (cap; 0 for 1-3 people)
+PASS shield count: drawn per round in round modes, once per map in respawn modes
+PASS shield redraw: nothing drawn yet -> draw
+PASS shield redraw: the people stay in the same row (4-8) -> kept
+PASS shield redraw: the people move to the row above or below -> redraw
+PASS shield redraw: 16 stays in 9-16, 17 moves out
+PASS shield redraw: the top row keeps a bigger team, a smaller one redraws
+PASS shield redraw: the 1-3 row keeps 1 to 3 people
+PASS shield pick: count 2 of 5, rolls 0 / 0 -> the first two
+PASS shield pick: rolls 0.99 -> the last two, distinct
+PASS shield pick: the same rolls give the same pick (deterministic, no repeat)
+PASS shield pick: count 2 with one eligible bot -> one (a dead bot and the VIP never)
+PASS shield pick: a C4 carrier, a kicked, a dead bot and the VIP are never picked
+PASS shield pick: count 0, no candidates, null -> none
+PASS shield pick: count 4 of 6 eligible -> 4 distinct
+PASS shield pick: count 4 of 2 eligible -> 2 (every eligible bot)
+PASS shield pick: a NaN or negative roll is the first candidate
+PASS shield pick: a roll above 1 clamps to the last candidate
+PASS shield spawn: count 2 -> the first two spawns take it, the third not
+PASS shield spawn: count 1
+PASS shield spawn: count 0 or over the count -> no
+PASS shield spawn: count 4 -> the first four take it, the fifth not
+PASS shield spawn: a smaller count than the carriers -> no new carrier (nobody is stripped)
+PASS shield pickup: every gate passes -> true
+PASS shield pickup: not allowed (as_, fy_, aim_) -> false
+PASS shield pickup: not a shield -> false
+PASS shield pickup: Primary slot taken -> false
+PASS shield pickup: an enemy seen -> false
+PASS shield pickup: the VIP -> false
+PASS shield pickup: banned -> false
+PASS shield pickup: the team at its count -> false
+PASS shield pickup: under a count of 1 -> true
+PASS shield pickup: a count of 0 -> false
+PASS shield pickup: more carriers than a smaller count -> false
+PASS shield pickup: 3 carriers of a count of 4 -> true
+PASS shield roles: an SF carrier with a defend site hunts, never Defend / Camp
+PASS shield roles: an SF carrier with no site hunts
+PASS shield roles: after a plant a non-defuser SF carrier hunts (toward the known bomb), never Cover
+PASS shield roles: an SF carrier near the blast escapes
+PASS shield roles: a carrier who is the defuser still defuses
+PASS shield roles: an SF defuser carrier who cannot make it is never Cover
+PASS shield roles: a Rebel carrier after the plant goes to the plan site (Escort), never Guard / Camp
+PASS shield roles: a Rebel carrier near the blast escapes
+PASS shield roles: a Rebel carrier before the plant escorts the plan site as any Rebel
+PASS shield roles: the C4 order of a carrier is unchanged
+PASS shield roles: with shieldCarrier false the result is as before
+PASS shield roles: a plain SF non-defuser still covers
+PASS shield roles: a plain Rebel still guards
+PASS shield roles: no order in Freeze for a carrier either
+tf_bot_selftest: 935 passed, 0 failed
+tf_weapons_selftest: 1147 passed, 0 failed
+tf_loadout_selftest: 211 passed, 0 failed
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+tf_mode_selftest: 179 passed, 0 failed

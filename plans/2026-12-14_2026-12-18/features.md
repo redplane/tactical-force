@@ -332,7 +332,7 @@ new human-facing settings, engine changes. Evidence runs are test-build multipla
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
-| 1 | p15bc1-bot-shield-cap | F15bc.1 | Must | P15bb.6 | approved |
+| 1 | p15bc1-bot-shield-cap | F15bc.1 | Must | P15bb.6 | done (PrimeXT #233, tf-base-232) |
 | 2 | p15bc2-bot-deathmatch-roaming | F15bc.2 | Must | P15bb.5, P15bb.7 | approved |
 Tasks 1 and 2 are independent and can run in parallel.
 

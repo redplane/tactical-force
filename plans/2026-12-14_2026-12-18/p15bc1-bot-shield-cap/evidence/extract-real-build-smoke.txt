@@ -1,0 +1,52 @@
+# Real-build smoke (scripts\build-game.bat x64, TFBUILD kind=game)
+## real
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+Spawn Server: de_dust2_cz
+TFBOT shield-count team=rebel people=1 row=1-3 cap=1 count=0 scope=round round=1
+TFBOT shield-count team=sf people=0 row=1-3 cap=1 count=0 scope=round round=1
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=60.0
+TFBOT shield-count team=rebel people=5 row=4-8 cap=1 count=1 scope=round round=2
+TFBOT shield-count team=sf people=4 row=4-8 cap=1 count=0 scope=round round=2
+TFBOT shield-carrier slot=9 team=rebel why=round carriers=1/1
+TFROUND end winner=sf why=target-saved round=2 score=0-2 t=60.0
+TFBOT shield-count team=rebel people=5 row=4-8 cap=1 count=0 scope=round round=3
+TFBOT shield-count team=sf people=4 row=4-8 cap=1 count=1 scope=round round=3
+TFBOT shield-carrier slot=4 team=sf why=round carriers=1/1
+===REAL-DONE 
+Server shutdown
+0
+## realtdm
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+Spawn Server: de_dust2_cz
+TFBOT shield-count team=sf people=1 row=1-3 cap=1 count=0 scope=map round=0
+TFBOT shield-count team=rebel people=2 row=1-3 cap=1 count=0 scope=map round=0
+TFBOT shield-count team=rebel people=4 row=4-8 cap=1 count=1 scope=redraw round=0
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-count team=sf people=4 row=4-8 cap=1 count=0 scope=redraw round=0
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=9 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=1/1
+===REALTDM-DONE 
+Server shutdown
+0
+## realsp
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+Spawn Server: fy_dust_c11
+===REAL-SP-DONE 
+Server shutdown
+0

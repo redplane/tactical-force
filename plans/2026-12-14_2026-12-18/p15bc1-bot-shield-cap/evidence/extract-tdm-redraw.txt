@@ -1,0 +1,21 @@
+# extract-tdm-redraw.txt (tdm, test build)
+TFBOT shield-count team=rebel people=2 row=1-3 cap=1 count=0 scope=map round=0
+TFBOT shield-count team=rebel people=4 row=4-8 cap=1 count=1 scope=redraw round=0
+TFBOT shield-carrier slot=4 team=rebel why=spawn carriers=1/1
+TFBOT shield-count team=sf people=1 row=1-3 cap=1 count=0 scope=map round=0
+stage=count  group1: people=4 row=4-8 cap=1 count=1 eligible=2 carriers=0 group2: people=3 row=1-3 cap=1 count=0 eligible=1 carriers=0 ok
+stage=holders holders=0 non-vip=0 ok
+TFBOT shield-carrier slot=8 team=rebel why=spawn carriers=1/1
+TFBOT shield-count team=rebel people=9 row=9-16 cap=2 count=0 scope=redraw round=0
+stage=redraw group=1 row=1 count=1 carriers=0 people=10, added 6 bots ok
+stage=redrawcheck group=1 row 1 -> 2 count 1 -> 0 people=10 stripped-carriers=0 kept=1 ok
+stage=count  group1: people=10 row=9-16 cap=2 count=0 eligible=9 carriers=1 group2: people=3 row=1-3 cap=1 count=0 eligible=2 carriers=0 ok
+stage=holders holders=1 non-vip=1 ok
+stage=redraw group=1 row=2 count=0 carriers=1 people=4, kicked 6 bots ok
+TFBOT shield-count team=rebel people=4 row=4-8 cap=1 count=0 scope=redraw round=0
+stage=redrawcheck group=1 row 2 -> 1 count 0 -> 0 people=4 stripped-carriers=0 kept=1 ok
+stage=count  group1: people=4 row=4-8 cap=1 count=0 eligible=2 carriers=1 group2: people=3 row=1-3 cap=1 count=0 eligible=3 carriers=0 ok
+stage=spawn group=1 killed-carriers=1 ok
+stage=spawncheck group=1 count=0 eligible=3 carriers=0 (dead bots of the group, still to respawn: 1) ok
+stage=spawn group=2 killed-carriers=0 FAIL
+stage=spawncheck group=2 count=0 eligible=3 carriers=0 (dead bots of the group, still to respawn: 0) ok
