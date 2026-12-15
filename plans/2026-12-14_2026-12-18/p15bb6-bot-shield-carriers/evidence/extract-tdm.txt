@@ -1,0 +1,40 @@
+TFBOT shield-count team=sf count=1 scope=map round=0
+TFBOT shield-carrier slot=2 team=sf why=spawn carriers=1/1
+TFBOT shield-count team=rebel count=2 scope=map round=0
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=1/2
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=2/2
+TFBOTSHIELDCARRYTEST stage=count  group1: count=2 eligible=4 carriers=2 group2: count=1 eligible=4 carriers=1 ok
+TFBOTSHIELDCARRYTEST stage=spawn group=1 killed-carriers=2 ok
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=1/2
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=2/2
+TFBOTSHIELDCARRYTEST stage=spawncheck group=1 count=2 eligible=3 carriers=2 (dead bots of the group, still to respawn: 1) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=2 killed-carriers=1 ok
+TFBOT shield-carrier slot=6 team=sf why=spawn carriers=1/1
+TFBOT shield-carrier slot=4 team=sf why=spawn carriers=1/1
+TFBOTSHIELDCARRYTEST stage=spawncheck group=2 count=1 eligible=3 carriers=1 (dead bots of the group, still to respawn: 1) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=1 killed-carriers=2 ok
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=1/2
+TFBOT shield-carrier slot=5 team=rebel why=spawn carriers=2/2
+TFBOTSHIELDCARRYTEST stage=spawncheck group=1 count=2 eligible=4 carriers=2 (dead bots of the group, still to respawn: 0) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=2 killed-carriers=1 ok
+TFBOT shield-carrier slot=4 team=sf why=spawn carriers=1/1
+TFBOTSHIELDCARRYTEST stage=spawncheck group=2 count=1 eligible=3 carriers=1 (dead bots of the group, still to respawn: 1) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=1 killed-carriers=2 ok
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/2
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=2/2
+TFBOTSHIELDCARRYTEST stage=spawncheck group=1 count=2 eligible=3 carriers=2 (dead bots of the group, still to respawn: 1) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=2 killed-carriers=1 ok
+TFBOT shield-carrier slot=4 team=sf why=spawn carriers=1/1
+TFBOTSHIELDCARRYTEST stage=spawncheck group=2 count=1 eligible=2 carriers=1 (dead bots of the group, still to respawn: 2) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=1 killed-carriers=1 ok
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=1/2
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=2/2
+TFBOTSHIELDCARRYTEST stage=spawncheck group=1 count=2 eligible=4 carriers=2 (dead bots of the group, still to respawn: 0) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=2 killed-carriers=1 ok
+TFBOT shield-carrier slot=4 team=sf why=spawn carriers=1/1
+TFBOTSHIELDCARRYTEST stage=spawncheck group=2 count=1 eligible=3 carriers=1 (dead bots of the group, still to respawn: 1) ok
+TFBOT shield-carrier slot=9 team=rebel why=spawn carriers=2/2
+TFBOT shield-carrier slot=7 team=rebel why=spawn carriers=2/2
+TFBOT shield-carrier slot=4 team=sf why=spawn carriers=1/1
+TFBOTSHIELDCARRYTEST stage=count  group1: count=2 eligible=2 carriers=1 group2: count=1 eligible=4 carriers=1 ok
+TFBOTSHIELDCARRYTEST stage=holders holders=2 non-vip=2 ok
