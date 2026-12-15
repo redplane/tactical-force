@@ -1,0 +1,38 @@
+================================================================================
+================================================================================
+===SP-SELFTEST 
+TFINTERMISSIONTEST send SKIP premise: no place outside the host PVS on this map
+TFINTERMISSIONTEST send PASS sent whatever the PVS: modelindex 0, EF_NODRAW, EFLAG_INTERMISSION, SOLID_NOT, MOVETYPE_NONE, origin equal
+TFINTERMISSIONTEST send PASS a spot with no target sends its map angles
+TFINTERMISSIONTEST angles PASS after Think the sent angles look at the target: pitch +45 (down), yaw 0
+TFINTERMISSIONTEST others PASS an info_target with EF_NODRAW and no model is not sent and is not a spot
+TFINTERMISSIONTEST others PASS IsSpot is true for the spot and false for an info_intermission given a model
+TFINTERMISSIONTEST culling SKIP single-player (P13q is multiplayer only)
+TFINTERMISSIONTEST summary passed=5 failed=0 rules=sp
+tf_intermission_selftest: 12 passed, 0 failed
+===SP0-A 
+TFINTERMISSION dump total=0 present=0 latch has=0 kind=player-view ent=-1 serial=0
+TFINTERMISSION server begin rules=singleplay mode=classic map=fy_dust_c11 spots=0
+TFINTERMISSION client n=1 view=player-view ent=-1 spots=0/0 origin=-976.0 144.0 -23.7 angles=0.0 0.0 0.0 map=maps/fy_dust_c11.bsp
+TFINTERMISSION dev sp-change map=fy_dust_c11
+===SP0-B 
+TFINTERMISSION dump total=0 present=0 latch has=0 kind=player-view ent=-1 serial=1
+TFINTERMISSION server begin rules=singleplay mode=classic map=fy_dust_c11 spots=0
+TFINTERMISSION client n=2 view=player-view ent=-1 spots=0/0 origin=-976.0 144.0 -23.7 angles=0.0 0.0 0.0 map=maps/fy_dust_c11.bsp
+TFINTERMISSION dev sp-change map=fy_dust_c11
+TFINTERMISSION dev autospots requested=2 created=2
+===SP2-A 
+TFINTERMISSION dump total=2 present=2 latch has=0 kind=player-view ent=-1 serial=2
+TFINTERMISSION server begin rules=singleplay mode=classic map=fy_dust_c11 spots=2
+TFINTERMISSION client n=3 view=spot ent=98 spots=2/2 origin=976.0 -48.0 52.0 angles=15.0 180.0 0.0 map=maps/fy_dust_c11.bsp
+TFINTERMISSION dev sp-change map=fy_dust_c11
+TFINTERMISSION dev autospots requested=2 created=2
+===SP2-B 
+TFINTERMISSION dump total=2 present=2 latch has=0 kind=spot ent=98 serial=3
+TFINTERMISSION server begin rules=singleplay mode=classic map=fy_dust_c11 spots=2
+TFINTERMISSION client n=4 view=spot ent=57 spots=2/2 origin=976.0 -144.0 52.0 angles=15.0 180.0 0.0 map=maps/fy_dust_c11.bsp
+TFINTERMISSION dev sp-change map=fy_dust_c11
+TFINTERMISSION dev autospots requested=2 created=2
+===DONE 
+================================================================================
+================================================================================
