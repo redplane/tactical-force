@@ -1,0 +1,70 @@
+P15bk.1 - CSDM spawn point files in team deathmatch and free-for-all (F15bk.1; the human's request 2026-12-15, decisions
+2026-12-16, relayed by the coordinator)
+
+Depends on: none in this sprint. Builds on P15b (game modes), P15s (team deathmatch), P15y (free-for-all), P15c (teams), all done.
+
+Request: "Refer to ...\csdm-2.1.2\addons\amxmodx\configs\csdm. It contains the spawn points for team deathmatch and free-for-all.
+In these modes, if spawn point files are detected and valid, spawn the player randomly at the spawn points defined in the files.
+The spawn point files must be placed with the maps (inside the maps folder)."
+
+User story: As a player in a team deathmatch or free-for-all match, I want to spawn at varied points spread over the whole map,
+taken from the map's CSDM spawn file, so that respawns are not always in the same two team areas.
+
+Terms: spawn file = maps/<map>.spawns.cfg, a CSDM 2.1.2 file kept with the map (65 files in the download, 10 to 40 points each);
+point = one line: 10 numbers (origin x y z, body angles pitch yaw roll, team, view angles pitch yaw roll) or 6 numbers (origin,
+body angles); file modes = team deathmatch (TDM) and free-for-all (FFA), both multiplayer only; map spawns = the spawn points the
+map itself defines (today's behaviour).
+
+Acceptance criteria
+  1. Given MP in TDM or FFA and a valid spawn file for the current map, when any player (human or bot) spawns or respawns, then
+     he appears at a point of the file chosen at random among the free points (no other player on it), preferring points away
+     from living enemies, standing on the floor and not in a wall; the log has a TFSPAWNFILE spawn line naming the file line.
+  2. Given a file spawn, then the player's view is the file's: a 10-number line gives the view angles (columns 8-10), pitch
+     included (limited to -89..89); a 6-number line uses its body angles (columns 4-6) as the view; roll is applied as 0.
+  3. Given TDM, then a team 0 point is used by both teams, a team 1 or 2 point only by that team; a team with no point of its
+     own kind uses every point and the log says so once per map. Given FFA, every point is used by everyone.
+  4. Given every allowed point occupied at one spawn, then that one spawn uses the map spawns as today; nobody is killed for it
+     (no telefrag); a TFSPAWNFILE full line is logged; the next spawn tries the file again.
+  5. Valid = the file is found, is at most 64 KiB and holds at least 2 good points. Bad lines are skipped and counted (wrong
+     count of numbers, not a number, an absurd coordinate, a team other than 0/1/2, a line over 256 characters); the first 4 are
+     logged with their line number and kind. Blank and comment lines are ignored. A point in a wall, out of the world or with no
+     floor beneath it is dropped; a point just too low (recorded crouched) is raised 18 units and kept. At most 128 points are
+     used; further points are ignored and counted.
+  6. Given TDM or FFA and no file, an empty file, a file over 64 KiB, fewer than 2 good points or a map name that cannot name a
+     file, then every player spawns at the map spawns as today and one TFSPAWNFILE ... result=fallback reason=<why> line is logged.
+  7. Given classic (the default), bomb defuse, team rounds (fy_ / aim_ / cs_) or VIP rounds (as_), then the map spawns are used
+     and no file is read (result=off), even when one exists.
+  8. SP/MP parity: TDM and FFA are multiplayer only (SP downgrades them to classic), so single-player always spawns at the map's
+     start point and never reads a file (result=off), whatever tf_mode says. The rule is in shared spawn code reached by both
+     rules classes. Covered in SP by the self-test and an evidence run (SP, tf_mode tdm, a map with a file). Bots (MP only)
+     follow the same rule as humans.
+  9. Given a map load, then only the current map's file is read, once; the points last the whole map, through match restarts.
+ 10. Given scripts\import-dev-assets.bat, then it copies every *.spawns.cfg of the CSDM folder (TF_CSDM_SPAWNS_DIR, default the
+     human's download folder) into the dev install's maps\ (65 today), never overwrites an existing file, skips a file over
+     64 KiB, prints "CSDM spawn files: copied <n>, kept <n>, skipped <n>"; de_dust2_cz's file is pinned by hash; a missing source
+     folder is reported and the rest of the import completes. No CSDM file is committed anywhere.
+ 11. Evidence (test build, TF_LOADOUT_DIR set to a scratch folder, own worktree dist): the import run (and a re-run: kept 64);
+     TDM and FFA on de_dust2_cz with bots: the load line result=used, >= 30 file spawns from humans and bots, both teams, >= 10
+     distinct points, screenshots of the spawn view (one with a pitched view) and a side view of a player on a point; bomb defuse
+     and elimination on de_dust2_cz: result=off; SP: result=off; fallbacks: fy_dust_c11 in TDM (missing) and a scratch file with 1
+     good line (too-few); tf_mode_selftest and tf_test_spawnfile in TDM, FFA, elimination and SP, tf_test_tdm and tf_test_ffa with
+     0 failures; a real-build smoke run (TF_EXPECT_KIND=game) in TDM.
+
+Edge cases
+  - A TDM player not on a team, spectators and the intermission view: unchanged.
+  - A file with only the other team's points: the team fallback of 3.
+  - CRLF or LF line ends, a UTF-8 BOM, no final newline, decimals and negative numbers: accepted.
+  - A file of garbage only: fallback reason=empty. A file of exactly 2 good points: used; 1: fallback reason=too-few.
+  - A file of more than 128 points: the first 128 are used, the rest counted as ignored.
+  - A non-zero roll or a view pitch beyond 89 degrees: applied as 0 / clamped, and logged.
+  - Spawn protection, the respawn delay and the match restart: unchanged.
+
+Out of scope: engine changes; a spawn point editor; files in classic, bomb defuse, team rounds or VIP rounds; any other CSDM
+feature (weapon menus, items, protection settings); a server setting to switch the files off; committing or redistributing the
+CSDM files; showing the body angles apart from the view (the engine sends one angle at spawn; see design D9).
+
+Decisions (the human, 2026-12-16): bad lines skipped, valid with at least 2 good points; limit 128 points; every point occupied ->
+that spawn uses the map spawns; classic / default and team rounds use the map spawns, only TDM and FFA use the files; at run time
+only the current map's file is loaded, the import copies all 65 files into maps\ and never overwrites; the view angles come from
+the file, pitch included, roll applied as 0, 6-number lines use the body angles as the view; the design (including the unpinned
+bulk import) is approved as a whole. Details: architecture-design.md, sections 1 and 10.

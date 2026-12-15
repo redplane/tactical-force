@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -32,6 +32,7 @@ rem   TF_PLAYER_MODEL_SAS_DIR the folder holding sas.mdl (the Counter-Strike Spe
 rem   TF_TFM_TGA_DIR   the Counter Strike RED cstrike\TFM_TGA folder (holds MISSION_MESSAGE\MISSION_SUCCESS.tga and MISSION_FAILED.tga, the mission-result images, P15h; P15g's bomb notification images are there too). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
+rem   TF_CSDM_SPAWNS_DIR the CSDM 2.1.2 download's addons\amxmodx\configs\csdm folder holding <map>.spawns.cfg files (P15bk.1). Default: %USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a; as_oilrig.pwf, P15ba.1). Default: %USERPROFILE%\Downloads
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
@@ -43,7 +44,7 @@ rem   TF_UMP45_SOUND_DIR the UMP-45 sound download's sound\weapons\ump45 folder 
 rem   TF_GALIL_SOUND_DIR the Galil sound download's sound\weapons folder (holds galil-1.wav, galil_boltpull.wav, galil_clipout.wav, galil_clipin.wav; P15ay.2; read as data only). Default: %USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 352 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 353 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 353 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -65,6 +66,7 @@ if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\hig
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%TF_MAP_DUST2CZ_DIR%"=="" set "TF_MAP_DUST2CZ_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike"
 if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
+if "%TF_CSDM_SPAWNS_DIR%"=="" set "TF_CSDM_SPAWNS_DIR=%USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm"
 if "%TF_BLACKOPS_MODEL_DIR%"=="" set "TF_BLACKOPS_MODEL_DIR=%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models"
 if "%TF_ZOMBIE_DIR%"=="" set "TF_ZOMBIE_DIR=%USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main"
 if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
@@ -956,6 +958,9 @@ echo de_dust2_cz skipped: a source is missing or differs; no de_dust2_cz map fil
 :d2cz_done
 rem The SyPB waypoint file (Apache-2.0, github.com/CCNHsK-Dev/SyPB_Waypoint, Waypoints/de_dust2_cz.pwf) sits next to its map; its own unit so a missing download does not block the map.
 call :row "%TF_NAV_WAYPOINT_DIR%\de_dust2_cz.pwf" "maps\de_dust2_cz.pwf" 67888927203d89357ffddae28f33507b508a0aff5abc68c30d2052c5957bcb70
+rem P15bk.1: the CSDM 2.1.2 spawn point files (data read by the game in team deathmatch and free-for-all). The evidence map's file is a pinned row, the rest a bounded bulk copy.
+call :row "%TF_CSDM_SPAWNS_DIR%\de_dust2_cz.spawns.cfg" "maps\de_dust2_cz.spawns.cfg" 8960de46e8d82273b833a6054498296978211a29735224547fede15fb224a6b4
+call :csdmspawns
 
 rem ---- Test map as_oilrig (P15ba.1): the Condition Zero VIP assassination map. ALL-OR-NOTHING (10 files): the BSP, tswad.wad (27 textures; the other 28 are in the
 rem HL base halflife.wad / liquids.wad), the blue sky (6 tga) and the helicopter model orange.mdl with its texture file orangeT.mdl (the engine appends T to the name; without it the renderer crashes on the model). Not imported: as_oilrig.nav (CZ bots; SyPB waypoints are used),
@@ -1125,9 +1130,37 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 352 files copied to %DST%
+echo import-dev-assets: %COPIED% of 353 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
+exit /b 0
+
+rem P15bk.1 (D14): the bulk copy of the other CSDM spawn files. Only *.spawns.cfg of TF_CSDM_SPAWNS_DIR, only files of at most 65536 bytes (a larger one is reported and skipped: the game
+rem rejects it anyway), a plain copy (nothing is opened or run), an existing maps\<name> is kept (a hand-edited file survives a re-import), writes only under %DST%\maps\.
+rem De_dust2_cz's file is the pinned row above and is skipped here. The documented exception to "every file is pinned": small text files read as data by a bounded parser.
+:csdmspawns
+set CSD_COPIED=0
+set CSD_KEPT=0
+set CSD_SKIPPED=0
+if not exist "%TF_CSDM_SPAWNS_DIR%\" (
+  echo MISSING source: %TF_CSDM_SPAWNS_DIR%
+  set MISSING=1
+  exit /b 0
+)
+if not exist "%DST%\maps\" mkdir "%DST%\maps"
+for %%F in ("%TF_CSDM_SPAWNS_DIR%\*.spawns.cfg") do (
+  if /i not "%%~nxF"=="de_dust2_cz.spawns.cfg" (
+    if %%~zF gtr 65536 (
+      echo SKIPPED ^(over 64 KiB^): %%~nxF
+      set /a CSD_SKIPPED+=1
+    ) else if exist "%DST%\maps\%%~nxF" (
+      set /a CSD_KEPT+=1
+    ) else (
+      copy "%%F" "%DST%\maps\" >nul && (set /a CSD_COPIED+=1) || (echo COPY FAILED: %%~nxF & set MISSING=1)
+    )
+  )
+)
+echo CSDM spawn files: copied !CSD_COPIED!, kept !CSD_KEPT!, skipped !CSD_SKIPPED!
 exit /b 0
 
 :skin

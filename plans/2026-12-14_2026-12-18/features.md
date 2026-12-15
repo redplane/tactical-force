@@ -638,3 +638,64 @@ The human's request (2026-12-15). Task folder: `p15bj1-remove-spray`.
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
 | 1 | p15bj1-remove-spray | F15bj.1 | Must | P15bg.1 (done) | done (PrimeXT #245, tf-base-244) |
+
+## P15bk - CSDM spawn point files
+
+The human's request (2026-12-15) and decisions (2026-12-16, relayed by the coordinator; the design was approved as a whole). Task
+folder: `p15bk1-csdm-spawn-files` (its `architecture-design.md` section 10 records the decisions).
+
+Shared terms: **spawn file** = `maps/<map>.spawns.cfg`, a CSDM 2.1.2 spawn point file kept with the map; **point** = one line of
+it: 10 numbers (origin, body angles, team, view angles) or 6 numbers (origin, body angles); **file modes** = team deathmatch (TDM)
+and free-for-all (FFA), both multiplayer only; **map spawns** = the spawn points the map itself defines (today's behaviour).
+
+### F15bk.1 - Team deathmatch and free-for-all spawn players at random points from the map's CSDM spawn file (Must)
+As a player in a team deathmatch or free-for-all match, I want to spawn at varied points spread over the whole map, taken from the
+map's CSDM spawn file, so that respawns are not always in the same two team areas and spawn camping is harder.
+- Given MP in TDM or FFA and a valid spawn file for the current map, when any player (human or bot) spawns or respawns, then he
+  appears at a point of the file chosen at random among the free points (no other player on it), preferring points away from living
+  enemies, standing on the floor and not in a wall; the log shows a `TFSPAWNFILE spawn` line naming the file line used.
+- Given a file spawn, then the player looks where the file says: a 10-number line gives the view angles (columns 8-10, pitch
+  included, limited to [-89, 89]); a 6-number line uses its body angles (columns 4-6) as the view; roll is always applied as 0.
+- Given TDM, then a point marked team 0 is used by both teams, a point marked 1 or 2 only by that team; when a team has no point of its
+  own kind, it uses every point and the log says so once. Given FFA, every point is used by everyone.
+- Given every allowed point occupied at one spawn, then that one spawn uses the map spawns as today; nobody is killed for it
+  (no telefrag) and the log has a `full` line; the next spawn tries the file again.
+- Valid file = found, at most 64 KiB, at least 2 good points. Given a file with a bad line (wrong count of numbers, not a number, an
+  absurd coordinate, a team other than 0, 1, 2, a line over 256 characters) is skipped and counted, the first 4 logged with their line
+  number; a point inside a wall or out of the world, or with no floor beneath it, is dropped (a point just too low, recorded crouched,
+  is raised 18 units and kept); comment and blank lines are ignored. At most 128 points are used: further points are ignored and counted.
+- Given TDM or FFA with no file, an empty file, a file over 64 KiB, fewer than 2 good points, or a map name that cannot name a file,
+  then every player spawns at the map spawns as today and one `TFSPAWNFILE ... result=fallback reason=<why>` line is logged.
+- Given classic (the default), bomb defuse, team rounds on fy_ / aim_ / cs_ maps, or VIP rounds on as_ maps, then the map spawns are
+  used and the file is never read (`result=off`), even when a file exists.
+- SP/MP parity: TDM and FFA are multiplayer-only modes (single-player downgrades them to classic), so single-player always spawns at
+  the map's start point and never reads a file (`result=off`), whatever `tf_mode` says; the rule lives in shared spawn code both rules
+  classes use, so it cannot differ by rules class. SP is covered by the self-test and an evidence run (SP, `tf_mode tdm`, a map that
+  has a file: no file use). Bots are multiplayer only and follow the same rule as humans.
+- Given a map load, then only that map's file is read, once (65 files installed, one load line per map); the points last the whole
+  map, through match restarts.
+- Given `scripts\import-dev-assets.bat`, then it copies every `*.spawns.cfg` of the CSDM folder (`TF_CSDM_SPAWNS_DIR`, default the
+  human's download) into the dev install's `maps\` (65 today), never overwrites a file already there, skips a file over 64 KiB,
+  reports `copied / kept / skipped`; de_dust2_cz's file is pinned by hash; a missing source folder is reported and the rest of the
+  import completes. No CSDM file is ever committed.
+- Edge: a TDM player not on a team, spectators and the intermission view keep today's behaviour; a file with only the other team's
+  points (team fallback above); CRLF and LF line ends, a UTF-8 BOM, decimals and negatives accepted; a text with garbage only is
+  `empty`; spawn protection, the respawn delay and the match restart are unchanged. Evidence (test build, `TF_LOADOUT_DIR` set): the
+  import run; TDM and FFA on de_dust2_cz with bots (>= 30 file spawns, both teams, >= 10 distinct points, screenshots of the spawn
+  view incl. a pitched one and a side view of a player on a point); bomb defuse and elimination (`result=off`); SP (`result=off`);
+  fallbacks (missing file, a scratch file with 1 good line); `tf_mode_selftest` and `tf_test_spawnfile` in TDM, FFA, elimination and
+  SP, `tf_test_tdm`, `tf_test_ffa` with 0 failures; a real-build smoke run in TDM.
+
+### Out of scope / assumptions
+Engine changes; a spawn point editor; using the files in classic, bomb defuse, team rounds or VIP rounds; any other CSDM feature
+(weapon menus, items, protection settings); a server setting to switch the files off (always on in TDM and FFA when a valid file
+exists); committing or redistributing the CSDM files; the body columns shown apart from the view (the engine has one angle channel at
+spawn; they are the view on 6-number lines and a consistency check on 10-number lines, design D9).
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bk1-csdm-spawn-files | F15bk.1 | Must | none (builds on P15b, P15s, P15y, done) | to do |
+
+### Open questions
+None open (6 of 6 decided by the human 2026-12-16; see the design, section 10).
