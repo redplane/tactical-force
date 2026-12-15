@@ -1,0 +1,42 @@
+tf_crosshair_selftest: 221 passed, 0 failed
+TFMENUITEMS menu=CMenuMain focus= items=Options|Multiplayer|Quit
+TFMENUITEMS menu=CMenuMultiplayer focus= items=Create server|Join server|Loadouts|Customize|Controls|Done
+Write scrshots/_shot0000.png
+TFCUSTOMIZE open ok
+TFMENUITEMS menu=CMenuPlayerSetup focus= items=Done|Player name|Choose logo color|Spraypaint image|Use high quality models|Crosshair|Type|Color|Size|Preview
+TFCUSTOMIZE state type="Cross" color="Green" size="Medium" tf_crosshair_style=0 tf_crosshair_color="50 250 50" tf_crosshair_size=5 tf_crosshair_thickness=1 tf_crosshair_dot=2
+Write scrshots/_shot0001.png
+TFCUSTOMIZE crosshair type="Circle" tf_crosshair_style=2
+TFCUSTOMIZE type ok type="Circle" color="Green" size="Medium" tf_crosshair_style=2 tf_crosshair_color="50 250 50" tf_crosshair_size=5 tf_crosshair_thickness=1 tf_crosshair_dot=2
+TFCUSTOMIZE crosshair color="Red" tf_crosshair_color="250 50 50"
+TFCUSTOMIZE color ok type="Circle" color="Red" size="Medium" tf_crosshair_style=2 tf_crosshair_color="250 50 50" tf_crosshair_size=5 tf_crosshair_thickness=1 tf_crosshair_dot=2
+TFCUSTOMIZE crosshair size="Large" tf_crosshair_size=8 tf_crosshair_thickness=1.5 tf_crosshair_dot=3
+TFCUSTOMIZE size ok type="Circle" color="Red" size="Large" tf_crosshair_style=2 tf_crosshair_color="250 50 50" tf_crosshair_size=8 tf_crosshair_thickness=1.5 tf_crosshair_dot=3
+Write scrshots/_shot0002.png
+TFCUSTOMIZE crosshair type="Cross with dot" tf_crosshair_style=1
+TFCUSTOMIZE type ok type="Cross with dot" color="Red" size="Large" tf_crosshair_style=1 tf_crosshair_color="250 50 50" tf_crosshair_size=8 tf_crosshair_thickness=1.5 tf_crosshair_dot=3
+TFCUSTOMIZE crosshair color="Yellow" tf_crosshair_color="250 250 50"
+TFCUSTOMIZE color ok type="Cross with dot" color="Yellow" size="Large" tf_crosshair_style=1 tf_crosshair_color="250 250 50" tf_crosshair_size=8 tf_crosshair_thickness=1.5 tf_crosshair_dot=3
+TFCUSTOMIZE crosshair size="Small" tf_crosshair_size=3 tf_crosshair_thickness=1 tf_crosshair_dot=1.5
+TFCUSTOMIZE size ok type="Cross with dot" color="Yellow" size="Small" tf_crosshair_style=1 tf_crosshair_color="250 250 50" tf_crosshair_size=3 tf_crosshair_thickness=1 tf_crosshair_dot=1.5
+Write scrshots/_shot0003.png
+TFCUSTOMIZE open ok
+TFCUSTOMIZE state type="Cross with dot" color="Custom" size="Small" tf_crosshair_style=1 tf_crosshair_color="12 34 56" tf_crosshair_size=3 tf_crosshair_thickness=1 tf_crosshair_dot=1.5
+Write scrshots/_shot0004.png
+TFCUSTOMIZE type refused row=3 (0..2)
+TFMENUITEMS menu=CMenuMultiplayer focus= items=Create server|Join server|Loadouts|Customize|Controls|Done
+TFMENU menu_tfcreateserver
+TFMENUITEMS menu=CTFCreateServerMenu focus= items=Create server|OK|Cancel|Room name|Mode|Map|Type|Target|Players|Password|Rounds
+Write scrshots/_shot0005.png
+TFMENUITEMS menu=CTFLoadoutMenu focus=M4A1 items=LOADOUTS|... (loadout screen)
+Write scrshots/_shot0006.png
+PASS customize: types Cross 0, Cross with dot 1, Circle 2, read back
+PASS customize: a hand-set style reads back as Custom
+PASS customize: every colour row parses as the HUD parses it and reads back
+PASS customize: a hand-set colour reads back as Custom; a short buffer is refused
+PASS customize: every size row is kept by Sanitize, reads back, and grows from row to row
+PASS customize: a hand-set size reads back as Custom
+PASS customize: the default rows equal the client cvar defaults
+PASS customize: CircleSizeFactor 1 at the default, 0.2 .. 8
+PASS customize: at rest the circle and the cross lines grow with every size row (Medium keeps the old circle floor)
+PASS customize: every type x size frame is valid at 640x480 and 1600x900, firing included
