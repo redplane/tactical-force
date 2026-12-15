@@ -1,0 +1,49 @@
+PASS spacing exempt: the holder is skipped, another mate still counts
+PASS spacing exempt: the exempt holder 56 u ahead makes the bot neither wait nor step aside
+PASS spacing exempt: the same mate not exempt does
+PASS follow pick: nobody -> -1
+PASS follow pick: easy and normal never follow
+PASS follow pick: hard and expert follow, the shortest path wins
+PASS follow pick: a tie goes to the lower entity index
+PASS follow pick: dead is never picked
+PASS follow pick: not a teammate is never picked
+PASS follow pick: a holder is never picked
+PASS follow pick: the VIP is never picked
+PASS follow pick: on a bomb task is never picked
+PASS follow pick: carries the C4 is never picked
+PASS follow pick: already following is never picked
+PASS follow pick: released 2.9 s ago is never picked
+PASS follow pick: released 3.1 s ago is fine again
+PASS follow pick: a path of 1201 u is too long
+PASS follow pick: a path of 1200 u is fine
+PASS follow pick: a NaN path is never picked
+PASS follow active: no fight, nothing known, not advancing -> off
+PASS follow active: a fight near -> on
+PASS follow active: an enemy known near -> on
+PASS follow active: the holder advancing -> on
+PASS follow active: a dead holder -> off
+PASS follow active: no shield -> off
+PASS follow slot: 56 u straight behind along yaw 0, the holder's z
+PASS follow slot: side +1 is 48 u to the right (yaw 0 faces +x, right is -y)
+PASS follow slot: side -1 is 48 u to the left
+PASS follow slot: yaw 90, right side
+PASS follow slot: yaw 180, left side
+PASS follow slot: negative yaw, straight behind
+PASS follow slot: a NaN yaw gives the holder's position
+PASS follow slot: the loose slot is 96 u behind
+PASS follow check: all fine -> none
+PASS follow check: the holder died
+PASS follow check: the shield was dropped
+PASS follow check: far from 1201 u
+PASS follow check: unreachable is far
+PASS follow check: a NaN distance is far
+PASS follow check: a mission task ends it
+PASS follow check: following not active
+PASS follow check: the first match wins (dead before the rest)
+PASS follow check: the end names
+PASS follow flip: held 0.2 s -> no
+PASS follow flip: held 0.3 s -> yes
+PASS follow flip: a flip 0.5 s ago -> no
+PASS follow flip: a flip 1.0 s ago -> yes
+PASS follow task: desire 65, above a hunt (60), below a fight (85)
+tf_bot_selftest: 908 passed, 0 failed
