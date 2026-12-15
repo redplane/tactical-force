@@ -345,3 +345,60 @@ Measured on de_dust2_cz, 3 matches of 8 min per configuration (see `p15bc2-bot-d
 2026-12-15:** cells-per-bot-min (the 1.3x target of `architecture-design.md` 5.4; measured 0.93x in team deathmatch and 0.94x in free-for-all: roaming bots pause on arrival, the baseline
 hunters run straight lines, so the cells crossed per minute do not rise; the distinct places visited do: 1.95x) and the free-for-all contact-cells (1.3x target, measured 1.16x:
 free-for-all first contacts were already spread over the map). The stuck criterion stays; a stuck fix was added (drop a roam destination after 3 stuck re-plans or 8 s without progress).
+
+## P15bd - dropped weapons never exhaust the server's edicts
+
+Goal: `p15bd-dropped-weapon-cleanup/goal.md` (approved by the main session 2026-12-15 on the human's
+authorization, 12 of 12 questions resolved, all decided by the main session). Task folder:
+`p15bd1-dropped-weapon-cleanup`. Bug found in P15bc.2: a classic deathmatch (de_dust2_cz, 8 bots)
+dies with `Host_Error: SV_AllocEdict: no free edicts (max is 2048)` because dropped weapons pile up;
+the legacy bot movement crashes too, so the bug predates P15bc.
+
+Shared terms: **dropped item** = a weapon, grenade or ammunition lying on the ground that a player, a
+bot or an NPC dropped (G drop, death drop, give-replace, NPC death drop); a map-placed item is not one
+until someone picks it up and drops it again. **Respawn modes** = team deathmatch, free-for-all,
+classic; **round modes** = bomb defuse, elimination, VIP rounds.
+
+### F15bd.1 - Dropped items are bounded; a long match never runs out of edicts (Must)
+As a player or a server host, I want a long match to keep running however many weapons are dropped,
+so that the server never drops everyone back to the menu.
+- Given team deathmatch or free-for-all, then a dropped item still disappears after 15 s; given
+  classic or a round mode, then after `tf_weapon_staytime` (default 300 s; 0 = never) as today.
+- Given 128 dropped items in the world (any mode, SP and MP), when another item is dropped, then the
+  oldest dropped item (by its latest drop time) is removed, so never more than 128 lie in the world.
+- Given the free edicts fall below about 10 % of the limit for any reason, then the oldest dropped
+  items are removed until the margin is back, with a log line; in the long-run evidence this
+  backstop never fires.
+- Given single-player, then dropped items never expire (unchanged) but the cap and the backstop
+  apply.
+- Given a weapon in anyone's inventory, a map-placed armoury item or weapon not yet picked up, the
+  C4 (dropped or planted), the VIP's equipment or a live thrown grenade, then it is never removed by
+  this rule.
+- Given an item removed by expiry, cap or backstop, then it simply disappears and a log line names it
+  and the reason; an item picked up in the same moment is picked up or removed, never both, never
+  duplicated, never a crash.
+- Given the classic overflow, then the root cause (too many items within the stay time, items the
+  expiry does not free, or another leak) is found and stated; every other source of entities that
+  grows during a long match (bodies, gibs, grenades and their effects, shields, bot helpers, kit
+  entities, anything the measurement shows) is audited and each leak fixed or recorded as a
+  follow-up with its growth rate.
+- Edge: the engine limit (`max_edicts 2048`) is unchanged; no new human-facing setting. Self-tests
+  cover the cap order (oldest first, re-drop resets the age), the never-removed list, the SP/MP
+  rule, and the pickup/removal race. Evidence (test build, `TF_LOADOUT_DIR` set): a 30-minute
+  classic match on de_dust2_cz with 8 bots logging the edicts in use at least once a minute, no
+  `Host_Error`, the count never above 1024 and the highest count of the last 20 minutes at most 10 %
+  above that of the first 10 minutes; 15-minute team deathmatch and free-for-all runs; a bomb-defuse
+  run of several rounds; a stress run dropping far more than 128 items; SP runs with more than 128
+  drops and with another weapon carried while dropping; a real-build smoke run.
+
+### Out of scope / assumptions
+Raising the engine edict limit, engine changes, new settings, changes to what or how a player drops
+(P11d, P12m, P15t), the bots' behaviour, the stay-time values.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bd1-dropped-weapon-cleanup | F15bd.1 | Must | P11d, P15s2 (done) | to do |
+
+### Open questions
+None open (all 12 decided by the main session 2026-12-15; see the goal).

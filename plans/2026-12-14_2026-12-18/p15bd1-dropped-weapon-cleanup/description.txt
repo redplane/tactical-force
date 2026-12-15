@@ -1,0 +1,69 @@
+P15bd.1 - Dropped items are bounded; a long match never runs out of edicts (F15bd.1; bug found in P15bc.2, the human chose
+"fix as a separate task", 2026-12-15)
+
+Depends on: none in this group (builds on P11d dropped-weapon stay time and P15s2 team deathmatch stay time, both done).
+
+The bug: in a multiplayer classic deathmatch (tf_mode classic, de_dust2_cz, 8 bots) the server dies after a while with
+"Host_Error: SV_AllocEdict: no free edicts (max is 2048)" and the engine returns to the menu. The legacy bot movement
+(tf_dev_bot_roam_legacy 1) crashes too, so the bug predates P15bc. The log holds about 2200 "TFWPOSE ground" and 1800
+"TFPICKUP" events and the ground item edict indices climb to 2047. Classic has no round restart, so nothing clears the dropped
+weapons in bulk. Team deathmatch and free-for-all did not hit the limit in the same time, but any long match could. Source:
+../p15bc2-bot-deathmatch-roaming/implementation-plan.md, "Implementation result".
+
+User story: As a player or a server host, I want a long match to keep running however many weapons are dropped, so that the
+server never drops everyone back to the menu.
+
+Terms: dropped item = a weapon, grenade or ammunition lying on the ground that a player, a bot or an NPC dropped (G drop, death
+drop, give-replace, NPC death drop, a dropped shield); a map-placed item is not one until someone picks it up and drops it
+again. Respawn modes = team deathmatch, free-for-all, classic; round modes = bomb defuse, elimination, VIP rounds.
+
+Acceptance criteria
+  1. Given team deathmatch or free-for-all, then a dropped item still disappears after 15 s; given classic or a round mode,
+     then after tf_weapon_staytime (default 300 s; 0 = never), as today.
+  2. Given 128 dropped items in the world (any mode, single-player and multiplayer), when another item is dropped, then the
+     oldest dropped item (by its latest drop time: an item picked up and dropped again counts from the new drop) is removed,
+     so never more than 128 dropped items lie in the world.
+  3. Given the free edicts fall below a safety margin of about 10 % of the limit for any reason, then the oldest dropped items
+     are removed until the margin is back, and a log line says so. In the long-run evidence this backstop never fires.
+  4. Given single-player, then dropped items never expire (unchanged), but the cap (2) and the backstop (3) apply.
+  5. Given a weapon in anyone's inventory (in hand or carried), a map-placed armoury item or map-placed weapon nobody has
+     picked up, the C4 (dropped or planted), the VIP's equipment or anything a VIP round needs, or a live thrown grenade,
+     then it is never removed by this rule and never counts toward the cap.
+  6. Given an item removed by expiry, the cap or the backstop, then it simply disappears and a log line names the item and the
+     reason (expired, cap, low edicts).
+  7. Given an item removed in the same moment a player or bot picks it up, then it is either picked up or removed, never
+     both, never duplicated, and nothing crashes.
+  8. Root cause: the implementation result states why classic overflowed (too many items within the stay time, items the
+     expiry did not free, or another leak), with the measurement; the cap must not hide a real leak.
+  9. Leak audit: every other source of entities that grows during a long match (bodies and corpses, gibs, thrown grenades and
+     their effects, flashbang effects, shields, bot-owned helpers, respawn and kit entities, sound or hint entities, anything
+     the measurement shows) is checked; each leak found is fixed in this task, or, if it needs a large separate change,
+     recorded as a follow-up with its measured growth rate.
+  10. The server logs the number of edicts in use at least once a minute in the test build (used by the evidence).
+  11. Self-tests (test build) cover: the cap order (oldest first; a re-drop resets the age), the never-removed list (5), the
+      single-player rule (4), the backstop trigger, and the pickup/removal race (7).
+  12. Evidence (test build, TF_LOADOUT_DIR set to a scratch folder):
+      - a 30-minute classic match on de_dust2_cz with 8 bots (the P15bc.2 setup): no Host_Error, the edicts in use never above
+        1024, and the highest count of the last 20 minutes at most 10 % above the highest count of the first 10 minutes;
+      - 15-minute team deathmatch and free-for-all runs on de_dust2_cz with 8 bots: no Host_Error, the count bounded the same
+        way;
+      - a bomb-defuse run of several rounds: rounds still clear dropped items as before, the C4 is never removed;
+      - a stress run that drops far more than 128 items quickly (for example with tf_test_give and G drops): never more than
+        128 dropped items, oldest removed first, no Host_Error;
+      - single-player runs: more than 128 drops (the oldest removed), and a drop while another weapon is carried (that
+        weapon stays in the inventory, the dropped one stays on the ground with no expiry);
+      - a real-build smoke run (TF_EXPECT_KIND=game).
+
+Edge cases
+  - tf_weapon_staytime 0 (never expire): the cap still bounds the count.
+  - A shield, a grenade or an ammunition pack on the ground counts like a weapon.
+  - A map with many map-placed armoury items: they never count and are never removed.
+  - A bot that walks to a dropped weapon that is removed on the way: it simply picks another goal (no stuck bot, no crash).
+  - A round restart in a round mode still clears the ground as today.
+
+Out of scope: raising the engine edict limit (max_edicts 2048 stays), engine changes, new human-facing settings, the stay-time
+values, what or how a player drops (P11d, P12m, P15t), the bots' behaviour.
+
+Decisions: every default above (the 128 cap, the 10 % backstop, single-player without expiry but with the cap, the
+never-removed list, the evidence thresholds) was decided by the main session, 2026-12-15, on the human's authorization.
+Goal and decisions: ../p15bd-dropped-weapon-cleanup/goal.md.
