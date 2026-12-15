@@ -1,0 +1,27 @@
+P15bm.1: dead bodies vanish quickly in team deathmatch and free-for-all
+
+Status: the human answered every open question on 2026-12-16 (recorded in architecture-design.md section 10). Originally a DRAFT written by the architect at the main session's request (2026-12-16), from the human's words below. The product-owner owns this file
+and may rewrite it. The request is ambiguous on several points; they are open questions in architecture-design.md section 10 and the criteria
+below are the architect's recommended reading, NOT yet confirmed by the human.
+Depends on: none open. Builds on done work: P15s / P15y (team deathmatch and free-for-all, the 7 s respawn), P15s2 / P15bd.1 (the per-mode
+stay-time pattern for dropped weapons), P15o phase B (tf_corpse_support).
+
+THE HUMAN'S REQUEST (2026-12-16, verbatim)
+"Also, in TDM and FFA game play, the body does not disappear fast. I want when player respawns, his previous body will be clearer, or if he has
+multiple dead bodies, the body only last for 5 seconds after player dies"
+
+USER STORY
+As a player in a team deathmatch or free-for-all match, I want dead bodies to go away a few seconds after the death, so that the map does not
+stay littered with corpses from earlier deaths.
+
+ACCEPTANCE CRITERIA (draft, recommended reading; see the design's open questions)
+- Given MP in team deathmatch or free-for-all, when a player (human or bot) dies, then his body is removed 5 s after the moment of death
+  (before his 7 s respawn), so a player never has more than one body in the world.
+- Given a body whose death animation ends after the 5 s (a long fall), then it is removed as soon as it would be copied (no body left).
+- Given classic deathmatch, bomb defuse, team rounds or VIP rounds, then bodies behave as today (round modes already clear them at the round
+  start).
+- Single-player has no player body queue (the game ends on the player's death); nothing changes there. TDM and FFA are multiplayer-only modes.
+- The rule is per mode, in shared game-mode code (both rules classes go through it); each removal is logged (TFCORPSE line).
+
+OUT OF SCOPE
+NPC corpses (the NPC "body lies on the floor" rule is unchanged), gibs, dropped weapons (P15bd.1), a server setting for the time.
