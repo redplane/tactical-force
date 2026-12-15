@@ -398,7 +398,7 @@ Raising the engine edict limit, engine changes, new settings, changes to what or
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
-| 1 | p15bd1-dropped-weapon-cleanup | F15bd.1 | Must | P11d, P15s2 (done) | to do |
+| 1 | p15bd1-dropped-weapon-cleanup | F15bd.1 | Must | P11d, P15s2 (done) | done (PrimeXT #235 and #236, tf-base-234 and tf-base-235) |
 
 ### Open questions
 None open (all 12 decided by the main session 2026-12-15; see the goal).
