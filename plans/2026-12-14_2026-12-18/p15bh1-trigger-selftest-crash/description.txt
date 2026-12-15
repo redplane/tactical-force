@@ -1,0 +1,8 @@
+P15bh.1 - tf_trigger_selftest crashes the game (F15bh.1; the human's request, 2026-12-15, relayed by the coordinator)
+
+Depends on: none.
+
+Request: find out why tf_trigger_selftest crashes (seen on the baseline since P15ba.1: exit 0xC0000409, after the AR-10 / MP5 tests)
+and fix it. First pin down the cause (location, stack or log, suite / case, SP vs MP, whether it depends on a missing asset). If the cause
+is a missing asset that only the human's install has, or the fix would change gameplay, stop and report. Otherwise fix it and rerun
+tf_trigger_selftest and the other client self-tests in SP and MP, plus a real-build smoke.
