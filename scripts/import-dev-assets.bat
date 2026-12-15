@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 17, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -41,10 +41,11 @@ rem   TF_M4A1_SOUND_DIR the M4A1 sound pack's sound\weapons folder (holds m4a1_u
 rem   TF_SCOUT_SOUND_DIR the Scout sound pack's sound\weapons folder (holds scout_fire-1.wav and scout_*.wav; P15ap, "By: Ritual Ent., Ja_To_On_098/Ja_Exe/Gaben_WT", no licence: personal dev install only; read as data only). Default: %USERPROFILE%\Downloads\scoutnew11\V_models\czero_addon\sound\weapons
 rem   TF_DEAGLE_SOUND_DIR the Desert Eagle sound download's sound\weapons folder (holds deagle-1.wav, Draw.wav, slideforward.wav, clipout.wav, Clipthrow.wav, clipin.wav; P15ay.1; read as data only). Default: %USERPROFILE%\Downloads\mills_deagle_iiopn_anims\sound\weapons
 rem   TF_UMP45_SOUND_DIR the UMP-45 sound download's sound\weapons\ump45 folder (holds ump45-1.wav, ump45_clipout.wav, ump45_clipin.wav, ump45_boltpull.wav, ump45_boltslap.wav; P15bf.1; read as data only). Default: %USERPROFILE%\Downloads\acogump\sound\weapons\ump45
+rem   TF_FIVESEVEN_SOUND_DIR the Five-seveN sound download's sound\weapons\fiveseven folder (holds fiveseven-1.wav, fiveseven_magout.wav, fiveseven_magin.wav, fiveseven_maghit.wav, fiveseven_sliderelease.wav; P15bl.1; read as data only). Default: %USERPROFILE%\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons\fiveseven
 rem   TF_GALIL_SOUND_DIR the Galil sound download's sound\weapons folder (holds galil-1.wav, galil_boltpull.wav, galil_clipout.wav, galil_clipin.wav; P15ay.2; read as data only). Default: %USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem Exit codes: 0 all 353 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 353 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 361 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 361 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -58,6 +59,7 @@ if "%TF_SKINS_DIR%"=="" set "TF_SKINS_DIR=D:\big-projects\tactical-force\skins"
 if "%TF_MP5_PACKAGE_DIR%"=="" set "TF_MP5_PACKAGE_DIR=%USERPROFILE%\Downloads\mp5package"
 if "%TF_DEAGLE_SOUND_DIR%"=="" set "TF_DEAGLE_SOUND_DIR=%USERPROFILE%\Downloads\mills_deagle_iiopn_anims\sound\weapons"
 if "%TF_UMP45_SOUND_DIR%"=="" set "TF_UMP45_SOUND_DIR=%USERPROFILE%\Downloads\acogump\sound\weapons\ump45"
+if "%TF_FIVESEVEN_SOUND_DIR%"=="" set "TF_FIVESEVEN_SOUND_DIR=%USERPROFILE%\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons\fiveseven"
 if "%TF_GALIL_SOUND_DIR%"=="" set "TF_GALIL_SOUND_DIR=%USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons"
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
@@ -522,6 +524,34 @@ goto ump45_done
 :ump45_skipped
 echo UMP-45 skipped: a source is missing or differs; no UMP-45 file installed
 :ump45_done
+rem ---- Five-seveN (P15bl.1). The v_ and p_ models are the human's own (the "call :skin five-seven" line at the end: build_five-seven\v_five-seven.mdl and p_five-seven.mdl installed as models\weapons\five-seven\{v,p}_five-seven.mdl).
+rem The v_ model plays flat-folder sound paths of its own (weapons/fiveseven/fiveseven_magout.wav, fiveseven_magin.wav, fiveseven_maghit.wav, fiveseven_sliderelease.wav), installed under those names (human, 2026-12-16: the model is used as built).
+rem Sounds (human, 2026-12-16: "...\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons"): fiveseven-1.wav is the fire sound, 16-bit stereo, installed as 16-bit PCM mono; the four model sounds are already 16-bit 44.1 kHz mono (plain rows).
+rem The dry-fire click is the CS pistol click; the select and select-active icons are the CS Five-SeveN cells of 640hud14 and 640hud15 (0 135 170 45); the 5.7x28 mm HUD icon and shell come from the P90 block (install it too).
+rem ALL-OR-NOTHING like the UMP-45: the 7 distinct sources are checked (existence and SHA-256) first, only if all pass are the 8 files installed (1 converted, 7 copied).
+set D=%TF_FIVESEVEN_SOUND_DIR%
+set M3OK=1
+call :check "%D%\fiveseven-1.wav" cf1b76f2ef957be55dc516bc7eb59d0e22b3479db23a95589aa3f5e6738d2a78
+call :check "%D%\fiveseven_magout.wav" 9c47acde058f92352f610ae11b032a20af1fdb300d8f22aefb8823d146c6ae79
+call :check "%D%\fiveseven_magin.wav" a6bfaff49d6a07134499781b32846c98b9afba0e8bc6744db29055835ccc3968
+call :check "%D%\fiveseven_maghit.wav" 42ebd8387a00527089f7f3ce696c7dc5063ba65ad3571c1c878c8511926bf054
+call :check "%D%\fiveseven_sliderelease.wav" 26706e57be63e5a20ef1015d8b2ce6ca74b784d69570d411f8914166d4ee2bdb
+call :check "%CS%\sound\weapons\dryfire_pistol.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+if not "!M3OK!"=="1" goto fiveseven_skipped
+call :convert "%D%\fiveseven-1.wav" "sound\weapons\five-seven\five-seven.wav" cf1b76f2ef957be55dc516bc7eb59d0e22b3479db23a95589aa3f5e6738d2a78 fd91359cfb9ac64ab1bea99b2f9511745fc42ff48578d313ab617e7303cf1a60
+call :row "%D%\fiveseven_magout.wav" "sound\weapons\fiveseven\fiveseven_magout.wav" 9c47acde058f92352f610ae11b032a20af1fdb300d8f22aefb8823d146c6ae79
+call :row "%D%\fiveseven_magin.wav" "sound\weapons\fiveseven\fiveseven_magin.wav" a6bfaff49d6a07134499781b32846c98b9afba0e8bc6744db29055835ccc3968
+call :row "%D%\fiveseven_maghit.wav" "sound\weapons\fiveseven\fiveseven_maghit.wav" 42ebd8387a00527089f7f3ce696c7dc5063ba65ad3571c1c878c8511926bf054
+call :row "%D%\fiveseven_sliderelease.wav" "sound\weapons\fiveseven\fiveseven_sliderelease.wav" 26706e57be63e5a20ef1015d8b2ce6ca74b784d69570d411f8914166d4ee2bdb
+call :row "%CS%\sound\weapons\dryfire_pistol.wav" "sound\weapons\five-seven\dryfire_five-seven.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\five-seven\select_five-seven.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\five-seven\select-active_five-seven.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+goto fiveseven_done
+:fiveseven_skipped
+echo Five-seveN skipped: a source is missing or differs; no Five-seveN file installed
+:fiveseven_done
 
 rem ---- FN P90 (P13c, P15aj: the code is p-90; the v_ model is replaced by the human's, the "call :skin p-90 p90" line at the end; the download's p_ stays as p_p-90.mdl). The model download is the third-party "Short Fuse's P90 on IIopn anims" (no credits or licence file: personal use, dev install only, never committed or copied).
 rem The dry-fire click, the select icons, the 5.7x28 HUD icon and the shell are from the Counter-Strike install, the pick-up pair is the Half-Life 9 mm clip (as the MP7 block).
@@ -1121,6 +1151,8 @@ rem 2026-12-12 (P15az.5): the ballistic shield v_ and p_ models on the shield se
 call :skin ballistic-shield
 rem 2026-12-15 (P15bf.1): the UMP-45 v_ and p_ models on the named 11-animation set (build_ump45\{v,p}_ump45.mdl, right-handed; the skins folder name has no hyphen, so the second argument)
 call :skin ump-45 ump45
+rem 2026-12-16 (P15bl.1): the Five-seveN v_ and p_ models on the named 11-animation set (build_five-seven\{v,p}_five-seven.mdl, right-handed; the folder name is the code, so no second argument)
+call :skin five-seven
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -1130,7 +1162,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 353 files copied to %DST%
+echo import-dev-assets: %COPIED% of 361 files copied to %DST%
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
