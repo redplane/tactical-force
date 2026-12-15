@@ -1,0 +1,25 @@
+=== real_mp
+run: build kind=game
+TFBOT split-attack map=de_dust2_cz round=1 plan=A second=- second-count=0 factors=A:1.50,B:1.50 roll=0.21/0.55
+TFBOT split map=de_dust2_cz round=1 team=rebel kind=site mode=stack alloc=A:3,B:0 rounds=0
+TFBOT split map=de_dust2_cz round=1 team=sf kind=site mode=stack alloc=A:1,B:0 rushers=3 rounds=0
+TFBOT exp-update map=de_dust2_cz round=1 winner=sf reason=target-saved target=A events=attackedNoPlant@A rounds=1
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=60.0
+TFBOT split-attack map=de_dust2_cz round=2 plan=B second=- second-count=0 factors=A:0.40,B:1.50 roll=0.98/0.48
+TFBOT split map=de_dust2_cz round=2 team=rebel kind=site mode=stack alloc=A:0,B:3 rounds=1
+TFBOT split map=de_dust2_cz round=2 team=sf kind=site mode=stack alloc=A:1,B:0 rushers=3 rounds=1
+TFBOT exp-update map=de_dust2_cz round=2 winner=rebel reason=sf-eliminated target=- events=death-sf=1@A rounds=2
+TFROUND end winner=rebel why=sf-eliminated round=2 score=1-1 t=52.8
+TFBOT split-attack map=de_dust2_cz round=3 plan=B second=- second-count=0 factors=A:0.34,B:1.50 roll=0.36/0.08
+TFBOT split map=de_dust2_cz round=3 team=rebel kind=site mode=stack alloc=A:0,B:3 rounds=2
+TFBOT split map=de_dust2_cz round=3 team=sf kind=site mode=stack alloc=A:1,B:0 rushers=3 rounds=2
+host_error_count=0 map_loaded=21
+=== real_oilrig
+run: build kind=game
+TFBOT split skipped why=one-target map=as_oilrig
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=60.0
+TFBOT loadout slot=4 skipped why=vip
+host_error_count=0 map_loaded=11
+=== real_sp
+run: build kind=game
+host_error_count=0 map_loaded=10

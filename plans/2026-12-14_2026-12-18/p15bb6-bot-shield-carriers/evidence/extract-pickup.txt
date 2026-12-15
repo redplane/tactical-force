@@ -1,0 +1,23 @@
+TFBOT shield-carrier slot=2 team=sf why=spawn carriers=1/2
+TFBOT shield-carrier slot=3 team=rebel why=spawn carriers=1/1
+TFBOT shield-carrier slot=4 team=sf why=spawn carriers=2/2
+TFBOT shield-carrier slot=5 team=rebel why=round carriers=1/1
+TFBOT shield-carrier slot=8 team=sf why=round carriers=1/1
+TFBOTSHIELDCARRYTEST stage=count  group1: count=1 eligible=4 carriers=1 group2: count=1 eligible=4 carriers=1 ok
+TFBOTSHIELDCARRYTEST stage=pickup bot=2 primary stripped, a shield lies 200 u ahead (its team under the count) ok
+TFBOTSHIELDCARRYTEST pickup-state bot=2 may-pick=0 item-valid=0 item-class=0 seen=0 role=hunt task=hunt primary-free=1 dist-to-shield=-1
+TFBOTSHIELDCARRYTEST ground-shield dist=1254 owner=0 effects=0 solid=2
+TFBOTSHIELDCARRYTEST ground-shield dist=1246 owner=1 effects=128 solid=0
+TFBOTSHIELDCARRYTEST ground-shield dist=2052 owner=1 effects=128 solid=0
+TFBOTSHIELDCARRYTEST stage=pickupcheck bot=2 holds-shield=0 (its team was at its count: it must not take it) ok
+TFBOTSHIELDCARRYTEST stage=spawn group=1 killed-carriers=1 ok
+TFBOTSHIELDCARRYTEST stage=pickup bot=3 primary stripped, a shield lies 200 u ahead (its team under the count) ok
+TFBOT shield-carrier slot=3 team=Rebel why=pickup
+TFBOTSHIELDCARRYTEST pickup-state bot=3 may-pick=0 item-valid=0 item-class=10 seen=0 role=escort task=move primary-free=0 dist-to-shield=-1
+TFBOTSHIELDCARRYTEST ground-shield dist=1685 owner=0 effects=0 solid=2
+TFBOTSHIELDCARRYTEST ground-shield dist=1236 owner=1 effects=128 solid=0
+TFBOTSHIELDCARRYTEST ground-shield dist=1236 owner=0 effects=0 solid=1
+TFBOTSHIELDCARRYTEST ground-shield dist=2146 owner=1 effects=128 solid=0
+TFBOTSHIELDCARRYTEST ground-shield dist=2469 owner=1 effects=128 solid=0
+TFBOTSHIELDCARRYTEST stage=pickupcheck bot=3 holds-shield=1 ok
+TFBOTSHIELDCARRYTEST stage=count  group1: count=1 eligible=3 carriers=1 group2: count=1 eligible=4 carriers=1 ok

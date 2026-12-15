@@ -1,0 +1,44 @@
+TFBOT exp-init map=de_dust2_cz kind=site targets=2
+TFBOT split-attack map=de_dust2_cz round=1 plan=A second=- second-count=0 factors=A:1.50,B:1.50 roll=0.13/0.17
+TFBOT split map=de_dust2_cz round=1 team=rebel kind=site mode=stack alloc=A:4,B:0 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00 rounds=0
+TFBOT split map=de_dust2_cz round=1 team=sf kind=site mode=split alloc=A:2,B:1 rushers=1 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00 rounds=0
+TFBOT exp-update map=de_dust2_cz round=1 winner=sf reason=target-saved target=B events=death-sf=3@A,attackedNoPlant@B rounds=1
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=60.0
+TFBOT split-attack map=de_dust2_cz round=2 plan=A second=- second-count=0 factors=A:1.35,B:0.77 roll=0.58/0.27
+TFBOT split map=de_dust2_cz round=2 team=rebel kind=site mode=stack alloc=A:5,B:0 exp=A:loss=-0.8,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.38;B:loss=2.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=1.0,pr=0.12 rounds=1
+TFBOT split map=de_dust2_cz round=2 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=1.5,d=3.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.38;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=1.0,pr=0.12 rounds=1
+TFBOT exp-update map=de_dust2_cz round=2 winner=sf reason=target-saved target=B events=death-rebel=3@A,death-sf=3@A,attackedNoPlant@B rounds=2
+TFROUND end winner=sf why=target-saved round=2 score=0-2 t=60.0
+TFBOT split-attack map=de_dust2_cz round=3 plan=A second=- second-count=0 factors=A:0.89,B:0.25 roll=0.79/0.12
+TFBOT split map=de_dust2_cz round=3 team=rebel kind=site mode=stack alloc=A:5,B:0 exp=A:loss=0.1,d=3.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.56;B:loss=3.6,d=0.0,pl=0.0,df=0.0,ex=0.0,np=1.8,pr=0.19 rounds=2
+TFBOT split map=de_dust2_cz round=3 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=2.0,d=5.4,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.56;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=1.8,pr=0.19 rounds=2
+TFBOT exp-update map=de_dust2_cz round=3 winner=sf reason=target-saved target=B events=death-rebel=1@A,death-sf=3@A,attackedNoPlant@B rounds=3
+TFROUND end winner=sf why=target-saved round=3 score=0-3 t=60.0
+TFBOT split-attack map=de_dust2_cz round=4 plan=A second=- second-count=0 factors=A:0.88,B:0.25 roll=0.30/0.88
+TFBOT split map=de_dust2_cz round=4 team=rebel kind=site mode=stack alloc=A:5,B:0 exp=A:loss=-0.1,d=3.4,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.66;B:loss=4.9,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.4,pr=0.22 rounds=3
+TFBOT split map=de_dust2_cz round=4 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=2.8,d=7.3,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.66;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.4,pr=0.22 rounds=3
+TFBOT exp-update map=de_dust2_cz round=4 winner=sf reason=bomb-defused target=A events=death-rebel=2@A,death-sf=3@A,plant@A,defuse@A rounds=4
+TFROUND end winner=sf why=bomb-defused round=4 score=0-4 t=89.4
+TFBOT split-attack map=de_dust2_cz round=5 plan=A second=- second-count=0 factors=A:1.05,B:0.25 roll=0.69/0.67
+TFBOT split map=de_dust2_cz round=5 team=rebel kind=site mode=stack alloc=A:5,B:0 exp=A:loss=-0.9,d=4.7,pl=1.0,df=1.0,ex=0.0,np=0.0,pr=0.70;B:loss=3.9,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.0,pr=0.23 rounds=4
+TFBOT split map=de_dust2_cz round=5 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=2.2,d=8.9,pl=1.0,df=1.0,ex=0.0,np=0.0,pr=0.70;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.0,pr=0.23 rounds=4
+TFBOT exp-update map=de_dust2_cz round=5 winner=sf reason=target-saved target=B events=death-rebel=1@A,death-sf=3@A,attackedNoPlant@B rounds=5
+TFROUND end winner=sf why=target-saved round=5 score=0-5 t=60.0
+TFBOT split-attack map=de_dust2_cz round=6 plan=A second=- second-count=0 factors=A:1.05,B:0.25 roll=0.51/0.49
+TFBOT split map=de_dust2_cz round=6 team=rebel kind=site mode=stack alloc=A:5,B:0 exp=A:loss=-0.9,d=4.8,pl=0.8,df=0.8,ex=0.0,np=0.0,pr=0.73;B:loss=5.1,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.6,pr=0.24 rounds=5
+TFBOT split map=de_dust2_cz round=6 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=3.0,d=10.1,pl=0.8,df=0.8,ex=0.0,np=0.0,pr=0.73;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.6,pr=0.24 rounds=5
+TFBOT exp-update map=de_dust2_cz round=6 winner=sf reason=bomb-defused target=A events=death-rebel=1@A,death-sf=2@A,plant@A,defuse@A rounds=6
+TFROUND end winner=sf why=bomb-defused round=6 score=0-6 t=63.3
+TFBOT split-attack map=de_dust2_cz round=7 plan=B second=- second-count=0 factors=A:1.29,B:0.25 roll=0.89/0.99
+TFBOT split map=de_dust2_cz round=7 team=rebel kind=site mode=stack alloc=A:0,B:4 exp=A:loss=-1.7,d=4.8,pl=1.6,df=1.6,ex=0.0,np=0.0,pr=0.74;B:loss=4.1,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.0,pr=0.25 rounds=6
+TFBOT split map=de_dust2_cz round=7 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=2.2,d=10.1,pl=1.6,df=1.6,ex=0.0,np=0.0,pr=0.74;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=2.0,pr=0.25 rounds=6
+TFBOT exp-update map=de_dust2_cz round=6 winner=rebel reason=target-bombed target=A events=death-rebel=1@A,death-sf=3@A,plant@A,explode@A rounds=6
+TFROUND end winner=rebel why=target-bombed round=6 score=4-2 t=93.7
+TFBOT split-attack map=de_dust2_cz round=7 plan=A second=- second-count=0 factors=A:3.00,B:0.45 roll=0.11/0.34
+TFBOT split map=de_dust2_cz round=7 team=rebel kind=site mode=stack alloc=A:5,B:0 exp=A:loss=-7.7,d=3.4,pl=2.2,df=0.0,ex=1.5,np=0.0,pr=0.73;B:loss=2.7,d=0.8,pl=0.0,df=0.0,ex=0.0,np=1.1,pr=0.25 rounds=6
+TFBOT split map=de_dust2_cz round=7 team=sf kind=site mode=stack alloc=A:3,B:1 rushers=1 exp=A:loss=11.2,d=10.7,pl=2.2,df=0.0,ex=1.5,np=0.0,pr=0.73;B:loss=-0.2,d=0.0,pl=0.0,df=0.0,ex=0.0,np=1.1,pr=0.25 rounds=6
+TFBOT exp-update map=de_dust2_cz round=8 winner=sf reason=rebels-eliminated target=B events=death-rebel=1@A,attackedNoPlant@B rounds=8
+TFROUND end winner=sf why=rebels-eliminated round=8 score=1-7 t=47.2
+TFBOT split skipped why=no-waypoints map=de_crossfire
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=60.0
+TFROUND end winner=sf why=target-saved round=2 score=0-2 t=60.0
