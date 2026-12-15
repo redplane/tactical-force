@@ -1,6 +1,6 @@
-# P15be.1: Loadouts on the Multiplayer screen; Customize with a Crosshair section: design
+# P15bg.1: Loadouts on the Multiplayer screen; Customize with a Crosshair section: design
 
-- **Task:** `p15be1-customize-crosshair/`, feature **F15be.1**. **Depends on:** P15ax.2, P15ax.4, P10b / P12l (done).
+- **Task:** `p15bg1-customize-crosshair/`, feature **F15bg.1**. **Depends on:** P15ax.2, P15ax.4, P10b / P12l (done).
 - **Branches:** fork `tf/p15be1-customize-crosshair` from `tf-base-235`; hl `features/p15be1-customize-crosshair`. Worktree `D:\big-projects\hl-p15be1`.
 - **Status:** implemented by the architect on the human's direct request (no separate approval gate). No existing test changed (one self-test group added).
 - Database, API, environment variables: none.

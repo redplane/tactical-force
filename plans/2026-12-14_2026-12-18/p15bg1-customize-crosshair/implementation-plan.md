@@ -1,6 +1,6 @@
-# P15be.1: Loadouts on the Multiplayer screen; Customize with a Crosshair section: implementation plan
+# P15bg.1: Loadouts on the Multiplayer screen; Customize with a Crosshair section: implementation plan
 
-Follows `architecture-design.md`. Fork PR redplane/PrimeXT#237 (merged, tag `tf-base-236`). Worktree `D:\big-projects\hl-p15be1` (branch `features/p15be1-customize-crosshair`), fork branch
+Follows `architecture-design.md`. Fork PRs redplane/PrimeXT#237 (merged, tag `tf-base-236`) and #238 (the renumbering P15be.1 -> P15bg.1 in comments and docs, merged, tag `tf-base-237`). The branch names keep the first number (p15be1). Worktree `D:\big-projects\hl-p15be1` (branch `features/p15be1-customize-crosshair`), fork branch
 `tf/p15be1-customize-crosshair` from `tf-base-235`; PR into the fork `master`, tag `tf-base-236`, then the `hl` PR bumping the gitlink.
 The mainui fork is not changed (the two screens are replaced from PrimeXT `menu/`, design D1).
 
@@ -17,9 +17,9 @@ The mainui fork is not changed (the two screens are replaced from PrimeXT `menu/
 | `client/CMakeLists.txt` | `tf_crosshair_options.cpp` |
 | `menu/tf_create_server_menu.cpp` | the Loadouts button removed (OK, Cancel) |
 | `menu/tf_loadout_menu.cpp` | read-only texts name "Multiplayer > Loadouts" |
-| `TACTICAL_FORCE.md` | "Multiplayer and Customize screens (P15be.1)", Create server note |
+| `TACTICAL_FORCE.md` | "Multiplayer and Customize screens (P15bg.1)", Create server note |
 
-hl: gitlink, this folder, `features.md` (P15be section).
+hl: gitlink, this folder, `features.md` (P15bg section).
 
 ## Results (implemented 2026-12-15)
 
