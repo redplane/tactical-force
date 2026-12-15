@@ -1,0 +1,56 @@
+PASS tf_test_tdm FPlayerCanRespawn is always false
+PASS tf_test_tdm a dropped weapon stays 15 s in team deathmatch (the setting is ignored)
+PASS tf_test_tdm P15bm.1 a dead body is hidden 5 s after the death, before the 7 s respawn
+PASS tf_test_tdm a respawned player is protected
+PASS tf_test_tdm the glow shell has the team colour
+PASS tf_test_tdm an enemy cannot hurt the protected player
+PASS tf_test_tdm the protected player hurts an unprotected enemy (his damage counts)
+PASS tf_test_tdm a teammate is still refused (mp_friendlyfire 0)
+PASS tf_test_tdm the protection ends and the glow is cleared
+PASS tf_test_tdm after the protection an enemy hurts him
+TFTDM kill match=1 killer=1 victim=2 team=rebel score=1-0 first=1
+PASS tf_test_tdm an enemy kill adds 1 to the killer's team
+PASS tf_test_tdm a suicide adds 0
+tf_test_tdm: 12 passed, 0 failed
+TFCORPSETEST PASS CorpseStayTime is 5 s in team deathmatch / free-for-all
+TFCORPSETEST PASS a timed copy is visible and has its think at the hide time
+TFCORPSETEST PASS the fourth copy after it reuses the same ring slot
+TFCORPSETEST PASS the reused slot lost the older timer and is visible
+TFCORPSETEST summary passed=4 failed=0
+TFCORPSE hide player=1 slot=15 age=20.5 why=time mode=tdm
+TFCORPSE hide player=2 slot=16 age=5.0 why=time mode=tdm
+TFCORPSE hide player=3 slot=17 age=5.0 why=time mode=tdm
+TFCORPSETEST PASS the check runs after the hide time
+TFCORPSETEST PASS the timed copy is hidden (EF_NODRAW) once its time has passed
+TFCORPSETEST PASS the hidden copy has no pending think
+TFCORPSETEST summary passed=3 failed=0
+tf_mode_selftest: 240 passed, 0 failed
+TFTDM respawn player=2 team=sf after=7.0 bot=1 body=1
+TFTDM respawn player=3 team=rebel after=7.0 bot=1 body=1
+TFTDM kill match=1 killer=6 victim=5 team=sf score=1-1 first=0
+TFCORPSE hide player=5 slot=14 age=5.0 why=time mode=tdm
+TFTDM respawn player=5 team=rebel after=7.0 bot=1 body=1
+TFTDM kill match=1 killer=7 victim=6 team=rebel score=2-1 first=0
+TFCORPSE hide player=6 slot=15 age=5.0 why=time mode=tdm
+TFTDM kill match=1 killer=2 victim=1 team=sf score=2-2 first=0
+TFTDM respawn player=6 team=sf after=7.0 bot=1 body=1
+TFCORPSE hide player=1 slot=16 age=5.0 why=time mode=tdm
+TFTDM kill match=1 killer=6 victim=5 team=sf score=2-3 first=0
+TFTDM respawn player=1 team=rebel after=7.0 bot=0 body=1
+TFCORPSE hide player=5 slot=17 age=5.0 why=time mode=tdm
+TFTDM respawn player=5 team=rebel after=7.0 bot=1 body=1
+TFTDM kill match=1 killer=5 victim=6 team=rebel score=3-3 first=0
+TFCORPSE hide player=6 slot=14 age=5.0 why=time mode=tdm
+TFTDM respawn player=6 team=sf after=7.0 bot=1 body=1
+TFTDM kill match=1 killer=5 victim=6 team=rebel score=4-3 first=0
+TFCORPSE hide player=6 slot=15 age=5.0 why=time mode=tdm
+TFTDM respawn player=6 team=sf after=7.0 bot=1 body=1
+TFTDM kill match=1 killer=7 victim=6 team=rebel score=5-3 first=0
+TFCORPSE hide player=6 slot=16 age=5.0 why=time mode=tdm
+TFTDM respawn player=6 team=sf after=7.0 bot=1 body=1
+TFTDM kill match=1 killer=2 victim=1 team=sf score=5-4 first=0
+TFCORPSE hide player=1 slot=17 age=5.0 why=time mode=tdm
+TFTDM respawn player=1 team=rebel after=7.0 bot=0 body=1
+TFTDM kill match=1 killer=3 victim=2 team=rebel score=6-4 first=0
+TFCORPSE hide player=2 slot=14 age=5.0 why=time mode=tdm
+TFTDM respawn player=2 team=sf after=7.0 bot=1 body=1
