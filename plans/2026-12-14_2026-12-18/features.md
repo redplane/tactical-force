@@ -516,3 +516,24 @@ fire-mode switch sound.
 
 ### Open questions
 None open (all 12 decided by the main session 2026-12-15; see the goal).
+
+## P15bg - Loadouts on the Multiplayer screen; Customize with a Crosshair section
+
+The human's direct request to the architect (2026-12-15; first numbered P15be, renumbered because P15be and P15bf were taken on main meanwhile), implemented by the architect on the human's instruction. Task folder:
+`p15bg1-customize-crosshair` (the request verbatim in its `description.txt`).
+
+### F15bg.1 - Loadouts on Multiplayer; Customize trimmed, with crosshair type, colour and size (Must)
+- Given the Multiplayer screen, then it shows Create server, Join server, Loadouts, Customize, Controls, Done, and Loadouts opens the
+  loadout screen; the Create server form no longer has a Loadouts button.
+- Given the Customize screen, then the model viewer and model choice, the colour sliders, the voice options (enable, transmit and
+  receive volume, the Opus notice), Show 3D preview, Game options and Adv. Options are gone; their settings keep their values.
+- Given the Crosshair section, when the player picks a type (Cross, Cross with dot, Circle), a colour or a size, then the in-game
+  crosshair changes the same way in single-player and multiplayer and the choice is kept after a restart.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bg1-customize-crosshair | F15bg.1 | Must | P15ax.2, P15ax.4, P10b (done) | done (PrimeXT #237 and #238, tf-base-236 and tf-base-237) |
+
+### Open questions
+None blocking; see the task's implementation plan for the decisions taken.
