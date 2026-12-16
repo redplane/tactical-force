@@ -1,0 +1,108 @@
+================================================================================
+================================================================================
+===SELFTESTS 
+===RUN tf_weapons_selftest 
+PASS cl_righthand is not registered by the game (fails only after a manual set cl_righthand)
+PASS armoury: item 21 links to the registry row; 16 (item_kevlar) stays unmapped; 22 is the Galil since P15ay.2
+PASS P13p galil: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
+PASS Galil constants: id 42, clip 35 (+1 chambered), give 35, carry 105, weight 25 / 4.4 kg, damage 30, range modifier 0.98, distance 8192, cycle 0.0875, reload 2.45, 5.56 NATO, hold ak47 (ReGameDLL 1f16a7f2 wpn_galil.cpp / weapons.h / weapontype.h)
+PASS Galil asset names follow the convention with the code galil (v_ and p_ only, no w_)
+PASS Galil asset paths are shorter than 64 characters
+PASS registry: galil -> weapon_galil, id 42, GALIL, Semi and Full-Auto born in Full-Auto (no burst; P15ay.4), Rifle, named set, p_ model, 4.4 kg, hold ak47
+PASS Galil: id 42 fits the back weapon id (6 bits), the floor tag and the playerclass carrier
+PASS Galil: the existing 5.56 NATO row shared with the other 5.56 rifles (max carry 180), DefaultCarry 105, no new ammo type
+PASS Galil chamber: a reload with rounds left gives 36, from empty 35
+PASS GetBulletDef 556_GALIL -> 30 / 0.98 / 8192, appended after the Desert Eagle bullet
+PASS Galil: the M4A1 bullet row (32 / 0.97) is a different row and stays
+PASS Galil: its own Rifle accuracy profile (rest 0.2, 0.35 + shots / 200, max 1.25, air 0.04 + 0.3, moving 0.04 + 0.07, ground 0.0375); assault-rifle muzzle flash
+PASS armoury: Find( 22 ) -> weapon_galil (p_ model), Galil, appended at index 22 (At( 0..21 ) keep their indices)
+PASS armoury Galil: a new Galil from a display starts in Full-Auto
+PASS armoury Galil: primary free -> TakeWeapon, another primary -> RefuseSlotFull, held -> TakeAmmo (the slot rule)
+PASS Galil ItemInfo: Primary (slot 0), position 18 (below MAX_WEAPON_POSITIONS), clip 35, id 42, weight 25, 5.56 NATO max 180, select-on-empty
+PASS Galil context: named set, p_ model, dry-fire sound, a new weapon holds 35, born in Full-Auto, a gun with no burst
+PASS loadout catalogue: galil is a Primary choice named Galil
+PASS GetBulletDef 45ACP_UMP45 -> 30 / 0.82 / 8192, appended after the Galil bullet
+PASS P15au.1 gun base: 24 registry guns (Five-seveN (P15bl.1), UMP-45 (P15bf.1), USP, Colt Python, Glock 17, Desert Eagle (P15ay.1), Galil (P15ay.2), AWP, M3, FAMAS G2, AUG A1, AR-10, MP7, MP5, TMP (P15aw), P90, Dragunov, XM1014, AK-47, MAC-10, SG 552, M4A1, Scout, meter)
+===RUN tf_trigger_selftest 
+PASS UnpackNetState: out-of-range input is masked, never fails
+PASS IdleBlock: with every condition failing the first in order (Reload) is reported
+NOTE installed model: galil runs on the named set (P15p), its last shot is checked by TestMigratedModelsComplete
+PASS Galil ItemInfo: id 42, slot 0 (primary), position 18, clip 35, weight 25, 556nato, max 180, select-on-empty
+PASS P15ay.4 Galil: Semi and Full-Auto, born in Full-Auto (no Burst), a gun with no burst, speed penalty from 4.4 kg (real speeds)
+PASS Galil: weapon id 42, item slot 1, the dry-fire click path, the p_ model, 35 rounds in a new weapon
+PASS Galil sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no override
+PASS Galil sustained fire: the HUD registry agrees with the context (every round is one drop of 1)
+PASS Galil KickFor: moving first (1.0, even in the air), then air (1.2), ducking (0.6), standing (0.65)
+PASS Galil: the kick direction round-trips through WriteNetExtra / ReadNetExtra (iuser3)
+PASS P15ay.4 Galil: switch_fire_mode / SetTriggerMode accepts Semi and Full-Auto and refuses Burst, 0 and 3
+PASS P15ay.4 Galil: the T cycle is Full-Auto -> Semi -> Full-Auto (no Burst), an armoury Galil gives Full-Auto
+PASS P15ay.2 Galil: named set; FallbackAnimLength shoot / shoot_empty 0.857 s, draw / draw_empty 0.781 s, draw_initial 1.167 s, reload 1.810 s, reload_empty 2.429 s, holster 0.433 s, idle 0 (used only when the model cannot be read)
+PASS Galil Full-Auto: Fire held 1 s -> 11 to 13 rounds, each at least 0.0875 s (+-1 frame) after the last
+PASS Galil Full-Auto: every round counts as a shot for the accuracy
+PASS Galil Full-Auto: sustained accuracy fell 1 per round and not below the 70 % floor
+PASS Galil Full-Auto: Fire held to the end fires the 35 rounds and stops (the dry click does not fire)
+PASS Galil: 35 rounds held reach the 70 % floor and stay there
+PASS Galil reload with rounds missing: the reload starts
+PASS Galil reload with 10 left: clip 10 -> 36 (chambered round), reserve 105 -> 79
+PASS Galil empty reload: clip 0 -> 35, reserve 105 -> 70
+PASS Galil: a reload at 35 starts (the chamber takes one more)
+PASS Galil reload at 35: clip 36, reserve 105 -> 104
+PASS Galil: no reload at 36 (full with the chamber)
+PASS Galil: no reload without a reserve
+PASS Galil reload with 1 reserve: clip 10 -> 11, reserve 0
+PASS Galil: a standing first round kicks up 0.65 (CS up_base)
+PASS Galil: the 2nd round kicks up 2 x 0.25 + 0.65 more (CS up_mod, shots 2)
+PASS Galil empty: no round fires, the dry click latches until the trigger is released (one click per press, never per frame)
+PASS P15ay.2 Galil: the first Deploy waits draw_initial (1.167 s), a second one draw (0.781 s)
+PASS P15ay.2 Galil: a shot sets the shoot-animation end to the shoot length (the reload waits for it)
+PASS P15j Galil: born in Full-Auto, modes Semi + Full-Auto, no Burst, the registry row agrees
+PASS P15j Galil: SetMode accepts Semi and Full-Auto
+PASS P15j Galil: SetMode refuses Burst, 0 and 3 and keeps the mode
+PASS P15j Galil: the T cycle is Full-Auto -> Semi -> Full-Auto
+PASS P15j Galil: an armoury NEW weapon starts in Full-Auto
+PASS P15j Galil: a saved Semi stays Semi; Burst (4) is not supported and becomes the default Full-Auto
+PASS P15j Galil: switch_fire_mode while idle: Full-Auto -> Semi -> Full-Auto
+PASS P15j Galil: switch_fire_mode refused right after a shot (cycle timer)
+PASS P15j Galil: switch_fire_mode refused with Fire held
+PASS P15j Galil: switch_fire_mode refused while reloading
+PASS P15j Galil: switch_fire_mode refused during the deploy delay
+PASS P15j Galil: Semi, Fire held 1 s -> exactly 1 round
+PASS P15j Galil: Semi: releasing and pressing again fires the next round
+PASS P15j Galil: Semi, empty clip, Fire held -> no round, one dry click latched until release
+PASS P15j Galil: Semi, a click every 0.02 s for 1 s: rounds never closer than the cycle time
+PASS P15j Galil: Semi clicks inside the 0.3 s hold lose accuracy exactly like Full-Auto (one drop per click, floor 70)
+PASS P15j Galil: then 2 s standing still with no shot: back to 100
+PASS P15j Galil: Semi clicks 0.6 s apart standing: every click starts from 100 (the recovery ran between clicks)
+PASS P15j Galil: Semi clicks 0.6 s apart while moving (200 u/s): no recovery, the drop accumulates
+===RUN tf_weapon_anim_selftest 
+PASS P15p migrated model: galil v_ model has all 11 animations (missing: none)
+PASS P15ay.2 Galil: named set, the fallback lengths per role (draw 0.781, draw_initial 1.167, shoot 0.857, reload 1.810, reload_empty 2.429, holster 0.433, idle 0)
+PASS P15ay.2 Galil installed model: draw 0.781, draw_initial 1.167, draw_empty 0.781, shoot 0.857, shoot_empty 0.857, reload 1.810, reload_empty 2.429, holster 0.433, holster_empty 0.433 s (within 1 ms)
+===RUN tf_accuracy_selftest 
+PASS P15ay.2 GetProfile 42 -> the Galil, Rifle archetype with the CS numbers (rest 0.2, 0.35 + k / 200, max 1.25, decay 0.4 s / 0.0225 s, cap 15)
+PASS P15ay.2 Galil resting (acc 0.2): standing and ducking 0.0075, air 0.1, moving 0.0540
+PASS P15ay.2 Galil maximum (acc 1.25): air 0.415, moving 0.1275, standing 0.0469; the secondary tier equals the primary (one mode)
+PASS P15ay.2 Galil sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no SustainedFor row
+===RUN tf_loadout_selftest 
+PASS P15aq loadout: the catalogue has 27 rows (P15bl.1: the Five-seveN; P15bf.1: the UMP-45; P15aw: the TMP; P15ay.1: the Desert Eagle; P15ay.2: the Galil; P15az.5: the ballistic shield)
+PASS P15as.3 loadout: 18 primary (P15bn.1: the TMP left it; P15bf.1: the UMP-45; P15aw: the TMP; P15ay.2: the Galil; P15az.5: the ballistic shield), 6 secondary (P15bn.1: the TMP; P15bl.1: the Five-seveN; P15ay.1: the Desert Eagle), 1 melee (the knife), 1 explosive, 1 flash
+PASS P15as.3 filter: All 27, Primary 18 (P15bn.1: the TMP left it; P15bf.1: the UMP-45; P15ay.2: the Galil; P15az.5: the ballistic shield), Secondary 6 (P15bn.1: the TMP; P15bl.1: the Five-seveN; P15ay.1: the Desert Eagle), Melee 1 (the knife), Grenade 2
+PASS P15aq.3 rule: all fail -> NotPlaying first
+===RUN tf_bot_selftest 
+PASS loadout: Rifleman = AK-47, FAMAS G2, AUG A1, Galil (P15ay.2), M4A1
+PASS shield tactic: a grenade fails only on reach and his shield is in hand: close-in
+===RUN tf_player_anim_selftest 
+===RUN tf_npc_selftest 
+PASS TestNpcMelee: primary not ready and the roll fails -> none
+PASS TestNpcCorpse: failsafe due when not armed and the time has come
+PASS TestNpcCorpse: failsafe not due when armed, too early, or not set
+PASS TestNpcCorpse: default 15 s, failsafe 5 s
+===RUN tf_occlusion_selftest 
+===RUN tf_vip_selftest 
+===RUN tf_grenade_selftest 
+===RUN tf_mode_selftest 
+PASS FFA ResultForFfa: the winner Success, everyone else Failed
+===SELFTESTS-DONE 
+================================================================================
+================================================================================
+total PASS lines: 5000, FAIL lines: 0
