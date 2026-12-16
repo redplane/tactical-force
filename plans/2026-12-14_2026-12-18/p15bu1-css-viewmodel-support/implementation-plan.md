@@ -111,3 +111,11 @@ No database change (no diagram). No new environment variables (`TF_LOADOUT_DIR`,
 5. First-person spectating of a bot holding the Galil was NOT screenshot-verified: no spectator harness was found (killing the host starts a new round). The renderer reads the profile from `gHUD.m_iViewModelIndex`, the same index the client uses for a spectated weapon, so it needs no extra code; to be checked with the human or in phase C. MP own-view was run on a listen server (`+maxplayers 4`) with the override: profile=model, no `Host_Error`.
 6. The "before" baseline is a real tf-base-257 client build (client dll swapped into the same dist), not only the forced-GoldSrc switch.
 7. The worktree reuses the human's imported maps and models (copied without overwriting) because the fy_dust_c11 import hash mismatch skips that map.
+
+## Phase C result (2026-12-16, the rebuilt v_galil.mdl with the block installed by import-dev-assets.bat)
+
+- `tf_viewmodel_style_selftest`: 79 passed, 0 failed. T5: `v_galil.mdl carries the viewmodel block fov 74 znear 1` PASS; real near-clip check PASS (nearest 2.16 u at sequence 5 frame 7, limit 1.5); T6 PASS. All other self-test commands 0 failed (`evidence/extract-selftests-phaseC.txt`).
+- Galil with the real block, no override: SP standing and crouched (idle, draw, shoot, reload, holster), MP listen server (own view, firing): `TFVIEWMODEL ... profile=model fov=74.00 fovX=90.27 fovY=58.95 znear=1.00 up=0.00 custom=1`, no cut edge. `tf_muzzle_debug 2`: the marker sits at the barrel tip, shells leave the port. Real-build SP and MP smoke with the real block: no Host_Error.
+- First-person spectating cannot be driven: the game code has no spectator or observer-follow mode (only the free-roaming intermission `StartObserver`; the `iuser1` / `iuser2` observer fields are commented out in `client/entity.cpp`; `spectate` is proxy-only). The renderer reads the held model from `gHUD.m_iViewModelIndex`, so it will follow whatever a future spectator sets.
+- CS:S reference: not rendered offline (no CS:S install here); the placement and size follow from the same projection (fov 74, near 1, eye at the model origin) and the near-clip proof. A CS:S screenshot from the human would replace it.
+- Phone images: `evidence/phone/`.
