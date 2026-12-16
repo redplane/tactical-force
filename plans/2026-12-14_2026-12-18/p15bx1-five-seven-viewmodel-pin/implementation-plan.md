@@ -1,0 +1,5 @@
+# P15bx.1: pin the Five-seveN viewmodel block in the self-test (small task, asked for directly by the human, no plan gate)
+
+- **Cause:** the human converted `v_five-seven.mdl` to the P15bu.1 viewmodel style (`$keyvalues viewmodel { game cstrike_source, fov 74, znear 1 }`, rebuilt 2026-12-16 23:03). `tf_viewmodel_style_selftest` `TestInstalledViewModelProfiles` pins which installed models carry the block (galil, glock-18), so it failed ("v_five-seven.mdl carries no viewmodel block").
+- **Change:** fork branch `tf/p15bx1-five-seven-viewmodel-pin` (PR redplane/PrimeXT#266, merged `b860422f`, tag `tf-base-266`): the row `{ "five-seven", 74.0f, 1.0f }` in `client/tf_viewmodel_style_selftest.cpp`; the P15bu.1 section of `TACTICAL_FORCE.md` names the three pinned models. hl: gitlink bump and this note.
+- **Result:** test build rebuilt (dev assets re-imported, the 23:03 model installed): `tf_viewmodel_style_selftest: 80 passed, 0 failed`, including the near-clip check for the Five-seveN (nearest vertex 4.28 u at sequence 7 frame 6, limit znear 1 + 0.5); all 35 client self-test commands run in a map: `0 failed`; the real build compiles (`GAME x64 OK`).
