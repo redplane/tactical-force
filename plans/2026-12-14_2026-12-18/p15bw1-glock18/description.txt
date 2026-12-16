@@ -1,0 +1,54 @@
+P15bw.1: the Glock 18 replaces the Glock 17 (Counter-Strike 1.6 Glock 18 damage, Semi only, 9 mm, round in the chamber), Secondary slot, loadout, armoury item 24
+
+Feature: F15bw.1 (not yet in features.md: the product-owner adds the P15bw section).
+Status: DRAFT, written by the architect at the coordinator's request because there was no product-owner pass; to be reviewed and owned
+by the product-owner. The human answered the open questions on 2026-12-16 (architecture-design.md section 10).
+Depends on: none open. Builds on done work: P14m / P15q (the Glock 17 it replaces), P15bl.1 (the Five-seveN: the newest pistol
+template and the CSO2 sound block), P15bu.1 (converted CS:S view models carry their view settings), P15aq.1 / P15bn.1 (loadout
+catalogue and profile normalisation on read). Coordinates with P15bv.5 (loadout point budget, not merged yet): the Glock costs 2 points.
+
+THE HUMAN'S REQUEST (2026-12-16, as relayed by the coordinator)
+"Bring in the Glock 18 as a replacement for the Glock 17, and remove the Glock 17's resources.
+- Model: D:\big-projects\tactical-force\skins\build_glock18 (third-party; it reaches a dev install only through
+  scripts\import-dev-assets.bat and is never committed).
+- Sounds: C:\Users\Techbank Software\Downloads\cso2_glock_v1\sound (third-party, same rule: imported, never committed).
+- Fire mode: semi-automatic only. No burst mode, no fire-mode switch (unlike CS 1.6, whose Glock 18 has a burst mode).
+- Damage: the same as the Glock 18 in Counter-Strike 1.6."
+Added by the human (2026-12-16, relayed): the Glock 18 model is a CS:S converted model. It follows the P15bu.1 rule: its v_ QC
+carries the viewmodel $keyvalues block (cstrike_source, fov 74, znear 1), it is kept at the CS:S position and never hand-moved,
+TestInstalledViewModelProfiles adds it to the models that carry the block (and checks the near plane + 0.5 u over its whole set),
+and a bone-weighted model is skinned with its poseToBone (tf_back_fit::SkinFrame).
+
+USER STORY
+As a player, I want the Glock in my loadout to be a Glock 18 that hits like the Counter-Strike 1.6 Glock 18, on its new model and
+sounds, so that the pistol I know from Counter-Strike is the one I fight with; the old Glock 17 is gone.
+
+ACCEPTANCE CRITERIA
+- The Glock 18 takes the Glock 17's place everywhere: weapon id 27, Secondary slot (key 2, HUD position 2), armoury item 24, the
+  catalogue row, the bullet row; the Glock 17 class, code, files, event, sprite list, data file, import rows and skin line are removed.
+- Damage (human, 2026-12-16: 28 like the Glock 17, not the CS 25): base damage 28, the CS range modifier 0.75, distance 8192, one hit
+  (no wall penetration): 28 / 24 / 21 / 15 / 11 at 0 / 250 / 500 / 1000 / 1500 u before the hit-group multiplier; head shot 112.
+- Semi only: one round per pull, a held trigger fires once, T is refused; 0.15 s between rounds; the CS Glock 18 semi spread and
+  accuracy; no view kick.
+- Magazine 20 with a round in the chamber (20 + 1 after a reload with a round left, 20 from empty).
+- 9 mm spare reserve 90 for every 9 mm weapon (human, 2026-12-16: "make 90 for all"; the Glock 18, MP5 and TMP share one 9 mm
+  pool): the 9 mm carry limit is 90 (was 120) in every path: loadout spawn, VIP kit, pick-up / armoury / give (a new Glock 18 brings
+  20 + 90 on an empty pool), and 9 mm ammo boxes. The MP5 and TMP drop from 120 to 90 with it.
+- Sustained-fire accuracy: the defaults. No rate-of-fire range.
+- All 11 named animations play from the human's v_ model; the view tilts by its target_view bone; the model is drawn with its CS:S
+  view settings (fov 74, znear 1) and never comes nearer than its near plane + 0.5 u.
+- Sounds: the download's Glock 18 shot is the fire sound; the model's reload and slide sounds play.
+- A ground row; no back row (a Secondary). No w_ model.
+- A saved loadout profile that names the Glock 17 reads as the Glock 18, with no "Unknown" entry and no error; an older client's
+  wire token "glock17" is accepted as the Glock 18.
+- Bots: unchanged (HK USP or TMP); they never get the Glock.
+- Single-player and multiplayer behave the same (spawn with it, pick up while another secondary is carried, drop with a primary).
+- Sounds and models reach a dev install only through scripts\import-dev-assets.bat; nothing third-party is committed.
+
+EDGE CASES
+- fy_ / aim_ maps: not given at spawn (melee only); armoury item 24 still gives it.
+- as_ maps: a pistol, never banned.
+- A profile with "weapon_glock17" in a slot other than Secondary: renamed first, then moved to Secondary by the existing relocation.
+- A dev install keeps the old Glock 17 files on disk (the import script never deletes): the developer deletes them only in the
+  worktree's own dist and lists them for the human to delete in his installs (human, 2026-12-16).
+- Loadout points (P15bv.5): the Glock costs 2 (the human's "Glock 2"); whichever task lands second applies it.
