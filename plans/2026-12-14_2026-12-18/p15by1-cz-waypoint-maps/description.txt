@@ -1,0 +1,57 @@
+P15by.1 - Condition Zero maps with SyPB waypoints, no de_crossfire, no tf_ test maps in the real game (the human's direct request, 2026-12-17;
+no product-owner draft: written by the architect at the coordinator's request, as P15bx.1 was, to be reviewed and owned by the product-owner)
+
+Feature: F15by.1 (not yet in features.md; the product-owner adds it).
+Depends on: none open. Builds on done work: P14a (de_dust2_cz import, SyPB .pwf next to the map), P14g (build-maps.bat publishes a .pwf),
+P14e (test build vs real game, bin\BUILD_KIND.txt), P11k / P11l (the Half-Life clean-up tool and its quarantine), P15ba.1 (as_oilrig import from
+the CZ install), P15bk.1 (CSDM spawn files).
+
+THE HUMAN'S REQUEST (2026-12-17, verbatim)
+"copy the maps from C:\Games\Counter-Strike Condition Zero\cstrike (including the necessary resource). Only copy the map that has waypoint from SyPB
+github. Remove the crossfire and do not release the tf_... test map (what I mean is not to include tf_ test maps when I build the production game)"
+
+USER STORIES
+- As a player, I want every Condition Zero map that has a SyPB waypoint file playable in Tactical Force, with its textures, sky, models and sounds,
+  so that I can host and play them with bots in multiplayer and with NPCs in single-player.
+- As the human, I want the third-party de_crossfire map gone from my install, so that it is no longer offered or loaded.
+- As the human, I want the real game (scripts\build-game.bat) to contain no tf_ test map, while the test game (scripts\build-game.bat x64 test) keeps
+  them, so that the production install only offers real maps.
+
+ACCEPTANCE CRITERIA
+- Given the CZ install at C:\Games\Counter-Strike Condition Zero\cstrike, when the dev assets are imported, then exactly the CZ maps that have a
+  waypoint file in github.com/CCNHsK-Dev/SyPB_Waypoint (folder Waypoints, name match ignoring case, at a pinned commit) are installed in the mod's
+  maps folder: today 43 maps (41 new; as_oilrig and de_dust2_cz are already imported and stay as they are). A CZ map without such a waypoint is never
+  installed.
+- Each installed map gets its waypoint file maps\<map>.pwf next to the .bsp, and the game loads it (log line TFNAV load map=<map> result=ok).
+- Each installed map gets every resource it needs that the CZ cstrike folder holds: the WADs holding its external textures, its sky (gfx\env\<sky>*.tga),
+  and the models (with their T / sequence-group companions), sprites and sounds its entities name. Original names are kept (the map keys require them).
+- A map is installed all-or-nothing: if one of its files (map, waypoint, its resources from the CZ folder) is missing or differs from its pinned
+  SHA-256, none of that map's files is copied and the import says so; the other maps still install.
+- A file already installed by another import block (for example cs_dust.wad, the dust sky, decals.wad) is never overwritten; a destination file that
+  already exists with different content is kept and reported, never replaced (a hand-edited file such as fy_dust_c11.bsp survives).
+- Resources that are in neither the CZ cstrike folder nor the HL base folder (Half-Life files moved to the P11k quarantine, Condition Zero files not in
+  this install, four CZ skies) are listed in the design with the map that names them; each map still loads with no Host_Error.
+- Every installed map loads in a multiplayer listen server with bots and in single-player, with no Host_Error (one load per map), in the test build.
+- Nothing from the CZ install or the SyPB repository is committed: the repository holds only names and SHA-256 values.
+- Given the Half-Life base folder, when the human has confirmed the clean-up tool's list, then de_crossfire (maps\de_crossfire.bsp, .txt) is moved to the
+  P11k quarantine (restorable, never deleted), and no script, README line or usage text names de_crossfire any more.
+- Given scripts\build-game.bat (the real game), then the installed maps folder holds no tf_ map (no tf_*.bsp, tf_*.pwf); the Create Server list and the
+  console "map tf_lighttest" find no tf_ map.
+- Given scripts\build-game.bat x64 test, then every built tf_ map (bsp and pwf) is installed and loads as before; the self-tests that need tf_flashtest,
+  tf_breaktest and the other test maps still run.
+- Given scripts\build-maps.bat, then a tf_ map is kept for the test build and only reaches the installed game when the test build is installed; a map
+  whose name does not start with tf_ is published as before.
+- Single-player and multiplayer behave the same: the maps, the waypoints and the test-map rule are the same in both (bots stay multiplayer only).
+
+EDGE CASES
+- A tf_ map already in the installed maps folder (built before this change) is not lost when the real game is built: it moves to the test-map store
+  and comes back with the next test build.
+- Re-running the import is idempotent: files already present with the pinned hash are counted as present, not copied again.
+- A waypoint file that is missing locally names the one command that downloads the pinned waypoints; the import itself never uses the network.
+- Maps with a missing sky (cs_office_cz, de_aztec_cz, de_inferno_cz, de_stadium_cz) or missing ambient sounds still load; how they look is shown
+  in the evidence.
+
+OUT OF SCOPE
+Hostage rescue rules (cs_ maps keep playing team rounds), CZ bot .nav files, briefings (maps\<map>.txt), overview images, detail textures
+(maps\<map>_detail.txt: the detail textures are not in this install), .res download lists, CZ campaign content, any engine change, any game-code
+change, the human's own dist\x64 (agents work in their worktree dist).

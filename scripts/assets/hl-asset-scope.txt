@@ -8,6 +8,8 @@
 #   live-code <fork glob>     (an exception to dead-code)      dead-literal <text>  (a literal only dead code uses)
 # Never candidates (outside the globs below): gfx/, resource/, sound/common, sound/player, sound/UI, sound/sentences.txt,
 # sound/materials.txt, the WADs, maps/, events/ and every .cfg/.txt at the root.
+#   retire <glob>             (inside a group, P15by.1: a candidate even under a never-candidate folder such as maps/ and even when something
+#                              references it; list and move it alone with --only-group <name>; restorable with --restore-group <name>)
 
 protect models/player.mdl
 protect models/player/*
@@ -140,3 +142,9 @@ sound/doors/*.wav
 sound/fans/*.wav
 sound/plats/*.wav
 sound/misc/*.wav
+
+# ---- retired: third-party maps the human removed from the install (P15by.1; de_crossfire is a CS map that sat in the HL base folder) ----
+group retired
+retire maps/de_crossfire.bsp
+retire maps/de_crossfire.txt
+retire overviews/crossfire.*

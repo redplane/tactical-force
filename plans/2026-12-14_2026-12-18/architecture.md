@@ -102,3 +102,10 @@ Each fork PR goes into `redplane/PrimeXT` `master`, is tagged `tf-base-N+1` (the
 
 Assumption check (requested by the product-owner): **the VIP disconnecting or changing team mid-round ends the round as a Rebel win** does not conflict
 with any answer (Q4 time-out and Q6 "no early end" both keep the VIP's fate deciding the round); it is implemented as "the VIP is gone = dead" (task 2, D4).
+
+## Addendum 2026-12-17: P15by.1 (CZ maps with SyPB waypoints, de_crossfire retired, tf_ maps test-build only)
+
+hl-only task (scripts and data, no fork, mainui or engine change). Design: `p15by1-cz-waypoint-maps/architecture-design.md`.
+Module changes: `scripts/assets/cz_maps.py` + committed manifest `scripts/assets/cz-maps.tsv` (names and SHA-256 only) called by
+`import-dev-assets.bat`; the P11k tool gains a `retire` scope directive and `--only-group`; new `scripts/install-test-maps.bat` with a test-map
+store `.tools\testmaps\<arch>\maps` used by `build-game.bat` and `build-maps.bat`. Status: READY; the human approved OQ-1 to OQ-7 (defaults) on 2026-12-17.

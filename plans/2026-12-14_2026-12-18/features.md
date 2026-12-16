@@ -820,3 +820,29 @@ Changing the TMP's numbers, model or suppressor; NPCs; letting bots carry the Fi
 
 ### Open questions
 None open (decided by the human 2026-12-16; the 25 % bot chance is one constant if he wants another value).
+
+## P15by - Condition Zero maps with SyPB waypoints, de_crossfire retired, tf_ test maps only in the test build
+
+The human's direct request (2026-12-17), designed by the architect; the human approved the design and all open-question defaults
+(OQ-1 to OQ-7) on 2026-12-17. Task folder: `p15by1-cz-waypoint-maps` (the request verbatim in its `description.txt`).
+
+### F15by.1 - Every CZ map with a SyPB waypoint is playable; no de_crossfire; no tf_ test map in the real game (Must)
+As a player, I want the Condition Zero maps that SyPB has a waypoint for, so that I can play them with bots (MP) and NPCs (SP).
+As the human, I want de_crossfire gone and the real game free of tf_ test maps.
+- Given the CZ install, then the 41 new maps (43 with as_oilrig and de_dust2_cz) are installed with their `.pwf`, WADs, sky, models, sprites and
+  sounds, all-or-nothing per map, never overwriting an existing file; nothing from the CZ install or SyPB is committed (names and SHA-256 only).
+- Given each map, then it loads in MP with bots and in SP, with `TFNAV load map=<m> result=ok` and no Host_Error.
+- Given the clean-up tool, then de_crossfire (and its overview files) is retired to the P11k quarantine by the human's `--apply retired`.
+- Given the real build, then no tf_ map is installed; the test build installs them all; SP and MP behave the same.
+
+### Out of scope / assumptions
+Missing skies (4 maps), quarantined HL files and 12 absent CZ sounds are left out (maps load without them); .nav, briefings, overviews,
+detail textures, .res; game-code changes.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15by1-cz-waypoint-maps | F15by.1 | Must | none open | implemented (PR in review) |
+
+### Open questions
+None open (OQ-1 to OQ-7 decided by the human 2026-12-17).

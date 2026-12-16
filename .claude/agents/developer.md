@@ -52,6 +52,7 @@ binding. If something you need is not covered here, **stop and report it**.
   command, dev weapon, debug cvar and debug drawing is compiled only in the test build (`#ifdef TF_DEV_TESTS`; readers use
   `tf_build::DebugLevel`); real-game settings, the game logic they exercise and the `TF...` log lines are in both. Evidence runs use
   the test build (`TF_EXPECT_KIND=test`); every PR also gets a real-build smoke run.
+- **tf_ maps are test-build only; CZ maps come from a manifest (P15by.1):** a map named `tf_*` never ships in the real game: `scripts\build-maps.bat` keeps it in `.tools\testmaps\<arch>\maps` (and in dist only while the test build is installed), `scripts\build-game.bat x64 test` installs the store, the real build moves the tf_ maps out (`scripts\install-test-maps.bat`). The Condition Zero maps that SyPB has waypoints for are installed by `import-dev-assets.bat` from the committed manifest `scripts\assets\cz-maps.tsv` (`scripts\assets\cz_maps.py`; names and SHA-256 only, waypoints from `TF_SYPB_WAYPOINT_DIR`). A map is removed from the Half-Life base folder only through the clean-up tool's `retired` group, run by the human.
 - **New Primary-slot weapon -> add a back-weapon data file:** a weapon in the Primary slot (HUD slot
   1) is drawn on the player's back with its **p_ model**, rigid on the `Bomb` bone, while it is not in hand
   (P13e, P13j, P13l). Every new Primary-slot weapon adds `content/tactical-force/data/weapons/<weapon class>.json`

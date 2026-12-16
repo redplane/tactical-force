@@ -38,7 +38,7 @@ scripts\build-game.bat            REM PrimeXT DLLs + runtime data into dist\x64\
 scripts\build-game.bat x64 test   REM the TEST game (self-tests, tf_test_*, tf_dev_*, debug cvars; "TEST BUILD" tag), see below
 scripts\build-tools.bat           REM map/model compilers into dist\x64\tactical-force\devkit (needed for maps)
 scripts\build-maps.bat            REM compile content\tactical-force-src\maps\*.map into dist (see docs\map-pipeline.md)
-scripts\run.bat x64 +map <map>    REM e.g. +map de_crossfire, or +r_sun_allowed 2 +map tf_lighttest
+scripts\run.bat x64 +map <map>    REM e.g. +map de_dust2 (tf_ maps such as +r_sun_allowed 2 +map tf_lighttest exist only after build-game.bat x64 test)
 scripts\dev-model-pad.bat 3100    REM dev smoke only (TF_DEV_TESTS build, P13n): stage 3100 placeholder models, then run with +tf_dev_model_pad 3100; "0" removes them
 ```
 
@@ -46,6 +46,20 @@ Multiplayer on one PC: `scripts\run.bat x64 +maxplayers 4 +map <map>`, then star
 a second copy of `dist\x64` with `-port 27016 +connect 127.0.0.1`.
 
 Everything is written to git-ignored folders (`dist\`, `.tools\`). Half-Life data is never copied into the repo.
+
+### Maps: Condition Zero maps and tf_ test maps (P15by.1)
+
+`scripts\import-dev-assets.bat` also installs every Condition Zero map that SyPB has a waypoint for (41 maps on top of `as_oilrig` and
+`de_dust2_cz`): `scripts\assets\cz_maps.py` reads the committed manifest `scripts\assets\cz-maps.tsv` (names and SHA-256 only, pinned to SyPB_Waypoint
+commit `6d152c98`) and copies each map all-or-nothing, with its `.pwf`, WADs, sky, models, sprites and sounds from `TF_CZ_ROOT\cstrike`, never over an
+existing file. The waypoints come from `TF_SYPB_WAYPOINT_DIR`; one command downloads them (the import itself never uses the network):
+`python -I scripts\assets\cz_maps.py fetch --manifest scripts\assets\cz-maps.tsv --dest %USERPROFILE%\Downloads\SyPB_Waypoint`.
+
+`tf_` maps (`tf_lighttest`, `tf_flashtest`, ...) are test-build only: `scripts\build-maps.bat` keeps them in `.tools\testmaps\x64\maps`,
+`scripts\build-game.bat x64 test` installs them into `dist\x64\tactical-force\maps`, and `scripts\build-game.bat` (the real game) moves them out again.
+
+`de_crossfire` (a third-party CS map that sat in the Half-Life base folder) is retired through the clean-up tool, never deleted:
+`scripts\clean-hl-dev-install.bat --list retired`, then `--apply retired` with the printed token.
 
 ### Test build vs real game (P14e)
 
@@ -383,6 +397,7 @@ Since P15a no NPC spawns by itself and none is ever placed on a player spawn poi
 | `CS_ROOT` | A Counter-Strike install (its `cstrike` folder is read), used by `import-dev-assets.bat` | optional | `C:\Games\Counter-Strike Half-Life Edition` | `D:\Games\CS16` |
 | `TF_MAP_FY_DUST_DIR` | The folder holding the downloaded `fy_dust_c11.bsp`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\fy_dust_c11` | `D:\assets\maps\fy_dust_c11` |
 | `TF_MAP_DUST2CZ_DIR` | The Counter Strike RED `cstrike` folder holding `maps\de_dust2_cz.bsp`, the WADs, `gfx\env` and `models\props`, read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike` | `D:\cs-red\cstrike` |
+| `TF_SYPB_WAYPOINT_DIR` | The folder holding the downloaded SyPB `.pwf` waypoint files of the Condition Zero maps (P15by.1), read by `import-dev-assets.bat` (`cz_maps.py install`); each file is SHA-256 checked against `scripts\assets\cz-maps.tsv`; a missing file skips that map and names the one `cz_maps.py fetch` command that downloads them | optional | `%USERPROFILE%\Downloads\SyPB_Waypoint` | `D:\dl\sypb` |
 | `TF_CZ_ROOT` | A Condition Zero install (its `cstrike` folder holds `maps\as_oilrig.bsp`, `tswad.wad`, `gfx\env\blue*.tga`, `models\orange.mdl`, `models\orangeT.mdl` and the VIP player model `models\player\vip\vip.mdl`; P15ba.1), read by `import-dev-assets.bat`; any missing or different as_oilrig map source skips the whole as_oilrig map unit (10 files), the VIP model is its own row | optional | `C:\Games\Counter-Strike Condition Zero` | `E:\Games\CZ` |
 | `TF_CSDM_SPAWNS_DIR` | The CSDM 2.1.2 download's `addons\amxmodx\configs\csdm` folder holding the `<map>.spawns.cfg` spawn point files (P15bk.1), read by `import-dev-assets.bat`: `de_dust2_cz.spawns.cfg` is a pinned row, every other `*.spawns.cfg` of at most 64 KiB is copied into `maps\` without overwriting an existing file; a missing folder is reported and the rest of the import completes | optional | `%USERPROFILE%\Downloads\csdm-2.1.2ddonsmxmodx\configs\csdm` | `D:\downloads\csdm-2.1.2ddonsmxmodx\configs\csdm` |
 | `TF_NAV_WAYPOINT_DIR` | The folder holding downloaded SyPB `.pwf` waypoint files (`de_dust2_cz.pwf`, `as_oilrig.pwf`), read by `import-dev-assets.bat` | optional | `%USERPROFILE%\Downloads` | `D:\downloads\SyPB_Waypoint\Waypoints` |

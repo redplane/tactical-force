@@ -1,0 +1,39 @@
+TFFLASHTEST single-player: ok   give flashbang: 1 grenade, selected
+TFFLASHTEST single-player: ok   give flashbang again: 2 grenades
+TFFLASHTEST single-player: FAIL give flashbang at max carry (2): ignored, still 2
+TFFLASHTEST single-player: FAIL multi-item: an M61 and 2 flashbangs are carried together (two grenade slots under key 4)
+TFFLASHTEST single-player: ok   multi-item: each type has its own grenade context
+TFFLASHTEST single-player: ok   multi-item: key 4 reaches the M61
+TFFLASHTEST single-player: ok   multi-item: ... and the flashbang
+TFFLASHTEST single-player: FAIL multi-item: dropping the flashbang puts both in a box and the M61 stays carried
+TFFLASHTEST single-player: ok   multi-item: a flashbang given back, the M61 count is untouched
+TFFLASHTEST single-player: ok   armoury item 14 is the flashbang
+TFFLASHTEST single-player: ok   the flashbang row is a Flash blast with the effect-time property
+TFFLASHTEST single-player: ok   path: the open lane has no wall and does not block
+TFFLASHTEST single-player: ok   path: the 8 u wall counts as 8.0 u and blocks
+TFFLASHTEST single-player: ok   path: the 16 u wall counts as 16.0 u and blocks
+TFFLASHTEST single-player: ok   path: the 32 u wall counts as 32.1 u and blocks
+TFFLASHTEST single-player: ok   path: the 48 u wall is capped at 1 m (39.4 u) and blocks
+TFFLASHTEST single-player: ok   path: the func_breakable glass (render mode texture) is glass 4.0 u, no wall, not blocked
+TFFLASHTEST single-player: ok   path: the world brush with the tf_dev_glass texture (material glass) is glass 4.0 u, no wall, not blocked
+TFFLASHTEST single-player: ok   path: the solid func_wall counts as 8.0 u and blocks
+TFFLASHTEST single-player: ok   path: glass then an 8 u wall: the wall is 8.0 u (glass 4.0 u not counted) and blocks
+TFFLASHTEST single-player: ok   blast at 0 m in the open (the engine truncates the damage to whole points): afterimage 255, tinnitus 255, lost 14.00 (15)
+TFFLASHTEST single-player: ok   blast at 4 m in the open (P15al: 0.733 of the 15 m range): afterimage 187, tinnitus 187, lost 10.00 (11.00)
+TFFLASHTEST single-player: ok   ... the muffle lasts T x tinnitus = 3.67 s (ends in 3.67 s)
+TFFLASHTEST single-player: ok   blast at 9 m (P15al: inside the 15 m range, it did nothing at 8 m): afterimage 102, tinnitus 102 (102), lost 5.00 (6.00)
+TFFLASHTEST single-player: ok   ... at 9 m the muffle is on (0.4 >= 0.25) and lasts 2.0 s (ends in 2.00 s)
+TFFLASHTEST single-player: ok   blast at 13.5 m: tinnitus 25 (weak, 25) and NO muffle (under 0.25)
+TFFLASHTEST single-player: ok   blast at 15.5 m (outside the 15 m radius): no message, lost 0.00
+TFFLASHTEST single-player: ok   behind the 8 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 176 (176), lost 10.00 (10.36)
+TFFLASHTEST single-player: ok   behind the 16 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 131 (131), lost 7.00 (7.72)
+TFFLASHTEST single-player: ok   behind the 32 u wall at 2 m: afterimage 0 (no screen effect), tinnitus 41 (41), lost 2.00 (2.43)
+TFFLASHTEST single-player: ok   behind the 48 u wall at 2 m: no message, no damage (lost 0.00)
+TFFLASHTEST single-player: ok   behind the solid func_wall (8 u) at 2 m: afterimage 0 (no screen effect), tinnitus 176 (176), lost 10.00 (10.36)
+TFFLASHTEST single-player: ok   behind the breakable glass at 2 m: as the open case (img 221, tin 221, lost 12.00)
+TFFLASHTEST single-player: ok   behind the world glass pane at 2 m: as the open case (img 221, tin 221, lost 12.00)
+TFFLASHTEST single-player: ok   behind glass + an 8 u wall: afterimage 0, the wall alone reduces (tin 176, lost 10.00)
+TFFLASHTEST single-player: ok   facing away at 2 m in the open: afterimage x 0.95 (210), tinnitus unchanged (221)
+TFFLASHTEST single-player: ok   a dead player gets no message
+TFFLASHTEST single-player: ok   a spectator gets no message
+TFFLASHTEST single-player: FAIL

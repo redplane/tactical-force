@@ -34,6 +34,8 @@ rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Defa
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_CSDM_SPAWNS_DIR the CSDM 2.1.2 download's addons\amxmodx\configs\csdm folder holding <map>.spawns.cfg files (P15bk.1). Default: %USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a; as_oilrig.pwf, P15ba.1). Default: %USERPROFILE%\Downloads
+rem   TF_SYPB_WAYPOINT_DIR the folder holding the downloaded SyPB .pwf files of the CZ maps (P15by.1; one command downloads them: python -I scripts\assets\cz_maps.py fetch --manifest scripts\assets\cz-maps.tsv --dest <that folder>; this script never uses the network). Default: %USERPROFILE%\Downloads\SyPB_Waypoint
+rem   PYTHON            Python 3 for the CZ map block (P15by.1). Default: %LOCALAPPDATA%\Programs\Python\Python314\python.exe. Missing: the CZ maps are skipped with one line and the exit code is 7.
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
 rem   TF_M61_EXPLOSION_WAV the M61 explosion sound (16-bit PCM stereo WAVE, sha256 2e4a5bca...; converted to 16-bit PCM mono by scripts\convert-wav-pcm16.ps1). Default: %USERPROFILE%\Downloads\m-61_explosion.wav
@@ -45,6 +47,7 @@ rem   TF_FIVESEVEN_SOUND_DIR the Five-seveN sound download's sound\weapons\fives
 rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder (holds galil-1.wav, Boltpull.wav, Clipout.wav, Clipin.wav; P15br.1, supersedes the P15ay.2 z7_galil_mar_1 sounds; read as data only). Default: %USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
+rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 359: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
 rem Exit codes: 0 all 359 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 359 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
@@ -68,6 +71,8 @@ if "%TF_SCOPE_ADDON_DIR%"=="" set TF_SCOPE_ADDON_DIR=%USERPROFILE%\Downloads\hig
 if "%TF_MAP_FY_DUST_DIR%"=="" set TF_MAP_FY_DUST_DIR=%USERPROFILE%\Downloads\fy_dust_c11
 if "%TF_MAP_DUST2CZ_DIR%"=="" set "TF_MAP_DUST2CZ_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike"
 if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
+if "%TF_SYPB_WAYPOINT_DIR%"=="" set "TF_SYPB_WAYPOINT_DIR=%USERPROFILE%\Downloads\SyPB_Waypoint"
+if "%PYTHON%"=="" set "PYTHON=%LOCALAPPDATA%\Programs\Python\Python314\python.exe"
 if "%TF_CSDM_SPAWNS_DIR%"=="" set "TF_CSDM_SPAWNS_DIR=%USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm"
 if "%TF_BLACKOPS_MODEL_DIR%"=="" set "TF_BLACKOPS_MODEL_DIR=%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models"
 if "%TF_ZOMBIE_DIR%"=="" set "TF_ZOMBIE_DIR=%USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main"
@@ -1031,6 +1036,8 @@ if not exist "%TF_NAV_WAYPOINT_DIR%\as_oilrig.pwf" echo as_oilrig.pwf is missing
 call :row "%TF_NAV_WAYPOINT_DIR%\as_oilrig.pwf" "maps\as_oilrig.pwf" 190e134f2fe187fd7570da33cae2832a616630e1163087c62ea9173627041b17
 rem The Counter-Strike decals.wad (Q2, decided by the human): it carries the bombsite decals {siteA / {siteB and all 222 Half-Life decal names. A game-folder decals.wad replaces the Half-Life one on EVERY map.
 call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6e6cafe9f1b1e5e6b3bf80850c
+rem P15by.1: the CZ maps with a SyPB waypoint (after the blocks above, whose files they depend on: cs_dust.wad, the dust sky, czde_dust.wad, czritual_standard.wad).
+call :czmaps
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
 call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
 rem P14r: the zombie (P14r, Zombie Plague download: the player model and the pain / death / idle sounds; the knife swing and hit sounds come from the Counter-Strike install), models\npc\zombie and sound\npc\zombie. Plain rows: each file on its own.
@@ -1164,9 +1171,20 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 359 files copied to %DST%
+echo import-dev-assets: %COPIED% of 359 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
+exit /b 0
+
+rem P15by.1: the CZ map manifest block. python -I (nothing from the current folder is imported), paths as arguments, never the network.
+:czmaps
+"%PYTHON%" --version >nul 2>&1 || (echo CZ maps skipped: Python 3 not found, set PYTHON & set MISSING=1 & exit /b 0)
+"%PYTHON%" -I "%~dp0assets\cz_maps.py" install --manifest "%~dp0assets\cz-maps.tsv" --cz "%TF_CZ_ROOT%\cstrike" --waypoints "%TF_SYPB_WAYPOINT_DIR%" --dest "%DST%"
+set CZRC=!ERRORLEVEL!
+if "!CZRC!"=="0" exit /b 0
+if "!CZRC!"=="6" (set MISMATCH=1& exit /b 0)
+echo CZ maps: cz_maps.py exited with !CZRC! ^(7 a source or waypoint file is missing, 5 a folder is missing, 8 manifest invalid^)
+set MISSING=1
 exit /b 0
 
 rem P15bk.1 (D14): the bulk copy of the other CSDM spawn files. Only *.spawns.cfg of TF_CSDM_SPAWNS_DIR, only files of at most 65536 bytes (a larger one is reported and skipped: the game

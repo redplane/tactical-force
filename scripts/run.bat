@@ -1,6 +1,6 @@
 @echo off
 rem Launch Tactical Force (PrimeXT game code, stock FWGS engine).
-rem Usage: scripts\run.bat [x64] [extra engine args, e.g. +map de_crossfire  or  +maxplayers 4 +map de_crossfire]
+rem Usage: scripts\run.bat [x64] [extra engine args, e.g. +map de_dust2  or  +maxplayers 4 +map de_dust2]
 rem Half-Life data is read (read-only) from %HL_ROOT%\valve; default HL_ROOT is D:\Games.
 rem x86 is deferred (investigation P1 F3b).
 rem Env: TF_EXPECT_KIND=game|test  refuse to run (exit 1) when the installed build kind (bin\BUILD_KIND.txt, P14e) differs.

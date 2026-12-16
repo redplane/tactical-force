@@ -1,0 +1,6 @@
+scripts\install-test-maps.bat x64 test   -> test maps: 7 installed
+  maps\ then holds: tf_armourytest.bsp tf_breaktest.bsp tf_breaktest.pwf tf_eyetest.bsp tf_flashtest.bsp tf_grenadetest.bsp tf_lighttest.bsp
+scripts\install-test-maps.bat x64 game   -> test maps: 7 moved out of the real game
+  maps\ then holds 0 tf_ files; the store .tools\testmaps\x64\maps keeps the 7 files.
+Other branches (run in this worktree): usage error (bogus kind) exit 1; empty store -> "test maps: none built yet (scripts\build-maps.bat)" (seen in the first
+test build log); case-insensitive match (a file TF_Upper.bsp was moved and copied back with tf_dummy.bsp / .pwf).
