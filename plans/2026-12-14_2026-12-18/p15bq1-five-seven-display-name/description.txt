@@ -1,0 +1,33 @@
+P15bq.1 - The Five-seveN is shown as "Five Seven" (the human's direct request, 2026-12-16; no product-owner draft: written by the architect at
+the coordinator's request, to be reviewed and owned by the product-owner)
+
+Feature: F15bq.1 (not yet in features.md; the product-owner adds it).
+Depends on: none open. Builds on done work: P15bl.1 (the Five-seveN: catalogue row "Five-seveN", HUD name "FIVE-SEVEN", human Q3 of
+2026-12-16, which this request supersedes for the displayed name).
+
+THE HUMAN'S REQUEST (2026-12-16, relayed by the coordinator)
+"In the inventory (loadout) page the weapon name "Five-seveN" is wrong; display it as "Five Seven" instead."
+
+USER STORY
+As a player, I want the FN pistol to be named "Five Seven" wherever the game shows its name, so that the name reads the way I expect.
+
+ACCEPTANCE CRITERIA
+- Given the loadout (inventory) screen, when the catalogue cards are shown (filter All or Secondary), then the pistol's card reads
+  "Five Seven" (not "Five-seveN").
+- Given a loadout profile that holds the pistol, then its Secondary row reads "Five Seven"; on an as_ map context the banned-row text is
+  unchanged in form (the pistol is not banned, so it never shows "- not on as_ maps").
+- Given the pistol in hand, then the HUD ammo panel's weapon name reads "FIVE SEVEN" (upper case like every HUD name) - see open question
+  Q1 in architecture-design.md.
+- Saved loadout profiles keep working: the wire token "fiveseven", the class weapon_fiveseven, the asset code five-seven, give
+  five-seven, the armoury item 27 and every file path are unchanged (only display text changes).
+- The level-editor label of the TF game_player_equip key reads "Give Five Seven [TF]" (see Q2).
+- Single-player and multiplayer show the same names (one shared table).
+- The self-tests pin the new names; every suite stays green.
+
+EDGE CASES
+- A profile saved before the change loads with the pistol in its slot (the token did not change) and shows the new name.
+- The Counter-Strike name of the weapon ("CS Five-SeveN" in the FGD armoury item label, the CS name in log lines) is a reference to
+  Counter-Strike, not a displayed name, and stays (Q2, Q3).
+
+OUT OF SCOPE
+Renaming the class, the asset code, files, sounds or the wire token; any other weapon's name; the handling of the weapon.
