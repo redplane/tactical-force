@@ -1,0 +1,182 @@
+===RUN tf_accuracy_selftest 
+PASS GetProfile 45 -> the Five-seveN, Pistol archetype
+PASS the Five-seveN profile has the CS numbers (air 1.5, move 0.255, duck 0.075, stand 0.15, acc 0.725 .. 0.92, window 0.275, rate 0.25)
+PASS Five-seveN resting (accuracy 0.92): stand 0.0120, duck 0.0060, move 0.0204, air 0.1200
+PASS Five-seveN maximum (accuracy 0.725): stand 0.0413, duck 0.0206, move 0.0701, air 0.4125
+PASS Five-seveN secondary tier equals primary (one bullet mode)
+PASS Five-seveN sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no SustainedFor row
+PASS Five-seveN: two shots 0.1 s apart lower the accuracy by ( 0.275 - 0.1 ) * 0.25
+PASS Five-seveN: the accuracy clamps at the minimum 0.725
+PASS Five-seveN: the accuracy clamps at the maximum 0.92
+tf_accuracy_selftest: 390 passed, 0 failed
+===RUN tf_armour_selftest 
+tf_armour_selftest: 25 passed, 0 failed
+===RUN tf_bomb_selftest 
+tf_bomb_selftest: 316 passed, 0 failed
+===RUN tf_bot_selftest 
+PASS P15bn.1 bot secondary: every result is a catalogue Secondary row, never the Five-seveN, Glock 18, Colt Python or Desert Eagle
+tf_bot_selftest: 981 passed, 0 failed
+===RUN tf_corpse_selftest 
+tf_corpse_selftest: 35 passed, 0 failed
+===RUN tf_create_server_selftest 
+tf_create_server_selftest: 71 passed, 0 failed
+===RUN tf_crosshair_selftest 
+tf_crosshair_selftest: 221 passed, 0 failed
+===RUN tf_dropdown_selftest 
+tf_dropdown_selftest: 19 passed, 0 failed
+===RUN tf_eye_selftest 
+tf_eye_selftest: 71 passed, 0 failed, 0 skipped
+===RUN tf_gore_selftest 
+tf_gore_selftest: 39 passed, 0 failed
+===RUN tf_grenade_selftest 
+tf_grenade_selftest: 181 passed, 0 failed
+===RUN tf_handshake_selftest 
+tf_handshake_selftest: 25 passed, 0 failed
+===RUN tf_hud_selftest 
+tf_hud_selftest: 222 passed, 0 failed
+===RUN tf_intermission_selftest 
+tf_intermission_selftest: 18 passed, 0 failed
+===RUN tf_loadout_selftest 
+PASS P15aq loadout: the catalogue has 29 rows (P15bv.2: Kevlar and Kevlar + Helmet; P15bl.1: the Five-seveN; P15bf.1: the UMP-45; P15aw: the TMP; P15ay.1: the Desert Eagle; P15ay.2: the Galil; P15az.5: the ballistic shield)
+PASS P15as.3 loadout: 2 armour (P15bv.2), 18 primary (P15bn.1: the TMP left it; P15bf.1: the UMP-45; P15aw: the TMP; P15ay.2: the Galil; P15az.5: the ballistic shield), 6 secondary (P15bn.1: the TMP; P15bl.1: the Five-seveN; P15ay.1: the Desert Eagle), 1 melee (the knife), 1 explosive, 1 flash
+PASS P15bq.1 loadout: token fiveseven is shown as Five Seven (class and slot unchanged, no catalogue name reads Five-seveN)
+PASS P15as.3 filter: All 29 (P15bv.2: Equipment 2), Primary 18 (P15bn.1: the TMP left it; P15bf.1: the UMP-45; P15ay.2: the Galil; P15az.5: the ballistic shield), Secondary 6 (P15bn.1: the TMP; P15bl.1: the Five-seveN; P15ay.1: the Desert Eagle), Melee 1 (the knife), Grenade 2
+tf_loadout_selftest: 302 passed, 0 failed
+===RUN tf_locked_rules_selftest 
+tf_locked_rules_selftest: 37 passed, 0 failed
+===RUN tf_melee_selftest 
+tf_melee_selftest: 168 passed, 0 failed
+===RUN tf_meter_selftest 
+PASS P15ad SourceFor: a rifle / pistol with a fresh capture -> Muzzle
+tf_meter_selftest: 61 passed, 0 failed
+===RUN tf_minimap_selftest 
+tf_minimap_selftest: 122 passed, 0 failed
+===RUN tf_mode_selftest 
+tf_mode_selftest: 240 passed, 0 failed
+===RUN tf_nav_selftest 
+tf_nav_selftest: 145 passed, 0 failed
+===RUN tf_npc_selftest 
+tf_npc_selftest: 372 passed, 0 failed
+===RUN tf_occlusion_selftest 
+PASS P13q HiddenMuzzle: yaw 0, pitch 0 -> the eye + (24, -6, -4) (right is -Y)
+PASS P13q HiddenMuzzle: yaw 90 turns the offsets
+PASS P13q HiddenMuzzleFromAxes: the same estimate from the shooter axes
+PASS P13q HiddenMuzzle: a ducking view offset
+PASS P13q MuzzleFlashType: pistols 10, SMGs 30, rifles 40, the M3 50, unknown 10
+tf_occlusion_selftest: 54 passed, 0 failed
+===RUN tf_player_anim_selftest 
+tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+===RUN tf_scope_selftest 
+tf_scope_selftest: 161 passed, 0 failed
+===RUN tf_server_list_selftest 
+tf_server_list_selftest: 38 passed, 0 failed
+===RUN tf_shield_selftest 
+tf_shield_selftest: 79 passed, 0 failed
+===RUN tf_studio_blend_selftest 
+tf_studio_blend_selftest: 28 passed, 0 failed, 0 skipped
+===RUN tf_trigger_selftest 
+SKIP installed model: dev-melee last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-1 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-2 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-3 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: meter last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-melee last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-1 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-2 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-3 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: meter last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+PASS Five-seveN ItemInfo: id 45, slot 1 (secondary, key 2), position 4, clip 20, weight 5, 57mm, max 100, select-on-empty
+PASS Five-seveN: Semi only (no Burst), a gun with no burst, speed penalty from 0.75 kg (real speeds)
+PASS Five-seveN: weapon id 45, server item slot 2, the dry-fire click path, the p_ model, 20 rounds in a new weapon
+PASS Five-seveN sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no override
+PASS Five-seveN sustained fire: the HUD registry agrees with the context
+PASS Five-seveN: named set, the fallback shoot length 0.6389 s
+PASS Five-seveN Semi: Fire held 3 s gives exactly 1 round
+PASS Five-seveN Semi: releasing and pressing again fires the next round
+PASS Five-seveN Semi: a click every 0.02 s for 1 s fires 6 or 7 rounds, never closer than 0.15 s
+PASS Five-seveN: the fire-mode key is refused (Semi only)
+PASS Five-seveN: the switch_fire_mode button changes nothing
+PASS Five-seveN: a new weapon from an armoury is Semi
+PASS Five-seveN empty: no round fires, the dry click latches until the trigger is released
+PASS Five-seveN: a round kicks the view up 2 degrees (CS punchangle.x -= 2)
+PASS Five-seveN: the second round adds another 2 degrees
+PASS Five-seveN reload with rounds missing: the reload starts
+PASS Five-seveN reload with 10 left: clip 10 -> 21 (chambered round), reserve 60 -> 49
+PASS Five-seveN reload at 20: clip 21, reserve 60 -> 59
+PASS Five-seveN: no reload at 21 (full with the chamber)
+PASS Five-seveN empty reload: clip 0 -> 20 (no chambered round from empty), reserve 60 -> 40
+PASS Five-seveN: no reload without a reserve
+PASS Five-seveN: clip 10, reserve 1 -> 11
+PASS Five-seveN: the first Deploy waits draw_initial (1.333 s), a second one draw (1.0 s)
+PASS Five-seveN: a shot sets the shoot-animation end to the shoot length (the reload waits for it)
+PASS Five-seveN: R during the shoot animation does not start the reload at once (queued)
+PASS Five-seveN: the queued R starts when the shoot animation ends
+tf_trigger_selftest: 928 passed, 0 failed
+===RUN tf_version_selftest 
+tf_version_selftest: 33 passed, 0 failed
+===RUN tf_view_tilt_selftest 
+tf_view_tilt_selftest: 28 passed, 0 failed
+===RUN tf_viewmodel_style_selftest 
+PASS P15bu.1 profiles: v_five-seven.mdl carries the viewmodel block fov 74 znear 1 (if this fails: rebuild build_five-seven with the P15bu.1 $keyvalues; ok)
+PASS P15bu.1 near clip: no vertex of five-seven comes nearer than znear 1.00 + 0.5 in any frame of its set (nearest 4.28 at sequence 7 frame 6)
+SKIP P15bu.1 profiles: dev-melee v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-1 v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-2 v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-3 v_ model not installed
+SKIP P15bu.1 profiles: meter v_ model not installed
+INFO P15bu.1 skin: Galil idle frame 0, forward-most vertex to attachment 0 (muzzle): 0.26 u with poseToBone, 10.19 u without
+PASS P15bu.1 skin: the bone-weighted Galil skinned with poseToBone has its forward-most vertex within 3 u of the muzzle
+tf_viewmodel_style_selftest: 81 passed, 0 failed
+===RUN tf_vip_selftest 
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+===RUN tf_weapon_anim_selftest 
+PASS P15p migrated model: five-seven v_ model has all 11 animations (missing: none)
+SKIP TestMigratedModelsComplete: meter v_ model not installed
+PASS P15bl.1 Five-seveN: named set, the fallback lengths per role (draw 1.0, draw_initial 1.333, shoot 0.639, reload 2.367, reload_empty 3.2, holster 0.433, idle 0)
+PASS P15bl.1 Five-seveN installed model: draw 1.0, draw_initial 1.333, draw_empty 1.0, shoot 0.639, shoot_empty 0.639, reload 2.367, reload_empty 3.2, holster 0.433, holster_empty 0.433 s (within 1 ms)
+tf_weapon_anim_selftest: 172 passed, 0 failed
+===RUN tf_weapons_selftest 
+PASS ChooseMuzzleSource: local first person, view model age 0 -> ViewModel
+PASS ChooseMuzzleSource: view model age 2 -> ViewModel
+PASS ChooseMuzzleSource: view model age 3, weapon age 0 -> WeaponModel
+PASS ChooseMuzzleSource: both stale -> EyeFallback
+PASS ChooseMuzzleSource: age -1 (never) counts as stale
+PASS ChooseMuzzleSource: local in third person -> WeaponModel (view model ignored)
+PASS ChooseMuzzleSource: remote, weapon age 1 -> WeaponModel (view model ignored)
+PASS ChooseMuzzleSource: remote, stale weapon -> EyeFallback
+PASS EyeFallbackMuzzle: right-handed +4 right, -4 up, +16 forward
+PASS EyeFallbackMuzzle: left-handed -4 right
+PASS EyeFallbackMuzzle: at pitch 60 the down offset follows the camera up, not world Z
+PASS muzzle flash: the XM1014 uses the shotgun flash (50)
+PASS muzzle flash: the Glock 18 uses the pistol flash (10)
+PASS muzzle flash: the AK-47 uses the assault-rifle flash (30)
+PASS muzzle flash: the MAC-10 uses the sub-machine gun flash (30)
+PASS SG 552: accuracy profile, assault rifle muzzle flash
+PASS M4A1: accuracy profile, assault rifle muzzle flash
+PASS Scout: Settle accuracy profile (the AWP's), rifle muzzle flash like the AWP
+PASS muzzle flash: no class row for Equipment; the C4 never plays a flash (it fires no shot and has no 5001 event)
+PASS P13p RowFromAxes: the muzzle end is at +y
+PASS P13p RowFromAxes: the muzzle end (the long axis direction) is at +y for a gun along x too
+PASS P13p five-seven: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
+PASS P13t the sprite paths are sprites/weapons/muzzleflashN.spr and the override table is empty
+PASS MP5: its own accuracy profile with the MP7's CS MP5 Navy numbers; SMG muzzle flash
+PASS TMP: its own Rifle accuracy profile (rest 0.2, 0.55 + shots / 200, max 1.4, air 0.25, ground 0.03); SMG muzzle flash
+PASS Desert Eagle: its own Pistol accuracy profile (the CS numbers); the pistol muzzle flash (10)
+PASS Five-seveN constants: id 45, clip 20 (+1 chambered), give 20, carry 60, weight 5 / 0.75 kg, damage 20, range modifier 0.885, distance 4096, cycle 0.15, punch -2, reload 2.7, accuracy 0.725 / 0.92 / 0.275 / 0.25, 5.7x28 mm (ReGameDLL 1f16a7f2 wpn_fiveseven.cpp / weapons.h / weapontype.h)
+PASS Five-seveN asset names follow the convention with the code five-seven (v_ and p_ only, no w_; the 5.7 mm shell)
+PASS Five-seveN asset paths are shorter than 64 characters
+PASS registry: five-seven -> weapon_fiveseven, id 45, FIVE-SEVEN, Semi only, Pistol, named set, p_ model, 0.75 kg, hold onehanded
+PASS Five-seveN: id 45 fits the back weapon id (6 bits), the floor tag and the playerclass carrier
+PASS tf_ammo 57mm: the P90's row (id 22, max 100) is shared; the Five-seveN brings 60 (<= the carry limit)
+PASS Five-seveN chamber: a reload with rounds left gives 21, from empty 20
+PASS BulletForWeapon: the Five-seveN row (57MM_FIVESEVEN, 1 pellet)
+PASS Five-seveN: its own Pistol accuracy profile (the CS numbers); the pistol muzzle flash (10)
+PASS Five-seveN: 0.75 kg costs about 2.8 u/s (real units)
+PASS armoury Five-seveN: a new Five-seveN from a display is Semi
+PASS armoury Five-seveN: secondary free -> TakeWeapon, another secondary -> RefuseSlotFull, held -> TakeAmmo (the slot rule)
+PASS Five-seveN ItemInfo: Secondary (slot 1), position 4 (below MAX_WEAPON_POSITIONS), clip 20, id 45, weight 5, 5.7 mm max 100, select-on-empty
+PASS Five-seveN context: named set, p_ model, dry-fire sound, a new weapon holds 20, Semi, a gun with no burst
+PASS Galil: its own Rifle accuracy profile (rest 0.2, 0.35 + shots / 200, max 1.25, air 0.04 + 0.3, moving 0.04 + 0.07, ground 0.0375); assault-rifle muzzle flash
+PASS UMP-45: its own Rifle accuracy profile (rest 0, 0.5 + shots / 210, max 1.0, air 0.24, ground 0.04); SMG muzzle flash
+PASS P15au.1 gun base: 24 registry guns (Five-seveN (P15bl.1), UMP-45 (P15bf.1), USP, Colt Python, Glock 18, Desert Eagle (P15ay.1), Galil (P15ay.2), AWP, M3, FAMAS G2, AUG A1, AR-10, MP7, MP5, TMP (P15aw), P90, Dragunov, XM1014, AK-47, MAC-10, SG 552, M4A1, Scout, meter)
+tf_weapons_selftest: 1218 passed, 0 failed

@@ -1,0 +1,51 @@
+P15bx.1 - The Five-seveN v_ model moves to the CS:S view-model position (the human's direct request, 2026-12-16; no product-owner
+draft: written by the architect at the coordinator's request, as P15br.1 was, to be reviewed and owned by the product-owner)
+
+Feature: F15bx.1 (not yet in features.md; the product-owner adds it).
+Depends on: none open. Builds on done work: P15bl.1 (the Five-seveN: weapon_fiveseven, code five-seven, id 45, named 11-animation set,
+"call :skin five-seven"), P15bu.1 (CS:S view-model profile: the $keyvalues viewmodel block, the client reader, TestInstalledViewModelProfiles),
+P15bw.1 (the Glock 18: the second CS:S-placed v_ model, the precedent for this task).
+
+THE HUMAN'S REQUEST (2026-12-16, relayed by the coordinator)
+"Update the Five-seven weapon model. The v_ model has been rebuilt in D:\big-projects\tactical-force\skins\build_five-seven. The v_ model
+origin has been changed following CS:S."
+
+ARCHITECT'S FINDINGS (2026-12-16, read-only checks of the human's build folder and the installs)
+- build_five-seven\v_five-seven.qc (built 2026-12-16 23:03 by make_v_qc.py) already carries the P15bu.1 block
+  $keyvalues { "viewmodel" { "game" "cstrike_source" "fov" "74" "znear" "1" } }; pxstudiomdl.log shows "keyvalues 80 bytes".
+  The QC header says the GoldSrc / CS 1.6 placement and the near-plane push (push_view.py) were removed: the model sits at the original
+  CS:S position. The old placement is kept by the human as v_five-seven_before_cssplace.{mdl,qc}.
+- The new v_ model still has the 11 named sequences with the same frame counts and rates (draw 26 @ 25, draw_initial 41 @ 30, shoot 21 @ 31.3043,
+  reload 72 @ 30, reload_empty 97 @ 30, holster 14 @ 30, idle 3 @ 16), the same sound events and the same fire event 5001 option 11;
+  attachment 0 silencer_mount (muzzle), attachment 1 wpn_body (shell), a target_view bone; bone-weighted (STUDIO_HAS_BONEWEIGHTS).
+- p_five-seven.mdl is unchanged: its SHA-256 equals the installed one in dist\x64 (5ab9e250...), so the ground row stays.
+- The skins rows of scripts\import-dev-assets.bat have no hash pin ("call :skin five-seven" copies whatever is built), so the import picks up
+  the new v_ model with no script change.
+- Today TestInstalledViewModelProfiles expects every v_ model except the Galil and the Glock 18 to carry NO block, so once the new
+  Five-seveN is installed (it already is in one agent worktree) that self-test fails until the Five-seveN is pinned.
+
+USER STORY
+As a player, I want the Five-seveN in my hands drawn at its CS:S position with the CS:S view settings, like the Galil and the Glock 18, so that
+it looks as the human built it and is never clipped by the near plane.
+
+ACCEPTANCE CRITERIA
+- Given the Five-seveN in hand (single-player and multiplayer), then the first-person model is the human's rebuilt v_five-seven.mdl, drawn with
+  the profile its block gives (fov 74 in 4:3, znear 1, no GoldSrc 1-unit drop): with developer 2 the log shows
+  "TFVIEWMODEL model=... v_five-seven.mdl profile=model fov=74 ...".
+- No part of the gun or the hands is cut by the near plane in any frame of the 11 sequences (idle, draws, shoots, reloads, holsters), checked by
+  the self-test and on screenshots.
+- The muzzle flash leaves the muzzle and the shell leaves the ejection port of the gun as it is now drawn (screenshots on a shot frame);
+  the shell start offset is re-tuned by eye if it does not.
+- Handling, sounds, animation lengths, HUD, the third-person / ground model and the loadout are unchanged.
+- The model is used as built: never hand-moved, never edited by the agents.
+- Self-tests pass: tf_viewmodel_style_selftest with the Five-seveN pinned (block present, fov 74, znear 1, near-plane clearance), and
+  TestFiveSevenNamedSet, TestMigratedModelsComplete, TestMuzzleFlash not skipped.
+
+EDGE CASES
+- A dev install that has not re-run the import keeps the old (GoldSrc-placed, block-less) v_ model: the pinned self-test then fails with its
+  "rebuild / re-import" message and runs its PREVIEW near-clip check; the game itself draws the old model the GoldSrc way.
+- cl_viewmodel_fov shifts the model's FOV like a GoldSrc model (P15bu.1); the Five-seveN has no zoom.
+
+OUT OF SCOPE
+Changing the Five-seveN's handling, ammo, sounds, slot, id or names; the p_ model and its ground row; editing the human's model files;
+any engine change.

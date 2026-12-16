@@ -1,0 +1,19 @@
+================================================================================
+================================================================================
+TFBUILD kind=game side=server
+TFBUILD kind=game side=client
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=1 public=0 mode=default target=9
+TFVIEWMODEL model=models/weapons/knife/v_knife.mdl profile=goldsrc fov=- fovX=106.26 fovY=73.74 znear=4.00 up=-1.00 custom=0
+===SMOKE start 
+TFVIEWMODEL model=models/weapons/five-seven/v_five-seven.mdl profile=model fov=74.00 fovX=90.27 fovY=58.95 znear=1.00 up=0.00 custom=1
+TFSHOT fire clip=19
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=19
+TFSHOT punch pitch=-2 now=-2
+TFSHOT fire clip=18
+TFSHOT hit worldspawn hitgroup=0 distance=80 damage=19
+TFSHOT punch pitch=-2 now=-2
+TFRELOAD start clip=18 reserve=60 target=21 load=3
+TFRELOAD done clip=21 reserve=57
+===SMOKE done 
+================================================================================
+================================================================================

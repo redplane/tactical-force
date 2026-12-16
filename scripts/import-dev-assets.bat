@@ -524,7 +524,7 @@ goto ump45_done
 :ump45_skipped
 echo UMP-45 skipped: a source is missing or differs; no UMP-45 file installed
 :ump45_done
-rem ---- Five-seveN (P15bl.1). The v_ and p_ models are the human's own (the "call :skin five-seven" line at the end: build_five-seven\v_five-seven.mdl and p_five-seven.mdl installed as models\weapons\five-seven\{v,p}_five-seven.mdl).
+rem ---- Five-seveN (P15bl.1). The v_ and p_ models are the human's own (the "call :skin five-seven" line at the end: build_five-seven\v_five-seven.mdl and p_five-seven.mdl installed as models\weapons\five-seven\{v,p}_five-seven.mdl; since P15bx.1 the v_ is a CS:S conversion that carries the P15bu.1 viewmodel block).
 rem The v_ model plays flat-folder sound paths of its own (weapons/fiveseven/fiveseven_magout.wav, fiveseven_magin.wav, fiveseven_maghit.wav, fiveseven_sliderelease.wav), installed under those names (human, 2026-12-16: the model is used as built).
 rem Sounds (human, 2026-12-16: "...\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons"): fiveseven-1.wav is the fire sound, 16-bit stereo, installed as 16-bit PCM mono; the four model sounds are already 16-bit 44.1 kHz mono (plain rows).
 rem The dry-fire click is the CS pistol click; the select and select-active icons are the CS Five-SeveN cells of 640hud14 and 640hud15 (0 135 170 45); the 5.7x28 mm HUD icon and shell come from the P90 block (install it too).
