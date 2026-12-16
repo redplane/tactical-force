@@ -1,0 +1,129 @@
+2445:tf_weapons_selftest: 1216 passed, 0 failed
+3407:tf_trigger_selftest: 927 passed, 0 failed
+3582:tf_weapon_anim_selftest: 172 passed, 0 failed
+3974:tf_accuracy_selftest: 390 passed, 0 failed
+4195:tf_loadout_selftest: 219 passed, 0 failed
+5167:tf_bot_selftest: 970 passed, 0 failed
+5518:tf_player_anim_selftest: 188 passed, 0 failed, 0 skipped
+5892:tf_npc_selftest: 372 passed, 0 failed
+5948:tf_occlusion_selftest: 54 passed, 0 failed
+6022:tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+6205:tf_grenade_selftest: 181 passed, 0 failed
+6447:tf_mode_selftest: 240 passed, 0 failed
+6477:tf_view_tilt_selftest: 28 passed, 0 failed
+6560:tf_shield_selftest: 79 passed, 0 failed
+6730:tf_melee_selftest: 168 passed, 0 failed
+6844:tf_viewmodel_style_selftest: 79 passed, 0 failed
+PASS P15bu.1 parse: the exact pxstudiomdl text of the convention block -> Ok, fov 74, znear 1
+PASS P15bu.1 parse: no znear -> the default 1 (bare tokens too)
+PASS P15bu.1 parse: upper-case names are accepted, znear 0.5
+PASS P15bu.1 parse: a bare block without the mdlkeyvalue wrapper
+PASS P15bu.1 parse: // comments are skipped
+PASS P15bu.1 parse: another block before it and a nested unknown block inside it are skipped
+PASS P15bu.1 parse: the first viewmodel block wins
+PASS P15bu.1 parse: an unknown key is ignored
+PASS P15bu.1 parse: null, size 0, empty, no viewmodel block -> NoBlock
+PASS P15bu.1 parse: fov missing, abc, 10, 200, empty, 74x -> BadFov
+PASS P15bu.1 parse: znear 0, 20, abc -> BadZNear
+PASS P15bu.1 parse: a missing brace, an extra brace, an open quote, a leading brace -> Malformed
+PASS P15bu.1 parse: the range limits fov 20 / 170 and znear 0.25 / 8 are accepted
+PASS P15bu.1 parse: every result has its own name
+PASS P15bu.1 GoldSrc profile equals the legacy formula: 1600x900, cvar 90
+PASS P15bu.1 GoldSrc profile equals the legacy formula: cvar 80
+PASS P15bu.1 GoldSrc profile equals the legacy formula: cvar 40 (clamped to 50)
+PASS P15bu.1 GoldSrc profile equals the legacy formula: cvar 130 (clamped to 120)
+PASS P15bu.1 GoldSrc profile equals the legacy formula: a zoomed view
+PASS P15bu.1 GoldSrc profile equals the legacy formula: 1024x768
+PASS P15bu.1 GoldSrc profile equals the legacy formula: znear 2
+PASS P15bu.1 GoldSrc profile equals the legacy formula: znear 0 (the legacy 4)
+PASS P15bu.1 GoldSrc profile: 1600x900 at cvar 90 is the world projection (custom false, fovX 106.26)
+PASS P15bu.1 GoldSrc origin: -1, then 0 / +1 / 0 / -0.5 at viewsize 110 / 100 / 90 / 80 (120: -1)
+PASS P15bu.1 model profile: fov 74 at 1600x900 -> 90.27 x 58.95, near 1, custom
+PASS P15bu.1 model profile: fov 74 at 1024x768 -> 74.0 (the 4:3 value)
+PASS P15bu.1 model profile: 1920x1080 equals 1600x900
+PASS P15bu.1 model profile: a zoom to a 4:3 fov of 40 shifts it by 50 -> 24
+PASS P15bu.1 model profile: fov 54 -> a 4:3 fov of 54
+PASS P15bu.1 model profile: cl_viewmodel_fov 100 shifts it by +10
+PASS P15bu.1 model profile: cl_viewmodel_fov 40 is bounded to 50 like the GoldSrc one (-40)
+PASS P15bu.1 model profile: the model fov is clamped to 1 and 170
+PASS P15bu.1 model profile: the fovX / fovY ratio is the window's, like the world's
+PASS P15bu.1 model profile: the near plane is the block's, not cl_viewmodel_znear
+PASS P15bu.1 model origin: no drop and no viewsize fudge at any viewsize
+PASS P15bu.1 header: a studiohdr2 with the block -> Ok, fov 74
+PASS P15bu.1 header: studiohdr2index 0 (a studiomdl.exe model) -> NoBlock
+PASS P15bu.1 header: key-value index 0 -> NoBlock
+PASS P15bu.1 header: key-value size 0 (an empty section) -> NoBlock
+PASS P15bu.1 header: key-value index past the header length -> NoBlock, no crash
+PASS P15bu.1 header: key-value size running past the header length -> NoBlock
+PASS P15bu.1 header: studiohdr2 too close to the end for its own size -> NoBlock
+PASS P15bu.1 header: a zero length or a null header -> NoBlock
+PASS P15bu.1 header: a bad value reaches the caller as BadFov
+PASS P15bu.1 profiles: v_hk-usp.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc hk-usp: nearest on-screen depth 2.97 u (znear 4) at sequence 8 frame 48
+PASS P15bu.1 profiles: v_colt-python.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc colt-python: nearest on-screen depth 6.09 u (znear 4) at sequence 0 frame 0
+PASS P15bu.1 profiles: v_awp.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc awp: nearest on-screen depth 5.14 u (znear 4) at sequence 5 frame 4
+PASS P15bu.1 profiles: v_m-3.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc m-3: nearest on-screen depth 3.47 u (znear 4) at sequence 0 frame 0
+PASS P15bu.1 profiles: v_famas-g2.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc famas-g2: nearest on-screen depth 3.37 u (znear 4) at sequence 3 frame 32
+PASS P15bu.1 profiles: v_aug-a1.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc aug-a1: nearest on-screen depth 2.96 u (znear 4) at sequence 7 frame 156
+PASS P15bu.1 profiles: v_ar-10.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc ar-10: nearest on-screen depth 4.78 u (znear 4) at sequence 5 frame 24
+PASS P15bu.1 profiles: v_mp-7.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc mp-7: nearest on-screen depth 5.11 u (znear 4) at sequence 3 frame 52
+PASS P15bu.1 profiles: v_mp5-navy.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc mp5-navy: nearest on-screen depth 1.30 u (znear 4) at sequence 3 frame 68
+PASS P15bu.1 profiles: v_tmp.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc tmp: nearest on-screen depth 4.72 u (znear 4) at sequence 3 frame 52
+PASS P15bu.1 profiles: v_p-90.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc p-90: nearest on-screen depth 0.81 u (znear 4) at sequence 7 frame 52
+PASS P15bu.1 profiles: v_dragunov.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc dragunov: nearest on-screen depth 5.70 u (znear 4) at sequence 2 frame 4
+PASS P15bu.1 profiles: v_xm-1014.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc xm-1014: nearest on-screen depth 5.93 u (znear 4) at sequence 0 frame 0
+PASS P15bu.1 profiles: v_glock-17.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc glock-17: nearest on-screen depth 3.86 u (znear 4) at sequence 3 frame 8
+PASS P15bu.1 profiles: v_galil.mdl carries the viewmodel block fov 74 znear 1 (if this fails: rebuild build_galil with the P15bu.1 $keyvalues; ok)
+PASS P15bu.1 near clip: no vertex of galil comes nearer than znear 1.00 + 0.5 in any frame of its set (nearest 2.16 at sequence 5 frame 7)
+PASS P15bu.1 profiles: v_deagle.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc deagle: nearest on-screen depth 2.96 u (znear 4) at sequence 6 frame 12
+PASS P15bu.1 profiles: v_ak-47.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc ak-47: nearest on-screen depth 2.03 u (znear 4) at sequence 3 frame 12
+PASS P15bu.1 profiles: v_mac-10.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc mac-10: nearest on-screen depth 10.72 u (znear 4) at sequence 5 frame 0
+PASS P15bu.1 profiles: v_c4.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc c4: nearest on-screen depth 4.28 u (znear 4) at sequence 0 frame 0
+PASS P15bu.1 profiles: v_sg-552.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc sg-552: nearest on-screen depth 2.28 u (znear 4) at sequence 7 frame 0
+PASS P15bu.1 profiles: v_m4a1.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc m4a1: nearest on-screen depth 1.58 u (znear 4) at sequence 8 frame 72
+PASS P15bu.1 profiles: v_scout.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc scout: nearest on-screen depth 6.65 u (znear 4) at sequence 8 frame 44
+PASS P15bu.1 profiles: v_m-61.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc m-61: nearest on-screen depth 5.29 u (znear 4) at sequence 0 frame 20
+PASS P15bu.1 profiles: v_flashbang.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc flashbang: nearest on-screen depth 5.29 u (znear 4) at sequence 0 frame 20
+PASS P15bu.1 profiles: v_knife.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc knife: nearest on-screen depth 15.26 u (znear 4) at sequence 0 frame 124
+PASS P15bu.1 profiles: v_ballistic-shield.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc ballistic-shield: nearest on-screen depth 3.66 u (znear 4) at sequence 0 frame 0
+PASS P15bu.1 profiles: v_ump-45.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc ump-45: nearest on-screen depth 2.76 u (znear 4) at sequence 7 frame 56
+PASS P15bu.1 profiles: v_five-seven.mdl carries no viewmodel block (it is drawn the GoldSrc way; no viewmodel block)
+INFO P15bu.1 GoldSrc five-seven: nearest on-screen depth 6.13 u (znear 4) at sequence 2 frame 8
+SKIP P15bu.1 profiles: dev-melee v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-1 v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-2 v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-3 v_ model not installed
+SKIP P15bu.1 profiles: meter v_ model not installed
+INFO P15bu.1 skin: Galil idle frame 0, forward-most vertex to attachment 0 (muzzle): 0.26 u with poseToBone, 10.19 u without
+PASS P15bu.1 skin: the bone-weighted Galil skinned with poseToBone has its forward-most vertex within 3 u of the muzzle
+PASS P15bu.1 skin: a model without bone weights gives identical points with and without poseToBone
+PASS P15bu.1 dev: without an override a block-less model is GoldSrc
+PASS P15bu.1 dev: tf_dev_viewmodel_fov 74 turns a block-less model into fov 74, znear 1
+PASS P15bu.1 dev: tf_dev_viewmodel_goldsrc 1 forces GoldSrc (wins over the fov override)
+PASS P15bu.1 dev: both overrides are restored
+tf_viewmodel_style_selftest: 79 passed, 0 failed

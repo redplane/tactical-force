@@ -1,0 +1,65 @@
+P15bu.1 - CS:S view models are drawn the CS:S way: no clipping, CS:S placement and field of view, declared by the model itself
+(the human's direct request, 2026-12-16; no product-owner draft: written by the architect at the coordinator's request, to be reviewed
+and owned by the product-owner). Revised 2026-12-16 after the human's answers (Q2-Q6 defaults approved; Q1: the field of view comes
+from information carried in the model).
+
+Feature: F15bu.1 (not yet in features.md; the product-owner adds it).
+Depends on: P15br.1 (the Galil on the human's ACE 23 model, a CS:S model kept at its CS:S position) and a rebuild of that v_galil.mdl
+that records its CS:S view-model settings (done by the model builder: the human or his designer agent; see the design, section 6).
+Builds on done work: P15p (right-handed, no mirror), P15r (target_view camera tilt), P15u (named 11-animation set), P13t (view-model
+muzzle tip).
+
+THE HUMAN'S REQUEST (2026-12-16, relayed by the coordinator)
+"The weapon seems to be clipped. I'm using CS:S model, the origin is similar to CS:S. Later, I will use more CS:S model, so tell architect
+to support CS:S gun model."
+Answer to Q1 (field of view): "About field of view, can we use any information in the model (refer CS:S, later I can tell designer agent
+to keep the information CS:S has to determine the Field of view)".
+Screenshot: the Galil in first person at 1600x900; the lower-right part of the v_ model (receiver and stock near the bottom-right corner)
+is cut away along a hard edge.
+
+ROOT CAUSE (architect, 2026-12-16, measured on the installed file; details in architecture-design.md section 2)
+The installed models\weapons\galil\v_galil.mdl is the human's ACE 23 built "at the ORIGINAL CS:S position". The game draws every v_
+model the GoldSrc way: the world's field of view (106 x 74 degrees at 16:9) and the world's near plane, 4 units in front of the eye.
+Counter-Strike: Source draws its view models with their own, narrower field of view and a near plane of 1 unit. Parts of the CS:S Galil
+sit 3.1 to 3.8 units in front of the eye, inside the 4-unit near plane, so they are cut off. A CS:S model file itself holds no field of
+view (checked on the CS:S Galil, Five-seveN and Glock 18 files and the CS:S weapon script): CS:S sets it in its game code. So the value
+has to be written into our compiled model when the CS:S model is converted.
+
+USER STORY
+As the player and the modder, I want a v_ model made for Counter-Strike: Source to carry its CS:S view settings and be drawn with them,
+so that I can drop in CS:S gun models at their CS:S position without them being cut off and without moving each model by hand.
+
+ACCEPTANCE CRITERIA
+- Given a v_ model that carries the view-model settings block (field of view, and optionally the near plane) written by the model
+  builder, then the game draws it with those settings and at the CS:S eye position (no GoldSrc 1-unit lowering); the field of view is
+  read from the model, not fixed in the game code.
+- Given a v_ model without the block (every model installed today), then it is drawn exactly as before (GoldSrc field of view, near
+  plane and placement), checked on before and after screenshots.
+- Given the rebuilt Galil in hand, then no part of the v_ model is cut off in any animation of its set (idle, idle_empty, draw,
+  draw_initial, draw_empty, shoot, shoot_empty, reload, reload_empty, holster, holster_empty), including during the target_view camera
+  tilt, standing and crouched, in the 1600x900 window, and its placement and size on screen match CS:S (screenshots side by side with
+  a CS:S-projection reference or a CS:S screenshot).
+- Given a zoom that changes the player's field of view while such a model is shown, then the model scales the way CS:S scales it and
+  is not cut off.
+- Given such a model in hand, then the muzzle flash appears at its muzzle and the shell at its ejection port.
+- Given a block with a missing or invalid value, then the model is drawn the GoldSrc way and one warning names the model.
+- The player's cl_viewmodel_fov setting still shifts every view model by the same amount as today.
+- The convention the model builder follows (where the block goes in the QC, its keys, the CS:S values) is written down, and the rule is
+  added to CLAUDE.md.
+- Single-player and multiplayer draw the same (client rendering only), including first-person spectating of a player holding such a
+  weapon.
+- The real build gets no new console variable; test-build self-tests pin the block reader, the projection arithmetic, which installed
+  models carry the block and with which values, and that no installed model with the block comes inside its near plane in any frame.
+  Every existing self-test still passes.
+
+EDGE CASES
+- A CS:S model that was re-placed for GoldSrc (the Five-seveN, the UMP-45 today) carries no block and stays GoldSrc.
+- A model compiled with bone weights (the Galil, the Five-seveN) is posed with its bone weights wherever the game reads its vertices
+  (muzzle tip, the new self-test), not only when it is drawn.
+- A model that is not installed is skipped by the model self-test (SKIP line); a Galil not yet rebuilt fails the "carries the block"
+  check with a message that says the rebuild is missing.
+
+OUT OF SCOPE
+Editing the human's model files or build scripts from this task (the rebuild is the model builder's step); the engine; the CS:S view bob
+and sway (every weapon keeps the game's bob); the GoldSrc models that already dip slightly inside the near plane (the AWP draw, the M4A1
+reload: reported, not changed); re-placing the Five-seveN at its CS:S position; a new real-game console setting.
