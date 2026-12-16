@@ -1,0 +1,27 @@
+P15bv.4 - Grenades: carry up to 10 of a type; the loadout sets how many (bots keep 2)
+(the human's request, 2026-12-16; relayed by the coordinator; written by the architect because there was no product-owner pass,
+to be reviewed and owned by the product-owner)
+
+Feature: F15bv.3 (grenade count in the loadout).
+Depends on: P15bv.2 (wire v2 and the left-panel layout).
+
+THE HUMAN'S REQUEST (2026-12-16, as relayed)
+"Grenade max amount is 2 today; raise it to 10. Bots keep carrying 2 grenades; a human player carries the number he chose in the
+inventory (so the loadout needs a per-grenade-type count, costing 2 points each)."
+(The 2 points per grenade are task P15bv.5.)
+
+ACCEPTANCE CRITERIA
+- Every grenade type (today the M61, explosive, and the Flashbang, flash) can be carried up to 10 at a time (was 2).
+- In the loadout screen each grenade slot of a loadout holds a grenade type and a count from 1 to 10; the player can raise and
+  lower the count; Remove empties the slot. The count is saved in the profile and sent to the server.
+- A human spawns with exactly the count of each grenade type his loadout holds (not the maximum).
+- Bots keep getting 2 of each grenade type, as today.
+- The VIP keeps his fixed kit (1 M61, 1 Flashbang). The fy_ / aim_ melee-only maps still give no grenades.
+- Old profiles and old clients that have no count keep working (open question Q-OLDCOUNT: the count they mean; architect
+  default 1).
+- Picking up, dropping, the armoury and the HUD work with counts up to 10. A player still carries at most 3 grenade slots (one
+  type per slot; the count limit is per type).
+- The same in single-player and multiplayer.
+
+OUT OF SCOPE
+New grenade types; the point costs and the 10-point limit (P15bv.5); changing a bot's grenade use.

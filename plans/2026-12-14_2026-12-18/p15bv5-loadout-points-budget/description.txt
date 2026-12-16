@@ -1,0 +1,48 @@
+P15bv.5 - Loadout point budget: 10 points per loadout, a points bar, invalid profiles cannot play, the server refuses them
+(the human's request and answers, 2026-12-16; relayed by the coordinator; written by the architect because there was no
+product-owner pass, to be reviewed and owned by the product-owner)
+
+Feature: F15bv.4 (loadout point budget).
+Depends on: P15bv.2 (armour items), P15bv.4 (grenade counts), P15bv.1 (catalogue).
+
+THE HUMAN'S REQUEST (2026-12-16, as relayed)
+"Point budget: each loadout has 10 points; each weapon, grenade or armor costs points. The player cannot equip more than 10 points
+total. Costs:
+Glock 2, USP 2, Desert Eagle 4, Colt Python 5, TMP 5, M3 4, XM1014 5, MP5 3, P90 3, MAC-10 2, UMP-45 3, Galil 4, AK-47 5,
+SG 552 4, M4A1 4, AR-10 6, Dragunov 5, AWP 6, Steyr AUG (AUG A1) 5, Scout 5, each explosive grenade 2, each flash grenade 2,
+Kevlar 2, Kevlar + Helmet 3."
+
+THE HUMAN'S ANSWERS (2026-12-16, relayed)
+- Costs not in the list: "MP7 = 3 points, Five Seven = 3 points, FAMAS G2 = 4 points, Ballistic Shield = 4 points, Knife (default
+  melee) = 0 points (free)."
+- Server: "the server must check the player's inventory (loadout) when he connects; if it is invalid (e.g. over 10 points,
+  over-cap grenades, bad items) the server kicks him."
+- Old profiles: "Old profiles over budget: they stay saved, but the player cannot start or join a game until he updates the
+  profile (the menu blocks Create Server / Join while the selected profile is invalid)."
+- Points display: "a progress bar with the number in the middle; the bar shows the points remaining and shrinks as the player
+  spends points; it turns red when the player has used most of his points (propose the threshold as a constant, e.g. <=2
+  remaining, and flag it)."
+
+WHAT THE CODE SHOWS (architect, for context)
+- Today's only explosive grenade is the M61 and the only flash grenade the Flashbang, so "each explosive grenade 2, each flash
+  grenade 2" is 2 points per M61 and 2 per Flashbang (the count of P15bv.4 times 2).
+
+ACCEPTANCE CRITERIA
+- Every catalogue item has the cost above (knife 0); a grenade costs its cost times its count.
+- A loadout's points are the sum of its items. It may not exceed 10.
+- In the loadout screen a click that would take the loadout over 10 points (a new item, a replacement, "+" on a grenade count) is
+  refused and the status line says why (the item's cost and the points left). Removing or lowering always works.
+- The screen shows, for the selected loadout, a progress bar with the number of points remaining in its middle; the bar is full
+  at 10 left and shrinks as points are spent; it turns red at or below a threshold (constant, architect proposal: 2 points left;
+  flagged for the human). Each catalogue card shows its cost.
+- A profile saved before this change that is now over budget (or otherwise invalid) stays saved and is shown as it is (the bar
+  shows it over budget); the player cannot start (Create server) or join (Join server) a game while his selected profile is
+  invalid: the button is refused and says which loadout is wrong and why. He fixes it in the loadout screen.
+- When a human connects, the server checks the loadout his client sends; an invalid loadout (over 10 points, a grenade count out
+  of 1..10, an unknown or wrong-slot item, a damaged value) is refused: he is disconnected with a message saying why. A valid
+  loadout and no loadout at all (no profile: knife only) are accepted.
+- Bots are never checked (they have no loadout).
+- The same in single-player and multiplayer.
+
+OUT OF SCOPE
+Buying items during a round, changing the costs in game, a per-server budget setting.
