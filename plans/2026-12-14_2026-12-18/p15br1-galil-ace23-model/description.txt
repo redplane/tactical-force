@@ -1,0 +1,56 @@
+P15br.1 - The Galil gets the human's new model (IWI Galil ACE 23) and the ACE 23 download's sounds (the human's direct request,
+2026-12-16; no product-owner draft: written by the architect at the coordinator's request, to be reviewed and owned by the product-owner)
+
+Feature: F15br.1 (not yet in features.md; the product-owner adds it).
+Depends on: none open. Builds on done work: P15ay.2 (the Galil: weapon_galil, id 42, CS Galil handling, chambered 35 + 1, loadout row,
+rifleman bots, armoury item 22, FGD, ballistics row, back and ground rows, HUD sprites, "call :skin galil"), P15ay.4 (Semi and Full-Auto,
+born in Full-Auto), P15bf.1 / P15bl.1 (the :convert rows that install a stereo sound as mono).
+
+IMPORTANT FINDING (architect, 2026-12-16)
+The Galil is already in the game since P15ay.2 (2026-12-11), built from the human's earlier model in the same folder (a CZ Galil AR, now kept
+in build_galil\old_cz_build). The human has since rebuilt build_galil\v_galil.mdl and p_galil.mdl as an IWI Galil ACE 23 (2026-12-16).
+So this task does not add a weapon: it moves the existing Galil to the new model and sounds and re-checks every new-weapon rule against
+them. Every rule that is already met (catalogue row, FGD item 22, ballistics row, chamber, sustained accuracy, Primary slot, HUD sprites,
+named set in code) is kept and re-verified, not redone.
+
+THE HUMAN'S REQUEST (2026-12-16, relayed by the coordinator)
+"New weapon: Galil. The model is at D:\big-projects\tactical-force\skins\build_galil (galil_src.blend, build_anims.py, make_v_qc.py,
+make_p_galil.py, REF.smd, Hands.smd, check_mdl.py, old_cz_build, ...). Sounds are at
+C:\Users\Techbank Software\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil\ (galil-1.wav main fire, Boltforward.wav,
+Boltpull.wav, Clipin.wav, Clipout.wav, cloth.wav, safety.wav). Bring that weapon into game."
+
+USER STORY
+As a player, I want the Galil to look and sound like the ACE 23 I built, so that the rifle in my hands, on my back and on the ground is the
+new model with its own shot and reload sounds.
+
+ACCEPTANCE CRITERIA
+- Given the Galil in hand, then the first-person model is the human's ACE 23 v_galil.mdl (right-handed, drawn as is), playing the
+  named 11-animation set by name: idle, idle_empty, draw, draw_initial, draw_empty, shoot, shoot_empty, reload, reload_empty, holster,
+  holster_empty (the installed model has exactly these 11, verified 2026-12-16), with the target_view tilt during draw, reload and
+  holster.
+- Given the Galil fired, then the fire sound is the ACE 23 download's galil-1.wav (installed as sound/weapons/galil/galil.wav).
+- Given a reload, then the model's own sound events play the download's clip-out, clip-in and (from empty, and on the first draw) bolt-pull
+  sounds; no "missing sound" warning.
+- Given another player holding, carrying on his back, or dropping the Galil, then the third-person, back and ground model is the new
+  p_galil.mdl (idle, and idle_empty with the handle locked back), its back row and ground row re-tuned on screenshots for the new model.
+- The muzzle flash leaves the muzzle and the shell leaves the ejection port of the new model (checked on screenshots, tuned if not).
+- Handling is unchanged (CS Galil values; Semi and Full-Auto, born in Full-Auto; 35 + 1 chambered; 5.56 NATO shared reserve, 105 with a
+  new Galil; default sustained-fire accuracy; no rate-of-fire range; weight 4.4 kg unless the human decides otherwise, Q1).
+- The fallback animation lengths in the weapon header match the new model (used only if the model cannot be read).
+- Every new-weapon rule of CLAUDE.md is met and verified: asset paths and names, import only through scripts\import-dev-assets.bat
+  (nothing third-party committed), named set, chamber, sustained accuracy, FGD armoury item 22, loadout catalogue row, back and ground
+  rows in weapon_galil.json, ballistics row, HUD sprites, Primary slot, "call :skin galil".
+- Single-player and multiplayer behave the same (pick-up while another primary is carried is refused; drop with a secondary carried
+  selects it).
+- Self-tests pass, including TestMigratedModelsComplete with the new model (not skipped), TestBackWeapon, TestBackPenetration,
+  TestWeaponDataFiles, TestGroundDataFiles, TestGroundModelSingleSource.
+
+EDGE CASES
+- The download's sounds are 16-bit stereo 44.1 kHz except Boltpull.wav and safety.wav (mono): the stereo ones are installed as 16-bit mono
+  (a 3D sound is attenuated by distance only when mono), as for the UMP-45 and the Five-seveN.
+- Boltforward.wav, cloth.wav and safety.wav are not played by the model: not installed (Q3).
+- A dev install that has not re-run the import keeps the old model and sounds until it does (the import is the only way assets arrive).
+
+OUT OF SCOPE
+Changing the Galil's handling, ammo, slot, id or names; editing the human's model files; a fire-mode switch sound; a new HUD icon (the
+CS Galil cell stays, Q4).
