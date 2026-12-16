@@ -1,0 +1,23 @@
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_hkusp,weapon_knife armor=kevlar armour=100 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_hkusp,weapon_knife armor=kevlar armour=100 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT armor-test stage=armor-kevlar armour=100 kind=kevlar pass=1
+TFLOADOUTTEST single-player armor-kevlar: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=kevlar-helmet armour=100 active=weapon_knife mode=classic sp=1 map-rule=full
+TFLOADOUT armor-test stage=armor-helmet armour=100 kind=kevlar-helmet pass=1
+TFLOADOUTTEST single-player armor-helmet: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT armor-test stage=armor-none armour=0 kind=none pass=1
+TFLOADOUTTEST single-player armor-none: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=kevlar-helmet armour=100 active=weapon_knife mode=classic sp=1 map-rule=melee-only
+TFLOADOUT armor-test stage=armor-melee-map armour=100 kind=2 pass=1
+TFLOADOUTTEST single-player armor-melee-map: ok
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=kevlar armour=100 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=kevlar-helmet armour=100 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT equip player=1 why=change stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_knife armor=kevlar armour=100 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUT armor-test stage=armor-use-now armour=100 kind=kevlar pass=1
+TFLOADOUTTEST single-player armor-use-now: ok
+TFLOADOUT equip player=1 why=spawn stripped=2 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_glock17,weapon_knife,weapon_m61,weapon_flashbang armor=none armour=0 active=weapon_ak47 mode=classic sp=1 map-rule=full
+TFLOADOUTTEST single-player full: ok

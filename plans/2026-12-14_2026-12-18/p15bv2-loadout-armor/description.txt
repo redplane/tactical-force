@@ -27,9 +27,12 @@ ACCEPTANCE CRITERIA
   he has armour 0 (as today). The server records whether the armour has the helmet.
 - The same in single-player and multiplayer, in every game play and on every map prefix, including the fy_ / aim_ melee-only
   maps (the armour is given there while the weapons other than melee are not).
-- (Architect default, open question Q-VIP / Q-BOT for the human:) the VIP keeps his fixed kit (armour 200) whatever his loadout
-  holds; bots are unchanged (they have no loadout, so no armour).
-- (Architect default, open question Q-USE:) "Use now" (the B change near the spawn point) sets the armour exactly as a spawn
+- (Resolved 2026-12-16, Q-VIP / Q-BOT:) the VIP keeps his fixed kit (armour 200, and it includes a helmet) whatever his loadout
+  holds.
+- (Human 2026-12-16, replaces the Q-BOT default "bots get no armour":) bots (multiplayer only, so no single-player twin by design) get armour 100
+  at each spawn / round start: hard and expert bots ALWAYS; easy and normal bots with a 70 % chance (constant). When a bot gets armour the kind
+  is random, Kevlar or Kevlar + Helmet with equal chance, rolled at each spawn (so it varies round to round).
+- (Resolved 2026-12-16, Q-USE:) "Use now" (the B change near the spawn point) sets the armour exactly as a spawn
   would: 100 (and the helmet) with the new loadout's armour item, 0 without one.
 - Old profiles and old clients (no armour in them) keep working: they mean "no armour".
 

@@ -3,7 +3,7 @@
 - **Task:** P15bv.3 (`plans/2026-12-14_2026-12-18/p15bv3-cs-armor-helmet-damage/`). Feature: F15bv.2.
 - **Depends on:** P15bv.2 (`CBasePlayer::m_iTfArmorKind`, `tf_loadout_choice::ArmorKind`).
 - **Branches:** fork `tf/p15bv3-cs-armor-helmet-damage` from the latest `tf-base-N`, PR into `master`, tag `tf-base-N+1`; hl `features/p15bv3-cs-armor-helmet-damage`. Server and shared code only; no menu, mainui, engine or content change.
-- **Status: READY on the defaults**, pending the human's answers to **Q-PEN** (per-weapon armour penetration; default: one value for every weapon) and **Q-VIP** (is the VIP's 200 armour a helmet; default: yes, as the CS VIP wears an assault suit). No existing self-test is known to pin the Half-Life armour numbers (checked: `tf_melee_test dslasharmour` is qualitative and still holds, `tf_vip_test armour` tests the cap only, the grenade and gore tests set armour 0); the developer re-checks with a full self-test run, and any test found to pin HL numbers makes this task BLOCKED for confirmation.
+- **Status: CONFIRMED 2026-12-16** (the human answered "use the defaults": Q-PEN = 1.0 for every weapon, the hook kept; Q-VIP = the VIP armour includes a helmet). Formerly: READY on the defaults, pending the human's answers to **Q-PEN** (per-weapon armour penetration; default: one value for every weapon) and **Q-VIP** (is the VIP's 200 armour a helmet; default: yes, as the CS VIP wears an assault suit). No existing self-test is known to pin the Half-Life armour numbers (checked: `tf_melee_test dslasharmour` is qualitative and still holds, `tf_vip_test armour` tests the cap only, the grenade and gore tests set armour 0); the developer re-checks with a full self-test run, and any test found to pin HL numbers makes this task BLOCKED for confirmation.
 - **Author:** architect agent, 2026-12-16. No production code.
 
 ## 1. Goal
@@ -105,3 +105,9 @@ Test build, `TF_LOADOUT_DIR` set: self-tests green; the 6.2 stages in SP and MP;
 ## 8. Done when
 
 Clean x64 real and test builds, the self-tests and stages pass in SP and MP, the evidence is in the PR, fork PR merged and tagged, hl gitlink bumped.
+
+## Resolved questions (human, 2026-12-16)
+
+- **Q-PEN:** armour penetration 1.0 for every weapon for now (`tf_armour::PenetrationFor` returns 1.0, the hook stays).
+- **Q-VIP:** the VIP's 200 armour includes a helmet (D7 as written).
+- Bots that spawn with armour (P15bv.2: hard / expert always, easy / normal 70 %) record their kind in `m_iTfArmorKind`, so the same rules apply to them.

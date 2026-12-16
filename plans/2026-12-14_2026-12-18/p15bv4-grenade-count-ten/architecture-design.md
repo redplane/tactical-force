@@ -3,7 +3,7 @@
 - **Task:** P15bv.4 (`plans/2026-12-14_2026-12-18/p15bv4-grenade-count-ten/`). Feature: F15bv.3.
 - **Depends on:** P15bv.2 (wire v2, Armor slot, left-panel layout).
 - **Branches:** fork `tf/p15bv4-grenade-count-ten` from the latest `tf-base-N`, PR into `master`, tag `tf-base-N+1`; hl `features/p15bv4-grenade-count-ten` (gitlink, plan, evidence, the convention text of D9). No mainui, engine or content change.
-- **Status: BLOCKED: awaiting human confirmation** of (a) the existing self-tests that must change (section 6.2), (b) the convention text change in `CLAUDE.md` and the three agent wiring blocks (D9: "at most 2" becomes "at most 10"), (c) open questions **Q-OLDCOUNT** (default 1) and **Q-BOTPICK** (default: a bot never holds more than 2 of a type, pick-ups included).
+- **Status: CONFIRMED 2026-12-16** (the human answered "use the defaults" to the open questions; the approvals of (a) and (b) are still the human's to give when this task starts, as asked). Formerly: BLOCKED, awaiting human confirmation of (a) the existing self-tests that must change (section 6.2), (b) the convention text change in `CLAUDE.md` and the three agent wiring blocks (D9: "at most 2" becomes "at most 10"), (c) open questions **Q-OLDCOUNT** (default 1) and **Q-BOTPICK** (default: a bot never holds more than 2 of a type, pick-ups included).
 - **Author:** architect agent, 2026-12-16. No production code.
 
 ## 1. Goal
@@ -103,3 +103,8 @@ Test build, `TF_LOADOUT_DIR` set: self-tests green; the stages in SP and MP; scr
 ## 8. Done when
 
 Clean x64 real and test builds, new and changed self-tests pass, SP and MP evidence and real-build smoke in the PR, fork PR merged and tagged, hl PR bumps the gitlink and carries the D9 text.
+
+## Resolved questions (human, 2026-12-16)
+
+- **Q-OLDCOUNT:** an old profile or client with no grenade count means 1 grenade.
+- **Q-BOTPICK:** a bot never holds more than 2 grenades of a type, pick-ups included.
