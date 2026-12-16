@@ -1,0 +1,45 @@
+TFGORE rule blood=off gibs=off
+TFGORETEST stage yaw=50 wall=334 u
+tf_gore_selftest: 39 passed, 0 failed
+TFGORETEST PASS UTIL_ShouldShowBlood is false for red, yellow and DONT_BLEED with every violence cvar at 1
+TFGORETEST PASS a Black Ops NPC was spawned
+TFGORETEST PASS a zombie NPC was spawned
+TFGORETEST PASS the NPCs are not stuck in a wall (no EF_BRIGHTFIELD)
+TFGORETEST PASS the test shot line reaches the NPC
+TFGORETEST PASS a bullet hit on an NPC asked for blood drips and none were sent
+TFGORETEST PASS a bullet decal on the NPC body was refused (no wound mark)
+TFGORETEST PASS the blood decal helpers refuse (world decal and body decal)
+TFGORETEST PASS the blood stream helper refuses
+TFGORE gib refused ent=29 class=npc_blackops igib=2 health=-400 -> corpse
+TFGORETEST PASS human NPC: gib-level damage refused as a gib (Refused GibDeath 0 -> 1)
+TFGORETEST PASS human NPC: dead (state 8, health 50), still there, visible, model set (effects 0x0)
+TFGORE gib refused ent=29 class=npc_blackops igib=0 health=-450 -> corpse
+TFGORETEST PASS human NPC: a blast on the corpse leaves a corpse
+TFGORE gib refused ent=30 class=npc_zombie igib=2 health=-400 -> corpse
+TFGORETEST PASS zombie: gib-level damage refused as a gib (Refused GibDeath 2 -> 3)
+TFGORETEST PASS zombie: dead (state 8, health 50), still there, visible, model set (effects 0x0)
+TFGORE gib refused ent=30 class=npc_zombie igib=0 health=-450 -> corpse
+TFGORETEST PASS zombie: a blast on the corpse leaves a corpse
+TFGORETEST PASS no gib entity after the NPC deaths
+TFGORETEST PASS SpawnRandomGibs, SpawnHeadGib and SpawnStickyGibs make nothing
+TFGORE gib refused ent=44 class=gib why=model model=models/hgibs.mdl
+TFGORETEST PASS CGib::Spawn refuses a gore model (marked for removal, no model set)
+TFGORETEST PASS a gibshooter makes no gib
+TFGORETEST PASS no gib entity after the spawns
+TFGORETEST summary passed=20 failed=0 refused: sprite=2 stream=1 decal=1 studiodecal=1 body=1 gibdeath=4 gibspawn=4 gibshooter=1
+TFGORETEST PASS human NPC: dead (state 8, health -450), still there, visible, model set (effects 0x0)
+TFGORETEST PASS human NPC corpse bottom is on the floor (gap 2.7 u)
+TFGORETEST PASS zombie: dead (state 8, health -450), still there, visible, model set (effects 0x0)
+TFGORETEST PASS zombie corpse bottom is on the floor (gap 3.4 u)
+TFGORETEST PASS no gib entity in the world after the deaths
+TFGORETEST summary passed=5 failed=0 refused: sprite=2 stream=1 decal=1 studiodecal=1 body=1 gibdeath=4 gibspawn=4 gibshooter=1
+TFGORETEST spawn npc=29
+TFGORETEST cam npc target=-679 -774 128 cam=-587 -851 110
+TFGORETEST cam npc target=-679 -774 128 cam=-776 -889 140
+TFGORE gib refused ent=29 class=npc_blackops igib=2 health=-50 -> corpse
+TFGORETEST cam npc target=-679 -774 133 cam=-587 -851 115
+TFGORETEST cam npc target=-679 -774 133 cam=-776 -889 145
+TFGORETEST spawn npc=45
+TFGORE gib refused ent=45 class=npc_blackops igib=2 health=-400 -> corpse
+TFGORETEST cam npc target=-719 -767 128 cam=-627 -844 110
+TFGORETEST cam npc target=-719 -767 128 cam=-815 -882 140

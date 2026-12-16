@@ -1,0 +1,42 @@
+P15bp.1 - No blood and no gibs anywhere in the game (the human's direct request, 2026-12-16; no product-owner draft: written by the
+architect at the coordinator's request, to be reviewed and owned by the product-owner)
+
+Depends on: none open. Builds on done work: P14c-P14r (human NPCs, corpse grounding), P15o phase B (tf_corpse_support), P15bm.1 (player
+body copies), P15as (melee), P15az.6 (shield stop: no blood).
+
+THE HUMAN'S REQUEST (2026-12-16, verbatim)
+"I don't want blood any gibs effect in the game, remove it"
+
+USER STORY
+As a player, I want the game to show no blood and no gibs, so that hits and deaths are shown without gore.
+
+ACCEPTANCE CRITERIA
+- Given any hit on a player, bot, human NPC, zombie or Half-Life monster (bullet, buckshot, knife, grenade, fall, crush, any damage),
+  then no blood is shown: no blood spray, drip or stream particles, no blood decal on walls, floors or ceilings, no blood or wound
+  decal on the hit body.
+- Given any death, including one that Half-Life would gib (overkill, DMG_ALWAYSGIB, a grenade on a corpse, a barnacle), then no gib
+  model (head, body or alien chunks, sticky gibs) is thrown, and no "body splat" gib sound plays.
+- Given a death that would have gibbed, then the victim dies normally instead: a human NPC (and every NPC type) leaves its body lying
+  on the floor (the NPC death rule: never floating, never sunk, never vanishing at once), a player (human or bot) plays his death and
+  leaves his body as for any other death (in multiplayer the body copy; P15bm.1 timing unchanged).
+- Given a corpse that is shot, blasted or crushed, then it stays a corpse (no corpse gibbing, no blood).
+- Given map entities that make gore (env_blood, gibshooter, an env_shooter whose model is a body-gib model), then they make none.
+- Given the violence_hblood / violence_ablood / violence_hgibs / violence_agibs settings at any value, then the result is the same:
+  there is no setting that turns blood or gibs back on.
+- Given single-player and multiplayer, then everything above is the same (one shared rule; SP/MP parity).
+- Non-blood hit feedback stays: bullet impact decals, sparks and dust on world surfaces, the shield spark, hit and pain sounds, the
+  knife's flesh/wall sounds, the HUD damage indicators (human Q3 a).
+- The rule is pinned by self-tests in the test build (a pure rule test, a client check that no gib model or blood sprite is loaded, a
+  server command that kills a bot and an NPC with gib-level damage and checks: no gib entity, no blood sent, a normal corpse).
+- Evidence: test-build screenshots of shooting and killing a bot and an NPC, in SP and MP, near a wall (no blood on the wall, the
+  body or the floor; the corpse on the floor); the self-tests green; a real-build smoke run in SP and MP with no Host_Error.
+
+DECISIONS OF THE HUMAN (2026-12-16, all (a); architecture-design.md section 10)
+- Q1: flesh-material breakables break with their sound and no chunks.
+- Q2: no mark of any kind on a hit body.
+- Q3: all non-blood hit feedback is kept.
+- Q4: hard-off, no setting; the violence_* cvars are ignored.
+Status: design approved.
+
+OUT OF SCOPE
+The engine (never edited), changing damage, hit groups, death animations, corpse stay times, hit sounds; adding a blood setting.
