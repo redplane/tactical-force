@@ -1,0 +1,75 @@
+P15bs.1 - Create server: choose the game play first, then a map of that game play, with the game play's own settings and bots
+(the human's direct request, 2026-12-16; no product-owner draft: written by the architect at the coordinator's request, to be reviewed and
+owned by the product-owner)
+
+Feature: F15bs.1 (not yet in features.md; the product-owner adds it).
+Depends on: none open. Builds on done work: P15ax.4 (the Create server form), P15ax.7 (drop-down draw order), P15ax.3 (locked rules,
+best of N rounds, map change at match end), P15az.7 (team rounds on fy_ / aim_ / cs_), P15ba.1 (VIP rounds on as_), P15s / P15y (team
+deathmatch and free-for-all limits), P15f (round time), P15o (bot quota and difficulty), P15ba.4 (the as_ loadout ban context).
+Supersedes from P15ax.4: the Mode list "Default / Team Deathmatch / Free for all", the map label "<map>: <what Default plays>", the Type
+"Rounds" checkbox, and the out-of-scope "Bots on the form".
+
+THE HUMAN'S REQUEST (2026-12-16, relayed by the coordinator)
+"Create Server screen: the game mode (game play) must be selected first, then the user can choose a map (maps filtered to that mode).
+Display only the map name (e.g. "de_dust2_cz"), not "de_dust2_cz: bomb defused, ...". Once the game play is selected:
+- for round-based modes, an input for round time appears; the user enters the time per round, default 2:30 (2 minutes 30 seconds);
+- for Team Deathmatch or Free For All, options to select the kill limit and the game time: TDM kills 50 / 100 / 150, FFA kills
+  15 / 30 / 60; time for both 10 / 15 / 30 minutes;
+- a checkbox to fill the game with bots and a dropdown to select bot difficulty."
+
+USER STORY
+As a host, I want to pick the game play first, then a map made for it, and set that game play's round time or kill and time limits and
+the bots, so that the server starts exactly the game I want without reading map labels or typing console settings.
+
+ACCEPTANCE CRITERIA
+Game play and map
+- Given Multiplayer > Create server, then the Game play row comes before the Map row and lists: Bomb Defuse, Team Rounds, VIP
+  Assassination, Team Deathmatch, Free For All (exact list subject to Q1).
+- Given a game play, then the Map list holds only the installed maps of that game play, each shown by its name only (for example
+  "de_dust2_cz"): Bomb Defuse de_ maps; Team Rounds fy_, aim_ and cs_ maps; VIP Assassination as_ maps; Team Deathmatch and Free For All
+  every installed map (letter case of the prefix ignored).
+- Given the game play is changed, then the Map list is rebuilt; the chosen map stays when it fits the new game play, else the first map
+  of the list is chosen.
+- Given a game play with no installed map, then the Map row reads "No map for this game play" and OK is refused with a message.
+
+Round-based game plays (Bomb Defuse, Team Rounds, VIP Assassination)
+- A Round time input appears, prefilled 2:30; the host types minutes:seconds (for example 3:00, 1:45) or whole minutes (3).
+- Allowed: 1:00 to 9:00 (the server's round time range); seconds 00-59. An empty input uses 2:30. Anything else refuses OK with a
+  message naming the allowed form and range; nothing is started.
+- The Rounds (best of 5 / 7 / 9 / 11 / 13) row stays for these game plays (Q2).
+- The started round lasts the typed time (the round clock shows it at the round start).
+
+Team Deathmatch / Free For All
+- Kill limit: Team Deathmatch 50 / 100 / 150 (default 100), Free For All 15 / 30 / 60 (default 30).
+- Time limit: 10 / 15 / 30 minutes (default 10) for both.
+- The match ends at the chosen kill limit or time, as today's built-in end does.
+- The round time input and the Rounds row are not shown for these game plays; the kill and time rows are not shown for round-based ones.
+
+Bots
+- A "Fill with bots" checkbox (default off) and a Bot difficulty drop-down: Easy, Normal, Hard, Expert (default Normal), greyed while the
+  checkbox is off.
+- Checked: the server fills the free player slots with bots up to the Players count (one slot stays free for a joining human, as today's
+  bot quota keeps) at the chosen difficulty. Unchecked: the server starts with no bots (also when a previous game had some).
+
+General
+- Every choice except the password is remembered for the next visit; a host who used the old form gets his old mode / map translated
+  to a game play on the first visit.
+- OK starts the server with these values set after the listen-server config (the form wins over a config file), and one log line names
+  every value.
+- Room name, Players, Password, Cancel, the confirm-leave message and the as_ loadout ban context behave as today.
+- The same form and result in the test build and the real build.
+- Single-player is not started from this form (multiplayer only, as today); bots are multiplayer only (human 2026-12-03); the rules the
+  form sets (round time, limits) are the existing shared server rules and are unchanged.
+
+EDGE CASES
+- A map whose prefix is upper case (DE_, FY_) is listed under its game play.
+- fy_ / aim_ maps under Team Rounds keep the melee-only spawn.
+- A saved value outside a list (old or hand-edited config) falls back to that row's default.
+- Round time with spaces around it, a leading zero ("02:30"), "9:00" and "1:00" are accepted; "0:59", "9:01", "2:60", "2:5", "abc" are
+  refused.
+- Bots checked with Players 2: one bot (host + bot), the free-slot rule permitting.
+- When the match ends and the server changes map (P15ax.3), the same game play, limits, round time and bots carry on.
+
+OUT OF SCOPE
+New server rules or ranges, a bot count other than "fill", per-team bot settings, a classic deathmatch entry unless Q1 says so, changing the
+Join server screen, hostage rescue.
