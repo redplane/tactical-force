@@ -1,0 +1,28 @@
+P15bs.2 - Create server: only three game plays (Default, Team Deathmatch, Free For All)
+(the human's correction of P15bs.1, 2026-12-16; relayed by the coordinator; written by the architect at the coordinator's request, to be
+reviewed and owned by the product-owner)
+
+Feature: F15bs.1 (correction).
+Depends on: P15bs.1 (done: fork tf-base-255, hl PR #295).
+Corrects: P15bs.1's game play list (Bomb Defuse / Team Rounds / VIP Assassination / Team Deathmatch / Free For All) and its answer to Q1.
+
+THE HUMAN'S CORRECTION (2026-12-16)
+"In the game play, only 3 options: Default, Team Death Match, Free For All. The Default game play is about detecting the mission in each
+map: as_ is for VIP Assassination, de_ is for Bomb Defuse."
+
+ACCEPTANCE CRITERIA
+- The Game play drop-down has exactly 3 entries, in this order: Default, Team Deathmatch, Free For All. A fresh install opens on Default.
+- Default is the existing round-based play: the server detects the mission from the map prefix (de_ bomb defuse, as_ VIP assassination,
+  cs_ team rounds, fy_ / aim_ team rounds with the melee-only spawn), exactly as today. Its Map list holds every installed map of those
+  prefixes together (letter case ignored), by name only; a map with none of them (for example crossfire) is not listed under Default.
+- Default shows the Round time field (m:ss, default 2:30, 1:00 to 9:00, same parsing and refusals as P15bs.1) and the Rounds (best of N)
+  row, plus Fill with bots and Bot difficulty.
+- Team Deathmatch and Free For All are unchanged from P15bs.1 (kill limits TDM 50/100/150, FFA 15/30/60; time 10/15/30 min; bots
+  checkbox + difficulty; every installed map).
+- Saved values migrate to Default: ui_tf_cs_play "Bomb Defuse", "Team Rounds" or "VIP Assassination" (P15bs.1), and the older
+  ui_tf_cs_mode "Default" (P15ax.4) with any saved map. Old "Team Deathmatch" / "Free for all" keep their game play.
+- Everything else from P15bs.1 stays: no new server cvar, bots multiplayer only, map list by name only, the chosen map kept when it
+  fits the new game play, the same form in the test and real builds.
+
+OUT OF SCOPE
+Server rules, a classic Deathmatch entry, choosing the mission inside Default.
