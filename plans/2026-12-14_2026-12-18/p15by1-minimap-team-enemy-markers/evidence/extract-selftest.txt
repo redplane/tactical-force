@@ -1,0 +1,30 @@
+2220:PASS TestRadarPolicy: MP with teams -> teammates and heard enemies, no monsters
+2221:PASS TestRadarPolicy: MP without teams (FFA, classic) -> nothing
+2222:PASS TestRadarPolicy: SP -> monsters only
+2223:PASS TestRadarPolicy: coop without teams -> monsters only
+2224:PASS TestRadarPolicy: coop with teams -> all three
+2277:PASS TestShareShotNews: the hearing bot and its far teammate are both told (2)
+2278:PASS TestShareShotNews: a flashed bot teammate is not told
+2279:PASS TestShareShotNews: a dead bot teammate is not told
+2280:PASS TestShareShotNews: the shooter's team (near or far) is never told
+2281:PASS TestShareShotNews: nobody hears -> nobody told
+2282:PASS TestShareShotNews: a human hearer tells nobody and is never told
+2283:PASS TestShareShotNews: two hearing bots: each team 2 bot is told once (3)
+2284:PASS TestShareShotNews: an Unassigned bot is never told
+2285:tf_minimap_selftest: 183 passed, 0 failed
+3267:PASS shot news: Server notes at +0.1, +2.9 and +3.0 s keep the Radar entry and its position
+3268:PASS shot news: a Server note at +3.01 s replaces it
+3269:PASS shot news: a Radar entry is never aimed at
+3270:PASS shot news: a fresh Seen note still replaces the Radar entry
+3271:PASS shot news: a second Radar note (a new shot) moves the position and restarts the 3 s
+3272:PASS fresh shot news: none in an empty memory
+3273:PASS fresh shot news: none with only Server, Heard and Seen entries
+3274:PASS fresh shot news: with two Radar entries the newest
+3275:PASS fresh shot news: the newest is still fresh at +3.0 s
+3276:PASS fresh shot news: none when the newest is 3.01 s old
+3277:PASS fresh shot news: none when its time is not newer than after (equal included)
+3278:PASS fresh shot news: an entry newer than after is returned
+3279:tf_bot_selftest: 993 passed, 0 failed
+3601:tf_bomb_selftest: 316 passed, 0 failed
+3842:tf_mode_selftest: 240 passed, 0 failed
+4024:tf_grenade_selftest: 181 passed, 0 failed
