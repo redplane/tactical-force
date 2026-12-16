@@ -1,0 +1,838 @@
+================================================================================
+================================================================================
+TFBUILD kind=test side=server
+TFVERSION server 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+TFCONFIG exec tf_modes.cfg
+Warning: SV_CvarGetPointer: server tried to get non-existent cvar "qphys_debug"
+TFVERSION menu 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+TFBUILD kind=test side=client
+Warning: CL_CvarGetPointer: client tried to get non-existent cvar "cl_draw_beams"
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=1,galil,hkusp,knife,m61,flashbang
+TFVERSION client 1.0.0 accepts 1.0.0 to below 2.0.0 kind=test
+TFDATA loaded 20 files, 0 problems
+TFDATA ground: 34 rows, 0 problems
+Warning: TLS: 4 certificate(s) in 'cacert.pem' failed to parse
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=1 public=0 mode=default target=9
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Deathmatch" id=9c7033e21ef6e370
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2_cz setting=""
+TFMODE singleplayer: bomb-defuse is multiplayer only, using classic map=de_dust2_cz source=prefix
+TF ammo registry: 45acp at index 16
+TF ammo registry: 357mag at index 17
+TF ammo registry: 338mag at index 18
+TF ammo registry: 12gauge at index 19
+TF ammo registry: 556nato at index 20
+TF ammo registry: 46x30 at index 21
+TF ammo registry: 57mm at index 22
+TF ammo registry: 762nato at index 23
+TF ammo registry: 9mm at index 24
+TF ammo registry: 762x39 at index 25
+TF ammo registry: m61 at index 26
+TF ammo registry: flashbang at index 27
+TF ammo registry: 50ae at index 28
+TF ammo registry: devgren3 at index 29
+TF ammo registry: devgren2 at index 30
+TF ammo registry: devgren1 at index 31
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+loading models/weapons/galil/v_galil.mdl
+loading models/weapons/galil/p_galil.mdl
+TFEYE model=models/player.mdl idx=153 ofs=(3 3 0) aim=mp5 stand=31(eye 31.04) duck=12(hull 18.80) swim=20.5(eye 20.48) jump=31(eye 31.04) key=31,12,20.5,31
+TFEYE fallback model=models/player.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/terror/terror.mdl idx=154 ofs=(3 3 0) aim=ak47 stand=20.25(eye 20.30) duck=12(hull 21.28) swim=18.5(eye 18.60) jump=20.25(eye 20.30) key=20.25,12,18.5,20.25
+TFEYE fallback model=models/player/terror/terror.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/sas/sas.mdl idx=155 ofs=(3 3 0) aim=ak47 stand=18.25(eye 18.37) duck=12(hull 18.76) swim=18.5(eye 18.60) jump=18.25(eye 18.37) key=18.25,12,18.5,18.25
+TFEYE fallback model=models/player/sas/sas.mdl state=duck reason=hull stock=12
+TFEYE model=models/player/vip/vip.mdl idx=156 ofs=(3 3 0) aim=ak47 stand=18.25(eye 18.37) duck=12(hull 18.76) swim=18.5(eye 18.60) jump=18.25(eye 18.37) key=18.25,12,18.5,18.25
+TFEYE fallback model=models/player/vip/vip.mdl state=duck reason=hull stock=12
+TFGORE rule blood=off gibs=off
+TF map filter: removed bomb site func_bomb_target at (0 0 0) mode=classic
+Warning: Attempted to create unknown entity type func_buyzone!
+Warning: Attempted to create unknown entity type func_buyzone!
+TF map filter: removed bomb site func_bomb_target at (0 0 0) mode=classic
+TFNAV breakables links=0 entities=0
+TFNAV load map=de_dust2_cz nodes=477 links=2708 jump=22 crouch=35 ladder=0 lift=0 water=0 noFloor=1 ignored=1 drop=162 author="official waypoint file"
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=classic func_bomb_target=2 info_bomb_target=0 weapon_c4=0
+TFSPAWNFILE map=de_dust2_cz mode=classic rules=sp file=maps/de_dust2_cz.spawns.cfg result=off reason=off lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+TFLOADOUT map-rule map=de_dust2_cz rule=full source=name
+TFHANDSHAKE accept name="Linh Nguyen" version=1.0.0
+TFMINIMAP bomb sites hidden mode=0 count=0
+Error: Unhandled uniform u_ProjectionMatrix. Ignoring
+Error: Unhandled uniform u_Color. Ignoring
+Error: Unhandled uniform u_ScreenSize. Ignoring
+Error: Unhandled uniform u_UseTexture. Ignoring
+Error: Could not load sound sound/materials/pstep_1.wav
+Error: Could not load sound sound/materials/pstep_2.wav
+Error: Could not load sound sound/materials/pstep_3.wav
+Error: Could not load sound sound/materials/pstep_4.wav
+Error: Could not load sound sound/materials/pstep_5.wav
+Error: Could not load sound sound/materials/pstep_6.wav
+Error: Could not load sound sound/debris/concrete4.wav
+TFPLAYERMODEL key model=terror client=1
+TFPLAYERMODEL spawn model=models/player/terror/terror.mdl seqs=111
+TFEYE set p=1 model=models/player/terror/terror.mdl idx=154 why=spawn key=20.25,12,18.5,20.25
+TFLOADOUT recv player=1 src=spawn primary=weapon_galil secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=weapon_flashbang rejected=0 malformed=none
+TFWPOSE ground item=10 weapon=42 empty=0 seq=0
+TFCARRY new weapon_galil clip=35 reserve=0->105 carry=105 cap=180
+TFWANIM set w=galil model=read missing=none side=server p=1
+TFWANIM draw w=galil role=draw_initial seq=3 len=1.1667 src=model side=server p=1
+TFWPOSE ground item=22 weapon=16 empty=0 seq=0
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFPICKUP weapon_hkusp added, still holding weapon_galil (no auto-switch)
+TFWPOSE ground item=29 weapon=38 empty=0 seq=0
+TFPICKUP weapon_knife added, still holding weapon_galil (no auto-switch)
+TFWPOSE ground item=30 weapon=34 empty=0 seq=0
+TFGREN new w=weapon_m61 offered=1 count=0->1 max=2
+TFPICKUP weapon_m61 added, still holding weapon_galil (no auto-switch)
+TFWPOSE ground item=40 weapon=35 empty=0 seq=0
+TFGREN new w=weapon_flashbang offered=1 count=0->1 max=2
+TFPICKUP weapon_flashbang added, still holding weapon_galil (no auto-switch)
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_galil,weapon_hkusp,weapon_knife,weapon_m61,weapon_flashbang active=weapon_galil mode=classic sp=1 map-rule=full
+TFNET server player=1 weaponmodel=118 models/weapons/galil/p_galil.mdl viewmodel=117 models/weapons/galil/v_galil.mdl
+TFEYE client key=20.25,12,18.5,20.25 src=physinfo
+TFWANIM set w=galil model=read missing=none side=client t=1.024
+TFWANIM draw w=galil role=draw_initial seq=3 len=1.1667 src=model side=client t=1.024
+TFSPEED max=131.017 penalty=16.4825 weapon=42
+TFPANIM ext=-->ak47 zoomed=0
+TFMODE client mode=0
+TFMINIMAP bomb sites hidden mode=0 count=2
+TFLOADOUT client state verdict=allowed event=0 tag=10496
+TFSCOPE viewmodel hidden=0
+TF: nothing was bound to drop, binding G to +tfdrop
+TFHUD colour kept 235 235 235 (rev 1)
+TFHUD ammo glyphs digits 13x22 (baked) slash 9x22
+TFHUD ammo panel weapon_galil icon=22x22 digits 13x22
+TFHUD box ammo x=1427 y=842 w=160 h=45 radius=8 screen=1600x900
+TFHUD bullet glyph 23x8
+TFHUD firemode full-auto mode=2 bullets=2
+TFHUD health glyphs digits 13x22 (baked) cross 22x22 vest 20x22
+TFHUD box health x=13 y=797 w=160 h=90 radius=8 screen=1600x900
+TFRADARBOMB client=1 team=0 alive=1 bomb=none entry=none
+TFRADARRX bomb=none entries=0
+TFMINIMAP style diameter=216 border=4 ringInner=108.0 ringOuter=112.0 centre=128.0 bg=10,15,23 grey=200..128 alpha=45 screen=1600x900
+TFMODELSOUND weapons/galil_boltpull.wav
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=client t=2.205
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=server p=1
+TFEDICTS t=5.0 why=start used=130 peak=139 max=2048 free=1918 dropped=0 exempt=0 boxes=0 loose=0 carried=5 grenades=0 top=func_illusionary:31,info_player_deathmatch:20,info_player_start:20,func_wall:16,cycler_sprite:15,func_breakable:10,bodyque:4,info_target:3
+TF: drop is bound to (nothing)
+===PLAY loadout 
+===SHOT first-person-idle 
+TFLOADOUT client state verdict=allowed event=0 tag=10496
+TFSLOT slot=2 action=select reason=select weapon=weapon_hkusp
+TFWANIM holster w=galil role=holster seq=9 len=0.4333 src=model side=client t=52.031
+TFWANIM holster w=galil role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=galil to=hk-usp len=0.4333 side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=client t=52.472
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=client t=52.472
+TFSWITCH complete from=galil to=hk-usp side=server p=1
+TFWANIM set w=hk-usp model=read missing=none side=server p=1
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+TFSPEED max=144.129 penalty=3.37143 weapon=16
+TFPANIM ext=ak47->onehanded zoomed=0
+TFNET server player=1 weaponmodel=64 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=63 models/weapons/hk-usp/v_hk-usp.mdl
+TFBACK player=1 id=0->42 model=118 models/weapons/galil/p_galil.mdl
+TFHUD ammo panel weapon_hkusp icon=24x17 digits 13x22
+TFHUD firemode semi mode=1 bullets=1
+TFMODELSOUND weapons/usp_cloth.wav
+TFMODELSOUND weapons/usp_slideback.wav
+TFMODELSOUND weapons/usp_sliderelease.wav
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=54.191
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+TFSLOT slot=1 action=select reason=select weapon=weapon_galil
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=client t=56.788
+TFWANIM holster w=hk-usp role=holster seq=9 len=0.4333 src=model side=server p=1
+TFSWITCH holster-start from=hk-usp to=galil len=0.4333 side=server p=1
+TFWANIM draw w=galil role=draw seq=2 len=0.7812 src=model side=client t=57.257
+TFSWITCH complete from=hk-usp to=galil side=server p=1
+TFWANIM draw w=galil role=draw seq=2 len=0.7812 src=model side=server p=1
+TFSPEED max=131.017 penalty=16.4825 weapon=42
+TFPANIM ext=onehanded->ak47 zoomed=0
+TFNET server player=1 weaponmodel=118 models/weapons/galil/p_galil.mdl viewmodel=117 models/weapons/galil/v_galil.mdl
+TFBACK player=1 id=42->0 model=0 -
+TFHUD ammo panel weapon_galil icon=22x22 digits 13x22
+TFHUD firemode full-auto mode=2 bullets=2
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=client t=58.068
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=server p=1
+===SHOT draw-mid 
+TFEDICTS t=65.2 why=minute used=130 peak=130 max=2048 free=1918 dropped=0 exempt=0 boxes=0 loose=0 carried=5 grenades=0 top=func_illusionary:31,info_player_deathmatch:20,info_player_start:20,func_wall:16,cycler_sprite:15,func_breakable:10,bodyque:4,info_target:3
+===PLAY fire mode full-auto held 1 s 
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.572 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=68.572
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_galil t=67.62
+TFSHOT fire clip=34 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.622 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.672 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=68.672
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.772 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=68.772
+TFSHOT fire clip=33 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.722 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHOT fire clip=32 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.822 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.872 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=68.872
+TFSHOT fire clip=31 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.918 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=29
+TFLOADOUT client state verdict=weapon-used event=0 tag=10496
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=68.968 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=68.968
+TFSHOT fire clip=30 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.018 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.018 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.018
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.042 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.131 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.131
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.164 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.244 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.244
+TFSHOT fire clip=27 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.288 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.289 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.289
+TFSHOT fire clip=26 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.329 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+===SHOT shot 
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.386 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.386
+TFSHOT fire clip=25 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.403 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.496 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.496
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.558 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.558
+TFSHOT fire clip=24 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.527 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=425 damage=29
+TFSHOT fire clip=23 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.589 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=425 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.653 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.653
+TFSHOT fire clip=22 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.684 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=424 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.765 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.765
+TFSHOT fire clip=21 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.811 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=433 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.811 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.811
+TFSHOT fire clip=20 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.828 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.924 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=69.924
+TFSHOT fire clip=19 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=69.944 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=426 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.004 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.004
+TFSHOT fire clip=18 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.050 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=423 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.085 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.085
+TFSHOT fire clip=17 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.136 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=427 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.170 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.170
+TFSHOT fire clip=16 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.194 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=427 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.269 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.269
+TFSHOT fire clip=15 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.287 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=428 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.358 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.358
+TFSHOT fire clip=14 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.375 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=427 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.442 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.442
+TFSHOT fire clip=13 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.461 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=426 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.536 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.536
+TFSHOT fire clip=12 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.559 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.627 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.627
+TFSHOT fire clip=11 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.654 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.709 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=70.709
+TFSHOT fire clip=10 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=70.748 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=428 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=client t=71.580
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY semi 
+TFTRIGGER switch w=galil from=full-auto to=semi side=client
+TFTRIGGER switch w=galil from=full-auto to=semi side=server
+TFSOUND firemode mode=semi ent=1
+TFHUD firemode semi mode=1 bullets=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=74.281 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=74.281
+TFSHOT fire clip=9 mode=semi
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=74.298 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=74.632 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=74.632
+TFSHOT fire clip=8 mode=semi
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=74.649 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=74.984 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=74.984
+TFSHOT fire clip=7 mode=semi
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=75.000 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=client t=75.848
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=server p=1
+TFTRIGGER switch w=galil from=semi to=full-auto side=client
+TFTRIGGER switch w=galil from=semi to=full-auto side=server
+TFSOUND firemode mode=full-auto ent=1
+TFHUD firemode full-auto mode=2 bullets=2
+===PLAY reload with rounds left 
+TFWANIM reload w=galil role=reload seq=7 len=1.8095 src=model side=client t=78.713
+TFRELOAD start clip=7 reserve=180 target=36 load=29
+TFWANIM reload w=galil role=reload seq=7 len=1.8095 src=model side=server p=1
+TFPANIM reload start seq=82 seconds=3.000 rate=1.6579 duration=1.810 weapon=42 p=1
+TFMODELSOUND weapons/galil_clipout.wav
+===SHOT reload-tilt 
+TFMODELSOUND weapons/galil_clipin.wav
+===SHOT reload-clipin 
+TFPANIM reload end why=done t=1.810 weapon=42 p=1
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=client t=80.540
+TFRELOAD done clip=36 reserve=151
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY empty the magazine 
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.290 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.290
+TFSHOT fire clip=35 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.307 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.390 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.390
+TFSHOT fire clip=34 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.407 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.473 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.473
+TFSHOT fire clip=33 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.490 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=429 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.557 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.557
+TFSHOT fire clip=32 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.573 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.640 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.640
+TFSHOT fire clip=31 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.657 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.740 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.740
+TFSHOT fire clip=30 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.757 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.823 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.823
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.840 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=433 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.907 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.907
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.923 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=436 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=85.990 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=85.990
+TFSHOT fire clip=27 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.007 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=433 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.090 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.090
+TFSHOT fire clip=26 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.107 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=433 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.173 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.173
+TFSHOT fire clip=25 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.190 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=433 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.257 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.257
+TFSHOT fire clip=24 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.273 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=434 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.340 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.340
+TFSHOT fire clip=23 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.357 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.440 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.440
+TFSHOT fire clip=22 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.457 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.523 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.523
+TFSHOT fire clip=21 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.540 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.607 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.607
+TFSHOT fire clip=20 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.623 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=426 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.692 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.692
+TFSHOT fire clip=19 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.708 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=425 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.792 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.792
+TFSHOT fire clip=18 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.808 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=429 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.875 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.875
+TFSHOT fire clip=17 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.892 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=427 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.959 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=86.959
+TFSHOT fire clip=16 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=86.978 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=429 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.044 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.044
+TFSHOT fire clip=15 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.061 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=426 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.128 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.128
+TFSHOT fire clip=14 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.144 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=424 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.228 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.228
+TFSHOT fire clip=13 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.244 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=428 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.311 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.311
+TFSHOT fire clip=12 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.328 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=428 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.394 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.394
+TFSHOT fire clip=11 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.411 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.478 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.478
+TFSHOT fire clip=10 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.494 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=427 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.578 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.578
+TFSHOT fire clip=9 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.594 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=435 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.661 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.661
+TFSHOT fire clip=8 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.678 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=444 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.744 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.744
+TFSHOT fire clip=7 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.761 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=433 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.828 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.828
+TFSHOT fire clip=6 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.844 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=443 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.928 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=87.928
+TFSHOT fire clip=5 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=87.944 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=439 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.011 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=88.011
+TFSHOT fire clip=4 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.028 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=434 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.094 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=88.094
+TFSHOT fire clip=3 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.111 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=434 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.178 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=88.178
+TFSHOT fire clip=2 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.194 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.278 side=client
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=client t=88.278
+TFSHOT fire clip=1 mode=full-auto
+TFANIM shoot w=galil seq=5 len=0.8571 src=model t=88.294 side=server p=1
+TFWANIM shoot w=galil role=shoot seq=5 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=440 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFANIM shoot w=galil seq=6 len=0.8571 src=model t=88.361 side=client
+TFWANIM shoot w=galil role=shoot_empty seq=6 len=0.8571 src=model side=client t=88.361
+TFSHOT fire clip=0 mode=full-auto
+TFANIM shoot w=galil seq=6 len=0.8571 src=model t=88.378 side=server p=1
+TFWANIM shoot w=galil role=shoot_empty seq=6 len=0.8571 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=444 damage=29
+TFSHELL eject ent=1
+TFSOUND weapons/galil/galil.wav ent=1
+TFSHOT dry click (clip 0) latch=1
+TFWANIM idle w=galil role=idle_empty seq=1 len=0.0000 src=model side=client t=90.296
+TFEMPTY hold w=galil clip=0 reserve=151 owner=player reason=no-auto-reload
+TFWANIM idle w=galil role=idle_empty seq=1 len=0.0000 src=model side=server p=1
+===PLAY reload from empty 
+TFWANIM reload w=galil role=reload_empty seq=8 len=2.4286 src=model side=client t=91.962
+TFRELOAD start clip=0 reserve=151 target=35 load=35
+TFWANIM reload w=galil role=reload_empty seq=8 len=2.4286 src=model side=server p=1
+TFPANIM reload start seq=82 seconds=3.000 rate=1.2353 duration=2.429 weapon=42 p=1
+===SHOT reload-empty-tilt 
+TFMODELSOUND weapons/galil_clipout.wav
+TFMODELSOUND weapons/galil_clipin.wav
+TFMODELSOUND weapons/galil_boltpull.wav
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=client t=94.397
+TFRELOAD done clip=35 reserve=116
+TFWANIM idle w=galil role=idle seq=0 len=0.0000 src=model side=server p=1
+TFPANIM reload end why=done t=2.434 weapon=42 p=1
+===PLAY drop with the secondary carried 
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=1
+TFDROP weapon_galil dropped, now holding weapon_hkusp
+TFTRIGGER drop w=galil mode=full-auto player=1
+TFWPOSE box=41 weapon=42 empty=0 seq=0
+TFGROUND box=41 weapon=42 model=118 models/weapons/galil/p_galil.mdl tag=0x202a
+TFDROP weapon_galil clip=35 reserve-packed=0 reserve-left=116 (single-player: stays)
+TFSPEED max=144.129 penalty=3.37143 weapon=16
+TFPANIM ext=ak47->onehanded zoomed=0
+TFNET server player=1 weaponmodel=64 models/weapons/hk-usp/p_hk-usp.mdl viewmodel=63 models/weapons/hk-usp/v_hk-usp.mdl
+TFLOADOUT client state verdict=weapon-used event=0 tag=10496
+TFHUD ammo panel weapon_hkusp icon=24x17 digits 13x22
+TFHUD firemode semi mode=1 bullets=1
+TFANIMSYNC from=0 to=2 side=client
+TFMODELSOUND weapons/usp_cloth.wav
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=98.983
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=client t=99.000
+TFWANIM idle w=hk-usp role=idle seq=0 len=0.0000 src=model side=server p=1
+===PLAY pick up again 
+TFLOADOUT client state verdict=weapon-used event=0 tag=10496
+TFPICKUP weapon_galil added, still holding weapon_hkusp (no auto-switch)
+TFDROP box taken: weapon_galil by Linh Nguyen
+TFTRIGGER pickup w=galil mode=full-auto player=1 source=box
+TFBACK player=1 id=0->42 model=118 models/weapons/galil/p_galil.mdl
+===PLAY holster 
+TFSLOT slot=2 action=none reason=already-active weapon=-
+TFLOADOUT client state verdict=weapon-used event=0 tag=10496
+===SHOT holster-mid 
+===PLAY done 
+TFLOADENT fallback site=studio model=models/weapons/hk-usp/v_hk-usp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/hk-usp/p_hk-usp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/shell.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/45acp/w_45acp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/colt-python/v_colt-python.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/colt-python/p_colt-python.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/357mag/w_357mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/awp/v_awp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/awp/p_awp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/338mag/shell_338mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/338mag/w_338mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-3/v_m-3.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-3/p_m-3.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/12gauge/shell_12gauge.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/12gauge/w_12gauge.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/famas-g2/v_famas-g2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/famas-g2/p_famas-g2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/556nato/shell_556nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/556nato/w_556nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/aug-a1/v_aug-a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/aug-a1/p_aug-a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ar-10/v_ar-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ar-10/p_ar-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp-7/v_mp-7.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp-7/p_mp-7.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/46x30/shell_46x30.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp5-navy/v_mp5-navy.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp5-navy/p_mp5-navy.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/9mm/shell_9mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/tmp/v_tmp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/tmp/p_tmp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ump-45/v_ump-45.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ump-45/p_ump-45.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/45acp/shell_45acp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/46x30/w_46x30.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/p-90/v_p-90.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/p-90/p_p-90.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/57mm/shell_57mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/57mm/w_57mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/dragunov/v_dragunov.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/dragunov/p_dragunov.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762nato/shell_762nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762nato/w_762nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/xm-1014/v_xm-1014.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/xm-1014/p_xm-1014.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/glock-17/v_glock-17.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/glock-17/p_glock-17.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/9mm/w_9mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/deagle/v_deagle.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/deagle/p_deagle.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/50ae/shell_50ae.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/five-seven/v_five-seven.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/five-seven/p_five-seven.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/50ae/w_50ae.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/galil/v_galil.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/galil/p_galil.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ak-47/v_ak-47.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ak-47/p_ak-47.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762x39/shell_762x39.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762x39/w_762x39.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mac-10/v_mac-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mac-10/p_mac-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/sg-552/v_sg-552.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/sg-552/p_sg-552.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m4a1/v_m4a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m4a1/p_m4a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/scout/v_scout.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/scout/p_scout.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/c4/v_c4.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/c4/p_c4.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-61/v_m-61.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-61/p_m-61.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/flashbang/v_flashbang.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/flashbang/p_flashbang.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/knife/v_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/knife/p_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/v_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/p_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/grenade.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/terror/terror.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/sas/sas.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/vip/vip.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_barl2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn128x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn212x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn236x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/mil_crategibs.mdl reason=no-entities
+================================================================================
+================================================================================

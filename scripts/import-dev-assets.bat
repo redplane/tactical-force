@@ -42,7 +42,7 @@ rem   TF_SCOUT_SOUND_DIR the Scout sound pack's sound\weapons folder (holds scou
 rem   TF_DEAGLE_SOUND_DIR the Desert Eagle sound download's sound\weapons folder (holds deagle-1.wav, Draw.wav, slideforward.wav, clipout.wav, Clipthrow.wav, clipin.wav; P15ay.1; read as data only). Default: %USERPROFILE%\Downloads\mills_deagle_iiopn_anims\sound\weapons
 rem   TF_UMP45_SOUND_DIR the UMP-45 sound download's sound\weapons\ump45 folder (holds ump45-1.wav, ump45_clipout.wav, ump45_clipin.wav, ump45_boltpull.wav, ump45_boltslap.wav; P15bf.1; read as data only). Default: %USERPROFILE%\Downloads\acogump\sound\weapons\ump45
 rem   TF_FIVESEVEN_SOUND_DIR the Five-seveN sound download's sound\weapons\fiveseven folder (holds fiveseven-1.wav, fiveseven_magout.wav, fiveseven_magin.wav, fiveseven_maghit.wav, fiveseven_sliderelease.wav; P15bl.1; read as data only). Default: %USERPROFILE%\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons\fiveseven
-rem   TF_GALIL_SOUND_DIR the Galil sound download's sound\weapons folder (holds galil-1.wav, galil_boltpull.wav, galil_clipout.wav, galil_clipin.wav; P15ay.2; read as data only). Default: %USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons
+rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder (holds galil-1.wav, Boltpull.wav, Clipout.wav, Clipin.wav; P15br.1, supersedes the P15ay.2 z7_galil_mar_1 sounds; read as data only). Default: %USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem Exit codes: 0 all 361 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 361 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Glock 17 files (14), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
@@ -60,7 +60,7 @@ if "%TF_MP5_PACKAGE_DIR%"=="" set "TF_MP5_PACKAGE_DIR=%USERPROFILE%\Downloads\mp
 if "%TF_DEAGLE_SOUND_DIR%"=="" set "TF_DEAGLE_SOUND_DIR=%USERPROFILE%\Downloads\mills_deagle_iiopn_anims\sound\weapons"
 if "%TF_UMP45_SOUND_DIR%"=="" set "TF_UMP45_SOUND_DIR=%USERPROFILE%\Downloads\acogump\sound\weapons\ump45"
 if "%TF_FIVESEVEN_SOUND_DIR%"=="" set "TF_FIVESEVEN_SOUND_DIR=%USERPROFILE%\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons\fiveseven"
-if "%TF_GALIL_SOUND_DIR%"=="" set "TF_GALIL_SOUND_DIR=%USERPROFILE%\Downloads\z7_galil_mar_1\sound\weapons"
+if "%TF_GALIL_SOUND_DIR%"=="" set "TF_GALIL_SOUND_DIR=%USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil"
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
 if "%TF_M3_ADDON_DIR%"=="" set TF_M3_ADDON_DIR=%USERPROFILE%\Downloads\benelli_super_90
@@ -471,23 +471,23 @@ echo Desert Eagle skipped: a source is missing or differs; no Desert Eagle file 
 
 rem ---- Galil (P15ay.2). The v_ and p_ models are the human's own (the "call :skin galil" line at the end: build_galil\v_galil.mdl and p_galil.mdl installed as models\weapons\galil\{v,p}_galil.mdl, right-handed, the named 11-animation set).
 rem The v_ model was recompiled so its events play Galil-named flat paths (weapons/galil_boltpull.wav, galil_clipout.wav, galil_clipin.wav, instead of the AK-47's ak47_* ones, which stay installed for the AK-47).
-rem Sounds (human, 2026-12-10: "Galil weapon sound could be found in ...\z7_galil_mar_1\sound"): the download's galil-1.wav is the fire sound (galil-2.wav is byte-identical, not installed; galil_foldback.wav is not played), galil_boltpull / clipout / clipin are installed under the model's names (read as data only).
-rem The dry-fire click is the CS rifle click; the select icons are the CS Galil cell of 640hud17 / 640hud18 (0 45 170 45); the 5.56 HUD icon and the shell come from the FAMAS block (install it too).
+rem Sounds (human, 2026-12-16, P15br.1: the ACE 23 download "...\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil"): galil-1.wav is the fire sound, Clipout / Clipin / Boltpull are installed under the model's names (weapons/galil_clipout.wav, galil_clipin.wav, galil_boltpull.wav). galil-1, Clipout and Clipin are 16-bit stereo and are installed as 16-bit PCM mono through :convert (a 3D sound is attenuated by distance only when it is mono); Boltpull is mono and is copied. Boltforward.wav, cloth.wav and safety.wav are not played by the model and are not installed (read as data only).
+rem ALL-OR-NOTHING like the Desert Eagle: all 7 sources are checked (existence and SHA-256) first, only if all pass are the 7 files installed (3 converted, 4 copied).
 rem ALL-OR-NOTHING like the Desert Eagle: all 7 sources are checked (existence and SHA-256) first, only if all pass are the 7 files copied. A missing sound only prints a console warning in the game.
 set D=%TF_GALIL_SOUND_DIR%
 set M3OK=1
-call :check "%D%\galil-1.wav" 01c6de7d4f5b90e7f993ed2afff212e887df9bd7f0606f4aaa7a4673ae39665b
-call :check "%D%\galil_boltpull.wav" 62bc4a80f4f38bcae5f3672d9fcadd122fdf7ead85a3386835f7e96beb8535ee
-call :check "%D%\galil_clipout.wav" 3db73553e8762d64ca4b8c2d955eb54217b239bbf5bd84b91528c23b169b3917
-call :check "%D%\galil_clipin.wav" 76fb8d96e3ff01598fe86369e68bafa4c038baa8a58e2eea831962a1ec6beca2
+call :check "%D%\galil-1.wav" 753fbc3aebf21b52f5beaa5334bcaaf30646fd09b7a4c1cfd4fdb929af9e7598
+call :check "%D%\Boltpull.wav" e740ff9229ed38d73ce57395420abb16fd12235a5f849452b16f30b80f3c655e
+call :check "%D%\Clipout.wav" 242419daf79faacbce04f949debf87c1ef4250fdefe26701b5f7ee4bc3f869b9
+call :check "%D%\Clipin.wav" 928b761b25eb0464eb207b2f72ba13ccbe3b153eee6880d51264f05fa4289d44
 call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
 call :check "%CS%\sprites\640hud17.spr" 02e09b29df1e6f0b2c2173673a5393080cd62065bb94e3f411c82f95eb2e4aaa
 call :check "%CS%\sprites\640hud18.spr" d6cad1936c57d16063fc1e0dfe85f543f46ec20209b6ccafa787c8ca260e60ee
 if not "!M3OK!"=="1" goto galil_skipped
-call :row "%D%\galil-1.wav" "sound\weapons\galil\galil.wav" 01c6de7d4f5b90e7f993ed2afff212e887df9bd7f0606f4aaa7a4673ae39665b
-call :row "%D%\galil_boltpull.wav" "sound\weapons\galil_boltpull.wav" 62bc4a80f4f38bcae5f3672d9fcadd122fdf7ead85a3386835f7e96beb8535ee
-call :row "%D%\galil_clipout.wav" "sound\weapons\galil_clipout.wav" 3db73553e8762d64ca4b8c2d955eb54217b239bbf5bd84b91528c23b169b3917
-call :row "%D%\galil_clipin.wav" "sound\weapons\galil_clipin.wav" 76fb8d96e3ff01598fe86369e68bafa4c038baa8a58e2eea831962a1ec6beca2
+call :convert "%D%\galil-1.wav" "sound\weapons\galil\galil.wav" 753fbc3aebf21b52f5beaa5334bcaaf30646fd09b7a4c1cfd4fdb929af9e7598 f013f7e87c569bc9015e94505e89fa7e7a89e6110d5c38dd23421d86f213f9f1
+call :row "%D%\Boltpull.wav" "sound\weapons\galil_boltpull.wav" e740ff9229ed38d73ce57395420abb16fd12235a5f849452b16f30b80f3c655e
+call :convert "%D%\Clipout.wav" "sound\weapons\galil_clipout.wav" 242419daf79faacbce04f949debf87c1ef4250fdefe26701b5f7ee4bc3f869b9 0ad3cddd62aa17a3419f79273fdcf26715928763f0646044934f57d75579d3a5
+call :convert "%D%\Clipin.wav" "sound\weapons\galil_clipin.wav" 928b761b25eb0464eb207b2f72ba13ccbe3b153eee6880d51264f05fa4289d44 dc7def1bd597585ddbe4810942f8e7daed2f141705ca6d7d0daf12e73268c11e
 call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\galil\dryfire_galil.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
 call :row "%CS%\sprites\640hud17.spr" "sprites\weapons\galil\select_galil.spr" 02e09b29df1e6f0b2c2173673a5393080cd62065bb94e3f411c82f95eb2e4aaa
 call :row "%CS%\sprites\640hud18.spr" "sprites\weapons\galil\select-active_galil.spr" d6cad1936c57d16063fc1e0dfe85f543f46ec20209b6ccafa787c8ca260e60ee
@@ -1145,7 +1145,7 @@ rem 2026-12-10 (P15aw): the TMP v_ and p_ models on the named 11-animation set (
 call :skin tmp
 rem 2026-12-10 (P15ay.1): the Desert Eagle v_ and p_ models on the named 11-animation set (build_deagle\{v,p}_deagle.mdl, right-handed; the v_ model was recompiled with the Desert-Eagle-named sound paths)
 call :skin deagle
-rem 2026-12-11 (P15ay.2): the Galil v_ and p_ models on the named 11-animation set (build_galil\{v,p}_galil.mdl, right-handed; the v_ model was recompiled with the Galil-named sound paths, the p_ model was built by make_p_galil.py)
+rem 2026-12-11 (P15ay.2; the ACE 23 models of 2026-12-16, P15br.1, are the same two files): the Galil v_ and p_ models on the named 11-animation set (build_galil\{v,p}_galil.mdl, right-handed; the v_ model was recompiled with the Galil-named sound paths, the p_ model was built by make_p_galil.py)
 call :skin galil
 rem 2026-12-12 (P15az.5): the ballistic shield v_ and p_ models on the shield set (build_ballistic-shield\{v,p}_ballistic-shield.mdl); a shield has no old model, so a missing skins folder prints SKIP and no shield model is installed
 call :skin ballistic-shield
