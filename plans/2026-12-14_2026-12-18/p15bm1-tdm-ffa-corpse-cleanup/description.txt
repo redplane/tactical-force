@@ -1,8 +1,9 @@
 P15bm.1: dead bodies vanish quickly in team deathmatch and free-for-all
 
-Status: the human answered every open question on 2026-12-16 (recorded in architecture-design.md section 10). Originally a DRAFT written by the architect at the main session's request (2026-12-16), from the human's words below. The product-owner owns this file
-and may rewrite it. The request is ambiguous on several points; they are open questions in architecture-design.md section 10 and the criteria
-below are the architect's recommended reading, NOT yet confirmed by the human.
+Feature: F15bm.1 (features.md, section P15bm).
+Status: DONE (PrimeXT #249, tf-base-248; hl #286). The human answered every open question on 2026-12-16 (architecture-design.md
+section 10: the recommended reading, Q1-Q4 a). First drafted by the architect at the main session's request; reviewed and owned by the
+product-owner.
 Depends on: none open. Builds on done work: P15s / P15y (team deathmatch and free-for-all, the 7 s respawn), P15s2 / P15bd.1 (the per-mode
 stay-time pattern for dropped weapons), P15o phase B (tf_corpse_support).
 
@@ -14,14 +15,27 @@ USER STORY
 As a player in a team deathmatch or free-for-all match, I want dead bodies to go away a few seconds after the death, so that the map does not
 stay littered with corpses from earlier deaths.
 
-ACCEPTANCE CRITERIA (draft, recommended reading; see the design's open questions)
-- Given MP in team deathmatch or free-for-all, when a player (human or bot) dies, then his body is removed 5 s after the moment of death
-  (before his 7 s respawn), so a player never has more than one body in the world.
-- Given a body whose death animation ends after the 5 s (a long fall), then it is removed as soon as it would be copied (no body left).
+ACCEPTANCE CRITERIA
+- Given MP in team deathmatch or free-for-all, when a player (human or bot) dies, then his body disappears 5 s after the moment of death
+  (before his 7 s respawn), so a player never has more than one body in the world (human Q1).
+- The body disappears instantly, with no fade (human Q2).
+- Given a body whose death animation is still playing at 5 s (a long fall), then it is not cut mid-animation and no body is left when the
+  animation ends.
 - Given classic deathmatch, bomb defuse, team rounds or VIP rounds, then bodies behave as today (round modes already clear them at the round
-  start).
-- Single-player has no player body queue (the game ends on the player's death); nothing changes there. TDM and FFA are multiplayer-only modes.
-- The rule is per mode, in shared game-mode code (both rules classes go through it); each removal is logged (TFCORPSE line).
+  start); no server setting (human Q3).
+- Single-player has no player body copy (the game ends on the player's death); nothing changes there. TDM and FFA are multiplayer-only modes.
+- The rule is per mode, in shared game-mode code (both rules classes go through it); each removal is logged (TFCORPSE hide line with the
+  age and the mode).
+
+EDGE CASES
+- The body ring keeps its 4 slots (human Q4): with many deaths within 5 s the oldest body can still be taken over by the newest, as today.
+- A reused ring slot never inherits the older body's removal time.
 
 OUT OF SCOPE
-NPC corpses (the NPC "body lies on the floor" rule is unchanged), gibs, dropped weapons (P15bd.1), a server setting for the time.
+NPC corpses (the NPC "body lies on the floor" rule is unchanged), gibs, dropped weapons (P15bd.1), a server setting for the time, a fade,
+a bigger body ring.
+
+CHANGE NOTES
+- 2026-12-16 (product-owner, owner review after the merge): status set to done; "draft, not yet confirmed" removed (the human chose the
+  recommended reading); Q2 (instant, no fade), Q3 (no setting) and Q4 (4-slot ring) written in; the long-fall criterion reworded to what
+  was decided (not cut mid-animation, no body left). No change of scope.

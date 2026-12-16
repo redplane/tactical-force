@@ -699,3 +699,124 @@ spawn; they are the view on 6-number lines and a consistency check on 10-number 
 
 ### Open questions
 None open (6 of 6 decided by the human 2026-12-16; see the design, section 10).
+
+## P15bl - the FN Five-seveN (Counter-Strike 1.6 handling)
+
+The human's direct request (2026-12-16), designed by the architect, decisions by the human 2026-12-16 (3 of 3, recorded in the
+design, section 10). Task folder: `p15bl1-five-seven` (the request verbatim in its `description.txt`). The human's models hold the
+named 11-animation set (v_) and idle / idle_empty (p_); the human's model folder is not edited.
+
+### F15bl.1 - The Five-seveN pistol (Must)
+As a player, I want to choose and fight with an FN Five-seveN that shoots like the Counter-Strike 1.6 Five-SeveN, so that I have a
+light, fast 5.7 mm pistol in my loadout.
+- Given a Five-seveN in hand, when I fire, then each hit does the CS Five-SeveN damage (20, range modifier 0.885, distance 4096),
+  one round per pull (Semi only: a held trigger fires once, T is refused), at most one round per 0.15 s, with the CS spread
+  (1.5 / 0.255 / 0.075 / 0.15 x (1 - accuracy) in the air / moving / ducking / standing), accuracy 0.92 at rest and per shot
+  acc -= (0.275 - dt) x 0.25 clamped to [0.725, 0.92], a 2-degree view kick up per shot; an empty pull clicks (0.2 s).
+- Given a 20-round magazine with at least one round left, when I reload, then it holds 20 + 1; from empty, 20. Rounds come from the
+  5.7x28 mm reserve shared with the P90 (carry limit 100); a new Five-seveN brings 20 loaded + 60 reserve.
+- Given sustained fire, then it loses accuracy with the defaults (1 % per round, min 70 %, stable 1.5 s, 1.2 s crouched); it has no
+  rate-of-fire range.
+- Given it is in hand, then the player's speed drops by its real weight (0.75 kg, 144.7 u/s) through the real-life speed rules.
+- Given the human's v_ model, then all 11 named animations play and the view tilts by its target_view bone during draw, reload and
+  holster; the fire sound is the download's Five-seveN shot, the model's reload sounds play (installed under the model's own sound
+  paths, an accepted deviation as for the Galil, TMP and UMP-45).
+- Given the loadout menu, then "Five-seveN" can be chosen in the Secondary slot (key 2, HUD bucket 2, after the Desert Eagle); the
+  HUD names it "FIVE-SEVEN"; it is held one-handed in third person; it lies on the ground with its p_ model (ground row); it is never
+  drawn on the back.
+- Given a map's armoury item 27 (or a `weapon_fiveseven` placed or given by game_player_equip), then it gives the Five-seveN; the FGD
+  lists item 27 and the "Give Five-seveN [TF]" key.
+- Given bots, then they never get the Five-seveN at spawn (their secondary is the HK USP, or the TMP since P15bn.1).
+- Given single-player and multiplayer, then everything above behaves the same, including picking it up while another secondary is
+  carried (the slot rule) and dropping it with a primary carried.
+- Edge: on fy_ / aim_ maps it is not given at spawn (melee only) but armoury item 27 stays; it is not on the as_ ban list; the
+  ballistics table has its row (its own bullet type, 1 pellet); the ejected shell is the 5.7 mm shell the P90 ejects (TF keys
+  shells by ammo type; recorded, not a defect). Evidence (test build, `TF_LOADOUT_DIR` set): self-tests green apart from the
+  known P13p precache failure; SP and MP runs (Semi, kick, dry click, 0 -> 20 and 15 -> 21 reloads, shared reserve, drop and
+  pick-up, a second client seeing the hold, armoury item 27, fy_dust_c11 melee-only spawn); first-person, third-person and ground
+  screenshots; real-build SP and MP smoke runs.
+
+### Out of scope / assumptions
+NPCs carrying it, the CS tactical-shield variant, editing the human's models, a buy menu or price, wall penetration.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bl1-five-seven | F15bl.1 | Must | P15ay.1, P15bf.1, P13c (done) | done (PrimeXT #250, tf-base-249; hl #287) |
+
+### Open questions
+None open (3 of 3 decided by the human 2026-12-16; see the design, section 10).
+
+## P15bm - dead bodies vanish quickly in team deathmatch and free-for-all
+
+The human's direct request (2026-12-16), designed by the architect, decisions by the human 2026-12-16 (4 of 4, the recommended
+reading; design section 10). Task folder: `p15bm1-tdm-ffa-corpse-cleanup` (the request verbatim in its `description.txt`).
+
+### F15bm.1 - In TDM and FFA a dead body disappears 5 s after the death (Must)
+As a player in a team deathmatch or free-for-all match, I want dead bodies to go away a few seconds after the death, so that the map
+does not stay littered with corpses from earlier deaths.
+- Given MP in team deathmatch or free-for-all, when a player (human or bot) dies, then his body disappears instantly (no fade) 5 s
+  after the moment of death, before his 7 s respawn, so a player never has more than one body in the world; the log has a
+  `TFCORPSE hide ... age=5.0 why=time mode=<tdm|ffa>` line before that player's respawn line.
+- Given a body whose death animation is still playing at 5 s (a long fall), then it is not cut mid-animation and no body is left
+  when the animation ends (`why=late`).
+- Given classic deathmatch, bomb defuse, team rounds (fy_ / aim_ / cs_) or VIP rounds, then bodies behave as today (no `TFCORPSE
+  hide` line; round modes still clear them at the round start).
+- Given single-player, then nothing changes (there is no player body copy; TDM and FFA are multiplayer-only modes). The rule is per
+  mode in shared game-mode code both rules classes reach, so it cannot differ by rules class.
+- Edge: the body ring keeps its 4 slots (with many deaths within 5 s the oldest body can still be taken over by the newest, as
+  today); a reused slot never inherits the older body's timer; no server setting. Evidence (test build, `TF_LOADOUT_DIR` set):
+  TDM and FFA runs with bots on de_dust2_cz (every hide at 5.0 s, before the respawn), classic, team rounds and SP runs (no
+  hides), `tf_mode_selftest`, `tf_test_tdm`, `tf_test_ffa`, `tf_test_corpse` with 0 failures, a real-build smoke run in TDM.
+  The evidence is logs only (no screenshot pair was taken).
+
+### Out of scope / assumptions
+NPC corpses (the "body lies on the floor" rule is unchanged), gibs, dropped weapons (P15bd.1), a server setting for the time, a
+bigger body ring, a fade-out.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bm1-tdm-ffa-corpse-cleanup | F15bm.1 | Must | none (P15s, P15y, P15o done) | done (PrimeXT #249, tf-base-248; hl #286) |
+
+### Open questions
+None open (4 of 4 decided by the human 2026-12-16; see the design, section 10).
+
+## P15bn - the TMP is a Secondary-slot machine pistol
+
+The human's direct request (2026-12-16), designed by the architect, decisions by the human 2026-12-16 (Q1-Q4 and T5; design
+section 10). Task folder: `p15bn1-tmp-secondary` (the request verbatim in its `description.txt`). Built after P15bl.1.
+
+### F15bn.1 - The TMP moves from the Primary SMG slot to the Secondary slot (Must)
+As a player, I want the TMP in my Secondary slot (key 2) so that I can carry it next to a primary weapon, as the machine pistol it is.
+- Given the TMP, then it is in the Secondary slot: key 2, HUD bucket 2 (after the Five-seveN), the loadout menu's Secondary list;
+  it can be chosen with any primary.
+- Given a player with the TMP, then he carries the TMP or a pistol, never both (one weapon per slot): a floor pick-up of another
+  secondary is refused, a `give` of a pistol swaps them (the TMP is dropped).
+- Given a primary and the TMP carried, then the primary is in hand at spawn, and the TMP is never drawn on the player's back (only a
+  Primary-slot weapon is).
+- Given a saved loadout profile with the TMP in the Primary slot, when it is read, then the TMP moves to the Secondary slot,
+  replacing the stored pistol, and the Primary slot is empty; the file is rewritten on the next save.
+- Given its handling, ammo (9 mm shared with the Glock 17 and the MP5), fire modes, chamber, sounds, models, muzzle flash (the
+  pistol-size flash) and armoury item 1, then they are unchanged.
+- Given bots, then they no longer roll the TMP as a sub-machine-gunner primary; at each spawn a bot's secondary is the HK USP, or the
+  TMP 25 % of the time (an architect default the human may change); the Five-seveN and the other pistols are never bot
+  secondaries. A bot never picks up a TMP from the floor to swap its secondary; the VIP bot and the melee-only fy_ / aim_ spawn keep
+  their own kits.
+- Given single-player and multiplayer, then everything above behaves the same (picking up another secondary with the TMP carried is
+  refused; dropping it with a primary carried); bots are multiplayer only.
+- Edge: not banned on as_ maps (unchanged). Evidence (test build, `TF_LOADOUT_DIR` set): self-tests green apart from the known
+  P13p precache failure; SP M3 + TMP with screenshots (M3 in hand and no TMP on the back, TMP in hand and the M3 on the back),
+  give swap and pick-up refusal, profile migration, fy_dust_c11 melee-only spawn, MP bot rolls (13 TMP of 51 spawns) and a bot
+  firing the TMP, real-build SP and MP smoke runs. Not done: a second human client's view and an as_oilrig run.
+
+### Out of scope / assumptions
+Changing the TMP's numbers, model or suppressor; NPCs; letting bots carry the Five-seveN.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15bn1-tmp-secondary | F15bn.1 | Must | P15bl.1 (HUD position), P15aw (done) | done (PrimeXT #251, tf-base-250; hl #288) |
+
+### Open questions
+None open (decided by the human 2026-12-16; the 25 % bot chance is one constant if he wants another value).
