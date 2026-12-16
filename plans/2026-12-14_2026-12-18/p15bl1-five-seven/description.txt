@@ -1,8 +1,8 @@
 P15bl.1: the FN Five-seveN (Counter-Strike 1.6 Five-SeveN handling, Semi only, 5.7x28 mm, round in the chamber), Secondary slot, loadout, armoury item 27
 
-Status: the human answered every open question on 2026-12-16 (recorded in architecture-design.md section 10). Originally a DRAFT written by the architect at the main session's request (2026-12-16), from the human's words below. The product-owner owns this file
-and may rewrite it; the acceptance criteria below are the architect's reading of the request plus the CLAUDE.md new-weapon rules, to be confirmed
-together with the design's open questions (architecture-design.md section 10).
+Feature: F15bl.1 (features.md, section P15bl).
+Status: DONE (PrimeXT #250, tf-base-249; hl #287). The human answered every open question on 2026-12-16 (architecture-design.md
+section 10). First drafted by the architect at the main session's request; reviewed and owned by the product-owner.
 Depends on: none open. Builds on done work: P15ay.1 (the Desert Eagle: the latest pistol template), P15bf.1 (the UMP-45: the latest new-weapon
 template, the all-or-nothing sound block with its own download env var), P13c (the P90: the 5.7x28 mm ammo type).
 
@@ -15,21 +15,37 @@ USER STORY
 As a player, I want to choose and fight with an FN Five-seveN that shoots like the Counter-Strike 1.6 Five-SeveN, so that I have a light,
 fast 5.7 mm pistol in my loadout.
 
-ACCEPTANCE CRITERIA (draft)
+ACCEPTANCE CRITERIA
 - Handling from the CS 1.6 Five-SeveN (ReGameDLL_CS, cited per value in the design): damage 20, range modifier 0.885, distance 4096; one round
-  per pull, 0.15 s between rounds; spread 1.5 / 0.255 / 0.075 / 0.15 x (1 - accuracy) in the air / moving / ducking / standing; accuracy
-  0.92 at rest, per shot acc -= (0.275 - dt) x 0.25 clamped to [0.725, 0.92]; view kick 2 degrees up per shot; dry-fire 0.2 s.
+  per pull (Semi only: a held trigger fires once, T is refused), 0.15 s between rounds; spread 1.5 / 0.255 / 0.075 / 0.15 x (1 - accuracy)
+  in the air / moving / ducking / standing; accuracy 0.92 at rest, per shot acc -= (0.275 - dt) x 0.25 clamped to [0.725, 0.92]; view kick
+  2 degrees up per shot; dry-fire 0.2 s.
 - Magazine 20 with a round in the chamber (20 + 1 after a reload with a round left, 20 from empty).
 - Ammo 5.7x28 mm, the reserve shared with the P90 (carry limit 100); a new Five-seveN brings 20 loaded + 60 reserve.
 - Sustained-fire accuracy: the defaults (1 % per round, min 70 %, stable 1.5 s, 1.2 s crouched). No rate-of-fire range.
-- Movement speed from its real weight (0.75 kg loaded) through the real-life speed rules.
+- Movement speed from its real weight (0.75 kg loaded, 144.7 u/s in hand) through the real-life speed rules.
 - All 11 named animations play from the human's v_ model; the view tilts by its target_view bone during draw, reload and holster.
-- Secondary slot (key 2), class Pistol, one-handed third-person hold; a catalogue row in the Secondary slot; a ground row; no back row.
-- Every gun's ballistics row (bullet type, 1 pellet).
+- Sounds: the fire sound is the download's Five-seveN shot; the model's reload sounds are installed under the paths baked in the model
+  (sound/weapons/fiveseven/fiveseven_*.wav, an accepted deviation as for the Galil, TMP and UMP-45; human Q1, 2026-12-16).
+- Secondary slot (key 2, HUD position after the Desert Eagle), class Pistol, one-handed third-person hold; a catalogue row in the Secondary
+  slot named "Five-seveN", HUD name "FIVE-SEVEN" (human Q3); a ground row; no back row.
+- Every gun's ballistics row (its own bullet type, 1 pellet).
 - armoury_entity item 27 (ReGameDLL ARMOURY_FIVESEVEN) gives it; the FGD lists 27 and the game_player_equip key reads "Give Five-seveN [TF]".
 - Sounds and models reach a dev install only through scripts\import-dev-assets.bat; nothing third-party is committed.
 - Single-player and multiplayer behave the same (pick-up while another secondary is carried, drop with a primary carried).
-- Not on the as_ ban list (it is a pistol). Bots keep their default secondary (HK USP).
+- Not on the as_ ban list (it is a pistol). Bots never get the Five-seveN: their secondary is the HK USP (since P15bn.1, the HK USP or the
+  TMP) (human Q2).
+
+EDGE CASES
+- fy_ / aim_ maps: not given at spawn (melee only); armoury item 27 stays.
+- The ejected shell is the 5.7 mm shell the P90 ejects (CS ejects the pistol shell; TF keys shells by ammo type; recorded R1, not a defect).
+- The muzzle flash comes from the model's attachment 0; if it were not at the muzzle it is reported, the model is not edited (R2: checked,
+  the flash is at the muzzle).
 
 OUT OF SCOPE
-NPCs carrying it, the CS tactical-shield variant, editing the human's model unless the human chooses it (design Q1), a buy menu / price.
+NPCs carrying it, the CS tactical-shield variant, editing the human's models (human Q1), a buy menu / price, wall penetration.
+
+CHANGE NOTES
+- 2026-12-16 (product-owner, owner review after the merge): status set to done; Q1 (sounds under the model's paths, model not edited),
+  Q2 (bots never get it; bot secondary pool after P15bn.1) and Q3 (names) written into the criteria; "draft" wording removed; edge cases
+  added from the design's recorded points R1 / R2. No change of scope.

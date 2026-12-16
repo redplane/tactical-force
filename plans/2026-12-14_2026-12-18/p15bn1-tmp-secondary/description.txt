@@ -1,9 +1,10 @@
 P15bn.1: the TMP becomes a Secondary-slot weapon (machine pistol) instead of a Primary SMG
 
-Status: the human answered every open question on 2026-12-16 (recorded in architecture-design.md section 10). Originally a DRAFT written by the architect at the main session's request (2026-12-16), from the human's words below. The product-owner owns this file
-and may rewrite it; open questions are in architecture-design.md section 10.
-Depends on: P15bl.1 (the Five-seveN) for the HUD position and the self-test counts only (written assuming the Five-seveN merges first; if
-this task merges first, the developer re-counts). Builds on done work: P15aw (the TMP), P11d / P11j (one weapon per slot), P15aq.1 (catalogue).
+Feature: F15bn.1 (features.md, section P15bn).
+Status: DONE (PrimeXT #251, tf-base-250; hl #288). The human answered every open question on 2026-12-16 (architecture-design.md
+section 10). First drafted by the architect at the main session's request; reviewed and owned by the product-owner.
+Depends on: P15bl.1 (the Five-seveN) for the HUD position and the self-test counts only (merged first). Builds on done work: P15aw (the TMP),
+P11d / P11j (one weapon per slot), P15aq.1 (catalogue).
 
 THE HUMAN'S REQUEST (2026-12-16, verbatim)
 "In addition, I want to change TMP (tactical machine pistol) to secondary weapon, not as SMG (primary weapon)"
@@ -11,15 +12,30 @@ THE HUMAN'S REQUEST (2026-12-16, verbatim)
 USER STORY
 As a player, I want the TMP in my Secondary slot (key 2) so that I can carry it next to a primary weapon, as the machine pistol it is.
 
-ACCEPTANCE CRITERIA (draft)
-- The TMP is in the Secondary slot: key 2, HUD bucket 2, the loadout catalogue's Secondary list; it can be chosen with any primary.
-- Its handling, ammo (9 mm shared with the Glock 17 and the MP5), modes, chamber, sounds, models and armoury item 1 are unchanged.
-- The one-weapon-per-slot rule applies: a player carries the TMP or a pistol, not both (human, 2026-12-16).
+ACCEPTANCE CRITERIA
+- The TMP is in the Secondary slot: key 2, HUD bucket 2 (after the Five-seveN), the loadout catalogue's Secondary list; it can be chosen
+  with any primary.
+- Its handling, ammo (9 mm shared with the Glock 17 and the MP5), modes, chamber, sounds, models and armoury item 1 are unchanged; it keeps
+  the pistol-size muzzle flash (human Q3).
+- The one-weapon-per-slot rule applies: a player carries the TMP or a pistol, not both (human Q1): a floor pick-up of another secondary is
+  refused; a give of a pistol swaps them.
 - It is no longer drawn on the player's back (only a Primary-slot weapon is), and it is never the weapon in hand at spawn when a primary is
   carried (the primary is).
-- Bots no longer roll it as a sub-machine-gunner primary; a bot may spawn with the TMP as its secondary instead of the default HK USP (human, 2026-12-16).
+- A saved loadout profile with the TMP in the Primary slot is moved on reading: the TMP goes to the Secondary slot, replacing the stored
+  pistol, and the Primary slot is empty (human Q2); the file is rewritten on the next save.
+- Bots no longer roll it as a sub-machine-gunner primary; at each spawn a bot's secondary is the HK USP, or the TMP 25 % of the time
+  (human Q4; the 25 % is an architect default the human may change); the Five-seveN and other pistols are never bot secondaries.
 - Not banned on as_ maps (unchanged). Single-player and multiplayer behave the same (pick-up with another secondary carried is refused;
-  dropping it with a primary carried).
+  dropping it with a primary carried). Bots are multiplayer only.
+
+EDGE CASES
+- A bot never picks up a TMP from the floor to swap its secondary; the VIP bot and the melee-only fy_ / aim_ spawn keep their own kits.
+- An unknown weapon name in a saved profile stays where it is (only a known weapon in the wrong slot moves).
 
 OUT OF SCOPE
-Changing the TMP's numbers, the model, the suppressor, NPCs.
+Changing the TMP's numbers, the model, the suppressor, NPCs, bots carrying the Five-seveN.
+
+CHANGE NOTES
+- 2026-12-16 (product-owner, owner review after the merge): status set to done; Q1 (swap / refusal), Q2 (profile migration), Q3 (flash)
+  and Q4 (25 % TMP, Five-seveN never) written into the criteria; the dependency on P15bl.1 marked as met; edge cases added from the
+  design. No change of scope.
