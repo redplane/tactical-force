@@ -1,0 +1,30 @@
+P15bv.1 - Loadout screen: the weapon list on the right scrolls (every tab)
+(the human's request, 2026-12-16; relayed by the coordinator; written by the architect because there was no product-owner pass,
+to be reviewed and owned by the product-owner)
+
+Feature: F15bv.1 (loadout screen usability).
+Depends on: P15bt.1 (done: hl PR #297/#298). No game-rule change.
+
+THE HUMAN'S REQUEST (2026-12-16, as relayed)
+"In the loadouts screen the weapon list on the right overflows its panel but the panel is not scrollable (screenshot: the bottom
+row Desert Eagle / Five Seven / TMP is cut off below the panel under the "All" tab). Make the panel scrollable, for all tabs
+(All, Primary, Secondary, Melee, Grenade, and the new equipment/armor tab)."
+
+WHAT THE CODE SHOWS (architect, for context; not a new requirement)
+- The catalogue has 27 rows; under "All" the screen makes at most 24 cards (tf_menu_style::kMaxCards) in rows of 3, 76 units
+  apart from y 152. Rows 1 to 7 fit the panel (it ends at y 690); row 8 (Desert Eagle, Five Seven, TMP) starts at y 684 and is cut
+  off, and the last 3 rows of the catalogue (Knife, M61, Flashbang) are never made at all under "All".
+
+ACCEPTANCE CRITERIA
+- Under every filter tab, every catalogue item of that tab can be reached: none is cut off by the panel edge and none is missing.
+- When a tab has more items than the panel shows, the list scrolls: the mouse wheel over the right panel scrolls it, and a
+  scroll bar at the panel's right edge shows where the view is and can be used with the mouse.
+- A tab whose items all fit shows no scroll bar and does not scroll.
+- No card is drawn partly outside the panel (a card is either whole inside the panel or not drawn).
+- Changing tab starts the new tab at its top. Placing an item (a click on a card) keeps the scroll position.
+- Clicking a card, the "Loadout 1, 3" marks, the as_ ban marks and the in-loadout colour work as today on every visible card.
+- Works for the tabs added later in this sprint (the Equipment / Armor tab of P15bv.2) without further change.
+- The in-game screen (read-only, no catalogue) is unchanged.
+
+OUT OF SCOPE
+Changing the catalogue, the card look, the left panel, mainui's own scroll control.

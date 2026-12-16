@@ -1,0 +1,38 @@
+P15bv.2 - Loadout: Kevlar and Kevlar + Helmet (Equipment tab, Armor category, armour 100 at spawn)
+(the human's request, 2026-12-16; relayed by the coordinator; written by the architect because there was no product-owner pass,
+to be reviewed and owned by the product-owner)
+
+Feature: F15bv.2 (armour in the loadout).
+Depends on: P15bv.1 (the scrolling catalogue; the new tab uses it).
+
+THE HUMAN'S REQUEST (2026-12-16, as relayed)
+"In the inventory (loadout screen), add "Kevlar" and "Kevlar + Helmet" in the equipment tab. The player can equip one of them
+(not both). Their category is Armor. When the player equips one, his armor (AC) is 100 on spawn."
+
+THE HUMAN'S ANSWERS (2026-12-16, relayed)
+- "Armor applies in every game play (SP and MP, all modes, all map prefixes incl. fy_/aim_) for now."
+- Helmet: "reduces head damage following the CS / CS:S armor rules (kevlar without helmet does not protect the head; with helmet
+  it does; use the CS armor ratio/bonus model)". The damage rules are task P15bv.3; this task records which armour the player
+  spawned with (with or without the helmet) so P15bv.3 can use it.
+
+ACCEPTANCE CRITERIA
+- The loadout screen's catalogue has a new filter tab for equipment (label "Equipment"), next to All, Primary, Secondary,
+  Melee and Grenade. It shows two items: "Kevlar" and "Kevlar + Helmet", each marked with the category "Armor". "All" shows
+  them too.
+- A loadout has one Armor slot. Clicking either item puts it in that slot, replacing the other: a loadout never holds both.
+- The left panel shows the Armor slot of the selected loadout (the item or "Empty") with a Remove button (pre-join only, like
+  the weapon slots). The "Loadout 1, 3" marks and the in-loadout colour work for the armour items as for weapons.
+- The choice is saved in the profile file and sent to the server with the rest of the loadout.
+- A human who spawns with Kevlar or Kevlar + Helmet in his loadout has armour 100 (the HUD AC shows 100); with no armour item
+  he has armour 0 (as today). The server records whether the armour has the helmet.
+- The same in single-player and multiplayer, in every game play and on every map prefix, including the fy_ / aim_ melee-only
+  maps (the armour is given there while the weapons other than melee are not).
+- (Architect default, open question Q-VIP / Q-BOT for the human:) the VIP keeps his fixed kit (armour 200) whatever his loadout
+  holds; bots are unchanged (they have no loadout, so no armour).
+- (Architect default, open question Q-USE:) "Use now" (the B change near the spawn point) sets the armour exactly as a spawn
+  would: 100 (and the helmet) with the new loadout's armour item, 0 without one.
+- Old profiles and old clients (no armour in them) keep working: they mean "no armour".
+
+OUT OF SCOPE
+The damage rules of the armour and the helmet (P15bv.3), point costs (P15bv.5), buying armour in a round, CS map entities
+item_kevlar / item_assaultsuit and armoury items 16 / 17 (they stay unmapped), a helmet icon on the HUD.

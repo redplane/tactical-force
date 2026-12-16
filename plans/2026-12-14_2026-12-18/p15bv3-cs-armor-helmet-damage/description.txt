@@ -1,0 +1,26 @@
+P15bv.3 - Armour follows the CS / CS:S rules; the helmet protects the head
+(the human's answer, 2026-12-16; relayed by the coordinator; written by the architect because there was no product-owner pass,
+to be reviewed and owned by the product-owner)
+
+Feature: F15bv.2 (armour in the loadout).
+Depends on: P15bv.2 (the loadout armour and the record of whether it has a helmet).
+
+THE HUMAN'S WORDS (2026-12-16, as relayed)
+Helmet: "reduces head damage following the CS / CS:S armor rules (kevlar without helmet does not protect the head; with helmet
+it does; use the CS armor ratio/bonus model, documented in the design)."
+Armour: "Armor applies in every game play (SP and MP, all modes, all map prefixes incl. fy_/aim_) for now."
+
+ACCEPTANCE CRITERIA
+- Armour soaks damage with the Counter-Strike model (ratio and bonus as in CS 1.6 / CS:S, written out in the design), in place
+  of the Half-Life model used today.
+- Armour protects the body (chest, stomach, arms, and damage with no hit location such as a grenade blast); it never protects the
+  legs; it protects the head only when the armour has a helmet (Kevlar + Helmet). Kevlar alone does not protect the head.
+- Fall and drowning damage are never reduced by armour (as today).
+- When the armour reaches 0 the helmet is gone too (a later head hit is not protected) until the next spawn gives it again.
+- The rules are the same in single-player and multiplayer (today a blast wears armour faster only in multiplayer; that
+  difference goes away), for humans, bots and the VIP alike, on every map and in every game play.
+- The headshot and hit-location damage multipliers (P11c) are unchanged; the armour applies after them.
+
+OUT OF SCOPE
+A helmet icon or sound, armour on NPCs, buying or picking up armour. Whether each weapon has its own armour penetration value (CS
+has one per weapon) is open question Q-PEN for the human; until he answers, every weapon uses the same value.
