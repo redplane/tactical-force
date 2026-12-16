@@ -1,0 +1,24 @@
+P15bt.1 - Menu drop-downs: only one open, a click outside closes it
+(the human's request, 2026-12-16; relayed by the coordinator; written by the architect at the coordinator's request, to be
+reviewed and owned by the product-owner)
+
+Feature: F15bt.1 (menu usability).
+Depends on: P15bs.2 (done: fork tf-base-256, hl PR #296).
+
+THE HUMAN'S REQUEST (2026-12-16)
+"When a dropdown is selected, and another one is selected too, they overlap each other. I want that when a dropdown is shown and I
+click outside that dropdown, the dropdown menu will be closed."
+
+ACCEPTANCE CRITERIA
+- On every TF menu screen with drop-down lists, at most one list is open at a time.
+- A left click anywhere outside the open list (its button and its item rows) closes it: on another drop-down's button, on any other
+  control (field, checkbox, switch, button, table) or on empty space. That click does nothing else (it does not open the other
+  drop-down, toggle the checkbox or press the button); the next click acts normally.
+- A click inside the open list works as today: on an item it selects that item and closes the list, on its own button it closes it.
+- Escape with a list open closes only the list; the screen stays. Escape with no list open leaves the screen as today.
+- Leaving and reopening a screen never shows a list left open.
+- Affected screens: Create server (Game play, Map, Bot difficulty) and Join server (Mode filter). Loadout and Customize (crosshair)
+  have no drop-down and are unchanged.
+
+OUT OF SCOPE
+Changing mainui's drop-down control, the look of the lists, keyboard navigation other than Escape.
