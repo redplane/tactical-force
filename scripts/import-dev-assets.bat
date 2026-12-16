@@ -655,7 +655,7 @@ call :check "%CS%\sound\weapons\dryfire_pistol.wav" 343e14613d639ec3ba2a20218825
 call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
 call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
 if not "!M3OK!"=="1" goto glock18_skipped
-call :convert "%D%\glock18-1.wav" "sound\weapons\glock-18\glock-18.wav" 7706384d6c04dcf13fd91336ae2ce3165447f618a4ccb7bd11856b0f89b7dbb0 CONVERTED_HASH_TBD
+call :convert "%D%\glock18-1.wav" "sound\weapons\glock-18\glock-18.wav" 7706384d6c04dcf13fd91336ae2ce3165447f618a4ccb7bd11856b0f89b7dbb0 b882aef797ebe3e6b3b417ce5f1dcbea7d61b70c4dcad5157c0229db285bc14c
 call :row "%D%\glock_magout.wav" "sound\weapons\glock\glock_magout.wav" 52e00f93d45eb75944acaa2dfaf332c21847b34a1c0601e408d78ff269540841
 call :row "%D%\glock_magin.wav" "sound\weapons\glock\glock_magin.wav" d05867b1de6e1dbf9a596b5e83843a4bd6c58d3bd7accf49127abc1e77cd2214
 call :row "%D%\glock_maghit.wav" "sound\weapons\glock\glock_maghit.wav" 2f8f7df4fb88a61ac60338934455222b06933c8c0e7dfce81d7e85b45a551f98
