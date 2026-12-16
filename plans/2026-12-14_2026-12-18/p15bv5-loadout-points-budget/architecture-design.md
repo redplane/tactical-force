@@ -3,7 +3,7 @@
 - **Task:** P15bv.5 (`plans/2026-12-14_2026-12-18/p15bv5-loadout-points-budget/`). Feature: F15bv.4.
 - **Depends on:** P15bv.1, P15bv.2, P15bv.4 (catalogue scroll, armour rows and wire v2, grenade counts and wire v3). P15bv.3 is independent.
 - **Branches:** fork `tf/p15bv5-loadout-points-budget` from the latest `tf-base-N`, PR into `master`, tag `tf-base-N+1`; hl `features/p15bv5-loadout-points-budget` (gitlink, plan, evidence, the convention line of D12). No mainui, engine or content change (unless Q-SPNEW is answered "block New Game in the menu", see D10).
-- **Status: BLOCKED: awaiting human confirmation** of (a) the existing tests that must change (section 6.2), (b) the red threshold `kLowPointsLeft = 2` (flagged as asked), (c) open questions **Q-KICKLATER** (default: a mid-game change to an invalid loadout also disconnects), **Q-PROFILE** (default: a profile is invalid when any of its 3 loadouts is), **Q-SPNEW** (default: single-player New Game is not blocked by the menu; the server rule refuses it with the message), (d) the convention line of D12.
+- **Status: CONFIRMED 2026-12-16** (the human answered "use the defaults": Q-KICKLATER yes, Q-PROFILE any invalid loadout, Q-SPNEW the menu does not block, `kLowPointsLeft` = 2). Formerly: BLOCKED, awaiting human confirmation of (a) the existing tests that must change (section 6.2), (b) the red threshold `kLowPointsLeft = 2` (flagged as asked), (c) open questions **Q-KICKLATER** (default: a mid-game change to an invalid loadout also disconnects), **Q-PROFILE** (default: a profile is invalid when any of its 3 loadouts is), **Q-SPNEW** (default: single-player New Game is not blocked by the menu; the server rule refuses it with the message), (d) the convention line of D12.
 - **Author:** architect agent, 2026-12-16. No production code.
 
 ## 1. Goal
@@ -115,3 +115,10 @@ Test build, `TF_LOADOUT_DIR` set: self-tests green; screenshots of the points ba
 ## 8. Done when
 
 Clean x64 real and test builds, new and changed tests pass, the SP / MP evidence and real-build smoke runs are in the PR, fork PR merged and tagged, hl PR bumps the gitlink and carries the convention line.
+
+## Resolved questions (human, 2026-12-16)
+
+- **Q-KICKLATER:** yes, a player whose loadout becomes invalid while connected is kicked too.
+- **Q-PROFILE:** a profile is invalid if any of its 3 loadouts is invalid.
+- **Q-SPNEW:** the menu does not block single-player New Game; the server check refuses it with a message instead.
+- **Red threshold:** `kLowPointsLeft` = 2.

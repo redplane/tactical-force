@@ -3,7 +3,7 @@
 - **Task:** P15bv.2 (`plans/2026-12-14_2026-12-18/p15bv2-loadout-armor/`). Feature: F15bv.2.
 - **Depends on:** P15bv.1 (the scrolling catalogue and its `kCardW`; the sixth filter tab needs the narrower filter row of D8).
 - **Branches:** fork `tf/p15bv2-loadout-armor` from the latest `tf-base-N`, PR into `master`, tag `tf-base-N+1`; hl `features/p15bv2-loadout-armor` (gitlink, plan, evidence). No mainui, engine or content change.
-- **Status: BLOCKED: awaiting human confirmation** of the existing self-tests that must change (section 6.2) and of the open questions Q-VIP, Q-BOT, Q-USE (architect defaults are written in; the task can start on them if the human accepts the defaults).
+- **Status: CONFIRMED 2026-12-16** (the human answered "use the defaults": the self-test changes of 6.2 are approved; Q-VIP: the VIP armour includes a helmet; Q-USE: as designed; Q-BOT replaced, see below). Formerly: BLOCKED, awaiting human confirmation of the existing self-tests that must change (section 6.2) and of the open questions Q-VIP, Q-BOT, Q-USE (architect defaults are written in; the task can start on them if the human accepts the defaults).
 - **Author:** architect agent, 2026-12-16. No production code.
 
 ## 1. Goal
@@ -111,3 +111,10 @@ Self-tests green; the stages of 6.1 in **SP** (`+map` a de_ map) and **MP** (lis
 ## 8. Done when
 
 Clean x64 real and test builds; new and changed self-tests pass; SP and MP evidence and the real-build smoke runs are in the PR; fork PR merged and tagged; hl PR bumps the gitlink.
+
+## 9. Resolved questions (human, 2026-12-16)
+
+- **Q-VIP:** the VIP's 200 armour includes a helmet (P15bv.3 sets `m_iTfArmorKind = KevlarHelmet` in `EquipKit`).
+- **Q-USE:** "Use now" (B) sets armour exactly as a spawn does (100 with an armour item, 0 without): as D10.
+- **Q-BOT (replaced by the human's later rule):** D7 "bots get no armour" is replaced: hard and expert bots always spawn with armour 100; easy and normal bots with a 70 % chance per spawn (`tf_bot::kBotEasyArmorChance`); the kind is Kevlar or Kevlar + Helmet by a fair coin (`kBotHelmetChance` 0.5), rolled at each bot spawn and round start (`GiveBotKit`, so it varies round to round; the pure helper `tf_bot::RollBotArmor( difficulty, chanceRoll, kindRoll )`, self-test `TestBotArmorRoll`). The VIP bot keeps its fixed kit. Bots are multiplayer only: the single-player / multiplayer parity exception for bots applies. Log `TFBOT armor slot= difficulty= kind= armour= why=`; server stage `tf_test_loadout <client#> armor-bots`.
+- **Existing self-test changes of 6.2:** approved.
