@@ -11,9 +11,11 @@ click outside that dropdown, the dropdown menu will be closed."
 
 ACCEPTANCE CRITERIA
 - On every TF menu screen with drop-down lists, at most one list is open at a time.
-- A left click anywhere outside the open list (its button and its item rows) closes it: on another drop-down's button, on any other
-  control (field, checkbox, switch, button, table) or on empty space. That click does nothing else (it does not open the other
-  drop-down, toggle the checkbox or press the button); the next click acts normally.
+- A left click on another drop-down's button while a list is open closes the open list and opens that drop-down in the same
+  click (option B, human 2026-12-16), so exactly one list is open afterwards, never two in any frame.
+- A left click anywhere else outside the open list (its button and its item rows) closes it: on any other control (field,
+  checkbox, switch, button, table) or on empty space. That click does nothing else (it does not toggle the checkbox or press the
+  button); the next click acts normally.
 - A click inside the open list works as today: on an item it selects that item and closes the list, on its own button it closes it.
 - Escape with a list open closes only the list; the screen stays. Escape with no list open leaves the screen as today.
 - Leaving and reopening a screen never shows a list left open.
