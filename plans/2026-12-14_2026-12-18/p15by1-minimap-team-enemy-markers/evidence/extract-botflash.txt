@@ -1,0 +1,238 @@
+P15BY1_PHASE1_BOT2_FLASHED 
+TFGREN throw w=35 why=test pos=(-372.7 767.4 20.7) vel=(0.0 0.0 0.0) speed=0.0 fuse=0.10 ent=184 p=1
+TFBOTFLASHTEST stage=flash human-img=0.843 human-tin=0.888 blocked=0 ok
+TFGREN explode ent=184 w=35 fuse=0.10 radius=590.5 dmg=15.0 hits=2 owner=1 kind=flash at=(-373 767 8)
+TFFLASH hit ent=2 kind=bot d=1.77 wall=0.00 glass=0.00 capped=0 dmg=13.23 (body)
+TFBOT damaged slot=2 health=100
+TFBOT hit-ignored slot=2 why=unknown-thrower
+TFFLASH hit ent=3 kind=bot d=7.68 wall=0.00 glass=0.00 capped=0 dmg=7.32 (body)
+TFBOT damaged slot=3 health=100
+TFBOT hit-ignored slot=3 why=teammate
+TFTEAM damage blocked attacker=1 victim=3 (teammates, mp_friendlyfire 0)
+TFFLASH hit ent=2 kind=bot d=1.79 wall=0.00 glass=0.00 capped=0 range=0.880 img=0.836 tin=0.880 facing=away (eye)
+TFBOT flashed slot=2 img=0.836 tin=0.880 dur=4.40 from=(-373 767 8) blindfire=0
+TFFLASH hit ent=3 kind=bot d=7.71 wall=0.00 glass=0.00 capped=0 range=0.486 img=0.486 tin=0.486 facing=toward (eye)
+TFBOT flashed slot=3 img=0.486 tin=0.486 dur=2.43 from=(-373 767 8) blindfire=1
+TFBOT sight slot=2 blind t=11.64
+TFBOT blind-threat slot=2 ent=0 last-seen-age=111.64 last-seen-ent=0 point=(-373 767 8)
+TFBOT task slot=2 task=retreat goal=421
+TFBOTFLASHTEST stage=flashcheck bot-img=0.836 human-img=0.843 blind=1 wall=0 ok
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=13.170 side=client
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=12.19
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=13.187 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=43.38m result=far
+TFRADARHEAR shooter=1 hearer=3 dist=38.63m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=22.93m result=heard
+TFBOT shot-heard slot=4 shooter=1 dist=22.9m via=heard action=hunt
+TFRADARHEAR shooter=1 hearer=5 dist=68.62m result=teammate
+TFSHOT hit worldspawn hitgroup=0 distance=1213 damage=34
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot"
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+GL_LoadGPUBinaryShader: loaded "forward/light_bmodel" from "cache/glsl/EAE788F3.bin"
+GL_LoadGPUBinaryShader: loaded "forward/light_studio" from "cache/glsl/547F60D1.bin"
+GL_LoadGPUBinaryShader: loaded "forward/light_studio" from "cache/glsl/9C9EE9A4.bin"
+GL_BackendStartFrame: shaders compiled in 20.7 msec
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=13.270 side=client
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=13.289 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=43.38m result=far
+TFRADARHEAR shooter=1 hearer=3 dist=38.63m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=22.93m result=heard
+TFBOT shot-heard slot=4 shooter=1 dist=22.9m via=heard action=hunt
+TFRADARHEAR shooter=1 hearer=5 dist=68.62m result=teammate
+TFSHOT hit worldspawn hitgroup=0 distance=1214 damage=34
+TFBOT task slot=4 task=hunt goal=417
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+TFLOADOUT client state verdict=weapon-used event=0 tag=7385
+tf_test_bot_shotnews: PASS bot=2 shooter=1 dist=43.4m result=far entry=none action=hunt
+tf_test_bot_shotnews: PASS bot=4 shooter=1 dist=22.9m result=heard entry=radar action=hunt
+P15BY1_PHASE2_AFTER_FLASH 
+TFBOT sight slot=2 dazzled t=14.09
+TFBOT retreat end slot=2 why=sight max-back=0
+TFBOT shield-face slot=2 threat=3 err=130
+TFBOT task slot=2 task=hunt goal=-1
+TFBOT sight slot=2 clear t=15.25
+TFBOT shield-face slot=2 threat=3 err=130
+TFBOT shield-face slot=2 threat=3 err=130
+TFBOT shield-face slot=2 threat=3 err=130
+TFBOTFLASHTEST stage=flashcheck bot-img=0.836 human-img=0.843 blind=0 wall=0 FAIL
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=23.611 side=client
+TFSHOT fire clip=27 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=23.628 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=43.38m result=far
+TFRADARHEAR shooter=1 hearer=3 dist=38.63m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=22.93m result=heard
+TFBOT shot-heard slot=4 shooter=1 dist=22.9m via=heard action=hunt
+TFRADARHEAR shooter=1 hearer=5 dist=68.62m result=teammate
+TFBOT shot-heard slot=2 shooter=1 dist=43.4m via=team:4 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1213 damage=34
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot2"
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=23.711 side=client
+TFSHOT fire clip=26 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=23.728 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=43.38m result=far
+TFRADARHEAR shooter=1 hearer=3 dist=38.63m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=22.93m result=heard
+TFBOT shot-heard slot=4 shooter=1 dist=22.9m via=heard action=hunt
+TFRADARHEAR shooter=1 hearer=5 dist=68.62m result=teammate
+TFBOT shot-heard slot=2 shooter=1 dist=43.4m via=team:4 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1213 damage=34
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot1"
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+tf_test_bot_shotnews: PASS bot=2 shooter=1 dist=43.4m result=far entry=radar-told action=hunt
+tf_test_bot_shotnews: PASS bot=4 shooter=1 dist=22.9m result=heard entry=radar action=hunt
+P15BY1_PHASE3_TEAMMATE_4_FLASHED 
+TFBOT shield-face slot=2 threat=3 err=130
+TFBOT shield-face slot=2 threat=3 err=130
+TFBOT shield-face slot=2 threat=3 err=130
+TFGREN throw w=35 why=test pos=(-1664.8 -699.5 164.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=0.10 ent=184 p=1
+TFBOTFLASHTEST stage=flash human-img=0.888 human-tin=0.888 blocked=0 ok
+TFGREN explode ent=184 w=35 fuse=0.10 radius=590.5 dmg=15.0 hits=1 owner=1 kind=flash at=(-1665 -699 164)
+TFFLASH hit ent=4 kind=bot d=1.69 wall=0.00 glass=0.00 capped=0 dmg=13.31 (body)
+TFBOT damaged slot=4 health=100
+TFBOT hit-ignored slot=4 why=unknown-thrower
+TFARMOUR hit p=4 group=0 kind=kevlar dmg=13.3 health-6.7 armour-3.3 left=96.7
+TFFLASH hit ent=4 kind=bot d=1.68 wall=0.00 glass=0.00 capped=0 range=0.888 img=0.888 tin=0.888 facing=toward (eye)
+TFBOT flashed slot=4 img=0.888 tin=0.888 dur=4.44 from=(-1665 -699 164) blindfire=0
+TFBOT sight slot=4 blind t=34.13
+TFBOT blind-threat slot=4 ent=0 last-seen-age=134.13 last-seen-ent=0 point=(-1665 -699 164)
+TFBOT task slot=4 task=retreat goal=-1
+TFBOT shield-face slot=2 threat=3 err=130
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=35.619 side=client
+TFSHOT fire clip=25 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=35.636 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=43.38m result=far
+TFRADARHEAR shooter=1 hearer=3 dist=38.63m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=22.95m result=flashed
+TFRADARHEAR shooter=1 hearer=5 dist=68.62m result=teammate
+TFSHOT hit worldspawn hitgroup=0 distance=1213 damage=34
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=35.719 side=client
+TFSHOT fire clip=24 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=35.736 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=43.38m result=far
+TFRADARHEAR shooter=1 hearer=3 dist=38.63m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=22.95m result=flashed
+TFRADARHEAR shooter=1 hearer=5 dist=68.62m result=teammate
+TFSHOT hit worldspawn hitgroup=0 distance=1208 damage=34
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+tf_test_bot_shotnews: PASS bot=2 shooter=1 dist=43.4m result=far entry=none action=hunt
+tf_test_bot_shotnews: PASS bot=4 shooter=1 dist=23.0m result=flashed entry=none action=hunt
+P15BY1_DONE 
+Note: Issuing host shutdown due to reason "command"
+Server shutdown
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3
+TFBOT disconnect slot=4
+TFBOT disconnect slot=5
+TFLOADENT fallback site=studio model=models/weapons/hk-usp/v_hk-usp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/hk-usp/p_hk-usp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/shell.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/45acp/w_45acp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/colt-python/v_colt-python.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/colt-python/p_colt-python.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/357mag/w_357mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/awp/v_awp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/338mag/shell_338mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/338mag/w_338mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-3/v_m-3.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-3/p_m-3.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/12gauge/shell_12gauge.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/12gauge/w_12gauge.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/famas-g2/v_famas-g2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/aug-a1/v_aug-a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/aug-a1/p_aug-a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ar-10/v_ar-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ar-10/p_ar-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp-7/v_mp-7.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp-7/p_mp-7.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/46x30/shell_46x30.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp5-navy/v_mp5-navy.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp5-navy/p_mp5-navy.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/9mm/shell_9mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/tmp/v_tmp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/tmp/p_tmp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ump-45/v_ump-45.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ump-45/p_ump-45.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/45acp/shell_45acp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/46x30/w_46x30.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/p-90/v_p-90.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/p-90/p_p-90.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/57mm/shell_57mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/57mm/w_57mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/dragunov/v_dragunov.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/dragunov/p_dragunov.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762nato/shell_762nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762nato/w_762nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/xm-1014/v_xm-1014.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/xm-1014/p_xm-1014.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/glock-18/v_glock-18.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/glock-18/p_glock-18.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/9mm/w_9mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/deagle/v_deagle.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/deagle/p_deagle.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/50ae/shell_50ae.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/five-seven/v_five-seven.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/five-seven/p_five-seven.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/50ae/w_50ae.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/galil/v_galil.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/galil/p_galil.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ak-47/v_ak-47.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ak-47/p_ak-47.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762x39/shell_762x39.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762x39/w_762x39.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mac-10/v_mac-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mac-10/p_mac-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/sg-552/v_sg-552.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/sg-552/p_sg-552.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m4a1/v_m4a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m4a1/p_m4a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/scout/v_scout.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/scout/p_scout.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-61/v_m-61.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-61/p_m-61.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/flashbang/v_flashbang.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/flashbang/p_flashbang.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/knife/v_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/knife/p_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/v_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/p_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/grenade.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/terror/terror.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/sas/sas.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/vip/vip.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_barl2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn128x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn212x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn236x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/mil_crategibs.mdl reason=no-entities
+unlink 371 cvars
+unlink 121 commands
+SV_FreeStringPool()
+COM_FreeLibrary: Unloading bin/server_amd64.dll
+CL_Shutdown()
+unlink 0 commands
+COM_FreeLibrary: Unloading bin/menu_amd64.dll
+unlink 144 commands
+COM_FreeLibrary: Unloading bin/client_amd64.dll
+Shutting down audio.
+unlink 93 cvars
+unlink 0 commands
+COM_FreeLibrary: Unloading ref_gl.dll
+COM_FreeLibrary: Unloading filesystem_stdio.dll
+Wcon_DestroyConsole: Unloading xash.dll
+Press Enter to continue...
+
+================================================================================
+Xash3D FWGS 0.21 (4255, bc1b4515, HEAD, win32-amd64)
+Stopped with reason "command" at Dec17 2026 [01:16.37]
+================================================================================

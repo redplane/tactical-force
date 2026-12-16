@@ -1,0 +1,89 @@
+P15by.1 - Minimap: teammates in blue, an enemy in red when a nearby player hears him shoot (every game play with teams; none in free-for-all)
+(the human's request and answers, 2026-12-17, relayed by the coordinator; written by the architect because there was no
+product-owner pass, to be reviewed and owned by the product-owner)
+
+Feature: F15by.1 (minimap team and enemy markers).
+Depends on: P9 (minimap and the TFRadar message), P13q (anti-wallhack culling), P15i (the bomb on the radar), P15ag / P15ba.9
+(flashbang blindness and deafness), P15s / P15y / P15az.7 / P15ba.1 / P15bs.2 (the game plays: Default, team deathmatch,
+free-for-all, team rounds, VIP).
+
+THE HUMAN'S REQUEST (2026-12-17, as relayed)
+"Except FFA gameplay, I want the teammate to be visible in my minimap (in blue) while the enemy (when they shoot or detected
+by my teammate) to be displayed as red."
+
+THE HUMAN'S ANSWERS (2026-12-17, relayed)
+- Detection: "for now, player can only be revealed when he shoots the weapon". No sight-based reveal: neither a teammate
+  seeing an enemy nor the player's own sight puts an enemy on the minimap. (A spotting feature may come later.)
+- Shot reveal: there is no silenced weapon for now, so every gun shot reveals. The reveal is heard, not seen: only an enemy
+  player within 25 m (984.25 u) of the shooter detects it, and the red marker shows only on that hearer's own minimap; it is
+  not shared with his team. Dead players do not hear.
+- Flashbang: a blinded player cannot detect; while flashed, a shot does not reveal the shooter to him.
+- Approved as proposed: hold 3 s (the marker frozen at the firing position, red; each new qualifying shot restarts it); a dead
+  or spectating player's minimap shows no player markers; the classic mode (no teams) behaves like free-for-all (no player
+  markers); the C4 square keeps its colour and is judged on screenshots (yellow as the fallback); single-player unchanged apart
+  from the NPC diamonds turning red; teammates (humans and bots) always shown as blue dots in team modes; free-for-all shows
+  none.
+
+- Flashed (Q-FLASHED, 2026-12-17): a hearer is flashed while the flashbang's afterimage makes him Blind OR while his ears
+  still ring.
+- Bomb carrier (Q-BOMBCARRIER, 2026-12-17): keep the existing P15i rule as is (a Special Force player's minimap shows the bomb
+  carrier while a living Special Force player sees him).
+
+THE HUMAN'S ADDED REQUIREMENT FOR BOTS (2026-12-17, as relayed)
+"for BOT, I want that when a player or bot shoots and he could be detected in the minimap, BOT will know the shooter position
+so that BOT can prepare for attack."
+Interpretation (coordinator and architect): whenever a shot would put the shooter on a hearer's minimap under the same rule
+(a game play with teams; the hearer is a living enemy of the shooter, within 25 m, not flashed), and that hearer is a bot, the
+bot learns the shooter's firing position (and who he is) and prepares to attack it: it turns its view toward that position and,
+unless it is busy with a mission task or already fighting, moves toward it. Bots are multiplayer only, so single-player is
+unaffected.
+
+THE HUMAN'S ANSWERS ON THE BOT PART (2026-12-17) - THE WHOLE DESIGN IS APPROVED
+- "Share with team": when a bot hears a shot under the hearing rule, every living bot teammate of that hearer also gets the
+  firing position and the shooter (same knowledge, same 3 s fresh / 8 s memory).
+- A bot with a mission task only turns toward the shot (also for shared news). 3 s fresh, 8 s memory, a walk of at most 8 s.
+- Stated assumptions (architect): a human hearer alone does not inform his bot teammates (the trigger is a bot hearer); a bot
+  teammate who is flashed at the moment of the shot is not told. Human minimaps are unchanged by the share: the marker stays
+  only on the hearing human's own minimap.
+
+WHAT THE CODE SHOWS TODAY (architect, for context)
+- The server already sends a radar list (TFRadar, 5 Hz, server/tf_radar.cpp) with teammates (blue dots) and enemies spotted
+  right now (orange diamonds). But it builds its player list from human clients only (FL_FAKECLIENT skipped): a bot is never
+  a teammate dot. With the human playing with bots, the minimap shows almost nothing.
+- Enemies are shown by sight today (each viewer's cone and line of sight); that is removed for players by the answers above.
+- In free-for-all and the classic mode (no teams) the minimap shows enemies the player himself sees (orange).
+
+ACCEPTANCE CRITERIA
+- In every multiplayer game play with teams (Default on de_ / fy_ / aim_ / cs_ / as_ maps, team deathmatch, team rounds,
+  bomb defuse, VIP), the minimap of a living player on a team shows every living teammate, human or bot, as a blue dot,
+  wherever he is on the map (out of range: pinned to the rim, as today).
+- An enemy (a living player of the other team, human or bot) appears on a player's minimap only when he fires a gun while
+  that player is alive, not flashed and within 25 m (984.25 u, straight-line distance, walls do not matter) of him. The
+  marker is red, frozen at the position the enemy fired from, shown on that player's minimap only, for 3 s; each new shot
+  he hears restarts the 3 s at the new firing position.
+- A teammate of that player who is farther than 25 m from the shooter does not get the marker. Seeing an enemy (oneself or a
+  teammate) never shows him.
+- Every gun counts (no gun is treated as silenced today). Knife, shield bash, grenade throws and the C4 do not reveal.
+- A player who is flashed (see the design for the exact rule) hears no shot: a shot while he is flashed never reveals the
+  shooter to him.
+- An enemy is never sent to a client unless that client heard him shoot within the hold (anti-wallhack, P13q): no position,
+  no entity index.
+- Dead players are never shown and a dead player hears nothing; a dead or spectating player's minimap shows no player
+  markers. A player not on a team (Unassigned) is never shown and gets no player markers.
+- In free-for-all and the classic mode the minimap shows no teammate and no enemy markers.
+- Single-player is unchanged in behaviour (no teams, no other players; bots are multiplayer only); the NPC enemies the player
+  sees keep their diamond, now red.
+- The bomb markers of bomb defuse (P15i) work as before, including the Special Force view of a spotted carrier (Q-BOMBCARRIER).
+- Bots: in a game play with teams, a bot that is a living enemy of a shooter, within 25 m of the shot and not flashed, learns
+  the firing position and the shooter at once. It turns toward that position (its view leads toward it while it moves) and,
+  when it is not fighting someone it sees and has no mission task (bomb carrier, defuser, VIP escort...), walks to it to
+  attack. A bot farther than 25 m, a flashed bot, a dead bot and the shooter's own teammates learn nothing by hearing.
+  When a bot hears it, every living, unflashed bot teammate of that bot (wherever he is) is told the same and reacts the same
+  way; the team that heard nothing learns nothing; a human hearer does not tell his bot teammates; no human minimap changes.
+  A bot still fires only at an enemy it sees. Free-for-all and classic: no change for bots.
+- Test build: self-tests cover the pure rules (game-play gate, hearing range, flashed and dead hearers, per-hearer hold,
+  colours); evidence runs show the minimap with bots in team deathmatch and in Default (team rounds): a shot at about 20 m
+  revealed to that hearer only, a shot at about 30 m not, a farther teammate not, a flashed hearer not; free-for-all showing
+  none; a bot that turns toward and advances on a human shooting at about 20 m, and does not at about 30 m; the hearing
+  bot's teammate at 40 m told too, a flashed teammate not, the other team not; a real-build
+  smoke run.

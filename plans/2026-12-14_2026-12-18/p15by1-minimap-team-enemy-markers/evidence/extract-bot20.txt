@@ -1,0 +1,346 @@
+P15BY1_BEFORE 
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=roam goal=135 alive=1 origin=(-1525 -904 166) paused=1 view-yaw=0 v_angle=(0 0) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=roam goal=48 alive=1 origin=(-2012 -691 164) paused=1 view-yaw=0 v_angle=(0 0) fixangle=0
+tf_dev_bot_pause: 0
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=11.061 side=client
+TFLOADOUT weapon-used player=1 action=attack weapon=weapon_ak47 t=10.08
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=11.078 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=19.89m result=heard
+TFBOT shot-heard slot=2 shooter=1 dist=19.9m via=heard action=hunt
+TFRADARHEAR shooter=1 hearer=3 dist=77.88m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=32.67m result=far
+TFRADARHEAR shooter=1 hearer=5 dist=30.57m result=teammate
+TFBOT shot-heard slot=4 shooter=1 dist=32.7m via=team:2 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=677 damage=35
+TFBOT task slot=2 task=hunt goal=135
+TFBOT task slot=4 task=hunt goal=48
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot3"
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+GL_LoadGPUBinaryShader: loaded "forward/light_bmodel" from "cache/glsl/EAE788F3.bin"
+GL_LoadGPUBinaryShader: loaded "forward/light_studio" from "cache/glsl/547F60D1.bin"
+GL_LoadGPUBinaryShader: loaded "forward/light_studio" from "cache/glsl/9C9EE9A4.bin"
+GL_BackendStartFrame: shaders compiled in 31.3 msec
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=11.161 side=client
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=ak-47 seq=5 len=0.5000 src=model t=11.177 side=server p=1
+TFRADARHEAR shooter=1 hearer=2 dist=19.72m result=heard
+TFBOT shot-heard slot=2 shooter=1 dist=19.7m via=heard action=hunt
+TFRADARHEAR shooter=1 hearer=3 dist=77.78m result=teammate
+TFRADARHEAR shooter=1 hearer=4 dist=32.66m result=far
+TFRADARHEAR shooter=1 hearer=5 dist=30.57m result=teammate
+TFBOT shot-heard slot=4 shooter=1 dist=32.7m via=team:2 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1126 damage=34
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot"
+TFSHELL eject ent=1
+TFSOUND weapons/ak-47/ak-47.wav ent=1
+P15BY1_FIRED 
+tf_test_bot_shotnews: PASS bot=2 shooter=1 dist=19.5m result=heard entry=radar action=hunt
+tf_test_bot_shotnews: PASS bot=4 shooter=1 dist=32.3m result=far entry=radar-told action=hunt
+tf_test_bot_shotnews: PASS bot=3 shooter=1 dist=77.6m result=teammate entry=none action=hunt
+TFKNOWS slot=2 task=hunt entries=3 traces=12
+TFKNOWS slot=2 ent=1 source=radar pos=(-742 -894 164) age=0.05 first=0.00
+TFKNOWS slot=2 ent=5 source=server pos=(-1892 -551 142) age=0.05 first=0.00
+TFKNOWS slot=2 ent=3 source=server pos=(-807 2157 -79) age=0.05 first=0.00
+TFKNOWS slot=4 task=hunt entries=3 traces=12
+TFKNOWS slot=4 ent=1 source=radar pos=(-742 -894 164) age=0.05 first=0.00
+TFKNOWS slot=4 ent=3 source=server pos=(-805 2155 -80) age=0.03 first=0.00
+TFKNOWS slot=4 ent=5 source=server pos=(-1892 -551 142) age=0.03 first=0.00
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1510 -902 165) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=hunt goal=1 alive=1 origin=(-1997 -690 164) paused=0 view-yaw=-9 v_angle=(0 -9) fixangle=0
+TFLOADOUT client state verdict=weapon-used event=0 tag=7385
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1487 -901 165) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=hunt goal=1 alive=1 origin=(-1975 -687 164) paused=0 view-yaw=-10 v_angle=(0 -10) fixangle=0
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1465 -902 165) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=hunt goal=1 alive=1 origin=(-1953 -683 164) paused=0 view-yaw=-10 v_angle=(0 -10) fixangle=0
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1443 -904 166) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=hunt goal=1 alive=1 origin=(-1932 -678 164) paused=0 view-yaw=-10 v_angle=(0 -10) fixangle=0
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1421 -906 166) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=hunt goal=1 alive=1 origin=(-1910 -674 164) paused=0 view-yaw=-11 v_angle=(0 -11) fixangle=0
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1398 -908 167) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=hunt goal=1 alive=1 origin=(-1889 -669 164) paused=0 view-yaw=-11 v_angle=(0 -11) fixangle=0
+TFBOT task slot=4 task=fight goal=1
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1376 -910 167) paused=0 view-yaw=1 v_angle=(0 1) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=fight goal=-1 alive=1 origin=(-1871 -665 164) paused=0 view-yaw=-11 v_angle=(1 -11) fixangle=0
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1354 -912 168) paused=0 view-yaw=2 v_angle=(0 2) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=7 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=fight goal=-1 alive=1 origin=(-1864 -663 164) paused=0 view-yaw=-12 v_angle=(1 -12) fixangle=0
+TFBOT fire slot=4 target=1 seen-for=0.35 reaction=0.35 source=seen dist=1145
+TFBOT aim slot=4 dist=1145 accuracy=63% cone=1.55deg range=60-70 error=1.1deg view-error=0.0deg
+TFSHOT fire xm1014 clip=6 p=4
+TFANIM shoot w=xm-1014 seq=5 len=0.4333 src=model t=12.479 side=server p=4
+TFRADARHEAR shooter=4 hearer=1 dist=29.08m result=far
+TFRADARHEAR shooter=4 hearer=2 dist=14.67m result=teammate
+TFRADARHEAR shooter=4 hearer=3 dist=76.60m result=far
+TFRADARHEAR shooter=4 hearer=5 dist=7.17m result=heard
+TFBOT shot-heard slot=5 shooter=4 dist=7.2m via=heard action=hunt
+TFBOT shot-heard slot=3 shooter=4 dist=76.6m via=team:5 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1780 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1766 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1329 damage=6
+TFSHOT hit worldspawn hitgroup=0 distance=911 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=694 damage=11
+TFSHOT hit worldspawn hitgroup=0 distance=1778 damage=3
+TFSHOT punch pitch=-4 now=-4
+TFBOT task slot=5 task=hunt goal=465
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot1"
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot2"
+TFSHELL queue ent=4 t=12.479
+TFSOUND weapons/xm-1014/xm-1014.wav ent=4
+TFSHELL eject ent=4 t=12.495 late=0.016
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1332 -915 169) paused=0 view-yaw=2 v_angle=(0 2) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=6 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=fight goal=-1 alive=1 origin=(-1864 -663 164) paused=0 view-yaw=-12 v_angle=(-2 -12) fixangle=0
+TFBOT task slot=3 task=hunt goal=137
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1309 -917 169) paused=0 view-yaw=2 v_angle=(0 2) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=6 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=fight goal=-1 alive=1 origin=(-1864 -663 164) paused=0 view-yaw=-12 v_angle=(-0 -12) fixangle=0
+TFSHOT fire xm1014 clip=5 p=4
+TFANIM shoot w=xm-1014 seq=5 len=0.4333 src=model t=12.746 side=server p=4
+TFRADARHEAR shooter=4 hearer=1 dist=29.08m result=far
+TFRADARHEAR shooter=4 hearer=2 dist=15.54m result=teammate
+TFRADARHEAR shooter=4 hearer=3 dist=76.74m result=far
+TFRADARHEAR shooter=4 hearer=5 dist=6.80m result=heard
+TFBOT shot-heard slot=5 shooter=4 dist=6.8m via=heard action=hunt
+TFBOT shot-heard slot=3 shooter=4 dist=76.7m via=team:5 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1042 damage=8
+TFSHOT hit worldspawn hitgroup=0 distance=945 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=987 damage=9
+TFSHOT hit player hitgroup=6 distance=1146 damage=8
+TFSHOT hit worldspawn hitgroup=0 distance=1760 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1764 damage=3
+TFSHOT punch pitch=-3 now=-3.96774
+TFSHELL queue ent=4 t=12.746
+TFSOUND weapons/xm-1014/xm-1014.wav ent=4
+TFSHELL eject ent=4 t=12.762 late=0.016
+TFBOT aim slot=4 dist=1145 accuracy=66% cone=1.48deg range=60-70 error=1.0deg view-error=0.0deg
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=1 alive=1 origin=(-1286 -918 169) paused=0 view-yaw=3 v_angle=(0 3) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=weapon_xm1014 clip=5 reserve=14 ammoaction=0
+TFBOT info slot=4 name=Xray task=fight goal=-1 alive=1 origin=(-1864 -663 164) paused=0 view-yaw=-12 v_angle=(-1 -12) fixangle=0
+TFSHOT fire xm1014 clip=4 p=4
+TFANIM shoot w=xm-1014 seq=5 len=0.4333 src=model t=13.012 side=server p=4
+TFRADARHEAR shooter=4 hearer=1 dist=29.08m result=far
+TFRADARHEAR shooter=4 hearer=2 dist=16.38m result=teammate
+TFRADARHEAR shooter=4 hearer=3 dist=76.91m result=far
+TFRADARHEAR shooter=4 hearer=5 dist=6.60m result=heard
+TFBOT shot-heard slot=5 shooter=4 dist=6.6m via=heard action=hunt
+TFBOT shot-heard slot=3 shooter=4 dist=76.9m via=team:5 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=920 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=985 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=1767 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1812 damage=2
+TFSHOT hit worldspawn hitgroup=0 distance=1760 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1763 damage=3
+TFSHOT punch pitch=-3 now=-3.95011
+TFSHELL queue ent=4 t=13.012
+TFSOUND weapons/xm-1014/xm-1014.wav ent=4
+TFSHELL eject ent=4 t=13.029 late=0.017
+TFBOT aim slot=4 dist=1145 accuracy=69% cone=1.42deg range=60-70 error=0.7deg view-error=0.0deg
+TFSHOT fire xm1014 clip=3 p=4
+TFANIM shoot w=xm-1014 seq=5 len=0.4333 src=model t=13.279 side=server p=4
+TFRADARHEAR shooter=4 hearer=1 dist=29.08m result=far
+TFRADARHEAR shooter=4 hearer=2 dist=17.13m result=teammate
+TFRADARHEAR shooter=4 hearer=3 dist=76.62m result=far
+TFRADARHEAR shooter=4 hearer=5 dist=6.46m result=heard
+TFBOT shot-heard slot=5 shooter=4 dist=6.5m via=heard action=hunt
+TFBOT shot-heard slot=3 shooter=4 dist=76.6m via=team:5 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1781 damage=2
+TFSHOT hit worldspawn hitgroup=0 distance=1794 damage=2
+TFSHOT hit worldspawn hitgroup=0 distance=1763 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=923 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=921 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=1779 damage=3
+TFSHOT punch pitch=-3 now=-3.94526
+TFSHELL queue ent=4 t=13.279
+TFSOUND weapons/xm-1014/xm-1014.wav ent=4
+TFBOT task slot=5 task=fight goal=231
+TFSHELL eject ent=4 t=13.296 late=0.017
+TFBOT aim slot=4 dist=1145 accuracy=70% cone=1.39deg range=60-70 error=0.7deg view-error=0.0deg
+TFSHOT fire xm1014 clip=2 p=4
+TFANIM shoot w=xm-1014 seq=5 len=0.4333 src=model t=13.546 side=server p=4
+TFRADARHEAR shooter=4 hearer=1 dist=29.08m result=far
+TFRADARHEAR shooter=4 hearer=2 dist=17.86m result=teammate
+TFRADARHEAR shooter=4 hearer=3 dist=76.69m result=far
+TFRADARHEAR shooter=4 hearer=5 dist=5.92m result=heard
+TFBOT shot-heard slot=5 shooter=4 dist=5.9m via=heard action=fighting
+TFBOT shot-heard slot=3 shooter=4 dist=76.7m via=team:5 action=hunt
+TFSHOT hit worldspawn hitgroup=0 distance=1761 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1792 damage=2
+TFSHOT hit worldspawn hitgroup=0 distance=917 damage=9
+TFSHOT hit worldspawn hitgroup=0 distance=1768 damage=3
+TFSHOT hit worldspawn hitgroup=0 distance=1784 damage=2
+TFSHOT hit worldspawn hitgroup=0 distance=1835 damage=2
+TFSHOT punch pitch=-3 now=-3.94102
+TFSHELL queue ent=4 t=13.546
+TFSOUND weapons/xm-1014/xm-1014.wav ent=4
+TFSHELL eject ent=4 t=13.563 late=0.016
+TFBOT fire slot=5 target=4 seen-for=0.35 reaction=0.35 source=seen dist=232
+TFBOT aim slot=5 dist=232 accuracy=63% cone=1.55deg range=60-70 error=0.3deg view-error=0.0deg
+TFSHOT fire clip=29 mode=full-auto
+TFANIM shoot w=sg-552 seq=5 len=0.6333 src=model t=13.647 side=server p=5
+TFRADARHEAR shooter=5 hearer=1 dist=30.14m result=teammate
+TFRADARHEAR shooter=5 hearer=2 dist=20.19m result=heard
+TFBOT shot-heard slot=2 shooter=5 dist=20.2m via=heard action=hunt
+TFRADARHEAR shooter=5 hearer=3 dist=71.06m result=teammate
+TFRADARHEAR shooter=5 hearer=4 dist=5.90m result=heard
+TFBOT shot-heard slot=4 shooter=5 dist=5.9m via=heard action=fighting
+TFSHOT hit player hitgroup=1 distance=234 damage=32
+TFBOT damaged slot=4 health=100
+TFTDM kill match=1 killer=5 victim=4 team=rebel score=1-0 first=1
+TFROUND client phase=2 left=588 round=1 winner=0 wins=1-0 limit=100
+Tango killed Xray with sg552
+TFSHELL eject ent=5
+TFSOUND weapons/sg-552/sg-552.wav ent=5
+TFTRIGGER drop w=xm-1014 mode=semi player=4
+TFGROUND box=57 weapon=25 model=107 models/weapons/xm-1014/p_xm-1014.mdl tag=0x2019
+TFDROP weapon_xm1014 clip=2 reserve-packed=14 reserve-left=0 staytime=15 (0 = never)
+TFTRIGGER drop w=tmp mode=full-auto player=4
+TFGROUND box=185 weapon=40 model=93 models/weapons/tmp/p_tmp.mdl tag=0x2028
+TFDROP weapon_tmp clip=30 reserve-packed=60 reserve-left=0 staytime=15 (0 = never)
+TFDROP death: 2 weapon(s) dropped
+TFSHOT fire clip=28 mode=full-auto
+TFANIM shoot w=sg-552 seq=5 len=0.6333 src=model t=13.730 side=server p=5
+TFRADARHEAR shooter=5 hearer=1 dist=30.14m result=teammate
+TFRADARHEAR shooter=5 hearer=2 dist=20.36m result=heard
+TFBOT shot-heard slot=2 shooter=5 dist=20.4m via=heard action=hunt
+TFRADARHEAR shooter=5 hearer=3 dist=71.02m result=teammate
+TFRADARHEAR shooter=5 hearer=4 dist=7.25m result=dead
+TFSHOT hit player hitgroup=4 distance=271 damage=32
+TFBOT damaged slot=4 health=-28
+TFSHELL eject ent=5
+TFSOUND weapons/sg-552/sg-552.wav ent=5
+TFBOT info slot=2 class=sniper p=50 weapon=weapon_sg552 clip=30 reserve=30 ammoaction=0
+TFBOT info slot=2 name=Foxtrot task=hunt goal=233 alive=1 origin=(-1263 -874 164) paused=0 view-yaw=143 v_angle=(0 143) fixangle=0
+TFBOT info slot=4 class=shotgunner p=43 weapon=none clip=-1 reserve=-1 ammoaction=0
+TFBOT info slot=4 name=Xray task=dead goal=-1 alive=0 origin=(-1892 -900 165) paused=0 view-yaw=-10 v_angle=(0 -10) fixangle=0
+P15BY1_DONE 
+Note: Issuing host shutdown due to reason "command"
+Server shutdown
+TFBOT disconnect slot=2
+TFBOT disconnect slot=3
+TFBOT disconnect slot=4
+TFBOT disconnect slot=5
+TFLOADENT fallback site=studio model=models/weapons/hk-usp/v_hk-usp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/hk-usp/p_hk-usp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/shell.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/45acp/w_45acp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/colt-python/v_colt-python.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/colt-python/p_colt-python.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/357mag/w_357mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/awp/v_awp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/338mag/shell_338mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/338mag/w_338mag.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-3/v_m-3.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-3/p_m-3.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/12gauge/shell_12gauge.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/12gauge/w_12gauge.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/famas-g2/v_famas-g2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/aug-a1/v_aug-a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/aug-a1/p_aug-a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ar-10/v_ar-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ar-10/p_ar-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp-7/v_mp-7.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp-7/p_mp-7.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/46x30/shell_46x30.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp5-navy/v_mp5-navy.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mp5-navy/p_mp5-navy.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/9mm/shell_9mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/tmp/v_tmp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/tmp/p_tmp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ump-45/v_ump-45.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ump-45/p_ump-45.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/45acp/shell_45acp.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/46x30/w_46x30.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/p-90/v_p-90.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/p-90/p_p-90.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/57mm/shell_57mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/57mm/w_57mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/dragunov/v_dragunov.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/dragunov/p_dragunov.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762nato/shell_762nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762nato/w_762nato.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/xm-1014/v_xm-1014.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/xm-1014/p_xm-1014.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/glock-18/v_glock-18.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/glock-18/p_glock-18.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/9mm/w_9mm.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/deagle/v_deagle.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/deagle/p_deagle.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/50ae/shell_50ae.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/five-seven/v_five-seven.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/five-seven/p_five-seven.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/50ae/w_50ae.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/galil/v_galil.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/galil/p_galil.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ak-47/v_ak-47.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ak-47/p_ak-47.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762x39/shell_762x39.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/ammo/762x39/w_762x39.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mac-10/v_mac-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/mac-10/p_mac-10.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/sg-552/v_sg-552.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/sg-552/p_sg-552.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m4a1/v_m4a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m4a1/p_m4a1.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/scout/v_scout.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/scout/p_scout.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-61/v_m-61.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/m-61/p_m-61.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/flashbang/v_flashbang.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/flashbang/p_flashbang.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/knife/v_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/knife/p_knife.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/v_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/weapons/ballistic-shield/p_ballistic-shield.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/grenade.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/terror/terror.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/sas/sas.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/player/vip/vip.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_barl2.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn128x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn212x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/props/du_awn236x208.mdl reason=no-entities
+TFLOADENT fallback site=studio model=models/mil_crategibs.mdl reason=no-entities
+unlink 371 cvars
+unlink 121 commands
+SV_FreeStringPool()
+COM_FreeLibrary: Unloading bin/server_amd64.dll
+CL_Shutdown()
+unlink 0 commands
+COM_FreeLibrary: Unloading bin/menu_amd64.dll
+unlink 144 commands
+COM_FreeLibrary: Unloading bin/client_amd64.dll
+Shutting down audio.
+unlink 93 cvars
+unlink 0 commands
+COM_FreeLibrary: Unloading ref_gl.dll
+COM_FreeLibrary: Unloading filesystem_stdio.dll
+Wcon_DestroyConsole: Unloading xash.dll
+Press Enter to continue...
+
+================================================================================
+Xash3D FWGS 0.21 (4255, bc1b4515, HEAD, win32-amd64)
+Stopped with reason "command" at Dec17 2026 [01:15.57]
+================================================================================
