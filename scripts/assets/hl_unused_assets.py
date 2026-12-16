@@ -4,6 +4,7 @@ CLI:
   hl_unused_assets.py --hl-root <dir> --tf-dir <dir> --fork <dir> --import-script <bat> --rules <txt> --list
                       [--kept-groups <file>] [--filter-header <tf_map_filter.h>]
   hl_unused_assets.py ... --apply --confirm <token> --quarantine <dir> [--manifest <file>]
+  (--list and --apply take --only-group <name>: only that group's files are listed / moved; the token is the one of that filtered list)
   hl_unused_assets.py --restore <manifest>
   hl_unused_assets.py --rules <txt> --restore-group <group> --quarantine <dir>
   hl_unused_assets.py --rules <txt> --unkeep-group <group> --quarantine <dir>
@@ -62,6 +63,7 @@ class Group:
     dead: list = field(default_factory=list)       # fork-relative globs of code that is dead while the group is out
     live: list = field(default_factory=list)       # exceptions to dead
     literals: list = field(default_factory=list)   # string literals that only dead code uses
+    retires: list = field(default_factory=list)    # P15by.1: globs that are candidates even under a never-candidate folder and when referenced
 
 
 class Scope:
@@ -139,6 +141,12 @@ def load_scope(rules_path):
                     raise ValueError("%s: repeated group: %s" % (where, words[1]))
                 cur = Group(words[1])
                 groups[words[1]] = cur
+            elif head == "retire" and len(words) == 2:
+                if cur is None:
+                    raise ValueError("%s: retire outside a group" % where)
+                cur.retires.append(norm(words[1]))
+                cur.patterns.append(norm(words[1]))
+                patterns.append(norm(words[1]))
             elif head in ("dead-code", "live-code", "dead-literal") and len(words) == 2:
                 if cur is None:
                     raise ValueError("%s: %s outside a group" % (where, head))
@@ -161,6 +169,12 @@ def load_scope(rules_path):
 
 def is_protected(scope, rel):
     return any(fnmatch.fnmatchcase(rel, p) for p in scope.protects)
+
+
+def is_retired(scope, rel):
+    """P15by.1: a `retire` glob matches (a candidate that no reference keeps)."""
+    rel = norm(rel)
+    return any(fnmatch.fnmatchcase(rel, g) for grp in scope.groups.values() for g in grp.retires)
 
 
 def pattern_group(scope, rel):
@@ -476,6 +490,7 @@ class Result:
     keep: list = field(default_factory=list)     # sorted (rel path, reason)
     groups: dict = field(default_factory=dict)   # rel path -> [group names] (P11l)
     kept_groups: list = field(default_factory=list)
+    only_group: str = ""
 
 
 def collect_models(base_dir):
@@ -702,20 +717,24 @@ def write_kept_groups(path, groups):
             f.write(g + "\n")
 
 
-def build_list(hl_root, tf_dir, fork, import_script, rules, kept_groups=()):
+def build_list(hl_root, tf_dir, fork, import_script, rules, kept_groups=(), only_group=None):
     scope = load_scope(rules)
+    if only_group is not None and only_group not in scope.groups:
+        raise ValueError("unknown group: %s" % only_group)
     kept = [g for g in kept_groups if g in scope.groups]
     cands = candidates(hl_root, scope)
     cgroup = {c: pattern_group(scope, c) for c in cands}
+    if only_group is not None:
+        cands = {c for c in cands if cgroup[c] == only_group}
     listed = {c for c in cands if cgroup[c] not in kept}
     scan = Scan(hl_root, tf_dir, fork, import_script, scope)
     dead = dead_groups_of(scope, kept)
     keep = scan.keep_map(listed, dead)
-    result = Result(kept_groups=sorted(kept))
+    result = Result(kept_groups=sorted(kept), only_group=only_group or "")
     for c in sorted(cands):
         if cgroup[c] in kept:
             result.keep.append((c, "group kept: " + cgroup[c]))
-        elif c in keep:
+        elif c in keep and not is_retired(scope, c):
             result.keep.append((c, keep[c]))
         else:
             result.remove.append(c)
@@ -759,6 +778,8 @@ def render_list(result, hl_root):
             lines.append("  %-24s %6d files %12d bytes" % (grp, n, b))
         lines.append("")
     lines.append("kept groups: %s" % (", ".join(result.kept_groups) if result.kept_groups else "none"))
+    if result.only_group:
+        lines.append("only group: %s" % result.only_group)
     lines.append("%d files, %d bytes would be moved" % (len(result.remove), total))
     return "\n".join(lines) + "\n"
 
@@ -945,6 +966,7 @@ def main(argv=None):
     ap.add_argument("--filter-header")
     ap.add_argument("--restore-group")
     ap.add_argument("--unkeep-group")
+    ap.add_argument("--only-group")
     a = ap.parse_args(argv)
 
     if a.restore:
@@ -993,7 +1015,11 @@ def main(argv=None):
             for p in problems:
                 print("scope inconsistent: " + p, file=sys.stderr)
             return EXIT_SCOPE
-    result = build_list(a.hl_root, a.tf_dir, a.fork, a.import_script, a.rules, kept)
+    try:
+        result = build_list(a.hl_root, a.tf_dir, a.fork, a.import_script, a.rules, kept, a.only_group)
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return EXIT_USAGE
     text = render_list(result, a.hl_root)
     token = confirm_token(text)
 

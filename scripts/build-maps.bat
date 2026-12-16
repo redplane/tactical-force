@@ -1,5 +1,8 @@
 @echo off
 rem Compile Tactical Force maps with the PrimeXT tools (pxcsg, pxbsp, pxvis, pxrad) and publish them to dist\x64.
+rem P15by.1: a map whose name starts with tf_ is a TEST map. It is always kept in the test-map store %ROOT%\.tools\testmaps\x64\maps and is
+rem   published to dist\x64\tactical-force\maps only when bin\BUILD_KIND.txt of that install says "test" (scripts\build-game.bat x64 test installs
+rem   the store, the real build removes the tf_ maps). Every other map is published as before.
 rem Usage: scripts\build-maps.bat [-fast] [map ...]
 rem   map    base name(s) under content\tactical-force-src\maps\ (no extension). Default: every *.map there.
 rem          A <map>.pwf (SyPB waypoints) next to the source is copied next to the .bsp (P14g).
@@ -66,10 +69,25 @@ if "%FAST%"=="1" ("%DEV%\pxvis.exe" -dev 2 -fast "%M%" || exit /b 7) else ("%DEV
 if "%FAST%"=="1" ("%DEV%\pxrad.exe" -dev 2 "%M%" || exit /b 7) else ("%DEV%\pxrad.exe" -dev 2 -extra "%M%" || exit /b 7)
 "%PYTHON%" "%ROOT%\scripts\maps\bspcheck.py" "%M%.bsp" --require-deluxe --min-cubemaps 1 --require-worldlights || exit /b 9
 "%PYTHON%" "%ROOT%\scripts\maps\logcheck.py" compile "%M%.log" || exit /b 9
+set TFMAP=0
+echo %1| findstr /b /i /c:"tf_" >nul && set TFMAP=1
+if not "!TFMAP!"=="1" goto publishdist
+rem P15by.1: a tf_ map goes to the test-map store; dist only when the installed game is the test build
+set STORE=%ROOT%\.tools\testmaps\x64\maps
+if not exist "!STORE!" mkdir "!STORE!" || exit /b 4
+copy /y "%M%.bsp" "!STORE!\" >nul || exit /b 4
+if exist "%SRCMAPS%\%1.pwf" copy /y "%SRCMAPS%\%1.pwf" "!STORE!\" >nul || exit /b 4
+set INSTKIND=
+if exist "%ROOT%\dist\x64\%GAMEDIR%\bin\BUILD_KIND.txt" set /p INSTKIND=<"%ROOT%\dist\x64\%GAMEDIR%\bin\BUILD_KIND.txt"
+if /i "!INSTKIND!"=="test" goto publishdist
+echo test map %1 kept in !STORE! ^(not published: the installed game is not the test build; scripts\build-game.bat x64 test installs it^)
+goto publishtex
+:publishdist
 if not exist "%ROOT%\dist\x64\%GAMEDIR%\maps" mkdir "%ROOT%\dist\x64\%GAMEDIR%\maps"
 copy /y "%M%.bsp" "%ROOT%\dist\x64\%GAMEDIR%\maps\" >nul || exit /b 4
 rem P14g: a waypoint file (SyPB .pwf) next to the map source is published next to the .bsp
 if exist "%SRCMAPS%\%1.pwf" copy /y "%SRCMAPS%\%1.pwf" "%ROOT%\dist\x64\%GAMEDIR%\maps\" >nul || exit /b 4
+:publishtex
 xcopy /e /i /y /q "%STG%\textures" "%ROOT%\dist\x64\%GAMEDIR%\textures" >nul || exit /b 4
 if exist "%STG%\gfx\env" xcopy /e /i /y /q "%STG%\gfx\env" "%ROOT%\dist\x64\%GAMEDIR%\gfx\env" >nul || exit /b 4
 echo log: %M%.log

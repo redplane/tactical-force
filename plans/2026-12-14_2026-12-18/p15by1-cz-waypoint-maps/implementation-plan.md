@@ -1,6 +1,6 @@
 # P15by.1 - CZ maps with SyPB waypoints, de_crossfire retired, tf_ maps test-build only: implementation plan
 
-Status: PLAN, awaiting human approval. Design: `architecture-design.md` (same folder), approved by the human 2026-12-17 with every OQ default
+Status: IMPLEMENTED (plan approved by the human 2026-12-17; result section at the end). Design: `architecture-design.md` (same folder), approved by the human 2026-12-17 with every OQ default
 (OQ-1 keep as_oilrig / de_dust2_cz blocks; OQ-2 import the 4 maps with missing skies, never fake a sky; OQ-3 leave out the 36 quarantined HL
 files and 12 absent sounds, stop and ask if a map fails to load because of one; OQ-4 retire overviews/crossfire.* too; OQ-5 gate only tf_ maps;
 OQ-6 wiring line in CLAUDE.md and agent blocks; OQ-7 the human runs `--apply retired` himself, no agent touches D:\Games).
@@ -76,3 +76,32 @@ None (no database, no diagram).
 - The four missing-sky maps are imported as is, the look is shown in E5; no substitute sky.
 - Python missing on a machine -> CZ block skipped with a line (documented).
 - Evidence needs the CZ install at `C:\Games\Counter-Strike Condition Zero` and network once for the pinned waypoint download (raw.githubusercontent.com, pinned commit, SHA-256 checked, saved to a scratch folder).
+
+## Result (2026-12-17)
+
+Evidence files are in `evidence/` (text extracts, committed); full engine logs (19 MB) and the 1600x900 screenshots stay in the worktree's git-ignored
+`.tools\evidence-logs\` and `.tools\shots\` (not committed).
+
+- **Unit tests:** `python -I -m unittest discover -s scripts\assets\tests` 79 tests OK (new `test_cz_maps.py`, 6 new tests in `test_hl_unused_assets_v2.py`, no existing test edited);
+  `-s scripts\maps\tests` 125 OK.
+- **Manifest:** `scripts\assets\cz-maps.tsv`, 798 rows, 41 maps (SyPB commit `6d152c98`), 127 `gap` rows, 14 `dep` rows (the design's 134 counted per file differently).
+  `cz_maps.py fetch` downloaded all 41 `.pwf` from the pinned commit; each SHA-256 matched and the files are byte-identical to the architect's scratch copies.
+- **E2 import:** `41 of 41 installed, 344 files copied, 0 kept, 14 dependencies, 127 gaps`; second run `0 files copied`, every map "installed (0 copied)";
+  a hand-edited `de_nuke.bsp` was reported `kept` and not overwritten (`e2-*.txt`). This machine lacks the sources of 38 other pinned rows (exit 7 as before this task).
+- **E3/E4 loads (test build, MP `+maxplayers 8 +tf_bot_quota 6`, then SP):** all 43 maps (41 new + as_oilrig + de_dust2_cz) loaded with no `Host_Error`, `TFNAV load map=<m> nodes=N` for every one,
+  bots running (`TFBOT` lines) and `logcheck engine --no-world-lights` exit 0. `cs_italy_cz` and `cs_militia_cz` were still loading at the 25 s mark (first-load cost) and
+  passed at 70 s (`load-mp-rerun-70s.txt`). SP: de_dust2, cs_italy, de_torn_cz load with `TFNAV ... nodes=` (`load-sp.txt`). No map failed because of a left-out file (OQ-3 not triggered):
+  the quarantined HL sprites / sounds and the 12 absent CZ sounds only print the engine's `Could not load model/sound ...` lines.
+- **E5 screenshots** (`.tools\shots\`): `de_dust2`, `cs_italy_cz`, `de_torn` normal; `de_aztec_cz` (missing sky `jungle`) shows the engine's default light-blue cloud sky when looking up
+  (`de_aztec_cz_shot0001.png`), not black; `de_stadium_cz` (`london`), `cs_office_cz` (`winter_xbox`), `de_inferno_cz` (`night2`) spawn indoors or in the dark, the sky is not in view.
+- **E6 real build:** `build-game.bat x64` printed `test maps: 7 moved out of the real game`, `maps\` holds no tf_ file, `kind=game`; SP `de_dust2` loads, `maps tf_` finds nothing,
+  `map tf_lighttest` -> `Error: map tf_lighttest doesn't exist`; MP listen server `de_dust2` plus a second client instance (`TF_INSTANCE=c2`) joined (`TFTEAM join player=2`), no Host_Error;
+  real-build MP loads of `de_torn` and `cs_downed_cz` OK. (The Create Server list is a menu screen the harness cannot drive; the engine's `maps` and `map` commands were used instead.)
+- **E7 test build:** `install-test-maps.bat x64 test` copies the 7 tf_ files (`7 installed`); `tf_lighttest` and `tf_breaktest` (with its `.pwf`, `nodes=69`) load; `tf_test_flashbang 1` on `tf_flashtest`
+  ran its path and blast checks (not skipped). Its 3 FAIL checks are grenade carry-count checks (max 2), stale since P15bv.4 (max carry 5), unrelated to maps; not touched.
+- **E8 build-maps:** test kind installed -> tf_ map to the store and dist; real kind installed -> store only plus the "kept in ... not published" message; a non-tf_ map (probe copy `xx_probe`, removed) published to dist only;
+  empty store -> `test maps: none built yet`.
+- **E9:** `clean-hl-dev-install.bat --list retired` (read-only, `D:\Games`): `maps/de_crossfire.bsp`, `maps/de_crossfire.txt`, `overviews/crossfire.{bmp,tga,txt}` (5 files, 4659473 bytes), token `ea1f7ee25f97920aa6ccea7d4cc82eb67118c66fb71287887afe589783925268`
+  (computed with the human's quarantine folder for the kept-groups file; the human re-lists before applying). Never `--apply`ed by me.
+- **E10:** `git grep -i crossfire -- scripts README.md docs`: only the `retired` group, its tests and the README / tool text that explain the retirement (the old usage lines are gone).
+- Engine runtime files (`xash3d.exe`, `xash.dll`, ...) in the worktree dist were copied (read only) from the existing stock engine build instead of rebuilding the engine.

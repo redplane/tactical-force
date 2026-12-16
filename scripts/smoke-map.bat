@@ -22,7 +22,7 @@ if "%SECS%"=="" set SECS=60
 if not exist "%HL_ROOT%\valve\liblist.gam" (echo Half-Life data not found in "%HL_ROOT%\valve". Set HL_ROOT. & exit /b 5)
 if not exist "%DIST%\xash3d.exe" (echo Engine not built: run scripts\build-engine.bat x64 & exit /b 5)
 if not exist "%DIST%\tactical-force\bin\server_amd64.dll" (echo Game not built: run scripts\build-game.bat & exit /b 5)
-if not exist "%DIST%\tactical-force\maps\%MAP%.bsp" (echo Map not built: run scripts\build-maps.bat %MAP% & exit /b 5)
+if not exist "%DIST%\tactical-force\maps\%MAP%.bsp" (echo Map not built: run scripts\build-maps.bat %MAP% ^(a tf_ map is installed only by scripts\build-game.bat x64 test^) & exit /b 5)
 
 cd /d "%DIST%" || exit /b 1
 if exist engine.log del /q engine.log

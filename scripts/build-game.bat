@@ -10,7 +10,8 @@ rem   TF_BUILD_KIND               game or test, used when no kind argument is gi
 rem   VCPKG_ROOT                  vcpkg to use. Default: the one set by vcvars (Visual Studio bundled),
 rem                               else the game\primext\external\vcpkg submodule (bootstrapped here).
 rem   VCPKG_DEFAULT_BINARY_CACHE  vcpkg binary cache. Default: %ROOT%\.tools\vcpkg-cache.
-rem Exit codes: 1 usage/arch/unknown kind, 2 configure, 3 build, 4 content copy, 5 missing submodule or toolchain.
+rem   tf_ test maps (P15by.1): game moves dist\<arch>\tactical-force\maps\tf_*.* into .tools\testmaps\<arch>\maps; test copies them back (scripts\install-test-maps.bat).
+rem Exit codes: 1 usage/arch/unknown kind, 2 configure, 3 build, 4 content copy (or the test-map move/copy), 5 missing submodule or toolchain.
 setlocal
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -58,6 +59,8 @@ xcopy /e /i /y /q "%ROOT%\content\%GAMEDIR%" "%DST%" >nul || exit /b 4
 rem Dev assets (HK USP models, sounds, HUD sprites) come from the developer's own copies; never committed. A failure only warns.
 call "%~dp0import-dev-assets.bat" %ARCH%
 if errorlevel 1 echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat)
+rem P15by.1: tf_ test maps are test-build only: the real game moves them out of the install, the test game installs them from the store.
+call "%~dp0install-test-maps.bat" %ARCH% %KIND% || exit /b 4
 rem P14e: record which kind is installed (run.bat prints it, TF_EXPECT_KIND checks it).
 if not exist "%DST%\bin" mkdir "%DST%\bin"
 <nul set /p "=%KIND%" > "%DST%\bin\BUILD_KIND.txt"

@@ -842,7 +842,7 @@ detail textures, .res; game-code changes.
 ### Priority and build order
 | Order | Task | Feature | MoSCoW | Depends on | Status |
 |---|---|---|---|---|---|
-| 1 | p15by1-cz-waypoint-maps | F15by.1 | Must | none open | plan awaiting approval |
+| 1 | p15by1-cz-waypoint-maps | F15by.1 | Must | none open | implemented (PR in review) |
 
 ### Open questions
 None open (OQ-1 to OQ-7 decided by the human 2026-12-17).

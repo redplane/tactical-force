@@ -343,6 +343,106 @@ class CliV2(unittest.TestCase):
             self.assertEqual(before, snapshot(f.hl))
 
 
+SCOPE_RETIRE = SCOPE_V2 + """\
+group retired
+retire maps/de_crossfire.bsp
+retire maps/de_crossfire.txt
+retire overviews/crossfire.*
+"""
+
+
+class RetireP15by1(unittest.TestCase):
+    """P15by.1: the `retire` directive and --only-group."""
+
+    def build(self, t):
+        f = fake_v2(t, SCOPE_RETIRE)
+        f.v("maps/de_crossfire.bsp", make_bsp(""))
+        f.v("maps/de_crossfire.txt", b"txt")
+        f.v("overviews/crossfire.bmp", b"bmp")
+        f.v("maps/de_dust.bsp", make_bsp(""))
+        f.v("sound/zombie/a.wav")
+        return f
+
+    def run_cli(self, argv):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = hua.main(argv)
+        return code, out.getvalue(), err.getvalue()
+
+    def args(self, f, *extra):
+        return ["--hl-root", f.hl, "--tf-dir", f.tf, "--fork", f.fork, "--import-script", f.imp, "--rules", f.rules] + list(extra)
+
+    def test_retire_under_maps_is_candidate(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = self.build(t)
+            res = hua.build_list(f.hl, f.tf, f.fork, f.imp, f.rules)
+            self.assertIn("maps/de_crossfire.bsp", res.remove)
+            self.assertIn("maps/de_crossfire.txt", res.remove)
+            self.assertIn("overviews/crossfire.bmp", res.remove)
+            self.assertNotIn("maps/de_dust.bsp", res.remove)          # maps/ stays a never-candidate folder
+            self.assertEqual(res.groups["maps/de_crossfire.bsp"], ["retired"])
+
+    def test_retire_ignores_references(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = self.build(t)
+            # a map that names the file and a mod text that names it: still listed
+            f.v("maps/other.bsp", make_bsp('{ "classname" "worldspawn" "model" "maps/de_crossfire.bsp" }'))
+            with open(os.path.join(f.tf, "list.txt"), "w") as fh:
+                fh.write("maps/de_crossfire.bsp\n")
+            res = hua.build_list(f.hl, f.tf, f.fork, f.imp, f.rules)
+            self.assertIn("maps/de_crossfire.bsp", res.remove)
+            self.assertNotIn("maps/de_crossfire.bsp", [k for k, _ in res.keep])
+
+    def test_retire_outside_group_is_error(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = write(os.path.join(t, "r.txt"), "retire maps/x.bsp\n")
+            with self.assertRaises(ValueError):
+                hua.load_scope(p)
+
+    def test_only_group_filters_list_and_token(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = self.build(t)
+            full = hua.build_list(f.hl, f.tf, f.fork, f.imp, f.rules)
+            part = hua.build_list(f.hl, f.tf, f.fork, f.imp, f.rules, (), "retired")
+            self.assertEqual(part.remove, ["maps/de_crossfire.bsp", "maps/de_crossfire.txt", "overviews/crossfire.bmp"])
+            self.assertIn("sound/zombie/a.wav", full.remove)
+            tf_full = hua.confirm_token(hua.render_list(full, f.hl))
+            tf_part = hua.confirm_token(hua.render_list(part, f.hl))
+            self.assertNotEqual(tf_full, tf_part)
+            q = os.path.join(t, "q")
+            code, _, _ = self.run_cli(self.args(f, "--apply", "--only-group", "retired", "--quarantine", q, "--confirm", tf_full))
+            self.assertEqual(code, hua.EXIT_CONFIRM)
+            self.assertTrue(os.path.exists(os.path.join(f.valve, "maps", "de_crossfire.bsp")))
+            code, out, _ = self.run_cli(self.args(f, "--list", "--only-group", "retired"))
+            self.assertEqual(code, 0)
+            self.assertIn("confirm token: " + tf_part, out)
+            self.assertNotIn("zombie", out.split("In-scope files")[0])
+
+    def test_only_group_unknown(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = self.build(t)
+            code, _, err = self.run_cli(self.args(f, "--list", "--only-group", "nonsense"))
+            self.assertEqual(code, hua.EXIT_USAGE)
+            self.assertIn("unknown group", err)
+
+    def test_apply_and_restore_retired(self):
+        with tempfile.TemporaryDirectory() as t:
+            f = self.build(t)
+            part = hua.build_list(f.hl, f.tf, f.fork, f.imp, f.rules, (), "retired")
+            token = hua.confirm_token(hua.render_list(part, f.hl))
+            q = os.path.join(t, "q")
+            code, _, _ = self.run_cli(self.args(f, "--apply", "--only-group", "retired", "--quarantine", q, "--confirm", token))
+            self.assertEqual(code, 0)
+            for rel in part.remove:
+                self.assertFalse(os.path.exists(os.path.join(f.valve, rel)))
+            self.assertTrue(os.path.exists(os.path.join(f.valve, "sound", "zombie", "a.wav")))      # other groups untouched
+            self.assertTrue(os.path.exists(os.path.join(f.valve, "maps", "de_dust.bsp")))
+            scope = hua.load_scope(f.rules)
+            self.assertEqual(hua.restore_group("retired", q, scope), 3)
+            with open(os.path.join(f.valve, "maps", "de_crossfire.bsp"), "rb") as fh:
+                self.assertEqual(fh.read(), make_bsp(""))
+
+
 if __name__ == "__main__":
     unittest.main()
 
