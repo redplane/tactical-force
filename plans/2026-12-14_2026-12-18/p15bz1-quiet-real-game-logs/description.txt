@@ -1,0 +1,33 @@
+P15bz.1 - The real game starts and plays without debug log output; agents' evidence runs keep their logs
+(the human's request, 2026-12-17, relayed by the coordinator; written by the architect because there was no product-owner
+pass, to be reviewed and owned by the product-owner)
+
+Feature: F15bz.1 (quiet real game).
+Depends on: P14e (real build vs test build, bin\BUILD_KIND.txt), P15at (crash capture in scripts\start-unfocused.ps1 reads
+engine.log), P15bi.2 (TF_INSTANCE second client). No open dependency.
+
+THE HUMAN'S REQUEST (2026-12-17, as relayed)
+"I used these commands:
+  scripts\build-game.bat
+  scripts\run.bat x64
+When I start the game, it prints a lot of debug logs, remove those logs for me."
+
+CONTEXT
+- scripts\build-game.bat with no argument builds the real game (kind=game). scripts\run.bat always starts the engine with
+  -dev 2 -log -console, so the engine's developer messages and every TF... diagnostic line print to the console and, while
+  playing, scroll over the top-left of the screen for 3 s each.
+- Agents' evidence and smoke runs need those logs (TFBUILD kind=..., TF... lines, the crash stack in engine.log).
+
+ACCEPTANCE (proposed by the architect, for the product-owner to confirm)
+- Given the real game built with scripts\build-game.bat and started with plain scripts\run.bat x64 (no TF_... variable set),
+  when the human plays a single-player map and a multiplayer game made with Create server (with bots), then no debug text
+  appears on screen (no lines scrolling over the top-left) from start-up to quitting, in both SP and MP.
+- Given the same run, then the game behaves exactly as before (only the log output changes).
+- Given an agent's evidence or smoke run (TF_NO_MOUSE=1), or the test build, or TF_DEV_LOG=1, then the logs are as verbose
+  as today (the TFBUILD, TFVERSION and every other TF... line, engine developer messages, engine.log).
+- Given the real game crashes in a plain run, then engine.log still holds the crash stack (subject to the human's answer
+  to the open question on engine.log).
+- Given the test build, when the HUD is drawn, then each HUD panel box line (TFHUD box ...) is logged once per box and
+  screen size, not every frame.
+
+OPEN QUESTIONS FOR THE HUMAN: see architecture-design.md, "Open questions for the human".
