@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 18, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, C4, AWP, M3, FAMAS G2, AUG A1, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 18, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, C4, AWP, M3, FAMAS G2, AUG A3, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -16,7 +16,7 @@ rem   TF_CZ_ROOT        a Condition Zero install (its cstrike folder holds maps\
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
-rem   TF_AUGA1_SOUND_DIR  the AUG A1 download's sound\weapons folder (holds aug-1.wav and aug\*.wav; P15w). Default: %USERPROFILE%\Downloads\twinke_masta_aug_on_drzoidburg_anima\sound\weapons
+rem   TF_AUGA3_SOUND_DIR  the AUG A3 download's sound\weapons\aug folder (holds aug-1.wav and the six aug_*.wav; P15ca.1, replaces TF_AUGA1_SOUND_DIR; read as data only). Default: %USERPROFILE%\Downloads\csgo_aug\GO_AUG\cstrike\sound\weapons\aug
 rem   TF_AR10_ADDON_DIR the AR-10 Ultra Pack's cstrike folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). Default: %USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
@@ -47,8 +47,8 @@ rem   TF_FIVESEVEN_SOUND_DIR the Five-seveN sound download's sound\weapons\fives
 rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder (holds galil-1.wav, Boltpull.wav, Clipout.wav, Clipin.wav; P15br.1, supersedes the P15ay.2 z7_galil_mar_1 sounds; read as data only). Default: %USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 359: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 359 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 359 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 361: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
+rem Exit codes: 0 all 361 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 361 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -80,7 +80,7 @@ if "%CS_ROOT%"=="" set CS_ROOT=C:\Games\Counter-Strike Half-Life Edition
 if "%TF_CZ_ROOT%"=="" set "TF_CZ_ROOT=C:\Games\Counter-Strike Condition Zero"
 if "%HL_ROOT%"=="" set HL_ROOT=D:\Games
 if "%TF_FAMAS_ADDON_DIR%"=="" set TF_FAMAS_ADDON_DIR=%USERPROFILE%\Downloads\famasrel
-if "%TF_AUGA1_SOUND_DIR%"=="" set TF_AUGA1_SOUND_DIR=%USERPROFILE%\Downloads\twinke_masta_aug_on_drzoidburg_anima\sound\weapons
+if "%TF_AUGA3_SOUND_DIR%"=="" set "TF_AUGA3_SOUND_DIR=%USERPROFILE%\Downloads\csgo_aug\GO_AUG\cstrike\sound\weapons\aug"
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
@@ -266,37 +266,43 @@ goto famas_done
 echo FAMAS G2 skipped: a source is missing or differs; no FAMAS file installed
 :famas_done
 
-rem ---- AUG A1 (P15w; replaces the AUG A2 of P12r). The models are the human's own (call :skin aug-a1 aug at the end: build_aug\{v,p}_aug.mdl, right-handed, the named 11-animation set).
-rem The sounds are from the third-party "twinke_masta_aug_on_drzoidburg_anima" download (TF_AUGA1_SOUND_DIR; no credits file: personal use, dev install only, never committed): aug-1.wav is the main
-rem fire sound; the v_ model plays the other four from its baked paths weapons\aug\BoltBack, BoltDownFoward, MagOut and MagIn .wav, kept under their names. The dry-fire click, zoom click and select icons are
-rem from the Counter-Strike install, the reticle from the high resolution scopes pack. The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block (no two rows share a destination).
-rem ALL-OR-NOTHING like the other weapon blocks: all 10 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied.
-set R=%TF_AUGA1_SOUND_DIR%
+rem ---- AUG A3 (P15ca.1; replaces the AUG A1 of P15w). The models are the human's own (call :skin aug-a3 at the end: build_aug-a3\{v,p}_aug-a3.mdl, right-handed, the named 11-animation set,
+rem the P15bu.1 view-model block fov 74).
+rem The sounds are from the third-party CS:GO AUG download "csgo_aug" (TF_AUGA3_SOUND_DIR; personal use, dev install only, never committed): aug-1.wav is the main fire sound, 16-bit stereo, installed
+rem as 16-bit PCM mono through :convert (a 3D sound is attenuated by distance only when it is mono); the v_ model plays the other six from its baked paths weapons\aug-a3\aug_draw, aug_boltpull,
+rem aug_boltslap, aug_clipout, aug_clipin and aug_cliptap .wav (all mono, copied under those names). The dry-fire click, zoom click and select icons are from the Counter-Strike install, the reticle
+rem from the high resolution scopes pack. The 5.56 NATO shell, pick-up pair and HUD icon belong to the FAMAS block (no two rows share a destination).
+rem ALL-OR-NOTHING like the other weapon blocks: all 12 sources are checked (existence and SHA-256) first, only if all pass are the 12 files installed (1 converted, 11 copied).
+set R=%TF_AUGA3_SOUND_DIR%
 set M3OK=1
-call :check "%R%\aug-1.wav" aec8078ea0f038ededaf2710a41c472d53819439768a640c6b8cc0812929364f
-call :check "%R%\aug\BoltBack.wav" 98609e43fd339c1151b7856b1e399519e5dc5a8c7b4543d52482ab6a6650564c
-call :check "%R%\aug\BoltDownFoward.wav" 280f2c34a2feac1f48b474ad2f5b95c09d8b509dbe1cc6b2bdc806b52120f86e
-call :check "%R%\aug\MagOut.wav" de24412f98c66cd5ba51b2d85db80768426efaf33c3f3201751417baff9689ca
-call :check "%R%\aug\MagIn.wav" 79aa78a28527f12cdf28312a33c24c3d73477498dbd4ca19df6bcd78631d7ca1
+call :check "%R%\aug-1.wav" 3a452f4a25891019fad39ac5389683cf8d503c011127c67a1a4b22817ff3732a
+call :check "%R%\aug_draw.wav" 1a8bf18c3171df1d2c2a62f1f8b1935717acf5d2149abce1beb5d2dba9649897
+call :check "%R%\aug_boltpull.wav" fe68427213992d10f5cd99d65e3ff948dd7767d3787b5492d72931ef91ffd67e
+call :check "%R%\aug_boltslap.wav" 1c2224f7c27d43e19a382d6ef376702c1ff08832864ebbf523b413bfbd5b740a
+call :check "%R%\aug_clipout.wav" 1861dd0a5edc7d386a2332b0888f6bcf3168414df99de8116e7963231f3e33c6
+call :check "%R%\aug_clipin.wav" 8720924da2bb5c85eb9e022c8f7cd71afcee3d5ad64da64dcd31c5fb27e2d2b7
+call :check "%R%\aug_cliptap.wav" 098347124316ca5d821e4d0e8865223598331c0b48d74cf1b3babb6e1c55d01c
 call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
 call :check "%CS%\sound\weapons\zoom.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
 call :check "%CS%\sprites\640hud14.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
 call :check "%CS%\sprites\640hud15.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
 call :check "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
 if not "!M3OK!"=="1" goto aug_skipped
-call :row "%R%\aug-1.wav" "sound\weapons\aug-a1\aug-a1.wav" aec8078ea0f038ededaf2710a41c472d53819439768a640c6b8cc0812929364f
-call :row "%R%\aug\BoltBack.wav" "sound\weapons\aug\BoltBack.wav" 98609e43fd339c1151b7856b1e399519e5dc5a8c7b4543d52482ab6a6650564c
-call :row "%R%\aug\BoltDownFoward.wav" "sound\weapons\aug\BoltDownFoward.wav" 280f2c34a2feac1f48b474ad2f5b95c09d8b509dbe1cc6b2bdc806b52120f86e
-call :row "%R%\aug\MagOut.wav" "sound\weapons\aug\MagOut.wav" de24412f98c66cd5ba51b2d85db80768426efaf33c3f3201751417baff9689ca
-call :row "%R%\aug\MagIn.wav" "sound\weapons\aug\MagIn.wav" 79aa78a28527f12cdf28312a33c24c3d73477498dbd4ca19df6bcd78631d7ca1
-call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\aug-a1\dryfire_aug-a1.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\aug-a1\zoom_aug-a1.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
-call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\aug-a1\select_aug-a1.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
-call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\aug-a1\select-active_aug-a1.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
-call :row "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" "sprites\weapons\aug-a1\scope_aug-a1.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
+call :convert "%R%\aug-1.wav" "sound\weapons\aug-a3\aug-a3.wav" 3a452f4a25891019fad39ac5389683cf8d503c011127c67a1a4b22817ff3732a d25d6582c45763fefc969941231d8ea7f8210011d1d4a2052640dde2cfc3d3c6
+call :row "%R%\aug_draw.wav" "sound\weapons\aug-a3\aug_draw.wav" 1a8bf18c3171df1d2c2a62f1f8b1935717acf5d2149abce1beb5d2dba9649897
+call :row "%R%\aug_boltpull.wav" "sound\weapons\aug-a3\aug_boltpull.wav" fe68427213992d10f5cd99d65e3ff948dd7767d3787b5492d72931ef91ffd67e
+call :row "%R%\aug_boltslap.wav" "sound\weapons\aug-a3\aug_boltslap.wav" 1c2224f7c27d43e19a382d6ef376702c1ff08832864ebbf523b413bfbd5b740a
+call :row "%R%\aug_clipout.wav" "sound\weapons\aug-a3\aug_clipout.wav" 1861dd0a5edc7d386a2332b0888f6bcf3168414df99de8116e7963231f3e33c6
+call :row "%R%\aug_clipin.wav" "sound\weapons\aug-a3\aug_clipin.wav" 8720924da2bb5c85eb9e022c8f7cd71afcee3d5ad64da64dcd31c5fb27e2d2b7
+call :row "%R%\aug_cliptap.wav" "sound\weapons\aug-a3\aug_cliptap.wav" 098347124316ca5d821e4d0e8865223598331c0b48d74cf1b3babb6e1c55d01c
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\aug-a3\dryfire_aug-a3.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sound\weapons\zoom.wav" "sound\weapons\aug-a3\zoom_aug-a3.wav" 15bc0611f8e78fb5cfa360cf1b821973cf025ea2d32db90171420804be3fd9ef
+call :row "%CS%\sprites\640hud14.spr" "sprites\weapons\aug-a3\select_aug-a3.spr" 553e8bbc844f30b0452336a939f122c83396cae24d194ae11c2e2c12f898a41d
+call :row "%CS%\sprites\640hud15.spr" "sprites\weapons\aug-a3\select-active_aug-a3.spr" 50844dc10cb16960ddf734515b5357fd410cb10b79bc803987702b14c9ad8d66
+call :row "%TF_SCOPE_ADDON_DIR%\scope_aug.spr" "sprites\weapons\aug-a3\scope_aug-a3.spr" 70af7b63a45c0bbefbebdd6dee2d4e135c93c82291d9ad3d0aa0feb56d6e2441
 goto aug_done
 :aug_skipped
-echo AUG A1 skipped: a source is missing or differs; no AUG A1 sound or sprite installed
+echo AUG A3 skipped: a source is missing or differs; no AUG A3 sound or sprite installed
 :aug_done
 
 rem ---- AR-10 (P12s). Its v_ and p_ models are replaced by the human's (the "call :skin ar-10" line at the end, P15ab).
@@ -379,7 +385,7 @@ rem The sounds: the fire sound and the mechanical clicks are the human's "mp5pac
 rem Counter-Strike's generic de_deploy.wav; the dry-fire click and the select icons are from the Counter-Strike install. The 9 mm HUD icon and shell come from the 9 mm ammo block (install it too).
 rem The v_ model plays its sounds from baked paths weapons/mp5/mp5_<role>.wav (mp5_draw, mp5_retract, mp5_boltpull, mp5_boltrelease, mp5_clipout, mp5_clipin), so those six files stay in sound\weapons\mp5\ (NOT mp5-navy, unless the model is recompiled) and follow the model, not the
 rem <role>_mp5.wav convention (accepted deviation, design D12). Stand-ins the human may replace: draw <- de_deploy.wav, retract <- mp5_safety.wav, bolt release <- mp5_boltslap.wav.
-rem ALL-OR-NOTHING like the MP7: all 10 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied. A missing sound only prints a console warning in the game.
+rem ALL-OR-NOTHING like the MP7: all 12 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied. A missing sound only prints a console warning in the game.
 set P=%TF_MP5_PACKAGE_DIR%\sound\weapons
 set M3OK=1
 call :check "%P%\mp5-1.wav" f2ee7ff08b05aefe0906834b0ab7666f39404da8da2ec1bf0746c1fb7655e233
@@ -702,7 +708,7 @@ rem ---- M4A1 (P15ao). The models are the human's own right-handed v_ and p_ mod
 rem The sounds come from the human's sound pack (TF_M4A1_SOUND_DIR, the pack the v_ model came from; read as data, nothing in it is run): the unsilenced shot m4a1_unsil-1.wav, and the six sounds the v_ model plays
 rem from baked paths (weapons/m4a1/m4a1_Deploy, _Boltpull, _Clipout, _Magtap, _Clipin, _Boltforward .wav, kept under the model's names). The pack has no Magtap and no Boltforward file: m4a1_magin.wav plays as
 rem Magtap and m4a1_boltrelease.wav as Boltforward (the human's choice, 2026-12-08). The dry-fire click and the select icons are from the Counter-Strike install. The 5.56 NATO shell, HUD icon and pick-up pair come from the FAMAS block.
-rem ALL-OR-NOTHING like the other weapon blocks: all 10 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied.
+rem ALL-OR-NOTHING like the other weapon blocks: all 12 sources are checked (existence and SHA-256) first, only if all pass are the 10 files copied.
 set M3OK=1
 call :check "%TF_M4A1_SOUND_DIR%\m4a1_unsil-1.wav" 4572a6c631f3ce0308c9ad8e21fbe48ba5b75f2a3fbb42c2d10209cf246f3a4b
 call :check "%TF_M4A1_SOUND_DIR%\m4a1\m4a1_deploy.wav" 675f0d511733196c8571a58f2a9f940d6a64b0af5d24ab7297c80f5ccbddb707
@@ -1120,7 +1126,8 @@ rem P15ap: the Scout; the skins folder uses the code itself (build_scout\v_scout
 call :skin scout
 rem P15u: the AK-47; the skins folder uses the code itself (build_ak-47\v_ak-47.mdl)
 call :skin ak-47
-call :skin aug-a1 aug
+rem P15ca.1: the AUG A3 v_ and p_ models (build_aug-a3, the skins folder uses the code itself; the v_ carries the P15bu.1 view-model block)
+call :skin aug-a3
 rem 2026-12-05: the AWP v_ model on the named 11-animation set (build_awp\v_awp.mdl); the skins folder has no p_awp.mdl yet, so that line prints SKIP and the CSO2 p_ model above stays
 call :skin awp
 rem 2026-12-05 (P15ab): the AR-10 v_ and p_ models on the named 11-animation set (build_ar-10), over the AR-10 Ultra Pack models above; the pack's sounds stay
@@ -1171,7 +1178,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 359 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 361 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
