@@ -1,0 +1,24 @@
+P15ca.3 - A loadout change made during a draw shows the new weapon's draw (the human's direct request, 2026-12-17; written by the architect at the
+coordinator's request, no product-owner pass, authorized by the human as a one-off)
+
+Depends on: P15ca.2 (the server-switch scope; same root cause). Builds on: P15aq (loadouts, the in-game change), P15p (named draw, draw_initial).
+
+THE HUMAN'S REPORT (2026-12-17)
+"If the player changes loadout while a weapon is playing its draw animation, the new loadout's weapon does not play its draw animation. Find the root
+cause. SP and MP."
+
+USER STORY
+As a player, when I change my loadout in game, I want the weapon of the new loadout to come up with its draw animation, whatever my old weapon was doing.
+
+ACCEPTANCE CRITERIA
+- Given a player whose weapon is playing draw or draw_initial (for example right after spawning), when he applies a different loadout and the change is
+  allowed, then the weapon put in his hand plays its draw animation from the first frame (draw_initial for a newly given gun) and cannot fire before it
+  ends.
+- The same when the old weapon is idle, reloading, firing or holstering, when the new loadout keeps the same primary class (the same model), and when
+  the weapon put in hand is the knife or the ballistic shield.
+- Single-player and multiplayer behave the same, on the listen-server host and on a second client.
+- A refused change (verdict not Allowed) and an unchanged loadout ("same") change nothing: no draw is replayed.
+- The root cause is written in the plan and covered by a self-test that fails before the fix.
+
+OUT OF SCOPE
+The loadout rules (where and when a change is allowed), the menu, the cooldown.
