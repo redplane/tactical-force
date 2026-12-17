@@ -1,0 +1,23 @@
+================================================================================
+================================================================================
+TFVMANIM seq=2 model=models/weapons/knife/v_knife.mdl t=1.092
+TFVMANIM seq=0 model=models/weapons/knife/v_knife.mdl t=2.030
+TFVMANIM seq=0 model=models/weapons/knife/v_knife.mdl t=2.046
+===SP STAGES 
+TFLOADOUTTEST single-player draw-after-last-grenade: FAIL case 0: the draw of weapon_hkusp was not sent to the owner (0 -> 0)
+TFVMANIM seq=2 model=models/weapons/hk-usp/v_hk-usp.mdl t=11.218
+TFLOADOUTTEST single-player draw-after-retire-pending: FAIL the knife's draw was not sent to the owner (0 -> 0)
+TFLOADOUTTEST single-player draw-after-drop: FAIL the USP's draw was not sent to the owner (0 -> 0)
+TFVMANIM seq=3 model=models/weapons/hk-usp/v_hk-usp.mdl t=11.548
+TFLOADOUTTEST single-player no-force-own-switch: ok
+TFLOADOUTTEST single-player no-force-spawn: ok
+TFLOADOUTTEST single-player scope-nesting: FAIL depth is not 1
+TFLOADOUTTEST single-player knife-dropchain: ok
+TFVMANIM seq=2 model=models/weapons/knife/v_knife.mdl t=12.216
+TFLOADOUTTEST single-player refuse-shot: clip 30 -> 30
+TFLOADOUTTEST single-player refuse-shot: ok
+TFVMANIM seq=3 model=models/weapons/ak-47/v_ak-47.mdl t=12.382
+TFLOADOUTTEST single-player change: ok
+===SP DONE 
+================================================================================
+================================================================================

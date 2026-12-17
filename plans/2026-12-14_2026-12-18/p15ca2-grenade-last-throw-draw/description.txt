@@ -1,0 +1,26 @@
+P15ca.2 - After the last grenade is thrown, the weapon selected next plays its draw (the human's direct request, 2026-12-17; written by the architect
+at the coordinator's request, no product-owner pass, authorized by the human as a one-off)
+
+Depends on: none open. Builds on: P15ac / P15af (grenades, the last-grenade retire), P15p (named draw, draw_initial), P14z (one GetNextBestWeapon for SP and MP).
+
+THE HUMAN'S REPORT (2026-12-17)
+"After throwing the LAST grenade, the next weapon that is auto-selected does not play its draw (or draw_initial) animation. Find the root cause. SP and MP."
+
+USER STORY
+As a player, when I throw my last grenade, I want the weapon that comes up next to be drawn with its draw animation, so that the switch looks and times
+like every other switch.
+
+ACCEPTANCE CRITERIA
+- Given a player with one grenade left (M61 or flashbang) and another weapon (knife, pistol or primary), when he throws it, then the weapon selected next
+  plays its draw animation from the first frame (draw_initial if it was never drawn in this life, draw_empty if it is empty, else draw), and cannot fire
+  before that draw ends.
+- The same holds for the knife (melee set draw) and the ballistic shield (shield set draw).
+- The same holds in single-player and in multiplayer, on the listen-server host and on a second client (cl_lw 1, the default), and with cl_lw 0.
+- The other server-made switches behave the same way: dropping the weapon in hand (G) and picking a weapon up into an empty hand play the next weapon's
+  draw from the first frame, whatever animation the previous weapon was in.
+- A switch the player makes himself (slot keys, mouse wheel, last-weapon key) is unchanged: one draw, never two, no restart.
+- A grenade still never plays a dry-fire sound; throwing a grenade that is not the last still re-draws the next grenade as today.
+- The root cause is written in the plan and covered by a self-test that fails before the fix.
+
+OUT OF SCOPE
+Changing the grenade throw, the switch timing, or the animation sets.
