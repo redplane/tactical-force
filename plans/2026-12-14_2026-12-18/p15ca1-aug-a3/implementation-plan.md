@@ -27,3 +27,9 @@ Existing self-tests are renamed mechanically and all stay green: `TestAugA3` (`t
 
 ## Evidence (test build, own worktree dist, `TF_NO_MOUSE=1`, `TF_LOADOUT_DIR=<worktree>\.tools\loadout`, `TF_EXPECT_KIND=test`)
 Import log, self-test totals, SP and MP runs (first person idle / draw_initial / reload / shot / zoom, third person, back, ground), armoury item 7, a stored `weapon_auga1` profile loading as the AUG A3, real-build smoke run (`scripts\smoke-map.bat`). Screenshots (small JPGs) in `evidence/`.
+
+## Outcome notes (developer, after implementation)
+- Rows: `weapon_aug.json` back `{ 6.6, -44.8, -51.1 } / { -0.1, 8.9, -73.9 }` (`tf_dev_backweapon_fit aug-a3 0`, nearest gap 0.01 u, flat side 0.2 degrees off the back), ground `{ -0.7, -42.9, 50.5 } / { -0.1, 2.5, -170.5 }` (`tf_dev_groundweapon_start aug-a3 save`).
+- Extra existing-test changes found while running (flagged): `tf_weapon_registry integrity` (naming rule class = weapon_ + code without hyphens gets the one exception aug-a3 -> weapon_aug), `P13l ... tf-base-61 constants` fixture (AUG row replaced by the A3 row), `tf_trigger_selftest` AUG fallback shoot 1.457 s -> 0.886 s lines.
+- Pre-existing failures not from this task: 4 P13l / P13p log-capture checks in `tf_weapons_selftest` (the TFDATA warning moved to `Con_DPrintf` in P15bz.1); `tf_hud_selftest` crashes in `TestArmourReadout` (`CHudHealth::VidInit`) when run from a startup cfg (not run in the evidence).
+- Evidence folder: scratch cfgs, selftest summary, SP / MP logs, first-person, back and ground screenshots (JPG), import hashes.
