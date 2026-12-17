@@ -1,0 +1,25 @@
+P15ca.4 - Kill feed names in team colours: Rebels red, Special Force blue (the human's direct request, 2026-12-17; written by the architect at the
+coordinator's request, no product-owner pass, authorized by the human as a one-off)
+
+Depends on: none open. Builds on: P15c (teams), P15s / P15y (the team score display colours), P15h (the scoreboard team rows).
+
+THE HUMAN'S REQUEST (2026-12-17)
+"Kill feed colours: in the death notice (top right), Rebels are red and Special Force are blue, using the same colours as the scoreboard."
+
+USER STORY
+As a player, I want the killer and victim names in the kill feed coloured by team, so that I see at a glance who killed whom.
+
+ACCEPTANCE CRITERIA
+- In the death notice list (top right), a Rebel's name (killer or victim) is drawn in the Rebel red and a Special Force name in the Special Force blue.
+- The colours are the team colours the score display uses (Rebel 255 110 90, Special Force 110 165 255, tf_tdm_rules::HudColour), and the Tab
+  scoreboard's team rows use the same two colours, so the kill feed, the score display and the scoreboard all agree (decision D2 of the design).
+- The team is read from the player's team name (Rebel / Special Force), never from the team slot number (today the mapping is inverted: 1 blue, 2 red,
+  while Rebel is team 1).
+- A player with no team (classic deathmatch, free-for-all, spectators, single-player) keeps the HUD text colour as today.
+- Suicides, world kills and team kills keep their current layout; the weapon icon colours are unchanged (the team-kill icon stays green).
+- Chat names and the status-bar name use the same team colours (they share the colour function).
+- Multiplayer: checked on a team mode with bots (both teams killing each other). Single-player: no change (no teams); checked that SP kills of NPCs and
+  the player's death still show the notice as before.
+
+OUT OF SCOPE
+The notice layout, size, display time, icons.
