@@ -42,6 +42,13 @@ scripts\run.bat x64 +map <map>    REM e.g. +map de_dust2 (tf_ maps such as +r_su
 scripts\dev-model-pad.bat 3100    REM dev smoke only (TF_DEV_TESTS build, P13n): stage 3100 placeholder models, then run with +tf_dev_model_pad 3100; "0" removes them
 ```
 
+The real game build (`scripts\build-game.bat`) makes `dist\x64` self-contained: `scripts\install-valve-data.bat` copies the
+Half-Life data the game needs from `%HL_ROOT%\valve` into `dist\x64\valve` (a mirror: it leaves out `cl_dlls`, `dlls`, `hw`,
+`overviews`, `maps`, the player's `config.cfg`, the Steam files and `game.icns`, and keeps the engine's `extras.pk3`) and writes
+`dist\x64\TacticalForce.bat`, which starts the game with a double-click (`xash3d.exe -game tactical-force`, extra arguments such as
+`+map fy_dust_c11` are passed on). `dist` is git-ignored: the Half-Life data is never committed. The test build does not copy it;
+`run.bat` reads it from `HL_ROOT` with `-rodir`.
+
 Multiplayer on one PC: `scripts\run.bat x64 +maxplayers 4 +map <map>`, then start a second instance from
 a second copy of `dist\x64` with `-port 27016 +connect 127.0.0.1`.
 

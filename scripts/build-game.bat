@@ -11,7 +11,8 @@ rem   VCPKG_ROOT                  vcpkg to use. Default: the one set by vcvars (
 rem                               else the game\primext\external\vcpkg submodule (bootstrapped here).
 rem   VCPKG_DEFAULT_BINARY_CACHE  vcpkg binary cache. Default: %ROOT%\.tools\vcpkg-cache.
 rem   tf_ test maps (P15by.1): game moves dist\<arch>\tactical-force\maps\tf_*.* into .tools\testmaps\<arch>\maps; test copies them back (scripts\install-test-maps.bat).
-rem Exit codes: 1 usage/arch/unknown kind, 2 configure, 3 build, 4 content copy (or the test-map move/copy), 5 missing submodule or toolchain.
+rem   valve data: game also copies %HL_ROOT%\valve into dist\<arch>\valve and writes dist\<arch>\TacticalForce.bat (scripts\install-valve-data.bat).
+rem Exit codes: 1 usage/arch/unknown kind, 2 configure, 3 build, 4 content copy (or the test-map move/copy, or the valve data), 5 missing submodule or toolchain.
 setlocal
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -61,6 +62,8 @@ call "%~dp0import-dev-assets.bat" %ARCH%
 if errorlevel 1 echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat)
 rem P15by.1: tf_ test maps are test-build only: the real game moves them out of the install, the test game installs them from the store.
 call "%~dp0install-test-maps.bat" %ARCH% %KIND% || exit /b 4
+rem The real game is self-contained: the Half-Life data goes into dist\<arch>\valve and TacticalForce.bat starts it (install-valve-data.bat).
+if /i "%KIND%"=="game" call "%~dp0install-valve-data.bat" %ARCH% || exit /b 4
 rem P14e: record which kind is installed (run.bat prints it, TF_EXPECT_KIND checks it).
 if not exist "%DST%\bin" mkdir "%DST%\bin"
 <nul set /p "=%KIND%" > "%DST%\bin\BUILD_KIND.txt"
