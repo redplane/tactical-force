@@ -1,0 +1,31 @@
+P15ca.5 - No more missing material sounds (pstep_1..6, concrete4) (the human's direct request, 2026-12-17; written by the architect at the
+coordinator's request, no product-owner pass, authorized by the human as a one-off)
+
+Depends on: none open. Builds on: P11k / P11l (the minimal valve folder and its clean-up tool, which scans materials.def).
+
+THE HUMAN'S REPORT (2026-12-17)
+"Fix 'Could not load sound sound/materials/pstep_1..6.wav' and 'sound/debris/concrete4.wav'. The source is C:\Games\Counter-Strike Condition Zero\cstrike\sound\
+(check which exist there). These are third-party: they reach a dev install via scripts\import-dev-assets.bat and are never committed. Also find out why the
+game asks for them (code or material table) and make sure the import covers them."
+
+FINDING (architect, 2026-12-17)
+None of the seven files exists in the Condition Zero install (its cstrike\sound has no materials\ or debris\ folder; its valve\sound\debris has
+concrete1-3 only), nor anywhere under C:\Games, D:\Games or the Downloads folder. They are asked for by PrimeXT's sample material table
+(game_dir\scripts\materials.def: the "default" and "wood" materials) and by its built-in fallback material (game_shared\material.cpp), both written for
+another mod. The fix is to point those entries at Counter-Strike / Half-Life sounds that every install already has; nothing new is imported.
+
+USER STORY
+As a player, I want footsteps and bullet impacts on ordinary surfaces to make a sound and the console to stay free of "Could not load sound" lines.
+
+ACCEPTANCE CRITERIA
+- Loading any map (SP and MP) prints no "Could not load sound" (or S_LoadSound failure) line for sound/materials/pstep_*.wav, sound/debris/concrete4.wav,
+  or any other sound named in the material table.
+- Walking or running on a surface of the "default" material and of the "wood" material plays the Counter-Strike concrete footsteps
+  (player/pl_step1-4.wav); a bullet impact on the "default" material plays debris/concrete1-3.wav.
+- The built-in fallback material (used when scripts/materials.def is missing or a name is unknown) names only sounds that exist.
+- A test-build self-test fails if any sound named by the loaded material table is not found in the install.
+- SP and MP behave the same (the table is shared; footsteps checked in both).
+- Nothing third-party is committed; scripts\import-dev-assets.bat needs no new row (the sounds come from the Half-Life base folder the engine mounts).
+
+OUT OF SCOPE
+New footstep sets per surface, other materials' sound choices.

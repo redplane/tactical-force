@@ -61,6 +61,8 @@ existing file. The waypoints come from `TF_SYPB_WAYPOINT_DIR`; one command downl
 `de_crossfire` (a third-party CS map that sat in the Half-Life base folder) is retired through the clean-up tool, never deleted:
 `scripts\clean-hl-dev-install.bat --list retired`, then `--apply retired` with the printed token.
 
+The material sounds (footsteps and bullet impacts, `scripts\materials.def`) come from the Half-Life base folder the engine mounts read-only (`player\pl_step1-4.wav`, `debris\concrete1-3.wav`, ...); nothing is imported for them, and the clean-up tool keeps what `materials.def` names (P15ca.5).
+
 ### Test build vs real game (P14e)
 
 `scripts\build-game.bat [x64]` builds the real game; `scripts\build-game.bat x64 test` (or `set TF_BUILD_KIND=test`) builds the test game
