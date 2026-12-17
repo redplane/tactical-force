@@ -1,0 +1,86 @@
+# P15ca: execution plan for the six parallel tasks (architect, 2026-12-17)
+
+## Blockers
+
+**None.** Every task is READY. The human's own review at the end should look at these decisions (defaults applied, nothing waits for them):
+
+| Task | Decision taken for the human | Where |
+|---|---|---|
+| P15ca.1 | The AUG's class is `weapon_aug` (the CS name), code `aug-a3`, "AUG A3", id 19; no alias for `weapon_auga1`; saved profiles are renamed. | `p15ca1-aug-a3/architecture-design.md` D1, O2 |
+| P15ca.1 | RPM range 650-750 carried over from the AUG A1 (nothing in the code makes it wrong). | D8, O1 |
+| P15ca.1 | Existing self-tests change by the rename (OQ-R7 "no weapon_aug alias" becomes "weapon_aug is the class"; the A1 fallback 52-frame shoot becomes 32). | 7.2 |
+| P15ca.2 / .3 | One root cause for both bugs (section "Root cause" of P15ca.2) and one fix: a server-made switch sends its draw to the owner. | P15ca.2 section 2 |
+| P15ca.4 | The Tab scoreboard team rows switch from sand / blue-grey to the score display's red / blue so all three agree. | D2, O1 |
+| P15ca.5 | `pstep_1..6.wav` and `concrete4.wav` do not exist in the CZ install (nor anywhere on this PC): the material table is pointed at the CS / HL sounds instead; nothing is imported. | O1 |
+| P15ca.6 | First kill in every mode, revenge implemented as the plugin meant it, opaque 2.5 s + fade 2.5 s, lower-middle placement. | O1-O4 |
+
+## Starting point
+
+- hl `main` at `739579e` (P15bz.2 merged). Fork `redplane/PrimeXT` `master` at `b8c05305`, **latest tag `tf-base-270`** (checked 2026-12-17 with `git tag -l 'tf-base-*' --sort=-v:refname`).
+- The task folders and this file are written in the main checkout `D:\big-projects\hl\plans\2026-12-14_2026-12-18\` and are **not committed**. Each developer copies **its own** task folder (`p15caN-<slug>\description.txt`, `architecture-design.md`) from that absolute path into its worktree and commits it in its hl PR. The first PR of the stack (P15ca.2) also commits this file.
+
+## Stack order
+
+Tasks that touch the same files sit next to each other. The tag numbers below are what the order gives; the real number is always "latest `tf-base-N` + 1" at merge time (see the procedure).
+
+| # | Task | Fork branch (from `tf-base-270`) | Expected tag | hl branch | hl PR base while stacked |
+|---|---|---|---|---|---|
+| 1 | P15ca.2 grenade last throw draw | `tf/p15ca2-grenade-last-throw-draw` | `tf-base-271` | `features/p15ca2-grenade-last-throw-draw` | `main` |
+| 2 | P15ca.3 loadout change draw | `tf/p15ca3-loadout-change-draw` (**rebased on #1's fork branch before writing code**, D1 needs its types) | `tf-base-272` | `features/p15ca3-loadout-change-draw` | `features/p15ca2-...` |
+| 3 | P15ca.1 AUG A3 | `tf/p15ca1-aug-a3` | `tf-base-273` | `features/p15ca1-aug-a3` | `features/p15ca3-...` |
+| 4 | P15ca.6 kill mark effect | `tf/p15ca6-kill-mark-effect` | `tf-base-274` | `features/p15ca6-kill-mark-effect` | `features/p15ca1-...` |
+| 5 | P15ca.4 kill feed team colours | `tf/p15ca4-kill-feed-team-colours` | `tf-base-275` | `features/p15ca4-kill-feed-team-colours` | `features/p15ca6-...` |
+| 6 | P15ca.5 missing material sounds | `tf/p15ca5-missing-material-sounds` | `tf-base-276` | `features/p15ca5-missing-material-sounds` | `features/p15ca4-...` |
+
+Why this order: #1 and #2 share the server-switch mechanism (`server/player.h`, `server/tf_loadout_test.cpp`); #3 and #4 both edit `scripts\import-dev-assets.bat` (block + header total) and `README.md`; #4 and #5 both touch the kill / death HUD area and #4 edits `server/player.h` after #1; #6 is independent and smallest. Allowed reorders if a task is late: #5 and #6 may move to any position; #2 must stay after #1; #4 should stay after #3 (import header total). The coordinator decides a reorder; the procedure below works for any order.
+
+## Procedure for every developer (parallel work, serial merge)
+
+Work in parallel:
+1. Own git worktree of hl (never the main checkout, never `D:\big-projects\hl\dist\x64`), its own `dist\x64` (build with `scripts\build-game.bat x64 test`; engine with `scripts\build-engine.bat x64` if the worktree has none).
+2. In the worktree's `game/primext`, create the fork branch from **`tf-base-270`** (`git fetch --tags origin && git checkout -b tf/<slug> tf-base-270`). Exception: P15ca.3 investigates from `tf-base-270` but writes its code on top of `origin/tf/p15ca2-grenade-last-throw-draw` once P15ca.2 has pushed its mechanism commit (P15ca.2 pushes its branch early, as soon as `CTfServerSwitchScope` compiles).
+3. Create the hl branch from `main`. Implement, build (test and real), run the self-tests and the evidence of the design. Push both branches. Do **not** open the fork PR or tag before your turn.
+
+Your turn comes when the previous task's **fork PR is merged and tagged** (the coordinator tells you, or `git ls-remote --tags origin 'tf-base-*'` shows the previous tag):
+4. Fork: `git fetch --tags origin`, `git rebase <previous tag>` (for #1: `tf-base-270`, nothing to do), resolve conflicts (section "Files per task"), rebuild the test and real builds, rerun the self-test suites and your own stages (a short re-check, not the whole evidence, unless the conflicts touched your code), push `--force-with-lease`.
+5. Fork PR `tf/<slug>` -> `master` (merge commit). Merge it once its checks pass. Tag the merge commit **`tf-base-<latest+1>`** (read the latest tag again right before tagging; never reuse a number), `git push origin tf-base-<N>`.
+6. hl: `git fetch origin`; rebase your hl branch onto the previous task's hl branch (or onto `main` if it is already merged); set the gitlink to your tag (`cd game/primext && git checkout tf-base-<N>`, `git add game/primext`); a gitlink conflict is always resolved by taking **your** tag (it contains every earlier fork change). Open the hl PR with base = the previous task's hl branch if that PR is still open (stacked), else `main`. Body: summary, open points, evidence list, the old-install note where the design has one, the attribution line.
+7. When the previous hl PR merges into `main`, retarget yours (`gh pr edit <n> --base main`), rebase on `main`, push, and merge once green. Do **not** delete branches (deletions need the human's confirmation).
+8. Tell the coordinator the tag and both PR numbers. The next developer starts at step 4.
+
+When all six are merged, the coordinator checks out `main` (gitlink `tf-base-276` or the last tag) for the human.
+
+## Files per task (conflict prediction)
+
+| File | .2 | .3 | .1 | .6 | .4 | .5 | Conflict note |
+|---|---|---|---|---|---|---|---|
+| `game/primext/TACTICAL_FORCE.md` | x | x | x | x | x | x | each adds its own section; append, resolve by keeping both |
+| `server/player.h` | x |   |   | x |   |   | different members; keep both |
+| `server/player.cpp` | x |   |   | x |   |   | `.2` `SwitchWeapon` + `Spawn` flag, `.6` spawn hook; keep both |
+| `server/tf_loadout_test.cpp` | x | x |   |   |   |   | new stages in the same `if / else if` chain; keep both |
+| `game_shared/weapon_context.{h,cpp}` | x |   |   |   |   |   | |
+| `server/tf_player_grenade.cpp`, new `server/tf_server_switch.h` | x |   |   |   |   |   | |
+| client `TFVMANIM` log file (`client/view.cpp` or `hud_redraw.cpp`) | x |   |   |   |   |   | |
+| `server/tf_loadout_server.cpp` | | x |   |   |   |   | |
+| AUG files (`aug_a1/3`, `weapon_aug*`, `aug*_fire_event`), registry / tables (`tf_weapon_registry`, `tf_accuracy`, `tf_armoury`, `tf_ballistics`, `tf_back_weapon`, `tf_carry`, `tf_rate_of_fire`, `tf_scope`, `tf_bot_loadout`, `tf_loadout_choice`), `server/{client,game,weapons}.cpp`, `armoury_entity.cpp`, `game_event_manager.*`, `weapon_predicting_context.cpp`, 13 client self-tests, `tf_viewmodel_style_selftest.cpp` | | | x | | | | `.2` does not touch `weapon_predicting_context.cpp` (its log goes elsewhere): keep it that way |
+| `content/tactical-force/{data/weapons,events,sprites}/*aug*`, FGD | | | x | | | | |
+| `scripts/import-dev-assets.bat` | | | x | x | | | `.1` rewrites the AUG block and the header total (+2); `.6` adds a block after the mission block and +16 to the total: recount after the rebase |
+| `README.md` (hl) | | | x | x | | x | different sections; keep all |
+| new `game_shared/tf_kill_mark.*`, `server/tf_kill_mark_server.*`, `client/hud_kill_mark.cpp`, kill-mark self-test | | | | x | | | use a new `tf_test_killmark` command (not `tf_loadout_test.cpp`) to avoid a conflict with `.2` / `.3` |
+| `client/hud.h`, `client/hud.cpp`, `server/user_messages.*`, `server/gamerules/{multiplay_gamerules.cpp,tf_mode.h,tf_tdm_mode.cpp,tf_ffa_mode.cpp,tf_match_mode.cpp}`, `server/combat.cpp`, `server/basemonster.h`, `server/entities/tf_planted_c4.cpp` | | | | x | | | |
+| `client/death.cpp`, `client/scoreboard.cpp`, `game_shared/tf_tdm_rules.{h,cpp}`, `client/tf_mode_selftest.cpp` | | | | | x | | |
+| `game_dir/scripts/materials.def`, `game_shared/material.cpp`, material self-test | | | | | | x | |
+| `plans/.../p15caN-*/` | own | own | own | own | own | own | `.2` also commits `p15ca-execution.md` |
+
+## Evidence needs per task
+
+Common to all: the **test build** (`scripts\build-game.bat x64 test`, `TF_EXPECT_KIND=test`) in the worktree's own `dist\x64`; launch with `scripts\run.bat` (1600x900) and `TF_NO_MOUSE=1` (no mouse capture, no focus steal); `TF_LOADOUT_DIR=<worktree>\.tools\loadout` (scratch profiles, never `%APPDATA%\TacticalForce`); SP and MP (`+maxplayers 4`, a second client through `TF_INSTANCE`, `tf_mode classic` where deathmatch respawns are needed, `tf_dev_melee_only 0` on fy_ / aim_ maps when a full loadout is needed); a real-build smoke run (`scripts\smoke-map.bat`, quiet `engine.log`) before the PR; screenshots go to `evidence/` (small JPGs, never large files); never run or kill the human's game or touch `D:\big-projects\hl\dist\x64`.
+
+| Task | Specific evidence |
+|---|---|
+| P15ca.2 | E0 on the base build (root-cause logs, `cl_lw 0` contrast); after: `TFWANIM to-owner` + client `TFVMANIM` after the last throw (knife, USP, never-drawn primary, shield), drop and pick-up cases, a player-made switch with one draw only; `tf_test_loadout` stages in SP and MP |
+| P15ca.3 | E0 (change during `draw_initial` right after spawn); after: change during draw_initial / draw / idle / same primary, refused and same changes replay nothing; two scratch profiles in `TF_LOADOUT_DIR`; stages in SP and MP |
+| P15ca.1 | **The source model is in the human's `dist\x64\tactical-force\models\weapons\aug-a3`: do not run or build there.** The identical files are in `D:\big-projects\tactical-force\skins\build_aug-a3\` (same SHA-256, checked 2026-12-17) and `call :skin aug-a3` copies them from there into the worktree dist; if the human rebuilds the model during the task, re-import (the `:skin` row is not pinned). Sounds from `C:\Users\Techbank Software\Downloads\csgo_aug\GO_AUG\cstrike\sound\weapons\aug` (read only, nothing in it is run). Screenshots: first person (idle, draw_initial, reload, shot, zoom), back (right side, behind-right) and ground (standing, close side) for the human's approval; SP and MP; armoury item 7; a profile holding `weapon_auga1` loads as the A3 |
+| P15ca.6 | Import of the 16 TGAs into the worktree dist; `tf_dev_killmark` placement screenshots at 1600x900 and `TF_WINDOW_SIZE=1280x1024` for the human's approval; SP NPC kills; MP bomb defuse / team rounds (first kill, revenge, plant, defuse), TDM and FFA with low limits (last kill); host and second client each see only their own marks; `tf_test_killmark` stages |
+| P15ca.4 | MP team mode with bots: kill feed red / blue both ways, Tab scoreboard rows, a chat line per team; FFA / classic names unchanged; SP notice unchanged |
+| P15ca.5 | `engine.log` before / after a map load (SP and MP): no `Could not load sound` for material sounds; footsteps on default and wood floors; the regression self-test red on the base build, green after. Reads `D:\Games\valve` (the HL base) read-only; never runs the clean-up tool |
