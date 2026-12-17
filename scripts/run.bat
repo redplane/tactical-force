@@ -6,7 +6,10 @@ rem x86 is deferred (investigation P1 F3b).
 rem Env: TF_EXPECT_KIND=game|test  refuse to run (exit 1) when the installed build kind (bin\BUILD_KIND.txt, P14e) differs.
 rem      TF_WINDOW_SIZE=WxH         the window size (default 1600x900, windowed; the engine flags -width / -height).
 rem      TF_LOADOUT_DIR=<folder>    P15aq.1: the folder of the player's loadouts.json (default %APPDATA%\TacticalForce). Agents' evidence and smoke runs set it to a scratch folder; the variable passes through the environment (no logic here).
-rem      TF_NO_MOUSE=1              opt-in (evidence and smoke runs): start with the stock engine cvar m_ignore 1 (and -nowriteconfig, so the setting is not saved), so the game neither grabs nor hides the mouse
+rem      TF_DEV_LOG=1|0             P15bz.1: the log level. 1 = verbose (-dev 2 -log -console +con_notifytime 3: engine developer messages, every TF... line, the console, engine.log), 0 = quiet (-log +con_notifytime 0: no -dev and no -console, so no debug text on screen: no console over the single-player loading screen, no lines top-left; in multiplayer the engine switches its console on by itself, the lines the engine prints while the multiplayer loading screen is up stay, they cannot be hidden without editing the engine).
+rem                                 Unset (automatic): TF_NO_MOUSE=1 -> verbose (agents' evidence and smoke runs), the test build or an unknown kind -> verbose, the real game (kind game) -> quiet.
+rem                                 run.bat echoes "run: log=<level> (<reason>)". The quiet level keeps -log (engine.log holds the crash stack; without -console the engine prints no other text to it in single-player).
+rem      TF_NO_MOUSE=1              opt-in (evidence and smoke runs): also selects the verbose log level (see TF_DEV_LOG); start with the stock engine cvar m_ignore 1 (and -nowriteconfig, so the setting is not saved), so the game neither grabs nor hides the mouse
 rem                                 (the cursor stays free in the window), and starts the window without activating it (scripts\start-unfocused.ps1 hands the foreground back to the window that had it).
 rem                                 The engine's crash handler stays on (P15at): on a crash start-unfocused.ps1 saves the Sys_Crash dialog text (crash-dialog.txt), dismisses it so the stack is written to engine.log, ends its own game process and exits 1.
 rem                                 run.bat then waits until the game exits. Your own play is unchanged when it is unset.
@@ -30,6 +33,18 @@ rem P14e: which build is installed (game = the real game, test = the test game).
 set KINDNOW=unknown
 if exist "%ROOT%\dist\%ARCH%\tactical-force\bin\BUILD_KIND.txt" set /p KINDNOW=<"%ROOT%\dist\%ARCH%\tactical-force\bin\BUILD_KIND.txt"
 echo run: build kind=%KINDNOW%
+rem P15bz.1: the log level. First match wins: TF_DEV_LOG=1, TF_DEV_LOG=0, TF_NO_MOUSE=1, kind test / unknown (verbose), kind game (quiet).
+set LOGLEVEL=verbose
+set LOGWHY=kind=%KINDNOW%
+if "%TF_DEV_LOG%"=="1" (set LOGWHY=TF_DEV_LOG=1& goto loglevelset)
+if "%TF_DEV_LOG%"=="0" (set LOGLEVEL=quiet& set LOGWHY=TF_DEV_LOG=0& goto loglevelset)
+if "%TF_NO_MOUSE%"=="1" (set LOGWHY=TF_NO_MOUSE=1& goto loglevelset)
+if /i "%KINDNOW%"=="game" set LOGLEVEL=quiet
+:loglevelset
+set LOGARGS= -dev 2 -log -console +con_notifytime 3
+if "%LOGLEVEL%"=="quiet" set LOGARGS= -log +con_notifytime 0
+echo run: log=%LOGLEVEL% (%LOGWHY%)
+if "%LOGLEVEL%"=="quiet" if "%TF_NO_MOUSE%"=="1" echo run: WARNING quiet log in an agent run: not evidence
 if not "%TF_EXPECT_KIND%"=="" if /i not "%TF_EXPECT_KIND%"=="%KINDNOW%" (echo run: expected build kind "%TF_EXPECT_KIND%" but "%KINDNOW%" is installed. Run scripts\build-game.bat %ARCH% %TF_EXPECT_KIND% & exit /b 1)
 
 if not exist "%ROOT%\dist\%ARCH%\tactical-force\models\weapons\hk-usp\v_hk-usp.mdl" echo WARNING: dev assets not imported (see scripts\import-dev-assets.bat). The HK USP will be invisible and silent.
@@ -77,7 +92,7 @@ if "%TF_NO_MOUSE%"=="1" set MOUSEARG= +m_ignore 1 -nowriteconfig
 if not "%TF_NO_MOUSE%"=="1" goto normal
 rem opt-in evidence run: no mouse grab and no focus (start-unfocused.ps1: SW_SHOWNOACTIVATE, the foreground is handed back); runs until the game exits
 rem (not inside a parenthesised block: %ERRORLEVEL% there would be expanded before powershell ran, and a crash (exit 1) would read as 0)
-powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\scripts\start-unfocused.ps1" -Dir "%RUNDIR%" -ArgLine "-rodir \"%HL_ROOT%\" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%PORTARG%%ARGS%"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\scripts\start-unfocused.ps1" -Dir "%RUNDIR%" -ArgLine "-rodir \"%HL_ROOT%\" -game tactical-force%LOGARGS% -windowed -width %WINW% -height %WINH%%MOUSEARG%%PORTARG%%ARGS%"
 exit /b %ERRORLEVEL%
 :normal
-start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force -dev 2 -log -console -windowed -width %WINW% -height %WINH%%MOUSEARG%%PORTARG%%ARGS%
+start "" xash3d.exe -rodir "%HL_ROOT%" -game tactical-force%LOGARGS% -windowed -width %WINW% -height %WINH%%MOUSEARG%%PORTARG%%ARGS%
