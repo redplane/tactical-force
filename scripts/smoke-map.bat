@@ -2,7 +2,7 @@
 rem Timed smoke run of a map with the PrimeXT renderer, then an engine-log check.
 rem Usage: scripts\smoke-map.bat <map> [seconds=60] [--no-world-lights]
 rem   --no-world-lights: skip the "N world lights" requirement; only for third-party maps built without pxrad data (fy_dust_c11, P11n).
-rem Starts dist\x64\xash3d.exe with the same arguments as run.bat (keep both in sync) plus +r_sun_allowed 2 +map <map>,
+rem Starts dist\x64\xash3d.exe with the same arguments as run.bat's verbose log level (keep both in sync; P15bz.1: run.bat is quiet for the real game by default, smoke runs stay verbose) plus +r_sun_allowed 2 +map <map>,
 rem waits, closes only the instance it started, then runs scripts\maps\logcheck.py engine on dist\x64\engine.log.
 rem Env: HL_ROOT (default D:\Games), PYTHON (default %LOCALAPPDATA%\Programs\Python\Python314\python.exe),
 rem      SMOKE_DIST (optional: run from this copy of dist\x64, default the repo's dist\x64).
