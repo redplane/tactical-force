@@ -1,0 +1,12 @@
+P15ca.7 - Kill mark centred horizontally (the human's follow-up to P15ca.6, 2026-12-18; pre-approved, no approval stop)
+
+THE HUMAN'S WORDS
+"The kill mark must be displayed at the center horizontally."
+(After reviewing the P15ca.6 screenshots: the medal sits roughly on the crosshair, but the "8 KILL" text and the art as a whole are left of centre.)
+
+ACCEPTANCE CRITERIA
+- Each kill-mark image is placed so the middle of its visible pixels (alpha above a small threshold) is on the screen's horizontal centre (ScreenWidth / 2), whatever the image.
+- The visible columns are measured when the TGA is loaded; an image that cannot be measured falls back to the canvas centre.
+- Vertical placement (canvas centre at 70 % of the height), scale (screen height / 1080) and the 2.5 s + 2.5 s fade are unchanged.
+- The pure maths (measuring a TGA, Place with the visible extent) is in game_shared/tf_kill_mark and covered by self-tests; kAnchorX is gone.
+- Screenshots at 1600x900 (kill_1, kill_8, headshot, grenade_kill, first_kill, set_c4) and 1280x1024: the art's horizontal middle is on the crosshair column.
