@@ -1,0 +1,12 @@
+P15bz.2 - debug only in the test build (follow-up to P15bz.1)
+
+Human instruction (2026-12-17), verbatim: "Just allow debug in test build"
+
+Context (from the caller): P15bz.1 (quiet real game; hl PR #310, PrimeXT tf-base-269) is merged. The human built the real game with scripts\build-game.bat and ran plain scripts\run.bat x64. The top-left of the screen still showed the engine's sound-debug overlay ("room_type: 0 (0) ----(2)---- painted: ...", "chan 4, pos (...) ent 3, lv 0 rv 20 *default"). The cause: the engine cvar s_show (engine/client/sound/s_main.c:51, FCVAR_ARCHIVE) was saved as "1" in the human's dist\x64\tactical-force\config.cfg line 280 from some earlier session. Nothing in the repo sets it.
+
+Read as: in the real game (kind=game, no TF_DEV_TESTS) no debug output or debug overlay ever shows. Debug is only allowed in the test build. Concretely:
+1. Engine debug overlays. In the real build the game code forces the engine's debug display cvars off at client start and keeps them off if they are set later (console or config.cfg), so a value saved in config.cfg can never turn one back on. That includes s_show. Survey the engine (read only, never edit it) for the other archived or user-settable debug overlays that draw on screen (r_speeds, r_showtree, cl_showevents, cl_showerror, net_speeds, developer ...) and treat them the same. Do NOT touch player-facing features such as the FPS counter (cl_showfps), net_graph, the crosshair and the HUD; list the ones excluded and why. The test build leaves every one of them alone.
+2. Log level. run.bat: when the installed kind is game, the level is always quiet. TF_DEV_LOG=1 and TF_NO_MOUSE=1 no longer make the real game verbose. The test build (and unknown) stays verbose. Real-build smoke runs then rely on engine.log at the quiet level. Check that the smoke procedure in CLAUDE.md, the agent wiring blocks and smoke-map.bat still work, and update their wording.
+3. Add a self-test or pure-helper test (the list of forced-off cvars). Update the CLAUDE.md sentence and the three agent wiring blocks added in P15bz.1, and README.
+
+Evidence asked: real build with a scratch config.cfg containing s_show "1" plus another debug cvar set on, screenshots without overlay in SP and in MP with bots; the same config on the test build showing the overlay; run.bat echo lines for kind=game with TF_DEV_LOG=1 and TF_NO_MOUSE=1 both quiet.
