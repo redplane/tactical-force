@@ -1,0 +1,37 @@
+P15ca.1 - The AUG A3 replaces the AUG A1 (the human's direct request, 2026-12-17; written by the architect at the coordinator's request, no product-owner pass,
+authorized by the human as a one-off)
+
+Depends on: none open. Builds on: P12r (the AUG), P15w (AUG A1 on the named 11-animation set), P15x (RPM range 650-750), P15bu.1 (converted view models carry
+their view settings), P15bw.1 (retired loadout names are renamed in saved profiles).
+
+THE HUMAN'S REQUEST (2026-12-17, relayed by the coordinator)
+"AUG A3 replaces AUG A1. The new model is in D:\big-projects\hl\dist\x64\tactical-force\models\weapons\aug-a3. Replace aug-a1 with aug-a3; weapon_aug
+still maps to this weapon. Sounds are at C:\Users\Techbank Software\Downloads\csgo_aug\GO_AUG\cstrike\sound. Follow every CLAUDE.md weapon convention."
+
+USER STORY
+As a player, I want the AUG to be the AUG A3 model with its CS:GO sounds, so that the rifle I choose, hold, carry and drop is the new one.
+
+ACCEPTANCE CRITERIA
+- The weapon is class weapon_aug (the Counter-Strike name: a CS map's game_player_equip "weapon_aug" key and armoury item 7 give it), code aug-a3,
+  display and HUD name "AUG A3", weapon id 19 kept, Primary slot, loadout cost 5 kept. Nothing named aug-a1 / weapon_auga1 / AUG A1 is left in code,
+  content or scripts (no alias for the old names; a saved loadout profile that holds weapon_auga1 is renamed to weapon_aug when it is loaded).
+- First person: models/weapons/aug-a3/v_aug-a3.mdl (right-handed, drawn as is) plays the named 11-animation set by name (idle, idle_empty, draw,
+  draw_initial, draw_empty, shoot, shoot_empty, reload, reload_empty, holster, holster_empty; verified on the installed model 2026-12-17). It carries the
+  P15bu.1 viewmodel block (fov 74, znear 1) and is drawn with it.
+- Third person, on the back and on the ground: models/weapons/aug-a3/p_aug-a3.mdl (idle, idle_empty), back and ground rows tuned on screenshots for the
+  new model in content/tactical-force/data/weapons/weapon_aug.json.
+- Sounds: the fire sound is the download's aug-1.wav (installed as sound/weapons/aug-a3/aug-a3.wav, 16-bit mono); the model's own events play the
+  download's draw, bolt pull, bolt slap, clip out, clip in and clip tap sounds from their baked paths weapons/aug-a3/aug_*.wav; no missing-sound warning.
+- Handling unchanged: CS AUG values, Semi and Full-Auto (born Full-Auto), one-level zoom FOV 55, chambered 30 + 1, 5.56 NATO, default sustained accuracy,
+  RPM range 650-750 carried over from the AUG A1 (open point recorded in the design), weight 4.0 kg.
+- Every new-weapon rule of CLAUDE.md is met and verified: asset paths, import only through scripts\import-dev-assets.bat (nothing third-party committed),
+  named set, chamber, sustained accuracy, rate-of-fire row, FGD armoury item 7 and header, loadout catalogue row, back and ground rows, ballistics row,
+  scope row, HUD sprites, "call :skin aug-a3".
+- Single-player and multiplayer behave the same: pick-up while another primary is carried is refused; dropping it with a secondary carried selects the
+  secondary; a bot (Rifleman) can carry it.
+- Self-tests pass, including TestMigratedModelsComplete (not skipped), TestInstalledViewModelProfiles (aug-a3 pinned at fov 74), TestBackWeapon,
+  TestBackPenetration, TestWeaponDataFiles, TestGroundDataFiles, TestGroundModelSingleSource, TestLoadoutCatalogueCoversRegistry,
+  TestBulletForWeaponCoversGuns, the TFROFTEST rate-of-fire stages.
+
+OUT OF SCOPE
+Handling changes, a new HUD icon, a new scope reticle, editing the human's model files.
