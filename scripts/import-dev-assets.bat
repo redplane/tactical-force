@@ -29,7 +29,7 @@ rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 rem   TF_PLAYER_MODEL_SAS_DIR the folder holding sas.mdl (the Counter-Strike Special Force player model, P15c; sasT.mdl is not needed: sas.mdl holds its 4 textures). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
-rem   TF_TFM_TGA_DIR   the Counter Strike RED cstrike\TFM_TGA folder (holds MISSION_MESSAGE\MISSION_SUCCESS.tga and MISSION_FAILED.tga, the mission-result images, P15h; P15g's bomb notification images are there too). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA
+rem   TF_TFM_TGA_DIR   the Counter Strike RED cstrike\TFM_TGA folder (holds MISSION_MESSAGE\MISSION_SUCCESS.tga and MISSION_FAILED.tga, the mission-result images, P15h; P15g's bomb notification images are there too; KILL_MARK\NORMAL holds the 16 kill mark images, P15ca.6). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA
 rem   TF_MAP_FY_DUST_DIR the folder holding the downloaded fy_dust_c11.bsp. Default: %USERPROFILE%\Downloads\fy_dust_c11
 rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_dust2_cz.bsp, the WADs, gfx\env and models\props (P14a). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike
 rem   TF_CSDM_SPAWNS_DIR the CSDM 2.1.2 download's addons\amxmodx\configs\csdm folder holding <map>.spawns.cfg files (P15bk.1). Default: %USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm
@@ -47,8 +47,8 @@ rem   TF_FIVESEVEN_SOUND_DIR the Five-seveN sound download's sound\weapons\fives
 rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder (holds galil-1.wav, Boltpull.wav, Clipout.wav, Clipin.wav; P15br.1, supersedes the P15ay.2 z7_galil_mar_1 sounds; read as data only). Default: %USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
-rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 361: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 361 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 361 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 377: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
+rem Exit codes: 0 all 377 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -962,6 +962,48 @@ goto mission_done
 echo mission-result images skipped: a source is missing or differs; no mission image installed
 :mission_done
 
+rem ---- The kill mark images (P15ca.6): the human's TFM_EffectKiller plugin images (Counter Strike RED, personal use, dev install only, never committed), the NORMAL set only, 512 x 256 32-bit TGAs with alpha.
+rem Shown for a kill (kill_1 .. kill_8 streak, headshot, knife_kill, grenade_kill, first_kill, last_kill, revenge) and for a bomb plant / defuse (set_c4, defused_c4), as gfx\icons\killmarks\<name>.tga in lower case. GRENADE_KILL1.tga (an unused variant) and the rank folders are not imported.
+rem ALL-OR-NOTHING: the 16 sources are checked (existence and SHA-256) first, only if all pass are the 16 files copied (a mark of one kind missing would be worse than none).
+set M3OK=1
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_1.tga" 24466953c600757c55e13360bf260a9874aa2065e155436fa734d0acff665b58
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_2.tga" 4a7b907c7d7aa36e631edc163b3e7e5850727d5807a632d48c32f414b0c4582f
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_3.tga" 6af56d78dad6fde2ff83c57c81f7cc6c6990e5b57149038a9661d49e57436632
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_4.tga" d275663ee299754bec71d3e39083970d205038840aa01a2a867d2d030df02da6
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_5.tga" 210cfa8db51b7ea007bf537beddf3543ed32d644c3069559087ec258abe839dd
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_6.tga" c4d4b6e3d8084d21ab49b068877cc9d1b9709faf7a1545a71b5a77655f856d6f
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_7.tga" ff489d0775144623388862b3289ecc0c679b8abad36c4f75be9e366535b84495
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_8.tga" 5dc7fce5f4757a20ebe694eb0466c5c13454990cfbe211c7876d590ffec8fde4
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\HEADSHOT.tga" e6c273532fec1b8e036a205302ffa23bee0d64e64614bca9ae6ab26c045572d1
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KNIFE_KILL.tga" 777fdb2c325dc8f36165de0f22aa40ed73e1aa2ebed094a0f4120583ec215e8b
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\GRENADE_KILL.tga" c34226db48520a93770c6a4a668f4c05b5f54c8c9ff3a1cdde49c4b8926c9ad5
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\FIRST_KILL.tga" dc1aa2705ea839d8a2c3bb783a8f930ac347e4de577b2004b1c7a47958dbd6f5
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\LAST_KILL.tga" 872edf9b5892a063b9873f7d530e9e76ab255232bb22a2fc99dedab413a712ba
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\REVENGE.tga" 9547b5bd6c4c61dc66d1dcade26e0c1bb065c56077d63a069f11967076e27706
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\SET_C4.tga" 7d9f946b57d1c84751344dd8d859c9354301327239cd79513401f16b8f045310
+call :check "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\DEFUSED_C4.tga" 06b79acfae935b09516600c2706bb8b3f514dff12101f801ff64981eb0839a07
+if not "!M3OK!"=="1" goto killmark_skipped
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_1.tga" "gfx\icons\killmarks\kill_1.tga" 24466953c600757c55e13360bf260a9874aa2065e155436fa734d0acff665b58
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_2.tga" "gfx\icons\killmarks\kill_2.tga" 4a7b907c7d7aa36e631edc163b3e7e5850727d5807a632d48c32f414b0c4582f
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_3.tga" "gfx\icons\killmarks\kill_3.tga" 6af56d78dad6fde2ff83c57c81f7cc6c6990e5b57149038a9661d49e57436632
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_4.tga" "gfx\icons\killmarks\kill_4.tga" d275663ee299754bec71d3e39083970d205038840aa01a2a867d2d030df02da6
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_5.tga" "gfx\icons\killmarks\kill_5.tga" 210cfa8db51b7ea007bf537beddf3543ed32d644c3069559087ec258abe839dd
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_6.tga" "gfx\icons\killmarks\kill_6.tga" c4d4b6e3d8084d21ab49b068877cc9d1b9709faf7a1545a71b5a77655f856d6f
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_7.tga" "gfx\icons\killmarks\kill_7.tga" ff489d0775144623388862b3289ecc0c679b8abad36c4f75be9e366535b84495
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KILL_8.tga" "gfx\icons\killmarks\kill_8.tga" 5dc7fce5f4757a20ebe694eb0466c5c13454990cfbe211c7876d590ffec8fde4
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\HEADSHOT.tga" "gfx\icons\killmarks\headshot.tga" e6c273532fec1b8e036a205302ffa23bee0d64e64614bca9ae6ab26c045572d1
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\KNIFE_KILL.tga" "gfx\icons\killmarks\knife_kill.tga" 777fdb2c325dc8f36165de0f22aa40ed73e1aa2ebed094a0f4120583ec215e8b
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\GRENADE_KILL.tga" "gfx\icons\killmarks\grenade_kill.tga" c34226db48520a93770c6a4a668f4c05b5f54c8c9ff3a1cdde49c4b8926c9ad5
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\FIRST_KILL.tga" "gfx\icons\killmarks\first_kill.tga" dc1aa2705ea839d8a2c3bb783a8f930ac347e4de577b2004b1c7a47958dbd6f5
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\LAST_KILL.tga" "gfx\icons\killmarks\last_kill.tga" 872edf9b5892a063b9873f7d530e9e76ab255232bb22a2fc99dedab413a712ba
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\REVENGE.tga" "gfx\icons\killmarks\revenge.tga" 9547b5bd6c4c61dc66d1dcade26e0c1bb065c56077d63a069f11967076e27706
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\SET_C4.tga" "gfx\icons\killmarks\set_c4.tga" 7d9f946b57d1c84751344dd8d859c9354301327239cd79513401f16b8f045310
+call :row "%TF_TFM_TGA_DIR%\KILL_MARK\NORMAL\DEFUSED_C4.tga" "gfx\icons\killmarks\defused_c4.tga" 06b79acfae935b09516600c2706bb8b3f514dff12101f801ff64981eb0839a07
+goto killmark_done
+:killmark_skipped
+echo kill-mark images skipped: a source is missing or differs; no kill mark installed
+:killmark_done
+
 rem ---- Test map de_dust2_cz (P14a): the Condition Zero Dust II. Original names kept (the map's wad and skyname keys and the props' entity keys require them).
 rem ALL-OR-NOTHING like the weapon blocks: all 13 sources are checked (existence and SHA-256) first, only if all pass are the 13 files copied (a BSP without its WAD is worse than none).
 rem Not imported (P14a Q4): the detail textures (not in the download), the CZ bot file de_dust2_cz.nav (SyPB waypoints are used), the overview and the briefing (the minimap is built from the BSP).
@@ -1178,7 +1220,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 361 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 377 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

@@ -1,0 +1,38 @@
+P15ca.6 - Kill mark effect (the human's direct request, 2026-12-17; written by the architect at the coordinator's request, no product-owner pass,
+authorized by the human as a one-off)
+
+Depends on: none open. Builds on: P15h (the mission-result TGA image on the HUD, the TFM image import), P15g (bomb events), P15s / P15y (team deathmatch,
+free-for-all scores).
+
+THE HUMAN'S REQUEST (2026-12-17)
+"Kill mark effect: use ...\Counter Strike RED\cstrike\addons\amxmodx\scripting\examples\TFM_EffectKiller.sma as the behaviour reference. Images come from
+...\Counter Strike RED\cstrike\TFM_TGA\KILL_MARK, preferring the NORMAL folder. Image effect only, no sound."
+
+USER STORY
+As a player, when I kill an enemy (or plant / defuse the bomb), I want a kill-mark image on my screen that tells me what I did (a 1 to 8 kill streak,
+a headshot, a knife or grenade kill, a first or last kill, a revenge), as in my Counter Strike RED plugin.
+
+BEHAVIOUR (from the plugin, read 2026-12-17; the design lists every rule and the plugin bugs it does not copy)
+- Only the killer sees his mark; bots never get one; no sound.
+- Kill streak: kills less than 8 s apart raise the streak level; the 1st kill shows "1 KILL", the 2nd "2 KILL" ... the 8th "8 KILL", the 9th starts again
+  at "1 KILL". A gap of 8 s or more, the killer's own death, his respawn or a suicide resets the streak.
+- Precedence for one kill: first kill of the round / match -> FIRST KILL; the kill that wins the match (team deathmatch kill limit, free-for-all frag
+  limit) -> LAST KILL; killing the player who last killed you -> REVENGE; a headshot -> HEADSHOT; a knife kill as the first of a streak -> KNIFE KILL; a
+  grenade kill as the first of a streak -> GRENADE KILL ("Lucky Shot!"); otherwise the streak image "N KILL".
+- Planting the bomb -> SET C4 to the planter; defusing it -> DEFUSED C4 to the defuser.
+- A team kill shows nothing and does not count.
+- The image is shown untinted, opaque for 2.5 s, then fades out over 2.5 s; a new mark replaces the one on screen at once.
+
+ACCEPTANCE CRITERIA
+- Each rule above is implemented in shared, engine-free code and covered by a self-test (every branch).
+- The images are the plugin's NORMAL set (16 files), installed by scripts\import-dev-assets.bat as gfx\icons\killmarks\<name>.tga, all or nothing,
+  SHA-256 pinned, never committed. A missing image draws nothing and logs once.
+- Single-player: the player's kills of NPCs (enemy human NPCs, zombies) show the streak, headshot, knife and grenade marks exactly as in multiplayer
+  (first / last kill, revenge and bomb marks need players, rounds or a bomb and do not occur in SP).
+- Multiplayer: checked on the listen-server host and on a second client, in team rounds or bomb defuse (first kill, bomb marks), team deathmatch and
+  free-for-all (last kill), with bots.
+- The kill feed, the mission-result image and the score display still show as before (the mark does not cover the mission image).
+- Placement and size judged on screenshots and approved by the human (1600x900 and one other resolution).
+
+OUT OF SCOPE
+Sounds or radio lines, rank folders (ASSASIN / MASTER / TANKER), hostage-rescue, escape, zombie-infection marks, a per-player position setting.
