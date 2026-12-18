@@ -41,3 +41,11 @@ Test build (`scripts\build-game.bat x64 test`) and real build both clean; self-t
 ## 6. Questions for the human
 
 None open. Dependency note: implementation waits for P15ca.8's tag (`tf-base-278`) before the PR; coding may start from `tf-base-277` and rebase.
+
+## 7. Implemented (2026-12-18)
+
+- Fork PR redplane/PrimeXT#279 merged, tag `tf-base-279` (commit `aed7d8f3`), rebased on `tf-base-278` (P15ca.8); hl gitlink bumped to it. Counts after the rebase: registry 35, catalogue 31 (Secondary 8), import total 392, no-chamber weapons 13, registry guns 26.
+- Beyond the plan (flagged): the registry-integrity naming rule (`TestWeaponRegistry`: class = `weapon_` + code without hyphens) gets a third exception `serbu-shotty` -> `weapon_serbu` (as `aug-a3`, `beretta-m9`); the bot bullet-table check (`TestBulletForWeaponCoversGuns`) treats `shotgunAnims` rows as shotguns (the Serbu is class Pistol with 6 pellets); `TestMuzzleFlash` override-table check expects the one Serbu row.
+- Files in hl: `content/tactical-force/data/weapons/weapon_serbu.json` (ground row from `tf_dev_groundweapon_start serbu-shotty save`, judged on `evidence/sp-ground-m3-vs-serbu.jpg`), `sprites/weapon_serbu.txt`, `events/serbu.sc`, FGD (header comment and `game_player_equip` key, CRLF kept), import block + `call :skin serbu-shotty` (6 files, total 392), README, CLAUDE.md and the three agent wiring blocks (chamber and shotgun-set text).
+- Evidence: `evidence/` (screenshots, scratch cfgs, selftest summary, SP / MP logs, real-build smoke logs).
+- Open for the human: R1 (the first-person muzzle flash is not at the barrel end: `sp-fp-shot-flash-R1.jpg`; the model's attachment 0 is `silencer_mount` at (0, 0, 0)).

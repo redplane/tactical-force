@@ -1,0 +1,69 @@
+1467:PASS tf_weapon_registry integrity: codes [a-z0-9-] 1..20, classname = weapon_ + code without hyphens (the AUG A3 is weapon_aug, P15ca.1; the Beretta M9 is weapon_elite, P15ca.8; the Serbu is weap
+1642:PASS P15ca.9 registry: serbu-shotty / weapon_serbu -> id 47, class Pistol (a Secondary), the shotgun set, p_ model, hold shotgun, 2.2 kg, HUD SUPER SHORTY
+1643:PASS Serbu: Semi only
+1644:PASS Serbu: HUD name and the asset paths are short enough
+1645:PASS Serbu asset path macros expand as the convention (v_ and p_ only, no w_)
+1646:PASS Serbu constants: 3 shells, no chamber, ejects, weight 5 / 2.2 kg, 12gauge (the M3's ammo)
+1647:PASS Serbu: pellets, distance, cone, cycle, punch and dry delay are the M3's
+1648:PASS Serbu: the shell leaves at the pump of the model's shoot (frame 16 of 29 fps)
+1649:PASS Serbu BulletForWeapon: BULLET_PLAYER_12GAUGE x 6, the same row as the M3
+1650:PASS Serbu damage (the M3 curve): 15 to 590 u, linear to 1 at 1969 u, 1 to 3000 u, nothing beyond
+1651:PASS Serbu damage: never increases with distance between 590 and 1969 u
+1652:PASS Serbu: DefaultCarry 32 = the M3's, the 12gauge limit 64
+1653:PASS ForNewWeapon Serbu: 3 + 32
+1654:PASS ForNewWeapon Serbu with 50 shells already carried (an M3 first): 3 + 14, never above 64
+1655:PASS Serbu ItemInfo: Secondary (slot 1), position 7, clip 3, id 47, weight 5, 12gauge max 64, select-on-empty
+1656:PASS Serbu context: shotgun set, p_ model, dry-fire sound, holds 3, no chamber (full load 3), a gun
+1657:PASS Serbu: the net extra uses the M3 packing
+1658:PASS Serbu catalogue: Secondary, token serbu, 5 points, display name
+1659:PASS Serbu: not banned on as_ maps
+1660:PASS Serbu muzzle flash: the shotgun size (0.40, above the Pistol class 0.20) and the shotgun occlusion flash (50)
+1661:PASS Serbu: no armoury item gives it (CS has none)
+2273:PASS P13p serbu-shotty: its p_ model placed by the ground row is centred within 4 u, lowest point within 1 u of the floor, at most 12 u high
+2292:PASS P13t the sprite paths are sprites/weapons/muzzleflashN.spr and the override table holds only the Serbu row (P15ca.9)
+2451:PASS P15v chamber rule: every weapon chambers a round except M3, XM1014, Colt Python, the Serbu Super-Shorty (P15ca.9, human 2026-12-18), the C4, every grenade (P15ac: the M61 and the three dev g
+2456:PASS P15au.1 gun base: 26 registry guns (Serbu Super-Shorty (P15ca.9), Beretta M9 (P15ca.8), Five-seveN (P15bl.1), UMP-45 (P15bf.1), USP, Colt Python, Glock 18, Desert Eagle (P15ay.1), Galil (P15
+2469:PASS P15az.4 gun properties: FullLoad() is the magazine + 1 for the chambered guns and the magazine for the M3, XM1014, Colt Python and Serbu
+3108:PASS Serbu context: the default sustained values (70, 1, 1.5), no override (a 6-pellet pull is one shot)
+3109:PASS Serbu GetItemInfo: slot 1, position 7, clip 3, 12gauge, id 47
+3110:PASS Serbu context: weight, p_ model, dry-fire sound
+3111:PASS Serbu context: a new weapon holds 3 shells
+3112:PASS Serbu reload timing: every stage from its sequence, no idle gap, the start runs to its end
+3113:PASS Serbu CanStart: room and reserve needed (a full tube of 3 starts nothing)
+3114:PASS Serbu Semi (cycle 0.875): Fire held 3 s gives exactly 1 shot
+3115:PASS Serbu Semi: clicks 0.1 s apart fire one shot per 0.875 s (1 or 2 in 1 s)
+3116:PASS installed model: the Serbu shoot, draw, holster and reload sequence lengths are within 1 ms of the fallback constants
+3560:PASS P15k Serbu: player: empty with reserve, 3 s idle -> no reload; R starts it and the clip fills (3)
+3561:PASS P15k Serbu: bot policy: the same empty weapon reloads by itself and fills the clip (3)
+3562:PASS P15k Serbu: player: Fire held through the last round and 6 s more, then released: no automatic reload (clip 0)
+3563:PASS P15k Serbu: player: empty with no reserve stays empty, R does nothing
+3658:PASS P15ai shotgun model: serbu-shotty v_ model has all 14 animations (missing gun: none, shotgun: none)
+3659:PASS P15ai/P15ak registry: no row sets two animation sets; exactly the M3, the XM1014 and the Serbu (P15ca.9) rows run on the shotgun set
+3699:PASS P15ca.9 Serbu: a fresh weapon draws draw_initial, its length gates the first shot
+3700:PASS P15ca.9 Serbu: a later draw plays draw
+3701:PASS P15ca.9 Serbu: an empty Serbu draws draw_empty
+3702:PASS P15ca.9 Serbu: the shot plays shoot, cycle time 0.875 s is kept
+3703:PASS P15ca.9 Serbu: the last shell plays shoot_empty
+3704:PASS P15ca.9 Serbu: after shoot_empty the idle_empty plays
+3705:PASS P15ca.9 Serbu: reload from empty plays start_reload_empty, 3 inserts, end_reload_empty, idle (got 6 stages), clip 3 reserve 29
+3706:PASS P15ca.9 Serbu: each reload stage starts when the previous stage's length is over
+3707:PASS P15ca.9 Serbu: a top-up from 1 plays start_reload, 2 inserts, end_reload
+3708:PASS P15ca.9 Serbu: a pull during insert 2 (from empty) lets it finish, 2 shells, end_reload_empty, no shot (clip 2, inserts 2)
+3709:PASS P15ca.9 Serbu: after the reload ends, the next press fires
+3710:PASS P15ca.9 Serbu: a pull during start_reload_empty: the start runs to its end, then end_reload_empty, no shell, no shot
+3711:PASS P15ca.9 Serbu: a full tube or no spare shells starts nothing
+3712:PASS P15ca.9 Serbu: a switch mid-reload ends the reload, flags cleared, holster by the current count
+3713:PASS P15ca.9 Serbu: an empty Serbu mid-reload holsters with holster_empty
+3714:PASS P15ca.9 Serbu: a reload from 2 shells inserts one shell, clip 3 (never 4), reserve 31
+3715:PASS P15ca.9 Serbu: one spare shell from empty gives one insert and end_reload_empty
+3716:PASS P15ca.9 Serbu: iuser3 round trip for the 4 flag combinations (bit 0 interrupt, bit 1 fromEmpty)
+3717:PASS P15ca.9 Serbu fallback: an unreadable model uses the constants
+3718:PASS P15ca.9 Serbu fallback: a reload from empty still completes (3 shells)
+3945:PASS GetProfile 47 -> the Serbu, Fixed archetype
+3946:PASS Serbu tiers (the M3's): stand 0.0675, duck x0.5, move x1.5, air x2, secondary = primary
+3947:PASS Serbu crosshair: the M3 range model and numbers
+3948:PASS Serbu sustained fire: the defaults (min 70, drop 1, stable 1.5 s), no SustainedFor row
+3949:PASS Serbu spread standing still: 0.0675
+4172:PASS P15aq loadout: the catalogue has 31 rows (P15ca.9: the Serbu Super-Shorty; P15ca.8: the Beretta M9; P15bv.2: Kevlar and Kevlar + Helmet; P15bl.1: the Five-seveN; P15bf.1: the UMP-45; P15aw: 
+4630:PASS P15bu.1 profiles: v_serbu-shotty.mdl carries the viewmodel block fov 74 znear 1 (if this fails: rebuild build_serbu-shotty with the P15bu.1 $keyvalues; ok)
+4631:PASS P15bu.1 near clip: no vertex of serbu-shotty comes nearer than znear 1.00 + 0.5 in any frame of its set (nearest 3.91 at sequence 5 frame 3)
