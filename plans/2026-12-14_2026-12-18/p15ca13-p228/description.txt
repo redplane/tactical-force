@@ -1,0 +1,56 @@
+P15ca.13 - SIG P228: the Counter-Strike 1.6 P228 (13 + 1, .357 SIG) in the Secondary slot, class weapon_p228, 2 loadout points (the human's direct
+request, 2026-12-19; written by the architect at the coordinator's request, no product-owner pass, as P15ca.8)
+
+Depends on: none open. Builds on: P15ca.8 (the Beretta M9: the newest CS:S pistol, the template of this task), P15ay.1 (the Desert Eagle: the last
+pistol that brought its own new ammo type, .50 AE, and its ammo_ pick-up), P15bu.1 (converted view models carry their view settings), P15bv.5
+(loadout points), P15ba.8 (BulletForWeapon), P15ca.10 / P15ca.11 (first-person muzzle flash size and placement).
+Next task on the same files: none planned. See ../p15ca-execution.md, section "P15ca.13".
+
+THE HUMAN'S REQUEST (2026-12-19, verbatim)
+"I have model for p228 in D:\big-projects\tactical-force\skins\build_p228
+Weapon sound could be found at: D:\big-projects\tactical-force\skins\raw\p228\Sound\Weapons\P228
+Bring the weapon to the game, refer to Counter strike 1.6.
+This weapon requires 2 points to equip"
+
+DECISIONS OF THE HUMAN (2026-12-19, final, relayed by the coordinator)
+- Class weapon_p228 (the CS 1.6 class). Display name "P228". Asset code p228.
+- "Refer to CS 1.6" means the CS 1.6 gameplay values: damage, range modifier, distance, cycle, spread and accuracy, magazine 13, the CS .357 SIG
+  ammo and its carry limit, the armoury item ARMOURY_P228 (ReGameDLL numbering), the game_player_equip key weapon_p228. They are adapted only by the
+  project's standing rules in CLAUDE.md: a round in the chamber (P228_CHAMBER true, 13 + 1), real-life movement speed, the named 11-animation set,
+  the sustained-accuracy defaults, no w_ model, a ground row, no back row (Secondary slot), a loadout catalogue row in the Secondary slot with
+  cost 2, a BulletForWeapon row, the FGD armoury item and header, call :skin p228.
+- Bots unchanged (as the Beretta M9). Single-player and multiplayer behave the same.
+- Assets: build_p228\v_p228.mdl (exactly the 11 named sequences, $keyvalues fov 74 / znear 1, CS:S position, target_view) and build_p228\p_p228.mdl;
+  every *_before_* / wip file in that folder is an older iteration and is not used. The sounds the human prepared with copy_sounds.py
+  (mono 16-bit 22050 Hz) in build_p228\sound\weapons\p228\ are the ones installed; the raw folder is their original source. Nobody runs
+  copy_sounds.py (it writes into the human's dist).
+- The Beretta M9 today borrows the CS P228 HUD cell: the architect decides whether the P228 takes it, without changing the Beretta's look unless
+  needed.
+
+USER STORY
+As a player, I want the Counter-Strike P228 with its CS 1.6 numbers, on the human's model and sounds, so that I can choose it for 2 points as my
+secondary and find it where a Counter-Strike map offers the P228.
+
+ACCEPTANCE CRITERIA
+- Class weapon_p228, code p228, display name "P228", HUD name "P228", Secondary slot (key 2), loadout catalogue row in the Secondary slot with
+  cost 2.
+- Magazine 13 with a round in the chamber: a reload with a round left gives 14, from empty 13.
+- The CS 1.6 P228 numbers: damage 32, range modifier 0.8, distance 4096, 0.15 s between shots, Semi only, the CS spread (air 1.5, moving 0.255,
+  ducking 0.075, standing 0.15, times 1 minus the accuracy) and accuracy (0.9 at rest, a shot costs (0.325 minus the time since the last shot) times
+  0.3, never below 0.6), a 2 degree kick per shot, the default sustained-fire accuracy, no rate-of-fire range.
+- A new ammo type .357 SIG (carry limit 52, the CS MAX_AMMO_357SIG; a box ammo_357sig gives 13, the CS AMMO_357SIG_BUY); a new P228 brings 13 loaded
+  and 39 in reserve (3 magazines, as the Desert Eagle and Five-seveN), never above the limit; a loadout spawn fills the pool to 52.
+- The 11 named animations play from the human's v_ model (by name); the model is drawn with its CS:S view settings (fov 74, znear 1) and never comes
+  nearer than its near plane + 0.5 u; the view tilts by its target_view bone. The first-person flash is no larger than the other pistols'.
+- Sounds: the prepared p228.wav is the fire sound; the model's five baked sounds (p228_slideback, _slideforward, _clipout, _clipin, _sliderelease)
+  play from their paths; no missing-sound warning.
+- Counter-Strike armoury item 28 (ARMOURY_P228) and the game_player_equip key weapon_p228 give the P228; ammo_357sig boxes give .357 SIG.
+- A ground row; no back row (a Secondary); no w_ model; the FGD armoury item 28 and header; call :skin p228; the BulletForWeapon row.
+- Bots: unchanged (they never get it or pick it up).
+- Single-player and multiplayer behave the same (spawn with it, pick up while another secondary is carried is refused, drop with a primary carried
+  selects the primary).
+- Sounds and models reach a dev install only through scripts\import-dev-assets.bat; nothing third-party is committed.
+
+OUT OF SCOPE
+The CS shield variant of the P228 (v_shield_p228, shield draw / up / down), penetration through walls (no TF weapon models it), a new HUD icon
+drawing, editing the human's model or sound files, changing the Beretta M9.

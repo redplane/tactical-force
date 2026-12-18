@@ -1,0 +1,23 @@
+Test build (scripts\build-game.bat x64 test), SP de_dust2_cz, startup cfg p15ca13_selftests.cfg, engine.log of the run:
+FAIL P13l a missing file: the warning names the file and the weapon is not drawn
+FAIL P13l a deleted file warns (missing) and does not crash; the same file loaded before it was deleted
+FAIL P13p a missing ground file warns (missing, automatic row) and leaves no row
+FAIL P13p a bad reload keeps the previous ground row
+tf_weapons_selftest: 1277 passed, 4 failed
+tf_trigger_selftest: 996 passed, 0 failed
+tf_weapon_anim_selftest: 199 passed, 0 failed
+tf_accuracy_selftest: 413 passed, 0 failed
+tf_loadout_selftest: 355 passed, 0 failed
+tf_viewmodel_style_selftest: 87 passed, 0 failed
+tf_scope_selftest: 161 passed, 0 failed
+tf_crosshair_selftest: 221 passed, 0 failed
+tf_bot_selftest: 993 passed, 0 failed
+tf_player_anim_selftest: 180 passed, 0 failed, 4 skipped
+tf_npc_selftest: 372 passed, 0 failed
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_mode_selftest: 246 passed, 0 failed
+TFLOADOUTTEST single-player p228: ok
+PASS P15bu.1 profiles: v_p228.mdl carries the viewmodel block fov 74 znear 1 (if this fails: rebuild build_p228 with the P15bu.1 $keyvalues; ok)
+PASS P15bu.1 near clip: no vertex of p228 comes nearer than znear 1.00 + 0.5 in any frame of its set (nearest 4.93 at sequence 3 frame 16)
+The 4 FAILs are the pre-existing P13l / P13p data-file checks (identical on tf-base-283: P15bz.1 moved the TFDATA warning to Con_DPrintf); the one new failure found while running ('gun base: 26 registry guns') was a count and is now 27.
