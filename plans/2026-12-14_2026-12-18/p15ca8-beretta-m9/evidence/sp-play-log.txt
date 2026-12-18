@@ -1,0 +1,222 @@
+================================================================================
+================================================================================
+FS_LoadProgs: filesystem_stdio successfully loaded
+FS_LoadGameInfo( tactical-force, 0x0, english )
+Warning: FS_LoadImage: couldn't load "gfx/water/water_normal_0"
+Warning: FS_LoadImage: couldn't load "gfx/grass/devgrass1"
+Warning: FS_LoadImage: couldn't load "gfx/grass/devgrass2"
+Warning: FS_LoadImage: couldn't load "gfx/grass/devgrass3"
+Warning: FS_LoadImage: couldn't load "alpha_sky"
+Warning: FS_LoadImage: couldn't load "solid_sky"
+Localize_AddToDict( resource/mainui_english.txt ): couldn't open file. Some strings will not be localized!.
+Localize_AddToDict( resource/tactical-force_english.txt ): couldn't open file. Some strings will not be localized!.
+Warning: FS_LoadImage: couldn't load "gfx/particles/spark"
+Warning: FS_LoadImage: couldn't load "gfx/particles/smoke"
+Warning: FS_LoadImage: couldn't load "gfx/particles/splash1"
+Warning: FS_LoadImage: couldn't load "gfx/particles/spark"
+Warning: FS_LoadImage: couldn't load "gfx/particles/smoke"
+Warning: FS_LoadImage: couldn't load "gfx/particles/fleck_wood1"
+Warning: FS_LoadImage: couldn't load "gfx/particles/fleck_dirt"
+Warning: FS_LoadImage: couldn't load "gfx/particles/glass_gib"
+Warning: FS_LoadImage: couldn't load "gfx/particles/tile_gib"
+Warning: FS_LoadImage: couldn't load "gfx/particles/spark"
+Warning: FS_LoadImage: couldn't load "gfx/particles/spark_static_a"
+Warning: FS_LoadImage: couldn't load "gfx/particles/spark"
+Warning: FS_LoadImage: couldn't load "gfx/particles/spark_static_a"
+TFLOADOUT recv player=1 src=spawn primary=- secondary=- melee=- explosive=- flash=- counts=0,0 len=0 rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=classic sp=1 map-rule=full
+===PLAY strip and give 
+TFGIVE player=1 code=beretta-m9 slot=1 action=Give
+TFCARRY new weapon_elite clip=15 reserve=0->90 carry=90 cap=90
+TFWANIM draw w=beretta-m9 role=draw_initial seq=3 len=1.0667 src=model side=server p=1
+TFMODELSOUND weapons/beretta-m9/beretta-m9_slideback.wav
+TFMODELSOUND weapons/beretta-m9/beretta-m9_slideforward.wav
+===SHOT first-person-draw-initial 
+===SHOT first-person-draw-initial-late 
+===SHOT first-person-idle 
+===PLAY semi held 
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=27.893
+TFSHOT fire clip=14
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot1"
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+===SHOT shot 
+===PLAY semi pulls (5 more) 
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=30.627
+TFSHOT fire clip=13
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot2"
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=30.978
+TFSHOT fire clip=12
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=31.326
+TFSHOT fire clip=11
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=31.677
+TFSHOT fire clip=10
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=32.027
+TFSHOT fire clip=9
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot"
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+===PLAY reload with rounds left 
+TFWANIM reload w=beretta-m9 role=reload seq=7 len=2.2000 src=model side=client t=34.043
+TFRELOAD start clip=9 reserve=90 target=16 load=7
+TFWANIM reload w=beretta-m9 role=reload seq=7 len=2.2000 src=model side=server p=1
+TFMODELSOUND weapons/beretta-m9/beretta-m9_magout.wav
+===SHOT reload-mid 
+TFMODELSOUND weapons/beretta-m9/beretta-m9_magin.wav
+TFRELOAD done clip=16 reserve=83
+===PLAY empty the magazine 
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=39.779
+TFSHOT fire clip=15
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=40.129
+TFSHOT fire clip=14
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=40.479
+TFSHOT fire clip=13
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=40.828
+TFSHOT fire clip=12
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=41.178
+TFSHOT fire clip=11
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+Warning: FS_LoadImage: couldn't load "gfx/decals/shot3"
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=41.528
+TFSHOT fire clip=10
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=41.879
+TFSHOT fire clip=9
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=42.228
+TFSHOT fire clip=8
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=42.578
+TFSHOT fire clip=7
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=42.928
+TFSHOT fire clip=6
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=43.278
+TFSHOT fire clip=5
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=43.629
+TFSHOT fire clip=4
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=43.978
+TFSHOT fire clip=3
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=44.329
+TFSHOT fire clip=2
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=44.678
+TFSHOT fire clip=1
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=432 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFWANIM shoot w=beretta-m9 role=shoot_empty seq=6 len=0.6000 src=model side=client t=45.028
+TFSHOT fire clip=0
+TFWANIM shoot w=beretta-m9 role=shoot_empty seq=6 len=0.6000 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=431 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+===SHOT idle-empty 
+===PLAY dry click 
+TFSHOT dry click (clip 0) latch=1
+TFSHOT dry click (clip 0) latch=1
+===PLAY reload from empty 
+TFWANIM reload w=beretta-m9 role=reload_empty seq=8 len=2.6000 src=model side=client t=49.629
+TFRELOAD start clip=0 reserve=83 target=15 load=15
+TFWANIM reload w=beretta-m9 role=reload_empty seq=8 len=2.6000 src=model side=server p=1
+TFMODELSOUND weapons/beretta-m9/beretta-m9_magout.wav
+===SHOT reload-empty-mid 
+TFMODELSOUND weapons/beretta-m9/beretta-m9_magin.wav
+TFMODELSOUND weapons/beretta-m9/beretta-m9_sliderelease.wav
+TFRELOAD done clip=15 reserve=68
+===PLAY third person 
+===SHOT third-person-standing 
+===SHOT third-person-side 
+===SHOT third-person-crouched 
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=63.367
+TFSHOT fire clip=14
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=430 damage=31
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+===SHOT third-person-shot 
+===PLAY drop with the AK carried 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+TFWANIM draw w=ak-47 role=draw_initial seq=3 len=0.9000 src=model side=server p=1
+TFMODELSOUND weapons/ak47_boltpull.wav
+TFWANIM draw w=beretta-m9 role=draw seq=2 len=0.6667 src=model side=client t=68.004
+TFWANIM draw w=beretta-m9 role=draw seq=2 len=0.6667 src=model side=client t=68.021
+TFWANIM draw w=beretta-m9 role=draw seq=2 len=0.6667 src=model side=server p=1
+TFWANIM draw w=ak-47 role=draw seq=2 len=0.5667 src=model side=server p=1
+TFDROP weapon_elite dropped, now holding weapon_ak47
+TFDROP weapon_elite clip=14 reserve-packed=0 reserve-left=68 (single-player: stays)
+===PLAY done 
+================================================================================
+================================================================================

@@ -1,0 +1,31 @@
+# P15ca.8 Beretta M9: implementation plan (developer, 2026-12-18)
+
+Contract: `architecture-design.md` (approved by the human 2026-12-18: Q-T yes, Q1 0.15 s, Q2 P228 HUD cell, Q3 magin converted from the download, Q4 copy only the new weapons' files into the main checkout's `dist\x64`, never a full `import-dev-assets.bat` there). This plan restates only what the developer does; every value is in the design.
+
+## Branches and PRs
+- Fork `redplane/PrimeXT`: branch `tf/p15ca8-beretta-m9` from tag `tf-base-277`; PR into `master`; merge; tag `tf-base-278`. P15ca.9 (Serbu) rebases on `tf-base-278`.
+- hl: branch `features/p15ca8-beretta-m9` from `main`, own worktree and own `dist` (never `D:\big-projects\hl\dist\x64`); PR into `main` (gitlink bump to `tf-base-278`, content, import script, README, this folder + `evidence/`, and `../p15ca-execution.md`). `CLAUDE.md` and the agent files are untouched. No engine, mainui or `tf_version.h` change.
+- Order: fork PR first, then the hl PR. Both ready for review, merged by me after tests pass.
+
+## Changes (fork, `game/primext/`)
+New (6): `game_shared/weapons/beretta_m9.{h,cpp}` (from `fiveseven.*`/`glock18.*`, design 4.1: `WEAPON_BERETTAM9 46`, 15 + 1, damage 40, range 0.75, distance 8192, cycle 0.15, kSemiOnly, hold `onehanded`, named 11-set); `server/weapons/weapon_elite.{h,cpp}` (`CBerettaM9`, `LINK_ENTITY_TO_CLASS( weapon_elite, ... )`, precache v_, p_, 9mm shell, fire sound, dry click, five baked `weapons/beretta-m9/beretta-m9_*.wav`, event); `client/events/berettam9_fire_event.{h,cpp}` (add to the client source list next to `fiveseven_fire_event.cpp` if listed).
+Changed (15 + tests): `client/events/game_event_manager.{h,cpp}`; `client/weapon_predicting_context.cpp`; `game_shared/item_info.h` (`BULLET_PLAYER_9MM_BERETTAM9` appended); `game_shared/weapons/tf_ballistics.cpp` (def row + `BulletForWeapon` row); `tf_accuracy.cpp` (`kBerettaM9` + row, no sustained row); `tf_carry.cpp` (90); `tf_weapon_registry.cpp` (row after Five-seveN, `WeaponClass::Pistol`); `tf_occlusion.cpp` (`case 46`); `tf_armoury.{h,cpp}` (row `{ 26, "weapon_elite", "Elites" }` appended, Count 27); `game_shared/tf_loadout_choice.cpp` (`weapon_elite`, `elite`, Secondary, "Beretta M9", cost 2); `server/weapons.cpp` (precache); `server/entities/armoury_entity.cpp` (comment); `TACTICAL_FORCE.md` (section, armoury 26, id 46). Not touched: bot, npc, vip rules, speed, map filter (design 4.2).
+
+## Changes (hl)
+New: `content/tactical-force/data/weapons/weapon_elite.json` (ground row only, tuned in game with `tf_dev_groundweapon_*`, side by side with the Glock 18); `content/tactical-force/sprites/weapon_elite.txt` (P228 cell 0 90 170 45); `content/tactical-force/events/berettam9.sc`.
+Changed: `content/tactical-force/tactical-force-cs.fgd` (CRLF kept, checked with `file`: header lines, armoury item 26 label `weapon_elite (CS Dual Elites) [TF]`... as design 4.3, `game_player_equip` key text); `scripts/import-dev-assets.bat` (env `TF_BERETTAM9_SOUND_DIR`, all-or-nothing 9-file block with `:convert` for magin, `call :skin beretta-m9`, totals recounted, expected 377 -> 386); `README.md` (weapon paragraph, armoury 26, env-var table row); gitlink.
+No new code or data not listed. Environment variable added: `TF_BERETTAM9_SOUND_DIR` (optional, default `%USERPROFILE%\Downloads\335_glock_2\sound\weapons\glock`, README table row; not a secret). No DB.
+
+FGD: updated (armoury item 26 and header, per the project rule). Back row: none (Secondary). Ground row: yes. Loadout catalogue row with cost 2: yes. BulletForWeapon row: yes. Not on the as_ ban list (a pistol).
+
+## Test cases (test build self-tests)
+New: `TestBerettaM9`, `TestBerettaM9Context`, `TestBerettaM9Profile`, `TestBerettaM9NamedSet`, `TestMuzzleFlash` row, `TestLoadoutCosts` row `elite` 2, the `beretta` stage of `tf_test_loadout` (SP and MP rules), and the `{ "beretta-m9", 74, 1 }` row in `TestInstalledViewModelProfiles`. Cases per design 8.1: constants, registry/resolve, bullet row and damage 40/34/30/22/16 + head 160, BulletForWeapon, carry 15 + 90 (and Glock-first 30), GetItemInfo, armoury 26 / Count 27, catalogue, ground vs back lists, semi-only and 0.15 s gap, dry click once, every chamber branch (8->16, 15->16, 16 refused, 0->15, low reserve, none), draw variants, punch -2, accuracy profile and clamps, named-set lengths, view-model near-plane check, wire rejections (wrong slot) and the points budget (AWP 6 + elite 2 + M61 2 = 10 ok, 12 refused). Automatic ones that must stay green: `TestMigratedModelsComplete`, `TestBulletForWeaponCoversGuns`, `TestLoadoutCatalogueCoversRegistry`, `TestGroundDataFiles`, `TestGroundModelSingleSource`, `TestWeaponDataFiles`, `TestBackWeapon`, `TestVipBanAgreement`, `TestChamberRule`, `TestWeaponNames`.
+
+## Existing tests touched (approved, Q-T)
+Only routine count / list updates of design 8.2: `tf_armoury::Count() == 26` -> 27 (8 places, plus `TestArmoury` others loop `i != 26`); `tf_weapon_registry::Count()` 33 -> 34 (`tf_trigger_selftest.cpp`); loadout catalogue 29 -> 30 / Secondary 6 -> 7 (`tf_loadout_selftest.cpp`); `CBerettaM9WeaponContext` joins the per-weapon lists; `WEAPON_BERETTAM9` joins the migrated list; hold rows (`tf_player_anim_selftest`, `tf_npc_selftest`); `weapon_elite` joins the vip allowed and bot never lists; pinned view-model list. Any failure that is not a count or a list membership: I stop and report.
+
+## Order of work
+1. Worktrees (fork + hl), own dist. 2. Import assets (`:skin`, sounds block), verify hashes and the one converted line. 3. Fork code and tests, test build, self-tests. 4. Tune shell offsets, ground row by screenshots. 5. Evidence per design 8.4 steps 1-9 (SP and MP, `TF_LOADOUT_DIR` scratch, `TF_NO_MOUSE=1`, small JPGs in `evidence/`), real-build smoke run. 6. Fork PR, merge, tag `tf-base-278`; hl PR with gitlink. 7. Step 10 (production copy of only the new files into the main checkout's `dist\x64`) is done by the coordinator after both weapons merge; I list the exact files in the PR (9 sounds, 2 sprites, 2 models under `beretta-m9`, data/sprite/event files).
+
+## Open questions
+None for the human. The ground fit and the shell offsets are judged by the human on the screenshots I deliver.

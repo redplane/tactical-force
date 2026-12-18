@@ -1,0 +1,48 @@
+P15ca.8 - Beretta M9: a single 9 mm pistol (15 + 1) in the Secondary slot, behind the Counter-Strike class weapon_elite (the human's direct request,
+2026-12-18; written by the architect at the coordinator's request, no product-owner pass, as P15ca.1)
+
+Depends on: none open. Builds on: P15bw.1 (the Glock 18: the newest CS:S pistol, the 9 mm reserve of 90 for every 9 mm weapon), P15bl.1 (the
+Five-seveN: the newest added pistol), P15bu.1 (converted view models carry their view settings), P15bv.5 (loadout points), P15ba.8 (BulletForWeapon).
+Next task on the same files: P15ca.9 (Serbu Super-Shorty), see ../p15ca-execution.md.
+
+THE HUMAN'S REQUEST (2026-12-18, relayed by the coordinator, final)
+"I have the model of beretta m9 in D:\big-projects\tactical-force\skins\build_beretta-m9. The sound can be found at:
+C:\Users\Techbank Software\Downloads\335_glock_2\sound. This is CS:S model. It is the replacement for weapon_elite in Counter strike 1.6., but unlike
+Counter strike, this weapon is a single weapon, 15 bullets with 1 bullet in chamber (15 + 1). The damage must be 10% higher than weapon_elite, it has
+2 points in the loadout."
+
+DECISIONS OF THE HUMAN (2026-12-18, final, relayed by the coordinator)
+- It KEEPS the class name weapon_elite (maps and the armoury Elites item give it); only its model, magazine, damage and display name change to the
+  Beretta M9. (Checked: the fork has no weapon_elite today; the class is new.)
+- Single pistol (not dual), magazine 15, BERETTAM9_CHAMBER true (15 + 1). Damage = CS weapon_elite damage x 1.1. Loadout cost 2. Ammo: 9 mm as the
+  Elites (the architect states the backpack amount).
+- Assets already built: v_beretta-m9.mdl (exactly the 11 named sequences, $keyvalues fov 74, CS:S position) and p_beretta-m9.mdl in that folder; sounds
+  already renamed in build_beretta-m9\sound\weapons\beretta-m9\ (beretta-m9.wav, _magin, _magout, _slideback, _slideforward, _sliderelease; originals in
+  the Downloads glock folder). Asset code beretta-m9.
+- After the work: evidence captured (screenshots per the usual rules) and the production (real) game built with scripts\build-game.bat x64 into the main
+  checkout's dist\x64. Never commit Valve/CS content or the third-party assets.
+
+USER STORY
+As a player, I want a Beretta M9 pistol that hits 10 % harder than the Counter-Strike Elites, on its own CS:S model and sounds, so that I can choose it
+for 2 points as my secondary and find it where a Counter-Strike map offers the Elites.
+
+ACCEPTANCE CRITERIA
+- Class weapon_elite, code beretta-m9, display name "Beretta M9", HUD name "BERETTA M9", Secondary slot (key 2), one pistol (no dual, no left / right
+  alternation), loadout catalogue row in the Secondary slot with cost 2.
+- Magazine 15 with a round in the chamber: a reload with a round left gives 16, from empty 15.
+- Damage 40 per round (CS Elites 36 x 1.1 = 39.6, rounded as the Glock 18's 27.5 -> 28), the CS Elites range modifier 0.75 and distance 8192.
+- 9 mm ammo shared with the Glock 18, MP5 and TMP (carry limit 90; a new Beretta brings 15 loaded and 90 in reserve, never above the limit; a loadout
+  spawn fills the 9 mm pool to 90).
+- Semi only; the CS Elites spread and accuracy of one gun; a 2 degree kick per shot; default sustained-fire accuracy; no rate-of-fire range.
+- The 11 named animations play from the human's v_ model (by name); the model is drawn with its CS:S view settings (fov 74, znear 1) and never comes
+  nearer than its near plane + 0.5 u; the view tilts by its target_view bone.
+- Sounds: the download's glock18-1.wav is the fire sound; the model's slide and magazine sounds play from their baked paths; no missing-sound warning.
+- Counter-Strike armoury item 26 (ARMOURY_ELITE, ReGameDLL numbering) and the game_player_equip key weapon_elite give the Beretta M9.
+- A ground row; no back row (a Secondary); no w_ model; the FGD armoury item 26 and header; call :skin beretta-m9; the BulletForWeapon row.
+- Bots: unchanged (they never get it or pick it up).
+- Single-player and multiplayer behave the same (spawn with it, pick up while another secondary is carried is refused, drop with a primary carried
+  selects the primary).
+- Sounds and models reach a dev install only through scripts\import-dev-assets.bat; nothing third-party is committed.
+
+OUT OF SCOPE
+Dual pistols, a burst mode, a new HUD icon drawing, editing the human's model files.
