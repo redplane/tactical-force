@@ -32,7 +32,7 @@ rem The launcher: starts Tactical Force from the folder it sits in; extra argume
   echo @echo off
   echo rem Start Tactical Force. Written by scripts\install-valve-data.bat; extra arguments go to the engine, e.g. TacticalForce.bat +map de_dust2
   echo cd /d "%%~dp0"
-  echo start "" xash3d.exe -game tactical-force %%*
+  echo start "" tactical-force.exe -game tactical-force %%*
 ) || (echo valve data: could not write "%DIST%\TacticalForce.bat" & exit /b 4)
 echo valve data: "%SRCV%" copied to "%DIST%\valve", launcher "%DIST%\TacticalForce.bat"
 exit /b 0
