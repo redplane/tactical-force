@@ -112,3 +112,34 @@ The human gave both requirements directly on 2026-12-18 (final answers relayed b
 | `plans/.../p15ca8-*`, `p15ca9-*` | own | own | P15ca.8 also commits this file |
 
 **After both are merged (the human's request, once, by the coordinator):** check out `main` in the main checkout `D:\big-projects\hl` (gitlink = the P15ca.9 tag); only when the human's game is not running (never kill it), build the **real game** with `scripts\build-game.bat x64` into `D:\big-projects\hl\dist\x64`; put the two weapons' assets there per P15ca.8 Q4 (default: copy only the files the two PRs list, from a worktree `dist`; a full `import-dev-assets.bat` run in the main checkout would also re-copy every other pinned row, including the user-modified `fy_dust_c11.bsp`, so it needs the human's yes); a quiet smoke start (`scripts\smoke-map.bat`, `logcheck --quiet`); report the build log tail and the smoke result. The evidence of both tasks is captured before that, in the worktrees.
+
+## P15ca.13: SIG P228 (architect, 2026-12-19)
+
+The human asked directly on 2026-12-19 (decisions relayed by the coordinator): class `weapon_p228`, the CS 1.6 values, cost 2. Task folder `p15ca13-p228\` (description, architecture design). **Status: READY** (no blocker; the 8.2 test changes are counts and list memberships, approved in advance as relayed).
+
+**Status 2026-12-19: DONE** by the developer: fork PR #284 merged, tag `tf-base-284`; the hl PR carries the gitlink bump, content, import script, README, this folder and the evidence. Own dist, SP and MP evidence, real-build smoke run (no Host_Error); the flash scale row `{ 48, 0.175 }` was needed (D18: measured 30 % larger than the USP / Glock 18 / Beretta M9 at class Pistol 0.20); the P228 ground row is the automatic start row (lies like the Beretta M9).
+
+**Starting point:** hl `main` at `efaaca4` (gitlink `tf-base-283`), no open PR. Fork branch `tf/p15ca13-p228` from **`tf-base-283`**, expected tag **`tf-base-284`** (read the latest tag again before tagging); hl branch `features/p15ca13-p228` from `main`, PR base `main`. Own worktree and `dist`, the common procedure and evidence rules above. Commit this section with the hl PR.
+
+**Key numbers:** weapon id 48, Secondary position 8, damage 32 / 0.8 / 4096, 0.15 s Semi, 13 + 1, new ammo `357sig` (tf_ammo **id 13**, `kFirstTFAmmoId` 16 -> 13, carry 52, box 13, new `ammo_357sig` entity), a new P228 brings 13 + 39, armoury item 28 (`Count` 27 -> 28), registry 35 -> 36, catalogue 31 -> 32 (Secondary 9), import total 392 -> 405 (one all-or-nothing block of 13 files, sounds pinned from `build_p228\sound\weapons\p228`).
+
+Decisions taken for the human (defaults applied, for review; details in the design, section 0):
+
+| # | Decision |
+|---|---|
+| D3 | Weapon id 48 (next free after the Serbu's 47). |
+| D8 | .357 SIG is a new ammo type with id 13: the [16, 32) range is full in the test build; 13-15 were never HL ids; `MAX_AMMO_SLOTS` stays 32. |
+| D9 | A new P228 brings 3 magazines (39) of reserve, as the Desert Eagle and Five-seveN; a loadout spawn fills to the CS limit 52. |
+| D12 | 1.0 kg, 143.75 u/s in hand. |
+| D14 | The P228 uses its own CS P228 HUD cell; the Beretta M9 keeps the same cell unchanged (one secondary at a time, so never side by side). |
+| D15 / D16 | The human's prepared mono sounds from `build_p228\sound\weapons\p228` as pinned rows (no new env var); `p228_slidepull.wav` not installed (nothing plays it); `copy_sounds.py` never run. |
+| D18 | Flash size measured beside the Glock 18 / USP; a `kWeaponScales` row only if about 10 % larger. Shell offsets start at the Beretta's. |
+| D22 | The CS `ammo_357sig` equip key is left as written. |
+| D23 | Two stray characters from P15ca.8 fixed in comment / doc lines of the import script and README. |
+
+| File | Note |
+|---|---|
+| `game_shared/weapons/{tf_weapon_registry,tf_accuracy,tf_carry,tf_ballistics,tf_occlusion,tf_ammo}.cpp`, `tf_ammo.h`, `tf_armoury.{h,cpp}`, `item_info.h`, `tf_loadout_choice.cpp`, `server/weapons.cpp`, `armoury_entity.cpp`, `weapon_predicting_context.cpp`, `game_event_manager.{h,cpp}` | a row appended after the Beretta / Serbu rows |
+| new `server/entities/ammo_357sig.{h,cpp}` | the `ammo_50ae` pattern |
+| self-test files (as P15ca.8 plus the `tf_ammo` counts at `tf_weapons_selftest.cpp:657/659`) | counts and list memberships only |
+| `scripts/import-dev-assets.bat`, `README.md`, the FGD (CRLF) | block after the Beretta block, `call :skin p228` after `serbu-shorty`; armoury 28, header, `weapon_p228` equip label |

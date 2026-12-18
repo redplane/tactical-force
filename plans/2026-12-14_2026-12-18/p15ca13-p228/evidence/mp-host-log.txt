@@ -1,0 +1,36 @@
+MP listen server (+maxplayers 4, tf_mode classic) with 3 bots and a second client instance (TF_INSTANCE=client2, port 27017); host engine.log excerpt:
+1289:===MP loadout stage 
+1298:TFCARRY new weapon_p228 clip=13 reserve=0->39 carry=39 cap=52
+1315:TFCARRY new weapon_p228 clip=13 reserve=0->39 carry=39 cap=52
+1337:TFLOADOUTTEST multiplayer p228: ok
+1376:===MP bots 
+1397:TFBOT loadout-secondary slot=3 roll=0.45 weapon=weapon_hkusp stripped=none why=spawn
+1449:===MP host play 
+1456:TFCARRY new weapon_p228 clip=13 reserve=0->39 carry=39 cap=52
+1463:TFNET server player=1 weaponmodel=111 models/weapons/p228/p_p228.mdl viewmodel=110 models/weapons/p228/v_p228.mdl
+1498:TFSOUND weapons/p228/p228.wav ent=1
+1513:TFSOUND weapons/p228/p228.wav ent=1
+1524:TFSOUND weapons/p228/p228.wav ent=1
+1541:===MP armoury 28 with a USP held (refused) 
+1565:TFARMOURY kept item=28 (P228) count=0 (ignored, quantity 1) at (-977.026 -774.861 128.031)
+1568:TFARMOURY refused item=28 weapon=weapon_p228 player=Player reason=refuse-slot-full count=1
+1569:===MP armoury 28 with nothing held (taken , Semi) 
+1576:TFARMOURY kept item=28 (P228) count=0 (ignored, quantity 1) at (-1255.51 -541.17 128.031)
+1581:TFCARRY new weapon_p228 clip=13 reserve=0->39 carry=39 cap=52
+1586:TFARMOURY take item=28 weapon=weapon_p228 player=Player result=take-weapon left=0 ent=48
+1588:TFNET server player=1 weaponmodel=111 models/weapons/p228/p_p228.mdl viewmodel=110 models/weapons/p228/v_p228.mdl
+1599:===MP drop with the AK carried 
+1614:TFCARRY new weapon_p228 clip=13 reserve=0->39 carry=39 cap=52
+1620:TFNET server player=1 weaponmodel=111 models/weapons/p228/p_p228.mdl viewmodel=110 models/weapons/p228/v_p228.mdl
+1637:TFDROP weapon_p228 dropped, now holding weapon_ak47
+1641:TFDROP weapon_p228 clip=13 reserve-packed=0 reserve-left=39 staytime=300 (0 = never)
+1661:===MP done 
+
+second client engine.log excerpt (hears the host's P228 shots, loaded both models):
+983:loading models/weapons/p228/v_p228.mdl
+984:loading models/weapons/p228/p_p228.mdl
+1192:TFSOUND weapons/p228/p228.wav ent=1
+1195:TFSOUND weapons/p228/p228.wav ent=1
+1197:TFSOUND weapons/p228/p228.wav ent=1
+1260:TFLOADENT fallback site=studio model=models/weapons/p228/v_p228.mdl reason=no-entities
+1261:TFLOADENT fallback site=studio model=models/weapons/p228/p_p228.mdl reason=no-entities

@@ -1,0 +1,4 @@
+real build smoke (scripts\build-game.bat x64, kind game, quiet log), TF_LOADOUT_DIR scratch:
+SP de_dust2_cz +exec p15ca13_realsmoke.cfg (give weapon_p228, fire, reload, drop with the AK): logcheck --quiet: engine log OK (0 warnings); no Host_Error / Sys_Error
+MP listen +maxplayers 4 the same cfg: logcheck --quiet: engine log OK (0 warnings); no Host_Error / Sys_Error
+smoke-map.bat de_dust2_cz 60: logcheck: engine log OK (0 warnings)
