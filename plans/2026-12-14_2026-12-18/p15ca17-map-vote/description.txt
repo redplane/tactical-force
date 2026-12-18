@@ -1,0 +1,80 @@
+P15ca.17 - End-of-match vote: the players vote for the next game play, then for a map of that game play, on a graphical vote screen
+(the human's direct request, 2026-12-19; written by the architect at the coordinator's request, no product-owner pass, as P15ca.8 and P15ca.13)
+
+Depends on: none. Merges LAST of the four tasks of this request (it may merge at any position: it shares only server/user_messages.*,
+server/gamerules/gamerules.cpp (ClientCommand), the CMake lists and TACTICAL_FORCE.md with the others).
+Builds on: P15ax.3 (the match end, mp_chattime, the random next map tf_next_map), P15be.1 / P15bi (intermission view and late joiners),
+P15bs.2 (the three game plays and which maps fit each: tf_create_server::MapFits), P15aq.3 (the in-game menu screen opened from the client, the
+cvar bridge pattern of the loadout screen), P15bt.1 (menu style).
+Worktree: D:\big-projects\hl-p15ca17, hl branch features/p15ca17-map-vote, fork branch tf/p15ca17-map-vote (from tf-base-284).
+See ../p15ca-execution.md, section "P15ca.14 - P15ca.17".
+
+THE HUMAN'S REQUEST (2026-12-19, verbatim)
+"I want to create different worktrees that:
+- Implement the killcam like Call of duty
+- Implement spectator mode (Free look, team locked or inter-team locked), this must be set by server (by default, it will be team locked). There must
+  be a dropdown in Create server to select one of these options
+- In Join game or create game, if game is Default or Team Deatch match, user can have a dropdown to select which team he wants to join. Later in game,
+  for now, do not allow player to change the team (will allow in future)
+- At the end of game (TDM, FFA, Default, ...), allow user to vote for map (make a nice menu , instead of text menu, player can vote for game play then
+  map (Map will be loaded by game play)
+I only care about the final result, only ask me the necesarry questions"
+This task is the fourth bullet.
+
+ARCHITECT DEFAULTS (the human may override any of them; none blocks the work)
+- V1 When: at every match end that starts the intermission (Default rounds: bomb defuse, team rounds, VIP, melee rounds; Team Deathmatch; Free For
+  All). Classic deathmatch has no match end, so no vote. A server with no human player skips the vote (the random next map of today).
+- V2 Timeline after the match end: 4 s of the result (today's scoreboard and mission result), then stage 1 "Game play" 10 s, then stage 2 "Map" 12 s,
+  then 3 s showing the winning map, then the map loads. A stage closes 1 s after every human has voted. The intermission lasts as long as the vote
+  (mp_chattime is used only when the vote is skipped).
+- V3 Stage 1 offers the three Create server game plays: Default, Team Deathmatch, Free For All (a game play with no installed map is not offered).
+  Stage 2 offers up to 6 installed maps that fit the winning game play (the Create server rule: Default = de_, as_, cs_, fy_, aim_ maps; TDM and
+  FFA = every map), chosen at random, without the map just played unless it is the only one, shown sorted by name.
+- V4 Votes: one vote per human, changeable until the stage closes; bots do not vote; live counts are shown to everyone.
+- V5 Ties and no votes: stage 1: a tie is broken at random among the tied plays, but the current game play wins a tie it is part of; no vote at all
+  keeps the current game play. Stage 2: a tie is broken at random among the tied maps; no vote picks one of the offered maps at random.
+- V6 The voted game play is applied by setting the server's tf_mode ("" Default, "tdm", "ffa") before the map loads; its other settings (round time,
+  rounds, kill limit, time limit) are the server's current values (the host's Create server values for that game play, otherwise the defaults:
+  2:30 / best of 9, TDM 100 kills / 10 min, FFA 30 / 10 min). The Create server form itself is not changed.
+- V7 The vote screen is a menu screen (mouse, big tiles), not text: stage title and a countdown bar; stage 1 three large tiles with the game play
+  name, a one-line description and the vote count; stage 2 up to 6 tiles with the map name, what Default plays on it (e.g. "bomb defuse") and the
+  count, the map's picture when the engine has a levelshot for it; the player's own choice is highlighted; Escape closes the screen (the vote goes on;
+  the screen reopens at the next stage, or with the command tf_vote_menu).
+- V8 A player who joins during the vote (held for the next map, P15bi.2) gets the screen and can vote.
+- V9 Server setting tf_map_vote: 1 (default) votes; 0 keeps today's random next map. No Create server row.
+- V10 Single-player has no match end: nothing changes there; the vote lives in the multiplayer rules' intermission (the only place a match ends).
+
+USER STORY
+As a player at the end of a match, I want to choose with the others what we play next and on which map, on a clear graphical screen, so that the
+server goes where the players want.
+
+ACCEPTANCE CRITERIA
+- At the end of a TDM, an FFA and a Default (bomb defuse, team rounds) match on a server with at least one human, after the result, the vote screen
+  opens for every human: stage 1 (Default, Team Deathmatch, Free For All tiles, counts, countdown), then stage 2 (up to 6 maps of the winning game
+  play), then the result; the voted map loads with the voted game play (TFMODE / TFNEXTMAP log lines).
+- Clicking a tile votes; clicking another changes the vote; counts update on every human's screen within a second; a stage ends early 1 s after all
+  humans voted.
+- Ties and no votes follow V5 (log TFVOTE result ... why=<votes|tie-current|tie-random|none-current|none-random>).
+- Bots never vote; a bot-only server and tf_map_vote 0 change map as today.
+- Switching from Default to TDM (and back) by vote works: the new map plays the voted game play with the server's settings.
+- A late joiner during the vote sees the screen and can vote.
+- Escape closes the screen without ending the vote; tf_vote_menu reopens it; the next stage reopens it.
+- The vote never leaves the server without a map: an invalid or missing map falls back to today's random pick.
+- A second client (TF_INSTANCE) votes; the host's and the client's votes are both counted.
+- Single-player unchanged.
+- Self-tests: the pure vote module (stage timeline, options of each stage, tally, ties, no votes, early close, the game play to tf_mode mapping, the
+  wire format) and a staged tf_test_mapvote run pass.
+- Real-build smoke run: no Host_Error, quiet engine.log.
+
+OVERLAP (other tasks of this request)
+- server/user_messages.* (P15ca.14, P15ca.15 add messages too), server/gamerules/gamerules.cpp ClientCommand (P15ca.16 does not touch it; the
+  intermission refusal block stays), CMake lists, TACTICAL_FORCE.md: append, keep all.
+- No shared menu file: the vote is a new screen (menu/tf_vote_menu.cpp).
+- P15ca.14 (killcam), added 2026-12-19: the kill that ends a TDM / FFA match (or the last round of a Default match) is replayed to everyone
+  (final killcam) BEFORE the vote: the vote's 4 s result stage starts when the final killcam has ended (+ 1 s). Begin takes a holdUntil time (0
+  until P15ca.14 is merged; this task's rebase on P15ca.14 passes tf_killcam_server::FinalHoldUntil()). Both edit
+  server/gamerules/multiplay_gamerules.cpp (P15ca.14: PlayerKilled and an interim hold in Think, replaced here by the vote's hold).
+
+OUT OF SCOPE
+Voting during a match (rock-the-vote, kick votes), a map cycle file, a Create server row for the vote, game plays other than the three Create server
+game plays (classic deathmatch), making new map pictures.
