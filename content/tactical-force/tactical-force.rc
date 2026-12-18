@@ -1,0 +1,15 @@
+// Tactical Force startup script. The engine's default game is tactical-force (scripts\build-engine.bat --gamedir), so it runs
+// <default game>.rc at start instead of Half-Life's valve.rc; same commands. stuffcmds is REQUIRED: without it the command-line
+// statements (+map, +exec, +maxplayers ...) are ignored.
+
+// load the language configuration
+exec language.cfg
+
+// Setup custom controller
+exec joystick.cfg
+
+// run a user script file if present
+exec autoexec.cfg
+
+// stuff command line statements
+stuffcmds

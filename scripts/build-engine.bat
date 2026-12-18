@@ -3,7 +3,8 @@ rem Build the Xash3D FWGS engine (unmodified upstream) into dist\<arch>.
 rem Usage: scripts\build-engine.bat x86^|x64
 rem The default game is tactical-force (waf --gamedir; no engine source edit), so xash3d.exe started with no -game argument
 rem runs Tactical Force; its gameinfo.txt basedir "valve" still mounts the Half-Life data. The same launcher is also installed as
-rem tactical-force.exe (the player's exe); the dev scripts keep starting xash3d.exe.
+rem tactical-force.exe (the player's exe); the dev scripts keep starting xash3d.exe. The engine then runs content\tactical-force\tactical-force.rc at start
+rem (not valve.rc): its stuffcmds line is what applies the command line (+map, +exec ...); never remove it.
 rem Run from a PLAIN cmd: do NOT run vcvars first, otherwise waf fails with
 rem "Impossible to find a valid architecture for building ['msvc 17.0']".
 setlocal
