@@ -1,0 +1,114 @@
+652:TFLOADOUT client wire=(empty)
+1007:TFLOADOUT map-rule map=de_dust2_cz rule=full source=name
+1152:TFLOADOUT recv player=1 src=spawn primary=- secondary=- melee=- explosive=- flash=- counts=0,0 len=0 rejected=0 malformed=none
+1153:TFLOADOUT melee-default player=1 why=empty
+1157:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=classic sp=0 map-rule=full
+1192:TFLOADOUT client state verdict=allowed event=0 tag=7385
+1255:===MP loadout-stage 
+1256:TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_serbu melee=weapon_knife explosive=- flash=- counts=0,0 len=23 rejected=0 malformed=none
+1260:TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+1264:TFCARRY new weapon_serbu clip=3 reserve=0->32 carry=32 cap=64
+1265:TFPICKUP weapon_serbu added, still holding weapon_ak47 (no auto-switch)
+1267:TFPICKUP weapon_knife added, still holding weapon_ak47 (no auto-switch)
+1268:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_serbu,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=0 map-rule=full
+1270:TFLOADOUT recv player=1 src=test primary=weapon_m3 secondary=weapon_serbu melee=weapon_knife explosive=- flash=- counts=0,0 len=21 rejected=0 malformed=none
+1274:TFCARRY new weapon_m3 clip=8 reserve=0->32 carry=32 cap=64
+1278:TFCARRY new weapon_serbu clip=3 reserve=64->64 carry=32 cap=64
+1279:TFPICKUP weapon_serbu added, still holding weapon_m3 (no auto-switch)
+1281:TFPICKUP weapon_knife added, still holding weapon_m3 (no auto-switch)
+1282:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m3,weapon_serbu,weapon_knife armor=none armour=0 active=weapon_m3 mode=classic sp=0 map-rule=full
+1284:TFLOADOUT recv player=1 src=test primary=- secondary=- melee=weapon_knife explosive=- flash=- counts=0,0 len=19 rejected=1 malformed=none
+1285:TFLOADOUT reject player=1 slot=primary token=serbu why=wrong-slot
+1288:TFLOADOUT kick player=1 src=spawn why=rejected detail="serbu does not belong in the primary slot" would-kick=1
+1292:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=classic sp=0 map-rule=full
+1294:TFLOADOUT recv player=1 src=test primary=weapon_m3 secondary=weapon_serbu melee=weapon_knife explosive=- flash=- counts=0,0 len=21 rejected=0 malformed=none
+1298:TFCARRY new weapon_m3 clip=8 reserve=0->32 carry=32 cap=64
+1302:TFCARRY new weapon_serbu clip=3 reserve=64->64 carry=32 cap=64
+1303:TFPICKUP weapon_serbu added, still holding weapon_m3 (no auto-switch)
+1305:TFPICKUP weapon_knife added, still holding weapon_m3 (no auto-switch)
+1306:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m3,weapon_serbu,weapon_knife armor=none armour=0 active=weapon_m3 mode=classic sp=0 map-rule=full
+1310:TFLOADOUT kick player=1 src=spawn why=over-budget detail="Loadout over 10 points (12)" would-kick=1
+1312:TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+1316:TFCARRY new weapon_serbu clip=3 reserve=0->32 carry=32 cap=64
+1317:TFPICKUP weapon_serbu added, still holding weapon_ak47 (no auto-switch)
+1319:TFPICKUP weapon_knife added, still holding weapon_ak47 (no auto-switch)
+1322:TFPICKUP weapon_m61 added, still holding weapon_ak47 (no auto-switch)
+1323:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_serbu,weapon_knife,weapon_m61x1 armor=none armour=0 active=weapon_ak47 mode=classic sp=0 map-rule=full
+1328:TFCARRY new weapon_m3 clip=8 reserve=0->32 carry=32 cap=64
+1332:TFCARRY new weapon_serbu clip=3 reserve=64->64 carry=32 cap=64
+1333:TFPICKUP weapon_serbu added, still holding weapon_m3 (no auto-switch)
+1335:TFPICKUP weapon_knife added, still holding weapon_m3 (no auto-switch)
+1336:TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_m3,weapon_serbu,weapon_knife armor=none armour=0 active=weapon_m3 mode=classic sp=0 map-rule=full
+1337:TFLOADOUT serbu-test stage=serbu pass=1
+1338:TFLOADOUTTEST multiplayer serbu: ok
+1354:TFLOADOUT client state verdict=allowed event=0 tag=50143
+1381:===MP host fire and reload 
+1383:TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+1389:TFCARRY new weapon_serbu clip=3 reserve=0->32 carry=32 cap=64
+1390:TFPICKUP weapon_serbu added, still holding weapon_ak47 (no auto-switch)
+1394:TFWANIMTEST multiplayer: setup serbu-full, Serbu in hand clip=3 reserve=32, AK-47 carried
+1410:TFLOADOUT weapon-used player=1 action=attack weapon=weapon_serbu t=3.37
+1411:TFSHOT fire serbu clip=2 p=1
+1414:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1415:TFSHOT hit worldspawn hitgroup=0 distance=68 damage=15
+1416:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1417:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1418:TFSHOT hit worldspawn hitgroup=0 distance=68 damage=15
+1419:TFSHOT hit worldspawn hitgroup=0 distance=68 damage=15
+1420:TFSHOT punch pitch=-5 now=-5
+1432:TFLOADOUT client state verdict=weapon-used event=0 tag=50143
+1442:TFSHOT fire serbu clip=1 p=1
+1445:TFSHOT hit worldspawn hitgroup=0 distance=67 damage=15
+1446:TFSHOT hit worldspawn hitgroup=0 distance=67 damage=15
+1447:TFSHOT hit worldspawn hitgroup=0 distance=68 damage=15
+1448:TFSHOT hit worldspawn hitgroup=0 distance=67 damage=15
+1449:TFSHOT hit worldspawn hitgroup=0 distance=67 damage=15
+1450:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1451:TFSHOT punch pitch=-5 now=-5
+1458:TFLOADOUT recv player=2 src=spawn primary=- secondary=- melee=- explosive=- flash=- counts=0,0 len=0 rejected=0 malformed=none
+1459:TFLOADOUT melee-default player=2 why=empty
+1463:TFLOADOUT equip player=2 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=classic sp=0 map-rule=full
+1478:TFSHOT fire serbu clip=0 p=1
+1481:TFSHOT hit worldspawn hitgroup=0 distance=68 damage=15
+1482:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1483:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1484:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1485:TFSHOT hit worldspawn hitgroup=0 distance=68 damage=15
+1486:TFSHOT hit worldspawn hitgroup=0 distance=69 damage=15
+1487:TFSHOT punch pitch=-5 now=-5
+1497:TFSHOT dry click serbu (clip 0) latch=1 p=1
+1499:TFWANIMTEST multiplayer: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+1502:TFRELOAD serbu idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1505:TFRELOAD serbu idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1509:TFRELOAD serbu start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1511:TFRELOAD serbu start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1515:TFRELOAD serbu insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=client
+1517:TFRELOAD serbu insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=server p=1
+1521:TFRELOAD serbu insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=client
+1523:TFRELOAD serbu insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=server p=1
+1527:TFRELOAD serbu insert->after clip=3 reserve=29 interrupt=0 fromEmpty=1 side=client
+1530:TFRELOAD serbu insert->after clip=3 reserve=29 interrupt=0 fromEmpty=1 side=server p=1
+1533:TFRELOAD serbu after->idle clip=3 reserve=29 interrupt=0 fromEmpty=1 side=client
+1535:TFRELOAD serbu after->idle clip=3 reserve=29 interrupt=0 fromEmpty=1 side=server p=1
+1539:TFWANIMTEST multiplayer: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=3 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+1540:===MP bots 
+1545:TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+1549:TFPICKUP weapon_knife added, still holding weapon_hkusp (no auto-switch)
+1550:TFBOT add slot=3 name=Juliet team=none difficulty=normal personality=normal why=command
+1555:TFPICKUP weapon_m61 added, still holding weapon_hkusp (no auto-switch)
+1558:TFPICKUP weapon_flashbang added, still holding weapon_hkusp (no auto-switch)
+1561:TFBOT loadout-secondary slot=3 roll=0.62 weapon=weapon_hkusp stripped=none why=spawn
+1564:TFCARRY new weapon_xm1014 clip=7 reserve=0->32 carry=32 cap=64
+1565:TFPICKUP weapon_xm1014 added, still holding weapon_hkusp (no auto-switch)
+1569:TFBOT loadout slot=3 class=shotgunner p=69 roll=0.48 preferred=1 weapon=weapon_xm1014 stripped=none why=spawn
+1570:TFBOT add refused why=no-slot
+1571:TFBOT add refused why=no-slot
+1587:===MP give and drop 
+1589:TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+1595:TFCARRY new weapon_serbu clip=3 reserve=0->32 carry=32 cap=64
+1596:TFPICKUP weapon_serbu added, still holding weapon_ak47 (no auto-switch)
+1600:TFWANIMTEST multiplayer: setup serbu-full, Serbu in hand clip=3 reserve=32, AK-47 carried
+1612:TFDROP weapon_serbu dropped, now holding weapon_ak47
+1616:TFDROP weapon_serbu clip=3 reserve-packed=0 reserve-left=32 staytime=300 (0 = never)
+1633:TFWANIMTEST multiplayer: hand=weapon_ak47 pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=30 reserve=90 inReload=0 poseBits=0 animEmpty=0 fromEmpty=-1 phase=0
+1634:===MP-DONE 

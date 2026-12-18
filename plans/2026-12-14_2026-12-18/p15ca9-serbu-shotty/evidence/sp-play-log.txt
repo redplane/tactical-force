@@ -1,0 +1,83 @@
+1242:===PLAY loadout-stage 
+1324:TFLOADOUT serbu-test stage=serbu pass=1
+1325:TFLOADOUTTEST single-player serbu: ok
+1364:===PLAY setup serbu-empty 
+1377:TFWANIMTEST single-player: setup serbu-empty, Serbu in hand clip=0 reserve=32, AK-47 carried
+1395:===PLAY reload-from-empty 
+1397:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+1400:TFRELOAD serbu idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1404:TFRELOAD serbu idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1413:TFRELOAD serbu start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1415:TFRELOAD serbu start->insert clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1419:TFRELOAD serbu insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=client
+1421:TFRELOAD serbu insert->insert clip=1 reserve=31 interrupt=0 fromEmpty=1 side=server p=1
+1425:TFRELOAD serbu insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=client
+1427:TFRELOAD serbu insert->insert clip=2 reserve=30 interrupt=0 fromEmpty=1 side=server p=1
+1430:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=9(insert) drawn=1 clip=2 reserve=30 inReload=0 poseBits=0 animEmpty=0 fromEmpty=1 phase=2
+1434:TFRELOAD serbu insert->after clip=3 reserve=29 interrupt=0 fromEmpty=1 side=client
+1437:TFRELOAD serbu insert->after clip=3 reserve=29 interrupt=0 fromEmpty=1 side=server p=1
+1440:TFRELOAD serbu after->idle clip=3 reserve=29 interrupt=0 fromEmpty=1 side=client
+1442:TFRELOAD serbu after->idle clip=3 reserve=29 interrupt=0 fromEmpty=1 side=server p=1
+1446:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=3 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+1449:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=3 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+1450:===PLAY fire x3 then dry 
+1453:TFSHOT fire serbu clip=2 p=1
+1456:TFSHOT hit worldspawn hitgroup=0 distance=424 damage=15
+1457:TFSHOT hit worldspawn hitgroup=0 distance=432 damage=15
+1458:TFSHOT hit worldspawn hitgroup=0 distance=434 damage=15
+1459:TFSHOT hit worldspawn hitgroup=0 distance=431 damage=15
+1460:TFSHOT hit worldspawn hitgroup=0 distance=426 damage=15
+1461:TFSHOT hit worldspawn hitgroup=0 distance=430 damage=15
+1462:TFSHOT punch pitch=-4 now=-4
+1475:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=5(shoot) drawn=1 clip=2 reserve=29 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+1481:TFSHOT fire serbu clip=1 p=1
+1484:TFSHOT hit worldspawn hitgroup=0 distance=427 damage=15
+1485:TFSHOT hit worldspawn hitgroup=0 distance=429 damage=15
+1486:TFSHOT hit worldspawn hitgroup=0 distance=429 damage=15
+1487:TFSHOT hit worldspawn hitgroup=0 distance=425 damage=15
+1488:TFSHOT hit worldspawn hitgroup=0 distance=430 damage=15
+1489:TFSHOT hit worldspawn hitgroup=0 distance=437 damage=15
+1490:TFSHOT punch pitch=-4 now=-4
+1502:TFSHOT fire serbu clip=0 p=1
+1505:TFSHOT hit worldspawn hitgroup=0 distance=426 damage=15
+1506:TFSHOT hit worldspawn hitgroup=0 distance=424 damage=15
+1507:TFSHOT hit worldspawn hitgroup=0 distance=434 damage=15
+1508:TFSHOT hit worldspawn hitgroup=0 distance=431 damage=15
+1509:TFSHOT hit worldspawn hitgroup=0 distance=433 damage=15
+1510:TFSHOT hit worldspawn hitgroup=0 distance=433 damage=15
+1511:TFSHOT punch pitch=-4 now=-4
+1520:TFSHOT dry click serbu (clip 0) latch=1 p=1
+1521:TFSHOT dry click serbu (clip 0) latch=1 p=1
+1522:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=29 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+1523:===PLAY serbu-1 reload from one 
+1536:TFWANIMTEST single-player: setup serbu-1, Serbu in hand clip=1 reserve=32, AK-47 carried
+1545:TFRELOAD serbu idle->start clip=1 reserve=32 interrupt=0 fromEmpty=0 side=client
+1549:TFRELOAD serbu idle->start clip=1 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+1552:TFRELOAD serbu start->insert clip=1 reserve=32 interrupt=0 fromEmpty=0 side=client
+1554:TFRELOAD serbu start->insert clip=1 reserve=32 interrupt=0 fromEmpty=0 side=server p=1
+1558:TFRELOAD serbu insert->insert clip=2 reserve=31 interrupt=0 fromEmpty=0 side=client
+1560:TFRELOAD serbu insert->insert clip=2 reserve=31 interrupt=0 fromEmpty=0 side=server p=1
+1564:TFRELOAD serbu insert->after clip=3 reserve=30 interrupt=0 fromEmpty=0 side=client
+1567:TFRELOAD serbu insert->after clip=3 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+1569:TFRELOAD serbu after->idle clip=3 reserve=30 interrupt=0 fromEmpty=0 side=client
+1571:TFRELOAD serbu after->idle clip=3 reserve=30 interrupt=0 fromEmpty=0 side=server p=1
+1575:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=3 reserve=30 inReload=0 poseBits=0 animEmpty=0 fromEmpty=0 phase=0
+1576:===PLAY pull during start_reload_empty 
+1589:TFWANIMTEST single-player: setup serbu-empty, Serbu in hand clip=0 reserve=32, AK-47 carried
+1599:TFRELOAD serbu idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1603:TFRELOAD serbu idle->start clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1607:TFRELOAD serbu start->after clip=0 reserve=32 interrupt=1 fromEmpty=1 side=client
+1610:TFRELOAD serbu start->after clip=0 reserve=32 interrupt=1 fromEmpty=1 side=server p=1
+1613:TFRELOAD serbu after->idle clip=0 reserve=32 interrupt=0 fromEmpty=1 side=client
+1615:TFRELOAD serbu after->idle clip=0 reserve=32 interrupt=0 fromEmpty=1 side=server p=1
+1619:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=32 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+1620:===PLAY serbu-noreserve 
+1633:TFWANIMTEST single-player: setup serbu-noreserve, Serbu in hand clip=0 reserve=0, AK-47 carried
+1643:TFWANIMTEST single-player: hand=weapon_serbu pending=0 nextAttack=-0.001 anim=1(idle_empty) drawn=1 clip=0 reserve=0 inReload=0 poseBits=1 animEmpty=1 fromEmpty=0 phase=0
+1644:===PLAY thirdperson-back 
+1657:TFWANIMTEST single-player: setup serbu-full, Serbu in hand clip=3 reserve=32, AK-47 carried
+1684:===PLAY drop 
+1688:TFDROP weapon_serbu dropped, now holding weapon_ak47
+1692:TFDROP weapon_serbu clip=3 reserve-packed=0 reserve-left=32 (single-player: stays)
+1710:TFWANIMTEST single-player: hand=weapon_ak47 pending=0 nextAttack=-0.001 anim=0(idle) drawn=1 clip=30 reserve=90 inReload=0 poseBits=0 animEmpty=0 fromEmpty=-1 phase=0
+1711:===PLAY-DONE 
