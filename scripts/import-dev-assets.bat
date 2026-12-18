@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 18, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, C4, AWP, M3, FAMAS G2, AUG A3, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 18, Beretta M9, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, C4, AWP, M3, FAMAS G2, AUG A3, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -22,6 +22,7 @@ rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). D
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 rem   TF_XM1014_ADDON_DIR the XM1014 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 rem   TF_GLOCK18_SOUND_DIR the CSO2 Glock download's sound\weapons\glock folder (holds glock18-1.wav, glock_magout.wav, glock_magin.wav, glock_maghit.wav, glock_sliderelease.wav; P15bw.1, replaces the Glock 17 download; read as data only). Default: %USERPROFILE%\Downloads\cso2_glock_v1\sound\weapons\glock
+rem   TF_BERETTAM9_SOUND_DIR the Glock sound download folder sound\weapons\glock folder, used for the Beretta M9 (holds glock18-1.wav, magin.wav, magout.wav, slideback.wav, slideforward.wav, sliderelease.wav; P15ca.8; read as data only). Default: %USERPROFILE%\Downloads›_glock_2\sound\weapons\glock
 rem   TF_AK47_ADDON_DIR   the AK-47 download's Avto_Kalash_47 folder (holds models\v_ak47.mdl and p_ak47.mdl; the pack has no sounds, those come from CS_ROOT). Default: %USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47
 rem   TF_MAC10_ADDON_DIR  the MAC-10 download's normal-sling\V_models folder (holds 1_CSCZ\czero_addon\models and SOUNDS\czero_addon\sound\weapons). Default: %USERPROFILE%\Downloads\m10new2\normal-sling\V_models
 rem   TF_C4_ADDON_DIR   the C4 download folder "this_cannot_be_god_until_you_relea" (holds "original drop" with v_c4.mdl and p_c4.mdl, and sounder with c4_click.wav; P15d). Default: %USERPROFILE%\Downloads\this_cannot_be_god_until_you_relea
@@ -48,7 +49,7 @@ rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder 
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 377: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 377 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 386 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -84,6 +85,7 @@ if "%TF_AUGA3_SOUND_DIR%"=="" set "TF_AUGA3_SOUND_DIR=%USERPROFILE%\Downloads\cs
 if "%TF_MP7_ADDON_DIR%"=="" set "TF_MP7_ADDON_DIR=%USERPROFILE%\Downloads\cz_mp5_darkelfas_navy_seal_tactica\[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW"
 if "%TF_P90_ADDON_DIR%"=="" set TF_P90_ADDON_DIR=%USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 if "%TF_XM1014_ADDON_DIR%"=="" set TF_XM1014_ADDON_DIR=%USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
+if "%TF_BERETTAM9_SOUND_DIR%"=="" set "TF_BERETTAM9_SOUND_DIR=%USERPROFILE%\Downloads\335_glock_2\sound\weapons\glock"
 if "%TF_GLOCK18_SOUND_DIR%"=="" set "TF_GLOCK18_SOUND_DIR=%USERPROFILE%\Downloads\cso2_glock_v1\sound\weapons\glock"
 if "%TF_AK47_ADDON_DIR%"=="" set "TF_AK47_ADDON_DIR=%USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47"
 if "%TF_M4A1_SOUND_DIR%"=="" set "TF_M4A1_SOUND_DIR=%USERPROFILE%\Downloads\_3895-\sound\weapons"
@@ -650,6 +652,36 @@ goto ninemm_done
 echo 9 mm ammo files skipped: a source is missing or differs; no 9 mm ammo file installed
 :ninemm_done
 
+rem ---- Beretta M9 (P15ca.8, human 2026-12-18; class weapon_elite, code beretta-m9). The v_ and p_ models are the human's own (the "call :skin beretta-m9" line at the end: build_beretta-m9\v_beretta-m9.mdl and p_beretta-m9.mdl installed as models\weapons\beretta-m9\{v,p}_beretta-m9.mdl; a CS:S model that carries the P15bu.1 viewmodel block).
+rem The v_ model plays five sounds from baked paths (weapons/beretta-m9/beretta-m9_slideback.wav, _slideforward, _magout, _magin, _sliderelease), installed under those names. The sources are the Glock sound download: glock18-1.wav is the fire sound (16-bit mono, a plain copy), magin.wav is 16-bit 44.1 kHz stereo (installed as 16-bit PCM mono), the other four are 16-bit mono plain rows.
+rem The dry-fire click is the CS pistol click; the select icons are the CS P228 cells of 640hud12 and 640hud13 (0 90 170 45, one pistol); the 9 mm HUD icon, shell and pick-up pair are the 9 mm ammo block above (install it too).
+rem ALL-OR-NOTHING: the 9 distinct sources are checked (existence and SHA-256) first, only if all pass are the 9 files installed (1 converted, 8 copied).
+set D=%TF_BERETTAM9_SOUND_DIR%
+set M3OK=1
+call :check "%D%\glock18-1.wav" 783769f6dd8cd610ff43e9295854e91a4f043dca6305151f0262b14fa60aa253
+call :check "%D%\magin.wav" ca267919dc62e0e4a56a5cbea900cf81e1857962485c9cecd18b309658edd5c2
+call :check "%D%\magout.wav" 1cb13196fb2352dccecbf52e922642024420000dd19e94a8fdec892b7c026699
+call :check "%D%\slideback.wav" 14a99887522853140e686b04c0b1ba2e62ede3b1e4aab216bec9064bf74f647e
+call :check "%D%\slideforward.wav" 01da890fc5fa9c5ffd85b4e17fddda0a0a0ea1fb71fbf807f01082c7b8030c69
+call :check "%D%\sliderelease.wav" 7b538c237269018fc3fd6dcd5744c02282f863bd66ebc0f34b9b294ccd92d540
+call :check "%CS%\sound\weapons\dryfire_pistol.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :check "%CS%\sprites\640hud12.spr" 0439f6755839efd2dd2048f1a747a2da38bf805e167de198fc76b7332e5bf2a5
+call :check "%CS%\sprites\640hud13.spr" 185f6b23b6a69bf744498bacff8752a2b0726fcc6ed3af4e7ecc13a893637d6a
+if not "!M3OK!"=="1" goto berettam9_skipped
+call :row "%D%\glock18-1.wav" "sound\weapons\beretta-m9\beretta-m9.wav" 783769f6dd8cd610ff43e9295854e91a4f043dca6305151f0262b14fa60aa253
+call :convert "%D%\magin.wav" "sound\weapons\beretta-m9\beretta-m9_magin.wav" ca267919dc62e0e4a56a5cbea900cf81e1857962485c9cecd18b309658edd5c2 de7326086bea92b8597ecadac67326106306e7b41e7d6e29c6fd01480e3afec1
+call :row "%D%\magout.wav" "sound\weapons\beretta-m9\beretta-m9_magout.wav" 1cb13196fb2352dccecbf52e922642024420000dd19e94a8fdec892b7c026699
+call :row "%D%\slideback.wav" "sound\weapons\beretta-m9\beretta-m9_slideback.wav" 14a99887522853140e686b04c0b1ba2e62ede3b1e4aab216bec9064bf74f647e
+call :row "%D%\slideforward.wav" "sound\weapons\beretta-m9\beretta-m9_slideforward.wav" 01da890fc5fa9c5ffd85b4e17fddda0a0a0ea1fb71fbf807f01082c7b8030c69
+call :row "%D%\sliderelease.wav" "sound\weapons\beretta-m9\beretta-m9_sliderelease.wav" 7b538c237269018fc3fd6dcd5744c02282f863bd66ebc0f34b9b294ccd92d540
+call :row "%CS%\sound\weapons\dryfire_pistol.wav" "sound\weapons\beretta-m9\dryfire_beretta-m9.wav" 343e14613d639ec3ba2a20218825fcfadd36051cbc5079eef126d9a5e885b84d
+call :row "%CS%\sprites\640hud12.spr" "sprites\weapons\beretta-m9\select_beretta-m9.spr" 0439f6755839efd2dd2048f1a747a2da38bf805e167de198fc76b7332e5bf2a5
+call :row "%CS%\sprites\640hud13.spr" "sprites\weapons\beretta-m9\select-active_beretta-m9.spr" 185f6b23b6a69bf744498bacff8752a2b0726fcc6ed3af4e7ecc13a893637d6a
+goto berettam9_done
+:berettam9_skipped
+echo Beretta M9 skipped: a source is missing or differs; no Beretta M9 file installed
+:berettam9_done
+
 rem ---- Glock 18 (P15bw.1, replaces the Glock 17 of P14m / P15q). The v_ and p_ models are the human's own (the "call :skin glock-18 glock18" line at the end: build_glock18\v_glock18.mdl and p_glock18.mdl installed as models\weapons\glock-18\{v,p}_glock-18.mdl; a CS:S conversion that carries the P15bu.1 viewmodel block).
 rem The v_ model plays four sounds from baked paths (weapons/glock/glock_magout.wav, glock_magin.wav, glock_maghit.wav, glock_sliderelease.wav), installed under those names (human, 2026-12-16: the model is used as built).
 rem Sounds (human, 2026-12-16: "...\Downloads\cso2_glock_v1\sound"): glock18-1.wav is the fire sound, 16-bit stereo, installed as 16-bit PCM mono; the four model sounds are 16-bit 44.1 kHz mono (plain rows). glock_slideback.wav is named in the pack's sound script but not shipped and not played by the model.
@@ -1211,6 +1243,8 @@ rem 2026-12-15 (P15bf.1): the UMP-45 v_ and p_ models on the named 11-animation 
 call :skin ump-45 ump45
 rem 2026-12-16 (P15bl.1): the Five-seveN v_ and p_ models on the named 11-animation set (build_five-seven\{v,p}_five-seven.mdl, right-handed; the folder name is the code, so no second argument)
 call :skin five-seven
+rem 2026-12-18 (P15ca.8): the Beretta M9 v_ and p_ models on the named 11-animation set (build_beretta-m9\{v,p}_beretta-m9.mdl, CS:S position, fov 74; the folder name is the code)
+call :skin beretta-m9
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -1220,7 +1254,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 377 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 386 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

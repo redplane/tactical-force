@@ -1,0 +1,241 @@
+================================================================================
+================================================================================
+TFLOADOUT recv player=1 src=spawn primary=- secondary=- melee=- explosive=- flash=- counts=0,0 len=0 rejected=0 malformed=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=classic sp=0 map-rule=full
+===MP loadout stage 
+TFLOADOUT recv player=1 src=test primary=weapon_ak47 secondary=weapon_elite melee=weapon_knife explosive=- flash=- counts=0,0 len=23 rejected=0 malformed=none
+TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+TFWANIM draw w=ak-47 role=draw_initial seq=3 len=0.9000 src=model side=server p=1
+TFCARRY new weapon_elite clip=15 reserve=0->90 carry=90 cap=90
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_elite,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=0 map-rule=full
+TFLOADOUT recv player=1 src=test primary=weapon_mp5navy secondary=weapon_elite melee=weapon_knife explosive=- flash=- counts=0,0 len=26 rejected=0 malformed=none
+TFCARRY new weapon_mp5navy clip=30 reserve=0->90 carry=90 cap=90
+TFWANIM draw w=mp5-navy role=draw_initial seq=3 len=2.1892 src=model side=server p=1
+TFCARRY new weapon_elite clip=15 reserve=90->90 carry=90 cap=90
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_mp5navy,weapon_elite,weapon_knife armor=none armour=0 active=weapon_mp5navy mode=classic sp=0 map-rule=full
+TFLOADOUT recv player=1 src=test primary=- secondary=- melee=weapon_knife explosive=- flash=- counts=0,0 len=19 rejected=1 malformed=none
+TFLOADOUT reject player=1 slot=primary token=elite why=wrong-slot
+TFLOADOUT recv player=1 src=test primary=weapon_awp secondary=weapon_elite melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=26 rejected=0 malformed=none
+TFCARRY new weapon_awp clip=10 reserve=0->30 carry=30 cap=60
+TFWANIM draw w=awp role=draw_initial seq=3 len=2.3333 src=model side=server p=1
+TFCARRY new weapon_elite clip=15 reserve=0->90 carry=90 cap=90
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_awp,weapon_elite,weapon_knife,weapon_m61x1 armor=none armour=0 active=weapon_awp mode=classic sp=0 map-rule=full
+TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+TFWANIM draw w=ak-47 role=draw_initial seq=3 len=0.9000 src=model side=server p=1
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_ak47 mode=classic sp=0 map-rule=full
+TFLOADOUTTEST multiplayer beretta: ok
+TFMODELSOUND weapons/ak47_boltpull.wav
+===MP bots 
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=2
+TFBOT loadout-secondary slot=2 roll=0.25 weapon=weapon_hkusp stripped=none why=spawn
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=3
+TFBOT loadout-secondary slot=3 roll=0.95 weapon=weapon_hkusp stripped=none why=spawn
+TFCARRY new weapon_m4a1 clip=30 reserve=0->90 carry=90 cap=180
+TFWANIM draw w=m4a1 role=draw_initial seq=3 len=1.3000 src=model side=server p=3
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=2
+TFSHOT fire clip=29 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=166 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=28 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=179 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=27 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=196 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=26 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=4 distance=205 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=2
+TFBOT loadout-secondary slot=2 roll=0.50 weapon=weapon_hkusp stripped=none why=spawn
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=2
+TFSHOT fire clip=25 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=6 distance=329 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+===MP host play 
+TFSHOT fire clip=24 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=3 distance=337 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=23 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=352 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFGIVE player=1 code=beretta-m9 slot=1 action=Give
+TFCARRY new weapon_elite clip=15 reserve=0->90 carry=90 cap=90
+TFWANIM draw w=beretta-m9 role=draw_initial seq=3 len=1.0667 src=model side=server p=1
+TFSHOT fire clip=22 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=5 distance=368 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFMODELSOUND weapons/beretta-m9/beretta-m9_slideback.wav
+TFMODELSOUND weapons/beretta-m9/beretta-m9_slideforward.wav
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=2
+TFBOT loadout-secondary slot=2 roll=0.63 weapon=weapon_hkusp stripped=none why=spawn
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=2
+TFSHOT fire clip=21 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=190 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=20 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=3 distance=203 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=19 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=3 distance=212 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=18 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=4 distance=210 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=17 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=4 distance=224 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=16 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=5 distance=244 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=15 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit worldspawn hitgroup=0 distance=334 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFSHOT fire clip=14 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit worldspawn hitgroup=0 distance=334 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=41.360
+TFSHOT fire clip=14
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=124 damage=37
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFSHOT fire clip=11
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=3 distance=301 damage=29
+TFSHOT punch pitch=-2 now=-2
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=41.719
+TFSHOT fire clip=13
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=125 damage=37
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFSHOT fire clip=10
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=3 distance=322 damage=29
+TFSHOT punch pitch=-2 now=-2.22031
+TFSHOT fire clip=13 mode=full-auto
+TFWANIM shoot w=m4a1 role=shoot seq=5 len=0.6000 src=model side=server p=3
+TFSHOT hit player hitgroup=5 distance=307 damage=31
+TFSOUND weapons/m4a1/m4a1.wav ent=3
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=client t=42.069
+TFSHOT fire clip=12
+TFWANIM shoot w=beretta-m9 role=shoot seq=5 len=0.7200 src=model side=server p=1
+TFSHOT hit worldspawn hitgroup=0 distance=126 damage=37
+TFSHOT punch pitch=-2 now=-2
+TFSOUND weapons/beretta-m9/beretta-m9.wav ent=1
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=2
+TFBOT loadout-secondary slot=2 roll=0.60 weapon=weapon_hkusp stripped=none why=spawn
+TFWANIM reload w=beretta-m9 role=reload seq=7 len=2.2000 src=model side=client t=44.236
+TFRELOAD start clip=12 reserve=90 target=16 load=4
+TFWANIM reload w=beretta-m9 role=reload seq=7 len=2.2000 src=model side=server p=1
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=2
+TFMODELSOUND weapons/beretta-m9/beretta-m9_magout.wav
+TFSHOT fire clip=11
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=3 distance=449 damage=27
+TFSHOT punch pitch=-2 now=-2
+TFMODELSOUND weapons/beretta-m9/beretta-m9_magin.wav
+TFRELOAD done clip=16 reserve=86
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=3
+TFBOT loadout-secondary slot=3 roll=0.55 weapon=weapon_hkusp stripped=none why=spawn
+TFCARRY new weapon_sg552 clip=30 reserve=0->90 carry=90 cap=180
+TFWANIM draw w=sg-552 role=draw_initial seq=3 len=1.0333 src=model side=server p=3
+TFWANIM draw w=hk-usp role=draw seq=2 len=1.0667 src=model side=server p=2
+TFSHOT fire clip=29 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSHOT hit player hitgroup=3 distance=205 damage=32
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=28 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=207 damage=32
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=27 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=216 damage=32
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=26 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSHOT hit player hitgroup=5 distance=219 damage=32
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=25 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSHOT hit player hitgroup=2 distance=237 damage=32
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+===MP armoury 26 with a USP held (refused) 
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=1
+TFSHOT fire clip=24 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=23 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=22 mode=full-auto
+TFWANIM shoot w=sg-552 role=shoot seq=5 len=0.6333 src=model side=server p=3
+TFSOUND weapons/sg-552/sg-552.wav ent=3
+TFSHOT fire clip=10
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=6 distance=233 damage=30
+TFSHOT punch pitch=-2 now=-2
+TFMODELSOUND weapons/usp_cloth.wav
+TFSHOT fire clip=9
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=6 distance=248 damage=30
+TFSHOT punch pitch=-2 now=-2.26112
+TFSHOT fire clip=8
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=3 distance=265 damage=30
+TFSHOT punch pitch=-2 now=-2.4603
+TFMODELSOUND weapons/usp_slideback.wav
+TFSHOT fire clip=7
+TFWANIM shoot w=hk-usp role=shoot seq=5 len=0.9333 src=model side=server p=2
+TFSHOT hit player hitgroup=3 distance=295 damage=29
+TFSHOT punch pitch=-2 now=-2.65378
+TFMODELSOUND weapons/usp_sliderelease.wav
+TFARMOURY kept item=26 (Elites) count=0 (ignored, quantity 1) at (-977.026 -678.861 128.031)
+TFGROUND armoury=48 item=26 weapon=46 model=117 models/weapons/beretta-m9/p_beretta-m9.mdl
+TFCARRY new weapon_hkusp clip=12 reserve=0->100 carry=100 cap=100
+TFWANIM draw w=hk-usp role=draw_initial seq=3 len=1.7000 src=model side=server p=3
+TFCARRY new weapon_tmp clip=30 reserve=0->90 carry=90 cap=90
+TFWANIM draw w=tmp role=draw_initial seq=3 len=2.2333 src=model side=server p=3
+TFBOT loadout-secondary slot=3 roll=0.12 weapon=weapon_tmp stripped=weapon_hkusp why=spawn
+TFCARRY new weapon_mp5navy clip=30 reserve=90->90 carry=90 cap=90
+TFWANIM draw w=mp5-navy role=draw_initial seq=3 len=2.1892 src=model side=server p=3
+===MP drop with the AK carried 
+TFGIVE player=1 code=ak-47 slot=0 action=Give
+TFCARRY new weapon_ak47 clip=30 reserve=0->90 carry=90 cap=180
+TFWANIM draw w=ak-47 role=draw_initial seq=3 len=0.9000 src=model side=server p=1
+TFGIVE player=1 code=beretta-m9 slot=1 action=Give
+TFCARRY new weapon_elite clip=15 reserve=0->90 carry=90 cap=90
+TFWANIM draw w=beretta-m9 role=draw_initial seq=3 len=1.0667 src=model side=server p=1
+TFMODELSOUND weapons/beretta-m9/beretta-m9_slideback.wav
+TFMODELSOUND weapons/beretta-m9/beretta-m9_slideforward.wav
+TFWANIM draw w=ak-47 role=draw seq=2 len=0.5667 src=model side=server p=1
+TFDROP weapon_elite dropped, now holding weapon_ak47
+TFDROP weapon_elite clip=15 reserve-packed=0 reserve-left=90 staytime=300 (0 = never)
+===MP done 
+================================================================================
+================================================================================

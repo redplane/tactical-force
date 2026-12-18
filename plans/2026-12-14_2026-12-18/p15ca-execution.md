@@ -31,6 +31,8 @@ Tasks that touch the same files sit next to each other. The tag numbers below ar
 | 4 | P15ca.6 kill mark effect | `tf/p15ca6-kill-mark-effect` | `tf-base-274` | `features/p15ca6-kill-mark-effect` | `features/p15ca1-...` |
 | 5 | P15ca.4 kill feed team colours | `tf/p15ca4-kill-feed-team-colours` | `tf-base-275` | `features/p15ca4-kill-feed-team-colours` | `features/p15ca6-...` |
 | 6 | P15ca.5 missing material sounds | `tf/p15ca5-missing-material-sounds` | `tf-base-276` | `features/p15ca5-missing-material-sounds` | `features/p15ca4-...` |
+| 7 | P15ca.8 Beretta M9 (added 2026-12-18, after P15ca.7 took `tf-base-277`) | `tf/p15ca8-beretta-m9` from **`tf-base-277`** | `tf-base-278` | `features/p15ca8-beretta-m9` | `main` |
+| 8 | P15ca.9 Serbu Super-Shorty (added 2026-12-18) | `tf/p15ca9-serbu-shotty` from **`tf-base-277`**, rebased on #7's tag before its PR | `tf-base-279` | `features/p15ca9-serbu-shotty` | `features/p15ca8-...` |
 
 Why this order: #1 and #2 share the server-switch mechanism (`server/player.h`, `server/tf_loadout_test.cpp`); #3 and #4 both edit `scripts\import-dev-assets.bat` (block + header total) and `README.md`; #4 and #5 both touch the kill / death HUD area and #4 edits `server/player.h` after #1; #6 is independent and smallest. Allowed reorders if a task is late: #5 and #6 may move to any position; #2 must stay after #1; #4 should stay after #3 (import header total). The coordinator decides a reorder; the procedure below works for any order.
 
@@ -84,3 +86,29 @@ Common to all: the **test build** (`scripts\build-game.bat x64 test`, `TF_EXPECT
 | P15ca.6 | Import of the 16 TGAs into the worktree dist; `tf_dev_killmark` placement screenshots at 1600x900 and `TF_WINDOW_SIZE=1280x1024` for the human's approval; SP NPC kills; MP bomb defuse / team rounds (first kill, revenge, plant, defuse), TDM and FFA with low limits (last kill); host and second client each see only their own marks; `tf_test_killmark` stages |
 | P15ca.4 | MP team mode with bots: kill feed red / blue both ways, Tab scoreboard rows, a chat line per team; FFA / classic names unchanged; SP notice unchanged |
 | P15ca.5 | `engine.log` before / after a map load (SP and MP): no `Could not load sound` for material sounds; footsteps on default and wood floors; the regression self-test red on the base build, green after. Reads `D:\Games\valve` (the HL base) read-only; never runs the clean-up tool |
+| P15ca.8 | Import (9 files, one converted, total 386) and `call :skin beretta-m9`; self-tests incl. `TestInstalledViewModelProfiles` (beretta-m9 pinned) and `TestMigratedModelsComplete`; SP / MP first-person screenshots (idle, draw_initial, reload, shot, idle_empty), third person, Semi 0.15 s, 16 / 15 reloads, 9 mm pool 90, armoury 26 and `weapon_elite` map key, drop / pick-up, ground fit beside the Glock 18 for the human's approval; real-build smoke run |
+| P15ca.9 | Import (6 files, total 392) and `call :skin serbu-shotty`; self-tests incl. `TestShotgunModelsComplete`, `TestChamberRule` (13 no-chamber), `TestInstalledViewModelProfiles` over 14 sequences; SP / MP screenshots of every reload stage, a shot, third person (AK on the back, Serbu never), `tf_test_weaponanim` serbu-* setups, 3 shells never 4, a shared 12-gauge pool of 64 with an M3, `give` / `game_player_equip`, ground fit beside the M3; real-build smoke run |
+
+## P15ca.8 / P15ca.9: two new weapons (architect, 2026-12-18)
+
+The human gave both requirements directly on 2026-12-18 (final answers relayed by the coordinator). Task folders: `p15ca8-beretta-m9\` and `p15ca9-serbu-shotty\` (description, architecture design). Rows 7 and 8 of "Stack order" and of "Evidence needs per task" above.
+
+**Blockers:** each design waits only for the human's yes on its section 8.2 existing-test changes (Q-T). Defaults applied, for the human's review: P15ca.8 Q1 cycle 0.15 s, Q2 P228 HUD cell, Q3 `magin` converted from the download, Q4 main-checkout assets copied (not a full re-import); P15ca.9 Q1 class `weapon_serbu`, Q2 the M3's cone / kick / cycle, Q3 no armoury item (FGD header comment + `game_player_equip` key), Q4 the M3 HUD cell.
+
+**Parallel work, serial merge** (the procedure above): both start from `tf-base-277`; P15ca.8 merges first (`tf-base-278`), P15ca.9 rebases on it (`tf-base-279`) and re-counts.
+
+| File | .8 | .9 | Conflict note |
+|---|---|---|---|
+| `game_shared/weapons/{tf_weapon_registry,tf_accuracy,tf_carry,tf_ballistics,tf_occlusion}.cpp`, `game_shared/tf_loadout_choice.cpp`, `server/weapons.cpp`, `client/weapon_predicting_context.cpp`, `client/events/game_event_manager.{h,cpp}` | x | x | both append a row after the previous last one: keep both, the Beretta first |
+| `game_shared/item_info.h`, `game_shared/weapons/tf_armoury.{h,cpp}`, `server/entities/armoury_entity.cpp` | x | | the Serbu adds no bullet type and no armoury item |
+| `game_shared/weapons/tf_muzzle_flash.cpp`, `server/game.cpp` (`tf_test_weaponanim` setups) | | x | |
+| self-test files (`tf_weapons_selftest`, `tf_trigger_selftest`, `tf_loadout_selftest`, `tf_weapon_anim_selftest`, `tf_accuracy_selftest`, `tf_player_anim_selftest`, `tf_npc_selftest`, `tf_vip_selftest`, `tf_bot_selftest`, `tf_viewmodel_style_selftest`), `server/tf_loadout_test.cpp` | x | x | counts: after both, registry 35, catalogue 31 (Secondary 8), armoury 27; keep both list entries; re-count after the rebase |
+| `TACTICAL_FORCE.md` | x | x | each adds its own section; the Serbu also edits the chamber and shotgun-set sections |
+| `scripts/import-dev-assets.bat` | x | x | .8 adds a block after the Glock 18 block (+9, total 386), .9 after the M3 block (+6, total 392); both add a `call :skin` line (Beretta first); recount the header total after the rebase |
+| `content/tactical-force/tactical-force-cs.fgd` (CRLF) | x | x | .8: armoury item 26, header, `weapon_elite` equip label; .9: a header comment and a `weapon_serbu` equip key; different lines |
+| `README.md` | x | x | different paragraphs; keep both |
+| `CLAUDE.md`, `.claude/agents/{product-owner,architect,developer}.md` | | x | the chamber and shotgun-set rule text (the three wiring blocks identical) |
+| `content/tactical-force/{data/weapons,sprites,events}/` new files | own | own | |
+| `plans/.../p15ca8-*`, `p15ca9-*` | own | own | P15ca.8 also commits this file |
+
+**After both are merged (the human's request, once, by the coordinator):** check out `main` in the main checkout `D:\big-projects\hl` (gitlink = the P15ca.9 tag); only when the human's game is not running (never kill it), build the **real game** with `scripts\build-game.bat x64` into `D:\big-projects\hl\dist\x64`; put the two weapons' assets there per P15ca.8 Q4 (default: copy only the files the two PRs list, from a worktree `dist`; a full `import-dev-assets.bat` run in the main checkout would also re-copy every other pinned row, including the user-modified `fy_dust_c11.bsp`, so it needs the human's yes); a quiet smoke start (`scripts\smoke-map.bat`, `logcheck --quiet`); report the build log tail and the smoke result. The evidence of both tasks is captured before that, in the worktrees.

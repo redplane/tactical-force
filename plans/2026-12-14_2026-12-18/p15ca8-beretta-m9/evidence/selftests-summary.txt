@@ -1,0 +1,22 @@
+Test build (scripts\build-game.bat x64 test), SP de_dust2_cz, startup cfg p15ca8_selftests.cfg, engine.log of the run:
+FAIL P13l a missing file: the warning names the file and the weapon is not drawn            (pre-existing, P15bz.1 moved the TFDATA warning to Con_DPrintf)
+FAIL P13l a deleted file warns (missing) and does not crash; the same file loaded before it was deleted   (pre-existing)
+FAIL P13p a missing ground file warns (missing, automatic row) and leaves no row            (pre-existing)
+FAIL P13p a bad reload keeps the previous ground row                                         (pre-existing)
+tf_weapons_selftest: 1232 passed, 4 failed
+tf_trigger_selftest: 955 passed, 0 failed
+tf_weapon_anim_selftest: 175 passed, 0 failed
+tf_accuracy_selftest: 399 passed, 0 failed
+tf_loadout_selftest: 355 passed, 0 failed
+tf_viewmodel_style_selftest: 83 passed, 0 failed   (beretta-m9: block fov 74 znear 1 read from the installed model, near-plane check passed)
+tf_scope_selftest: 161 passed, 0 failed
+tf_crosshair_selftest: 221 passed, 0 failed
+tf_bot_selftest: 993 passed, 0 failed
+tf_player_anim_selftest: 180 passed, 0 failed, 4 skipped
+tf_npc_selftest: 372 passed, 0 failed
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+tf_grenade_selftest: 181 passed, 0 failed
+tf_mode_selftest: 246 passed, 0 failed
+TFLOADOUTTEST single-player beretta: ok
+TFLOADOUTTEST multiplayer beretta: ok
+Two failures found and fixed while running (existing-test list updates, both listed here): the registry integrity rule "classname = weapon_ + code" gets a second exception (beretta-m9 -> weapon_elite, as aug-a3 -> weapon_aug), and "P15au.1 gun base: 24 registry guns" is now 25.
