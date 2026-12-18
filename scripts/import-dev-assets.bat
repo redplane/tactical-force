@@ -1,5 +1,5 @@
 @echo off
-rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 18, Beretta M9, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, C4, AWP, M3, FAMAS G2, AUG A3, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
+rem Import the third-party / Valve-derived dev assets (HK USP, Colt Python, Glock 18, Beretta M9, SG 552, AK-47, MAC-10, TMP, Desert Eagle, Galil, UMP-45, Five-seveN, Serbu Super-Shorty, C4, AWP, M3, FAMAS G2, AUG A3, AR-10, HK MP7, FN P90, Dragunov, Scout, the CS player model, test maps fy_dust_c11, de_dust2_cz and as_oilrig with their SyPB waypoint files, the CZ VIP player model, the CSDM spawn point files maps\*.spawns.cfg: de_dust2_cz's pinned, the others a bulk copy) into a dev install. Nothing here is committed.
 rem Usage: scripts\import-dev-assets.bat [x64]
 rem Reads (read-only) from your own copies, writes ONLY under dist\<arch>\tactical-force\, renaming to the weapon-code convention
 rem (models\weapons\<code>\{v,p}_<code>.mdl, sound\weapons\<code>\<code>.wav, ...). Each file is copied only if its SHA-256 matches
@@ -49,7 +49,7 @@ rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder 
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in 377: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 386 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 392 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -226,6 +226,29 @@ goto m3_done
 :m3_skipped
 echo M3 skipped: a source is missing or differs; no M3 file installed
 :m3_done
+
+rem ---- Serbu Super-Shorty (P15ca.9: the code is serbu-shotty). The models come from the human's skins folder ("call :skin serbu-shotty" at the end); there is no download and no sound of its own: the M3's sounds are copied under the
+rem Serbu's file names (human 2026-12-18: "reuse the M3's"). The v_ model plays two sounds from baked paths (weapons\serbu-shotty\serbu_pump.wav, serbu_insertshell.wav). The 12-gauge shell and HUD icon come from the M3 block (install the M3 files too).
+rem ALL-OR-NOTHING like the other weapon blocks: all 6 sources (the same files and pins as the M3 block) are checked (existence and SHA-256) first, only if all pass are the 6 files copied.
+set M=%TF_M3_ADDON_DIR%
+set M3OK=1
+call :check "%M%\sounds\m3-1.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
+call :check "%M%\sounds\m3_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
+call :check "%CS%\sound\weapons\m3_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+if not "!M3OK!"=="1" goto serbu_skipped
+call :row "%M%\sounds\m3-1.wav" "sound\weapons\serbu-shotty\serbu-shotty.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
+call :row "%M%\sounds\m3_pump.wav" "sound\weapons\serbu-shotty\serbu_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
+call :row "%CS%\sound\weapons\m3_insertshell.wav" "sound\weapons\serbu-shotty\serbu_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\serbu-shotty\dryfire_serbu-shotty.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\serbu-shotty\select_serbu-shotty.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\serbu-shotty\select-active_serbu-shotty.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+goto serbu_done
+:serbu_skipped
+echo Serbu skipped: a source is missing or differs; no Serbu file installed
+:serbu_done
 
 rem ---- P12o: the switch_fire_mode click. The source WAV declares a data chunk 77 bytes longer than the file (6631 vs 6554): the stock loader would read past the buffer.
 rem So the import writes a REPAIRED COPY: identical bytes except the 4-byte data length (offset 54) = file size - 58. Both hashes are pinned. The source is only read.
@@ -1245,6 +1268,8 @@ rem 2026-12-16 (P15bl.1): the Five-seveN v_ and p_ models on the named 11-animat
 call :skin five-seven
 rem 2026-12-18 (P15ca.8): the Beretta M9 v_ and p_ models on the named 11-animation set (build_beretta-m9\{v,p}_beretta-m9.mdl, CS:S position, fov 74; the folder name is the code)
 call :skin beretta-m9
+rem 2026-12-18 (P15ca.9): the Serbu Super-Shorty v_ and p_ models on the 14-animation shotgun set (build_serbu-shotty\{v,p}_serbu-shotty.mdl, the CS:S view block fov 74; the folder name is the code, so no second argument)
+call :skin serbu-shotty
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
@@ -1254,7 +1279,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 386 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 392 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0

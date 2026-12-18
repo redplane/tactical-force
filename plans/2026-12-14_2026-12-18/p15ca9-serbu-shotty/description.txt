@@ -1,0 +1,47 @@
+P15ca.9 - Serbu Super-Shorty: a 3-shell pump shotgun in the Secondary slot, M3 damage and ammo, shell-by-shell reload (the human's direct request,
+2026-12-18; written by the architect at the coordinator's request, no product-owner pass, as P15ca.1)
+
+Depends on: P15ca.8 (Beretta M9) only for the merge order and the counts (registry, catalogue, import total); no code dependency. Builds on: P12d /
+P15ai (the M3 and the 14-animation shotgun set), P15ak (the XM1014: the second shotgun on the set), P15bn.1 (a Secondary-slot gun is WeaponClass::Pistol),
+P15bu.1 (converted view models), P15bv.5 (loadout points), P15ba.8 (BulletForWeapon).
+
+THE HUMAN'S REQUEST (2026-12-18, relayed by the coordinator, final)
+"I also have a shotgun in D:\big-projects\tactical-force\skins\build_serbu-shotty, this is the secondary weapon, 3 rounds. The back pack ammo will be
+the same as m3. It has 5 point in the loadout. Damage will be the same as m3."
+
+DECISIONS OF THE HUMAN (2026-12-18, final, relayed by the coordinator)
+- 3 shells total, tube-fed, NO chamber (SERBU_CHAMBER false): a new exception to the chamber rule; update TestChamberRule and the CLAUDE.md chamber
+  rule text (M3, XM1014, Colt Python, Serbu).
+- Shell-by-shell reload with the 14-sequence shotgun set (SERBU_SHOTGUN_ANIMS true); the v_ model already holds exactly those 14 sequences,
+  $keyvalues fov 74.
+- Backpack ammo: the same ammo type and carry as the M3. Damage (and pellets) the same as the M3. Loadout cost 5. Secondary slot, so no back-weapon
+  row (a ground row yes). CS has no Serbu entity: the architect says what is done about the FGD.
+- Sounds: none exist on disk; the model's events play weapons/serbu-shotty/serbu_pump.wav. Reuse the M3's sounds, copied by
+  scripts\import-dev-assets.bat into the Serbu's own file names (never committed). Asset code serbu-shotty, class name the architect's proposal.
+- After the work: evidence captured (screenshots per the usual rules) and the production (real) game built with scripts\build-game.bat x64 into the main
+  checkout's dist\x64. Never commit Valve/CS content or the third-party assets.
+
+USER STORY
+As a player, I want a short pump shotgun as my secondary that hits like the M3 but holds only 3 shells, so that I can spend 5 points on close-range
+power without giving up my primary.
+
+ACCEPTANCE CRITERIA
+- Class weapon_serbu (architect's proposal), code serbu-shotty, display name "Serbu Super-Shorty", HUD name "SUPER SHORTY", Secondary slot (key 2),
+  loadout catalogue row in the Secondary slot with cost 5.
+- Tube of 3 shells, no chamber: a reload always fills to 3 (from empty and from 1 or 2), shell by shell.
+- Damage and pellets exactly the M3's (6 pellets of 15, full damage to 15 m, linear to 1 at 50 m, nothing beyond 3000 u), one shot per pull, the M3
+  cone, kick and cycle; default sustained-fire accuracy (a multi-pellet pull is one shot).
+- 12-gauge ammo shared with the M3 and XM1014: the same carry as the M3 in every path (loadout spawn fills to the 12-gauge limit 64; a new Serbu brings
+  3 loaded and 32 in reserve, as a new M3 brings 32; never above the limit).
+- The 14 shotgun-set animations play from the human's v_ model by name with the shotgun-set rules (start_reload_empty when empty, insert per shell,
+  end animation latched at the start, a pull ends the reload and never becomes a shot); drawn with its CS:S view settings (fov 74, znear 1), never nearer
+  than its near plane + 0.5 u in any frame of its 14 sequences.
+- Sounds: the M3's fire, pump and insert-shell sounds play under the Serbu's own file names; no missing-sound warning.
+- Never drawn on the back; a ground row; no w_ model; call :skin serbu-shotty; the BulletForWeapon row; not on the as_ ban list.
+- Bots: unchanged (they never get it or pick it up).
+- Single-player and multiplayer behave the same (spawn with it next to a primary, pick-up refused while another secondary is carried, drop with a
+  primary carried selects the primary, a shared 12-gauge pool with an M3).
+- Models and sounds reach a dev install only through scripts\import-dev-assets.bat; nothing third-party is committed.
+
+OUT OF SCOPE
+New sounds, a Counter-Strike armoury item for it (CS has none), editing the human's model files.
