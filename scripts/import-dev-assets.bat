@@ -22,7 +22,7 @@ rem   TF_MP7_ADDON_DIR  the HK MP7 download's folder (holds models and sound). D
 rem   TF_P90_ADDON_DIR  the FN P90 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\short_fuse_s_p90_on_iiopn_anims
 rem   TF_XM1014_ADDON_DIR the XM1014 download folder (holds models and sound\weapons). Default: %USERPROFILE%\Downloads\xm1014_iiopn_xaxaxaxa
 rem   TF_GLOCK18_SOUND_DIR the CSO2 Glock download's sound\weapons\glock folder (holds glock18-1.wav, glock_magout.wav, glock_magin.wav, glock_maghit.wav, glock_sliderelease.wav; P15bw.1, replaces the Glock 17 download; read as data only). Default: %USERPROFILE%\Downloads\cso2_glock_v1\sound\weapons\glock
-rem   TF_BERETTAM9_SOUND_DIR the Glock sound download folder sound\weapons\glock folder, used for the Beretta M9 (holds glock18-1.wav, magin.wav, magout.wav, slideback.wav, slideforward.wav, sliderelease.wav; P15ca.8; read as data only). Default: %USERPROFILE%\DownloadsÝ_glock_2\sound\weapons\glock
+rem   TF_BERETTAM9_SOUND_DIR the Glock sound download folder sound\weapons\glock folder, used for the Beretta M9 (holds glock18-1.wav, magin.wav, magout.wav, slideback.wav, slideforward.wav, sliderelease.wav; P15ca.8; read as data only). Default: %USERPROFILE%\Downloadsï¿½_glock_2\sound\weapons\glock
 rem   TF_AK47_ADDON_DIR   the AK-47 download's Avto_Kalash_47 folder (holds models\v_ak47.mdl and p_ak47.mdl; the pack has no sounds, those come from CS_ROOT). Default: %USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47
 rem   TF_MAC10_ADDON_DIR  the MAC-10 download's normal-sling\V_models folder (holds 1_CSCZ\czero_addon\models and SOUNDS\czero_addon\sound\weapons). Default: %USERPROFILE%\Downloads\m10new2\normal-sling\V_models
 rem   TF_C4_ADDON_DIR   the C4 download folder "this_cannot_be_god_until_you_relea" (holds "original drop" with v_c4.mdl and p_c4.mdl, and sounder with c4_click.wav; P15d). Default: %USERPROFILE%\Downloads\this_cannot_be_god_until_you_relea
@@ -227,8 +227,8 @@ goto m3_done
 echo M3 skipped: a source is missing or differs; no M3 file installed
 :m3_done
 
-rem ---- Serbu Super-Shorty (P15ca.9: the code is serbu-shotty). The models come from the human's skins folder ("call :skin serbu-shotty" at the end); there is no download and no sound of its own: the M3's sounds are copied under the
-rem Serbu's file names (human 2026-12-18: "reuse the M3's"). The v_ model plays two sounds from baked paths (weapons\serbu-shotty\serbu_pump.wav, serbu_insertshell.wav). The 12-gauge shell and HUD icon come from the M3 block (install the M3 files too).
+rem ---- Serbu Super-Shorty (P15ca.9: the code is serbu-shorty). The models come from the human's skins folder ("call :skin serbu-shorty" at the end); there is no download and no sound of its own: the M3's sounds are copied under the
+rem Serbu's file names (human 2026-12-18: "reuse the M3's"). The v_ model plays two sounds from baked paths (weapons\serbu-shorty\serbu_pump.wav, serbu_insertshell.wav). The 12-gauge shell and HUD icon come from the M3 block (install the M3 files too).
 rem ALL-OR-NOTHING like the other weapon blocks: all 6 sources (the same files and pins as the M3 block) are checked (existence and SHA-256) first, only if all pass are the 6 files copied.
 set M=%TF_M3_ADDON_DIR%
 set M3OK=1
@@ -239,12 +239,12 @@ call :check "%CS%\sound\weapons\dryfire_rifle.wav" c80e1ae22325a45302f107899e9fe
 call :check "%CS%\sprites\640hud1.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
 call :check "%CS%\sprites\640hud4.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
 if not "!M3OK!"=="1" goto serbu_skipped
-call :row "%M%\sounds\m3-1.wav" "sound\weapons\serbu-shotty\serbu-shotty.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
-call :row "%M%\sounds\m3_pump.wav" "sound\weapons\serbu-shotty\serbu_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
-call :row "%CS%\sound\weapons\m3_insertshell.wav" "sound\weapons\serbu-shotty\serbu_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
-call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\serbu-shotty\dryfire_serbu-shotty.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
-call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\serbu-shotty\select_serbu-shotty.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
-call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\serbu-shotty\select-active_serbu-shotty.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
+call :row "%M%\sounds\m3-1.wav" "sound\weapons\serbu-shorty\serbu-shorty.wav" 33160dcb316c2a80d07cea149127c540dcb9295bd8ae22085d54b94365b77f6f
+call :row "%M%\sounds\m3_pump.wav" "sound\weapons\serbu-shorty\serbu_pump.wav" f4411831a4a94c6c251d0447fa452fcceb2f04f02d232855dafd121a025fff43
+call :row "%CS%\sound\weapons\m3_insertshell.wav" "sound\weapons\serbu-shorty\serbu_insertshell.wav" 590e719162eaa306bbfad5862ef7b31d38da098e9626ccc44266f5494f0e7c7d
+call :row "%CS%\sound\weapons\dryfire_rifle.wav" "sound\weapons\serbu-shorty\dryfire_serbu-shorty.wav" c80e1ae22325a45302f107899e9feb99b23d2ee867f071745df916a636b60ed6
+call :row "%CS%\sprites\640hud1.spr" "sprites\weapons\serbu-shorty\select_serbu-shorty.spr" 1909f7c3b34484d4e8e59c780e527d5c1b2e051a13043f375a7dc6cad5a0e8ed
+call :row "%CS%\sprites\640hud4.spr" "sprites\weapons\serbu-shorty\select-active_serbu-shorty.spr" 17a98c4d84b6146602a354e5dc2fd0acff2cead91dd8e01e5f3fb9d1b4a3459d
 goto serbu_done
 :serbu_skipped
 echo Serbu skipped: a source is missing or differs; no Serbu file installed
@@ -1268,8 +1268,8 @@ rem 2026-12-16 (P15bl.1): the Five-seveN v_ and p_ models on the named 11-animat
 call :skin five-seven
 rem 2026-12-18 (P15ca.8): the Beretta M9 v_ and p_ models on the named 11-animation set (build_beretta-m9\{v,p}_beretta-m9.mdl, CS:S position, fov 74; the folder name is the code)
 call :skin beretta-m9
-rem 2026-12-18 (P15ca.9): the Serbu Super-Shorty v_ and p_ models on the 14-animation shotgun set (build_serbu-shotty\{v,p}_serbu-shotty.mdl, the CS:S view block fov 74; the folder name is the code, so no second argument)
-call :skin serbu-shotty
+rem 2026-12-18 (P15ca.9): the Serbu Super-Shorty v_ and p_ models on the 14-animation shotgun set (build_serbu-shorty\{v,p}_serbu-shorty.mdl, the CS:S view block fov 74; the folder name is the code, so no second argument)
+call :skin serbu-shorty
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
 rem the new v_hk-usp.mdl plays from its baked paths (weapons\usp_*.wav). No hash pin, as the skin models.
 call :skinsound "hk-usp\sound\weapons\usp_unsil-1.wav" "sound\weapons\hk-usp\hk-usp.wav"
