@@ -1,0 +1,85 @@
+P15ca.15 - Spectator mode set by the server: Team locked (default), Inter-team locked or Free look, with a Spectate drop-down in Create server
+(the human's direct request, 2026-12-19; written by the architect at the coordinator's request, no product-owner pass, as P15ca.8 and P15ca.13)
+
+Depends on: none open to start. Merges after P15ca.16 (team choice): both add a row to the Create server form (menu/tf_create_server_menu.cpp); this
+task rebases on it and ends with 11 rows (section "Overlap"). P15ca.14 (killcam) merges after this task and plugs into its start rule.
+Builds on: P15az.7 / P15f (team rounds, a dead player waits for the next round), P15ax.4 / P15bs.2 (Create server form), P15bt.1 (drop-down group),
+P13q (anti-wallhack culling), P15o (bots), stock HL observer support in pm_shared (PM_SpectatorMove, OBS_* modes).
+Worktree: D:\big-projects\hl-p15ca15, hl branch features/p15ca15-spectator-mode, fork branch tf/p15ca15-spectator-mode (from tf-base-284).
+See ../p15ca-execution.md, section "P15ca.14 - P15ca.17".
+
+THE HUMAN'S REQUEST (2026-12-19, verbatim)
+"I want to create different worktrees that:
+- Implement the killcam like Call of duty
+- Implement spectator mode (Free look, team locked or inter-team locked), this must be set by server (by default, it will be team locked). There must
+  be a dropdown in Create server to select one of these options
+- In Join game or create game, if game is Default or Team Deatch match, user can have a dropdown to select which team he wants to join. Later in game,
+  for now, do not allow player to change the team (will allow in future)
+- At the end of game (TDM, FFA, Default, ...), allow user to vote for map (make a nice menu , instead of text menu, player can vote for game play then
+  map (Map will be loaded by game play)
+I only care about the final result, only ask me the necesarry questions"
+This task is the second bullet.
+
+DEFINITIONS (architect reading, confirmed against the code: the code had no spectator mode before; a dead player in a round stayed at his corpse view)
+- Team locked (the default): the dead player may watch only the LIVING players of HIS OWN team, through their eyes or from behind them; no free
+  camera.
+- Inter-team locked: he may watch the living players of ANY team (his own and the enemy), through their eyes or from behind them; no free camera.
+- Free look: he may watch any living player of any team, AND fly a free camera anywhere (free roam).
+- In a mode without teams the team test is not used (every living player counts as "own team").
+
+ARCHITECT DEFAULTS (the human may override any of them; none blocks the work)
+- S1 The server setting is the cvar tf_spectate_mode: "team" (default), "all" (inter-team locked), "free"; anything else is "team". The Create server
+  drop-down "Spectate" offers "Team locked", "Inter-team locked", "Free look" (default Team locked, remembered as ui_tf_cs_spectate) for every game
+  play, because a map vote (P15ca.17) can switch the server to Default later.
+- S2 Who spectates: a dead human who cannot respawn now: in every Default round mode (bomb defuse, team rounds, VIP, melee rounds) until the next
+  round, and a late joiner waiting for the next round. Team Deathmatch, Free For All and classic deathmatch respawn, so nobody spectates there
+  (the killcam of P15ca.14 fills the wait). Bots never spectate.
+- S3 Start: 3 s after the death (after the killcam once P15ca.14 is merged). First target: the killer if the setting allows him, else the living
+  allowed player nearest to the dead player's body, else (none allowed) the fixed death view of today.
+- S4 Controls (as Counter-Strike): Fire = next player, Alt-fire = previous player, Jump = next view. Views: first person (through his eyes, the default)
+  and chase (behind him); Free look adds free roam (fly with the movement keys, no collision). The order of players is the scoreboard order (team,
+  then index).
+- S5 When the watched player dies, the view stays on him for 2 s, then moves to the next allowed living player. If no allowed player is alive (only
+  possible for a moment, the round then ends), the fixed death view is shown (Free look: free roam from where the camera is).
+- S6 First person shows the watched player's weapon (his view model, its animations and his shots); the P15r view tilt while spectating stays a
+  future task (memory note "Spectator view tilt (future)").
+- S7 Spectator bar at the bottom: "Spectating <name>" in the team colour, his health, the view name, and "FIRE next   ALT-FIRE previous   SPACE view".
+- S8 Anti-wallhack: the spectator's camera point for the server is the watched player's eye (first person and chase), so the spectator is sent
+  exactly what that player can see; in free roam the server culls from the free camera's own position. Team locked never sends an enemy that no
+  teammate sees.
+- S9 Single-player: no spectating (the player reloads); the same rule (a dead player who cannot respawn spectates) under both rules classes.
+
+USER STORY
+As a player killed in a round, I want to watch the round continue through the eyes of the players I am allowed to watch, and as a host I want to
+choose in Create server how much a dead player may see, so that dead players are not bored and cannot spy for their team when I do not want it.
+
+ACCEPTANCE CRITERIA
+- Create server has a "Spectate" drop-down with Team locked (default), Inter-team locked, Free look; the choice is remembered and is applied to the
+  server as tf_spectate_mode on OK; the form keeps closing an open list on an outside click (P15bt.1) and has at most one list open.
+- tf_spectate_mode "team": a dead player in a round can watch only living teammates; Fire / Alt-fire never select an enemy; no free roam.
+- "all": living players of both teams can be watched; no free roam.
+- "free": every living player and free roam.
+- The view starts 3 s after the death (S3), first person on the allowed target; Jump toggles first person / chase (and free roam in Free look).
+- First person shows the watched player's view model with its animations and shots; his own body is not drawn; chase draws him.
+- The watched player dies: 2 s later the next allowed living player is watched (S5).
+- Anti-wallhack (log-proven with tf_anti_wallhack_debug 2): in first person and chase the culling is done from the watched player's eye; in team locked
+  a hidden enemy that the watched teammate cannot see is never sent; in free roam culling is from the camera.
+- The next round respawns the spectator normally (no stuck camera, HUD back).
+- TDM, FFA, classic: no spectating (unchanged respawn).
+- A second client (TF_INSTANCE) spectates as the host does; bots never spectate.
+- Single-player: unchanged (no spectating).
+- Self-tests: the pure spectate rules (setting parse, who may be watched for each setting and team, next / previous order, view cycle, start time,
+  target-death switch) and the Create server plan (the new setting) pass; a staged tf_test_spectate run passes.
+- Real-build smoke run: no Host_Error, quiet engine.log.
+
+OVERLAP (other tasks of this request)
+- P15ca.16 (team choice) adds the "Team" row to the same form. Final form order after both: Room name, Game play, Map, Team, (Round time | Kill
+  limit), (Rounds | Time limit), Spectate, Bots, Bot difficulty, Players, Password; both tasks set the row height to 48 so 11 rows fit. This task
+  merges second and resolves menu/tf_create_server_menu.cpp by keeping both rows.
+- P15ca.14 (killcam) merges after this task: it adds a killcam branch before the spectator branch in client/r_view.cpp and passes its end time to
+  tf_spectate_rules::StartDue (the holdUntil argument this task adds and passes 0 for).
+- P15ca.17 (map vote): server/user_messages.*, CMake lists, TACTICAL_FORCE.md only.
+
+OUT OF SCOPE
+The P15r view tilt while spectating, spectating in TDM / FFA / classic, an overview (map) spectator mode, HLTV, spectating NPCs, picture-in-picture,
+a spectator-only server slot (joining as a spectator without playing), a dead player's voice / chat rules.
