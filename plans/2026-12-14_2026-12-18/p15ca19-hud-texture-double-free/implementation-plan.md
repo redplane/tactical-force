@@ -43,3 +43,11 @@ Existing tests touched: none.
 
 - The cause is from code reading; step 1 confirms it before any fix is committed. If the driver does not reuse slots in practice, the self-test (which forces reuse) is still the proof; I will report that.
 - Changing `FREE_TEXTURE` to a reference touches many call sites in `render/` (world, decals, studio, postprocess). Intended and mechanical; the risk is a call site that passes a const/temporary or one that relied on the handle staying set. Proceeding unless you object to the wider diff (alternative: a new `FREE_TEXTURE_REF` used only by the HUD and the macro left alone, which leaves the same latent bug in render code; I recommend the full fix).
+
+## Outcome and deviations (implemented)
+
+- API: free functions on a name instead of the planned `tf_tex::Owned` struct: `tf_tex::Valid( h, name, elem )`, `Release( h, name, elem )`, `StaleCount()`, `SlotName( h )` (`client/tf_owned_texture.h/.cpp`). Each element already knows the name it created its texture under (panels keep it in `BakedGlyph::name`, the others derive it), so no handle type had to change. A freed slot is silently invalid; a slot another texture owns is logged once (`TFTEX stale owner=<elem> slot=<n> has=<name>`, both builds) and the handle is nulled.
+- `FREE_TEXTURE( TextureHandle & )` takes a reference everywhere (human approval): every caller compiled unchanged except `DrawNumber` and `gl_minimap` const handling.
+- Panels also rebuild `*tfhud_alpharamp` (it was only made in VidInit); the minimap rebuilds its white texture and masks where it draws; the flash frame is released in `TF_FlashEffect_Reset` through `TF_FlashFrame_Release` (`render/gl_flash.cpp`).
+- Self-test `tf_hud_texture_selftest`: 19 checks (planned four tests; `TestHudOwnersAfterVidInit` became `TestHudOwnersAfterMapChange`: the engine frees every panel / scope / minimap / crosshair texture, the "next map" takes the slots, the redraw path rebuilds, every texture of the next map keeps its name). The bomb notification has no test hook (same pattern, no image in the test install).
+- Evidence limits and results: `evidence/README.md`.
