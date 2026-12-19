@@ -1,0 +1,10 @@
+Final killcam (matchwin), local player alive (walking state), test build, before the fix (tf-base-289 behaviour = tf_dev_killcam_smooth 1):
+TFKCGROUND stair ent=1 in=-25.8 out=-43.4 disable=0 hull=0 onground=0 movetype=3
+TFKCGROUND stair ent=1 in=-25.8 out=-42.9 disable=0 hull=0 onground=0 movetype=3
+TFKCGROUND stair ent=1 in=-25.8 out=-32.9 disable=0 hull=0 onground=0 movetype=3
+TFKCGROUND stair ent=1 in=-25.8 out=-28.4 disable=0 hull=0 onground=0 movetype=3
+TFKCGROUND stair ent=1 in=-25.8 out=-27.4 disable=0 hull=0 onground=0 movetype=3
+  (in = recorded origin z, out = z the body is drawn at: 17.6 u below the recorded origin at the start, rising slowly)
+Same scenario, with the fix: 110 puppet frames, 0 with out != in (disable=1 every frame).
+Second run before (smoothing on): in=-25.8 out=-34.0 (8 u below). After (smoothing off): 0 of 37 frames changed.
+Personal killcam (local dead, movetype 6 = TOSS): never smoothed, in == out before and after; lowest bone -79.4 .. -80.6 vs floor -80.0 (standing and dying), crouched: z=-62 lowbone -80.8 vs floor -80.0.
