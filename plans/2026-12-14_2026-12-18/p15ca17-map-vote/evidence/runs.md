@@ -15,3 +15,7 @@ Maps installed in the dev dist: as_oilrig, de_dust2_cz, fy_dust_c11, de_crossfir
 | Real build | smoke run single-player (`smoke-map.bat as_oilrig`): logcheck OK, no `TFVOTE` line; real MP run (TDM, 2 bots) to quit: no Host_Error / Sys_Error |
 
 After the rebase on P15ca.14: see the section "Final killcam" below.
+
+## Final killcam (after the rebase on tf-base-287, P15ca.14)
+
+`GoToIntermission` calls `Begin( now, tf_killcam_server::FinalHoldUntil())` and the interim hold of P15ca.14 in `Think` is replaced by the vote's own hold (the mp_chattime path counts from `FinalHoldUntil()`; `OnMatchWinningKill` is kept). TDM with both team scores at 99, a bot kills the host (the 100th team kill): `TFKILLCAM final start ... why=match`, the killcam plays (`8-final-killcam-before-vote`), `TFTDM match handover t=25.9`, `TFVOTE begin ... resultEnd=31.9` (the result stage starts when the killcam hold ends, 27.9), `TFKILLCAM final end hold=1.0`, then `TFVOTE stage=play` and the screen opens (`9-vote-opens-after-final-killcam`); log lines in `final-killcam-run.txt`. Self-tests after the rebase: tf_map_vote 69, tf_killcam 82, tf_intermission 18, tf_create_server 80, tf_mode 246, all passing. Real build: single-player smoke logcheck OK (no TFVOTE line), multiplayer run to quit without errors.
