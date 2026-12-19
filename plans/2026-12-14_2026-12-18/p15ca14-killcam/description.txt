@@ -1,0 +1,116 @@
+P15ca.14 - Killcam like Call of Duty: a dead human sees a replay of the last seconds before his death through the killer's eyes (the human's direct
+request, 2026-12-19; written by the architect at the coordinator's request, no product-owner pass, as P15ca.8 and P15ca.13)
+
+Depends on: none open to start. Merges after P15ca.15 (spectator mode): both change the dead player's think (server/player.cpp PlayerDeathThink), the
+client view choice (client/r_view.cpp V_CalcRefdef), client/entity.cpp and the HUD; the killcam rebases on P15ca.15 and hands the dead player to the
+spectator when it ends (section "Overlap" below). Builds on: P13q (anti-wallhack culling, server/tf_occlusion.*), P15ca.6 (kill mark: the killer is
+found in PlayerKilled), P15s / P15y (TDM / FFA 7 s respawn), P15az.7 (team rounds), P15o (bots).
+Worktree: D:\big-projects\hl-p15ca14, hl branch features/p15ca14-killcam, fork branch tf/p15ca14-killcam (from tf-base-284).
+Next task on the same files: P15ca.17 (map vote): server/user_messages.*, the CMake source lists, and the vote's start, which waits for the final
+killcam (F4). See ../p15ca-execution.md, section
+"P15ca.14 - P15ca.17".
+
+THE HUMAN'S REQUEST (2026-12-19, verbatim)
+"I want to create different worktrees that:
+- Implement the killcam like Call of duty
+- Implement spectator mode (Free look, team locked or inter-team locked), this must be set by server (by default, it will be team locked). There must
+  be a dropdown in Create server to select one of these options
+- In Join game or create game, if game is Default or Team Deatch match, user can have a dropdown to select which team he wants to join. Later in game,
+  for now, do not allow player to change the team (will allow in future)
+- At the end of game (TDM, FFA, Default, ...), allow user to vote for map (make a nice menu , instead of text menu, player can vote for game play then
+  map (Map will be loaded by game play)
+I only care about the final result, only ask me the necesarry questions"
+This task is the first bullet.
+
+THE HUMAN'S ADDITION (2026-12-19, verbatim, relayed by the coordinator after approving the four designs and their defaults)
+"For kill cam, when a round end (last kill), every body in the server will watch it"
+Decision: a FINAL KILLCAM. The kill that ends a round (or a match) is replayed to every human on the server: alive, dead and spectating. Its
+details are the defaults F1 to F9 below.
+
+ARCHITECT DEFAULTS (the human may override any of them; none blocks the work)
+- K1 Replay, not a live view: the victim sees the recorded past (as Call of Duty), from the killer's eyes, with the killer's view model and its
+  animations, the shots (sound and muzzle flash) and every player the killer could see.
+- K2 Length: the replay covers the 4.5 s before the killing blow and 0.5 s after it (5 s); a killer who spawned less than 4.5 s before the kill gives
+  a shorter replay that starts at his spawn.
+- K3 Timeline: the victim first sees his own death for 1.5 s (as today), then the killcam plays; TDM and FFA still respawn at 7 s (1.5 + 5 = 6.5 s,
+  so the replay ends before the respawn; a respawn always ends a killcam still playing).
+- K4 Skip: the jump key (Space) ends the killcam at once. In classic deathmatch (respawn on a key press) a key press during the killcam ends it and
+  does not respawn: the next press respawns as today.
+- K5 When: every multiplayer mode (classic, Team Deathmatch, Free For All, every Default round mode), when the killer is another player (human or
+  bot, a teammate too). No killcam for a suicide, a fall, the world, an NPC, or the bomb blast. Only a human victim watches (a bot never does).
+- K6 Round modes: after the killcam the dead player spectates (P15ca.15) until the next round; a round restart during a killcam ends it.
+- K7 Grenade kills: the replay shows the thrower's view; the grenade in flight is not drawn in this task (projectiles are out of scope).
+- K8 Server setting: tf_killcam (1 on, the default; 0 off: the death works as before). No Create Server row (the four requested rows are enough).
+- K9 Anti-wallhack: the replay contains only the players the killer could see at that time (plus the victim); while the killcam plays, no live player,
+  item or bomb is sent to the victim.
+- K10 Single-player: no killcam (single-player has no player killer). The rule "the killer is another player" is the same in both rules classes, so
+  single-player and multiplayer behave the same.
+
+FINAL KILLCAM (the human's addition; F1 to F9 are architect defaults, the human may override them)
+- F1 Which kill: a kill by another player (human or bot, the K5 rule, a bot victim included) that ends a round: in a Default round mode the kill
+  that eliminates the last player of a team (round end SfEliminated, RebelsEliminated, AllDead) or kills the VIP (VipAssassinated); in Team
+  Deathmatch and Free For All the kill that reaches the kill / frag limit (the match-winning kill of P15ca.6). A round that ends any other way has
+  no final killcam: bomb exploded or defused, time out, VIP escaped or not escaped, and a last death that is a suicide, a fall, the world, an NPC or
+  the bomb blast. A match that ends on its time limit has none either.
+- F2 Who watches: every human on the server (alive, dead, spectating, the killer and the victim). Bots do not watch. A server with no human has none.
+- F3 Timeline: the round-result image and sound show as today; the final killcam starts 1.0 s after the kill and plays the same 5 s window (K2), then
+  1.0 s more of the round result. The round restart waits for it: the restart time becomes the later of today's (mp_round_restart_delay after the
+  round end) and the final killcam's end + 1.0 s (about 7 s instead of 5 s with the default delay).
+- F4 Match end (TDM, FFA, and the round that wins a Default match): the final killcam plays first; the end-of-match vote of P15ca.17 (its 4 s result
+  stage, then the vote) starts only when it has ended (+ 1.0 s). The intermission (scoreboard, frozen players) starts at the kill as today; the final
+  killcam is drawn over the intermission view.
+- F5 It replaces the victim's own killcam (the same kill), and stops any other killcam that is playing or streaming (those players then see the final
+  one). After it, a dead player in a round mode goes back to spectating (P15ca.15) until the restart.
+- F6 While it plays, alive players cannot move or fire (the round is over), and the HUD is replaced by the banner: "ROUND-WINNING KILL" or
+  "MATCH-WINNING KILL", the killer's name in his team colour, the weapon, the victim's name, "SPACE: skip", the progress bar.
+- F7 Space skips it for that player only (his normal view returns); the restart still waits for the end (every other player keeps watching).
+- F8 Anti-wallhack: every viewer receives the same replay, built once, holding only what the killer could see (K9); while it plays, no live player,
+  item or bomb is sent to any viewer (the round is over and everybody respawns at the restart).
+- F9 tf_killcam 0 also turns the final killcam off (the restart and the vote then keep today's timing).
+
+USER STORY
+As a multiplayer player, I want to see how I was killed, through my killer's eyes, right after my death, so that I learn where he was and what he did;
+and I want everybody on the server to watch the kill that ends a round or a match.
+
+ACCEPTANCE CRITERIA
+- A human killed by another player (human or bot) in any multiplayer mode sees his death for 1.5 s, then a replay of 5 s (or shorter, K2) from the
+  killer's eye position and view angles, with the killer's first-person weapon model playing the animations he played (draw, shoot, reload ...),
+  every shot heard (the weapon's fire sound) and its muzzle flash seen, and the other players the killer could see, moving and animating as they did,
+  with their weapons in hand. The replay ends 0.5 s after the kill with the victim's death animation seen from the killer.
+- A banner during the replay: "KILLCAM", the killer's name (team colour where there are teams), the weapon's display name, "SPACE: skip" and a
+  progress bar. The normal HUD (health, ammo, crosshair, radar, minimap) is hidden during the replay and back after it.
+- Space ends the killcam at once (server-side, the same for a listen host and a second client).
+- No killcam: suicide, fall, world, trigger_hurt, NPC, bomb blast, tf_killcam 0, a bot victim, single-player.
+- TDM and FFA: the player respawns at 7 s as today; the killcam never delays the respawn. Classic: the respawn key works after the killcam ends.
+- Round modes (bomb defuse, team rounds, VIP): when the killcam ends (or is skipped), the dead player goes to the spectator view of P15ca.15. A new
+  round during a killcam ends it.
+- Anti-wallhack: the replay data sent to the victim holds only the players the killer had a clear line to (the P13q line test, 0.25 s margin before
+  and after) and the victim; no other player position is ever sent; while the killcam plays the server sends the victim no live player, item or bomb
+  entity (only the world's brush entities near the replay camera). Proven by the TFKILLCAM server log (what was sent) in a bot match with a player
+  behind a wall.
+- A bot killer works (most evidence uses bots); a killer who dies or disconnects during the replay does not stop it; a victim who disconnects ends it
+  with no error.
+- Works for the listen host and for a second client (TF_INSTANCE); no Host_Error, no overflow in engine.log with 16 players.
+- Final killcam (F1 to F9): in bomb defuse / team rounds / VIP with bots, the kill of the last player of a team (and the VIP's assassination) is
+  replayed to every human: the host alive, a dead spectating second client, the killer and the victim (the victim sees it instead of his own); the
+  round restarts only after it (log TFROUND restart ... with the wait); a round won by the bomb, a defuse, the clock or a suicide has none.
+  TDM and FFA: the kill that reaches the limit is replayed to everyone, then the end-of-match vote of P15ca.17 starts (once both are merged). Space
+  skips it for one player only; alive players cannot move or fire while it plays; tf_killcam 0 turns it off with today's timing.
+- Self-tests (test build): the pure killcam module (window, visibility intervals, wire encode / decode round trip, timeline decisions, the final
+  killcam rules and the restart / vote hold time); staged tf_test_killcam runs (a bot kills the host; a bot wins a round by a kill) pass.
+- Real-build smoke run: no Host_Error, quiet engine.log.
+
+OVERLAP (other tasks of this request)
+- P15ca.15 (spectator): server/player.{h,cpp} (PlayerDeathThink, Spawn), server/client.cpp (different functions), client/r_view.cpp
+  (V_CalcRefdef branch order: intermission, killcam, spectator, the rest), client/entity.cpp, client/hud.{h,cpp}, server/user_messages.*. The killcam
+  merges second; its rebase passes its end time to tf_spectate_rules::StartDue (the one-line hook P15ca.15 leaves for it).
+- P15ca.17 (map vote): server/user_messages.*, the CMake source lists, TACTICAL_FORCE.md: append, keep both. The final killcam (F4) holds the vote:
+  P15ca.17 leaves a holdUntil argument on tf_map_vote_server::Begin (0 until then); P15ca.17 merges after this task and its rebase passes
+  tf_killcam_server::FinalHoldUntil() (the final killcam's end + 1.0 s, 0 when none). The merge order is unchanged.
+- P15ca.16 (team choice): no shared file except TACTICAL_FORCE.md and the CMake lists.
+- The final killcam also touches server/gamerules/tf_team_round_mode.cpp (the restart time in EndRound) and client/r_view.cpp (a final killcam is
+  drawn before the intermission branch); no other task of this request edits tf_team_round_mode.cpp.
+
+OUT OF SCOPE
+Projectiles in flight, slow motion, the P15r view tilt during the replay, a Create Server row for tf_killcam, replay of NPCs, recording to a demo file,
+a final killcam for a round or match that does not end on a player kill.
