@@ -143,3 +143,50 @@ Decisions taken for the human (defaults applied, for review; details in the desi
 | new `server/entities/ammo_357sig.{h,cpp}` | the `ammo_50ae` pattern |
 | self-test files (as P15ca.8 plus the `tf_ammo` counts at `tf_weapons_selftest.cpp:657/659`) | counts and list memberships only |
 | `scripts/import-dev-assets.bat`, `README.md`, the FGD (CRLF) | block after the Beretta block, `call :skin p228` after `serbu-shorty`; armoury 28, header, `weapon_p228` equip label |
+
+## P15ca.14 - P15ca.17: killcam, spectator mode, team choice, end-of-match vote (architect, 2026-12-19)
+
+The human asked directly on 2026-12-19 for four multiplayer features, one worktree each ("I only care about the final result, only ask me the necessary questions"). Task folders (description written by the architect, no product-owner pass, as P15ca.13): `p15ca14-killcam\`, `p15ca15-spectator-mode\`, `p15ca16-team-choice\`, `p15ca17-map-vote\`. Every default the architect chose is listed in each `description.txt` ("ARCHITECT DEFAULTS"; the human may override any).
+
+**Status:** all four READY. The human approved the four designs and every default on 2026-12-19, and the P15ca.15 8.2 change (the Create server plan carries 7 settings instead of 6, `tf_spectate_mode` appended).
+
+**Change 2026-12-19 (the human: "For kill cam, when a round end (last kill), every body in the server will watch it")**: P15ca.14 adds a **final killcam** (its `description.txt` F1 to F9, design 2.6): the player kill that ends a round (last player of a team, the VIP) or a TDM / FFA match (the limit) is replayed to every human; the round restart waits for it (`m_phaseEnd = max( today, FinalHoldUntil())` in `tf_team_round_mode.cpp`); at a match end the intermission starts as today and **P15ca.17's vote starts after it**: `tf_map_vote_server::Begin( now, holdUntil )`, `holdUntil` 0 until P15ca.14 is merged, then P15ca.17's rebase passes `tf_killcam_server::FinalHoldUntil()` and removes P15ca.14's interim intermission hold in `multiplay_gamerules.cpp` `Think`. The merge order is unchanged (P15ca.17 after P15ca.14). **The P15ca.17 developer (worktree already created) must add the `holdUntil` argument to its plan.**
+
+**Starting point:** hl `main` at `5c52908` (gitlink `tf-base-284`). Each task: its own worktree and `dist`, fork branch from **`tf-base-284`**, hl branch from `main`; the common procedure and evidence rules at the top of this file. The four work in parallel; they merge one after the other in the order below (rebase on the previous tag before the fork PR; the tag is always "latest + 1" at merge time).
+
+| # | Task | Worktree | hl branch | Fork branch (from `tf-base-284`) | Expected tag | hl PR base while stacked |
+|---|---|---|---|---|---|---|
+| 1 | P15ca.16 team choice | `D:\big-projects\hl-p15ca16` | `features/p15ca16-team-choice` | `tf/p15ca16-team-choice` | `tf-base-285` | `main` |
+| 2 | P15ca.15 spectator mode | `D:\big-projects\hl-p15ca15` | `features/p15ca15-spectator-mode` | `tf/p15ca15-spectator-mode` | `tf-base-286` | `features/p15ca16-...` |
+| 3 | P15ca.14 killcam | `D:\big-projects\hl-p15ca14` | `features/p15ca14-killcam` | `tf/p15ca14-killcam` | `tf-base-287` | `features/p15ca15-...` |
+| 4 | P15ca.17 end-of-match vote | `D:\big-projects\hl-p15ca17` | `features/p15ca17-map-vote` | `tf/p15ca17-map-vote` | `tf-base-288` | `features/p15ca14-...` |
+
+Why this order: .16 is the smallest and owns the first new Create server row; .15 adds the second row (rebase: keep both rows, final order Room name, Game play, Map, Team, A, B, Spectate, Bots, Bot difficulty, Players, Password; both set `kRowH` 48); .14 plugs into the spectator start (`tf_spectate_rules::StartDue( now, diedAt, holdUntil )`: the killcam passes its end time) and the view chain left by .15; .17 is independent of the others (new screen, intermission only) and may move to any position; .14 must stay after .15, .15 after .16. The coordinator decides a reorder.
+
+| File | .16 | .15 | .14 | .17 | Conflict note |
+|---|---|---|---|---|---|
+| `menu/tf_create_server_menu.cpp` | x | x |   |   | two new rows; keep both, the order above, `kRowH` 48 (identical line) |
+| `game_shared/tf_create_server.{h,cpp}`, `client/tf_create_server_selftest.cpp` |   | x |   |   | .15 only (Spectate enum, `GameForm.spectate`, the 7th setting); .17 only links `tf_create_server.cpp` into the server |
+| `menu/tf_join_server_menu.cpp` | x |   |   |   | |
+| `server/gamerules/tf_team_mode.{h,cpp}`, `game_shared/bot/tf_bot_quota.*`, `server/bot/tf_bot_manager.cpp` | x |   |   |   | |
+| `server/player.{h,cpp}` |   | x | x |   | `PlayerDeathThink`: the killcam early return goes before the spectator start; `Spawn`: both stop calls; keep both |
+| `server/client.cpp` |   | x | x | x | different functions (`UpdateClientData` .15; `StartFrame`, `SetupVisibility`, `AddToFullPack`, `ClientCommand` .14; `ClientDisconnect` one line each of .14 / .15 / .17) |
+| `client/r_view.cpp` |   | x | x |   | `V_CalcRefdef` branch order: final killcam, intermission, killcam, spectator, camera, third person, first person |
+| `client/entity.cpp`, `client/hud.{h,cpp}`, `client/hud_redraw.cpp`, HUD hide checks (`hud_crosshair`, `ammo`, `health`, `hud_minimap`, `hud_sniper_scope`, `hud_meter`) |   | x | x |   | keep both conditions |
+| `client/events/base_game_event.cpp` |   | x |   |   | |
+| `server/tf_occlusion.{h,cpp}`, `server/server_weapon_layer_impl.cpp`, `server/tf_player_melee.cpp` |   |   | x |   | |
+| `server/gamerules/multiplay_gamerules.{h,cpp}` |   |   | x | x | .14: `PlayerKilled` (`OnMatchWinningKill`) and an interim intermission hold in `Think`; .17 (after .14): keeps the first, replaces the hold by `Begin( now, FinalHoldUntil())` |
+| `server/gamerules/gamerules.cpp` |   |   |   | x | |
+| `server/gamerules/tf_team_round_mode.cpp`, the freeze gate (`playermove.cpp` max speed, weapon fire gate where `tf_mode::RoundFrozen()` is read) |   |   | x |   | .14 final killcam: restart wait, alive viewers frozen |
+| `server/user_messages.{h,cpp}`, `server/game.cpp` (cvars, dev commands) |   | x | x | x | append; keep all |
+| `server/CMakeLists.txt`, `client/CMakeLists.txt`, `CMakeLists.txt` (menu sources) | x | x | x | x | append; keep all |
+| `TACTICAL_FORCE.md`, hl `README.md` | x | x | x | x | own sections / paragraphs |
+| new files (`tf_team_choice.*`, `tf_spectate_rules.*`, `tf_spectate.*`, `tf_killcam*.*`, `hud_killcam.cpp`, `hud_spectate.cpp`, `tf_map_vote*.*`, `menu/tf_vote_menu.cpp`, the four self-tests) | own | own | own | own | |
+| `plans/.../p15ca1[4-7]-*/` | own | own | own | own | .16 (first to merge) also commits this file |
+
+| Task | Specific evidence |
+|---|---|
+| P15ca.16 | Create server Team row (active Default / TDM, greyed FFA); host on the chosen team (`TFTEAM assign ... why=choice`) on a de_ map and in TDM; a second client from Join server with the other team; Join greyed for an FFA row; `jointeam` refused; fill-bot balance; `tf_test_teamchoice` |
+| P15ca.15 | Spectate row (11 rows after the rebase, 1600x900 and 1280x1024); each setting in a bomb-defuse round with bots: first person with view model and a shot, chase, roam (Free look only), `tf_anti_wallhack_debug 2` from the watched eye, target-death switch, round restart; TDM / FFA no spectating; `tf_test_spectate` |
+| P15ca.14 | TDM killcam frames (start, shot, kill) and banner, skip with Space, 7 s respawn; bomb defuse killcam then spectator (after the rebase); classic, FFA, second client, grenade and knife kills, the wall case (`TFKILLCAM build ... hidden=`), no killcam for suicide / fall / SP NPC; 16 players 5 minutes without overflow; final killcam: the round-winning kill seen by the alive host and a dead spectating second client, restart wait, one-client skip, a bomb-won round without it, the TDM match-winning kill before the intermission; `tf_test_killcam` incl. `final` / `finalnone` |
+| P15ca.17 | After the rebase on P15ca.14: the vote starts after the match-winning final killcam (log times). Both vote stages and the Show stage (screenshots), TDM -> FFA by vote, Default -> Default, a second client voting (counts, tie rule), early close, Escape and `tf_vote_menu`, late joiner, bot-only skip, `tf_map_vote 0`; `tf_test_mapvote` |
