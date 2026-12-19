@@ -1,0 +1,12 @@
+P15ca.18.5 legdir.py results (test build tf-base-294 + this change, de_dust2_cz, tdm, 3 bots, tf_dev_killcam_viewyaw 2:
+first 2.5 s of the replay = fixed pose, from 2.5 s on = the old view-yaw pose; legdir.py: median deg / share of frames > 60 deg)
+case                                   before (investigation)   fixed part        old part (same replay)
+strafe, killer's view (run6a)          85 deg / 87 %            8 deg / 23 %      81 deg / 82 %   (31 / 28 frames; the 23 % is the one right->left reversal, 8 frames at 69-82 deg while the gait yaw turns)
+strafe, side camera -160 (run7a)       85 deg / 96 %            6 deg / 14 %      87 deg / 97 %   (21 / 30 frames)
+strafe, killer's view, repeats (run6b / run6c)  -       5 deg / 0 %, 4 deg / 4 %   82 deg / 95 %, 85 deg / 96 %   (run6a's 23 % was one noisy run: a single reversal over 31 frames; over the three runs 84 frames: 3 of 84 ... see raw logs)
+backpedal (run3)                       -                        3 deg / 0 %       (no moving frames)
+final killcam, bot puppets (runf)      -                        ent3 7 deg / 11 %, ent5 3 deg / 0 %    old part: ent4 14 deg / 17 %, others 4-5 deg / 0 %
+live remote bots (reference)           8-10 deg / 6-9 %
+run2 (straight run): the host ran into a wall at the staged spawn (no moving frames), not measurable in this run.
+Self-test: tf_killcam_selftest 221 passed, 0 failed. Upper-body frame (TFANIMDBG upper=) changed on 115 of 140 consecutive drawn pairs (run6a) and 236 of 239 (final killcam).
+Real build: smoke-map de_dust2_cz 40 logcheck OK; listen server +maxplayers 4 with 3 bots, no Host_Error / Sys_Error.
