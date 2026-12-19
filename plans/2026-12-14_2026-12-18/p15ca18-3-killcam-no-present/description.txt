@@ -1,0 +1,10 @@
+P15ca.18.3: Killcam: only the past, nothing of the live game
+
+Human report (2026-12-19): "In the kill cam, I was killed at position A. While I'm watching the killcam, if another player is at position A attacking, I still hear the sound and see the muzzle flash. I want the killcam to be about the moment I was killed (in the past); everything at present must not appear in the killcam."
+
+While a killcam (personal or the final round-ending one) is playing for a client, nothing that happens in the live game may reach that client's view or ears:
+- live players and NPCs and their p_ models;
+- gunfire sounds, footsteps, voice / radio sounds and other world sounds;
+- muzzle flashes, tracers, shell casings, impact effects;
+- dynamic lights, explosions, grenades and projectiles, temp entities.
+The killcam's own replayed content (the recorded puppets, their shot effects and shot sounds) plays exactly as now. HUD text (chat, kill feed) is not part of this. When the killcam ends or is skipped the live game comes back normally; decals and damage made during the killcam may then show (they are the present). Bots as attackers count like any player. Single-player has no killcam (it is skipped for a single-player game), so there is nothing to hold back there.
