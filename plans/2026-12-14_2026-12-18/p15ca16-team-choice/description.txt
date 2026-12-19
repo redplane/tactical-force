@@ -1,0 +1,66 @@
+P15ca.16 - Choose the team before joining: a Team drop-down (Auto, Rebel, Special Force) in Create server and Join server for Default and Team
+Deathmatch games; no team change during the game (the human's direct request, 2026-12-19; written by the architect at the coordinator's request, no
+product-owner pass, as P15ca.8 and P15ca.13)
+
+Depends on: none. Merges FIRST of the four tasks of this request (it is the smallest). P15ca.15 (spectator) adds the other new Create server row and
+rebases on this task. Builds on: P15c / P15o (teams, AutoAssign, jointeam, RequestTeam), P15ax.4 / P15ax.6 (Create server and Join server screens,
+the handshake that tells a server's game play), P15bs.2 (three game plays), P15bt.1 (drop-down group), P15o (bot quota fill mode).
+Worktree: D:\big-projects\hl-p15ca16, hl branch features/p15ca16-team-choice, fork branch tf/p15ca16-team-choice (from tf-base-284).
+See ../p15ca-execution.md, section "P15ca.14 - P15ca.17".
+
+THE HUMAN'S REQUEST (2026-12-19, verbatim)
+"I want to create different worktrees that:
+- Implement the killcam like Call of duty
+- Implement spectator mode (Free look, team locked or inter-team locked), this must be set by server (by default, it will be team locked). There must
+  be a dropdown in Create server to select one of these options
+- In Join game or create game, if game is Default or Team Deatch match, user can have a dropdown to select which team he wants to join. Later in game,
+  for now, do not allow player to change the team (will allow in future)
+- At the end of game (TDM, FFA, Default, ...), allow user to vote for map (make a nice menu , instead of text menu, player can vote for game play then
+  map (Map will be loaded by game play)
+I only care about the final result, only ask me the necesarry questions"
+This task is the third bullet.
+
+ARCHITECT DEFAULTS (the human may override any of them; none blocks the work)
+- T1 Choices: "Auto" (the default: the server balances, as today), "Rebel", "Special Force".
+- T2 One remembered preference for both screens (the cvar _tfteam, saved in config.cfg): the value chosen in Create server is the one shown in Join
+  server and the other way round.
+- T3 Create server: the "Team" row is active for Default and Team Deathmatch, greyed (as Bot difficulty when bots are off) for Free For All.
+  Join server: the "Team" drop-down sits beside the Mode filter; it is active when the selected server plays Bomb defuse, Team rounds (this also
+  covers VIP assassination) or Team Deathmatch, and greyed for Deathmatch, Free for all or a server still being asked ("...").
+- T4 The choice reaches the server as a hidden user-info key (_tfteam, not shown to other players, like _tfver) and is used at the player's first
+  spawn on every map (a map change keeps the player on the team he chose).
+- T5 The choice is always honoured: no "team full" refusal (Counter-Strike's mp_limitteams is not copied). When the server fills with bots, the bot
+  removed for a joining human is taken from the team with more players (humans counted), so the teams stay even.
+- T6 No team change in game: the jointeam command is refused for a human who already has a team ("jointeam: changing team is not allowed"). Bots,
+  the server's own test paths and the test-build cvar tf_dev_team_change 1 (for evidence runs that switched teams with jointeam) keep working. There
+  is no in-game team menu today, so nothing else needs closing.
+- T7 Single-player: no teams, nothing changes. The rule lives in the shared team code used by both rules classes.
+
+USER STORY
+As a player, I want to pick Rebel or Special Force before I enter a team game, from Create server or Join server, so that I play on the side I like;
+and I want teams to stay as chosen during the game.
+
+ACCEPTANCE CRITERIA
+- Create server: a "Team" drop-down (Auto, Rebel, Special Force; default Auto) active for Default and Team Deathmatch, greyed for Free For All; the
+  choice is remembered; OK starts the server and the host spawns on the chosen team (Auto: today's balance).
+- Join server: a "Team" drop-down with the same three choices and the same remembered value, active only when the selected server is a team game
+  (Bomb defuse, Team rounds, Team Deathmatch), greyed otherwise; Join connects with the choice; the player spawns on the chosen team.
+- Every map of a team game: a human with Rebel or Special Force always starts on that team; Auto balances as today.
+- Bots in fill mode: after a human joins a side, the teams differ by at most one player (log TFBOT kick ... team=...).
+- In game: "jointeam 1" / "jointeam 2" from a human on a team is refused with the message; the team, frags and deaths do not change; the intermission
+  refusal (P15bi.2) is unchanged; Free For All and classic answer as today ("no teams" / "only in team modes").
+- Test build: tf_dev_team_change 1 lets jointeam work again (old evidence scripts); bots and tf_test_eye team still change teams.
+- A second client (TF_INSTANCE) joining from Join server with Special Force spawns on Special Force; the host with Rebel on Rebel.
+- Single-player unchanged.
+- Self-tests: the pure team-choice rules (names, saved value, which game plays allow the row, the user-info value, the server's reading of it), the
+  bot quota removal team with humans counted, the jointeam lock; and a staged tf_test_teamchoice run pass.
+- Real-build smoke run: no Host_Error, quiet engine.log.
+
+OVERLAP (other tasks of this request)
+- P15ca.15 (spectator) adds the "Spectate" row to the same Create server form and merges after this task. Final order after both: Room name, Game
+  play, Map, Team, (Round time | Kill limit), (Rounds | Time limit), Spectate, Bots, Bot difficulty, Players, Password; both tasks set the row height
+  to 48. This task (10 rows) needs no rebase; P15ca.15 resolves the conflict.
+- P15ca.14 and P15ca.17 share only TACTICAL_FORCE.md and the CMake lists.
+
+OUT OF SCOPE
+Changing team during the game (a future task), a team menu in game, team size limits or auto-balance during a match, choosing a class or a model.
