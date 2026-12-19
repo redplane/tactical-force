@@ -1,0 +1,12 @@
+P15ca.18.5: Killcam: the legs walk where the player moves
+
+Human report (2026-12-19), after P15ca.18.2 to P15ca.18.4: "In the kill cam, I don't see the legs moving; it looks like the player is floating."
+
+(Context written by the architect from the investigation; the product-owner confirms or rewords it.)
+P15ca.18.2 made the puppets' legs cycle (the recorded gait frame). They do cycle, but the puppet's whole body is turned to where the player LOOKED, not to where his legs were going. A player who strafes or moves diagonally while facing his enemy (every firefight; the victim faces his killer, whose eyes are the camera) is drawn with his legs striding towards the camera while his body slides sideways across the screen: from the killer's view the stride is hidden and the player seems to float. In the live game the same player's legs face the way he moves and his upper body twists back to his aim.
+
+Every puppet of a killcam (own death and the final killcam, the victim and every other replayed player, bots and humans alike) must be posed as the live game showed him at that moment:
+- his legs face and stride in the direction he moved (forward, backward, sideways, diagonal; standing, walking, running, crouched), at the speed he moved;
+- his upper body twists back to where he aimed (left / right and up / down), as in the live game;
+- a player who turns his back to his movement (backpedalling, a turn past the live game's limit) flips the way the live game flips him, without spinning through sideways in between.
+The killer's camera, the shot effects, the marker and everything else of the replay are unchanged. Outside a killcam nothing changes. Single-player has no killcam.
