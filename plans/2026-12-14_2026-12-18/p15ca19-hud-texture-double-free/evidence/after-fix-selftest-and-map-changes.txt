@@ -1,0 +1,49 @@
+305:P19 run start 
+775:P19 map1 loaded 
+777:PASS P15ca.19 FREE_TEXTURE( h ) leaves the handle empty
+804:PASS P15ca.19 a texture of the new map takes a freed crosshair slot (the test forces the reuse)
+805:PASS P15ca.19 the crosshair bake after a map change does not free another texture (the victim keeps its name)
+806:PASS P15ca.19 every crosshair handle names its own texture after the bake
+808:PASS P15ca.19 Valid: a fresh texture is valid under its name
+809:TFTEX stale owner=selftest slot=656 has=*tftest_own
+810:PASS P15ca.19 Valid: another name is stale, logged and the handle nulled
+811:PASS P15ca.19 Valid: an empty handle is not valid (and is not logged)
+812:PASS P15ca.19 Valid: a slot the engine freed is silently invalid (no stale log)
+815:TFTEX stale owner=selftest slot=656 has=*tftest_thief
+816:PASS P15ca.19 the engine gives the freed slot to the next texture (the test forces the reuse)
+817:PASS P15ca.19 Release: a slot another texture took is not freed
+818:PASS P15ca.19 Release: the stale handle is nulled and counted once
+821:PASS P15ca.19 Release: an owned texture is freed and the handle nulled
+822:PASS P15ca.19 Release: an empty handle is a no-op
+982:PASS P15ca.19 the next map's textures take every freed HUD slot (the test forces the reuse)
+983:PASS P15ca.19 after the HUD redraw path every texture of the next map keeps its name (the HUD freed none of them)
+984:PASS P15ca.19 after the HUD redraw path every HUD handle names its own texture (rebuilt, never a taken slot)
+1169:PASS P15ca.19 the next map's textures take every freed HUD slot (the test forces the reuse)
+1170:PASS P15ca.19 after the HUD redraw path every texture of the next map keeps its name (the HUD freed none of them)
+1171:PASS P15ca.19 after the HUD redraw path every HUD handle names its own texture (rebuilt, never a taken slot)
+1172:tf_hud_texture_selftest: 19 passed, 0 failed
+1476:P19 map2 loaded 
+1729:P19 map3 loaded 
+2027:P19 map4 loaded 
+2029:PASS P15ca.19 FREE_TEXTURE( h ) leaves the handle empty
+2056:PASS P15ca.19 a texture of the new map takes a freed crosshair slot (the test forces the reuse)
+2057:PASS P15ca.19 the crosshair bake after a map change does not free another texture (the victim keeps its name)
+2058:PASS P15ca.19 every crosshair handle names its own texture after the bake
+2060:PASS P15ca.19 Valid: a fresh texture is valid under its name
+2061:TFTEX stale owner=selftest slot=645 has=*tftest_own
+2062:PASS P15ca.19 Valid: another name is stale, logged and the handle nulled
+2063:PASS P15ca.19 Valid: an empty handle is not valid (and is not logged)
+2064:PASS P15ca.19 Valid: a slot the engine freed is silently invalid (no stale log)
+2067:TFTEX stale owner=selftest slot=645 has=*tftest_thief
+2068:PASS P15ca.19 the engine gives the freed slot to the next texture (the test forces the reuse)
+2069:PASS P15ca.19 Release: a slot another texture took is not freed
+2070:PASS P15ca.19 Release: the stale handle is nulled and counted once
+2073:PASS P15ca.19 Release: an owned texture is freed and the handle nulled
+2074:PASS P15ca.19 Release: an empty handle is a no-op
+2234:PASS P15ca.19 the next map's textures take every freed HUD slot (the test forces the reuse)
+2235:PASS P15ca.19 after the HUD redraw path every texture of the next map keeps its name (the HUD freed none of them)
+2236:PASS P15ca.19 after the HUD redraw path every HUD handle names its own texture (rebuilt, never a taken slot)
+2421:PASS P15ca.19 the next map's textures take every freed HUD slot (the test forces the reuse)
+2422:PASS P15ca.19 after the HUD redraw path every texture of the next map keeps its name (the HUD freed none of them)
+2423:PASS P15ca.19 after the HUD redraw path every HUD handle names its own texture (rebuilt, never a taken slot)
+2424:tf_hud_texture_selftest: 19 passed, 0 failed
