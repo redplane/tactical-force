@@ -1,0 +1,72 @@
+P15ca.20 - Teammate names above their heads, with health and armour bars; no more crosshair name readout
+
+Feature: F15ca.20 (plans/2026-12-14_2026-12-18/features.md). Goal and the human's answers: goal.md in this folder (approved by the
+human 2026-12-20).
+
+Depends on: none open. Builds on: P15ca.4 (the team colours shared by the kill feed, score display and scoreboard), P15ca.15
+(spectator mode), P15ca.14 (killcam), P15c (teams).
+
+THE HUMAN'S REQUEST (2026-12-20), VERBATIM
+"I want to display the player's name above his head when the player is in my view. So remove the player's name behavior when I
+point the crosshair at him. In short, from now on, I don't want to point the crosshair at a player just to know his name. The
+player's name color must be the same as team color. In FFA, we will not see the player's name like that."
+
+USER STORY
+As a player in a team match, I want to see my visible teammates' names above their heads in their team colour, with their health
+and armour, so that I never have to point my crosshair at someone to know who he is.
+
+ACCEPTANCE CRITERIA
+Overhead names (team modes: bomb defuse de_, team rounds on fy_ / aim_ / cs_, VIP as_, TDM)
+1. Given a living teammate (human or bot, the VIP included) who is on screen, in front of the camera, within 52 m (2048 u) and whose
+   head is not hidden by the world (walls, floors, closed doors), then his name is drawn above his head in his team colour: Rebel
+   255 110 90, Special Force 110 165 255 (the same colours as the kill feed, score display and scoreboard).
+2. Under the name, his health and his armour are shown as bars (two bars or one split bar; the design picks one and shows it in
+   screenshots), in his team colour, each with a dark empty part so the level reads at a glance. The bars follow his health and
+   armour as they change.
+3. Nothing is drawn for an enemy, for oneself, for a dead player, for a spectator, or for a teammate who is behind a wall, off
+   screen, behind the camera or farther than 52 m. A teammate who walks out of view, behind cover or beyond 52 m loses his name;
+   one who comes back gets it again.
+4. The visibility is decided by what the viewer can see, not by what the server happens to send (P13q culling does not
+   guarantee a hidden player is never received).
+5. The name keeps a readable, constant size on screen at any distance up to 52 m. Names that overlap in a crowd are drawn over
+   each other (no stacking).
+
+No names
+6. Free-for-all and classic deathmatch (Default game play on a map with no known prefix, or tf_mode classic): no overhead names and
+   no bars for anyone.
+7. Single-player: no overhead names (NPCs have no names).
+8. Names and bars are not drawn while the sniper scope mask is up, during the killcam, during the intermission, while the viewer is
+   blinded by a flashbang, or when the HUD is off (hud_draw 0).
+
+Watching
+9. A dead player on a team (after his killcam) sees exactly what a living player of his team would: his teammates' names and bars
+   only, under the same rules, from the view he is watching.
+10. A pure Spectator (on no team) sees every visible living player within 52 m, each with his name in his own team colour and his
+    health and armour bars.
+
+Crosshair readout removed
+11. Pointing the crosshair at any player or NPC shows no name, health or armour text any more, in single-player and multiplayer,
+    in every mode.
+
+Both builds
+12. The feature is gameplay HUD: it is in the real game and the test build alike.
+
+EDGE CASES
+- A teammate changes team, disconnects or dies while his name is shown: his name and bars vanish at once (no stale name).
+- A teammate at exactly 52 m: the boundary is inclusive or exclusive, the design states which; nothing flickers at the boundary
+  beyond the natural on/off.
+- Names with non-ASCII characters or very long names are drawn without breaking the HUD (cut or shrunk as the design decides).
+- Many teammates in view (a full team of bots): drawing stays smooth.
+- A map change, round restart, team switch or spectator switch leaves no name on screen from before.
+- 0 armour: the armour bar shows empty (not hidden); 0 health never happens for a living teammate.
+
+EVIDENCE (both SP and MP, per the SP/MP parity rule)
+- MP team mode with bots: screenshots of teammates' names and bars in both team colours, no name on enemies, no name behind a wall,
+  none beyond 52 m, none under the scope, none during the killcam.
+- MP free-for-all and classic: no names. A pure Spectator: both teams' names in their colours with bars.
+- SP and MP: crosshair on a player / NPC shows no text.
+- A real-build smoke run.
+
+OUT OF SCOPE
+Font or size options; a client setting to turn names off; names on enemies or NPCs; changes to the kill feed, scoreboard or minimap;
+engine changes.

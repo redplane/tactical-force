@@ -846,3 +846,36 @@ detail textures, .res; game-code changes.
 
 ### Open questions
 None open (OQ-1 to OQ-7 decided by the human 2026-12-17).
+
+## P15ca.20 - Teammate names above their heads; no crosshair name readout
+
+The human's request (2026-12-20), goal and answers in `p15ca20-overhead-player-names/goal.md` (approved by the human 2026-12-20).
+Task folder: `p15ca20-overhead-player-names`.
+
+### F15ca.20 - Overhead teammate names with health and armour bars; the crosshair readout removed (Must)
+As a player in a team match, I want to see my visible teammates' names above their heads in their team colour, with their health
+and armour, so that I never have to point my crosshair at someone to know who he is.
+- Given a team mode (de_, team rounds on fy_ / aim_ / cs_, as_, TDM) and a living teammate (human or bot) on screen, in front of the
+  camera, within 52 m (2048 u) and whose head is not hidden by the world, then his name is drawn above his head in his team colour
+  (Rebel 255 110 90, Special Force 110 165 255), with health and armour bars under it in the team colour with a dark empty part.
+- Given an enemy, oneself, a dead player, a spectator, a teammate behind a wall, off screen, behind the camera or beyond 52 m, then
+  nothing is drawn for him.
+- Given free-for-all or classic deathmatch, then no names and no bars are drawn for anyone.
+- Given any player or NPC under the crosshair, in SP or MP, then no name, health or armour text is shown (the readout is gone).
+- Given the scope mask, the killcam, the intermission, a flashbang blind or `hud_draw 0`, then no names or bars are drawn.
+- Given a dead player on a team, then he sees what a living player of his team sees; given a pure Spectator (no team), then he sees
+  every visible player within 52 m with his name in his team colour and health and armour bars.
+- Given single-player, then no overhead names are drawn (NPCs have no names).
+
+### Out of scope / assumptions
+Font or size options; a setting to turn names off; names on enemies or NPCs; kill feed, scoreboard and minimap changes; engine
+changes. Assumptions kept by the human: constant on-screen size, overlapping names drawn over each other, hidden judged at the head;
+the look is tuned by screenshot.
+
+### Priority and build order
+| Order | Task | Feature | MoSCoW | Depends on | Status |
+|---|---|---|---|---|---|
+| 1 | p15ca20-overhead-player-names | F15ca.20 | Must | P15ca.4 (team colours, done), P15ca.15 (spectator mode, done) | to design |
+
+### Open questions
+None open (Q1 to Q6 answered by the human 2026-12-20).
