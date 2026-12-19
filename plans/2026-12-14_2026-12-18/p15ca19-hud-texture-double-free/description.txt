@@ -1,0 +1,13 @@
+P15ca.19: HUD textures go missing after a map change
+
+Human (2026-12-19): "Check why sometimes I change the map and a player's hud (real player) has display error (missing clock icon in round timer, missing sniper scope sprite, ...)". After the investigation: "do it".
+
+After any number of map changes (changelevel, map, the map vote, a video restart), in single-player and multiplayer, in the real game and the test build, every HUD image is drawn as on the first map:
+
+1. The round clock icon, colon and digits, the health / ammo / score digits and icons, the fire-mode bullets, the sniper scope masks and reticles, the bomb notification images, the minimap masks, the flashbang frame, the weapon-selection icons and the crosshair are never missing or wrong after a map change.
+2. No HUD element ever frees a texture it does not own (no world, model or decal texture goes missing either).
+3. An element whose texture was taken or freed rebuilds it instead of drawing a dead handle.
+4. A `TF...` log line (both builds) reports it if an element ever finds its texture slot owned by another texture.
+5. A test-build self-test fails on the current code and passes after the fix.
+
+Evidence: SP and MP, three map changes in a row (including a small map to a map with many more textures), the scope sequence (pistol crosshair, AWP scope, map change, scope first, switch to pistol and back) and the round clock checked by screenshot on each map; a real-build smoke run.
