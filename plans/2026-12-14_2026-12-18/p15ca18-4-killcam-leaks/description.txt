@@ -1,0 +1,14 @@
+P15ca.18.4: Killcam: the remaining present leaks
+
+Human (2026-12-19), after P15ca.18.3: "About the leak, I want it to be fixed". P15ca.18.3 made the killcam show only the past, with a list of known gaps (its implementation-plan.md, "Known gaps"). This task closes every one of them, or says plainly why one cannot be closed.
+
+While a killcam (personal or the final round-ending one) plays for a client, nothing of the live game may reach his view or ears, and the live game returns only when the replay really ended on his client:
+
+1. Map brush entities show their past state: doors, rotating doors, lifts and plats, trains, func_rotating, pushables and breakables (a window broken now is still whole in the replay if it was whole then). The server records the entities that moved or changed (origin, angles, exists, visible, solid) in its history, sends them with the replay, and the client poses them from the recording for the length of the killcam; the live state is back afterwards. Replaying their past sounds (a door opening in the replay) is welcome if cheap.
+2. Static and looping sounds (CHAN_STATIC, ambient) started by the live game during the killcam are held back. Ambient loops already playing before the killcam (wind, machinery) are part of the past and may continue.
+3. Live user messages that show the present in the world view (screen shake and fade, the flash effect, particles, decals, post effects, bomb sounds) are held back from a watcher. HUD text (chat, the kill feed, scores) stays.
+4. Skip timing: after a skip (or the natural end) the live game returns only when the replay really ended on the client: the server keeps the gate on until the client says so (or a short timeout).
+5. Fire events: not sent to a watcher by the server where that is simple and safe.
+6. Voice muting is tested, or, when a second client cannot be run, its rule is self-tested and the PR says plainly that it is untested in play.
+
+Single-player has no killcam, so nothing changes there. Bots as attackers count like any player. Test build only: the cvar tf_dev_killcam_present 1 brings the old behaviour back for a before / after comparison.
