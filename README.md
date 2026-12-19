@@ -208,6 +208,9 @@ Its v_ and p_ models are the human's (skins folder `build_serbu-shorty`, install
 ## Spectator mode (P15ca.15)
 
 A dead human in a team round (bomb defuse, team rounds, VIP) watches the round until the next one instead of staring at his corpse. The server setting `tf_spectate_mode` decides what he may see: `team` (Team locked, the default) the living players of his own team, `all` (Inter-team locked) the living players of any team, `free` (Free look) any living player and a free camera. Fire = next player, Alt-fire = previous, Space = next view (first person, chase, free camera in Free look). The view starts 3 s after the death on the killer (if allowed) or the nearest allowed player; when the watched player dies the view stays on him 2 s, then moves on. The server puts the spectator's camera point on the watched player's eye, so the anti-wallhack culling is the watched player's. The Create server form has a Spectate drop-down (remembered, sent as `tf_spectate_mode`). Team deathmatch, free-for-all, classic and single-player do not spectate. Details: `game/primext/TACTICAL_FORCE.md`, "Spectator mode (P15ca.15)".
+## End-of-match vote (P15ca.17)
+
+When a multiplayer match ends (bomb defuse and the other round maps, Team Deathmatch, Free For All) the humans vote on a menu screen for the next game play (Default, Team Deathmatch, Free For All), then for one of up to 6 maps that fit it: 4 s of the result, 10 s and 12 s of voting (a stage closes 1 s after everybody voted), 3 s showing the winner. A tie goes to the current game play or to chance, no vote keeps the current game play or picks a map at random, bots never vote. The voted game play sets `tf_mode` before the map loads. Server cvar `tf_map_vote` (default 1; 0 keeps the random next map); with no human connected there is no vote. Escape hides the screen, `tf_vote_menu` brings it back. Details: `game\primext\TACTICAL_FORCE.md`.
 
 ## Firing modes and the reload rule (P12i)
 
