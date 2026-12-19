@@ -22,7 +22,7 @@ Start: the "Known gaps" list of `p15ca18-3-killcam-no-present/implementation-pla
 - `server/client.cpp`: `tf_killcam_over`.
 - `client/tf_killcam_client.cpp`: brush tracks, pose, silence, ack. `client/tf_killcam_selftest.cpp`: `TestLeaks`.
 - `TACTICAL_FORCE.md`: the killcam section.
-hl: branch `features/p15ca18-4-killcam-leaks`: the gitlink bump, this folder, `scripts/maps/gen_killcamtest_map.py`, `content/tactical-force-src/maps/tf_killcamtest.map` (a test map, `tf_` prefix: never shipped in the real game; a room with a sliding door and two wooden crates). No FGD, loadout, data file, README, env var, weapon or DB change.
+hl: branch `features/p15ca18-4-killcam-leaks`: the gitlink bump, this folder, `scripts/maps/gen_killcamtest_map.py` and its test `scripts/maps/tests/test_gen_killcamtest_map.py` (5 cases, pass), `content/tactical-force-src/maps/tf_killcamtest.map` (a test map, `tf_` prefix: never shipped in the real game; a room with a sliding door and two wooden crates). No FGD, loadout, data file, README, env var, weapon or DB change.
 
 ## Tests
 - Self-test `tf_killcam_selftest` (test build): `TestLeaks`, 72 new cases: tracked classes, what is a change, record gap, prune, selection of the changed entities, window (carry forward, created later, gone), pose interpolation, wire round trips and refusals (brush chunk, brush sound, silence message), live-hide rule, replayable sounds, static sound rule, message actions, split and hold rules, gate-on / grace table, event park rule, voice rule.
