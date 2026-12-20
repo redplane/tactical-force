@@ -1,0 +1,56 @@
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFNAV mesh start map=de_dust2_cz reason=no-cache
+TFNAV mesh building map=de_dust2_cz phase=seed (continues in the background)
+TFBOT nav=building map=de_dust2_cz (bots hold until the mesh is ready)
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFBOT split skipped why=no-waypoints map=de_dust2_cz
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.080 worstStepMs=5.10 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=659
+TFBOT sites map=de_dust2_cz count=2 A=16 (graph) B=16 (graph)
+TFBOT nav changed generation=1 bots=0 sites=2 vipzones=0
+TFBOT mission slot=2 role=hunt site=-
+TFBOT mission slot=3 role=escort site=-
+TFBOT mission slot=4 role=hunt site=-
+TFBOT mission slot=5 role=escort site=-
+TFBOT mission slot=6 role=hunt site=-
+TFBOT mission slot=7 role=escort site=-
+TFBOT mission slot=8 role=hunt site=-
+TFBOT mission slot=9 role=escort site=-
+TFBOT split-attack map=de_dust2_cz round=1 plan=B second=A second-count=1 factors=A:1.50,B:1.50 roll=0.94/0.18
+TFBOT split map=de_dust2_cz round=1 team=rebel kind=site mode=split alloc=A:1,B:3 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00 rounds=0
+TFBOT split map=de_dust2_cz round=1 team=sf kind=site mode=split alloc=A:2,B:2 rushers=0 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00 rounds=0
+TFBOT mission slot=2 role=defend site=A
+TFBOT mission slot=4 role=defend site=B
+TFBOT mission slot=6 role=defend site=A
+TFBOT mission slot=8 role=defend site=B
+TFTEST botnavmesh start source=mesh-generate generation=1 bots=8
+TFTEST botnavmesh caches-start pass available=1 part=1 sites=2 of 2 bomb targets, vip zones=0 of 0
+TFTEST botnavmesh hold-without-graph skip no bot was in the roam state (they were in a task); use a roaming mode (tf_mode tdm)
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFNAV mesh start map=de_dust2_cz reason=forced
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.108 worstStepMs=108.01 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=659
+TFBOT sites map=de_dust2_cz count=2 A=16 (graph) B=16 (graph)
+TFBOT nav changed generation=2 bots=8 sites=2 vipzones=0
+TFTEST botnavmesh wake-up pass 0 of 0 bots still in Hold 1.0 s after generation 2 (manager saw 2)
+TFTEST botnavmesh caches-after-build pass available=1 part=1 sites=2 of 2 bomb targets, vip zones=0 of 0
+TFNAV mesh spoil: maps/de_dust2_cz.tfnav damaged (checksum); run tf_nav_reload
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=corrupt:checksum
+TFNAV mesh start map=de_dust2_cz reason=corrupt
+TFNAV mesh building map=de_dust2_cz phase=seed (continues in the background)
+TFBOT nav=building map=de_dust2_cz (bots hold until the mesh is ready)
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.121 worstStepMs=4.33 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=659
+TFBOT sites map=de_dust2_cz count=2 A=16 (graph) B=16 (graph)
+TFBOT nav changed generation=3 bots=8 sites=2 vipzones=0
+TFTEST botnavmesh building-state pass Building() seen=1, generation 2 -> 3, manager at 3
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFNAV load map=de_dust2_cz nodes=477 links=2708 jump=22 crouch=35 ladder=0 lift=0 water=0 noFloor=1 ignored=1 drop=162 author="official waypoint file"
+TFBOT nav=ready map=de_dust2_cz source=waypoints nodes=477
+TFBOT sites map=de_dust2_cz count=2 A=3 (graph) B=2 (graph)
+TFBOT nav changed generation=4 bots=8 sites=2 vipzones=0
+TFTEST botnavmesh r1-end-to-end pass source=waypoints nodes=477 file=477 bot goals outside the graph=0 manager generation 4 of 4
+TFTEST botnavmesh passed 5 failed 0
+TFNAV mesh info: source=waypoints building=0 generation=4 cacheFile=present(64322 bytes) areas=0 conns=0 ladders=0 samples=0 nodes=0 links=0 portals=0 coarsened=0 droppedLinks=0
+TFBOT mission slot=3 role=none site=-
+TFBOT mission slot=5 role=none site=-
