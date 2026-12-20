@@ -1,0 +1,29 @@
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFNAV load map=de_dust2_cz nodes=477 links=2708 jump=22 crouch=35 ladder=0 lift=0 water=0 noFloor=1 ignored=1 drop=162 author="official waypoint file"
+TFNAV source=mesh-cache map=de_dust2_cz pwf=ignored cache=valid
+TFNAV mesh loaded map=de_dust2_cz areas=591 nodes=659 links=2437 jump=0 drop=0 ladder=0 crouch=0 water=0 spots=0 samples=0 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.010 worstStepMs=0.00 cache=valid
+TFNAV mesh spoil: maps/de_dust2_cz.tfnav damaged (bsp-hash); run tf_nav_reload
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=stale:bsp-hash
+TFNAV mesh start map=de_dust2_cz reason=stale
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.061 worstStepMs=60.79 cache=written
+TFNAV mesh spoil: maps/de_dust2_cz.tfnav damaged (generator); run tf_nav_reload
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=stale:generator-version
+TFNAV mesh start map=de_dust2_cz reason=stale
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.060 worstStepMs=59.99 cache=written
+TFNAV mesh spoil: maps/de_dust2_cz.tfnav damaged (checksum); run tf_nav_reload
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=corrupt:checksum
+TFNAV mesh start map=de_dust2_cz reason=corrupt
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.063 worstStepMs=63.35 cache=written
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFNAV mesh start map=de_dust2_cz reason=forced
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=659 links=2437 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.061 worstStepMs=60.57 cache=written
+TFNAV source=mesh-cache map=de_dust2_cz pwf=ignored cache=valid
+TFNAV mesh loaded map=de_dust2_cz areas=591 nodes=659 links=2437 jump=0 drop=0 ladder=0 crouch=0 water=0 spots=0 samples=0 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.010 worstStepMs=0.00 cache=valid
+TFTEST navmesh r1-source pass source=mesh-cache pwfValid=1 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 40 of 40 spawns have an area
+TFTEST navmesh spawn-connected pass 40 of 40 spawns in the largest part
+TFTEST navmesh zone-goals pass 2 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=591
+TFTEST navmesh node-limit pass nodes=659 links=2437 graph=659
+TFTEST navmesh passed 6 failed 0
+TFNAV mesh info: source=mesh-cache building=0 generation=7 cacheFile=present(64322 bytes) areas=591 conns=2304 ladders=0 samples=0 nodes=659 links=2437 portals=68 coarsened=0 droppedLinks=3

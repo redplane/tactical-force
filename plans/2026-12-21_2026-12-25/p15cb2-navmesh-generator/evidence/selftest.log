@@ -1,0 +1,292 @@
+312:PASS NavSource: all 60 combinations
+313:PASS NavSource: valid pwf + valid cache -> waypoints (a waypoint file that appears for a cached map wins)
+314:PASS NavSource: valid pwf + stale cache -> waypoints
+315:PASS NavSource: valid pwf + corrupt cache -> waypoints
+316:PASS NavSource: valid pwf + missing cache -> waypoints
+317:PASS NavSource: valid pwf ignored + valid cache -> mesh cache
+318:PASS NavSource: missing pwf + valid cache -> mesh cache
+319:PASS NavSource: missing pwf + stale cache -> generate
+320:PASS NavSource: missing pwf + not-read cache -> generate (a mesh is needed)
+321:PASS NavSource: invalid pwf + missing cache -> generate
+322:PASS NavSource: mesh off + missing pwf -> none
+323:PASS NavSource: NeedsCache over all 12 rows
+324:PASS NavSource: NeedsCache false for valid pwf and for mesh off
+325:PASS NavSource: Name
+326:PASS NavSource: PwfName
+327:PASS NavSource: CacheName
+328:PASS NavMeshFile: size = header + records + checksum
+329:PASS NavMeshFile: round trip is Valid
+330:PASS NavMeshFile: round trip mesh equals field by field
+331:PASS NavMeshFile: serialising the parsed mesh gives the same bytes
+332:PASS NavMeshFile: attributes and all connection kinds kept
+333:PASS NavMeshFile: an empty mesh round-trips
+334:PASS NavMeshFile: Parse accepts a null why
+335:PASS NavMeshFile reject: the good file is Valid
+336:PASS NavMeshFile reject: wrong magic
+337:PASS NavMeshFile reject: file version 2
+338:PASS NavMeshFile reject: generator version + 1 is stale
+339:PASS NavMeshFile reject: other map name is stale
+340:PASS NavMeshFile reject: the same name in other case is Valid
+341:PASS NavMeshFile reject: other BSP size is stale
+342:PASS NavMeshFile reject: other BSP hash is stale
+343:PASS NavMeshFile reject: other params hash is stale
+344:PASS NavMeshFile reject: too many areas
+345:PASS NavMeshFile reject: too many connections
+346:PASS NavMeshFile reject: too many ladders
+347:PASS NavMeshFile reject: too many spots
+348:PASS NavMeshFile reject: a negative count
+349:PASS NavMeshFile reject: truncated inside the header
+350:PASS NavMeshFile reject: truncated inside the areas
+351:PASS NavMeshFile reject: truncated inside the connections
+352:PASS NavMeshFile reject: truncated inside the ladders
+353:PASS NavMeshFile reject: truncated inside the spots
+354:PASS NavMeshFile reject: the checksum cut short
+355:PASS NavMeshFile reject: empty input
+356:PASS NavMeshFile reject: connection to out of range
+357:PASS NavMeshFile reject: connection from out of range
+358:PASS NavMeshFile reject: connection kind out of range
+359:PASS NavMeshFile reject: ladder area out of range
+360:PASS NavMeshFile reject: spot area out of range
+361:PASS NavMeshFile reject: area connection range out of range
+362:PASS NavMeshFile reject: area spot range out of range
+363:PASS NavMeshFile reject: a NaN
+364:PASS NavMeshFile reject: an infinity
+365:PASS NavMeshFile reject: one flipped byte in an area
+366:PASS NavMeshFile reject: a flipped header byte is corrupt, not stale
+367:PASS NavMeshFile reject: file above the size limit
+368:PASS NavMeshFile: WhyName
+369:PASS NavMeshKey: FNV-1a 64 of empty
+370:PASS NavMeshKey: FNV-1a 64 of "a"
+371:PASS NavMeshKey: FNV-1a 64 of "foobar"
+372:PASS NavMeshKey: a seeded chain equals the one-shot hash
+373:PASS NavMeshKey: equal params, equal hash
+374:PASS NavMeshKey: each of the 9 params fields changes the hash
+375:PASS NavMeshCompile: one area -> one node
+376:PASS NavMeshCompile: node at the centre floor + 36, radius = half side
+377:PASS NavMeshCompile: report maps node and area
+378:PASS NavMeshCompile: radius clamped up to 16
+379:PASS NavMeshCompile: radius clamped down to 96
+380:PASS NavMeshCompile: crouch area -> kNodeCrouch, origin floor + 18
+381:PASS NavMeshCompile: JumpUp -> kLinkJump
+382:PASS NavMeshCompile: Drop -> kLinkDerivedDrop
+383:PASS NavMeshCompile: Walk is a plain link both ways
+384:PASS NavMeshCompile: link distance is the 3D floor distance
+385:PASS NavMeshCompile: no link without a connection, link count reported
+386:PASS NavMeshCompile: a Ladder-kind connection adds no link
+387:PASS NavMeshCompile: a ladder adds 2 kNodeLadder nodes
+388:PASS NavMeshCompile: ladder nodes linked both ways and to their area nodes
+389:PASS NavMeshCompile: the ladder joins the two areas
+390:PASS NavMeshCompile: bomb site and VIP zone -> kNodeGoal
+391:PASS NavMeshCompile: rescue -> kNodeRescue
+392:PASS NavMeshCompile: spawn T / CT flags, water adds no node flag
+393:PASS NavMeshCompile: cover -> camp, sniper and ideal sniper -> sniper, exposed adds none
+394:PASS NavMeshCompile: 12 neighbours -> 8 links, one per octant, 4 dropped
+395:PASS NavMeshCompile: the same mesh compiled twice gives identical graphs
+396:PASS NavMeshCompile: a rejected centre walk gets a portal node at the middle of the shared edge
+397:PASS NavMeshCompile: the portal is linked both ways and replaces the direct link
+398:PASS NavMeshCompile: an accepting probe inserts no portal
+399:PASS NavMeshCompile: no probe, no portal
+400:PASS NavMeshCompile: a spot or ladder naming a missing area is ignored
+401:PASS NavMeshCompileBudget: 1 600 areas fit 1 024 nodes
+402:PASS NavMeshCompileBudget: coarsened is reported
+403:PASS NavMeshCompileBudget: one strongly connected component
+404:PASS NavMeshCompileBudget: every original area maps to a node
+405:PASS NavMeshCompileBudget: at most 8 links per node
+406:PASS NavMeshCompileBudget: areas of different attributes are never merged
+407:PASS NavMeshCompileBudget: a mesh under the limit is not coarsened
+408:PASS NavMeshCompileBudget: a smaller maxNodes is honoured
+409:PASS NavMeshCompileBudget: nothing to merge stops at the smallest reachable count
+410:PASS NavMeshCompileBudget: an empty mesh gives false and an empty graph
+411:PASS NavMeshParams: gravity 800 -> 18 / 41 / 200
+412:PASS NavMeshParams: gravity 400 -> jumpUp 86, maxDrop 410
+413:PASS NavMeshParams: stepsize 16 -> step 16
+414:PASS NavMeshParams: unusable values fall back to 18 / 800
+415:PASS NavMeshParams: PhaseName
+416:PASS NavMeshGenFlat: a 384 x 384 room is one area of 15 x 15 samples
+417:PASS NavMeshGenFlat: flat at floor level, 360 u wide, no attributes
+418:PASS NavMeshGenFlat: a 768 x 384 room is two areas
+419:PASS NavMeshGenFlat: the two areas are linked both ways by Walk
+420:PASS NavMeshGenFlat: connection ranges
+421:PASS NavMeshGenStep: 18 u step (areas 0 / 1, up 0, down 0)
+422:PASS NavMeshGenStep: 19 u step (areas 0 / 1, up 1, down 2)
+423:PASS NavMeshGenStep: 41 u step (areas 0 / 1, up 1, down 2)
+424:PASS NavMeshGenStep: 42 u step (areas 0 / 1, up -1, down 2)
+425:PASS NavMeshGenStep: 201 u step (areas 0 / 1, up -1, down -1)
+426:PASS NavMeshGenCrouch: a 40 u tunnel gives crouch areas linked to the standing ones
+427:PASS NavMeshGenCrouch: the way continues under the bar and out the other side
+428:PASS NavMeshGenCrouch: a 30 u gap is not walkable
+429:PASS NavMeshGenSlope: normal z 0.75 is walkable
+430:PASS NavMeshGenSlope: normal z 0.65 is not walkable
+431:PASS NavMeshGenHazard: no area in lava or in a damaging trigger_hurt box
+432:PASS NavMeshGenHazard: water gives kAreaWater, dry floor does not
+433:PASS NavMeshGenLadder: one ladder between the floor and the platform, a Ladder connection pair (st 1 ladders 1 areas 2) bottom z 0.0 top z 250.0 bottomArea 0 (lo.x 16) topArea 1 (lo.x 376) kinds 3 3
+434:PASS NavMeshGenLadder: connection ranges still match their areas
+435:PASS NavMeshGenZones: two areas
+436:PASS NavMeshGenZones: the first area gets the VIP zone and the T spawn only
+437:PASS NavMeshGenZones: the second area gets the bomb site and the CT spawn only (the rescue box is far above)
+438:PASS NavMeshGenSeeds: no seed -> Failed / NoSeed
+439:PASS NavMeshGenSeeds: a seed that is not on a floor is skipped, no other seed -> NoSeed
+440:PASS NavMeshGenSeeds: a seed 100 u above the floor is dropped onto it, the others are skipped
+441:PASS NavMeshGenSeeds: a 32 u doorway is passed (one mesh)
+442:PASS NavMeshGenSeeds: a 31 u doorway is not passed
+443:PASS NavMeshGenSeeds: with both rooms seeded the 31 u doorway still has no link
+444:PASS NavMeshGenBudget: a 1 ms budget needs many steps and finishes
+445:PASS NavMeshGenBudget: the sliced build gives the same mesh as one big step
+446:PASS NavMeshGenBudget: Progress never decreases and ends at 1
+447:PASS NavMeshGenBudget: a zero budget still advances one unit
+448:PASS NavMeshGenBudget: Abort leaves an empty result and a failed job
+449:PASS NavMeshGenBudget: Begin again resets the job
+450:PASS NavMeshGenBudget: a world larger than kMaxSamples is truncated and still Done (st 1 samples 262144 truncated 2896 areas 16699)
+451:PASS NavMeshGenBudget: two runs give the same mesh (stable area order)
+452:PASS NavMeshGenToGraph: the 41 u ledge world compiles
+453:PASS NavMeshGenToGraph: a player-like agent finds the way up the ledge
+454:PASS NavMeshGenToGraph: and the way down
+455:PASS NavMeshGenToGraph: a foot-only agent does not climb
+456:PASS NavMeshGenToGraph: and does not take the drop
+457:tf_navmesh_selftest: 145 passed, 0 failed
+458:PASS P14b Parse: a valid 3-node file loads
+459:PASS P14b Parse: counts and version come from the header
+460:PASS P14b Parse: map name and author are read
+461:PASS P14b Parse: flags, radius and origin round-trip
+462:PASS P14b Parse: links and link flags round-trip (-1 slots are skipped)
+463:PASS P14b Parse: the jump velocity round-trips
+464:PASS P14b Parse: link distances round-trip
+465:PASS P14b Parse: default floor is origin - 36 standing, - 18 crouched
+466:PASS P14b Parse: size < 80 is TooShort and leaves the graph empty
+467:PASS P14b Parse: a null buffer is TooShort
+468:PASS P14b Parse: a wrong magic is BadMagic
+469:PASS P14b Parse: version 6 is BadVersion
+470:PASS P14b Parse: version 8 is BadVersion
+471:PASS P14b Parse: count 0 is BadCount
+472:PASS P14b Parse: count 1025 is BadCount
+473:PASS P14b Parse: a size that is not 80 + n x 204 is SizeMismatch
+474:PASS P14b Parse: a different map name is MapNameMismatch
+475:PASS P14b Parse: the map name is compared ignoring case
+476:PASS P14b Parse: a null expected map skips the name check
+477:PASS P14b Parse: self, out-of-range and duplicate links are ignored and counted
+478:PASS P14b Parse: a pathNumber mismatch is counted
+479:PASS P14b LoadErrorName: every value has its name
+480:PASS P14b NodeAllowed: a plain node needs walk or run
+481:PASS P14b NodeAllowed: an agent that cannot move gets nothing
+482:PASS P14b NodeAllowed: an invalid index is refused
+483:PASS P14b NodeAllowed: a crouch node needs crouch-move
+484:PASS P14b NodeAllowed: a ladder node needs ladder
+485:PASS P14b NodeAllowed: a lift node is never allowed
+486:PASS P14b NodeAllowed: a node in water needs swim
+487:PASS P14b LinkAllowed: a link into a crouch node follows the node rule
+488:PASS P14b LinkAllowed: a jump link needs jump
+489:PASS P14b LinkAllowed: a link into a lift is never allowed (even with every ability)
+490:PASS P14b LinkAllowed: a drop link needs drop
+491:PASS P14b LinkAllowed: a bad slot or a disallowed source is refused
+492:PASS P14b LinkAllowed: a double-jump link needs jump
+493:PASS P14b AbilityName: every ability has its name, others are empty
+494:PASS P14b FormatAbilities: walk|run
+495:PASS P14b FormatAbilities: every ability in order
+496:PASS P14b FormatAbilities: an empty mask prints none
+497:PASS P14b FormatAbilities: a small buffer is terminated, a null one is safe
+498:PASS P14b StyleFor: crouch, jump and drop links
+499:PASS P14b StyleFor: bad slot or node falls back to Run, or Walk without run
+500:PASS P14b FindPath: a straight line is found with its length as cost
+501:PASS P14b FindPath: start == goal gives a 1-node path
+502:PASS P14b FindPath: the reverse direction works
+503:PASS P14b FindPath: an empty mask is Disabled
+504:PASS P14b FindPath: an invalid start is BadStart
+505:PASS P14b FindPath: an invalid goal is BadGoal
+506:PASS P14b FindPath: the edge filter can cut the only route
+507:PASS P14b FindPath: the crouch route wins when still shorter after the x3 scale
+508:PASS P14b FindPath: without crouch-move the crouch node is avoided
+509:PASS P14b FindPath: the x3 crouch cost makes a longer standing route win
+510:PASS P14b FindPath: an only-jump gap is NoPath for the foot-only set
+511:PASS P14b FindPath: a jump link is used with jump (distance 0 falls back to the 3D distance)
+512:PASS P14b FindPath: a one-way link is honoured
+513:PASS P14b FindPath: an unlinked node is NoPath
+514:PASS P14b FindPath: a lift goal is BadGoal for every ability set
+515:PASS P14b Graph: a 1 024-node graph is full
+516:PASS P14b FindPath: the 1 024-node grid corner to corner is 63 nodes, cost 620
+517:PASS P14b FindPath: a reused scratch gives the same result
+518:PASS P14b SearchResultName: every value has its name
+519:PASS P14b Analyse: two components, a one-way bridge and an isolated node
+520:PASS P14b Analyse: a two-way bridge merges the components
+521:PASS P14b Analyse: a mask that cannot move allows nothing
+522:PASS P14b Analyse: an empty graph is empty
+523:PASS P14b Analyse: a one-way cycle is one component, its tail another
+524:PASS P14b PickRandomNode: roll 0 is the first candidate, just below 1 the last
+525:PASS P14b PickRandomNode: nodes closer than minDist are not candidates
+526:PASS P14b PickRandomNode: the roll picks among the candidates in index order
+527:PASS P14b PickRandomNode: no candidate gives -1
+528:PASS P14b PickRandomNode: stays in the start's component (an isolated start has none)
+529:PASS P14b PickRandomNode: a disallowed or invalid start gives -1
+530:PASS P14b PickRandomNode: an out-of-range roll is clamped
+531:PASS P14b NearestCandidates: sorted by distance, disallowed and farN nodes skipped
+532:PASS P14b NearestCandidates: a crouch node counts with crouch-move
+533:PASS P14b NearestCandidates: maxOut keeps the nearest
+534:PASS P14b NearestCandidates: maxDist cuts the list
+535:PASS P14b NearestCandidates: a null or empty output gives 0
+536:PASS P14b NearestCandidates: an empty graph gives 0
+537:PASS P14b Follower: Idle before Start
+538:PASS P14b Follower: heads for the first node at Run
+539:PASS P14b Follower: GoalNode is the last node
+540:PASS P14b Follower: 25 u away is not reached (reach 24)
+541:PASS P14b Follower: 24 u away is reached, the follower advances
+542:PASS P14b Follower: 41 u above is not reached (height limit 40)
+543:PASS P14b Follower: 40 u above is reached
+544:PASS P14b Follower: a radius-100 node is reached from 45 u
+545:PASS P14b Follower: Arrived at the last node, then inactive
+546:PASS P14b Follower: Idle after the arrival
+547:PASS P14b Follower: the next node is skipped when the probe allows a direct line (one per update)
+548:PASS P14b Follower: no skip when the probe refuses
+549:PASS P14b Follower: no skip without a probe
+550:PASS P14b Follower: RemainingWindow lists the nodes still to go, clamped to the buffer
+551:PASS P14b Follower: Clear empties the path
+552:PASS P14b Follower: not stuck before the window ends
+553:PASS P14b Follower: stuck after 1 s under 8 u, with the link
+554:PASS P14b Follower: Stuck is reported once
+555:PASS P14b Follower: travelling 8 u or more restarts the stuck window
+556:PASS P14b Follower: then stuck again after a full window
+557:PASS P14b Follower: no stuck report while in the air
+558:PASS P14b Follower: stuck before the first node has no from-link
+559:PASS P14b Follower: two failed re-plans are not yet Failed
+560:PASS P14b Follower: three failed re-plans give Failed
+561:PASS P14b Follower: a successful re-plan resets the count
+562:PASS P14b Follower: Clear resets the failed count
+563:PASS P14b Follower: a path with an invalid node does not start
+564:PASS P14b Follower: a wide waypoint gets an offset target within 0.5 x radius
+565:PASS P14b Follower: a rejected offset falls back to the floor point
+566:PASS P14b Follower: no probe means no offset
+567:PASS P14b Follower: a radius-16 node gets no offset
+568:PASS P14b Follower: the last node gets no offset
+569:PASS P14b Follower: the probe is asked for the offset
+570:PASS P14b Follower: the link into a crouch node is Crouch
+571:PASS P14b Follower: a jump link is Jump with its velocity
+572:PASS P14b Follower: still active on the jump link
+573:PASS P14b Follower: without run the plain style is Walk
+574:PASS P14b Blacklist: starts empty
+575:PASS P14b Blacklist: blocks until its time, one direction only
+576:PASS P14b Blacklist: adding the same link again refreshes it
+577:PASS P14b Blacklist: holds four entries
+578:PASS P14b Blacklist: a fifth entry replaces the oldest
+579:PASS P14b Blacklist: Clear empties it
+580:PASS P14r Blacklist: ForgetTouching drops the links from or to the freed nodes, keeps the rest
+581:PASS P14r Blacklist: ForgetTouching with no nodes changes nothing
+582:PASS P14g LinkBlockers: starts empty
+583:PASS P14g LinkBlockers: Set then Get
+584:PASS P14g LinkBlockers: an unset link or slot is not blocked
+585:PASS P14g LinkBlockers: the same blocker twice is idempotent
+586:PASS P14g LinkBlockers: a second, different blocker on a link is refused (plain blocked)
+587:PASS P14g LinkBlockers: the same slot with another serial is refused
+588:PASS P14g LinkBlockers: a stale serial clears nothing
+589:PASS P14g LinkBlockers: ClearEntity opens every link of the entity
+590:PASS P14g LinkBlockers: At lists the entries, out of range is false
+591:PASS P14g LinkBlockers: Clear
+592:PASS P14g FindPath: a nullptr link cost changes nothing
+593:PASS P14g FindPath: a link the cost does not allow is avoided (the detour)
+594:PASS P14g FindPath: an allowed link with no extra cost is the short route
+595:PASS P14g FindPath: an extra cost is added to the path cost
+596:PASS P14g FindPath: an extra cost above the detour makes the detour win
+597:PASS P14g FindPath: the only link not allowed is NoPath
+598:PASS P14g FindPath: start == goal is found with a cost too
+599:PASS P14g FindPath: the same link allowed is found
+600:PASS P14b RealFile: de_dust2_cz.pwf loads
+601:PASS P14b RealFile: 477 nodes, 2708 links (+1 ignored self-link), 22 jump, 35 crouch, no ladder, no lift
+603:PASS P14b RealFile: foot-only usable 442 nodes, largest component 419
+604:tf_nav_selftest: 145 passed, 0 failed

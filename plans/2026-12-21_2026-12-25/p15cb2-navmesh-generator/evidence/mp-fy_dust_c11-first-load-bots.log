@@ -1,0 +1,14 @@
+TFNAV source=mesh-generate map=fy_dust_c11 pwf=missing cache=missing
+TFNAV mesh start map=fy_dust_c11 reason=no-cache
+TFNAV mesh ready map=fy_dust_c11 areas=526 nodes=637 links=2565 jump=153 drop=424 ladder=4 crouch=0 water=0 spots=0 samples=8479 truncated=0 coarsened=0 portals=103 droppedLinks=24 seconds=0.040 worstStepMs=39.78 cache=written
+TFBOTROAMTEST stage=snap slot=2 team=0 task=fight goal=-1 walking=0 nearest-teammate-goal=1000000000 pos=898,-284,-12 ok
+TFBOTROAMTEST stage=snap slot=3 team=0 task=cover goal=-1 walking=0 nearest-teammate-goal=1000000000 pos=1098,-612,132 ok
+TFBOTROAMTEST stage=summary abandons=0.00 bot-minutes=1.35 cells=10.00 cells-per-bot-min=18.52 contact-cells=3.00 contact-on-path=-1.00 contact-top3=100.00 contacts=4.00 deaths=12.00 kpm=14.40 minutes=0.83 picks=9.00 ping-pong=0.00 ping-pong-pct=0.00 server-follows=0.00 server-hunts=0.00 spread-ok=-1.00 spread-picks=9.00 stuck=0.00 stuck-per-100=0.00  hunts-by-src[seen=0 lastseen=1 radar=0 heard=0 hit=4 bomb=0 team=0 server=0] pass-hist[9,0,0,0,0,0] ok
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=0 ignored=0 meshAllowed=1
+TFTEST navmesh spawn-area pass 36 of 36 spawns have an area
+TFTEST navmesh spawn-connected pass 36 of 36 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=526
+TFTEST navmesh node-limit pass nodes=637 links=2565 graph=637
+TFTEST navmesh passed 6 failed 0
+TFNAV mesh info: source=mesh-generate building=0 generation=1 cacheFile=present(61499 bytes) areas=526 conns=2367 ladders=4 samples=8479 nodes=637 links=2565 portals=103 coarsened=0 droppedLinks=24
