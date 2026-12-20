@@ -1,0 +1,56 @@
+# scenario tdm (merged tree tf-base-298, test build)
+
+# host TFBOT lines
+1075: TFBOT pending connect slot=1
+1213: TFBOT pending done slot=1 why=spawn
+1214: TFTEAM assign player=1 team=rebel why=auto pref=0
+1215: TFTEAM join player=1 team=rebel reason=auto
+1339: TFBOT quota want=2 have=0 humans=1 mode=fill autokick=0
+1340: TFTEAM join player=2 team=sf reason=bot
+1352: TFBOT add slot=2 name=Oscar team=Special Force difficulty=normal personality=careful why=quota
+1372: TFBOT quota want=2 have=1 humans=1 mode=fill autokick=0
+1373: TFTEAM join player=3 team=rebel reason=bot
+1385: TFBOT add slot=3 name=Uniform team=Rebel difficulty=normal personality=careful why=quota
+1453: TFBOT pending connect slot=4
+1455: TFBOT quota hold bots=2 humans=2 want=1 kept=3 why=autokick-off
+1460: TFBOT pending done slot=4 why=spawn
+1461: TFTEAM assign player=4 team=sf why=auto pref=0
+1462: TFTEAM join player=4 team=sf reason=auto
+1553: TFBOT disconnect slot=2
+1554: TFBOT disconnect slot=3
+
+# client2 snapshots (rcon status / tf_bot_list)
+================================================================================
+================================================================================
+===SNAP D1 host alone 
+map     :  de_dust2_cz at: 0 x, 0 y, 0 z
+players :  1 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 65571f2b6ea5f3fefcaef3724151994d   0 00:33   23    0
+# 2  "Oscar" 2 BOT   0 00:52    0    0
+# 3 "Uniform" 3 BOT   0 00:52    0    0
+TFTEAMCHOICETEST quota: ok rebel=2 sf=1 unassigned=0
+===SNAP D2 client2 in (box unchecked) 
+map     :  de_dust2_cz at: 0 x, 0 y, 0 z
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 65571f2b6ea5f3fefcaef3724151994d   0 01:32    0    0
+# 2  "Oscar" 2 BOT   0 01:51    0    0
+# 3 "Uniform" 3 BOT   0 01:51    0    0
+# 4 "Player (1)" 4 e3f650e2c5f1293838ba8e934ba3b796   0 00:58   25    0 127.0.0.1:63212
+TFTEAMCHOICETEST quota: ok rebel=2 sf=2 unassigned=0
+TFTEAMCHOICETEST pref: ok player=1 pref=auto team=rebel
+TFTEAMCHOICETEST pref: ok player=4 pref=auto team=sf
+===SNAP D3 
+map     :  de_dust2_cz at: 0 x, 0 y, 0 z
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 65571f2b6ea5f3fefcaef3724151994d   0 02:02    0    0
+# 2  "Oscar" 2 BOT   0 02:21    0    0
+# 3 "Uniform" 3 BOT   0 02:21    0    0
+# 4 "Player (1)" 4 e3f650e2c5f1293838ba8e934ba3b796   0 01:28   25    0 127.0.0.1:63212
+TFTEAMCHOICETEST quota: ok rebel=2 sf=2 unassigned=0
+================================================================================
+================================================================================
+
+# client3
