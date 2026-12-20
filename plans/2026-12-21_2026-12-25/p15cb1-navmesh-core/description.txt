@@ -1,0 +1,16 @@
+P15cb.1 - Navigation mesh core: cache file, waypoints-win source choice, mesh to graph compiler
+
+ARCHITECT DRAFT (2026-12-20). The human sent the request straight to the architect; the product owner owns this file and may replace it.
+
+Request (human): when a map has no waypoints, the server builds a navigation mesh from the map (like CSBot in CS 1.6 / CZ) so bots can route.
+Added rule (human): waypoints always win; the mesh is only a fallback; a waypoint file that appears for a map with a cached mesh wins.
+
+Acceptance:
+- One pure rule picks where navigation comes from: a valid maps/<map>.pwf always wins (the mesh is not read, built or used); else a valid
+  mesh cache; else generate. Pinned by TestNavSourcePriority, including "waypoint file + valid cache -> waypoints".
+- A cache file format (maps/<map>.tfnav) checked against the map's BSP, the generator version and the movement values; a wrong or damaged
+  file is never used and never crashes the game.
+- A mesh is turned into the waypoint graph the bots and NPCs already use, within the 1 024-node / 8-link limits.
+- Test build: tf_navmesh_selftest passes; real build unchanged in behaviour.
+
+Depends on: none. See architecture-design.md and ../architecture.md.

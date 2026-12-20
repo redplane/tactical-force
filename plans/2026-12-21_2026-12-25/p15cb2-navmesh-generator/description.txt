@@ -1,0 +1,14 @@
+P15cb.2 - Navigation mesh generator and world integration
+
+ARCHITECT DRAFT (2026-12-20); the product owner owns this file and may replace it.
+
+Acceptance:
+- A map with no usable waypoint file gets a navigation mesh built from the map with the player's own hull and movement (step, jump, drop,
+  crouch, ladder, water; hazards avoided; mission zones marked), saved next to the map and reused while the map is unchanged.
+- Small maps (fy_, aim_) are ready during the map load; big maps continue in the background without hitching the game; agents hold as today
+  until it is ready, then route.
+- A map with a waypoint file behaves exactly as before (waypoints win).
+- Single-player NPCs and multiplayer bots both use it (SP/MP parity; bots stay multiplayer only).
+- Test build: mesh drawing, tf_dev_navmesh* tools, tf_test_navmesh; real build: no debug output, only the TFNAV lines.
+
+Depends on: P15cb.1. See architecture-design.md and ../architecture.md.
