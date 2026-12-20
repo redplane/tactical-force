@@ -1,0 +1,12 @@
+P15cb.4 - Bots play on the navigation mesh
+
+ARCHITECT DRAFT (2026-12-20); the product owner owns this file and may replace it.
+
+Acceptance:
+- On a map with no waypoint file, bots start routing on the mesh the moment it is ready (also mid-round).
+- Mission maps keep the mission: de_ (carry, plant, defend, defuse the C4), as_ (VIP escort / kill).
+- Other maps (fy_, aim_, cs_, deathmatch modes, unknown prefixes): bots run around and hunt enemies.
+- A map with a waypoint file uses its waypoints even when a mesh cache exists (evidence E4, tf_test_bot_navmesh).
+- Bots stay multiplayer only.
+
+Depends on: P15cb.2 (not P15cb.3). See architecture-design.md and ../architecture.md.
