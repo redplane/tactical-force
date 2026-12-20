@@ -1,0 +1,32 @@
+﻿P15ca.21 scenario: map change, then a player leaves (tf_bot_auto_kick 0, Fill on, 4 players)
+Run 2026-12-20 13:40-13:45, test build, merged tree (tf-base-298 code), host log dist\x64\engine.log (filtered TFBOT / changelevel lines).
+Step 1: host + client 2, 2 bots, 4/4, no kick ("quota hold bots=2 humans=2 ... why=autokick-off").
+Step 2: changelevel as_oilrig: "expect-back humans=2", both humans reconnect and spawn, then 1 bot added (3/4); no one refused or kicked.
+Step 3: client 2 disconnects: "quota want=2 have=1 humans=1" -> bot added back (2 bots + host, 3/4).
+Step 4 (optional, client 3 joins afterwards): not observed in this run (not run to completion).
+Result: PASS for steps 1-3.
+
+ 1076: TFBOT pending connect slot=1
+ 1214: TFBOT pending done slot=1 why=spawn
+ 1369: TFBOT quota want=2 have=0 humans=1 mode=fill autokick=0
+ 1381: TFBOT add slot=2 name=Beacon team=Special Force difficulty=normal personality=normal why=quota
+ 1400: TFBOT quota want=2 have=1 humans=1 mode=fill autokick=0
+ 1412: TFBOT add slot=3 name=Harbor team=Rebel difficulty=normal personality=normal why=quota
+ 1556: TFBOT pending connect slot=4
+ 1559: TFBOT quota hold bots=2 humans=2 want=1 kept=3 why=autokick-off
+ 1571: TFBOT pending done slot=4 why=spawn
+ 1700: rcon tfpw changelevel as_oilrig 
+ 1701: TFBOT disconnect slot=2
+ 1702: TFBOT disconnect slot=3
+ 1778: TFBOT quota expect-back humans=2 window=60
+ 1798: TFBOT pending connect slot=1
+ 1841: TFBOT pending connect slot=4
+ 1946: TFBOT pending done slot=1 why=spawn
+ 2075: TFBOT pending done slot=4 why=spawn
+ 2098: TFBOT quota want=1 have=0 humans=2 mode=fill autokick=0
+ 2110: TFBOT add slot=2 name=Bravo team=Rebel difficulty=normal personality=careful why=quota
+ 2232: ucmd->disconnect()
+ 2233: TFBOT quota want=2 have=1 humans=1 mode=fill autokick=0
+ 2245: TFBOT add slot=3 name=Tango team=Special Force difficulty=normal personality=normal why=quota
+ 2958: TFBOT disconnect slot=2
+ 2959: TFBOT disconnect slot=3
