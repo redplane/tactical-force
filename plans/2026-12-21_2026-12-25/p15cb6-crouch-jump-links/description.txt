@@ -1,0 +1,17 @@
+P15cb.6 - Crouch-jump links: the navigation mesh links ledges above the standing jump, bots and NPCs climb them
+
+Request (human, 2026-12-20, relayed by the coordinator): "The human now wants crouch-jump links." This reverses Q9 of ../architecture.md for this sprint:
+the generator adds crouch-jump links for ledges above the standing jump up to the crouch-jump height, and bots and player-like agents crouch in the air
+to take them. Goal: fy_dust_c11's 48 u tiers and similar ledges become climbable.
+
+Decisions (human, 2026-12-20, approving implementation-plan.md section 9):
+1. The limit is 59 u (jumpUp + 18).
+2. Plain jump links get the take-off rule too (an agent jumps at the ledge, not from far away).
+3. P15cb.4 first; this task branches from P15cb.4's tag.
+4. The two existing-test edits are approved: TestNavMeshKey goes from 9 to 10 fields, and the 42 u row of TestNavMeshGenStep changes.
+5. No product-owner or architect step for this task: implementation-plan.md serves as its design.
+
+Acceptance:
+- A ledge between 42 and 59 u above the floor is a ConnKind::CrouchJump link when the standing hull can rise (dz - 18) clear and the crouched hull crosses at the ledge height.
+- Bots press jump on the ground and hold duck in the air; NPCs are launched over the edge; foot-only agents never use the links.
+- Measured effect on fy_dust_c11: strongly connected parts before and after; a bot and an NPC actually climb a 48 u tier.
