@@ -1,0 +1,337 @@
+# Sprint 2026-12-21 to 2026-12-25: architecture
+
+## P15cb: a navigation mesh for maps with no waypoints (CSBot-style), bots keep their mission
+
+- **Request (human, relayed by the coordinator 2026-12-20, verbatim intent):** "If a map does not have waypoints (like the current fy_ maps), when the
+  server starts, check the map information to create a navigation mesh (like ZBot / CCSBot in CS 1.6 / CZ), so the bot can learn and decide the route
+  to go. Support mission maps (de_, as_, ...) and other maps (fy_, aim_, ...). For a mission map, the bot still focuses on its mission. Otherwise, run
+  around to kill enemies."
+- **Added requirement (human, relayed by the coordinator 2026-12-20):** "always prioritize waypoints. When a map has a SyPB waypoint file, bots use the
+  waypoints and the nav mesh is not used for routing. The mesh is only a fallback for maps with no waypoints. [...] when a waypoint file appears for a
+  map that already has a cached mesh: the waypoints win." This is rule **R1** below, with a self-test and an evidence case.
+- **Feature:** P15cb (proposed F15cb.1 to F15cb.4; the product owner assigns the real IDs). No product-owner pass yet: the human sent the request
+  straight to the architect. The four `description.txt` files are **architect drafts** for the product owner to own or replace.
+- **Status: APPROVED.** The human answered "Defaults ok" to Q1 to Q9 on 2026-12-20 (relayed by the coordinator); every default in section 0 is
+  decided. Nothing is BLOCKED by an existing-test change. P15cb.1 is ready for the developer.
+- **Author:** architect agent, 2026-12-20. No production code. Code read at fork `fff8d098` (`tf-base-294`, P15ca.19), hl `main` `b4b675b`.
+- **Sprint folder:** today is Sunday 2026-12-20; this is new work for the coming week, so it lives in `plans/2026-12-21_2026-12-25/` (the weekend
+  P15ca.19 fix stayed in last week's folder because it belonged to P15ca).
+
+---
+
+## 0. Questions for the human (all decided 2026-12-20: "Defaults ok")
+
+| # | Question | Decision (the default, kept by the human) |
+|---|---|---|
+| **Q1** | **What does "learn" mean?** In CS 1.6 / CZ, when a map has no `.nav` file the bots say they are "learning the map": that is the mesh **generation** itself. CSBot does not improve its mesh from play. A second reading is runtime learning (danger and encounter statistics from where players die, as SyPB's experience tables do). | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** "Learn" = the generation at map start (P15cb.2). Runtime learning (danger per area from deaths, kept per map) is a **separate later task P15cb.5, proposed and not scheduled**: it is not cheap (a per-area store, a cost term in A*, a save format, tests) and the bots already know every enemy position (P15o Q-B12), so its gain is small. Say "schedule P15cb.5" to add it. |
+| **Q2** | **Does single-player use the mesh too?** The navigation layer (`tf_nav_world`) is shared: SP NPCs (Black Ops, zombies) and MP bots both read it. Today an NPC on a map with no `.pwf` does not path at all. | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** **Yes, both** (SP/MP parity rule): the mesh is built in `tf_nav_world`, so SP NPCs on fy_ maps get routes too; the evidence covers an SP NPC (P15cb.2). Bots stay multiplayer only (the recorded exception). Say "MP only" to gate generation on `IsMultiplayer()`. |
+| **Q3** | **Where is the mesh cache saved?** | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** `maps/<map>.tfnav` in the **writable** game folder (`dist\x64\tactical-force\maps\` with `run.bat`'s `-rodir`), next to the map like the `.pwf` (P14b Q2), with our own extension so it is never mistaken for a waypoint file or a CZ `.nav`. Never committed, never imported, never shipped. Alternative: `%APPDATA%\TacticalForce\nav\` (per-user, like loadouts). |
+| **Q4** | **What do bots do while the mesh is being built?** | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** Generation runs **inside map load for up to 2 s** (enough for small fy_ / aim_ maps: they are ready before anyone spawns) and then **continues in the background at 4 ms per server frame**. Until the mesh is ready, bots and NPCs behave as today with no waypoints (P15o 6.8 hold: they turn, fight what they see, walk straight to a seen enemy); the moment it is ready they start routing, with no restart. One `TFNAV mesh ready` line. Alternative: block the whole load until done (simpler, but a large map's first load could take 10 to 30 s with the loading screen up). |
+| **Q5** | **A waypoint file that exists but is broken** (bad header, wrong map name, too many nodes). | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** **Fall back to the mesh** with one `TFNAV load ... result=<error> fallback=mesh` line: a broken waypoint file is not usable waypoints, and bots with a mesh beat bots that hold. Say "broken = none" to keep today's behaviour (no navigation) for that case. |
+| **Q6** | **cs_ hostage maps.** The hostage mode does not exist in TF: cs_ maps play team rounds (Elimination, P15az.7). | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** cs_ maps are "kill-enemies" maps (they play Elimination). The generator still marks hostage-rescue zones in the mesh (`kNodeRescue`) so a future hostage mode finds them; no hostage behaviour now. |
+| **Q7** | **Node limit.** The navigation graph holds at most 1 024 nodes (`tf_nav::kMaxNodes`, the SyPB limit). A CSBot mesh of de_dust2 has about 1 500 to 2 500 areas. | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** **Keep 1 024**: the compiler merges areas until the graph fits (SyPB's own waypoint files for the same maps use 234 to 1 023 nodes, so 1 024 is enough to route). Raising the limit to 4 096 would change the existing self-test check "P14b Graph: a 1 024-node graph is full" (`client/tf_nav_selftest.cpp:286`), which needs your confirmation; it is not proposed. |
+| **Q8** | **A switch for server owners?** | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** **No real-game cvar**: the mesh is automatic. The test build has `tf_dev_navmesh 0` (never generate: today's behaviour, the evidence baseline) and `tf_dev_navmesh_ignore_pwf 1` (act as if the map had no waypoint file). |
+| **Q9** | **Crouch-jump ledges** (a ledge 42 to 58 u high needs jump + duck in the air; CSBot uses them). The bot actuator presses jump but not duck in the air today. | **DECIDED (human, 2026-12-20, "Defaults ok"): default kept.** v1 links ledges **up to a standing jump (41 u at `sv_gravity 800`)** only. Crouch-jump links are a follow-up if the evidence shows routes missing because of them. |
+
+---
+
+## 1. Findings (verified in the code, not assumed)
+
+1. **The bots are not SyPB itself.** They are TF's own fake-client bots (`server/bot/`, P15o), with a brain *ported from* SyPB. They read SyPB's
+   **waypoint file format** (`maps/<map>.pwf`, PODWAY! v7, at most 1 024 nodes, 8 links per node) through TF's navigation core
+   (`game_shared/nav/`, P14b), which SP NPCs share.
+2. **Where waypoints are loaded:** `tf_nav_world::LevelInit` (`server/nav/tf_nav_world.cpp:223`), called from `ServerActivate`
+   (`server/client.cpp:866`). It reads `maps/<map>.pwf` through the engine file system; when the file is missing it logs
+   `TFNAV load map=<m> result=missing`, when it is broken `result=<error>`; then `Loaded()` is false.
+3. **What happens with no waypoints today:** `tf_bot_nav::Available()` is false; `tf_bot_nav::LevelInit` logs `TFBOT nav=none map=<m> (bots hold
+   position)`; `CTfBot::RunAlive` runs `RunHold` (turn around, fight what is seen, straight walks only; `server/bot/tf_bot.cpp:194`). Sites, VIP
+   zones, cover, grenades, the ammo cover walk, roaming and retreat all check `Available()` and do nothing. SP NPCs get no path.
+4. **Waking up is already supported:** `RunAlive` moves a bot from `Roam::Hold` to `Roam::NeedGoal` as soon as `Available()` turns true
+   (`tf_bot.cpp:199`). What is missing is invalidating the per-map caches built at level start: `tf_bot_nav` components, `tf_bot_map` sites and
+   VIP zone nodes, `tf_bot_cover`.
+5. **Every bot module speaks node indices of `tf_nav::Graph`:** roam candidates (`tf_bot_nav::Gather`), sites (`tf_bot_map`, goal / camp / sniper
+   flags), VIP zones, cover, grenades, shields. A mesh that is compiled into the same `Graph` needs **no change** in any of them.
+6. **Mission goals already survive a graph without goal flags:** a bomb site with no goal node derives its nodes from the bomb target box
+   (`tf_bot::SiteSource::Derived`, P15o 6.4); a VIP zone with no goal node uses the nearest node (`tf_bot_map::VipZoneNodes`).
+7. **Mode by map prefix exists:** `tf_game_mode::Resolve` (de_ = BombDefuse, as_ = VipAssassination, fy_ / aim_ / cs_ = Elimination, else
+   Classic; `tf_mode` overrides). Bot behaviour per mode exists: mission roles in BombDefuse and VipAssassination; in Elimination the news-hunt
+   walks to the enemy the bot knows about (P15o Q-B12, P15bc.2 finding 2); in TDM / FFA / Classic the spread roam (`tf_bot::RoamsFreely`).
+   So "mission map: mission; other maps: run around and kill" is already the brain's behaviour; what is missing is the **graph** on maps with no
+   `.pwf`.
+8. **Movement numbers for the generator** (the world scale 1 u = 1 inch does not change them; they are the engine physics the player really has):
+   standing hull 32 x 32 x 72 (engine hull 1), crouched 32 x 32 x 36 (hull 3), step `sv_stepsize` 18, jump speed `sqrt( 2 x 800 x 45 )`
+   (`game_shared/playermove.cpp:2389`, apex 45 u at `sv_gravity 800`), walkable slope normal z >= 0.7, fall damage above
+   `PLAYER_MAX_SAFE_FALL_SPEED` 580 u/s (`server/player.h:32`) = a 210 u fall at `sv_gravity 800`.
+9. **Files:** `fs::File( path, "wb" )` (`game_shared/filesystem_utils`) writes through the engine's "GAME" path; with `run.bat`'s
+   `-rodir "%HL_ROOT%" -game tactical-force` that is `dist\x64\tactical-force\` (`build-game.bat` copies with `xcopy`, it never deletes it).
+10. **Licences:** ReGameDLL_CS's repository is labelled MIT (GitHub API, 2026-12-20), but its `game_shared/bot` / nav files reconstruct Valve's
+    CS 1.6 CSBot (Turtle Rock / Valve copyright); a relabel cannot grant Valve's rights. The Source SDK 2013 `nav_generate.cpp` is under the
+    Source 1 SDK licence (Source engine products only, not GPL compatible). **Neither may be copied.** Recast / Detour is zlib (compatible).
+    SyPB is GPL-3.0 with MIT file notices (P15o Q-B10, already credited).
+
+## 2. Approach
+
+### 2.1 Options
+
+| Option | What | Verdict |
+|---|---|---|
+| **A. A CSBot-style area mesh as a second navigation system** (areas, portals, its own A*, its own path follower) | the bots route on rectangles like CSBot | **Rejected.** Every bot module (roam, sites, VIP, cover, grenades, shields, retreat, the follower, stuck learning) works on `tf_nav::Graph` node indices; a second system means rewriting or duplicating all of them and testing everything twice. |
+| **B. Generate a CSBot-style mesh, compile it into the existing waypoint graph** | sample the walkable floor with the engine's player hull, merge into areas, link them (walk, step, jump-up, drop, crouch, ladder, water), mark mission zones and tactical spots, then compile the mesh into a `tf_nav::Graph` (one node per area, links per connection, flags from attributes) | **Chosen.** The mesh is real (areas, connections, spots, saved in a cache), and every existing bot and NPC behaviour runs on it unchanged. |
+| **C. Recast / Detour (zlib) voxel navmesh from the BSP triangles** | read faces from the BSP, voxelise, build polygons | **Rejected as the main path.** The drawn faces miss **clip brushes** (invisible player walls, common on CS maps) and brush entities, so the mesh would cross walls the player cannot; fixing that means tracing every link anyway. It also adds a third-party library for a problem the engine's own hull traces answer exactly. |
+| **D. SyPB auto-waypointing** | SyPB records waypoints while a human walks | **Rejected.** It needs a human to walk the map first; the request is automatic generation at server start. |
+| **E. Generate a `.pwf` file** | write the generated graph as a SyPB waypoint file | **Rejected.** A generated `.pwf` next to the map would be indistinguishable from a real waypoint file and would break R1 (waypoints win). The cache has its own format and extension. |
+
+### 2.2 How it plugs in
+
+```
+ServerActivate -> tf_nav_world::LevelInit
+   tf_nav_source::Choose( pwf state, cache state, mesh allowed, ignore-pwf )        (pure, R1)
+     Waypoints     -> load maps/<map>.pwf exactly as today (the mesh is never read, never built)
+     MeshCache     -> read maps/<map>.tfnav, compile into the Graph       (fast; Loaded() true at once)
+     MeshGenerate  -> tf_navmesh_world job: run 2 s now, then 4 ms per StartFrame; when done: compile, save, Loaded() true
+     None          -> today's behaviour (only with tf_dev_navmesh 0)
+StartFrame -> tf_navmesh_world::Step (while building)
+tf_bot_manager::StartFrame -> sees tf_nav_world::Generation() change -> re-inits tf_bot_nav, tf_bot_map, tf_bot_cover
+   -> bots in Hold pick a goal (existing code); NPCs path at their next think (existing code)
+```
+
+Nothing above the `Graph` changes: bots, NPCs, sites, VIP zones and goals read the same API.
+
+## 3. Rules
+
+| # | Rule |
+|---|---|
+| **R1** | **Waypoints always win.** At every navigation load (map start; `tf_nav_reload` in the test build) the source is chosen in this order: a valid `maps/<map>.pwf` -> waypoints, and the mesh is **neither read, generated nor used**, even when a valid cache exists; else a valid cache -> the mesh; else generate. A cache for a map that now has a waypoint file is **left on disk untouched** (not deleted, not refreshed) and logged as ignored: if the waypoint file is removed later, the cache is used again (if the BSP did not change). A waypoint file that appears while a map is running takes effect at the next map load. The choice is one pure function (`tf_nav_source::Choose`) pinned by `TestNavSourcePriority`. |
+| R2 | **The cache never outlives its map.** A cache is used only when its map name, BSP size, BSP hash, generator version and movement parameters all match; anything else (an edited map such as the user-modified `fy_dust_c11`, a new generator, another `sv_gravity`) regenerates and overwrites it. |
+| R3 | **Same physics as a player.** Every walkability decision uses the engine's player hulls and the live movement values (finding 8); no CS number, no `tf_speed` horizontal speed (speeds do not change what is reachable). |
+| R4 | **The graph fits the core.** The compiled graph obeys the waypoint limits (1 024 nodes, 8 links per node); the compiler merges areas to fit (Q7, decided 2026-12-20). |
+| R5 | **Debug only in the test build.** Mesh drawing, `tf_dev_navmesh*` cvars and commands, the server test command and the self-test are `#ifdef TF_DEV_TESTS`. The `TFNAV ...` load / mesh lines are in both builds (as the existing `TFNAV load` line). |
+| R6 | **SP and MP the same** (Q2, decided 2026-12-20): generation lives in the shared navigation layer; bots remain MP only (recorded exception). |
+
+## 4. Entity model (the mesh; no database)
+
+Database: none. Persistent data: the cache file (section 5). Engine-free types in `game_shared/nav/tf_navmesh_types.h`:
+
+| Type | Fields | Notes |
+|---|---|---|
+| `Area` | `uint32 id`; `Vec3 lo` (min x, min y), `Vec3 hi` (max x, max y); `float z[4]` (corner floor heights, nw ne se sw); `uint16 attrs`; `uint32 firstConn, connCount`; `uint32 firstSpot, spotCount` | axis-aligned rectangle of floor; `attrs`: `kAreaCrouch`, `kAreaWater`, `kAreaBombSite`, `kAreaVipZone`, `kAreaRescue`, `kAreaSpawnT`, `kAreaSpawnCT` |
+| `Connection` | `uint32 from, to`; `uint8 kind` (`Walk`, `JumpUp`, `Drop`, `Ladder`); `float dz` | directed (two-way walk = two rows) |
+| `Ladder` | `Vec3 bottom, top`; `uint32 bottomArea, topArea` | from `func_ladder` boxes |
+| `Spot` | `Vec3 pos`; `uint8 flags` (`kSpotCover`, `kSpotSniper`, `kSpotIdealSniper`, `kSpotExposed`); `uint32 area` | hiding / sniper spots (P15cb.3) |
+| `Mesh` | vectors of the above; `GenStats stats` | owned by `tf_navmesh_world` while the map runs |
+| `Params` | `float sampleStep` (24), `stepHeight`, `jumpUp`, `maxDrop`, `minNormalZ` (0.7), `standHeight` (72), `crouchHeight` (36), `halfWidth` (16), `maxAreaSamples` (16) | derived from the live movement values (`ParamsFromMovevars`); hashed into the cache key |
+| `GenStats` | `samples, areas, connections, jumpUp, drops, ladders, crouch, water, spots, seeds, truncated, seconds` | the `TFNAV mesh ready` line |
+
+Relationships: `Area 1 - * Connection` (from), `Area 1 - * Spot`, `Ladder * - 2 Area`. Indices are positions in the vectors (no pointers), so a mesh
+is plain data, cheap to save and compare.
+
+```mermaid
+erDiagram
+    MESH ||--o{ AREA : holds
+    MESH ||--o{ LADDER : holds
+    AREA ||--o{ CONNECTION : "from"
+    AREA ||--o{ SPOT : has
+    LADDER }o--|| AREA : "bottomArea"
+    LADDER }o--|| AREA : "topArea"
+    CONNECTION }o--|| AREA : "to"
+    MESH {
+        char mapName "32 bytes"
+        uint64 bspHash "FNV-1a 64 of the BSP bytes"
+        int32 bspSize
+        uint64 paramsHash
+        int32 generatorVersion
+    }
+    AREA {
+        uint32 id PK
+        float lo_x
+        float lo_y
+        float hi_x
+        float hi_y
+        float z_nw
+        float z_ne
+        float z_se
+        float z_sw
+        uint16 attrs
+    }
+    CONNECTION {
+        uint32 from FK
+        uint32 to FK
+        uint8 kind "Walk JumpUp Drop Ladder"
+        float dz
+    }
+    LADDER {
+        float bottom_xyz
+        float top_xyz
+        uint32 bottomArea FK
+        uint32 topArea FK
+    }
+    SPOT {
+        float pos_xyz
+        uint8 flags "Cover Sniper IdealSniper Exposed"
+        uint32 area FK
+    }
+```
+
+Indexing: none on disk. In memory the generator keeps a hash map from the sample grid key `( ix, iy, level )` to the sample; areas are found by a
+grid bucket of 256 u for nearest-area queries (only the generator and the debug draw need them; agents use the compiled graph).
+
+Time: no wall-clock time is stored except `GenStats::seconds` (a duration, for the log). The budget uses the engine's high-resolution timer
+through one injected `tf_navmesh::IClock` so the pure job tests drive time themselves.
+
+## 5. Cache file `maps/<map>.tfnav` (format v1)
+
+Little-endian, written and read byte by byte (no struct casts), like `tf_nav_pwf`.
+
+| Offset | Field | Type |
+|---|---|---|
+| 0 | magic `"TFNAVMSH"` | `char[8]` |
+| 8 | file version (1) | `int32` |
+| 12 | generator version (`tf_navmesh::kGeneratorVersion`, bumped when the generator's output changes) | `int32` |
+| 16 | map name (case-insensitive compare) | `char[32]` |
+| 48 | BSP size | `int32` |
+| 52 | BSP hash (FNV-1a 64 of the whole `.bsp`) | `uint64` |
+| 60 | params hash (FNV-1a 64 of `Params` field by field) | `uint64` |
+| 68 | counts: areas, connections, ladders, spots | `int32[4]` |
+| 84 | areas, connections, ladders, spots (fixed-size records) | |
+| end - 8 | checksum (FNV-1a 64 of every byte before it) | `uint64` |
+
+Limits checked before any allocation: areas <= 65 535, connections <= 1 048 576, ladders <= 1 024, spots <= 65 535, file <= 32 MB; every index in
+range; every float finite. A cache that fails any check is `Corrupt` or `Stale` (R2) and is regenerated; it never crashes and never half-loads.
+Written in place through `fs::File( path, "wb" )` (the engine file system interface `IFileSystem` v009 has `RemoveFile` but no rename, so there
+is no temp-and-rename): the trailing checksum makes a torn or half-written file `Corrupt`, which simply regenerates. A failed write logs
+`cache=write-failed` and the mesh is still used for this map.
+
+## 6. Module map (fork `redplane/PrimeXT`)
+
+| Layer | File | Role | Task |
+|---|---|---|---|
+| pure | `game_shared/nav/tf_navmesh_types.h` | `Area`, `Connection`, `Ladder`, `Spot`, `Mesh`, `Params`, `GenStats`, flags | .1 |
+| pure | `game_shared/nav/tf_nav_source.{h,cpp}` | `Choose` (R1), state enums, names for logs | .1 |
+| pure | `game_shared/nav/tf_navmesh_file.{h,cpp}` | `Serialize`, `Parse`, `Key` (FNV-1a 64), `Validate` (R2) | .1 |
+| pure | `game_shared/nav/tf_navmesh_compile.{h,cpp}` | `Compile( Mesh, CompileParams, IReachProbe *, Graph & )` (R4) | .1 |
+| pure | `game_shared/nav/tf_navmesh_gen.{h,cpp}` | the generator against `IWorldQuery` (hull trace, point contents, entity zones): seeds, flood sampling, merge, connect, ladders, zones; resumable `Job::Step( budget )` | .2 |
+| pure | `game_shared/nav/tf_navmesh_spots.{h,cpp}` | hiding and sniper spots | .3 |
+| server | `server/nav/tf_navmesh_world.{h,cpp}` | the engine `IWorldQuery` (hull 1 / 3 traces, `POINT_CONTENTS`, `trigger_hurt`, `func_ladder`, mission zones, spawn seeds), the job's time budget, BSP hashing, cache read / write, the `TFNAV mesh` lines | .2 |
+| server | `server/nav/tf_nav_world.{h,cpp}` (changed) | source selection (R1), `Source()`, `Building()`, `Generation()`, graph from the mesh | .2 |
+| server | `server/nav/tf_navmesh_debug.{h,cpp}` | test build: area / connection / spot drawing | .2, .3 |
+| server | `server/nav/tf_navmesh_test.cpp` | test build: `tf_test_navmesh` live checks | .2, .3 |
+| server | `server/bot/tf_bot_nav.cpp`, `server/bot/tf_bot_manager.cpp` (changed) | the "building" log, the wake-up on `Generation()` change | .4 |
+| client | `client/tf_navmesh_selftest.cpp` | test build: `tf_navmesh_selftest` (pure checks) | .1 to .3 |
+| docs | `TACTICAL_FORCE.md` | "Navigation mesh (P15cb)" section: R1 to R6, file, cvars | every task |
+
+`game_shared/nav/*.cpp` is already globbed into both DLLs (P14b 4.1); new files there need no CMake change. `server/nav/*.cpp` is globbed by the
+server.
+
+## 7. Generation (P15cb.2, summary; full contract in the task design)
+
+1. **Params** from the live values: step = `sv_stepsize`; jumpUp = apex - 4 (apex = 45 x 800 / `sv_gravity`: 41 u at 800); maxDrop = the fall that
+   reaches 580 u/s minus 10 u (200 u at 800); hull sizes from finding 8.
+2. **Seeds:** every `info_player_start`, `info_player_deathmatch`, `info_vip_start`, CSDM spawn-file point (P15bk.1) and `armoury_entity`, dropped
+   to the floor with the standing hull (crouched hull if the standing one does not fit).
+3. **Flood sampling** on a 24 u grid (smaller than the 32 u hull so a hull trace between two samples meets every wall): from each open sample, for
+   each of the 4 directions: trace the hull down at the neighbour from `z + jumpUp + 2` to `z - maxDrop`; reject a floor with normal z < 0.7, inside
+   lava / slime or a damaging `trigger_hurt`; then classify by height difference: <= step: walk if the hull moves across at `z + step` (standing, else
+   crouched: crouch sample); step .. jumpUp: jump-up if the hull clears straight up then across; below -step down to -maxDrop: drop (one way). New
+   samples are queued; a sample is identified by `( ix, iy, level )` where `level` separates floors more than `step` apart. Cap: 262 144 samples
+   (`truncated` reported).
+4. **Merge** samples into rectangles (largest first, at most 16 x 16 samples = 384 u, same attributes, every inner pair walk-linked both ways,
+   corner heights within `step / 2` of the plane).
+5. **Connect** areas from the sample links that cross their borders (kind priority Walk > JumpUp > Drop); **ladders** from `func_ladder` boxes
+   (bottom and top areas found next to the box); **zones**: `func_bomb_target` / `info_bomb_target` (point +- 256 u, the same box as
+   `tf_bot::SiteBox`), `func_vip_safetyzone`, `func_hostage_rescue` / `info_hostage_rescue`, team spawn areas.
+6. **Compile** (P15cb.1): one node per area at its centre floor (origin = floor + 36, or + 18 for a crouch area, so the existing `Derive` finds the
+   same floor), radius = clamp( smaller half side, 16, 96 ); `kNodeCrouch`, `kNodeGoal` (bomb site, VIP zone), `kNodeRescue`, ladder nodes
+   `kNodeLadder` at the ladder's bottom and top; links: Walk plain, JumpUp `kLinkJump`, Drop with `kLinkDerivedDrop`; more than 8 links on a node:
+   keep one per direction octant, then the shortest; a link whose straight walk fails the reach probe gets a portal node at the middle of the shared
+   edge; above 1 024 nodes the compiler merges neighbouring areas of equal attributes (smallest first) until it fits (`coarsened` count).
+
+**Cost targets** (measured and reported in P15cb.2; a miss is a stop-and-report): `fy_dust_c11` and other fy_ / aim_ maps finish inside the 2 s
+load budget; `de_dust2_cz` (about 12 000 samples, about 150 000 hull traces) finishes in under 15 s of play time at 4 ms per frame; a cache load is
+under 100 ms; a server frame never spends more than 4 ms in the job outside map load.
+
+## 8. Behaviour (P15cb.4)
+
+| Map / mode | What bots do on the mesh | New code |
+|---|---|---|
+| de_ (BombDefuse) | plant / defuse / guard as today: sites from the mesh's `kNodeGoal` nodes inside the bomb targets (`SiteSource::Pwf` path), else derived from the box | none in the brain; caches re-built on `Generation()` |
+| as_ (VipAssassination) | VIP escort / kill as today: VIP zone nodes = goal nodes inside `func_vip_safetyzone` | same |
+| fy_, aim_, cs_ (Elimination) | hunt the enemies (the news-hunt on Server knowledge), fight what they see | same |
+| TDM, FFA, Classic, unknown prefix | spread roaming (P15bc.2), fight what they see | same |
+| any, while the mesh builds | hold as today (P15o 6.8); start routing the moment it is ready | log line |
+
+Camp and sniper picks use the mesh spots (P15cb.3: `kNodeCamp`, `kNodeSniper`); without P15cb.3 they fall back to "nodes 256 to 1 024 u from the
+centre with a clear line" (existing `CampCandidates` fallback), so P15cb.4 does not wait for P15cb.3.
+
+## 9. Configuration
+
+| Name | Build | Default | Purpose |
+|---|---|---|---|
+| none | real | - | the mesh is automatic (Q8, decided 2026-12-20) |
+| `tf_dev_navmesh` | test | 1 | 0 = never generate or read a mesh (today's behaviour, the evidence baseline) |
+| `tf_dev_navmesh_ignore_pwf` | test | 0 | 1 = the source choice treats the waypoint file as missing (evidence of the mesh on a waypointed map without touching files) |
+| `tf_dev_navmesh_show` | test | 0 | 1 areas, 2 + connections, 3 + spots, near the listen-server host (radius `tf_nav_show_radius`) |
+| `tf_dev_navmesh_budget_ms` | test | 4 | per-frame budget (1 .. 50) |
+| `tf_dev_navmesh_rebuild` (command) | test | - | throw the mesh and the cache away and generate now (synchronously, with progress lines) |
+| `tf_dev_navmesh_info` (command) | test | - | source, cache state, stats, the compile report |
+| `tf_dev_navmesh_spoil <bsp-hash\|generator\|checksum>` (command) | test | - | rewrites the current cache with one field wrong (stale / corrupt evidence without editing a map) |
+| `tf_test_navmesh` (command) | test | - | live invariant checks (P15cb.2 / .3), `TFTEST navmesh ... passed N failed M` |
+| `tf_navmesh_selftest` (client command) | test | - | pure self-tests |
+
+No environment variable, no network message, no `tf_version.h` change, no secrets.
+
+## 10. Cross-cutting
+
+- **Errors:** every failure (no seed, an empty mesh, a broken cache, a write failure, a truncated sampling) is a log line and a fallback, never a
+  `Host_Error`. An empty mesh leaves `Loaded()` false (today's hold).
+- **Time:** the job reads time only through `IClock` (server: `std::chrono::steady_clock`, because the engine's `pfnTime` is a float and loses
+  millisecond precision on a long-running server; tests: a fake), so budgets are testable.
+- **Memory:** samples about 32 bytes x 262 144 = 8 MB at worst, freed when the job ends; the mesh of a large map about 1 MB.
+- **Logging:** `TFNAV source=<waypoints|mesh-cache|mesh-generate|none> map=<m> pwf=<valid|missing|invalid:<err>|ignored> cache=<valid|missing|stale:<why>|corrupt:<why>|not-read>`,
+  `TFNAV mesh start map=<m> reason=<no-cache|stale|corrupt|forced>`, `TFNAV mesh ready map=<m> areas= nodes= links= jump= drop= ladder= crouch= water= spots= samples= truncated= coarsened= seconds= cache=<written|write-failed>`.
+- **Licence:** own implementation, written from the published description of the CS bot's navigation mesh (M. Booth, "The Official Counter-Strike
+  Bot", GDC 2004: sampling, merging into areas, hiding / sniper spots). No ReGameDLL_CS, CS SDK or Source SDK code is copied or transcribed; the file
+  headers say "original Tactical Force code"; `NOTICE.txt` needs no new entry.
+
+## 11. Self-tests and evidence (summary; per task in the designs)
+
+| Test | Where | Covers |
+|---|---|---|
+| `TestNavSourcePriority` | `client/tf_navmesh_selftest.cpp` | R1: every combination of pwf (valid / missing / invalid) x cache (valid / missing / stale / corrupt) x mesh allowed x ignore-pwf |
+| `TestNavMeshFileRoundTrip`, `TestNavMeshFileRejects`, `TestNavMeshKey` | same | section 5, R2 |
+| `TestNavMeshCompile*` | same | section 7 step 6, R4 |
+| `TestNavMeshParams`, `TestNavMeshGen*` | same | section 7 steps 1 to 5 on a synthetic box world |
+| `TestNavMeshSpots*` | same | P15cb.3 |
+| `tf_test_navmesh` | server, test build | live: every spawn on the mesh, the largest connected part holds >= 90 % of spawns, every mission zone has a goal node, cache round trip = memory |
+
+Evidence (test build, `TF_EXPECT_KIND=test`, `TF_LOADOUT_DIR=<worktree>\.tools\loadout`, the agent's own dist): MP `fy_dust_c11` with 4 bots
+(no `.pwf`), MP `de_dust2_cz` with `tf_dev_navmesh_ignore_pwf 1` and again with the `.pwf` renamed away, **the R1 case** (the `.pwf` back, the cache
+still present: `TFNAV source=waypoints ... cache=not-read`, `nodes=477`), MP `as_oilrig` with the `.pwf` ignored (VIP reaches the zone), SP
+`fy_dust_c11` with a `tf_dev_npc_spawn` NPC that paths to the player, screenshots of `tf_dev_navmesh_show 2`; one real-build smoke run per PR.
+
+## 12. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Generation too slow on big maps | time-sliced job; measured targets (section 7); the cache makes it once per map version |
+| Bad links (a gap the hull "fits" but a bot cannot walk) | links come from hull traces of the real player hull; the existing learned walkability (P14b Q9) blocks a link after 2 failures; the stuck abandon of P15bc.2 |
+| 1 024-node limit coarsens big maps too much | compiler report (`coarsened`); Q7 (decided 2026-12-20: keep 1 024) records that raising it would need the human's confirmation |
+| A mesh that covers only part of the map (seeds missed an area) | seeds from every spawn and armoury; `tf_test_navmesh` checks spawn coverage; flood follows drops and jumps |
+| Cache written into the user's dist by an agent run | agents run on their own dist (memory "agents separate dist"); the cache file is only ever written next to the map in the writable game folder |
+| A map edited by the user (`fy_dust_c11`) | R2: the BSP hash changes, the cache is regenerated |
+| Frame hitches while building on a listen server | 4 ms budget; nothing runs once the mesh is ready |
+
+## 13. Tasks (dependency order)
+
+| Task | Folder | Depends on | Status |
+|---|---|---|---|
+| **P15cb.1** navigation mesh core: data model, cache file, waypoints-win source choice, mesh -> graph compiler (pure) | `p15cb1-navmesh-core/` | none (builds on P14b) | READY (section 0 decided 2026-12-20) |
+| **P15cb.2** mesh generator and world integration (sampling, areas, links, zones, cache, background build, SP NPCs, debug draw) | `p15cb2-navmesh-generator/` | P15cb.1 | READY after P15cb.1 |
+| **P15cb.3** tactical spots (hiding and sniper spots -> camp / sniper nodes) | `p15cb3-navmesh-tactical-spots/` | P15cb.2 | READY after P15cb.2 (may run in parallel with P15cb.4) |
+| **P15cb.4** bots play on the mesh (wake-up, mission vs kill-enemies evidence in MP, R1 evidence) | `p15cb4-bots-on-navmesh/` | P15cb.2 | READY after P15cb.2 |
+| P15cb.5 runtime learning (danger per area from deaths) | not created | P15cb.4 | **proposed, not scheduled** (Q1, decided 2026-12-20) |
+
+Fork: each task branches `tf/p15cbN-<slug>` from the latest `tf-base-N` (`tf-base-294` today) and tags `tf-base-N+1`; hl branches
+`features/p15cbN-<slug>` bump the gitlink and carry the plan and evidence. No engine, mainui or menu change.
+
+After approval, the human may want R1 in the wiring blocks of `CLAUDE.md` and the three agents ("a map's SyPB waypoint file always wins over the
+generated navigation mesh; the mesh is only the fallback"); the architect proposes that line and applies it only on the human's word.
