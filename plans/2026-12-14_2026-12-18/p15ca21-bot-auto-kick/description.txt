@@ -1,0 +1,35 @@
+P15ca.21 - Create server: "Auto kick bot when real player joins" (a checkbox under "Fill with bots", checked by default)
+(the human's direct request, 2026-12-20; written by the architect at the coordinator's request, no product-owner pass, as P15ca.8, P15ca.13
+and P15ca.16. The product-owner may rewrite this file; the request below is verbatim and is the requirement.)
+
+Depends on: none. Builds on: P15o (bot quota, tf_bot_keep_slot), P15ax.4 / P15bs.1 / P15bs.2 (Create server form), P15ca.15 (Spectate row,
+tf_spectate_mode last setting), P15ca.16 (Team row, quota removeTeam by players per team).
+Fork branch tf/p15ca21-bot-auto-kick (from the latest tf-base-N, today tf-base-294); hl branch features/p15ca21-bot-auto-kick.
+
+THE HUMAN'S REQUEST (2026-12-20, verbatim)
+"For now, I fill the server with bot, when a new player (real) joins the server, bots are kicked. I want that:
+- In Create server screen, I want a checkbox under Fill server with bot (by default, it will be checked) and the text must be: Auto kick bot when real player joins.
+When a real player joins and server has bot, a bot will be kicked to let that player join."
+
+THE HUMAN'S ANSWERS (2026-12-20, through the coordinator's question dialog)
+- Q1: never kick when unchecked: the joiner takes the free slot; when the server is full the engine refuses the next human; a leaving human's
+  slot stays free, no bot is added.
+- Q2: the checkbox row is HIDDEN (not greyed) while "Fill with bots" is off.
+- Q3: no team balancing when unchecked.
+- Q4: not asked; the architect's default applies (connecting humans are counted for the quota in both settings); the human may still change it.
+- Q5: a new server cvar tf_bot_auto_kick; the TestPlanGame change from 7 to 8 settings is approved.
+
+ACCEPTANCE (derived by the architect from the request and the answers above)
+1. The Create server screen has a checkbox directly under the "Fill with bots" box, its text exactly "Auto kick bot when real player joins".
+2. It is checked by default (a host who never touched it sees it checked); the choice is remembered like the other rows, also while hidden.
+3. While "Fill with bots" is off the checkbox row is not shown at all and the rows below it move up (no empty gap); ticking "Fill with bots"
+   shows it again with its remembered tick. A hidden box has no effect: the server gets tf_bot_auto_kick 1.
+4. Checked: when a real player joins a server that has bots, one bot is kicked so that player has a place (today's behaviour; the bot now goes
+   while the joiner is still loading).
+5. Unchecked: a joining real player never makes a bot leave. He takes the free slot; once the server is full the next human is refused
+   ("Server is full") until someone leaves; when a human leaves no bot takes his slot. No bot is moved or kicked to balance the teams. A bot
+   still leaves when the operator lowers the bot quota (or sets it to 0).
+6. After a map change, in both settings, bots are not added and then kicked again as the humans come back.
+7. The server reads the choice from the server setting tf_bot_auto_kick (default 1), which a dedicated server or the console can set too; it
+   is in both builds.
+8. Bots are multiplayer only: single-player is unchanged.

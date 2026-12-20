@@ -1,0 +1,81 @@
+# host TFBOT lines, box k=1 (1 checked, 0 unchecked), Players 4, Fill on, de_dust2_cz
+1066: TFBOT pending connect slot=1
+1196: TFBOT pending done slot=1 why=spawn
+1350: TFBOT quota want=2 have=0 humans=1 mode=fill autokick=1
+1362: TFBOT add slot=2 name=Charlie team=Special Force difficulty=normal personality=rusher why=quota
+1381: TFBOT quota want=2 have=1 humans=1 mode=fill autokick=1
+1393: TFBOT add slot=3 name=Foxtrot team=Rebel difficulty=normal personality=rusher why=quota
+1494: TFBOT pending connect slot=4
+1497: TFBOT quota want=1 have=2 humans=2 mode=fill autokick=1
+1498: TFBOT kick slot=3 name=Foxtrot why=quota team=rebel
+1499: TFBOT disconnect slot=3
+1506: TFBOT pending done slot=4 why=spawn
+2817: TFBOT pending connect slot=3
+2936: TFBOT quota want=0 have=1 humans=3 mode=fill autokick=1
+2937: TFBOT kick slot=2 name=Charlie why=quota team=sf
+2938: TFBOT disconnect slot=2
+3054: TFBOT pending done slot=3 why=spawn
+3689: TFBOT quota want=1 have=0 humans=2 mode=fill autokick=1
+3704: TFBOT add slot=2 name=Xray team=Special Force difficulty=normal personality=careful why=quota
+3807: TFBOT quota want=2 have=1 humans=1 mode=fill autokick=1
+3820: TFBOT add slot=3 name=Golf team=Rebel difficulty=normal personality=normal why=quota
+4000: TFBOT pending connect slot=4
+4003: TFBOT quota want=1 have=2 humans=2 mode=fill autokick=1
+4004: TFBOT kick slot=3 name=Golf why=quota team=rebel
+4005: TFBOT disconnect slot=3
+4010: TFBOT pending done slot=4 why=spawn
+4110: TFBOT quota want=2 have=1 humans=1 mode=fill autokick=1
+4123: TFBOT add slot=3 name=Mike team=Rebel difficulty=normal personality=rusher why=quota
+4222: TFBOT disconnect slot=2
+4223: TFBOT disconnect slot=3
+
+# client2 snapshots (rcon status / tf_bot_list)
+================================================================================
+================================================================================
+===SNAP S1 host alone
+players :  1 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 00:15    0    0
+# 2 "Charlie" 2 BOT   0 00:28    0    0
+# 3 "Foxtrot" 3 BOT   0 00:28    0    0
+===SNAP S2 client2 in
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 00:47    0    0
+# 2 "Charlie" 2 BOT   1 01:00    0    0
+# 4 "Player (1)" 4 c4e5f8d6c2520a633e42508f7c725016   0 00:31   20    0 127.0.0.1:60690
+===SNAP S3 after client3 try 1
+===C2 leaving
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 01:47    0    0
+# 2   "Xray" 6 BOT   2 02:00    0    0
+# 4 "Player (1)" 4 c4e5f8d6c2520a633e42508f7c725016   0 01:32   20    0 127.0.0.1:60690
+===SNAP S4 client2 left
+players :  1 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 02:02    0    0
+# 2   "Xray" 6 BOT   2 02:15    0    0
+# 3   "Golf" 7 BOT   0 02:15    0    0
+===SNAP S5 client3 try 2
+players :  2 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 02:22    0    0
+# 2   "Xray" 6 BOT   2 02:35    0    0
+# 4 "Player (1)" 8 c4e5f8d6c2520a633e42508f7c725016   0 00:14   23    0 127.0.0.1:60692
+===SNAP S6 end
+players :  1 active (4 max)
+#      name userid uniqueid frag time ping loss adr
+# 1 "Player" 1 351cab4a0ba32a1d9cfeef81df66f740   0 03:02    0    0
+# 2   "Xray" 6 BOT   2 03:15    0    0
+# 3   "Mike" 9 BOT   0 03:15    0    0
+================================================================================
+================================================================================
+
+# client3
+================================================================================
+================================================================================
+===C3 connect try 1
+===C3 connect try 2
+================================================================================
+================================================================================
