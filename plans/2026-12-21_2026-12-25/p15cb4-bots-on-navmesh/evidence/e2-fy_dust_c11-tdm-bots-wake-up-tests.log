@@ -1,0 +1,36 @@
+TFNAV source=mesh-generate map=fy_dust_c11 pwf=missing cache=corrupt:checksum
+TFNAV mesh start map=fy_dust_c11 reason=corrupt
+TFNAV mesh ready map=fy_dust_c11 areas=526 nodes=637 links=2565 jump=153 drop=424 ladder=4 crouch=0 water=0 spots=0 samples=8479 truncated=0 coarsened=0 portals=103 droppedLinks=24 seconds=0.039 worstStepMs=39.37 cache=written
+TFBOT nav=ready map=fy_dust_c11 source=mesh-generate nodes=637
+TFBOTROAMTEST stage=snap slot=3 team=1 task=hunt goal=-1 walking=0 nearest-teammate-goal=1000000000 pos=957,-16,-44 ok
+TFBOTROAMTEST stage=snap slot=4 team=2 task=roam goal=629 walking=1 nearest-teammate-goal=1000000000 pos=-1274,-103,-44 ok
+TFBOTROAMTEST stage=snap slot=5 team=1 task=fight goal=-1 walking=0 nearest-teammate-goal=1000000000 pos=940,-342,4 ok
+TFBOTROAMTEST stage=snap slot=6 team=2 task=hunt goal=-1 walking=0 nearest-teammate-goal=1000000000 pos=-1250,119,-44 ok
+TFBOTROAMTEST stage=snap slot=7 team=1 task=hunt goal=-1 walking=0 nearest-teammate-goal=1000000000 pos=887,-300,4 ok
+TFBOTROAMTEST stage=summary abandons=0.00 bot-minutes=2.75 cells=29.00 cells-per-bot-min=20.73 contact-cells=7.00 contact-on-path=66.67 contact-top3=73.33 contacts=15.00 deaths=10.00 kpm=16.22 minutes=0.62 picks=19.00 ping-pong=1.00 ping-pong-pct=11.11 server-follows=0.00 server-hunts=0.00 spread-ok=100.00 spread-picks=19.00 stuck=0.00 stuck-per-100=0.00  hunts-by-src[seen=0 lastseen=3 radar=0 heard=2 hit=1 bomb=0 team=0 server=0] pass-hist[19,0,0,0,0,0] ok
+TFTEST botnavmesh start source=mesh-generate generation=1 bots=6
+TFTEST botnavmesh caches-start pass available=1 part=0 sites=0 of 0 bomb targets, vip zones=0 of 0
+TFTEST botnavmesh hold-without-graph pass 1 bots in Hold with no graph
+TFNAV source=mesh-generate map=fy_dust_c11 pwf=missing cache=missing
+TFNAV mesh start map=fy_dust_c11 reason=forced
+TFNAV mesh ready map=fy_dust_c11 areas=526 nodes=637 links=2565 jump=153 drop=424 ladder=4 crouch=0 water=0 spots=0 samples=8479 truncated=0 coarsened=0 portals=103 droppedLinks=24 seconds=0.041 worstStepMs=41.35 cache=written
+TFBOT nav=ready map=fy_dust_c11 source=mesh-generate nodes=637
+TFBOT nav changed generation=2 bots=6 sites=0 vipzones=0
+TFTEST botnavmesh wake-up pass 0 of 1 bots still in Hold 1.0 s after generation 2 (manager saw 2)
+TFTEST botnavmesh caches-after-build pass available=1 part=0 sites=0 of 0 bomb targets, vip zones=0 of 0
+TFNAV mesh spoil: maps/fy_dust_c11.tfnav damaged (checksum); run tf_nav_reload
+TFNAV source=mesh-generate map=fy_dust_c11 pwf=missing cache=corrupt:checksum
+TFNAV mesh start map=fy_dust_c11 reason=corrupt
+TFNAV mesh building map=fy_dust_c11 phase=seed (continues in the background)
+TFBOT nav=building map=fy_dust_c11 (bots hold until the mesh is ready)
+TFNAV mesh ready map=fy_dust_c11 areas=526 nodes=637 links=2565 jump=153 drop=424 ladder=4 crouch=0 water=0 spots=0 samples=8479 truncated=0 coarsened=0 portals=103 droppedLinks=24 seconds=0.047 worstStepMs=4.00 cache=written
+TFBOT nav=ready map=fy_dust_c11 source=mesh-generate nodes=637
+TFBOT nav changed generation=3 bots=6 sites=0 vipzones=0
+TFTEST botnavmesh building-state pass Building() seen=1, generation 2 -> 3, manager at 3
+TFNAV source=mesh-cache map=fy_dust_c11 pwf=missing cache=valid
+TFNAV mesh loaded map=fy_dust_c11 areas=526 nodes=637 links=2565 jump=0 drop=0 ladder=4 crouch=0 water=0 spots=0 samples=0 truncated=0 coarsened=0 portals=103 droppedLinks=24 seconds=0.008 worstStepMs=0.00 cache=valid
+TFBOT nav=ready map=fy_dust_c11 source=mesh-cache nodes=637
+TFBOT nav changed generation=4 bots=6 sites=0 vipzones=0
+TFTEST botnavmesh r1-end-to-end skip (no valid waypoint file for fy_dust_c11)
+TFTEST botnavmesh passed 5 failed 0
+TFNAV mesh info: source=mesh-cache building=0 generation=4 cacheFile=present(61499 bytes) areas=526 conns=2367 ladders=4 samples=0 nodes=637 links=2565 portals=103 coarsened=0 droppedLinks=24

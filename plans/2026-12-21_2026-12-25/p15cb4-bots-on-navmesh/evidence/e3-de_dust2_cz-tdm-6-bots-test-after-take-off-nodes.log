@@ -1,0 +1,23 @@
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFNAV mesh ready map=de_dust2_cz areas=591 nodes=956 links=2734 jump=164 drop=264 ladder=0 crouch=1 water=0 spots=0 samples=12962 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.068 worstStepMs=68.28 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=956
+TFTEST botnavmesh start source=mesh-generate generation=1 bots=6
+TFTEST botnavmesh caches-start pass available=1 part=2 sites=0 of 0 bomb targets, vip zones=0 of 0
+TFTEST botnavmesh hold-without-graph pass 6 bots in Hold with no graph
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFNAV mesh ready map=de_dust2_cz areas=592 nodes=960 links=2741 jump=164 drop=268 ladder=0 crouch=1 water=0 spots=0 samples=12971 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.073 worstStepMs=73.11 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=960
+TFBOT nav changed generation=2 bots=6 sites=0 vipzones=0
+TFTEST botnavmesh wake-up pass 0 of 6 bots still in Hold 1.0 s after generation 2 (manager saw 2)
+TFTEST botnavmesh caches-after-build pass available=1 part=2 sites=0 of 0 bomb targets, vip zones=0 of 0
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=corrupt:checksum
+TFBOT nav=building map=de_dust2_cz (bots hold until the mesh is ready)
+TFNAV mesh ready map=de_dust2_cz areas=592 nodes=960 links=2741 jump=164 drop=268 ladder=0 crouch=1 water=0 spots=0 samples=12971 truncated=0 coarsened=0 portals=68 droppedLinks=3 seconds=0.072 worstStepMs=5.13 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=960
+TFBOT nav changed generation=3 bots=6 sites=0 vipzones=0
+TFTEST botnavmesh building-state pass Building() seen=1, generation 2 -> 3, manager at 3
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFBOT nav=ready map=de_dust2_cz source=waypoints nodes=477
+TFBOT nav changed generation=4 bots=6 sites=0 vipzones=0
+TFTEST botnavmesh r1-end-to-end pass source=waypoints nodes=477 file=477 bot goals outside the graph=0 manager generation 4 of 4
+TFTEST botnavmesh passed 6 failed 0

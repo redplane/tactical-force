@@ -1,0 +1,1328 @@
+314:PASS NavSource: all 60 combinations
+315:PASS NavSource: valid pwf + valid cache -> waypoints (a waypoint file that appears for a cached map wins)
+316:PASS NavSource: valid pwf + stale cache -> waypoints
+317:PASS NavSource: valid pwf + corrupt cache -> waypoints
+318:PASS NavSource: valid pwf + missing cache -> waypoints
+319:PASS NavSource: valid pwf ignored + valid cache -> mesh cache
+320:PASS NavSource: missing pwf + valid cache -> mesh cache
+321:PASS NavSource: missing pwf + stale cache -> generate
+322:PASS NavSource: missing pwf + not-read cache -> generate (a mesh is needed)
+323:PASS NavSource: invalid pwf + missing cache -> generate
+324:PASS NavSource: mesh off + missing pwf -> none
+325:PASS NavSource: NeedsCache over all 12 rows
+326:PASS NavSource: NeedsCache false for valid pwf and for mesh off
+327:PASS NavSource: Name
+328:PASS NavSource: PwfName
+329:PASS NavSource: CacheName
+330:PASS NavMeshFile: size = header + records + checksum
+331:PASS NavMeshFile: round trip is Valid
+332:PASS NavMeshFile: round trip mesh equals field by field
+333:PASS NavMeshFile: serialising the parsed mesh gives the same bytes
+334:PASS NavMeshFile: attributes and all connection kinds kept
+335:PASS NavMeshFile: an empty mesh round-trips
+336:PASS NavMeshFile: Parse accepts a null why
+337:PASS NavMeshFile reject: the good file is Valid
+338:PASS NavMeshFile reject: wrong magic
+339:PASS NavMeshFile reject: file version 3
+340:PASS NavMeshFile reject: the old file version 1
+341:PASS NavMeshFile reject: generator version + 1 is stale
+342:PASS NavMeshFile reject: other map name is stale
+343:PASS NavMeshFile reject: the same name in other case is Valid
+344:PASS NavMeshFile reject: other BSP size is stale
+345:PASS NavMeshFile reject: other BSP hash is stale
+346:PASS NavMeshFile reject: other params hash is stale
+347:PASS NavMeshFile reject: too many areas
+348:PASS NavMeshFile reject: too many connections
+349:PASS NavMeshFile reject: too many ladders
+350:PASS NavMeshFile reject: too many spots
+351:PASS NavMeshFile reject: a negative count
+352:PASS NavMeshFile reject: truncated inside the header
+353:PASS NavMeshFile reject: truncated inside the areas
+354:PASS NavMeshFile reject: truncated inside the connections
+355:PASS NavMeshFile reject: truncated inside the ladders
+356:PASS NavMeshFile reject: truncated inside the spots
+357:PASS NavMeshFile reject: the checksum cut short
+358:PASS NavMeshFile reject: empty input
+359:PASS NavMeshFile reject: connection to out of range
+360:PASS NavMeshFile reject: connection from out of range
+361:PASS NavMeshFile reject: connection kind out of range
+362:PASS NavMeshFile reject: ladder area out of range
+363:PASS NavMeshFile reject: spot area out of range
+364:PASS NavMeshFile reject: area connection range out of range
+365:PASS NavMeshFile reject: area spot range out of range
+366:PASS NavMeshFile reject: a NaN
+367:PASS NavMeshFile reject: an infinity
+368:PASS NavMeshFile reject: one flipped byte in an area
+369:PASS NavMeshFile reject: a flipped header byte is corrupt, not stale
+370:PASS NavMeshFile reject: file above the size limit
+371:PASS NavMeshFile: WhyName
+372:PASS NavMeshKey: FNV-1a 64 of empty
+373:PASS NavMeshKey: FNV-1a 64 of "a"
+374:PASS NavMeshKey: FNV-1a 64 of "foobar"
+375:PASS NavMeshKey: a seeded chain equals the one-shot hash
+376:PASS NavMeshKey: equal params, equal hash
+377:PASS NavMeshKey: each of the 9 params fields changes the hash
+378:PASS NavMeshCompile: one area -> one node
+379:PASS NavMeshCompile: node at the centre floor + 36, radius = half side
+380:PASS NavMeshCompile: report maps node and area
+381:PASS NavMeshCompile: radius clamped up to 16
+382:PASS NavMeshCompile: radius clamped down to 96
+383:PASS NavMeshCompile: crouch area -> kNodeCrouch, origin floor + 18
+384:PASS NavMeshCompile: JumpUp -> kLinkJump
+385:PASS NavMeshCompile: Drop -> kLinkDerivedDrop
+386:PASS NavMeshCompile: Walk is a plain link both ways
+387:PASS NavMeshCompile: link distance is the 3D floor distance
+388:PASS NavMeshCompile: no link without a connection, link count reported
+389:PASS NavMeshCompile: a Ladder-kind connection adds no link
+390:PASS NavMeshCompile: a ladder adds 2 kNodeLadder nodes
+391:PASS NavMeshCompile: ladder nodes linked both ways and to their area nodes
+392:PASS NavMeshCompile: the ladder joins the two areas
+393:PASS NavMeshCompile: bomb site and VIP zone -> kNodeGoal
+394:PASS NavMeshCompile: rescue -> kNodeRescue
+395:PASS NavMeshCompile: spawn T / CT flags, water adds no node flag
+396:PASS NavMeshCompile: cover -> camp, sniper and ideal sniper -> sniper, exposed adds none
+397:PASS NavMeshCompile: 12 neighbours -> 8 links, one per octant, 4 dropped
+398:PASS NavMeshCompile: the same mesh compiled twice gives identical graphs
+399:PASS NavMeshCompile: a rejected centre walk gets a portal node at the middle of the shared edge
+400:PASS NavMeshCompile: the portal is linked both ways and replaces the direct link
+401:PASS NavMeshCompile: an accepting probe inserts no portal
+402:PASS NavMeshCompile: no probe, no portal
+403:PASS NavMeshCompile: a spot or ladder naming a missing area is ignored
+404:PASS NavMeshCompileBudget: 1 600 areas fit 1 024 nodes
+405:PASS NavMeshCompileBudget: coarsened is reported
+406:PASS NavMeshCompileBudget: one strongly connected component
+407:PASS NavMeshCompileBudget: every original area maps to a node
+408:PASS NavMeshCompileBudget: at most 8 links per node
+409:PASS NavMeshCompileBudget: areas of different attributes are never merged
+410:PASS NavMeshCompileBudget: a mesh under the limit is not coarsened
+411:PASS NavMeshCompileBudget: a smaller maxNodes is honoured
+412:PASS NavMeshCompileBudget: nothing to merge stops at the smallest reachable count
+413:PASS NavMeshCompileBudget: an empty mesh gives false and an empty graph
+414:PASS NavMeshParams: gravity 800 -> 18 / 41 / 200
+415:PASS NavMeshParams: gravity 400 -> jumpUp 86, maxDrop 410
+416:PASS NavMeshParams: stepsize 16 -> step 16
+417:PASS NavMeshParams: unusable values fall back to 18 / 800
+418:PASS NavMeshParams: PhaseName
+419:PASS NavMeshGenFlat: a 384 x 384 room is one area of 15 x 15 samples
+420:PASS NavMeshGenFlat: flat at floor level, 360 u wide, no attributes
+421:PASS NavMeshGenFlat: a 768 x 384 room is two areas
+422:PASS NavMeshGenFlat: the two areas are linked both ways by Walk
+423:PASS NavMeshGenFlat: connection ranges
+424:PASS NavMeshGenStep: 18 u step (areas 0 / 1, up 0, down 0)
+425:PASS NavMeshGenStep: 19 u step (areas 0 / 1, up 1, down 2)
+426:PASS NavMeshGenStep: 41 u step (areas 0 / 1, up 1, down 2)
+427:PASS NavMeshGenStep: 42 u step (areas 0 / 1, up -1, down 2)
+428:PASS NavMeshGenStep: 201 u step (areas 0 / 1, up -1, down -1)
+429:PASS NavMeshGenCrouch: a 40 u tunnel gives crouch areas linked to the standing ones
+430:PASS NavMeshGenCrouch: the way continues under the bar and out the other side
+431:PASS NavMeshGenCrouch: a 30 u gap is not walkable
+432:PASS NavMeshGenSlope: normal z 0.75 is walkable
+433:PASS NavMeshGenSlope: normal z 0.65 is not walkable
+434:PASS NavMeshGenHazard: no area in lava or in a damaging trigger_hurt box
+435:PASS NavMeshGenHazard: water gives kAreaWater, dry floor does not
+436:PASS NavMeshGenLadder: one ladder between the floor and the platform, a Ladder connection pair (st 1 ladders 1 areas 2) bottom z 0.0 top z 250.0 bottomArea 0 (lo.x 16) topArea 1 (lo.x 376) kinds 3 3
+437:PASS NavMeshGenLadder: connection ranges still match their areas
+438:PASS NavMeshGenZones: two areas
+439:PASS NavMeshGenZones: the first area gets the VIP zone and the T spawn only
+440:PASS NavMeshGenZones: the second area gets the bomb site and the CT spawn only (the rescue box is far above)
+441:PASS NavMeshGenSeeds: no seed -> Failed / NoSeed
+442:PASS NavMeshGenSeeds: a seed that is not on a floor is skipped, no other seed -> NoSeed
+443:PASS NavMeshGenSeeds: a seed 100 u above the floor is dropped onto it, the others are skipped
+444:PASS NavMeshGenSeeds: a 32 u doorway is passed (one mesh)
+445:PASS NavMeshGenSeeds: a 31 u doorway is not passed
+446:PASS NavMeshGenSeeds: with both rooms seeded the 31 u doorway still has no link
+447:PASS NavMeshGenBudget: a 1 ms budget needs many steps and finishes
+448:PASS NavMeshGenBudget: the sliced build gives the same mesh as one big step
+449:PASS NavMeshGenBudget: Progress never decreases and ends at 1
+450:PASS NavMeshGenBudget: a zero budget still advances one unit
+451:PASS NavMeshGenBudget: Abort leaves an empty result and a failed job
+452:PASS NavMeshGenBudget: Begin again resets the job
+453:PASS NavMeshGenBudget: a world larger than kMaxSamples is truncated and still Done (st 1 samples 262144 truncated 2896 areas 16699)
+454:PASS NavMeshGenBudget: two runs give the same mesh (stable area order)
+455:PASS NavMeshGenToGraph: the 41 u ledge world compiles
+456:PASS NavMeshGenToGraph: a player-like agent finds the way up the ledge
+457:PASS NavMeshGenToGraph: and the way down
+458:PASS NavMeshGenToGraph: a foot-only agent does not climb
+459:PASS NavMeshGenToGraph: and does not take the drop
+460:PASS NavMeshCompileAnchors: a jump with crossing points gets a take-off node
+461:PASS NavMeshCompileAnchors: the node stands at the take-off point
+462:PASS NavMeshCompileAnchors: area -> take-off by a walk, take-off -> target by the jump, no direct link
+463:PASS NavMeshCompileAnchors: without crossing points the jump stays a direct link
+464:PASS NavMeshCompileAnchors: a drop without a probe stays direct
+465:PASS NavMeshCompileAnchors: a drop the probe calls a straight walk stays direct
+466:PASS NavMeshCompileAnchors: a drop the probe rejects goes through a take-off node
+467:PASS NavMeshCompileAnchors: no room, no node: the direct link stays and the skip is counted
+468:PASS NavMeshGenCrossing: jump and drop connections carry their crossing points
+469:PASS NavMeshGenCrossing: the jump crosses at floor 0 -> 41, one sample step apart
+470:PASS NavMeshGenCrossing: the drop leaves the ledge top and lands on the floor
+471:PASS NavMeshGenCrossing: the points are at the ledge (x 300)
+472:tf_navmesh_selftest: 158 passed, 0 failed
+473:PASS P14b Parse: a valid 3-node file loads
+474:PASS P14b Parse: counts and version come from the header
+475:PASS P14b Parse: map name and author are read
+476:PASS P14b Parse: flags, radius and origin round-trip
+477:PASS P14b Parse: links and link flags round-trip (-1 slots are skipped)
+478:PASS P14b Parse: the jump velocity round-trips
+479:PASS P14b Parse: link distances round-trip
+480:PASS P14b Parse: default floor is origin - 36 standing, - 18 crouched
+481:PASS P14b Parse: size < 80 is TooShort and leaves the graph empty
+482:PASS P14b Parse: a null buffer is TooShort
+483:PASS P14b Parse: a wrong magic is BadMagic
+484:PASS P14b Parse: version 6 is BadVersion
+485:PASS P14b Parse: version 8 is BadVersion
+486:PASS P14b Parse: count 0 is BadCount
+487:PASS P14b Parse: count 1025 is BadCount
+488:PASS P14b Parse: a size that is not 80 + n x 204 is SizeMismatch
+489:PASS P14b Parse: a different map name is MapNameMismatch
+490:PASS P14b Parse: the map name is compared ignoring case
+491:PASS P14b Parse: a null expected map skips the name check
+492:PASS P14b Parse: self, out-of-range and duplicate links are ignored and counted
+493:PASS P14b Parse: a pathNumber mismatch is counted
+494:PASS P14b LoadErrorName: every value has its name
+495:PASS P14b NodeAllowed: a plain node needs walk or run
+496:PASS P14b NodeAllowed: an agent that cannot move gets nothing
+497:PASS P14b NodeAllowed: an invalid index is refused
+498:PASS P14b NodeAllowed: a crouch node needs crouch-move
+499:PASS P14b NodeAllowed: a ladder node needs ladder
+500:PASS P14b NodeAllowed: a lift node is never allowed
+501:PASS P14b NodeAllowed: a node in water needs swim
+502:PASS P14b LinkAllowed: a link into a crouch node follows the node rule
+503:PASS P14b LinkAllowed: a jump link needs jump
+504:PASS P14b LinkAllowed: a link into a lift is never allowed (even with every ability)
+505:PASS P14b LinkAllowed: a drop link needs drop
+506:PASS P14b LinkAllowed: a bad slot or a disallowed source is refused
+507:PASS P14b LinkAllowed: a double-jump link needs jump
+508:PASS P14b AbilityName: every ability has its name, others are empty
+509:PASS P14b FormatAbilities: walk|run
+510:PASS P14b FormatAbilities: every ability in order
+511:PASS P14b FormatAbilities: an empty mask prints none
+512:PASS P14b FormatAbilities: a small buffer is terminated, a null one is safe
+513:PASS P14b StyleFor: crouch, jump and drop links
+514:PASS P14b StyleFor: bad slot or node falls back to Run, or Walk without run
+515:PASS P14b FindPath: a straight line is found with its length as cost
+516:PASS P14b FindPath: start == goal gives a 1-node path
+517:PASS P14b FindPath: the reverse direction works
+518:PASS P14b FindPath: an empty mask is Disabled
+519:PASS P14b FindPath: an invalid start is BadStart
+520:PASS P14b FindPath: an invalid goal is BadGoal
+521:PASS P14b FindPath: the edge filter can cut the only route
+522:PASS P14b FindPath: the crouch route wins when still shorter after the x3 scale
+523:PASS P14b FindPath: without crouch-move the crouch node is avoided
+524:PASS P14b FindPath: the x3 crouch cost makes a longer standing route win
+525:PASS P14b FindPath: an only-jump gap is NoPath for the foot-only set
+526:PASS P14b FindPath: a jump link is used with jump (distance 0 falls back to the 3D distance)
+527:PASS P14b FindPath: a one-way link is honoured
+528:PASS P14b FindPath: an unlinked node is NoPath
+529:PASS P14b FindPath: a lift goal is BadGoal for every ability set
+530:PASS P14b Graph: a 1 024-node graph is full
+531:PASS P14b FindPath: the 1 024-node grid corner to corner is 63 nodes, cost 620
+532:PASS P14b FindPath: a reused scratch gives the same result
+533:PASS P14b SearchResultName: every value has its name
+534:PASS P14b Analyse: two components, a one-way bridge and an isolated node
+535:PASS P14b Analyse: a two-way bridge merges the components
+536:PASS P14b Analyse: a mask that cannot move allows nothing
+537:PASS P14b Analyse: an empty graph is empty
+538:PASS P14b Analyse: a one-way cycle is one component, its tail another
+539:PASS P14b PickRandomNode: roll 0 is the first candidate, just below 1 the last
+540:PASS P14b PickRandomNode: nodes closer than minDist are not candidates
+541:PASS P14b PickRandomNode: the roll picks among the candidates in index order
+542:PASS P14b PickRandomNode: no candidate gives -1
+543:PASS P14b PickRandomNode: stays in the start's component (an isolated start has none)
+544:PASS P14b PickRandomNode: a disallowed or invalid start gives -1
+545:PASS P14b PickRandomNode: an out-of-range roll is clamped
+546:PASS P14b NearestCandidates: sorted by distance, disallowed and farN nodes skipped
+547:PASS P14b NearestCandidates: a crouch node counts with crouch-move
+548:PASS P14b NearestCandidates: maxOut keeps the nearest
+549:PASS P14b NearestCandidates: maxDist cuts the list
+550:PASS P14b NearestCandidates: a null or empty output gives 0
+551:PASS P14b NearestCandidates: an empty graph gives 0
+552:PASS P14b Follower: Idle before Start
+553:PASS P14b Follower: heads for the first node at Run
+554:PASS P14b Follower: GoalNode is the last node
+555:PASS P14b Follower: 25 u away is not reached (reach 24)
+556:PASS P14b Follower: 24 u away is reached, the follower advances
+557:PASS P14b Follower: 41 u above is not reached (height limit 40)
+558:PASS P14b Follower: 40 u above is reached
+559:PASS P14b Follower: a radius-100 node is reached from 45 u
+560:PASS P14b Follower: Arrived at the last node, then inactive
+561:PASS P14b Follower: Idle after the arrival
+562:PASS P14b Follower: the next node is skipped when the probe allows a direct line (one per update)
+563:PASS P14b Follower: no skip when the probe refuses
+564:PASS P14b Follower: no skip without a probe
+565:PASS P14b Follower: RemainingWindow lists the nodes still to go, clamped to the buffer
+566:PASS P14b Follower: Clear empties the path
+567:PASS P14b Follower: not stuck before the window ends
+568:PASS P14b Follower: stuck after 1 s under 8 u, with the link
+569:PASS P14b Follower: Stuck is reported once
+570:PASS P14b Follower: travelling 8 u or more restarts the stuck window
+571:PASS P14b Follower: then stuck again after a full window
+572:PASS P14b Follower: no stuck report while in the air
+573:PASS P14b Follower: stuck before the first node has no from-link
+574:PASS P14b Follower: two failed re-plans are not yet Failed
+575:PASS P14b Follower: three failed re-plans give Failed
+576:PASS P14b Follower: a successful re-plan resets the count
+577:PASS P14b Follower: Clear resets the failed count
+578:PASS P14b Follower: a path with an invalid node does not start
+579:PASS P14b Follower: a wide waypoint gets an offset target within 0.5 x radius
+580:PASS P14b Follower: a rejected offset falls back to the floor point
+581:PASS P14b Follower: no probe means no offset
+582:PASS P14b Follower: a radius-16 node gets no offset
+583:PASS P14b Follower: the last node gets no offset
+584:PASS P14b Follower: the probe is asked for the offset
+585:PASS P14b Follower: the link into a crouch node is Crouch
+586:PASS P14b Follower: a jump link is Jump with its velocity
+587:PASS P14b Follower: still active on the jump link
+588:PASS P14b Follower: without run the plain style is Walk
+589:PASS P14b Blacklist: starts empty
+590:PASS P14b Blacklist: blocks until its time, one direction only
+591:PASS P14b Blacklist: adding the same link again refreshes it
+592:PASS P14b Blacklist: holds four entries
+593:PASS P14b Blacklist: a fifth entry replaces the oldest
+594:PASS P14b Blacklist: Clear empties it
+595:PASS P14r Blacklist: ForgetTouching drops the links from or to the freed nodes, keeps the rest
+596:PASS P14r Blacklist: ForgetTouching with no nodes changes nothing
+597:PASS P14g LinkBlockers: starts empty
+598:PASS P14g LinkBlockers: Set then Get
+599:PASS P14g LinkBlockers: an unset link or slot is not blocked
+600:PASS P14g LinkBlockers: the same blocker twice is idempotent
+601:PASS P14g LinkBlockers: a second, different blocker on a link is refused (plain blocked)
+602:PASS P14g LinkBlockers: the same slot with another serial is refused
+603:PASS P14g LinkBlockers: a stale serial clears nothing
+604:PASS P14g LinkBlockers: ClearEntity opens every link of the entity
+605:PASS P14g LinkBlockers: At lists the entries, out of range is false
+606:PASS P14g LinkBlockers: Clear
+607:PASS P14g FindPath: a nullptr link cost changes nothing
+608:PASS P14g FindPath: a link the cost does not allow is avoided (the detour)
+609:PASS P14g FindPath: an allowed link with no extra cost is the short route
+610:PASS P14g FindPath: an extra cost is added to the path cost
+611:PASS P14g FindPath: an extra cost above the detour makes the detour win
+612:PASS P14g FindPath: the only link not allowed is NoPath
+613:PASS P14g FindPath: start == goal is found with a cost too
+614:PASS P14g FindPath: the same link allowed is found
+615:PASS P14b RealFile: de_dust2_cz.pwf loads
+616:PASS P14b RealFile: 477 nodes, 2708 links (+1 ignored self-link), 22 jump, 35 crouch, no ladder, no lift
+618:PASS P14b RealFile: foot-only usable 442 nodes, largest component 419
+619:tf_nav_selftest: 145 passed, 0 failed
+620:PASS profile: the four difficulty rows are the design 6.6 table
+621:PASS profile: an unknown difficulty reads the normal row
+622:PASS profile: clamp below and at 0 -> easy
+623:PASS profile: clamp at and above 3 -> expert
+624:PASS profile: fractions truncate
+625:PASS profile: NaN -> normal, -inf -> easy
+626:PASS profile: parse easy
+627:PASS profile: parse NORMAL (any case)
+628:PASS profile: parse Hard
+629:PASS profile: parse expert
+630:PASS profile: parse digits 0 and 3
+631:PASS profile: junk, 4, empty, null, 12 -> false and the value is untouched
+632:PASS profile: t / rebel -> Rebel
+633:PASS profile: ct / sf -> Special Force
+634:PASS profile: auto / any -> Auto
+635:PASS profile: junk team -> false, untouched
+636:PASS profile: personality rows (rusher aggressive, careful afraid)
+637:PASS profile: an unknown personality reads the normal row
+638:PASS profile: personality roll edges
+639:PASS profile: personality NaN roll -> normal
+640:PASS profile: names
+641:PASS names: null and empty text -> 0
+642:PASS names: comments, blanks, CRLF, spaces, a last line without newline
+643:PASS names: LF only
+644:PASS names: a 40-character name is cut to 31
+645:PASS names: 40 lines keep the first 32
+646:PASS names: names in use are skipped (case-insensitive)
+647:PASS names: roll 0 picks the first free
+648:PASS names: roll 0.99 picks the last free
+649:PASS names: a roll above 1 is clamped
+650:PASS names: a NaN roll picks the first
+651:PASS names: all used -> Name (2)
+652:PASS names: then Name (3)
+653:PASS names: a 31-character name with a suffix still fits
+654:PASS names: no list -> Bot 1
+655:PASS names: no list -> the lowest Bot n unused
+656:PASS names: a zero-size buffer is left alone
+657:PASS quota: normal, 4 wanted, none yet -> add 4
+658:PASS quota: normal, the count is right -> nothing
+659:PASS quota: normal, a human joins -> still 4 bots (the keep slot is 8 - 1 - 2 = 5 free)
+660:PASS quota: normal 6 with 1 human on 8 slots, keep 1 -> add 4 (6 fit)
+661:PASS quota: 7 asked, 8 slots - 1 human - keep 1 = 6 -> clamped to 6
+662:PASS quota: keep-slot 0 -> 7 fit
+663:PASS quota: maxplayers 1 -> nothing (no slot for a bot)
+664:PASS quota: maxplayers 0 -> nothing
+665:PASS quota: quota 0 removes every bot, last added first (no teams)
+666:PASS quota: a negative quota counts as 0
+667:PASS quota: fill 4 with 1 human -> add 3
+668:PASS quota: fill 4, 3 humans + 1 bot -> nothing
+669:PASS quota: fill, humans reach the quota -> every bot goes
+670:PASS quota: fill, more humans than the quota -> nothing
+671:PASS quota: teams, more Rebel bots -> remove from the Rebels first
+672:PASS quota: teams, more Special Force bots -> remove from Special Force first
+673:PASS quota: teams, tie -> any
+674:PASS quota: no teams -> removeTeam stays 0 even with team counts
+675:PASS quota: FreeSlots arithmetic, never negative
+676:PASS quota: keepSlot clamped to 0..4
+677:PASS quota: Wanted clamps to what the server holds
+678:PASS quota: multiplayerRules false -> add 0, remove 0, no free slot for every quota / mode / slot combination
+679:PASS quota: the same input adds under multiplayer rules and nothing under single-player rules
+680:PASS quota: a map start with 0 bots re-adds the quota only
+681:PASS quota: a server full of humans takes no bot and drops the bots
+682:PASS autokick: 1 human 6 bots fill 8 -> nothing in both settings
+683:PASS autokick: checked, a second human pushes one bot out
+684:PASS autokick: unchecked, the second human removes nothing (held 1)
+685:PASS autokick: a free slot beyond the kept one is filled in both settings
+686:PASS autokick: unchecked, a human left -> no bot added into the kept slot
+687:PASS autokick: unchecked, quota 0 still removes every bot
+688:PASS autokick: unchecked, a lowered quota removes down to it
+689:PASS autokick: unchecked, a smaller server removes bots down to maxPlayers - keep
+690:PASS autokick: a full server adds nothing
+691:PASS autokick: removeTeam only when something is removed; the P15ca.16 team rule is unchanged
+692:PASS autokick: unchecked removal by the quota still takes the larger team
+693:PASS Kept: negative quota 0, clamped to maxPlayers - keep
+694:PASS Kept: keepSlot clamped 0..4, both modes
+695:PASS Kept: single-player rules and maxPlayers 1 -> 0
+696:PASS autokick: single-player rules do nothing in either setting
+697:PASS HumansForQuota: spawned + connecting, the floor never lowers it
+698:PASS HumansForQuota: the return window floor ends at 60 s
+699:PASS pending: empty
+700:PASS pending: two connecting
+701:PASS pending: Done removes one
+702:PASS pending: counted up to exactly the timeout, not after
+703:PASS pending: a reconnect refreshes the time
+704:PASS pending: slots 0, 33 and -1 are ignored
+705:PASS pending: a connect at time 0 still counts
+706:PASS pending: Clear
+707:PASS steer: the turn is limited by rate x dt
+708:PASS steer: it never overshoots the wanted angle
+709:PASS steer: the shortest way across +-180
+710:PASS steer: the shortest way the other direction
+711:PASS steer: rate 0 or dt 0 -> no turn
+712:PASS steer: equal angles stay
+713:PASS steer: a negative dt does not turn
+714:PASS steer: difficulty 0 turns 150 degrees in one second
+715:PASS steer: difficulty 1 turns 240 degrees in one second
+716:PASS steer: difficulty 2 turns 360 degrees in one second
+717:PASS steer: difficulty 3 turns 540 degrees in one second
+718:PASS steer: NormalizeAngle 540
+719:PASS steer: NormalizeAngle -190, NaN
+720:PASS steer: move ahead -> forward 1.00 side 0.00
+721:PASS steer: move behind -> forward -1.00 side 0.00
+722:PASS steer: move left -> forward 0.00 side -1.00
+723:PASS steer: move right -> forward 0.00 side 1.00
+724:PASS steer: move ahead-left -> forward 0.71 side -0.71
+725:PASS steer: move ahead-right -> forward 0.71 side 0.71
+726:PASS steer: move back-left -> forward -0.71 side -0.71
+727:PASS steer: move back-right -> forward -0.71 side 0.71
+728:PASS steer: move view 90, move 90 -> forward 1.00 side 0.00
+729:PASS steer: move view 90, move 180 = left -> forward 0.00 side -1.00
+730:PASS steer: move view 90, move 0 = right -> forward 0.00 side 1.00
+731:PASS steer: move wrap around (20 degrees right) -> forward 0.94 side 0.34
+732:PASS steer: speed 0 -> no move
+733:PASS steer: the speed scales
+734:PASS steer: Walk and Run -> no button
+735:PASS steer: Crouch -> duck
+736:PASS steer: Jump -> jump on the ground only
+737:PASS steer: Ladder, Swim, Drop -> no button
+738:PASS steer: attack, attack2, use and duck flags
+739:PASS steer: jump plus duck (a double jump link)
+740:PASS steer: msec is clamped to 1..100
+741:PASS roam: no candidates -> -1
+742:PASS roam: skips the current node and nodes nearer than 512 u
+743:PASS roam: the weights spread the roll over the far nodes in order
+744:PASS roam: no far node -> any node but the current one
+745:PASS roam: only the current node -> -1; another -> it
+746:PASS roam: Rusher prefers goals, Careful camps, Normal both alike
+747:PASS roam: NaN and out-of-range rolls are clamped
+748:PASS roam: a normal pause is 1 to 4 s
+749:PASS roam: a camp pause is 5 to 12 s
+750:PASS roam: Rusher and Careful plain pauses
+751:PASS roam: Rusher and Careful camp pauses
+752:PASS roam: a bad roll gives the shortest pause
+753:PASS roam modes: team deathmatch, free-for-all and classic roam freely
+754:PASS roam modes: bomb defuse, elimination and VIP rounds do not
+755:PASS roam news: a Server entry starts a hunt only with no role and outside the roam modes
+756:PASS roam news: a sighting never is news; heard, hit, team, last-seen entries start a hunt in every mode
+757:PASS roam news: a hunt follows a live Seen entry, a Server one only outside the roam modes
+758:PASS roam news: Best( now, false ) skips the newer Server entries; Best( now ) and Best( now, true ) are as before
+759:PASS roam news: only Server entries -> no news without them
+760:PASS roam news: a fresh sighting wins either way
+761:PASS roam spread: with nothing taken the pick equals PickRoamNode (the personality weights are kept)
+762:PASS roam spread: nodes nearer than 512 u are skipped when a far one exists (pass 1, nothing taken)
+763:PASS roam spread: every pick is at least 768 u from a taken destination when a far spread node exists (pass 1, nearest-taken reported)
+764:PASS roam spread: far nodes within 768 u but beyond 384 u of a taken spot -> pass 2
+765:PASS roam spread: no far spread node -> a near node that is spread (pass 3)
+766:PASS roam spread: no spread node at all -> a half-spread near node (pass 4)
+767:PASS roam spread: nothing spread -> a far node (pass 5)
+768:PASS roam spread: a small map -> any node but the current one (pass 6)
+769:PASS roam spread: only the current node -> -1; another -> it
+770:PASS roam spread: no candidates -> -1
+771:PASS roam spread: NaN and out-of-range rolls are clamped
+772:PASS roam spread: the same inputs give the same pick
+773:PASS roam stuck: the third stuck re-plan on the same destination drops it
+774:PASS roam stuck: the count restarts after a drop
+775:PASS roam stuck: another destination restarts the count
+776:PASS roam stuck: no destination resets the count
+777:PASS roam stuck: Reset (a new pick) clears the count
+778:PASS roam progress: 8 s within 64 u of one spot -> stuck
+779:PASS roam progress: the watch restarts after it fires
+780:PASS roam progress: moving 64 u or more restarts the 8 s
+781:PASS roam stuck: a destination left out of the candidates is never picked
+782:PASS knowledge: a sighting is stored with its time and first-seen time
+783:PASS knowledge: a continuing sighting keeps the first-seen time
+784:PASS knowledge: CanAimAt waits `reaction` seconds after the first sighting
+785:PASS knowledge: CanAimAt true once first seen reaction ago (edge 0.4 >= 0.35)
+786:PASS knowledge: a stale Seen entry (0.6 s not refreshed) cannot be aimed at
+787:PASS knowledge: Seen -> LastSeen when not refreshed for kSeenStale
+788:PASS knowledge: LastSeen is never aimed at
+789:PASS knowledge: LastSeen is kept just before 8 s
+790:PASS knowledge: LastSeen is forgotten after 8 s
+791:PASS knowledge: Hit, Heard and Radar are separate entries
+792:PASS knowledge: Radar, Heard and Hit are never aimed at
+793:PASS knowledge: Hit is forgotten after 3 s
+794:PASS knowledge: Heard is forgotten after 5 s, Radar stays
+795:PASS knowledge: Radar is forgotten after 8 s
+796:PASS knowledge: a new Heard replaces the old Heard
+797:PASS knowledge: a fresh sighting is not downgraded by a radar note
+798:PASS knowledge: a stale sighting is replaced by a radar note
+799:PASS knowledge: a new sighting after a gap restarts the first-seen time
+800:PASS knowledge: 16 entries fit
+801:PASS knowledge: the 17th entry drops the oldest
+802:PASS knowledge: Best of an empty memory is null
+803:PASS knowledge: Best prefers a fresh Seen over a newer Radar
+804:PASS knowledge: Best takes the newest fresh Seen
+805:PASS knowledge: with no fresh Seen, the newest other entry (an equal time keeps the first)
+806:PASS knowledge: an allowed bomb note stores the position
+807:PASS knowledge (Q-B12): a bomb note always stores the position, a later note replaces it
+808:PASS knowledge: no position offered -> none
+809:PASS knowledge: BombKind::None stores nothing
+810:PASS knowledge: Reset forgets the bomb
+811:PASS knowledge: a Server note is stored
+812:PASS knowledge: a Server entry never allows aim or fire (Q-B13)
+813:PASS knowledge: a Server note replaces the entry each tick
+814:PASS knowledge: a Server entry lives 0.5 s
+815:PASS knowledge: a Server entry is forgotten after 0.5 s
+816:PASS knowledge: a Server note does not downgrade a fresh own sighting
+817:PASS knowledge: the 16-entry limit holds with Server entries
+818:PASS knowledge: full of fresh Seen, a Server note is dropped, the sightings stay and CanAimAt holds (P15y)
+819:PASS knowledge: full of fresh Seen, a Heard note is dropped too
+820:PASS knowledge: full of fresh Seen, a Seen note evicts the oldest Seen
+821:PASS knowledge: full with one Server entry, a Seen note evicts the Server entry
+822:PASS knowledge: a stale Seen entry ranks as LastSeen and is evicted before a Hit
+823:PASS knowledge: equal rank: the oldest entry goes first
+824:PASS NearestK: n < k gives all, nearest first
+825:PASS NearestK: n > k picks the k nearest
+826:PASS NearestK: ties go to the lower index
+827:PASS NearestK: NaN ranks last (the lower index first among NaNs)
+828:PASS NearestK: k 0, n 0, no array or a negative k -> none
+829:PASS NearestK: n == k; kServerKnowMax is 8
+830:PASS tasks: an empty stack runs Normal
+831:PASS tasks: the highest desire runs
+832:PASS tasks: Complete pops the current one, the interrupted task resumes (canContinue)
+833:PASS tasks: a push with the same id replaces
+834:PASS tasks: a lower task that cannot continue is dropped by a higher push
+835:PASS tasks: a higher task that cannot continue stays under a lower push
+836:PASS tasks: Remove drops one id
+837:PASS tasks: Remove of an absent id changes nothing
+838:PASS tasks: Complete on an empty stack is harmless
+839:PASS tasks: Reset empties the stack
+840:PASS tasks: the stack never grows past its capacity
+841:PASS tasks: a full stack drops the lowest desire for a new task
+842:PASS tasks: desire table 100 95 89 85 75 60
+843:PASS tasks: desire table 50 40 30 10 5 35
+844:PASS tasks: a pushed desire override (90 when hit) is kept
+845:PASS tasks: a fight at 70 (low health) yields to SeekCover at 75
+846:PASS combat: the nearer target wins
+847:PASS combat: facing me outweighs 200 u; null / empty -> -1
+848:PASS combat: shooting at me outweighs 200 u
+849:PASS combat: the C4 carrier at 1500 u (score 1000) is still behind a nearTo target (1700)
+850:PASS combat: the C4 carrier scores double
+851:PASS combat: a defuser scores double
+852:PASS combat: ties go to the first
+853:PASS combat: a very far single target is still picked
+854:PASS fire: aimed, in the cone -> fire
+855:PASS fire: cannot aim (no own sighting) -> no fire
+856:PASS fire: outside the cone -> no fire
+857:PASS fire: a teammate in the line -> no fire (also with friendly fire on: the bot never shoots one)
+858:PASS fire: frozen -> no fire
+859:PASS fire: Semi releases between rounds
+860:PASS fire: Semi fires again after the release
+861:PASS fire: Burst is one press per burst
+862:PASS fire: a tap above 1000 u waits for the accuracy (70 < 80)
+863:PASS fire: the tap fires once the accuracy is back (edge 80)
+864:PASS fire: at exactly 1000 u there is no tap rule
+865:PASS burst: under the limit the gun keeps firing
+866:PASS burst: at the limit the trigger is released and the pause starts
+867:PASS burst: waiting while the weapon's accuracy is below the resume value
+868:PASS burst: the next burst starts once the accuracy is back (edge 98)
+869:PASS burst: never waits longer than kBurstMaxPause
+870:PASS burst: still waiting just under kBurstMaxPause
+871:PASS burst: a limit of 0 switches the rule off
+872:PASS burst: a semi-auto gun is unchanged
+873:PASS burst: a scoped gun is unchanged
+874:PASS burst: a weapon's own burst mode is unchanged
+875:PASS burst: no sighting -> no fire and no pause started
+876:PASS burst: the kTapDist rule still applies on top
+877:PASS burst: a better bot fires shorter bursts and waits for more accuracy
+878:PASS fire: a scoped weapon zoomed at range fires (no tap rule for snipers)
+879:PASS fire: a scoped weapon above 800 u zooms first, no shot before the zoom
+880:PASS fire: a scoped weapon zoomed in at 500 u unzooms (attack2) and may fire
+881:PASS fire: a scoped weapon below 800 u fires from the hip, no zoom
+882:PASS fire: only scoped weapons zoom
+883:PASS fire: no zoom and no fire without a sighting
+884:PASS rate: a shotgun is best up close
+885:PASS rate: a sniper rifle is best far away
+886:PASS rate: a rifle beats a pistol at mid range
+887:PASS rate: the C4, an unknown class and NaN rate 0
+888:PASS P15as.3 rate: the knife (class 9) is rated 0 at every range, class 10 is out of range
+889:PASS rate: a careful bot of difficulty 2+ likes the sniper rifle (capped at 100)
+890:PASS rate: a rusher likes close weapons
+891:PASS rate: a rusher likes the shotgun more than a careful bot
+892:PASS pickup: a rifle replaces a pistol
+893:PASS pickup: any primary when none is carried
+894:PASS pickup: the same class is not better
+895:PASS pickup: never a worse class than a rifle
+896:PASS pickup: marksman > SMG
+897:PASS pickup: SMG > shotgun > sniper (easy / normal)
+898:PASS pickup: a careful bot of difficulty 2+ ranks the sniper rifle first
+899:PASS pickup: never while an enemy is known
+900:PASS pickup: a pistol, the C4 and unknown classes are never picked up
+901:PASS aim: accuracy runs from the minimum to the maximum with the time on target
+902:PASS aim: an expert settles faster and higher than an easy bot
+903:PASS aim: the shot direction is a unit vector
+904:PASS aim: at 100 % accuracy the shot goes straight at the target
+905:PASS aim: an easy bot with no time on target is off the axis
+906:PASS melee: in reach, aimed, in the cone -> attack
+907:PASS melee: exactly at the reach -> attack
+908:PASS melee: just out of reach -> approach
+909:PASS melee: in reach but out of the cone -> neither (the bot turns first)
+910:PASS melee: a friend in line -> no attack
+911:PASS melee: a frozen round -> neither
+912:PASS melee: frozen and far -> neither (no walking during the freeze)
+913:PASS melee: cannot aim yet (reaction time) -> neither
+914:PASS melee: a NaN reach distance -> neither
+915:PASS melee: the direct chase distance is 300 u
+916:PASS usable: an empty gun (0 / 0) with a melee weapon carried -> false
+917:PASS usable: an empty gun without a melee weapon -> true (the existing behaviour)
+918:PASS usable: a gun with rounds in the clip or the reserve -> true
+919:PASS usable: a melee weapon, and a weapon with no magazine -> true
+920:PASS switch: gun to gun keeps the +15 rule
+921:PASS switch: the knife in hand gives way to any usable gun, rated 5 or 0
+922:PASS switch: a gun in hand never goes to the knife by rating; no best -> stay
+923:PASS sites: goal waypoints inside a site belong to it (source pwf)
+924:PASS sites: a goal waypoint that matches no site is ignored and listed
+925:PASS sites: a goal within 384 u of the centre belongs to the site
+926:PASS sites: a goal beyond 384 u is not taken
+927:PASS sites: no goal -> the usable nodes inside the box (derived)
+928:PASS sites: none inside -> the nearest within 512 u and a straight last step
+929:PASS sites: an unreachable node never counts; no node at all -> none
+930:PASS sites: a node beyond 512 u is not derived
+931:PASS sites: ignoreGoals (the test switch) derives every site
+932:PASS sites: no sites or null -> nothing
+933:PASS sites: the first site without a label is A
+934:PASS sites: an empty label falls back to the letter
+935:PASS sites: the label key wins
+936:PASS sites: beyond Z the name is S<n>
+937:PASS sites: InBox
+938:PASS camp: camp / sniper nodes within 1024 u of path distance, usable only
+939:PASS camp: none flagged -> usable nodes 256..1024 u from the centre with a clear line
+940:PASS camp: no line -> none; null -> 0
+941:PASS goals: weights follow 1 / path distance (nearest highest), sum 1, floor 30 %
+942:PASS goals: a far site keeps 30 % (a 10x distance would give 9 %)
+943:PASS goals: over 1000 seeded rolls both sites are picked (the far one about 30 %)
+944:PASS goals: a Rusher doubles the nearest site (still 30 % for the other)
+945:PASS goals: a Careful bot doubles the site with fewer living Special Force
+946:PASS goals: a Careful bot with equal Special Force on both keeps the weights
+947:PASS goals: a site planted at in the last two rounds counts half
+948:PASS goals: both sites recent -> equal again
+949:PASS goals: unreachable sites are skipped
+950:PASS goals: no reachable site -> -1
+951:PASS goals: a NaN or too large roll is safe
+952:PASS goals: an SF defender never takes a Terrorist-only node, a used node or an unscoped sniper node
+953:PASS goals: a Rebel camp is never a Counter-only node
+954:PASS goals: camp-flagged nodes come first even for a scoped bot
+955:PASS goals: sniper nodes only with a scoped weapon
+956:PASS goals: with no clear line any eligible node is taken
+957:PASS goals: PickDefendNode wants the line, PickCampNode does not
+958:PASS goals: no candidates -> -1
+959:PASS goals: the nearest site is searched first
+960:PASS goals: a searched site is skipped
+961:PASS goals: all searched -> start over at the nearest
+962:PASS goals: unreachable sites are skipped; null -> -1
+963:PASS goals: roam tactics by personality
+964:PASS rebel R1: the carrier outside the zone walks to the plan site
+965:PASS rebel R1: inside the zone the carrier plants (select the C4, hold attack)
+966:PASS rebel R1: no enemy in view: the carrier runs above FightEnemy
+967:PASS rebel R1: an enemy beyond 800 u does not stop the carrier
+968:PASS rebel R1: an enemy within 800 u is fought (default MoveToPosition desire, under FightEnemy)
+969:PASS rebel R1: a SEEN enemy within 600 u lowers the plant below FightEnemy (fight, then resume)
+970:PASS rebel R1: a plant that finishes in under a second keeps its full desire
+971:PASS rebel R1 commit: inside the zone an enemy seen beyond 600 u does not stop the plant
+972:PASS rebel R1 commit: an enemy that is only known (not seen) never stops the plant
+973:PASS rebel R1 commit: a hit carrier fights first
+974:PASS rebel R1 commit: a hit carrier whose plant ends in under a second plants on
+975:PASS rebel R1: the plan moves when 2+ more Special Force stand at the planned site
+976:PASS rebel R1: three aborted plants -> another node of the site
+977:PASS rebel rush: under 40 s the carrier hurries (Rush)
+978:PASS rebel rush: and plants at once inside any zone
+979:PASS rebel rush: the escort stops under 40 s
+980:PASS rebel R2: the nearest Rebel fetches a dropped C4
+981:PASS rebel R2: the others escort
+982:PASS rebel R3: escort toward the plan site
+983:PASS rebel R4: guard the planted bomb
+984:PASS rebel R5: escape when the bomb left is at or under the escape time
+985:PASS rebel R5: the edge (10 <= 10) escapes
+986:PASS rebel: after the plant the carrier guards too (nobody picks anything up)
+987:PASS rebel: no mission task in Freeze
+988:PASS rebel: no mission task after the round ended
+989:PASS rebel: no mission task in Idle
+990:PASS rebel: classic (no mission) -> nothing
+991:PASS rebel: no usable site -> classic behaviour
+992:PASS rebel: the dead do nothing
+993:PASS rebel: defused or blown -> nothing more this round
+994:PASS mission: a player without a team does nothing
+995:PASS fetch: the nearest fetches (an equal distance too)
+996:PASS fetch: hysteresis 25 % (a fetcher keeps it until another is nearer by 25 %)
+997:PASS plan: re-pick only when the other site is nearer by 30 %
+998:PASS escape: path time out of the radius + 3 s; unknown -> large
+999:PASS sf S1: a dealt defender camps at its site
+1000:PASS sf S2: a Rusher hunts instead of defending
+1001:PASS sf S2: a bot with no site hunts
+1002:PASS sf: a Special Force bot never wants the C4 (not even a dropped one it knows)
+1003:PASS sf S3: a defuser who knows the bomb defuses it (hold use)
+1004:PASS sf S3: an enemy within 800 u with time to spare -> fight first
+1005:PASS sf S3: bomb left 14 s (under defuse + 5 s): no fight first, the defuse still fits (14 > 2 + 10 + 1)
+1006:PASS sf S3: a defuse in progress (3 s still needed, 5 s left) is carried on, not given up
+1007:PASS sf S3: a defuse that can no longer finish is given up
+1008:PASS sf S3: DefuseFeasible needs bomb left > travel + defuse + 1 s
+1009:PASS sf: a defuser who cannot finish covers (when the blast is not yet nearTo)
+1010:PASS sf S5: the defuse cannot finish before the blast -> escape
+1011:PASS sf S3: the others cover around the bomb
+1012:PASS sf S5: a cover bot escapes in time too
+1013:PASS sf S4 removed (Q-B12): a planted bomb without a position never makes a Special Force bot search
+1014:PASS sf S3: the second nearest covers while the first defuses
+1015:PASS sf S3: the second takes over (the board names him the defuser) when the first dies
+1016:PASS sf S1: half of the other site's defenders rotate when the carrier nears a site
+1017:PASS sf S2: a Rusher hunts (the carrier's current position is chosen by the bot)
+1018:PASS sf S3: planted -> every Special Force bot acts at once (cover or defuse), none hunts
+1019:PASS sf: no mission task in Freeze
+1020:PASS sf: no mission task after the round ended
+1021:PASS sf: no mission task in Idle
+1022:PASS sf: defused or blown -> nothing more
+1023:PASS sf S3: the nearest by path (and the two nearest for k = 2: ties to the lower index, unreachable never)
+1024:PASS sf S3: k and index bounds
+1025:PASS loadout: the registry has 17 primaries (P15bn.1: the TMP is a secondary) (a new primary needs a class: update the table)
+1026:PASS loadout: every registry primary is in exactly one class
+1027:PASS loadout: Shotgunner = M3, XM1014
+1028:PASS loadout: Rifleman = AK-47, FAMAS G2, AUG A3, Galil (P15ay.2), M4A1
+1029:PASS loadout: Sniper = AWP, Dragunov, AR-10, Scout
+1030:PASS loadout: Sub-machine gunner = MP7, P90, MAC-10, UMP-45 (P15bf.1); the TMP left it in P15bn.1
+1031:PASS P15bn.1 loadout: the TMP is in no bot class (it is a secondary)
+1032:PASS loadout: a pistol and the C4 are in no class
+1033:PASS loadout: a category entry missing from the pool is skipped; an empty category stays empty
+1034:PASS pref: min, max and the middle of 40..70
+1035:PASS pref: min > max swapped, both clamped to 0..100
+1036:PASS loadout: p = 40 % -> preferred share 40.5 % (within 2 points); a roll never crosses the categor
+1037:PASS loadout: p = 55 % -> preferred share 54.3 % (within 2 points); a roll never crosses the categor
+1038:PASS loadout: p = 70 % -> preferred share 70.2 % (within 2 points); a roll never crosses the categor
+1039:PASS loadout: an empty pool rolls -1
+1040:PASS loadout: p = 100 with an empty category picks from the whole pool, not preferred
+1041:PASS P15ba.4 loadout: RollPrimary( Sniper, pool without sniper rifles ) always returns a pool member
+1042:PASS loadout: nothing outside the category -> the category
+1043:PASS assign: the class with the fewest bots
+1044:PASS assign: ties go to the larger weight
+1045:PASS assign: equal weights tie by the roll
+1046:PASS assign: a 0 weight is never assigned automatically
+1047:PASS assign: all weights 0 -> the counts decide
+1048:PASS assign: 8 bots of a team take two of each class
+1049:PASS weights: a valid string
+1050:PASS weights: fewer than 4, a negative, junk, empty, null -> false and the default
+1051:PASS class: the five spellings, any case
+1052:PASS class: junk, empty and null -> false, the output is untouched
+1053:PASS class: names
+1054:PASS name: a bot named "Sniper" keeps the name; its class is the balanced one (Rifleman), not read from the name
+1055:PASS P15bn.1 bot secondary: the TMP chance is 0.25
+1056:PASS P15bn.1 bot secondary: rolls 0 and 0.2499 give the TMP
+1057:PASS P15bn.1 bot secondary: rolls 0.25 (boundary) and 0.9999 give the HK USP
+1058:PASS P15bn.1 bot secondary: -1 clamps to 0 (TMP), 2 to 1 (USP), NaN gives the HK USP
+1059:PASS P15bn.1 bot secondary: every result is a catalogue Secondary row, never the Five-seveN, Glock 18, Colt Python or Desert Eagle
+1060:PASS P15bv.2 bot armor: hard and expert bots always wear armour whatever the chance roll; kind roll below 0.5 Kevlar, else Kevlar + Helmet
+1061:PASS P15bv.2 bot armor: easy and normal bots wear armour when the chance roll is below 0.70, none otherwise
+1062:PASS P15bv.2 bot armor: the constants are 0.70 and 0.5; both kinds are reachable by an easy bot
+1063:PASS P15bv.2 bot armor: the boundaries (chance 0.70, kind 0.5)
+1064:PASS P15bv.2 bot armor: kind roll -1 clamps to Kevlar, 2 to the helmet, NaN gives Kevlar
+1065:PASS P15bv.2 bot armor: a NaN chance roll fails, -1 clamps to 0 (armour), 2 to 1 (none)
+1066:PASS P15bv.2 bot armor: an out-of-range difficulty wears none
+1067:PASS ammo: AK-47 is low at 6 of 30 (20 %), not at 7
+1068:PASS ammo: AWP (10) is low at 2 (20 % of 10; the design text says 1 of 10, the formula gives 2)
+1069:PASS ammo: M3 is low at 1 of 8 (the floor of 1)
+1070:PASS ammo: the max( 1, ... ) floor; no magazine is never low
+1071:PASS pickup roll: below 80 % wins, 80 % and above loses, NaN loses
+1072:PASS pickup roll: over 10 000 seeded rolls the win share is 80 % +- 2 points
+1073:PASS action: not low -> none
+1074:PASS action: low, fighting, a loaded secondary within 1200 u -> switch
+1075:PASS action: the enemy is farther than 1200 u -> cover
+1076:PASS action: low, fighting, nothing to switch to, roll won, a weapon in reach -> pickup
+1077:PASS action: the secondary is low too -> still pickup
+1078:PASS action: roll lost (20 %) -> cover and reload
+1079:PASS action: nothing in reach -> the fall-back is cover and reload
+1080:PASS action: nothing to switch to, nothing to fetch, an enemy within 400 u -> last stand
+1081:PASS action: the human's pickup rule beats the last stand when a weapon is in reach
+1082:PASS action: an enemy known but not fighting (not seen) -> cover, no pickup walk
+1083:PASS action: no enemy near -> reload in place
+1084:PASS reserve: 0 -> 1 or 2 magazines (SG 552: 30 or 60)
+1085:PASS reserve: above 0 -> no refill
+1086:PASS reserve: tf_bot_unlimited_ammo 0 -> unchanged
+1087:PASS reserve: the carry limit is never exceeded
+1088:PASS reserve: magazines clamped to 1..2
+1089:PASS reserve: no magazine -> unchanged
+1090:PASS reserve: spawn sets 1 or 2 magazines whatever the reserve was
+1091:PASS reserve: every registry row except the C4 is a weapon the top-up covers
+1092:PASS lastseen: an own sighting, inside the window, the trace passes -> fire
+1093:PASS lastseen: a Server-only enemy (no own sighting) never
+1094:PASS lastseen: easy (window 0) never fires
+1095:PASS lastseen: the window per difficulty (an unknown one reads normal)
+1096:PASS lastseen: the window edge still fires
+1097:PASS lastseen: past the window -> stop: window
+1098:PASS lastseen: 2000 u is the edge
+1099:PASS lastseen: beyond 2000 u no fire
+1100:PASS lastseen: a solid wall -> stop: blocked
+1101:PASS lastseen: a teammate in line -> no fire
+1102:PASS lastseen: a low magazine -> stop: ammo
+1103:PASS lastseen: the round phase does not allow fire
+1104:PASS lastseen: the round budget is spent -> stop: budget
+1105:PASS lastseen: one round left in the budget fires
+1106:PASS lastseen: seen again -> stop: seen (normal fire takes over)
+1107:PASS lastseen: budget 5 automatic, 3 semi / burst, 1 sniper and shotgun
+1108:PASS pickup (setting on): a rifle replaces a pistol
+1109:PASS pickup: the low-ammo rule searches 800 u and rolls 80 %
+1110:PASS vip: no VIP round -> no order (the bomb table is untouched)
+1111:PASS vip: Freeze -> no order
+1112:PASS vip: Ended and Idle -> no order
+1113:PASS vip: a dead bot -> no order
+1114:PASS vip: the VIP without a zone -> no order
+1115:PASS vip: an escort without a zone -> no order
+1116:PASS vip: a Rebel hunts even without a zone
+1117:PASS vip: the bot VIP -> VipEscape / MoveToPosition / Zone at 88
+1118:PASS vip: an enemy within 800 u (or a hit) lowers the desire below FightEnemy 85
+1119:PASS vip: a duel that lasts 5 s -> he runs on at 92 (above FightEnemy even when hit, 90)
+1120:PASS vip: the VIP himself keeps walking whatever the facts say about vipAlive
+1121:PASS vip: a Special Force bot farther than 500 u -> Escort / Vip
+1122:PASS vip: exactly 500 u -> the route (the farVip rule is strictly above)
+1123:PASS vip: a Special Force bot nearVip him -> Escort / VipRoute
+1124:PASS vip: a rusher -> Guard / Zone
+1125:PASS vip: a human VIP still for 3 s -> Guard / Zone
+1126:PASS vip: still for 2.9 s -> still an escort
+1127:PASS vip: Special Force with the VIP dead -> no VIP role
+1128:PASS vip: Special Force with no VIP -> no VIP role
+1129:PASS vip: a Rebel -> Hunt
+1130:PASS vip: a Rebel with the VIP dead -> no order
+1131:PASS vip: no team -> no order
+1132:PASS vip: RoleName, VipEscape = vip-escape, the others keep their log names
+1133:PASS vip: a six-value MissionFacts has no VIP round
+1134:PASS vip target: the nearer one without a VIP
+1135:PASS vip target: two seen enemies at 500 and 300 u, the farther one the VIP -> the VIP is picked
+1136:PASS vip target: a C4 carrier doubles as before
+1137:PASS vip target: equal VIP and C4 flags -> a tie keeps the first
+1138:PASS vip target: the double is not unbounded: a VIP at 1900 u loses to a shooter at 100 u
+1139:PASS shield: WeaponUsable( shield, ... ) is false in every combination
+1140:PASS shield: RateWeapon( 10, ... ) is 0 (out of the table)
+1141:PASS shield: every other class keeps its rule
+1142:PASS shield: a bot never carries one by default (BotMayCarry stays false)
+1143:PASS blind: level 1 at 0 and through the 15 % hold
+1144:PASS blind: the level at 40 % of the duration is between the white and the frame
+1145:PASS blind: the level at 99 % is almost 0
+1146:PASS blind: 0 at 100 %, after the duration and before the flash
+1147:PASS blind: a strength below kMinStrength (0.01) has no level
+1148:PASS blind: BlindLevel is max( white, frame ) of the human overlay at every sampled time
+1149:PASS blind: SightAt boundaries 0.5 and 0.15
+1150:PASS blind: DeafAt before, at and after the muffle end
+1151:PASS blind: the dazzle reaction x 2 and the Retreat desire 96
+1152:PASS blind: Retreat 96 is above a fight while hit (90) and the defuse (95), below the bomb escape (100)
+1153:PASS blind: a pushed Retreat runs over the fight
+1154:PASS blind: ... and the fight resumes when it is removed
+1155:PASS blindfire: a 30-round rifle with a full clip and a winning roll fires
+1156:PASS blindfire: a 20-round magazine is enough (kBlindFireMinMag)
+1157:PASS blindfire: a 17-round magazine (Glock) is not many bullets
+1158:PASS blindfire: a 7-round pistol does not
+1159:PASS blindfire: a 1-round weapon does not
+1160:PASS blindfire: clip 10 is enough
+1161:PASS blindfire: clip 9 is not
+1162:PASS blindfire: not a gun (knife, grenade) never fires
+1163:PASS blindfire: Rusher 0.8, Normal 0.5, Careful 0.25: a roll just under wins, at the chance loses
+1164:PASS blindburst: blind, a clip, no friend: attack
+1165:PASS blindburst: not blind any more: stop
+1166:PASS blindburst: the round freeze: no attack (and no stop)
+1167:PASS blindburst: a friend in the line: no attack
+1168:PASS blindburst: clip 4 (< 5): stop
+1169:PASS blindburst: clip 5 still fires
+1170:PASS blindburst: the burst count reached: start the pause
+1171:PASS blindburst: the pause is running: no attack
+1172:PASS blindburst: the pause is over: attack
+1173:PASS blindburst: bursts of 3 to 5, pauses 0.4 to 0.8 s, spread 6 degrees
+1174:PASS retreat pick: too near, a ladder, unreachable and toward the threat are all rejected -> none
+1175:PASS retreat pick: the nearest cover wins
+1176:PASS retreat pick: no cover -> the largest distance from the threat
+1177:PASS retreat pick: a cover node beats a nearer open one
+1178:PASS retreat pick: no candidates -> -1
+1179:PASS retreat pick: 64 u and away 100 degrees are the inclusive limits
+1180:PASS retreat pick: away 100.5 degrees is toward the threat
+1181:PASS faced look: the threat yaw when on and known, the move yaw otherwise (every move yaw 0..350)
+1182:PASS faced look: the view is never more than 90 degrees off the threat after 1 s of a retreat (Easy turn rate)
+1183:PASS faced look: walking away from the threat while facing him is backward input (forward < 0)
+1184:PASS faced look: BackTurned above 90 degrees only, across the wrap
+1185:PASS grenade decide: a hunt with both landings and a push after it throws the flashbang first
+1186:PASS grenade decide: not a live round: none
+1187:PASS grenade decide: the round is frozen: none
+1188:PASS grenade decide: the bot is blind: none
+1189:PASS grenade decide: a task that must not be interrupted runs: none
+1190:PASS grenade decide: no opportunity: none
+1191:PASS grenade decide: the roll was lost: none
+1192:PASS grenade decide: no flash landing: the frag
+1193:PASS grenade decide: the flashbang cools down: the frag
+1194:PASS grenade decide: no flashbang carried: the frag
+1195:PASS grenade decide: no frag landing: the flashbang
+1196:PASS grenade decide: no landing at all: none
+1197:PASS grenade decide: no push follows: the frag, never the flashbang
+1198:PASS grenade decide: no push and the frag cools down: none
+1199:PASS grenade decide: a group is a frag even with both landings
+1200:PASS grenade decide: a group and no M61: none (never a flashbang at a group in view)
+1201:PASS grenade decide: the shield opportunity (P15ba.8) decides like a hunt
+1202:PASS grenade decide: an entry (P15ba.11) with a flash landing throws the flashbang
+1203:PASS grenade decide: an entry with no flash landing: none
+1204:PASS opportunity name: entry
+1205:PASS grenade decide: the log names
+1206:PASS frag safe: the bot at 346 u (radius + 32 = 346.96) is not safe
+1207:PASS frag safe: the bot at 347 u is safe
+1208:PASS frag safe: a teammate inside radius + 32 of the landing: not safe
+1209:PASS frag safe: a teammate outside: safe
+1210:PASS frag safe: the second teammate inside: not safe
+1211:PASS frag safe: a NaN distance (the bot's or a teammate's) is never safe
+1212:PASS flash landing: bot eye blocked, enemy eye clear, no teammate, reachable: valid
+1213:PASS flash landing: the bot's eye is clear within 590 u: the bot would see the flash
+1214:PASS flash landing: the bot's eye is clear but beyond 590.55 u: valid
+1215:PASS flash landing: the enemy's eye does not see the burst: not valid
+1216:PASS flash landing: a teammate within 590 u with a clear eye line: not valid
+1217:PASS flash landing: the flight does not reach it: not valid
+1218:PASS flash landing: the nearest valid one to the enemy wins (an unreachable nearer one is skipped)
+1219:PASS flash landing: a NaN distance and an empty list: none
+1220:PASS grenade pitch (P15ba.11): the lob arc meets the target point
+1221:PASS grenade pitch (P15ba.11): the lob launches steeper than the low arc
+1222:PASS grenade pitch: the M61 and the flashbang reach every point up to 350 u at or below the eye (and some farther)
+1223:PASS grenade pitch: the real flight at the returned pitch meets the height of the point within 8 u of the asked distance (M61, flashbang, 150-450 u, dz -64 / 0 / 64)
+1224:PASS grenade pitch: 600 u is beyond the 12 m throw: false
+1225:PASS grenade pitch: not a grenade, zero or NaN distance: false
+1226:PASS grenade arc: no grenade or no room: 0 points; the cap is 41 points (2 s)
+1227:PASS aim point: the landing pulled 15 % of the horizontal distance toward the thrower
+1228:PASS grenade pitch: the worst height error is a number
+1229:PASS throw will (P15ba.11): Easy 0.4, Normal 0.75, Hard 0.9, Expert 1.0
+1230:PASS throw will: harder bots throw more often
+1231:PASS tuning: a frag landing ahead stays inside the blast radius of the enemy's position
+1232:PASS tuning: a flash landing stays inside the flash radius of the enemy's position
+1233:PASS tuning: known positions are trusted at least as long as before, the route and hunt windows are at least as wide
+1234:PASS entry flash: the pushing roles
+1235:PASS entry flash: never the planter, the guard, the defender, the defuser or the VIP
+1236:PASS entry flash: a window ahead inside the flash reach, a share of the willingness, a flashbang or two needed
+1237:PASS tuning: positive duel time and retry, a bounded number of traced frag aims
+1238:PASS throw task: desire 88, above a fight (85), below the plant (89)
+1239:PASS throw task: the push desire is 89
+1240:PASS team spot: inside 300 u of a live spot: taken
+1241:PASS team spot: outside 300 u: free
+1242:PASS team spot: an expired spot (until 3 s at 5 s): free
+1243:PASS team spot: an empty table: free
+1244:PASS team spot: 4 s, 300 u; own cooldown 8 s
+1245:PASS grenade give: a bot carries 2 M61 and 2 flashbangs
+1246:PASS grenade give: the as_ ban: no M61, 2 flashbangs
+1247:PASS grenade give: a melee-only map: nothing
+1248:PASS grenade give: the VIP keeps his fixed kit (1 + 1)
+1249:PASS grenade give: a survivor holding 1 + 1 is topped up to 2 + 2
+1250:PASS grenade give: never above the max carry
+1251:PASS grenade give: banned on a melee-only map: nothing
+1252:PASS P15bv.4 bot carry: bots carry at most 2, the grenade types 5
+1253:PASS P15bv.4 bot carry: a bot is capped at 2, a human keeps the type's cap, a type that carries 1 stays 1
+1254:PASS P15bv.4 bot carry: the round give with the cap of 5 still gives a bot 2 + 2
+1255:PASS P15bv.4 bot carry: a bot already holding 5 is never stripped by the round give (and never topped up)
+1256:PASS shield parts: hit groups 1..7 map to head, chest, stomach, left arm, right arm, left leg, right leg
+1257:PASS shield parts: hit group 0 (generic), 8 (the CS shield) and anything else are no body part
+1258:PASS shield parts: the part names
+1259:PASS shield parts: nothing exposed -> -1
+1260:PASS shield parts: only the head exposed -> the head, either roll
+1261:PASS shield parts: head and chest: the head with the roll, the chest without
+1262:PASS shield parts: legs only -> a leg
+1263:PASS shield parts: the full order chest, stomach, left arm, right arm, left leg, right leg, head
+1264:PASS shield parts: bits above the seven parts are ignored
+1265:PASS through shield: the AWP does 35 / 33 / 31 / 17 at 0 / 500 / 1500 / 8192 u
+1266:PASS through shield: nothing beyond the AWP's 8192 u range
+1267:PASS through shield: reduction 0 = the full damage; reduction >= damage = 0
+1268:PASS through shield: a NaN distance -> 0; a negative distance counts as 0
+1269:PASS through shield: the guns that hurt a holder through the shield at 0 u are exactly { weapon_awp }
+1270:PASS through shield: Dragunov, Scout, AR-10, Desert Eagle and an M3 pellet do nothing
+1271:PASS through shield: the knife, grenades, C4, the shield and an unknown id -> 0
+1272:PASS bullet table: every gun row of the registry has a BulletForWeapon row with a bullet definition
+1273:PASS bullet table: no non-gun row (knife, grenades, C4, shield, tools) has one
+1274:PASS bullet table: one pellet per pull except the shotguns (more than one)
+1275:PASS shield tactic: no shield on him: today's fight (none)
+1276:PASS shield tactic: an open part wins over every weapon and grenade (aim-exposed, the chest)
+1277:PASS shield tactic: the head roll picks the open head
+1278:PASS shield tactic: his side open but no knife in hand: not aim-exposed
+1279:PASS shield tactic: the knife in hand and his side open: aim-exposed with no part
+1280:PASS shield tactic: the knife in hand, his side covered: not aim-exposed
+1281:PASS shield tactic: a gun that works through the shield: shoot-through with its id, before the grenades
+1282:PASS shield tactic: the M61 ready: throw-frag before the flashbang
+1283:PASS shield tactic: the flashbang ready: throw-flash
+1284:PASS shield tactic: our flash blinded him and the window runs: flank (no second flash)
+1285:PASS shield tactic: the M61 too close to throw is no throw: the first tick of nothing gives no fallback
+1286:PASS shield tactic: the M61 too close, the second tick of nothing: fallback
+1287:PASS shield tactic: a grenade fails only on reach and his shield is in hand: close-in
+1288:PASS shield tactic: the same with his shield on his back (he can shoot): no close-in, the first tick of nothing
+1289:PASS shield tactic: the same, the second tick: fallback
+1290:PASS shield tactic: nothing at all, the first tick: none (the fight is today's)
+1291:PASS shield tactic: nothing, tick 6: fallback
+1292:PASS VIP tactic: the input that gives a fallback gives press (already on the first tick)
+1293:PASS VIP tactic: press on the second tick, with fragTooClose and his shield on his back: never fallback
+1294:PASS VIP tactic: a grenade too far with his shield on his back: close-in whatever his carry
+1295:PASS VIP tactic: an open part still wins over press
+1296:PASS VIP tactic: a gun that works still wins over press
+1297:PASS VIP tactic: a grenade throw still wins over press
+1298:PASS VIP tactic: the flashbang still wins over press
+1299:PASS shield tactic: the tactic names
+1300:PASS shield pref: a blocked holder at 300 u facing and shooting loses to a plain enemy at 900 u
+1301:PASS shield pref: the exception (very close / the only shooter) keeps the holder in the choice
+1302:PASS shield pref: a holder at 200 u (within 250) is picked
+1303:PASS shield pref: demoted beats the exception: the plain enemy
+1304:PASS shield pref: the VIP is never demoted (Q16): the VIP at x2 wins
+1305:PASS shield pref: a blocked C4 carrier is never skipped
+1306:PASS shield pref: a blocked defuser is never skipped
+1307:PASS shield pref: only blocked holders in view: nobody is skipped, the nearer wins
+1308:PASS shield pref: every candidate demoted: all stay candidates (P15ba.8 as today)
+1309:PASS shield pref: the VIP with a shield beats an escort at the same distance (x2, Q16)
+1310:PASS shield pref: the bounded double is kept: a shielded VIP at 1900 u loses to a shooter at 100 u
+1311:PASS shield pref: a holder with an exposed part (not blocked) is an ordinary gun target
+1312:PASS shield pref: one hostile candidate is the target; an empty list gives -1
+1313:PASS shield pref: no flags: the nearer wins as before
+1314:PASS shield pref: no flags: the VIP double as before
+1315:PASS grenade over gun: hunt / route / duel / shield / entry only when no gun target is in view
+1316:PASS grenade over gun: a group (2+ bunched) is allowed with or without a gun target
+1317:PASS grenade over gun: a group is refused only while the bot is already shooting a gun target (P15bb.1a)
+1318:PASS grenade over gun: no opportunity -> false
+1319:PASS grenade over gun: the lost-sight grace is longer than one brain tick
+1320:PASS gun elsewhere: (control) a frag ready without a gun target -> throw-frag
+1321:PASS gun elsewhere: no throw while another enemy can be shot
+1322:PASS gun elsewhere: no flank window
+1323:PASS gun elsewhere: (control) too far to throw, shield in hand -> close-in
+1324:PASS gun elsewhere: no close-in
+1325:PASS gun elsewhere: nothing for 2 ticks -> fall back (non-VIP)
+1326:PASS gun elsewhere: the VIP is pressed, never fallen back from
+1327:PASS gun elsewhere: an open part is still aimed at
+1328:PASS gun elsewhere: a gun through the shield still shoots through
+1329:PASS hit react rows: easy 1.2 / 300 / 0.40, normal 0.8 / 450 / 0.25, hard 0.5 / 720 / 0.12, expert 0.5 / 900 / 0.08
+1330:PASS hit react rows: the worst case (attacker straight behind, 100 degree view) is inside the budget for every difficulty
+1331:PASS hit react rows: the worst case rises from expert to easy
+1332:PASS hit react rows: the worst case is 0.32 / 0.40 / 0.64 / 0.93 s
+1333:PASS hit react rows: hard and expert answer within 0.5 s (AC1)
+1334:PASS hit react rows: an unknown difficulty gives the normal row
+1335:PASS hit react rows: tick 0.05 s, desire between Retreat 96 and EscapeFromBomb 100
+1336:PASS hit react rows: the answer turns faster and sees sooner than the ordinary row
+1337:PASS accuracy table: a rifle reads 40-60, 60-70, 70-85, 85-90 for easy, normal, hard, expert
+1338:PASS accuracy table: expert with the AWP or the Scout goes 85 -> 100
+1339:PASS accuracy table: the bolt-action bonus is expert only
+1340:PASS accuracy table: every other gun (AR-10, Dragunov, shotgun, unknown id) is capped at 90
+1341:PASS accuracy table: an unknown difficulty reads the normal row
+1342:PASS accuracy table: IsBoltAction is true exactly for weapon_awp and weapon_scout over the whole registry
+1343:PASS accuracy table: BotAimAccuracy runs low -> middle -> high over aimIn and stays high
+1344:PASS accuracy table: the AWP expert accuracy settles at 100
+1345:PASS aim share: a radius inside the rectangle (or an invalid one) reads 1
+1346:PASS aim share: a disc cut by the two sides matches the circular segment formula
+1347:PASS aim share: a huge radius -> the rectangle area over the disc area
+1348:PASS aim share: the share only falls as the radius grows
+1349:PASS aim share: BotAimRadius inverts the share within 0.5 points for 40, 60, 70, 85, 90, 100
+1350:PASS aim share: 100 % -> the smaller half-size, 0 % / NaN -> the 45 degree cap
+1351:PASS aim share: the cone falls as the accuracy rises
+1352:PASS aim share: at 787 u the roll grid lands the model accuracy of the low value at 0 s and of the high value at aimIn within 2 points, for every difficulty
+1353:PASS aim share: the calibration table is non-decreasing, 0 at 0, clamped above 90 and NaN safe
+1354:PASS aim share: the aim radius only shrinks as the accuracy rises, is continuous at 90 and ends at the core radius at 100
+1355:PASS aim share: 100 % lands every ray
+1356:PASS aim share: a target at 40 m is hit less often and one at 10 m more often than the table
+1357:PASS aim share: a crouched target at 787 u keeps the model share (its own rectangle and table)
+1358:PASS aim share: a zero axis still gives a unit direction
+1359:PASS npc aim: Deviate equals DeviateByCone( ConeHalfAngleDeg ) bit for bit on the whole grid
+1360:PASS npc aim: a zero cone goes straight; the NPC mapping is still 45 x ( 1 - accuracy )
+1361:PASS hit attribution: a hostile living player's bullet -> Bullet
+1362:PASS hit attribution: the attacker already dead -> None
+1363:PASS hit attribution: no player attacker (world, fall, trigger, bomb) -> None (AC5)
+1364:PASS hit attribution: the victim himself -> None
+1365:PASS hit attribution: a teammate -> None
+1366:PASS hit attribution: a grenade of a known hostile thrower -> Blast
+1367:PASS hit attribution: a grenade of an unknown thrower -> None
+1368:PASS hit attribution: a grenade of a teammate -> None
+1369:PASS pick hit attacker: empty -> -1
+1370:PASS pick hit attacker: the one in view beats the unseen one that did more damage
+1371:PASS pick hit attacker: the current one, who hit within 1 s, is kept
+1372:PASS pick hit attacker: the current one lost his claim after 1 s: the most damage wins
+1373:PASS pick hit attacker: a tie goes to the nearer
+1374:PASS pick hit attacker: a switch waits for the 0.5 s gap
+1375:PASS step hit react: Idle and no hit stays Idle
+1376:PASS step hit react: Idle + a hit -> Turn, AnswerHit pushed
+1377:PASS step hit react: Idle + a hit by an enemy already in view -> Engage at once
+1378:PASS step hit react: Turn + the attacker seen -> Engage, fight pushed (AC2)
+1379:PASS step hit react: Turn, facing the point 0.4 s without a sighting -> cover, end (AC3)
+1380:PASS step hit react: Turn, faced only 0.3 s -> keeps looking
+1381:PASS step hit react: Turn with the view still far off and nobody seen -> stays Turn, no early cover
+1382:PASS step hit react: Turn, the attacker gone -> end without cover
+1383:PASS step hit react: Engage, the attacker gone -> end
+1384:PASS step hit react: Engage past budget + 3 s -> end
+1385:PASS step hit react: Engage inside the window continues
+1386:PASS step hit react: a blind bot ignores the hit (D8)
+1387:PASS step hit react: a defuser 1 s from done keeps defusing (D7)
+1388:PASS step hit react: a reaction running when the flash hits ends
+1389:PASS step hit react: phase names
+1390:PASS answer task: desire 97
+1391:PASS answer task: above every mission task (move, camp, plant, defuse) and the blind retreat (AC4)
+1392:PASS answer task: below the bomb escape
+1393:PASS answer task: it takes over from a mission walk
+1394:PASS answer task: the mission task is the highest again when it ends (AC4)
+1395:PASS shield posture: no shield -> keep
+1396:PASS shield posture: move / hunt / cover / retreat / camp / roam / pickup with the shield away -> raise
+1397:PASS shield posture: the same with the shield in hand -> keep
+1398:PASS shield posture: a fight with a usable gun -> lower
+1399:PASS shield posture: a fight with no usable gun -> keep
+1400:PASS shield posture: a fight with the shield already away -> keep
+1401:PASS shield posture: breaking an obstacle and throwing -> lower
+1402:PASS shield posture: the bomb tasks leave it alone
+1403:PASS shield posture: the 2 s hold keeps a raise waiting
+1404:PASS shield posture: the 2 s hold keeps a lower waiting
+1405:PASS shield posture: an enemy Seen within 400 u breaks the hold for a lower
+1406:PASS shield posture: an enemy Seen at 450 u does not
+1407:PASS shield posture: a near enemy never breaks the hold for a raise
+1408:PASS shield posture: in a reload -> keep
+1409:PASS shield posture: 2 s hold, 400 u, 2500 u threat range
+1410:PASS flank: the nearest to 90 degrees (85 beats 100); a ladder, an unreachable and a too-far node are rejected
+1411:PASS flank: no usable node -> -1
+1412:PASS flank: his side beats his back
+1413:PASS flank: without allowBehind 120 is nearer to 90 than 160
+1414:PASS flank: with allowBehind every angle past 90 scores alike: the nearer node wins
+1415:PASS flank: a NaN angle is rejected
+1416:PASS flank: the radius is 600 u
+1417:PASS landing: the shield in hand: 60 u behind him (away from the box)
+1418:PASS landing: the shield on his back: 60 u in front of him
+1419:PASS landing: a box right above him: a fixed direction, still 60 u away
+1420:PASS landing: the direction is from the box through him (any angle)
+1421:PASS landing: 60 u
+1422:PASS exp: reset zeroes the table
+1423:PASS exp: more than kMaxSites targets are capped
+1424:PASS exp: a Special Force death adds the Rebels' enemyDeaths
+1425:PASS exp: out-of-range team or target and a NaN amount are ignored
+1426:PASS exp: every site event goes to its own counter
+1427:PASS exp: LossScore at a site, both teams (10 and -9.5)
+1428:PASS exp: LossScore at site 1 (-1 and 1)
+1429:PASS exp: LossScore out of range is 0
+1430:PASS exp: decay x0.8 and the round count
+1431:PASS exp: presence is half the new share the first time
+1432:PASS exp: presence is a running average and is not decayed
+1433:PASS exp: LossScore of a zone (5), none for Special Force
+1434:PASS exp: names
+1435:PASS defence: no experience, 4 bots, 2 sites -> an even split 2 / 2 (AC4)
+1436:PASS defence: 3 explosions at A -> stack 3 / 1 with a watcher at B
+1437:PASS defence: a mild loss at A -> split 3 / 2 (largest remainder)
+1438:PASS defence: 1 bot picks one target (D7)
+1439:PASS defence: 0 bots -> no decision
+1440:PASS defence: one reachable site -> all there, mode none (AC5)
+1441:PASS defence: no reachable site -> nobody is dealt
+1442:PASS defence: 3 sites, 2 bots -> the two best, one each
+1443:PASS defence: 3 sites, 2 bots, losses at C -> C and one watcher
+1444:PASS defence: the counts always add up to the bots, a watcher at each site
+1445:PASS defence: zones, no experience -> 2 / 2
+1446:PASS defence: zones, 3 escapes through zone 0 -> stack 2 / 1
+1447:PASS defence: no table at all is the even split
+1448:PASS attack: equal sites, 6 bots, roll 0.1 -> split, 2 go to the second site
+1449:PASS attack: roll 0.9 -> stack
+1450:PASS attack: 3 bots never split
+1451:PASS attack: 4 bots -> one goes to the second site
+1452:PASS attack: a site worse by more than 20 % -> stack
+1453:PASS attack: within 20 % -> split
+1454:PASS attack: an unreachable second site is never chosen
+1455:PASS attack: one site -> no decision (AC5)
+1456:PASS attack: no plan site -> none
+1457:PASS attack: no bots -> none
+1458:PASS attack: no experience -> the same factor (1.5) at every site
+1459:PASS attack: the factor clamps at 3 and 0.25
+1460:PASS attack: an unknown site has factor 1
+1461:PASS attack: the site with the Special Force present is less attractive
+1462:PASS pick: the roll falls on the cumulative weights, clamped
+1463:PASS pick: zero weights are never picked, none -> -1
+1464:PASS zone guard: one zone (or none) -> no guard (AC5)
+1465:PASS zone guard: two zones -> ceil( n / 2 ) (1, 2, 3; none for 0)
+1466:PASS zone guard: a Rebel with a guard zone -> Guard / Zone 1
+1467:PASS zone guard: -1 -> Hunt as before
+1468:PASS zone guard: no zone on the map -> Hunt
+1469:PASS zone guard: only in a Live VIP round
+1470:PASS zone guard: a dead bot -> no order
+1471:PASS zone guard: a Special Force bot ignores the Rebel guard zone
+1472:PASS spacing active: hard in a fight task
+1473:PASS spacing active: expert in a fight task
+1474:PASS spacing active: easy and normal never (AC5)
+1475:PASS spacing active: seen 1 s ago
+1476:PASS spacing active: hit 2 s ago
+1477:PASS spacing active: an enemy known near
+1478:PASS spacing active: Server-only knowledge and no fight -> off (AC3, spawn)
+1479:PASS spacing active: seen 3 s and hit 4 s ago, nothing known -> off
+1480:PASS spacing active: an exempt task -> off
+1481:PASS spacing active: a ladder or swim -> off
+1482:PASS spacer difficulty: hard and expert only
+1483:PASS spacing radius: an open place 157 u (4 m)
+1484:PASS spacing radius: width below 128 -> 40 u
+1485:PASS spacing radius: crouch, jump, ladder, swim, drop links -> 40 u at any width
+1486:PASS spacing radius: NaN and negative width -> 40 u
+1487:PASS spacing walk: a mate 100 u ahead -> wait
+1488:PASS spacing walk: after 1.0 s waited, walk on
+1489:PASS spacing walk: a mate 100 u to the left -> lateral right
+1490:PASS spacing walk: a mate 100 u to the right -> lateral left
+1491:PASS spacing walk: a mate 200 u ahead -> nothing
+1492:PASS spacing walk: an exempt mate -> nothing
+1493:PASS spacing walk: a mate behind -> nothing
+1494:PASS spacing walk: two spacers, the lower entity index walks
+1495:PASS spacing walk: two spacers, the higher entity index waits
+1496:PASS spacing walk: the lower index never waits on a mate that is waiting (no mutual waits)
+1497:PASS spacing walk: the higher index may wait on a waiting mate
+1498:PASS spacing walk: a leader (C4 carrier, VIP) never waits
+1499:PASS spacing walk: no mates -> zero
+1500:PASS spacing walk: lateral stays within 1
+1501:PASS spacing slide: no mates -> false
+1502:PASS spacing slide: nobody within the radius -> false
+1503:PASS spacing slide: perpendicular to the aim, away from the mate
+1504:PASS spacing slide: the distance to the radius
+1505:PASS spacing slide: capped at 128 u
+1506:PASS spacing slide: mates on both sides -> the side with the larger gap
+1507:PASS spacing slide: an exempt mate is ignored
+1508:PASS nearest too close: the nearest, -1 for none
+1509:PASS nearest too close: exempt skipped
+1510:PASS spacing exempt: the holder is skipped, another mate still counts
+1511:PASS spacing exempt: the exempt holder 56 u ahead makes the bot neither wait nor step aside
+1512:PASS spacing exempt: the same mate not exempt does
+1513:PASS follow pick: nobody -> -1
+1514:PASS follow pick: easy and normal never follow
+1515:PASS follow pick: hard and expert follow, the shortest path wins
+1516:PASS follow pick: a tie goes to the lower entity index
+1517:PASS follow pick: dead is never picked
+1518:PASS follow pick: not a teammate is never picked
+1519:PASS follow pick: a holder is never picked
+1520:PASS follow pick: the VIP is never picked
+1521:PASS follow pick: on a bomb task is never picked
+1522:PASS follow pick: carries the C4 is never picked
+1523:PASS follow pick: already following is never picked
+1524:PASS follow pick: released 2.9 s ago is never picked
+1525:PASS follow pick: released 3.1 s ago is fine again
+1526:PASS follow pick: a path of 1201 u is too long
+1527:PASS follow pick: a path of 1200 u is fine
+1528:PASS follow pick: a NaN path is never picked
+1529:PASS follow active: no fight, nothing known, not advancing -> off
+1530:PASS follow active: a fight near -> on
+1531:PASS follow active: an enemy known near -> on
+1532:PASS follow active: the holder advancing -> on
+1533:PASS follow active: a dead holder -> off
+1534:PASS follow active: no shield -> off
+1535:PASS follow slot: 56 u straight behind along yaw 0, the holder's z
+1536:PASS follow slot: side +1 is 48 u to the right (yaw 0 faces +x, right is -y)
+1537:PASS follow slot: side -1 is 48 u to the left
+1538:PASS follow slot: yaw 90, right side
+1539:PASS follow slot: yaw 180, left side
+1540:PASS follow slot: negative yaw, straight behind
+1541:PASS follow slot: a NaN yaw gives the holder's position
+1542:PASS follow slot: the loose slot is 96 u behind
+1543:PASS follow check: all fine -> none
+1544:PASS follow check: the holder died
+1545:PASS follow check: the shield was dropped
+1546:PASS follow check: far from 1201 u
+1547:PASS follow check: unreachable is far
+1548:PASS follow check: a NaN distance is far
+1549:PASS follow check: a mission task ends it
+1550:PASS follow check: following not active
+1551:PASS follow check: the first match wins (dead before the rest)
+1552:PASS follow check: the end names
+1553:PASS follow flip: held 0.2 s -> no
+1554:PASS follow flip: held 0.3 s -> yes
+1555:PASS follow flip: a flip 0.5 s ago -> no
+1556:PASS follow flip: a flip 1.0 s ago -> yes
+1557:PASS follow task: desire 65, above a hunt (60), below a fight (85)
+1558:PASS shield bots: a melee-only map (fy_, aim_) -> none, in or out of a VIP round
+1559:PASS shield bots: a VIP round (as_) -> none (only the VIP, P15ba.4)
+1560:PASS shield bots: any other map and mode -> allowed
+1561:PASS shield cap rows: 0-3 -> row 0, 4-8 -> 1, 9-16 -> 2, 17-24 -> 3, 25+ -> 4, a negative count -> row 0
+1562:PASS shield cap rows: the boundaries 3/4 and 8/9
+1563:PASS shield cap rows: the boundaries 16/17 and 24/25
+1564:PASS shield cap rows: the caps are 1, 1, 2, 3, 4
+1565:PASS shield cap rows: a row outside 0..4 is clamped
+1566:PASS shield cap rows: the row names
+1567:PASS shield cap rows: a row name outside 0..4 is clamped
+1568:PASS shield cap rows: the largest cap is 4, five rows
+1569:PASS shield count: 1-3 people, roll 0 and 0.2999 -> 1, roll 0.30 and 0.9999 -> 0
+1570:PASS shield count: 1-3 people, 1000 evenly spread rolls -> 300 (+-1) shield bots, the 30 % rate
+1571:PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+1572:PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+1573:PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+1574:PASS shield count: rows 4-8, 9-16, 17-24, 25+: every value 0..cap is equally likely over 1000 rolls and none is above the cap
+1575:PASS shield count: a team of 4 (the human's case) never draws above 1
+1576:PASS shield count: NaN and a negative roll -> 0 (no shield)
+1577:PASS shield count: a roll of 1 or more -> the row's top (cap; 0 for 1-3 people)
+1578:PASS shield count: drawn per round in round modes, once per map in respawn modes
+1579:PASS shield redraw: nothing drawn yet -> draw
+1580:PASS shield redraw: the people stay in the same row (4-8) -> kept
+1581:PASS shield redraw: the people move to the row above or below -> redraw
+1582:PASS shield redraw: 16 stays in 9-16, 17 moves out
+1583:PASS shield redraw: the top row keeps a bigger team, a smaller one redraws
+1584:PASS shield redraw: the 1-3 row keeps 1 to 3 people
+1585:PASS shield pick: count 2 of 5, rolls 0 / 0 -> the first two
+1586:PASS shield pick: rolls 0.99 -> the last two, distinct
+1587:PASS shield pick: the same rolls give the same pick (deterministic, no repeat)
+1588:PASS shield pick: count 2 with one eligible bot -> one (a dead bot and the VIP never)
+1589:PASS shield pick: a C4 carrier, a kicked, a dead bot and the VIP are never picked
+1590:PASS shield pick: count 0, no candidates, null -> none
+1591:PASS shield pick: count 4 of 6 eligible -> 4 distinct
+1592:PASS shield pick: count 4 of 2 eligible -> 2 (every eligible bot)
+1593:PASS shield pick: a NaN or negative roll is the first candidate
+1594:PASS shield pick: a roll above 1 clamps to the last candidate
+1595:PASS shield spawn: count 2 -> the first two spawns take it, the third not
+1596:PASS shield spawn: count 1
+1597:PASS shield spawn: count 0 or over the count -> no
+1598:PASS shield spawn: count 4 -> the first four take it, the fifth not
+1599:PASS shield spawn: a smaller count than the carriers -> no new carrier (nobody is stripped)
+1600:PASS shield pickup: every gate passes -> true
+1601:PASS shield pickup: not allowed (as_, fy_, aim_) -> false
+1602:PASS shield pickup: not a shield -> false
+1603:PASS shield pickup: Primary slot taken -> false
+1604:PASS shield pickup: an enemy seen -> false
+1605:PASS shield pickup: the VIP -> false
+1606:PASS shield pickup: banned -> false
+1607:PASS shield pickup: the team at its count -> false
+1608:PASS shield pickup: under a count of 1 -> true
+1609:PASS shield pickup: a count of 0 -> false
+1610:PASS shield pickup: more carriers than a smaller count -> false
+1611:PASS shield pickup: 3 carriers of a count of 4 -> true
+1612:PASS shield roles: an SF carrier with a defend site hunts, never Defend / Camp
+1613:PASS shield roles: an SF carrier with no site hunts
+1614:PASS shield roles: after a plant a non-defuser SF carrier hunts (toward the known bomb), never Cover
+1615:PASS shield roles: an SF carrier near the blast escapes
+1616:PASS shield roles: a carrier who is the defuser still defuses
+1617:PASS shield roles: an SF defuser carrier who cannot make it is never Cover
+1618:PASS shield roles: a Rebel carrier after the plant goes to the plan site (Escort), never Guard / Camp
+1619:PASS shield roles: a Rebel carrier near the blast escapes
+1620:PASS shield roles: a Rebel carrier before the plant escorts the plan site as any Rebel
+1621:PASS shield roles: the C4 order of a carrier is unchanged
+1622:PASS shield roles: with shieldCarrier false the result is as before
+1623:PASS shield roles: a plain SF non-defuser still covers
+1624:PASS shield roles: a plain Rebel still guards
+1625:PASS shield roles: no order in Freeze for a carrier either
+1626:PASS navstatus: a loaded graph is Ready, building or not
+1627:PASS navstatus: not loaded and building -> Building
+1628:PASS navstatus: neither -> None
+1629:PASS navstatus: names, out of range -> empty
+1630:PASS shot news: Server notes at +0.1, +2.9 and +3.0 s keep the Radar entry and its position
+1631:PASS shot news: a Server note at +3.01 s replaces it
+1632:PASS shot news: a Radar entry is never aimed at
+1633:PASS shot news: a fresh Seen note still replaces the Radar entry
+1634:PASS shot news: a second Radar note (a new shot) moves the position and restarts the 3 s
+1635:PASS fresh shot news: none in an empty memory
+1636:PASS fresh shot news: none with only Server, Heard and Seen entries
+1637:PASS fresh shot news: with two Radar entries the newest
+1638:PASS fresh shot news: the newest is still fresh at +3.0 s
+1639:PASS fresh shot news: none when the newest is 3.01 s old
+1640:PASS fresh shot news: none when its time is not newer than after (equal included)
+1641:PASS fresh shot news: an entry newer than after is returned
+1642:tf_bot_selftest: 1022 passed, 0 failed

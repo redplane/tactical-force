@@ -1,0 +1,68 @@
+TFNAV source=mesh-generate map=as_oilrig pwf=ignored cache=missing
+TFNAV mesh start map=as_oilrig reason=no-cache
+TFNAV mesh ready map=as_oilrig areas=491 nodes=949 links=2396 jump=117 drop=249 ladder=6 crouch=54 water=0 spots=0 samples=12613 truncated=0 coarsened=0 portals=207 droppedLinks=7 seconds=0.088 worstStepMs=87.80 cache=written
+TFBOT nav=ready map=as_oilrig source=mesh-generate nodes=949
+TFVIP map zones=1 starts=1 map=as_oilrig
+TFVIP pick none (no Special Force player) round=1
+TFBOT split skipped why=one-target map=as_oilrig
+TFBOT vip-zone nodes=1 source=goal zones=1 map=as_oilrig list=[ 304 ]
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=150.0
+TFVIP pick player=6 name="Charlie" bot=1 candidates=3 round=2
+TFBOT mission slot=2 role=guard goal=zone vip=6
+TFBOT mission slot=4 role=escort goal=vip-route vip=6
+TFBOT mission slot=6 role=vip-escape goal=zone vip=6
+TFTEST bottrace slot=6 t=157.2 pos=(241 10 -348) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=159.2 pos=(459 -54 -348) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=161.2 pos=(426 175 -458) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=163.3 pos=(249 284 -539) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=165.3 pos=(246 60 -620) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=167.3 pos=(422 -43 -620) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=169.3 pos=(499 -229 -736) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=171.3 pos=(526 -236 -736) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=173.3 pos=(375 -179 -736) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=175.3 pos=(163 -252 -736) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=177.3 pos=(159 -490 -736) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=179.4 pos=(163 -729 -736) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=181.4 pos=(177 -965 -708) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=183.4 pos=(119 -1195 -619) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=185.4 pos=(-98 -1266 -620) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=187.4 pos=(-335 -1245 -620) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=189.4 pos=(-526 -1160 -620) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=191.4 pos=(-405 -992 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=193.4 pos=(-328 -848 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=195.4 pos=(-309 -907 -615) task=move goal=304 vip=1 hold=0
+TFBOT mission slot=7 role=hunt goal=none vip=6
+TFTEST bottrace slot=6 t=197.4 pos=(-293 -991 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=199.4 pos=(-263 -977 -615) task=fight goal=-1 vip=1 hold=0
+TFTEST bottrace slot=6 t=201.5 pos=(-258 -979 -615) task=fight goal=-1 vip=1 hold=0
+TFTEST bottrace slot=6 t=203.5 pos=(-254 -975 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=205.5 pos=(-329 -848 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=207.5 pos=(-355 -877 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=209.5 pos=(-274 -941 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=211.5 pos=(-331 -848 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=213.6 pos=(-317 -918 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=215.6 pos=(-311 -860 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=217.6 pos=(-356 -850 -615) task=move goal=304 vip=1 hold=0
+TFTEST bottrace slot=6 t=219.6 pos=(-276 -939 -615) task=move goal=304 vip=1 hold=0
+TFBOT mission slot=5 role=hunt goal=none vip=6
+TFVIP end-text why=vip-assassinated
+TFROUND end winner=rebel why=vip-assassinated round=2 score=1-0 t=71.6
+TFBOT mission slot=5 role=none goal=none vip=6
+TFBOT mission slot=2 role=none goal=none vip=6
+TFVIP pick player=4 name="Tango" bot=1 candidates=3 round=3
+TFBOT mission slot=4 role=vip-escape goal=zone vip=4
+TFBOT mission slot=6 role=escort goal=vip-route vip=4
+TFBOT mission slot=2 role=guard goal=zone vip=4
+TFBOT mission slot=6 role=escort goal=vip vip=4
+TFBOT mission slot=3 role=hunt goal=none vip=4
+TFBOT mission slot=7 role=hunt goal=none vip=4
+TFVIP end-text why=vip-assassinated
+TFROUND end winner=rebel why=vip-assassinated round=3 score=2-0 t=102.1
+TFBOT mission slot=7 role=none goal=none vip=4
+TFVIP pick player=6 name="Charlie" bot=1 candidates=3 round=4
+TFBOT mission slot=2 role=guard goal=zone vip=6
+TFBOT mission slot=4 role=escort goal=vip-route vip=6
+TFBOT mission slot=6 role=vip-escape goal=zone vip=6
+TFBOT mission slot=4 role=escort goal=vip vip=6
+TFBOT mission slot=4 role=escort goal=vip-route vip=6
+TFBOT mission slot=7 role=hunt goal=none vip=6
