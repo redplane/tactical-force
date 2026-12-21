@@ -1,0 +1,17 @@
+TFNAV source=mesh-generate map=de_crossfire pwf=missing cache=missing
+TFNAV mesh info: source=mesh-generate building=0 generation=1 cacheFile=present(64344 bytes) areas=291 conns=1126 ladders=2 samples=10064 nodes=677 links=1736 portals=51 coarsened=0 droppedLinks=4
+TFNAV mesh info: spots=266 spotNodes=173 spotNodesSkipped=0 camp=173 sniper=49 generation=0.057 s of which the spots phase 0.009 s
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=0 ignored=1 meshAllowed=1
+TFTEST navmesh spawn without an area at (-288 912 -1700) contents=-1
+TFTEST navmesh spawn without an area at (-192 912 -1716) contents=-1
+TFTEST navmesh spawn without an area at (-192 816 -1748) contents=-1
+TFTEST navmesh spawn without an area at (-192 720 -1780) contents=-1
+TFTEST navmesh spawn-area fail 25 of 40 spawns have an area
+TFTEST navmesh spawn-connected fail 25 of 40 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=291
+TFTEST navmesh node-limit pass nodes=677 links=1736 graph=677 wanted=677 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh camp-near-sites pass 0 goal nodes, fewest camp/sniper nodes within 1024 u of one: 0, spot nodes=173 (skipped 0) camp=173 sniper=49
+TFTEST navmesh spot-ranges pass 266 spots in the mesh, 0 inconsistencies
+TFTEST navmesh passed 6 failed 2
+TFTEST navperf pass nodes=677 searches=500 found=500 meanPathNodes=20 mean=0.016 ms worst=0.093 ms worstBatchOf8=0.237 ms partsBuild=0.066 ms (1 parts)

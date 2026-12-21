@@ -1,0 +1,13 @@
+TFNAV source=mesh-generate map=fy_dust_c11 pwf=missing cache=missing
+TFNAV mesh info: source=mesh-generate building=0 generation=1 cacheFile=present(130818 bytes) areas=526 conns=2472 ladders=4 samples=8479 nodes=1226 links=3358 portals=103 coarsened=0 droppedLinks=34
+TFNAV mesh info: spots=362 spotNodes=109 spotNodesSkipped=0 camp=109 sniper=80 generation=0.041 s of which the spots phase 0.010 s
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=0 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 36 of 36 spawns have an area
+TFTEST navmesh spawn-connected pass 36 of 36 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=526
+TFTEST navmesh node-limit pass nodes=1226 links=3358 graph=1226 wanted=1226 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh camp-near-sites pass 0 goal nodes, fewest camp/sniper nodes within 1024 u of one: 0, spot nodes=109 (skipped 0) camp=109 sniper=80
+TFTEST navmesh spot-ranges pass 362 spots in the mesh, 0 inconsistencies
+TFTEST navmesh passed 8 failed 0
+TFTEST navperf pass nodes=1226 searches=500 found=397 meanPathNodes=20 mean=0.035 ms worst=0.129 ms worstBatchOf8=0.449 ms partsBuild=0.091 ms (62 parts)

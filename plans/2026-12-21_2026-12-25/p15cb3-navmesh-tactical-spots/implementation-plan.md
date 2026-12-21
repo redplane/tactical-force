@@ -1,6 +1,6 @@
 # P15cb.3 navigation mesh tactical spots: implementation plan (developer, 2026-12-21)
 
-Status: **PLAN ONLY, waiting for the human's approval. No code written.** Design: `architecture-design.md` (architect draft, 2026-12-20; its only open point, D5, is decision 1 below). Written against the code at fork `tf-base-302` (P15cb.2, .4 and .6 merged) and assuming **P15cb.7 (the 4 096-node limit) is merged first**.
+Status: **IMPLEMENTED 2026-12-21 (see section 7).** (Plan text below as approved.) Design: `architecture-design.md` (architect draft, 2026-12-20; its only open point, D5, is decision 1 below). Written against the code at fork `tf-base-302` (P15cb.2, .4 and .6 merged) and assuming **P15cb.7 (the 4 096-node limit) is merged first**.
 
 ## 1. What the code looks like today (checked)
 
@@ -73,3 +73,21 @@ Candidates are at most 9 per area, each about 16 line traces (8 x 128 u, 8 x 4 0
 2. **A new `IWorldQuery::LineLength`** (a point trace) in the generator interface, with the double in the self-test file updated; the alternative (hull traces only) is not accurate for 4 096 u views.
 3. Approve the **two existing-test touches** above (the `BoxWorld` helper and the extended `TestNavMeshGenBudget`).
 4. **Order: P15cb.7 first, then P15cb.3.**
+
+## 7. Implemented (2026-12-21)
+
+- **Human decisions (2026-12-21, "I only care about the final result. Do it"):** 1 Variant B (spot nodes); 2 `IWorldQuery::LineLength`; 3 the two existing-test touches; 4 order P15cb.7 then P15cb.3. Recorded in `../architecture.md`.
+- Fork branch `tf/p15cb3-navmesh-tactical-spots` from `tf-base-303`; tag `tf-base-304` after the merge.
+- **As planned:** `tf_navmesh_spots.{h,cpp}`, the Spots phase (one candidate per unit; progress zones 0.86 + 0.04, spots 0.90 + 0.10), `Finish()` keeps the ranges, `kGeneratorVersion` 4, `EngineWorld::LineLength` (`UTIL_TraceLine`), `tf_dev_navmesh_show 3`, `tf_test_navmesh` checks 7 and 8, the log fields, `TACTICAL_FORCE.md`.
+- **Differences (flagged):** (1) `Classify` takes the 8 view lengths only (a direction under 128 u is blocked: one trace per direction instead of two). (2) Variant B is behind `CompileParams::spotNodes` (default **false**, on in `tf_nav_world.cpp`): the existing compile test (flags on the area node) stays unchanged, the new tests cover both. (3) An area node reserves one of its 8 links per spot node (the surplus nearest-octant link is counted in `droppedLinks`). (4) The spots of an area keep a 64 u spacing against **every** earlier spot (a 64 u cell hash, `Spacing`), not only inside the area. (5) At most one exposed spot per area, only when it has no cover spot. (6) Extra test-build tooling: `tf_test_bot_campcam`; the `TFBOT camp pick` / `TFBOT camp arrived` lines (both builds; `CTfBot::m_campArrived`, `CampArrivedNode()`); `GenStats::spotSeconds` and the `spotSeconds` / `generation ... spots phase` log fields.
+- **Existing tests touched:** only `BoxWorld` (the new method) and the extended `TestNavMeshGenBudget` (one added check). No expectation changed.
+- **Results:** `tf_navmesh_selftest` **233 passed / 0 failed** (was 187), `tf_nav_selftest` 153 / 0, `tf_bot_selftest` 1 032 / 0 (`evidence/fy_dust_c11-selftests-233-0-153-0-1032-0.log`). `tf_test_navmesh` 8 / 8 on `fy_dust_c11`, `de_dust2_cz`, `as_oilrig` (pwf ignored); `de_crossfire` 6 / 2 (the P15cb.7 spawn finding, unchanged). Real build clean; `smoke-map` on `fy_dust_c11` (cache rebuilt) and `de_dust2_cz` (waypoints win): `engine log OK (0 warnings)`.
+- **Measured:** | map | areas | spots | spot nodes (camp / sniper) | nodes | generation | of which spots phase |
+  |---|---|---|---|---|---|---|
+  | fy_dust_c11 | 526 | 362 | 109 (109 / 80) | 1 226 | 0.041 s | 0.010 s (24 %) |
+  | de_dust2_cz | 620 | 352 | 200 (200 / 66) | 1 277 | 0.065 s | 0.015 s (23 %) |
+  | as_oilrig | 496 | 383 | 233 (233 / 32) | 1 218 | 0.086 s | 0.014 s (16 %) |
+  | de_crossfire | 291 | 266 | 173 (173 / 49) | 677 | 0.057 s | 0.009 s (16 %) |
+  Target under 30 %: met. Cache `fy_dust_c11` 124 664 to 130 818 bytes. Search cost with the spot nodes (`tf_test_navperf`): worst 0.13 ms, batch of 8 0.45 ms (limits 2 / 8 ms). Node counts far under 4 096 (the plan expected up to 2 400).
+- **Bots use the spots** (MP, 8 bots, `de_dust2_cz`, pwf ignored, default mission mode; `evidence/mp-8-bots-de_dust2_cz-*.log`): every `TFBOT camp pick` names a spot node (ids 1 214 to 1 272, above the 1 077 area/portal/take-off nodes) with `camp=1`, many `sniper=1`; `TFBOT camp arrived` / `TFTEST campcam` show bots standing 27 to 46 u from the spot node (for example slot 4 at node 1 269, floor (1 572 3 036 137), bot (1 573 3 004 173); slot 2 at node 1 234; slot 5 at node 1 250). Before this task the pick was an area centre up to 384 u from any real hiding place. Screenshots (checked by eye): `bot-at-camp-spot-node-1269.jpg`, `-b.jpg`, `bot-at-camp-spot-node-1234.jpg`: the spot posts drawn by `tf_dev_navmesh_show 3` next to the crate corners where the bots stand. The camp camera is the host's first-person view placed behind the bot, so the bot is small in the frame.
+- **Limits / not done:** the spot post colours of `show 3` render pale (white / cyan) in the screenshots; the generator was not tuned beyond the design rules (the 128 u reach makes many corners of small areas count as cover; the cap of 2 per area and the 64 u spacing keep the counts sane).
