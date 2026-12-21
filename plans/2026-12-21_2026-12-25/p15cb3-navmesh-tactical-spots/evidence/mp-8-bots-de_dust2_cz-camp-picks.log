@@ -1,0 +1,37 @@
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFBOT camp pick slot=2 node=1272 camp=1 sniper=0 floor=(-2068 2980 32) fromSite=611 candidates=31
+TFBOT camp pick slot=4 node=1256 camp=1 sniper=0 floor=(620 2644 96) fromSite=562 candidates=15
+TFBOT camp pick slot=6 node=1254 camp=1 sniper=0 floor=(-896 2632 -44) fromSite=642 candidates=31
+TFBOT camp pick slot=8 node=1255 camp=1 sniper=1 floor=(532 2676 96) fromSite=655 candidates=15
+TFBOT camp arrived slot=8 node=1255 dist=46 origin=(503 2640 132)
+TFBOT camp pick slot=2 node=1258 camp=1 sniper=1 floor=(-1452 2844 0) fromSite=184 candidates=31
+TFBOT camp arrived slot=4 node=1256 dist=45 origin=(665 2647 132)
+TFBOT camp pick slot=4 node=1262 camp=1 sniper=0 floor=(852 2724 96) fromSite=397 candidates=15
+TFBOT camp pick slot=8 node=1261 camp=1 sniper=1 floor=(444 2724 159) fromSite=754 candidates=15
+TFBOT camp pick slot=6 node=1230 camp=1 sniper=0 floor=(-2052 2388 0) fromSite=593 candidates=31
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=1 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 40 of 40 spawns have an area
+TFTEST navmesh spawn-connected pass 40 of 40 spawns in the largest part
+TFTEST navmesh zone-goals pass 2 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=620
+TFTEST navmesh node-limit pass nodes=1277 links=3385 graph=1277 wanted=1277 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh camp-near-sites pass 52 goal nodes, fewest camp/sniper nodes within 1024 u of one: 20, spot nodes=200 (skipped 0) camp=200 sniper=66
+TFTEST navmesh spot-ranges pass 352 spots in the mesh, 0 inconsistencies
+TFTEST navmesh passed 8 failed 0
+TFNAV mesh info: source=mesh-generate building=0 generation=1 cacheFile=present(135516 bytes) areas=620 conns=2460 ladders=0 samples=13119 nodes=1277 links=3385 portals=76 coarsened=0 droppedLinks=4
+TFNAV mesh info: spots=352 spotNodes=200 spotNodesSkipped=0 camp=200 sniper=66
+TFBOT camp pick slot=4 node=1237 camp=1 sniper=0 floor=(572 2364 40) fromSite=589 candidates=15
+TFBOT camp pick slot=8 node=1270 camp=1 sniper=1 floor=(1572 2956 137) fromSite=647 candidates=15
+TFBOT camp pick slot=8 node=1270 camp=1 sniper=1 floor=(1572 2956 137) fromSite=647 candidates=15
+TFBOT camp pick slot=4 node=1255 camp=1 sniper=1 floor=(532 2676 96) fromSite=655 candidates=15
+TFBOT camp pick slot=2 node=1231 camp=1 sniper=1 floor=(-1380 2556 9) fromSite=199 candidates=31
+TFBOT camp pick slot=8 node=1214 camp=1 sniper=1 floor=(1732 2268 49) fromSite=612 candidates=15
+TFBOT camp pick slot=4 node=1269 camp=1 sniper=1 floor=(1572 3036 137) fromSite=710 candidates=15
+TFBOT camp arrived slot=8 node=1214 dist=44 origin=(1737 2225 86)
+TFBOT camp pick slot=2 node=1258 camp=1 sniper=1 floor=(-1452 2844 0) fromSite=184 candidates=31
+TFBOT camp pick slot=8 node=1266 camp=1 sniper=0 floor=(1048 2964 128) fromSite=511 candidates=15
+TFTEST navperf pass nodes=1277 searches=400 found=400 meanPathNodes=31 mean=0.027 ms worst=0.096 ms worstBatchOf8=0.308 ms partsBuild=0.084 ms (4 parts)
+TFBOT camp arrived slot=8 node=1266 dist=48 origin=(1065 2920 164)
+TFBOT camp pick slot=4 node=1270 camp=1 sniper=1 floor=(1572 2956 137) fromSite=647 candidates=15
+TFBOT camp pick slot=2 node=1276 camp=1 sniper=1 floor=(-2024 3108 32) fromSite=649 candidates=31
+TFBOT camp pick slot=8 node=1266 camp=1 sniper=0 floor=(1048 2964 128) fromSite=511 candidates=15

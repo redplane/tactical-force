@@ -326,7 +326,7 @@ still present: `TFNAV source=waypoints ... cache=not-read`, `nodes=477`), MP `as
 |---|---|---|---|
 | **P15cb.1** navigation mesh core: data model, cache file, waypoints-win source choice, mesh -> graph compiler (pure) | `p15cb1-navmesh-core/` | none (builds on P14b) | READY (section 0 decided 2026-12-20) |
 | **P15cb.2** mesh generator and world integration (sampling, areas, links, zones, cache, background build, SP NPCs, debug draw) | `p15cb2-navmesh-generator/` | P15cb.1 | READY after P15cb.1 |
-| **P15cb.3** tactical spots (hiding and sniper spots -> camp / sniper nodes) | `p15cb3-navmesh-tactical-spots/` | P15cb.2 | READY after P15cb.2 (may run in parallel with P15cb.4) |
+| **P15cb.3** tactical spots (hiding and sniper spots -> camp / sniper nodes) | `p15cb3-navmesh-tactical-spots/` | P15cb.2 | **IMPLEMENTED** (human 2026-12-21: Variant B, one leaf spot node per cover or sniper spot, at most 2 per area; `IWorldQuery::LineLength` approved; the two test touches approved) |
 | **P15cb.4** bots play on the mesh (wake-up, mission vs kill-enemies evidence in MP, R1 evidence) | `p15cb4-bots-on-navmesh/` | P15cb.2 | READY after P15cb.2 |
 | **P15cb.6** crouch-jump links (generator, compiler, bot and NPC actuators, the ledge take-off probe) | `p15cb6-crouch-jump-links/` | P15cb.2 (best after P15cb.4: both touch `tf_bot.cpp`) | **PLAN WRITTEN, waiting for the human** (Q9 reversed, see section 0) |
 | **P15cb.7** raise the route-node limit (4 096 for graphs, 1 024 for `.pwf`), count and log skipped nodes | `p15cb7-node-limit/` | P15cb.2 .4 .6 | **IMPLEMENTED** (human 2026-12-21: limit 4 096, `.pwf` parser stays 1 024, tests approved, spots Variant B, `IWorldQuery::LineLength` approved) |
