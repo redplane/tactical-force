@@ -1,0 +1,11 @@
+TFNAV source=mesh-generate map=de_dust2_cz pwf=ignored cache=missing
+TFNAV mesh ready map=de_dust2_cz areas=620 nodes=1077 links=2986 jump=164 cjump=54 drop=324 ladder=0 crouch=2 water=0 spots=0 samples=13119 truncated=0 coarsened=0 portals=76 anchors=381 anchorsSkipped=0 portalsSkipped=0 nodesSkipped=0 droppedLinks=3 seconds=0.061 worstStepMs=60.83 cache=written
+TFBOT nav=ready map=de_dust2_cz source=mesh-generate nodes=1077
+TFTEST navperf pass nodes=1077 searches=1000 found=998 meanPathNodes=32 mean=0.027 ms worst=0.098 ms worstBatchOf8=0.382 ms partsBuild=0.090 ms (3 parts)
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=1 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 40 of 40 spawns have an area
+TFTEST navmesh spawn-connected pass 40 of 40 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=620
+TFTEST navmesh node-limit pass nodes=1077 links=2986 graph=1077 wanted=1077 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh passed 6 failed 0

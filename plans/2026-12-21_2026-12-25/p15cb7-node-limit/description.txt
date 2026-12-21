@@ -1,0 +1,13 @@
+P15cb.7 - Raise the 1 024 route-node limit of the navigation graph
+
+Request (human, 2026-12-21, relayed by the coordinator): raise the 1 024 route-node limit. Background: with take-off nodes and portals, fy_dust_c11 and
+de_dust2_cz (waypoint file ignored) sit at 1 024 of 1 024 nodes, and a larger map would silently lose portals.
+
+Acceptance (draft, from the plan):
+- The graph (tf_nav::Graph) holds more nodes than 1 024; the limit is chosen from measured node counts of the maps in the agent dist.
+- The SyPB .pwf format and its parser keep reading existing files unchanged (the format limit of 1 024 stays in the parser).
+- A node, take-off node or portal that does not fit is counted and logged (TFNAV mesh line and a warning line), never skipped silently.
+- Cost (memory, A* and parts-cache time per frame with 6 to 8 bots, cache file) is measured and reported.
+- The existing tests that must change are listed in implementation-plan.md and approved by the human first.
+
+Depends on: P15cb.2, P15cb.4, P15cb.6 (merged). Blocks: P15cb.3 (tactical spot nodes add nodes).
