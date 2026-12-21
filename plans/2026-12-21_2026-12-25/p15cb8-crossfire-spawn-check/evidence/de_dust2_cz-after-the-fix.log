@@ -1,0 +1,9 @@
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=1 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 40 of 40 spawns have an area
+TFTEST navmesh spawn-connected pass 40 of 40 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=620
+TFTEST navmesh node-limit pass nodes=1277 links=3385 graph=1277 wanted=1277 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh camp-near-sites pass 0 goal nodes, fewest camp/sniper nodes within 1024 u of one: 0, spot nodes=200 (skipped 0) camp=200 sniper=66
+TFTEST navmesh spot-ranges pass 352 spots in the mesh, 0 inconsistencies
+TFTEST navmesh passed 8 failed 0
