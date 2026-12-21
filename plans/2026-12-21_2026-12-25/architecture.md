@@ -329,6 +329,7 @@ still present: `TFNAV source=waypoints ... cache=not-read`, `nodes=477`), MP `as
 | **P15cb.3** tactical spots (hiding and sniper spots -> camp / sniper nodes) | `p15cb3-navmesh-tactical-spots/` | P15cb.2 | READY after P15cb.2 (may run in parallel with P15cb.4) |
 | **P15cb.4** bots play on the mesh (wake-up, mission vs kill-enemies evidence in MP, R1 evidence) | `p15cb4-bots-on-navmesh/` | P15cb.2 | READY after P15cb.2 |
 | **P15cb.6** crouch-jump links (generator, compiler, bot and NPC actuators, the ledge take-off probe) | `p15cb6-crouch-jump-links/` | P15cb.2 (best after P15cb.4: both touch `tf_bot.cpp`) | **PLAN WRITTEN, waiting for the human** (Q9 reversed, see section 0) |
+| **P15cb.7** raise the route-node limit (4 096 for graphs, 1 024 for `.pwf`), count and log skipped nodes | `p15cb7-node-limit/` | P15cb.2 .4 .6 | **IMPLEMENTED** (human 2026-12-21: limit 4 096, `.pwf` parser stays 1 024, tests approved, spots Variant B, `IWorldQuery::LineLength` approved) |
 | P15cb.5 runtime learning (danger per area from deaths) | not created | P15cb.4 | **proposed, not scheduled** (Q1, decided 2026-12-20) |
 
 Fork: each task branches `tf/p15cbN-<slug>` from the latest `tf-base-N` (`tf-base-294` today) and tags `tf-base-N+1`; hl branches

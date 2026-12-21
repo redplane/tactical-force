@@ -1,0 +1,11 @@
+TFNAV source=mesh-generate map=de_crossfire pwf=missing cache=missing
+TFNAV mesh ready map=de_crossfire areas=291 nodes=504 links=1392 jump=60 cjump=14 drop=154 ladder=2 crouch=3 water=0 spots=0 samples=10064 truncated=0 coarsened=0 portals=51 anchors=158 anchorsSkipped=0 portalsSkipped=0 nodesSkipped=0 droppedLinks=2 seconds=0.049 worstStepMs=49.35 cache=written
+TFBOT nav=ready map=de_crossfire source=mesh-generate nodes=504
+TFTEST navperf pass nodes=504 searches=1000 found=1000 meanPathNodes=20 mean=0.012 ms worst=0.056 ms worstBatchOf8=0.184 ms partsBuild=0.053 ms (1 parts)
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=0 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area fail 25 of 40 spawns have an area
+TFTEST navmesh spawn-connected fail 25 of 40 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=291
+TFTEST navmesh node-limit pass nodes=504 links=1392 graph=504 wanted=504 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh passed 4 failed 2

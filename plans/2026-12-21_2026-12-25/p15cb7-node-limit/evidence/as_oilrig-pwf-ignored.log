@@ -1,0 +1,11 @@
+TFNAV source=mesh-generate map=as_oilrig pwf=ignored cache=missing
+TFNAV mesh ready map=as_oilrig areas=496 nodes=985 links=2407 jump=124 cjump=79 drop=317 ladder=6 crouch=16 water=0 spots=0 samples=12893 truncated=0 coarsened=0 portals=132 anchors=345 anchorsSkipped=0 portalsSkipped=0 nodesSkipped=0 droppedLinks=8 seconds=0.074 worstStepMs=73.96 cache=written
+TFBOT nav=ready map=as_oilrig source=mesh-generate nodes=985
+TFTEST navperf pass nodes=985 searches=1000 found=980 meanPathNodes=29 mean=0.029 ms worst=0.090 ms worstBatchOf8=0.450 ms partsBuild=0.077 ms (10 parts)
+TFTEST navmesh r1-source pass source=mesh-generate pwfValid=1 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 36 of 36 spawns have an area
+TFTEST navmesh spawn-connected pass 34 of 36 spawns in the largest part
+TFTEST navmesh zone-goals pass 1 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=496
+TFTEST navmesh node-limit pass nodes=985 links=2407 graph=985 wanted=985 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh passed 6 failed 0
