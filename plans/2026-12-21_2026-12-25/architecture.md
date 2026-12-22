@@ -339,3 +339,40 @@ Fork: each task branches `tf/p15cbN-<slug>` from the latest `tf-base-N` (`tf-bas
 
 After approval, the human may want R1 in the wiring blocks of `CLAUDE.md` and the three agents ("a map's SyPB waypoint file always wins over the
 generated navigation mesh; the mesh is only the fallback"); the architect proposes that line and applies it only on the human's word.
+
+## P15cc: kill cam fixes and the player model's look up / look down (architect, 2026-12-22)
+
+Goal and stories: `goal.md` and `features.md` (section P15cc), approved by the human 2026-12-22. Code read at fork `d77b0fa7` (tf-base-307). Stack
+unchanged; no database, no environment variable, no engine change. Designs: `p15cc*/architecture-design.md`.
+
+### Root causes found
+
+| Task | Cause (file:line at tf-base-307) |
+|---|---|
+| P15cc.6 pitch | `server/animating.cpp:168` maps the aim pitch with Half-Life's sign (`SetBlending( 0, angles.x * 3 )`); the shipped CS player models (`XR -90..90`) are authored for CS's inverted mapping (255 = down) |
+| P15cc.2 killer vanishes | `tf_killcam_server::InKillcam` (`server/tf_killcam_server.cpp:765`) is true from the kill (viewer set in `OnKilled`), so `AddToFullPack` (`server/client.cpp:1450`) and `DropsEntity` drop every live player and entity during the 1.5 s death hold |
+| P15cc.3 stray shells | not the kill cam: `client/tf_delayed_shells.cpp:76-91` places delayed casings (AWP, Scout, M3, Serbu, XM1014) at the shooter's stale client entity when he is not in the packet (P13q / PVS; the event still arrives), with an inverted pitch; `client/events/base_game_event.cpp:45` ejects casings of undrawn shooters |
+| P15cc.5 own gun loud | `client/tf_killcam_client.cpp:303` plays each replayed shot on the shooter's slot; the victim's slot is the listener, which the engine plays at full volume at the camera (`s_main.c:564`, `cl_frame.c:1350`) |
+| P15cc.4 no scope | the recording has no fov / weapon (`server/tf_killcam_server.cpp:188`); the scope state reads only the live (dead) player (`client/hud_sniper_scope.cpp:309`); the HUD returns before the overlay in a replay (`client/hud_redraw.cpp:134`) |
+| P15cc.1 no grenade | grenades are never recorded (P15ca.14 K7) and live ones are dropped for a watcher (P15ca.18.3) |
+
+### Module map changes (fork)
+
+- `game_shared/weapons/tf_player_anim`: `AimPitchBlend` (P15cc.6).
+- `game_shared/weapons/tf_shells`: `CasingAllowed`, `RemoteViewPitch` (P15cc.3); `client/tf_delayed_shells` keeps the weapon key.
+- `game_shared/tf_killcam`: `HidesLiveEntities` (P15cc.2), `ReplaySoundEntity` and the shot sound values (P15cc.5), `Sample` fov / weapon / on-ground,
+  `ReplayScoped`, `ReplayFov` (P15cc.4), grenade wire and selection (P15cc.1).
+- `server/tf_killcam_server`: `InKillcam` by playback (P15cc.2), records fov (P15cc.4) and grenades (P15cc.1); `server/tf_player_grenade` hooks.
+- `client/tf_killcam_client`: positioned replay sounds (P15cc.5), `CurrentZoom` (P15cc.4), grenade tracks (P15cc.1); `client/hud_sniper_scope`,
+  `hud_update`, `hud_redraw` read the replay zoom.
+
+### Order and overlap
+
+Human order: P15cc.6, .2, .3, .5, .4, .1. P15cc.6 and P15cc.3 touch no kill cam file (P15cc.3 adds one `Clear()` call in the kill cam client) and can
+run in parallel with the others. P15cc.2, .5, .4, .1 all change `tf_killcam.*` and the kill cam server / client: merged one after the other, each
+rebased on the previous; .4 and .1 both extend the wire (sample size 46 in .4; new message types 10 and 11 in .1).
+
+### Questions (resolved; designs approved by the human 2026-12-22)
+
+- Q6.1 (P15cc.6): fix the zombie (player-model NPC, same CS rig, same mirror) too? **Answer (human, 2026-12-22): "Fix it"** (in P15cc.6).
+- Q1.1 (P15cc.1): the banner of a grenade kill names the grenade? **Answer (human, 2026-12-22): "Fix it"** (in P15cc.1).

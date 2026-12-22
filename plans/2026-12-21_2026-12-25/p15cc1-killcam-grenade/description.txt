@@ -1,0 +1,31 @@
+P15cc.1: The kill cam shows the grenade (Must)
+
+Feature: F15cc.1 (features.md, section P15cc). Goal: ../goal.md (approved by the human 2026-12-22).
+Depends on: none (builds on P15ca.14 and P15ca.18 to P15ca.18.5, P13q). Build order (human, Q7): P15cc.6, .2, .3, .5, .4, .1.
+Single-player / multiplayer: MP only: single-player has no kill cam (P15ca.14 K10); nothing to mirror.
+
+THE HUMAN'S REPORT (2026-12-22, verbatim): see ../goal.md, section P15cc.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player killed by a grenade, I want to see the grenade in the replay so that I understand what killed me and where it came from.
+- Given a human is killed by another player's explosive grenade (human or bot thrower), when his replay plays, then the grenade is drawn from the
+  moment it leaves the thrower's hand, through its flight and every bounce, to its explosion, at the positions it really had.
+- Given that replay, then the grenade's bounce sounds and explosion sound are heard from where they happened, and the explosion effect is seen where
+  it went off.
+- Given the killing grenade was out of the killer's sight for part of its flight (behind a wall, around a corner), then it is still shown for its whole
+  flight (it is the cause of death, as the victim's own body is).
+- Given another grenade (another player's frag, a flashbang, any other grenade type) was in the air during the replay window, then it is shown only
+  while the killer could see it (the anti-wallhack rule used for players), with its sounds and effect when seen.
+- Given a flashbang goes off in the killer's view during the replay, then the watcher sees the flash's world effect but is not blinded.
+- Given the final kill cam ends a round with a grenade kill, then every watcher sees the grenade the same way.
+- Given the thrower dies or disconnects before his grenade explodes, then the replay still shows it.
+- Edge: the grenade was thrown before the replay window began: it is shown from the window's start at its recorded position. A grenade kill by a
+  grenade thrown by the victim himself is a suicide: no kill cam (unchanged).
+- Out: other projectiles (none exist today); a dropped C4 or bomb; the P15r view tilt during the pin pull and throw.
+
+ALWAYS
+- Anti-wallhack (P13q, P15ca.14 K9 / F8) is kept: no client is sent a player, grenade or other entity he could not see.
+- Outside what this task names, the kill cam and the live game are unchanged (timeline, skip, banner, final kill cam rules, the P15ca.18.3 / .18.4
+  "only the past" rule, tf_killcam 0).
+- Evidence (test build): a bot kills the host with a frag grenade (personal kill cam) and a round won by a grenade kill (final kill cam); screenshots of the grenade in flight and its explosion in the replay; a case with the grenade out of the killer's sight; a log showing what was sent.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
