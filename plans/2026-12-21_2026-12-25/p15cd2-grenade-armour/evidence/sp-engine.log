@@ -1,0 +1,70 @@
+tf_armour_selftest: 38 passed, 0 failed
+tf_grenade_selftest: 173 passed, 0 failed
+tf_damage_kind_selftest: 19 passed, 0 failed
+TFARMOUR stage=head-kevlar victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 120 (model 120 of 120, head not protected) armour left 100.0 (model 100.0) kind kevlar (model kevlar)
+TFARMOUR hit p=1 group=1 kind=kevlar-helmet dmgkind=bullet dmg=120.0 health-60.0 armour-30.0 left=70.0
+TFARMOUR stage=head-helmet victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 60 (model 60 of 120, head protected) armour left 70.0 (model 70.0) kind kevlar-helmet (model kevlar-helmet)
+TFARMOUR hit p=1 group=2 kind=kevlar dmgkind=bullet dmg=30.0 health-15.0 armour-7.5 left=92.5
+TFARMOUR stage=chest victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 15 (model 15 of 30, protected) armour left 92.5 (model 92.5) kind kevlar (model kevlar)
+TFARMOUR hit p=1 group=3 kind=kevlar-helmet dmgkind=bullet dmg=37.5 health-18.8 armour-9.4 left=90.6
+TFARMOUR stage=stomach victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 18 (model 18 of 38, protected) armour left 90.6 (model 90.6) kind kevlar-helmet (model kevlar-helmet)
+TFARMOUR hit p=1 group=4 kind=kevlar dmgkind=bullet dmg=30.0 health-15.0 armour-7.5 left=92.5
+TFARMOUR stage=arm victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 15 (model 15 of 30, protected) armour left 92.5 (model 92.5) kind kevlar (model kevlar)
+TFARMOUR stage=leg victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 22 (model 22 of 22, legs not protected) armour left 100.0 (model 100.0) kind kevlar-helmet (model kevlar-helmet)
+TFARMOUR hit p=1 group=0 kind=kevlar dmgkind=explosion dmg=100.0 health-98.0 armour-1.0 left=99.0
+TFARMOUR stage=blast victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 98 (model 98 of 100, explosion: armour absorbs 2 %) armour left 99.0 (model 99.0) kind kevlar (model kevlar)
+TFARMOUR hit p=1 group=0 kind=kevlar dmgkind=explosion dmg=100.0 health-98.0 armour-1.0 left=99.0
+TFARMOUR stage=explosion-kevlar victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 98 (model 98 of 100, explosion: health 98) armour left 99.0 (model 99.0) kind kevlar (model kevlar)
+TFARMOUR hit p=1 group=0 kind=kevlar-helmet dmgkind=explosion dmg=100.0 health-98.0 armour-1.0 left=99.0
+TFARMOUR stage=explosion-helmet victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 98 (model 98 of 100, explosion: health 98, helmet kept) armour left 99.0 (model 99.0) kind kevlar-helmet (model kevlar-helmet)
+TFARMOUR stage=concussion-kevlar victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 15 (model 15 of 15, concussion: not absorbed, no wear) armour left 100.0 (model 100.0) kind kevlar (model kevlar)
+TFARMOUR stage=concussion-helmet victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 15 (model 15 of 15, concussion: not absorbed, no wear) armour left 100.0 (model 100.0) kind kevlar-helmet (model kevlar-helmet)
+TFGREN throw w=34 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=22 p=1
+TFGREN explode ent=22 w=34 fuse=60.00 radius=315.0 dmg=150.0 hits=1 owner=1 kind=frag at=(246 2426 -72)
+TFGREN throw w=34 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=29 p=1
+TFGREN explode ent=29 w=34 fuse=60.00 radius=315.0 dmg=150.0 hits=1 owner=1 kind=frag at=(246 2426 -72)
+TFARMOUR hit p=1 group=0 kind=kevlar dmgkind=explosion dmg=135.4 health-132.7 armour-1.4 left=98.6
+TFGREN throw w=34 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=30 p=1
+TFGREN explode ent=30 w=34 fuse=60.00 radius=315.0 dmg=150.0 hits=1 owner=1 kind=frag at=(246 2426 -72)
+TFARMOUR hit p=1 group=0 kind=kevlar-helmet dmgkind=explosion dmg=135.9 health-133.2 armour-1.4 left=98.6
+TFARMOUR stage=grenade-frag victim=human rules=single-player pass=1 M61 1 m away: health lost bare 135, Kevlar 132, Kevlar + Helmet 133 (armour after 98.6)
+TFGREN throw w=35 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=40 p=1
+TFGREN explode ent=40 w=35 fuse=60.00 radius=590.5 dmg=15.0 hits=5 owner=1 kind=flash at=(246 2426 -72)
+TFGREN throw w=35 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=41 p=1
+TFGREN explode ent=41 w=35 fuse=60.00 radius=590.5 dmg=15.0 hits=5 owner=1 kind=flash at=(246 2426 -72)
+TFGREN throw w=35 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=44 p=1
+TFGREN explode ent=44 w=35 fuse=60.00 radius=590.5 dmg=15.0 hits=5 owner=1 kind=flash at=(246 2426 -72)
+TFARMOUR stage=grenade-flash victim=human rules=single-player pass=1 flashbang 1 m away: health lost bare 13, Kevlar 13, Kevlar + Helmet 13 (armour after 100.0)
+TFARMOUR stage=fall victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 50 (model 50 of 50, fall never reduced) armour left 100.0 (model 100.0) kind kevlar-helmet (model kevlar-helmet)
+TFARMOUR stage=drown victim=human rules=single-player pass=1 armour 100 kind kevlar-helmet -> health lost 20 (model 20 of 20, drowning never reduced) armour left 100.0 (model 100.0) kind kevlar-helmet (model kevlar-helmet)
+TFARMOUR hit p=1 group=0 kind=kevlar dmgkind=other dmg=40.0 health-20.0 armour-10.0 left=90.0
+TFARMOUR stage=generic victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 20 (model 20 of 40, no TraceAttack: generic, protected) armour left 90.0 (model 90.0) kind kevlar (model kevlar)
+TFARMOUR hit p=1 group=2 kind=none dmgkind=bullet dmg=30.0 health-15.0 armour-7.5 left=22.5
+TFARMOUR stage=no-kind-body victim=human rules=single-player pass=1 armour 30 kind none -> health lost 15 (model 15 of 30, battery armour protects the body) armour left 22.5 (model 22.5) kind none (model none)
+TFARMOUR stage=no-kind-head victim=human rules=single-player pass=1 armour 30 kind none -> health lost 120 (model 120 of 120, battery armour does not protect the head) armour left 30.0 (model 30.0) kind none (model none)
+TFARMOUR hit p=1 group=2 kind=kevlar-helmet dmgkind=bullet dmg=100.0 health-90.0 armour-5.0 left=0.0
+TFARMOUR stage=run-out-body victim=human rules=single-player pass=1 armour 5 kind kevlar-helmet -> health lost 90 (model 90 of 100, armour 5 runs out) armour left 0.0 (model 0.0) kind none (model none)
+TFARMOUR stage=run-out-head victim=human rules=single-player pass=1 armour 0, head hit 30 x4 -> health lost 120 (want 120)
+TFARMOUR hit p=1 group=2 kind=kevlar dmgkind=bullet dmg=130.0 health-65.0 armour-32.5 left=67.5
+TFARMOUR stage=multipellet victim=human rules=single-player pass=1 head 120 + chest 10 in one ApplyMultiDamage with Kevlar: the last pellet's group (chest) decides -> health lost 65 (model 65)
+TFARMOUR hit p=1 group=2 kind=kevlar dmgkind=bullet dmg=30.0 health-15.0 armour-7.5 left=92.5
+TFARMOUR stage=penetration victim=human rules=single-player pass=1 armour 100 kind kevlar -> health lost 15 (model 15 of 30, penetration 1.0 -> the plain CS ratio) armour left 92.5 (model 92.5) kind kevlar (model kevlar)
+TFARMOUR stage=penetration-hook victim=human rules=single-player pass=1 PenetrationFor = 1.00 (Q-PEN: 1.0 for every weapon)
+TFARMOUR all victim=human rules=single-player stages=23 failed=0
+TFGREN throw w=34 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=22 p=1
+TFGREN explode ent=22 w=34 fuse=60.00 radius=315.0 dmg=150.0 hits=1 owner=1 kind=frag at=(246 2426 -72)
+TFGREN throw w=34 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=29 p=1
+TFGREN explode ent=29 w=34 fuse=60.00 radius=315.0 dmg=150.0 hits=1 owner=1 kind=frag at=(246 2426 -72)
+TFARMOUR hit p=1 group=0 kind=kevlar dmgkind=explosion dmg=135.5 health-132.8 armour-1.4 left=98.6
+TFGREN throw w=34 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=30 p=1
+TFGREN explode ent=30 w=34 fuse=60.00 radius=315.0 dmg=150.0 hits=1 owner=1 kind=frag at=(246 2426 -72)
+TFARMOUR hit p=1 group=0 kind=kevlar-helmet dmgkind=explosion dmg=135.5 health-132.8 armour-1.4 left=98.6
+TFARMOUR stage=grenade-frag victim=human rules=single-player pass=1 M61 1 m away: health lost bare 135, Kevlar 132, Kevlar + Helmet 132 (armour after 98.6)
+TFGREN throw w=35 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=40 p=1
+TFGREN explode ent=40 w=35 fuse=60.00 radius=590.5 dmg=15.0 hits=5 owner=1 kind=flash at=(246 2426 -72)
+TFGREN throw w=35 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=41 p=1
+TFGREN explode ent=41 w=35 fuse=60.00 radius=590.5 dmg=15.0 hits=5 owner=1 kind=flash at=(246 2426 -72)
+TFGREN throw w=35 why=armourtest pos=(245.8 2426.0 -72.0) vel=(0.0 0.0 0.0) speed=0.0 fuse=60.00 ent=44 p=1
+TFGREN explode ent=44 w=35 fuse=60.00 radius=590.5 dmg=15.0 hits=5 owner=1 kind=flash at=(246 2426 -72)
+TFARMOUR stage=grenade-flash victim=human rules=single-player pass=1 flashbang 1 m away: health lost bare 13, Kevlar 13, Kevlar + Helmet 13 (armour after 100.0)
+REG_END 
