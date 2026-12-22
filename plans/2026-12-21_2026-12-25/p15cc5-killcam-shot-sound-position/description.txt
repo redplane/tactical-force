@@ -1,0 +1,25 @@
+P15cc.5: Kill cam shots are heard from where they were fired (Must)
+
+Feature: F15cc.5 (features.md, section P15cc). Goal: ../goal.md (approved by the human 2026-12-22).
+Depends on: none (builds on P15ca.14 and P15ca.18 to P15ca.18.5). Build order (human, Q7): P15cc.6, .2, .3, .5, .4, .1.
+Single-player / multiplayer: MP only: single-player has no kill cam (P15ca.14 K10).
+
+THE HUMAN'S REPORT (2026-12-22, verbatim): see ../goal.md, section P15cc.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player watching the replay, I want every shot to sound from where it was fired so that my own gun is not loud next to the killer's ear.
+- Repro (human): the victim fired and was killed; in the replay his own gun sounded very loud, not from his position.
+- Given a replay, then every replayed shot (the victim's, every other replayed player's) is heard from the shooter's recorded position, with the
+  direction and distance falloff the live game uses as heard from the killer's camera.
+- Given the killer's own shots, then they sound as he heard them in first person in the live game.
+- Given a far shooter, then his shots are quieter than a near one's, as in the live game; the victim's own shots are never louder than the same shot
+  at that distance in the live game.
+- No new sounds are added (footsteps, reloads and impacts are not replayed).
+- Covered for the personal and the final kill cam, and for a silenced weapon if one fires in the window.
+
+ALWAYS
+- Anti-wallhack (P13q, P15ca.14 K9 / F8) is kept: no client is sent a player, grenade or other entity he could not see.
+- Outside what this task names, the kill cam and the live game are unchanged (timeline, skip, banner, final kill cam rules, the P15ca.18.3 / .18.4
+  "only the past" rule, tf_killcam 0).
+- Evidence (test build): the human's repro (the host fires at a bot and is killed by it) and a far shooter in the window; a log of each replayed sound with its position and the volume heard; the listener's judgement in the PR.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
