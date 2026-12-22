@@ -56,3 +56,10 @@ Screenshots are compared with a live scoped shot before I call a result done.
 
 ## Decision needed
 None. Notes: (a) the repro in step 1 may need the server stage before the client part exists, so I build the stage first; (b) if the "only FOV" source is outside the design, I stop and report.
+
+
+## Implementation notes (deviations, after approval)
+- **Existing tests touched (2 assertions):** the design said none, but `TestBodyPose` pinned the old wire size: `bodypose wire size 44 per sample` is now `46`, and `bodypose 48 bytes fit one sample` is now `50 bytes` (the size constant is exactly what this task changes; no check was weakened).
+- Added test-build cvar `tf_dev_killcam_noscope 1` (the replay ignores the killer's zoom) for the before/after evidence.
+- `tf_test_killcam scoped [toggle] [final]`: the bot is stripped to knife + AWP (a bot refuses a second primary), both bot and human are god-mode until the staged kill (other bots killed them otherwise), `final` kills the bot's whole enemy team with the human last (round-ending kill for the final kill cam). The evidence cfgs set `mp_friendlyfire 1` because the enemy bot is picked at random and may be on the human's team.
+- The scope step 1 repro is in `evidence/repro.md`: no FOV-only change could be reproduced; nothing outside the design found.
