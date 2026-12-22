@@ -1,0 +1,31 @@
+P15cd.1: Team Deathmatch and Free For All play only de_, cs_, as_ maps; the map vote offers the current map first (Must)
+
+DERIVED FROM THE HUMAN'S WORDS (2026-12-22, relayed by the coordinator). There was no product-owner pass: the architect wrote this description
+from the requirement below. The product-owner may rewrite it; the human's words are the authority.
+
+THE HUMAN'S REQUIREMENT (lightly cleaned up by the coordinator)
+"For free-for-all and team deathmatch, only de_, cs_, as_ maps are supported. When a map vote runs, the first option is the current map (in case
+players want to play the same map again), but if the game play does not support the current map, it is not shown as a vote option."
+
+Depends on: none (builds on P15bs.1 / P15bs.2 Create Server game plays and P15ca.17 the end-of-match vote).
+Single-player / multiplayer: multiplayer only (the Create Server form and the map vote exist only for a multiplayer game; single-player has neither).
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a host or a player at the end of a match, I want Team Deathmatch and Free For All offered only on the maps they suit, and the map we just played
+offered first, so that we can play it again with one click.
+- Given the Create Server form with the game play Team Deathmatch or Free For All, then its map list shows only maps whose name starts with de_, cs_
+  or as_ (letter case ignored); fy_, aim_ and every other map are not listed. Default is unchanged (de_, as_, cs_, fy_, aim_).
+- Given the end-of-match vote, stage 1 (game play) offers Team Deathmatch or Free For All only when at least one de_, cs_ or as_ map is installed.
+- Given stage 2 (map) for the game play that won stage 1, when the current map suits that game play, then the current map is the first option,
+  followed by up to 5 other suitable maps (random, sorted by name as today).
+- Given the current map does not suit the winning game play (for example fy_iceworld after Team Deathmatch won), then the current map is not offered;
+  the options are up to 6 other suitable maps, as today.
+- Given only the current map suits the game play, then it is the only option (as today).
+- The current map is recognised with any letter case and never appears twice.
+- Out: the server does not refuse a console `map` / `tf_mode` combination (dev and evidence runs keep working); the next map chosen with the vote off
+  (same prefix as the current map) is unchanged; the tally rules are unchanged.
+
+ALWAYS
+- Evidence (test build): the Create Server map list for each game play; a vote where the current map suits the winner (it is first) and one where it
+  does not (it is absent); TFVOTE log lines.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.

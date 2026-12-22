@@ -1,0 +1,33 @@
+P15cd.4: In Free For All a shooter within 25 m shows on the minimap (Must)
+
+DERIVED FROM THE HUMAN'S WORDS (2026-12-22, relayed by the coordinator). There was no product-owner pass: the architect wrote this description
+from the requirement below. The product-owner may rewrite it; the human's words are the authority.
+
+THE HUMAN'S REQUIREMENT (lightly cleaned up by the coordinator)
+"In free-for-all, a shooter must still show on the mini map when he is within 25 m (as the other game plays already do)."
+
+This reverses the P15by.1 rule "free-for-all shows no player markers" for enemies heard firing.
+
+Depends on: none (builds on P15by.1 the minimap radar rules: teammates in blue, enemies heard firing in red, 25 m, 3 s, flashed hearers hear nothing).
+Single-player / multiplayer: multiplayer only. Single-player has no other players (bots are multiplayer only, the documented exception) and keeps its
+NPC markers unchanged.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a Free For All player, I want a player who fires a gun near me to show on my minimap, as in the team game plays, so that I know where the shot came
+from.
+- Given a Free For All match, when another player (human or bot) fires a gun within 25 m of a living, unflashed player, then the shooter shows on
+  that player's minimap as a red enemy marker frozen at the firing position for 3 s, exactly as in the team game plays (same range, same hold, same
+  flash rule, the same server settings tf_radar_shot_hear_range_m and tf_radar_reveal_hold).
+- Given the shooter is farther than 25 m, or the hearer is dead, spectating or flashed, then nothing is shown (as in the team game plays).
+- Given a player fires, then he never shows on his own minimap.
+- Free For All has no teammates: no blue markers (unchanged).
+- Given a bot hears a shooter in Free For All, then it learns the shooter and the firing position as a bot does in the team game plays (it has no
+  teammate to tell).
+- Edge: the shooter dies or disconnects within the 3 s: his marker goes, as in the team game plays.
+- Team game plays and single-player are unchanged.
+
+ALWAYS
+- Anti-wallhack (P13q) unchanged: only the frozen firing position of a heard shot is sent, never a live position.
+- Evidence (test build): FFA with bots, screenshots of the red marker of a bot firing within 25 m and none beyond; TFRADARPOLICY, TFRADARHEAR and
+  TFRADARREVEAL lines; the radar audit PASS.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.

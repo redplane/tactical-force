@@ -1,0 +1,29 @@
+P15cd.2: Armour barely stops an explosive grenade and does not stop a flashbang at all (Must)
+
+DERIVED FROM THE HUMAN'S WORDS (2026-12-22, relayed by the coordinator). There was no product-owner pass: the architect wrote this description
+from the requirement below. The product-owner may rewrite it; the human's words are the authority.
+
+THE HUMAN'S REQUIREMENT (lightly cleaned up by the coordinator)
+"Grenades are too weak against armor. Kevlar and Kevlar + Helmet should only reduce about 2% of explosive-grenade damage; for the flashbang, armor
+gives no protection at all. Explosive grenades do explosion damage, while the flashbang does concussion damage."
+
+Depends on: none (builds on P15bv.3 the CS armour model, P15ac / P15ag the grenade table and blast kinds, P15al the flashbang).
+Single-player / multiplayer: both, identical (the armour lives in the shared CBasePlayer::TakeDamage, the grenades in shared code).
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player, I want an explosive grenade to hurt an armoured player almost as much as an unarmoured one, and a flashbang to ignore armour, so that
+grenades stay dangerous against Kevlar.
+- Given a player with Kevlar or Kevlar + Helmet is hit by an explosive grenade (the M61, any frag-kind grenade), then he loses about 98 % of the
+  health an unarmoured player at the same spot loses (armour absorbs about 2 %), and his armour wears by the CS rule for what it absorbed.
+- Given the same player is hit by a flashbang, then he loses exactly the health an unarmoured player loses, and his armour is untouched.
+- Given the damage types: an explosive grenade deals explosion damage, a flashbang deals concussion damage (two different damage types in the code).
+- Bullets, melee, falls and drowning keep today's armour rules (P15bv.3).
+- The same in single-player and multiplayer, for humans, bots and the VIP.
+- Edge: the armour runs out during the blast: the rest goes to health as today; the helmet is gone with the armour (unchanged).
+- Out (unless the human says otherwise, see the design's question Q2.1): other blasts (the planted C4, map explosions) follow the explosion rule
+  because they deal explosion damage.
+
+ALWAYS
+- Evidence (test build): a frag and a flashbang against an unarmoured, a Kevlar and a Kevlar + Helmet player (human and bot), SP and MP, with the
+  TFARMOUR log lines; `tf_armour_selftest` and `tf_test_armour_hit` PASS.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.

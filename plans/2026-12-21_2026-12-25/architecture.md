@@ -376,3 +376,51 @@ rebased on the previous; .4 and .1 both extend the wire (sample size 46 in .4; n
 
 - Q6.1 (P15cc.6): fix the zombie (player-model NPC, same CS rig, same mirror) too? **Answer (human, 2026-12-22): "Fix it"** (in P15cc.6).
 - Q1.1 (P15cc.1): the banner of a grenade kill names the grenade? **Answer (human, 2026-12-22): "Fix it"** (in P15cc.1).
+
+## P15cd: map vote, grenades against armour, knockback, the FFA minimap (architect, 2026-12-22)
+
+Four requirements from the human (2026-12-22, relayed by the coordinator; no product-owner pass, so each task's `description.txt` is written by the
+architect from the human's words and marked so; `goal.md` and `features.md` are left to the coordinator). Code read at fork `8bfaca53`
+(tf-base-314). Task folders `p15cd1-...` to `p15cd4-...`.
+
+### Root causes found
+
+| Task | Cause (file:line at tf-base-314) |
+|---|---|
+| P15cd.1 map vote | `tf_create_server::MapFits` (`game_shared/tf_create_server.cpp:263`) lets TDM / FFA fit every map; `tf_map_vote::PickMaps` (`game_shared/tf_map_vote.cpp:117`) leaves the current map out unless nothing else fits |
+| P15cd.2 grenade vs armour | `CBasePlayer::TakeDamage` (`server/player.cpp:380`) applies the CS armour (health takes 50 %) to every damage type; both grenade kinds deal `DMG_BLAST` (`server/ggrenade.cpp:194`, `server/tf_player_grenade.cpp:306`) |
+| P15cd.3 knockback | `CBaseMonster::TakeDamage` (`server/combat.cpp:952`) pushes a player `DamageForce` = 5 u/s per damage point up to 1000 u/s (`combat.cpp:1085`); `CBasePlayer::Killed` (`server/player.cpp:759`) tosses the body up to 300 u/s upward |
+| P15cd.4 FFA minimap | `tf_radar_rules::PolicyFor` (`game_shared/tf_radar_rules.cpp:14`) turns heard enemies off without teams (P15by.1 D3), and every relation needs a team (FFA players are Unassigned) |
+
+### Module map changes (fork)
+
+- `game_shared/tf_create_server`: `MapFits` TDM / FFA = de_, cs_, as_ (P15cd.1). `game_shared/tf_map_vote`: `PickMaps` current map first (P15cd.1).
+- New `game_shared/tf_damage_kind` (pure: Other, Bullet, Melee, Explosion, Concussion from the damage bits) and `server/tf_damage_bits.h`;
+  `DMG_CONCUSSION` (= `DMG_SONIC`) in `game_shared/dmg_types.h` (P15cd.2, reused by P15cd.3; whichever is built first adds it).
+- `game_shared/tf_armour`: `HealthShare` per damage kind (explosion 0.98, concussion 1.0 and no wear) (P15cd.2). `tf_grenade::DamageKindFor` (Frag ->
+  Explosion, Flash -> Concussion) (P15cd.2).
+- New `game_shared/tf_knockback` (pure: the push per damage kind in real units) used by `CBaseMonster::TakeDamage`; the death toss switch (P15cd.3).
+- `game_shared/tf_radar_rules`: `Policy::everyoneEnemy`, `RelationIn`, the everyone-enemy flag of `Hears` / `NoteShot`; `server/tf_radar.cpp` uses
+  them (P15cd.4).
+
+### Order and overlap
+
+No order is imposed. P15cd.1 and P15cd.4 share no file with anything. P15cd.2 and P15cd.3 share only the new `tf_damage_kind` module and the new
+`client/tf_damage_kind_selftest.cpp` (the first built adds them, the second rebases and extends). Suggested order: P15cd.3 (READY), then P15cd.2,
+P15cd.1, P15cd.4 once the human confirms their test changes.
+
+### Questions for the human
+
+- **Test changes (block P15cd.1, P15cd.2, P15cd.4):** each task changes existing self-tests that pin the behaviour the human asked to change (P15cd.1:
+  `TestMapFits`, `TestPlayOptions`, `TestPickMaps`; P15cd.2: the `blast` stage of `tf_test_armour_hit`; P15cd.4: `TestRadarPolicy`,
+  `TestBotShotNews`). One confirmation covers all three.
+- **Q2.1 (P15cd.2):** the planted C4 and map explosions also deal explosion damage, so armour absorbs only 2 % of them too. Proposed: yes.
+- **Q3.1 (P15cd.3):** push caps: bullets and melee 0.25 m/s (9.8 u/s), explosions 1.5 m/s (59 u/s), both reached at 100 damage; the flashbang 0.
+  Proposed: these.
+- **Q3.2 (P15cd.3):** remove the stock random 0 to 300 u/s upward toss of a killed player's body. Proposed: remove.
+- **Q4.1 (P15cd.4):** the classic mode (no teams, console only) gets the FFA reveal too. Proposed: yes.
+- **Q4.2 (P15cd.4):** in FFA a bot that hears a shooter within 25 m learns his firing position, as in the team game plays. Proposed: yes.
+
+### Questions resolved (decided by the human 2026-12-22, "Approve all")
+
+Test changes (P15cd.1 TestMapFits / TestPlayOptions / TestPickMaps; P15cd.2 blast stage of tf_test_armour_hit; P15cd.4 TestRadarPolicy / TestBotShotNews) approved. Q2.1 yes (C4 and map explosions are explosion damage, armour absorbs 2 %). Q3.1 as proposed (bullets and melee 0.25 m/s, explosions 1.5 m/s, flashbang 0). Q3.2 remove the random upward toss of a killed body. Q4.1 yes (classic mode gets the FFA reveal). Q4.2 yes (an FFA bot hearing a shooter within 25 m learns where he fired).
