@@ -1,0 +1,103 @@
+================================================================================
+================================================================================
+===A far bots (not in the packet or drawn: expect why=not-drawn or make) 
+TFSHELL devqueue ent=2 delay=0.30 key=0
+TFSHELL devqueue ent=3 delay=0.30 key=149
+TFSHELL devqueue ent=4 delay=0.30 key=0
+TFSHELL devqueue ent=5 delay=0.30 key=83
+TFSHELL devqueue ent=6 delay=0.30 key=0
+TFSHELL devqueue ent=7 delay=0.30 key=99
+TFSHELL devqueue ent=8 delay=0.30 key=0
+TFSHELL due ent=2 skipped why=gone
+TFSHELL due ent=3 skipped why=not-drawn
+TFSHELL due ent=4 skipped why=gone
+TFSHELL due ent=5 skipped why=not-drawn
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=7 skipped why=not-drawn
+TFSHELL due ent=8 skipped why=gone
+===B a bot next to the player (drawn: expect make with dist under 40) 
+TFSHELL devqueue ent=2 delay=0.30 key=64
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-726 -856 167) shooter=(-707 -854 181) dist=24
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+===C the shooter dies within the delay (expect why=dead) 
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL devqueue ent=3 delay=1.00 key=64
+TFSHELL due ent=3 skipped why=dead
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+===D the shooter switches weapon within the delay (expect why=switched) 
+TFSHELL make ent=2 local=0 at=(-720 -853 171) shooter=(-707 -854 182) dist=17
+TFSHELL make ent=7 local=0 at=(-825 -997 176) shooter=(-832 -996 184) dist=11
+TFSHELL make ent=2 local=0 at=(-719 -860 172) shooter=(-706 -853 182) dist=17
+TFSHELL make ent=7 local=0 at=(-825 -997 176) shooter=(-832 -996 184) dist=11
+TFSHELL make ent=7 local=0 at=(-825 -997 176) shooter=(-832 -996 184) dist=11
+TFSHELL make ent=2 local=0 at=(-707 -846 172) shooter=(-695 -840 182) dist=17
+TFSHELL make ent=7 local=0 at=(-825 -997 176) shooter=(-832 -996 184) dist=11
+TFSHELL devqueue ent=2 delay=1.00 key=0
+TFSHELL devqueue ent=3 delay=1.00 key=0
+TFSHELL devqueue ent=5 delay=1.00 key=83
+TFSHELL devqueue ent=7 delay=1.00 key=99
+TFSHELL due ent=2 skipped why=not-drawn
+TFSHELL due ent=3 skipped why=not-drawn
+TFSHELL due ent=5 skipped why=switched
+TFSHELL due ent=7 skipped why=switched
+===E replay: casings queued before and during a replay never appear after it 
+TFSHELL devqueue ent=7 delay=3.00 key=71
+TFSHELL devqueue ent=7 delay=9.00 key=71
+TFSHELL devqueue ent=7 delay=8.00 key=71
+TFKILLCAM client begin killer=4 tracks=2 bytes=16
+TFKILLCAM client play remaining=5.00 final=0
+TFKILLCAM client puppet slot=1 technique=own
+TFKILLCAM client stop why=0
+TFKILLCAM client brush entities: posed-frames=3010 live-hidden=1220 sounds-replayed=0 | static sounds silenced=0
+TFKILLCAM client over (the replay ended here)
+TFKILLCAM client held back from the live game: events=0 temp-entity-draws=0 temp-entity-sounds=0 | replay itself: shot-sounds=0 muzzle-flashes=0 replay-temp-entity-draws=0 | live let through (tf_dev_killcam_present): events=0 temp-entity-draws=0 temp-entity-sounds=0
+TFKILLCAM client over viewer=1 grace=1 grace-left=1.52
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=5 skipped why=not-drawn
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=5 skipped why=not-drawn
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=5 skipped why=not-drawn
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=6 skipped why=gone
+TFSHELL due ent=5 skipped why=not-drawn
+TFSHELL due ent=6 skipped why=gone
+TFSHELL skip ent=6 why=gone
+TFSHELL skip ent=6 why=gone
+TFSHELL skip ent=6 why=gone
+TFSHELL due ent=5 skipped why=not-drawn
+TFSHELL skip ent=6 why=gone
+TFSHELL skip ent=6 why=gone
+TFSHELL skip ent=6 why=gone
+TFSHELL make ent=4 local=0 at=(-798 -752 174) shooter=(-791 -743 182) dist=14
+TFSHELL make ent=7 local=0 at=(-825 -997 169) shooter=(-832 -1016 181) dist=24
+TFSHELL make ent=4 local=0 at=(-798 -752 174) shooter=(-791 -743 182) dist=14
+TFKILLCAM client begin killer=4 tracks=2 bytes=16
+TFKILLCAM client play remaining=4.99 final=1
+TFKILLCAM client puppet slot=7 technique=own
+TFKILLCAM client stop why=1
+TFKILLCAM client brush entities: posed-frames=2340 live-hidden=0 sounds-replayed=0 | static sounds silenced=0
+TFKILLCAM client over (the replay ended here)
+TFKILLCAM client held back from the live game: events=0 temp-entity-draws=263 temp-entity-sounds=4 | replay itself: shot-sounds=0 muzzle-flashes=0 replay-temp-entity-draws=0 | live let through (tf_dev_killcam_present): events=0 temp-entity-draws=0 temp-entity-sounds=0
+TFKILLCAM client over viewer=1 grace=1 grace-left=1.48
+===DONE 
+================================================================================
+================================================================================
