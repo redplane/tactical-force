@@ -1,0 +1,30 @@
+P15cd.3: A hit pushes a player back only a little, as in real life (Must)
+
+DERIVED FROM THE HUMAN'S WORDS (2026-12-22, relayed by the coordinator). There was no product-owner pass: the architect wrote this description
+from the requirement below. The product-owner may rewrite it; the human's words are the authority.
+
+THE HUMAN'S REQUIREMENT (lightly cleaned up by the coordinator)
+"Players are knocked back far too strongly by weapons. In real life a bullet penetrates the human body, so the push-back is small. Fix it."
+
+Depends on: none (shares the pure damage-kind module with P15cd.2; whichever is built first adds it).
+Single-player / multiplayer: both, identical (the push is in the shared CBaseMonster::TakeDamage that every player, human or bot, goes through).
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player, I want a hit to barely move the player it hits, so that being shot does not shove me (or my target) around the map.
+- Given a player (human or bot) is hit by a bullet, a shotgun pull or a melee weapon, then the push he gets is at most 0.25 m/s (about 10 u/s,
+  imperceptible next to the 3.75 m/s run), and a typical rifle or pistol hit pushes him a few u/s at most; today a 30-damage hit pushes 150 u/s, more
+  than the run speed.
+- Given a player is caught by an explosion (an explosive grenade, the C4), then the push is at most 1.5 m/s (about 59 u/s, below the walk speed);
+  today it can reach 1000 u/s.
+- Given a flashbang (concussion damage, P15cd.2), then it does not push.
+- Other damage (doors, falling, map hazards) is unchanged.
+- The push still points away from the source of the damage, as today.
+- The same in single-player and multiplayer; humans and bots alike. NPCs are not pushed (unchanged: they never were).
+- The body of a killed player is not thrown up in the air by the death: see the design's question Q3.2 (proposed: the random upward toss of 0 to
+  300 u/s at a player's death goes; the body falls where he stood, keeping the small push of the killing hit).
+
+ALWAYS
+- Every speed is set in real units (1 u = 1 inch, 39.37 u/m) and documented; no CS or Half-Life number is copied.
+- Evidence (test build): `tf_test_knockback` per damage kind on a human and a bot, SP and MP, with the TFKNOCK log lines; a before/after note of the
+  push of an AK-47 body hit, an AWP hit and an M61 at 2 m.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
