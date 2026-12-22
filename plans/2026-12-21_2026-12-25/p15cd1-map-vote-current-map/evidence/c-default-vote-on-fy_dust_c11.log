@@ -1,0 +1,22 @@
+tf_map_vote_selftest: 79 passed, 0 failed
+tf_create_server_selftest: 87 passed, 0 failed
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All maps=4 current=Default resultEnd=14.8
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All seconds=10
+TFVOTE vote player=1 stage=play option=1
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=1 failed=0
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Default counts=1,0,0 why=votes
+TFVOTE stage=map options=fy_dust_c11,as_oilrig,de_crossfire,de_dust2_cz seconds=12 current=shown
+TFMAPVOTETEST status running=1 stage=map options=fy_dust_c11,as_oilrig,de_crossfire,de_dust2_cz play=Default map=
+TFMAPVOTETEST summary passed=1 failed=0
+TFVOTE vote player=1 stage=map option=1
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=2 failed=0
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=fy_dust_c11 counts=1,0,0,0 why=votes
+TFVOTE stage=show options=fy_dust_c11 seconds=3
+TFVOTE finished map=fy_dust_c11 play=Default
+TFMAPVOTETEST status running=0 stage=none options= play= map=
+TFMAPVOTETEST summary passed=2 failed=0
