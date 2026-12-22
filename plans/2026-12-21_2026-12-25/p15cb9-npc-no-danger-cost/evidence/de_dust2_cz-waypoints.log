@@ -1,0 +1,19 @@
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+tf_nav_danger_selftest: 66 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_nav_selftest: 153 passed, 0 failed
+tf_bot_selftest: 1032 passed, 0 failed
+TFTEST learn pair pass from 291 to 12: 17 nodes, cost 3068 (waypoints, 477 nodes in the graph)
+TFTEST learn node-risk pass node 129 risk team1=6.00 team2=0.00 all=6.00
+TFTEST learn route-shifts pass team 1: cost 3068 -> 3679, 17 -> 19 nodes, still through the node: 0, 11 of 19 nodes shared with the old route
+TFTEST learn npc-ignores-danger pass NPC route on the hot map: 17 nodes, cost 3068; learning off: 17 nodes, cost 3068; the bot route is 19 nodes, cost 3679
+TFTEST learn team-separation pass team 2: cost 3068 (was 3068), same route 1
+TFTEST learn decay-half-life pass heat 6.000 -> 3.000 after 3600 s (half-life)
+TFTEST learn decay-forgets pass after 13 half-lives: 0 cells left
+TFTEST learn decay-route-back pass route cost back to 3068 (was 3068)
+TFTEST learn file-round-trip pass saved=1 cells 3 -> 3, risk 4.00 -> 4.00
+TFTEST learn file-damaged pass file 162 bytes: a flipped byte and a truncated file are discarded (0 cells), the good one loads again (3 cells)
+TFTEST learn cost-within-limits pass hot map (70 cells): 320 searches, 320 found, mean 0.023 ms, worst 0.086 ms, worst batch of 8 0.295 ms
+TFTEST learn camp-favour pass camp node 400 sees node 251: empty store 0.00, after 4 team-1 deaths there: team 1 2.00, team 2 0.00, a node 1500 u away 0.00
+TFTEST learn passed 12 failed 0
+TFTEST learnroutes pass heat falls (0.00 -> 0.00), length grows at most 0.0% on average, no route more than 1.00 x longer
