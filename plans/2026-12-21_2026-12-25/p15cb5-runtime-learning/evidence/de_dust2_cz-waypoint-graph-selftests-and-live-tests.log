@@ -1,0 +1,35 @@
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFLEARN load map=de_dust2_cz result=missing cells=0 hot=0 hottest=0.00 halfLife=3600
+tf_nav_danger_selftest: 64 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_nav_selftest: 153 passed, 0 failed
+tf_bot_selftest: 1032 passed, 0 failed
+TFLEARN info: map=de_dust2_cz enabled=1 cost=1 cells=0 hot=0 hottest=0.00 events=0 playSeconds=32 halfLife=3600 keyValid=1
+TFTEST navmesh r1-source pass source=waypoints pwfValid=1 ignored=0 meshAllowed=1
+TFTEST navmesh skip mesh checks (source=waypoints loaded=1)
+TFTEST navmesh passed 1 failed 0
+TFTEST learn pair pass from 291 to 12: 17 nodes, cost 3068 (waypoints, 477 nodes in the graph)
+TFTEST learn node-risk pass node 129 risk team1=6.00 team2=0.00 all=6.00
+TFTEST learn route-shifts pass team 1: cost 3068 -> 3679, 17 -> 19 nodes, still through the node: 0, 11 of 19 nodes shared with the old route
+TFTEST learn team-separation pass team 2: cost 3068 (was 3068), same route 1
+TFTEST learn decay-half-life pass heat 6.000 -> 3.000 after 3600 s (half-life)
+TFTEST learn decay-forgets pass after 13 half-lives: 0 cells left
+TFTEST learn decay-route-back pass route cost back to 3068 (was 3068)
+TFLEARN save map=de_dust2_cz cells=3 bytes=162 events=11
+TFLEARN load map=de_dust2_cz result=valid cells=3 hot=1 hottest=4.00 halfLife=3600
+TFTEST learn file-round-trip pass saved=1 cells 3 -> 3, risk 4.00 -> 4.00
+TFLEARN discard map=de_dust2_cz result=corrupt why=checksum
+TFLEARN load map=de_dust2_cz result=corrupt cells=0 hot=0 hottest=0.00 halfLife=3600
+TFLEARN discard map=de_dust2_cz result=corrupt why=truncated
+TFLEARN load map=de_dust2_cz result=corrupt cells=0 hot=0 hottest=0.00 halfLife=3600
+TFLEARN load map=de_dust2_cz result=valid cells=3 hot=1 hottest=4.00 halfLife=3600
+TFTEST learn file-damaged pass file 162 bytes: a flipped byte and a truncated file are discarded (0 cells), the good one loads again (3 cells)
+TFTEST learn cost-within-limits pass hot map (70 cells): 320 searches, 320 found, mean 0.022 ms, worst 0.083 ms, worst batch of 8 0.275 ms
+TFTEST learn camp-favour pass camp node 400 sees node 251: empty store 0.00, after 4 team-1 deaths there: team 1 2.00, team 2 0.00, a node 1500 u away 0.00
+TFLEARN save map=de_dust2_cz cells=0 bytes=72 events=0
+TFLEARN load map=de_dust2_cz result=valid cells=0 hot=0 hottest=0.00 halfLife=3600
+TFTEST learn passed 11 failed 0
+TFLEARN routes map=de_dust2_cz source=waypoints cells=0 hot=0 hottest=0.00 pairs=300 changed=0 (0%) heatPerRoute off=0.00 on=0.00 (0%) routesThroughHeat>=1 off=0 on=0 lengthPerRoute off=3133 on=3133 (+0.0%) worstLengthRatio=1.00
+TFTEST learnroutes pass heat falls (0.00 -> 0.00), length grows at most 0.0% on average, no route more than 1.00 x longer
+TFTEST navperf pass nodes=477 searches=500 found=499 meanPathNodes=18 mean=0.012 ms worst=0.073 ms worstBatchOf8=0.177 ms partsBuild=0.077 ms (4 parts)
+TFLEARN info: map=de_dust2_cz enabled=1 cost=1 cells=0 hot=0 hottest=0.00 events=0 playSeconds=0 halfLife=3600 keyValid=1

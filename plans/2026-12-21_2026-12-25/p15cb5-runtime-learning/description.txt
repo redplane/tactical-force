@@ -1,0 +1,19 @@
+P15cb.5 - Runtime learning: bots learn where it is dangerous from play
+
+Request (human, 2026-12-22, relayed by the coordinator): "Do learn during play for me." (with the earlier "I only care about the final result").
+This schedules P15cb.5 of ../architecture.md (Q1: "learn" first meant the mesh generation; runtime learning was a separate proposed task).
+
+Goal: bots learn danger per place from where players die and get hurt in play (who died where, killed from where). They keep it per map across
+map loads and server restarts in a file in the writable game folder next to the .tfnav. The path search adds a danger cost, so bots prefer safer
+routes; camp and sniper spot choice may favour spots that see dangerous approaches. The learning decays with play time so it never locks in.
+It works on mesh graphs and waypoint graphs alike. Real-game behaviour has no switch (the test build has a debug overlay and tf_test_* checks).
+
+Acceptance:
+- Deaths and damage taken by players and bots are recorded per team in world cells; a damaged, truncated or foreign file is discarded, never trusted.
+- The file survives a map change and a restart (the same map, the same BSP); another BSP version discards it.
+- A route through a place where players kept dying costs more than before; with an alternative the route shifts, with none the same route stays.
+- The heat halves every hour of play (test: any time passed explicitly).
+- Waypoint maps and mesh maps both work; a graph change (a waypoint file added, a mesh regenerated) needs no reset: the store is keyed to the world.
+- tf_test_navperf limits hold (2 ms per search, 8 ms per frame of 8 searches).
+- Single-player: the same hooks and the same cost (decision recorded in the plan).
+- Measured effect over repeated rounds in multiplayer with bots on one map.
