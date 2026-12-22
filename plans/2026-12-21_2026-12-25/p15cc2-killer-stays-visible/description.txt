@@ -1,0 +1,31 @@
+P15cc.2: The killer stays visible during the death hold (Must)
+
+Feature: F15cc.2 (features.md, section P15cc). Goal: ../goal.md (approved by the human 2026-12-22).
+Depends on: none (builds on P15ca.14 and P15ca.18 to P15ca.18.5, P13q). Build order (human, Q7): P15cc.6, .2, .3, .5, .4, .1.
+Single-player / multiplayer: MP only (human, 2026-12-22: "In single play, I don't need kill cam"); single-player has no kill cam (P15ca.14 K10).
+No single-player criterion and no single-player death in the evidence.
+
+THE HUMAN'S REPORT (2026-12-22, verbatim): see ../goal.md, section P15cc.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player who was looking at my killer when I died, I want to keep seeing him until my replay starts so that the picture does not jump.
+- Repro (human): Team Deathmatch, a bot killer; the killer disappears the moment the victim dies, then the replay shows.
+- Given a human who could see his killer dies, when the death hold plays, then the killer stays drawn and keeps moving and animating as the live game
+  shows him, until the replay starts.
+- Given other players were visible to the victim at his death, then they too stay drawn during the death hold.
+- Given a player was not visible to the victim (behind a wall), then he is not sent during the death hold either (anti-wallhack unchanged).
+- Given the kill cam is off (`tf_killcam 0`), or the death has no kill cam (a suicide, a fall, the world, an NPC, the bomb blast, P15ca.14
+  K5), then the dead player's live view also keeps showing the players he can see: a death never hides a visible player.
+- Given the replay starts, then the replay's "only the past" rule (P15ca.18.3 / .18.4) applies as today.
+- Covered in every multiplayer mode with a kill cam (TDM, FFA, classic, round modes) and for a human killer as well as a bot.
+- Edge: the killer dies or disconnects during the death hold: he is shown as the live game shows him (dead or gone), with no error.
+
+ALWAYS
+- Anti-wallhack (P13q, P15ca.14 K9 / F8) is kept: no client is sent a player, grenade or other entity he could not see.
+- Outside what this task names, the kill cam and the live game are unchanged (timeline, skip, banner, final kill cam rules, the P15ca.18.3 / .18.4
+  "only the past" rule, tf_killcam 0).
+- Evidence (test build): TDM with a bot killer the host is looking at (the human's repro), plus a human killer (second client); screenshots or a short frame series across the death hold up to the replay start; a log showing the killer is sent until the replay starts and no unseen player is.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
+
+CHANGE NOTE (product owner, 2026-12-22): the human approved the no-kill-cam criterion (tf_killcam 0, suicide, fall, world, NPC, bomb blast never hide
+a visible player) and dropped the single-player NPC criterion and the single-player evidence death: this task is multiplayer only.
