@@ -1,0 +1,36 @@
+tf_minimap_selftest: 199 passed, 3 failed
+TFRADARPOLICY mode=team-deathmatch teammates=1 enemies=1 monsters=0 everyone=0
+REG_NEAR 
+TFRADARHEAR shooter=2 hearer=1 dist=19.99m result=heard
+TFRADARHEAR shooter=2 hearer=3 dist=2.54m result=heard
+tf_test_radar_shot: shot of player 2 at (1775 -48 -40)
+TFRADARREVEAL hearer=1 target=2 state=heard why=shot
+tf_test_radar_audit: PASS client=1 no player entry in a mode without teams
+tf_test_radar_audit: PASS client=1 no player entry for an unassigned receiver (unless the policy is everyone-enemy)
+tf_test_radar_audit: PASS client=1 no player entry for a dead receiver
+tf_test_radar_audit: PASS client=1 every teammate entry is a living same-team member
+tf_test_radar_audit: PASS client=1 every enemy entry is a shooter heard within the hold, range, alive and unflashed
+tf_test_radar_audit: PASS client=1 every living teammate has an entry (1 of 1)
+tf_test_radar_audit: PASS (6 checks, 0 failed)
+tf_test_bot_shotnews: PASS bot=3 shooter=2 dist=2.5m result=heard entry=radar action=hunt
+TFRADARREVEAL hearer=1 target=2 state=hidden why=expired
+tf_test_radar_audit: PASS client=1 no player entry in a mode without teams
+tf_test_radar_audit: PASS client=1 no player entry for an unassigned receiver (unless the policy is everyone-enemy)
+tf_test_radar_audit: PASS client=1 no player entry for a dead receiver
+tf_test_radar_audit: PASS client=1 every teammate entry is a living same-team member
+tf_test_radar_audit: PASS client=1 every enemy entry is a shooter heard within the hold, range, alive and unflashed
+tf_test_radar_audit: PASS client=1 every living teammate has an entry (1 of 1)
+tf_test_radar_audit: PASS (6 checks, 0 failed)
+REG_FAR 
+TFRADARHEAR shooter=2 hearer=1 dist=30.00m result=far
+TFRADARHEAR shooter=2 hearer=3 dist=2.54m result=heard
+tf_test_radar_shot: shot of player 2 at (2169 -48 -40)
+tf_test_radar_audit: PASS client=1 no player entry in a mode without teams
+tf_test_radar_audit: PASS client=1 no player entry for an unassigned receiver (unless the policy is everyone-enemy)
+tf_test_radar_audit: PASS client=1 no player entry for a dead receiver
+tf_test_radar_audit: PASS client=1 every teammate entry is a living same-team member
+tf_test_radar_audit: PASS client=1 every enemy entry is a shooter heard within the hold, range, alive and unflashed
+tf_test_radar_audit: PASS client=1 every living teammate has an entry (1 of 1)
+tf_test_radar_audit: PASS (6 checks, 0 failed)
+tf_test_bot_shotnews: PASS bot=3 shooter=2 dist=2.5m result=heard entry=radar action=hunt
+REG_END 
