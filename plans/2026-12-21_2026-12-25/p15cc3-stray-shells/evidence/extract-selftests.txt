@@ -1,0 +1,19 @@
+PASS P15cc.3 tf_delayed_shells: the weapon key is kept (default 0 = unknown)
+PASS P15cc.3 tf_delayed_shells: a queue cleared at a replay start / end returns nothing later
+PASS P15cc.3 tf_delayed_shells: capacity drops the oldest, the survivors keep their keys
+PASS P15cc.3 ShooterWeaponKey: no entity -> 0
+PASS P15cc.3 RemoteShooterAllowsCasing: no entity -> refused, why=gone
+tf_scope_selftest: 159 passed, 7 failed
+PASS P15cc.3 casing: local alive same weapon -> allowed (his view model, packet flags ignored)
+PASS P15cc.3 casing: local dead -> none
+PASS P15cc.3 casing: local switched -> none
+PASS P15cc.3 casing: remote in packet, alive, same weapon -> allowed
+PASS P15cc.3 casing: remote not in the packet -> none
+PASS P15cc.3 casing: remote shadow-only -> none
+PASS P15cc.3 casing: remote dead -> none
+PASS P15cc.3 casing: remote switched -> none
+PASS P15cc.3 casing: all 32 input combinations follow the rule
+PASS P15cc.3 RemoteViewPitch: -15 -> 45, 0 -> 0
+PASS P15cc.3 RemoteViewPitch: 29.67 -> -89 (looking up)
+PASS P15cc.3 RemoteViewPitch: a remote player looking down gives a positive view pitch
+tf_weapons_selftest: 1252 passed, 6 failed
