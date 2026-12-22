@@ -1,0 +1,29 @@
+tf_damage_kind_selftest: 19 passed, 0 failed
+TFKNOCK p=1 kind=bullet dmg=30.0 push=2.95 (0.075 m/s)
+TFKNOCKTEST stage=bullet-30 victim=human rules=single-player pass=1 kind bullet damage 30 -> push 2.95 u/s (0.075 m/s), want 2.95, direction dot 1.000, legacy 150 u/s
+TFKNOCK p=1 kind=bullet dmg=100.0 push=9.84 (0.250 m/s)
+TFKNOCKTEST stage=bullet-100 victim=human rules=single-player pass=1 kind bullet damage 100 -> push 9.84 u/s (0.250 m/s), want 9.84, direction dot 1.000, legacy 500 u/s
+TFKNOCK p=1 kind=bullet dmg=460.0 push=9.84 (0.250 m/s)
+TFKNOCKTEST stage=bullet-460 victim=human rules=single-player pass=1 kind bullet damage 460 -> push 9.84 u/s (0.250 m/s), want 9.84, direction dot 1.000, legacy 1000 u/s
+TFKNOCK p=1 kind=bullet dmg=20.0 push=1.97 (0.050 m/s)
+TFKNOCKTEST stage=bullet-armoured victim=human rules=single-player pass=1 kind bullet damage 20 -> push 1.97 u/s (0.050 m/s), want 1.97, direction dot 1.000, legacy 100 u/s
+TFKNOCK p=1 kind=melee dmg=40.0 push=3.94 (0.100 m/s)
+TFKNOCKTEST stage=melee-slash victim=human rules=single-player pass=1 kind melee damage 40 -> push 3.94 u/s (0.100 m/s), want 3.94, direction dot 1.000, legacy 200 u/s
+TFKNOCK p=1 kind=melee dmg=60.0 push=5.91 (0.150 m/s)
+TFKNOCKTEST stage=melee-club victim=human rules=single-player pass=1 kind melee damage 60 -> push 5.91 u/s (0.150 m/s), want 5.91, direction dot 1.000, legacy 300 u/s
+TFKNOCK p=1 kind=explosion dmg=15.0 push=8.86 (0.225 m/s)
+TFKNOCKTEST stage=explosion-15 victim=human rules=single-player pass=1 kind explosion damage 15 -> push 8.86 u/s (0.225 m/s), want 8.86, direction dot 1.000, legacy 75 u/s
+TFKNOCK p=1 kind=explosion dmg=112.0 push=59.06 (1.500 m/s)
+TFKNOCKTEST stage=explosion-112 victim=human rules=single-player pass=1 kind explosion damage 112 -> push 59.06 u/s (1.500 m/s), want 59.06, direction dot 1.000, legacy 560 u/s
+TFKNOCK p=1 kind=explosion dmg=150.0 push=59.06 (1.500 m/s)
+TFKNOCKTEST stage=explosion-150 victim=human rules=single-player pass=1 kind explosion damage 150 -> push 59.06 u/s (1.500 m/s), want 59.06, direction dot 1.000, legacy 750 u/s
+TFKNOCK p=1 kind=concussion dmg=15.0 push=0.00 (0.000 m/s)
+TFKNOCKTEST stage=concussion-15 victim=human rules=single-player pass=1 kind concussion damage 15 -> push 0.00 u/s (0.000 m/s), want 0.00, direction dot 1.000, legacy 75 u/s
+TFKNOCK p=1 kind=other dmg=10.0 push=50.00 (1.270 m/s)
+TFKNOCKTEST stage=other-acid victim=human rules=single-player pass=1 kind other damage 10 -> push 50.00 u/s (1.270 m/s), want 50.00, direction dot 1.000, legacy 50 u/s
+TFKNOCKTEST all victim=human rules=single-player stages=11 failed=0
+TFKNOCK p=1 kind=bullet dmg=30.0 push=2.95 (0.075 m/s)
+TFKNOCKTEST stage=death victim=human rules=single-player pass=1 killed by a 30 damage bullet: dead 1, body speed 2.95 u/s (push 2.95), vertical 0.37 u/s (the stock toss added 0 to 300 upward)
+TFKNOCKTEST death victim=human rules=single-player stages=1 failed=0
+TFKNOCKTEST stage=all victim=bot rules=single-player pass=0 no bot in the game (single-player has none: bots are multiplayer only)
+REG_END 
