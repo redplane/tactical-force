@@ -1,0 +1,14 @@
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFLEARN load map=de_dust2_cz result=valid cells=73 hot=23 hottest=2.21 halfLife=3600
+TFLEARN info: map=de_dust2_cz enabled=1 cost=1 cells=73 hot=23 hottest=2.20 events=0 playSeconds=32 halfLife=3600 keyValid=1
+TFLEARN hot #0 cell=(-4 1 -1) centre=(-448 192) risk=2.20
+TFLEARN hot #1 cell=(0 -5 -1) centre=(64 -576) risk=2.20
+TFLEARN hot #2 cell=(-12 19 -1) centre=(-1472 2496) risk=2.18
+TFLEARN hot #3 cell=(-15 -5 1) centre=(-1856 -576) risk=2.15
+TFLEARN hot #4 cell=(-1 -5 -1) centre=(-64 -576) risk=2.11
+TFLEARN hot #5 cell=(-4 -1 -1) centre=(-448 -64) risk=1.49
+TFLEARN hot #6 cell=(-4 0 -1) centre=(-448 64) risk=1.44
+TFLEARN hot #7 cell=(-8 -7 1) centre=(-960 -832) risk=1.32
+TFLEARN routes map=de_dust2_cz source=waypoints cells=73 hot=23 hottest=2.20 pairs=400 changed=201 (50%) heatPerRoute off=1.94 on=1.54 (-21%) routesThroughHeat>=1 off=211 on=177 lengthPerRoute off=3183 on=3221 (+1.2%) worstLengthRatio=1.37
+TFTEST learnroutes pass heat falls (1.94 -> 1.54), length grows at most 1.2% on average, no route more than 1.37 x longer
+TFTEST navperf pass nodes=477 searches=400 found=400 meanPathNodes=18 mean=0.013 ms worst=0.068 ms worstBatchOf8=0.189 ms partsBuild=0.069 ms (4 parts)

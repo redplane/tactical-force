@@ -1,0 +1,41 @@
+TFNAV source=mesh-cache map=de_dust2_cz pwf=ignored cache=valid
+TFLEARN load map=de_dust2_cz result=valid cells=73 hot=23 hottest=2.21 halfLife=3600
+TFLEARN info: map=de_dust2_cz enabled=1 cost=1 cells=77 hot=24 hottest=2.20 events=12 playSeconds=33 halfLife=3600 keyValid=1
+TFLEARN hot #0 cell=(-4 1 -1) centre=(-448 192) risk=2.20
+TFLEARN hot #1 cell=(0 -5 -1) centre=(64 -576) risk=2.20
+TFLEARN hot #2 cell=(-12 19 -1) centre=(-1472 2496) risk=2.18
+TFLEARN hot #3 cell=(-15 -5 1) centre=(-1856 -576) risk=2.15
+TFLEARN hot #4 cell=(-1 -5 -1) centre=(-64 -576) risk=2.11
+TFLEARN hot #5 cell=(-4 -1 -1) centre=(-448 -64) risk=1.49
+TFLEARN hot #6 cell=(-4 0 -1) centre=(-448 64) risk=1.44
+TFLEARN hot #7 cell=(-4 -4 -1) centre=(-448 -448) risk=1.41
+TFLEARN routes map=de_dust2_cz source=mesh-cache cells=77 hot=24 hottest=2.20 pairs=400 changed=165 (41%) heatPerRoute off=3.87 on=3.40 (-12%) routesThroughHeat>=1 off=225 on=212 lengthPerRoute off=4019 on=4048 (+0.7%) worstLengthRatio=1.15
+TFTEST learnroutes pass heat falls (3.87 -> 3.40), length grows at most 0.7% on average, no route more than 1.15 x longer
+TFTEST learn pair pass from 64 to 517: 49 nodes, cost 6401 (mesh-cache, 1277 nodes in the graph)
+TFTEST learn node-risk pass node 283 risk team1=6.00 team2=0.00 all=6.00
+TFTEST learn route-shifts pass team 1: cost 6401 -> 6902, 49 -> 51 nodes, still through the node: 0, 2 of 51 nodes shared with the old route
+TFTEST learn team-separation pass team 2: cost 6401 (was 6401), same route 1
+TFTEST learn decay-half-life pass heat 6.000 -> 3.000 after 3600 s (half-life)
+TFTEST learn decay-forgets pass after 13 half-lives: 0 cells left
+TFTEST learn decay-route-back pass route cost back to 6401 (was 6401)
+TFLEARN save map=de_dust2_cz cells=3 bytes=162 events=11
+TFLEARN load map=de_dust2_cz result=valid cells=3 hot=1 hottest=4.00 halfLife=3600
+TFTEST learn file-round-trip pass saved=1 cells 3 -> 3, risk 4.00 -> 4.00
+TFLEARN discard map=de_dust2_cz result=corrupt why=checksum
+TFLEARN load map=de_dust2_cz result=corrupt cells=0 hot=0 hottest=0.00 halfLife=3600
+TFLEARN discard map=de_dust2_cz result=corrupt why=truncated
+TFLEARN load map=de_dust2_cz result=corrupt cells=0 hot=0 hottest=0.00 halfLife=3600
+TFLEARN load map=de_dust2_cz result=valid cells=3 hot=1 hottest=4.00 halfLife=3600
+TFTEST learn file-damaged pass file 162 bytes: a flipped byte and a truncated file are discarded (0 cells), the good one loads again (3 cells)
+TFTEST learn cost-within-limits pass hot map (134 cells): 320 searches, 320 found, mean 0.047 ms, worst 0.137 ms, worst batch of 8 0.583 ms
+TFLEARN load map=de_dust2_cz result=valid cells=73 hot=23 hottest=2.21 halfLife=3600
+TFTEST learn passed 10 failed 0
+TFLEARN info: map=de_dust2_cz enabled=1 cost=1 cells=74 hot=24 hottest=2.21 events=5 playSeconds=14 halfLife=3600 keyValid=1
+TFLEARN hot #0 cell=(-4 1 -1) centre=(-448 192) risk=2.21
+TFLEARN hot #1 cell=(0 -5 -1) centre=(64 -576) risk=2.20
+TFLEARN hot #2 cell=(-12 19 -1) centre=(-1472 2496) risk=2.19
+TFLEARN hot #3 cell=(-15 -5 1) centre=(-1856 -576) risk=2.16
+TFLEARN hot #4 cell=(-1 -5 -1) centre=(-64 -576) risk=2.11
+TFLEARN hot #5 cell=(-4 -1 -1) centre=(-448 -64) risk=1.50
+TFLEARN hot #6 cell=(-4 0 -1) centre=(-448 64) risk=1.45
+TFLEARN hot #7 cell=(-8 -7 1) centre=(-960 -832) risk=1.32
