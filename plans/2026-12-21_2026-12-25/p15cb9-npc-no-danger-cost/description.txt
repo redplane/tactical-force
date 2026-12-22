@@ -1,0 +1,10 @@
+P15cb.9 - NPCs ignore the learned danger
+
+Request (human, 2026-12-22, relayed by the coordinator): leave NPCs out of the learned danger cost (P15cb.5 plan section 2.8 reversed). NPCs route exactly
+as before P15cb.5. Single-player still records the player's deaths and damage into the store, so the data stays.
+
+Acceptance:
+- Every NPC path search passes the "no danger" team value (-2): its links cost nothing extra, whatever the heat.
+- A pure test pins it: -2 gives an extra cost of 0 even on a hot link (teams 0, 1 and -1 still pay).
+- A live check: an NPC path on a hot map equals the path with the learning off.
+(Written by the developer on the coordinator's instruction of 2026-12-22, not by the product-owner.)

@@ -35,7 +35,7 @@ One death in a cell makes a 100 u link there cost up to 100 u more (a death heat
 ### 2.7 "More careful in dangerous places"
 Implemented as the route choice and the camp favour only. No per-bot speed or stance change (a bot that slows down in a hot cell stays in the danger longer); not done, recorded in the report.
 
-### 2.8 Single-player (decision recorded)
+### 2.8 Single-player (decision recorded; **REVERSED by the human 2026-12-22, P15cb.9: NPCs ignore the learned danger, `dangerTeam` -2; recording in single-player stays**)
 The same hooks record the player's deaths and damage in single-player (the single-player store is channel 0), and NPC searches read the sum of the heat, so a human-type NPC also routes round places where the player kept dying. It is the same two functions and no extra code: **decision: single-player NPCs use it** (parity; cheap). A zombie hunting the player pays the same small detour cost. If the human wants NPCs left out, `dangerTeam` is passed as a new value `-2` in `npc_base_*` (one line each); not done.
 
 ### 2.9 Test build
