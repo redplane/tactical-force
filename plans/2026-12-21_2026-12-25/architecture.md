@@ -424,3 +424,53 @@ P15cd.1, P15cd.4 once the human confirms their test changes.
 ### Questions resolved (decided by the human 2026-12-22, "Approve all")
 
 Test changes (P15cd.1 TestMapFits / TestPlayOptions / TestPickMaps; P15cd.2 blast stage of tf_test_armour_hit; P15cd.4 TestRadarPolicy / TestBotShotNews) approved. Q2.1 yes (C4 and map explosions are explosion damage, armour absorbs 2 %). Q3.1 as proposed (bullets and melee 0.25 m/s, explosions 1.5 m/s, flashbang 0). Q3.2 remove the random upward toss of a killed body. Q4.1 yes (classic mode gets the FFA reveal). Q4.2 yes (an FFA bot hearing a shooter within 25 m learns where he fired).
+
+## P15ce: issues reported by the human (architect, 2026-12-22)
+
+Nine items reported by the human on 2026-12-22 (relayed by the coordinator; no product-owner pass and no `description.txt`: each design quotes the
+human's words as its requirement). Code read at fork `e7d6e1b6` (tf-base-318), mainui fork `aa7595f`. Task folders `p15ce1-...` to `p15ce9-...`.
+
+### Root causes found
+
+| Task | Cause (file:line at tf-base-318) |
+|---|---|
+| P15ce.1 round restart on join | `CTeamRoundModeBase::HandleJoiners` (`server/gamerules/tf_team_round_mode.cpp:174-203`) puts every joiner after 20 s to wait; nothing restarts a round the host plays alone |
+| P15ce.2 Best of N text | `HUD_RoundClock` calls `HUD_DrawBestOf` (`client/hud_round_clock.cpp:177-178`), drawn above the clock (`client/hud_panels_draw.cpp:502-516`) |
+| P15ce.3 final kill cam victim | `HUD_AddEntity` drops the player watched in first person (`client/entity.cpp:58`) also when he is the replay's victim puppet (`client/tf_killcam_client.cpp:730`) |
+| P15ce.4 stab sound | `CPlayerBaseMelee::StartThrust` plays no sound (`game_shared/weapons/tf_melee_weapon.cpp:246-265`); `tf_player_melee::StabMiss` only logs (`server/tf_player_melee.cpp:270`) |
+| P15ce.5 zoom on switch | the zoom is dropped only in `CScopedWeaponContext::Holster` at the end of the holster (`game_shared/weapons/tf_scoped_weapon.cpp:72-79`), not when `StartHolster` begins it (`game_shared/weapon_context.cpp:948-1015`) |
+| P15ce.6 armour vs knife | `tf_armour::HealthShare` gives melee the CS ratio 0.5 (`game_shared/tf_armour.cpp:26-36`) |
+| P15ce.7 diagonal walk steps | the walk key scales each axis (`client/input.cpp:593-598`): a diagonal walk is 97.2 u/s, above the 75 u/s footstep threshold (`game_shared/playermove.cpp:197`) |
+| P15ce.8 option click | `CMenuSwitch::bMouseToggle` defaults to true (`external/mainui_cpp/controls/Switch.cpp:26`, cycle at `:67-73`); the Create server rows never turn it off (`menu/tf_create_server_menu.cpp:206-230`) |
+| P15ce.9 32 players | `tf_create_server::kPlayers` stops at 16 (`game_shared/tf_create_server.h:32`); the menu knows nothing of a map's spawn points |
+
+### Module map changes (fork)
+
+- `game_shared/tf_round_rules`: `RestartForJoiner`, `kVoidRestartDelay`; `CTeamRoundModeBase::VoidRound` (P15ce.1).
+- Client HUD: `HUD_DrawBestOf` removed (P15ce.2).
+- `game_shared/tf_spectate_rules`: `HideWatchedBody`, used by `client/entity.cpp` (P15ce.3).
+- `server/tf_player_melee`: `StabSwing`, called from `CPlayerBaseMelee::StartThrust` (P15ce.4).
+- `CScopedWeaponContext::OnHolsterStart` (P15ce.5).
+- `game_shared/tf_armour`: `kMeleeHealthShare` 0.90 (P15ce.6).
+- `game_shared/weapons/tf_speed`: `WalkCommandScale`, used by `client/input.cpp` and `client/input_xash3d.cpp` (P15ce.7).
+- `menu/tf_create_server_menu.cpp`: segmented rows select the clicked value (P15ce.8); Players becomes a drop-down capped by the map; new pure
+  `game_shared/tf_map_capacity` (spawn points from the BSP entity lump); `tf_create_server::kPlayers` 2..32 and `PlayersFor` (P15ce.9).
+
+### Order and overlap
+
+Only P15ce.8 and P15ce.9 share a file (the Create server screen): P15ce.8 first. Build order (human, 2026-12-22): P15ce.2, .3, .5, .8, .4, .7, .1,
+.6, .9.
+
+### Questions resolved (decided by the human 2026-12-22, relayed by the coordinator; every P15ce design is APPROVED)
+
+- Test changes approved: `client/tf_armour_selftest.cpp:108` melee health share 0.5 -> 0.90 (P15ce.6); `client/tf_create_server_selftest.cpp:80`
+  accepts up to 32 players, 18 allowed (P15ce.9).
+- Q1.1 / Q1.2 as designed: a late human restarts the round while at most one human takes part (bots or not); the round is void (not counted),
+  "Game commencing", the new round after 3 s.
+- Q4.1 as designed: the swing sound at every stab when the thrust starts; a hit adds its impact.
+- Q6.1 / Q6.2: armour absorbs 10 % of melee damage (health share 0.90), Kevlar and Kevlar + Helmet alike, all melee including the zombie's knife;
+  bullets unchanged.
+- Q7.1 **changed from the proposal**: walking is silent in single-player too (SP / MP parity; `tf_speed::FootstepHeard` replaces the
+  multiplayer-only test in `playermove.cpp:197`). Q7.2 as designed: the cap is in the client input only.
+- Q9.1 / Q9.2 / Q9.3 as designed: capacity from spawn points (Default and TDM 2 x the smaller team's spots, FFA every spot, a CSDM spawn file
+  for TDM / FFA, clamped 2..32); a drop-down of even counts 2..32 plus the odd map maximum; only the menu caps it.
