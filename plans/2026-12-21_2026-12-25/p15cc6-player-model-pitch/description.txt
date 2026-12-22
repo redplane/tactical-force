@@ -1,0 +1,25 @@
+P15cc.6: A player's body looks up and down the right way (Must)
+
+Feature: F15cc.6 (features.md, section P15cc). Goal: ../goal.md (approved by the human 2026-12-22).
+Depends on: none (builds on P15ca.14 and P15ca.18 to P15ca.18.5). Build order (human, Q7): P15cc.6, .2, .3, .5, .4, .1.
+Single-player / multiplayer: Both: single-player and multiplayer behave the same; evidence covers both (MP: another client and a bot seen; SP: own body in third person, NPCs unchanged).
+
+THE HUMAN'S REPORT (2026-12-22, verbatim): see ../goal.md, section P15cc.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player, I want another player's body to aim where he really looks so that I can read where he is aiming.
+- Repro (human): another human player in live multiplayer play looked down and his model was drawn looking up, and the other way round.
+- Given a player looks down (or up), then every view that draws his body shows him looking down (or up), with his held weapon following the aim:
+  other clients in live multiplayer (human and bot players), the kill cam puppets, the spectator view (every mode that draws a body), and the player's
+  own body where it is seen (third person, mirrors) in single-player and multiplayer.
+- Given a player looks straight ahead, then his body aims level.
+- Given the full range of look angles (straight down to straight up), then the drawn aim follows in the same direction over the whole range.
+- Given human NPCs, then their aim is unchanged.
+- Edge: a crouched player, a player on a ladder, a dead body: no wrong pitch. Single-player and multiplayer behave the same.
+
+ALWAYS
+- Anti-wallhack (P13q, P15ca.14 K9 / F8) is kept: no client is sent a player, grenade or other entity he could not see.
+- Outside what this task names, the kill cam and the live game are unchanged (timeline, skip, banner, final kill cam rules, the P15ca.18.3 / .18.4
+  "only the past" rule, tf_killcam 0).
+- Evidence (test build): screenshots of a second client (and a bot) looking fully down, level and fully up, seen by the host; the same in a kill cam and in the spectator view; single-player third person; a human NPC unchanged.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
