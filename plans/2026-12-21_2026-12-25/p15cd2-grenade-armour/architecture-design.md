@@ -136,3 +136,8 @@ In-game evidence (test build, `scripts\run.bat`, `TF_LOADOUT_DIR` scratch), SP a
 
 The self-tests and `tf_test_armour_hit all` (human and bot, SP and MP) pass; the evidence log shows explosion 98 % and concussion 100 % health loss with
 armour; x64 real and test builds are clean; the real-build smoke run is clean; `TACTICAL_FORCE.md` documents the two damage kinds and the armour rows.
+
+
+## Resolved by the human (2026-12-22, "Approve all")
+
+All questions of this design are resolved as proposed (the designed defaults stand), and the existing-test changes it lists are approved. Decided by the human 2026-12-22.

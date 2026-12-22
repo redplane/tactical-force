@@ -101,3 +101,8 @@ In-game evidence (test build, `scripts\run.bat`, `TF_LOADOUT_DIR` scratch):
 
 The self-tests and the radar audit pass; the FFA evidence shows the reveal within 25 m and none beyond; TDM and SP unchanged; x64 real and test builds
 are clean; the real-build smoke run is clean; `TACTICAL_FORCE.md` updated.
+
+
+## Resolved by the human (2026-12-22, "Approve all")
+
+All questions of this design are resolved as proposed (the designed defaults stand), and the existing-test changes it lists are approved. Decided by the human 2026-12-22.

@@ -96,3 +96,8 @@ In-game evidence (test build, `scripts\run.bat`, `TF_LOADOUT_DIR` scratch):
 
 The self-tests above pass in the test build; the evidence shows both vote cases and the three form lists; x64 real and test builds are clean; the
 real-build smoke run is clean; `TACTICAL_FORCE.md` names the TDM / FFA map rule.
+
+
+## Resolved by the human (2026-12-22, "Approve all")
+
+All questions of this design are resolved as proposed (the designed defaults stand), and the existing-test changes it lists are approved. Decided by the human 2026-12-22.

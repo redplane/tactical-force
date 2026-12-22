@@ -120,3 +120,8 @@ In-game evidence (test build, `scripts\run.bat`, `TF_LOADOUT_DIR` scratch):
 
 The self-test and `tf_test_knockback all` (human and bot, SP and MP) pass; the evidence shows the new push values; x64 real and test builds are clean;
 the real-build smoke run is clean; `TACTICAL_FORCE.md` documents the rule and its real-unit basis.
+
+
+## Resolved by the human (2026-12-22, "Approve all")
+
+All questions of this design are resolved as proposed (the designed defaults stand), and the existing-test changes it lists are approved. Decided by the human 2026-12-22.

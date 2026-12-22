@@ -420,3 +420,7 @@ P15cd.1, P15cd.4 once the human confirms their test changes.
 - **Q3.2 (P15cd.3):** remove the stock random 0 to 300 u/s upward toss of a killed player's body. Proposed: remove.
 - **Q4.1 (P15cd.4):** the classic mode (no teams, console only) gets the FFA reveal too. Proposed: yes.
 - **Q4.2 (P15cd.4):** in FFA a bot that hears a shooter within 25 m learns his firing position, as in the team game plays. Proposed: yes.
+
+### Questions resolved (decided by the human 2026-12-22, "Approve all")
+
+Test changes (P15cd.1 TestMapFits / TestPlayOptions / TestPickMaps; P15cd.2 blast stage of tf_test_armour_hit; P15cd.4 TestRadarPolicy / TestBotShotNews) approved. Q2.1 yes (C4 and map explosions are explosion damage, armour absorbs 2 %). Q3.1 as proposed (bullets and melee 0.25 m/s, explosions 1.5 m/s, flashbang 0). Q3.2 remove the random upward toss of a killed body. Q4.1 yes (classic mode gets the FFA reveal). Q4.2 yes (an FFA bot hearing a shooter within 25 m learns where he fired).
