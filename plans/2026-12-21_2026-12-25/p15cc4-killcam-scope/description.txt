@@ -1,0 +1,25 @@
+P15cc.4: The kill cam shows the killer's scope (Must)
+
+Feature: F15cc.4 (features.md, section P15cc). Goal: ../goal.md (approved by the human 2026-12-22).
+Depends on: none (builds on P15ca.14 and P15ca.18 to P15ca.18.5). Build order (human, Q7): P15cc.6, .2, .3, .5, .4, .1.
+Single-player / multiplayer: MP only: single-player has no kill cam (P15ca.14 K10).
+
+THE HUMAN'S REPORT (2026-12-22, verbatim): see ../goal.md, section P15cc.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player killed by a scoped shot, I want the replay to show the scope as my killer saw it so that I see what he saw.
+- Given the killer was scoped (any weapon with a scope, at any zoom level), when the replay reaches that moment, then the watcher sees the scope
+  overlay, the zoomed field of view and the view model hidden, exactly as the live game shows a scoped player.
+- Given the killer zoomed in, changed zoom level or zoomed out during the window, then the replay switches at the same moments.
+- Given the killer was not scoped, then the replay is unchanged.
+- Given the scope is up, then the kill cam banner, the "YOU" marker and the "SPACE: skip" line and progress bar stay drawn on top of it.
+- Given the replay ends or is skipped while the killer's scope is up, then the watcher's own view comes back with no scope overlay and his normal field
+  of view.
+- Covered for the personal and the final kill cam.
+
+ALWAYS
+- Anti-wallhack (P13q, P15ca.14 K9 / F8) is kept: no client is sent a player, grenade or other entity he could not see.
+- Outside what this task names, the kill cam and the live game are unchanged (timeline, skip, banner, final kill cam rules, the P15ca.18.3 / .18.4
+  "only the past" rule, tf_killcam 0).
+- Evidence (test build): a bot with a scoped rifle (AWP) kills the host while scoped, and a case where he zooms in and out in the window; screenshots of the replay scoped and unscoped, and of the view after the replay.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
