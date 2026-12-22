@@ -1,0 +1,26 @@
+P15cc.3: No shell casings from nowhere (Must)
+
+Feature: F15cc.3 (features.md, section P15cc). Goal: ../goal.md (approved by the human 2026-12-22).
+Depends on: none (builds on P15ca.14 and P15ca.18 to P15ca.18.5). Build order (human, Q7): P15cc.6, .2, .3, .5, .4, .1.
+Single-player / multiplayer: Both: single-player and multiplayer behave the same; evidence covers both.
+
+THE HUMAN'S REPORT (2026-12-22, verbatim): see ../goal.md, section P15cc.
+
+USER STORY AND ACCEPTANCE CRITERIA
+As a player, I want shell casings to appear only from a weapon that really fired so that the world does not show casings from nowhere.
+- Repro (human): normal live play on `de_dust2_cz`, at random places, not during a replay. The kill cam may not be the cause; the cause is found and
+  named in the plan.
+- Given normal play (single-player and multiplayer, with bots and with a second client), then every shell casing appears at the ejection port of a
+  weapon that fired that moment (the shooter's view model for his own shots, the shooter's p_ model for other players), never at another place or
+  time.
+- Given a replay ended (naturally or skipped), then no casing held back or queued during it appears afterwards in the live game.
+- Given a replay plays, then the replay itself makes no casing away from a replayed shooter.
+- Given a shooter dies, switches weapon, drops his weapon or leaves view while a delayed casing is due, then no casing appears from a wrong place.
+- Edge: weapons that eject no shells (grenades, melee, the shield, the Colt Python) never make one.
+
+ALWAYS
+- Anti-wallhack (P13q, P15ca.14 K9 / F8) is kept: no client is sent a player, grenade or other entity he could not see.
+- Outside what this task names, the kill cam and the live game are unchanged (timeline, skip, banner, final kill cam rules, the P15ca.18.3 / .18.4
+  "only the past" rule, tf_killcam 0).
+- Evidence (test build): a bot match on de_dust2_cz (the human's repro) with sustained fire, kills and replays, and a single-player run with shooting NPCs; the cause named in the plan; a log or self-test showing every casing comes from a shot.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error). Evidence runs set TF_LOADOUT_DIR to a scratch folder.
