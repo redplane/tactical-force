@@ -1,0 +1,62 @@
+P15cf.7: The ghost is invisible when still, faint when moving, and casts no shadow (Must)
+
+Feature: F15cf.7 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: P15cf.2 (The Ghost game play), P15cf.6 (Ghost equipment: the shield and flashbang the ghost may carry).
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, decision 14). Single-player and the other game plays are unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "When Rebel does not move, he will be completely hidden (prevent wallhack player from seeing this ghost).
+When rebel moves, he will be partially invisible, the opacity should be about 5 - 10% (depends on the speed), if he runs it will be 10%, it will be at
+minimum 5% if he walks. There will be no shadow for ghost, so later when I fully implement PrimeXT light effect in map, his shadow will not be exposed
+by the light."
+
+USER STORY
+As a Special Force player, I want a ghost to be hard to see, and impossible to see while he stands still, so that the Ghost match is about listening and
+checking; as a Rebel, I want my stillness to really hide me, even from a cheater.
+
+ACCEPTANCE CRITERIA
+Seen by the Special Force (decision 19)
+- Given a Rebel ghost is "still" (horizontal speed below 5 u/s and on the ground), then he is NOT SENT to any Special Force client at all (not drawn,
+  not in the client's data; a wallhack has nothing to show).
+- Given a ghost moves, then Special Force clients that may see him (normal anti-wallhack rules, P13q) draw him at an opacity linear in his horizontal
+  speed: 5 % at the walk speed (68.75 u/s) or below, rising to 10 % at the ghost's full run (162.25 u/s, P15cf.8), clamped to 5-10 %.
+- Given a ghost moves crouched, then he is drawn at 5 %.
+- Given a ghost is in the air (jumping, falling), then he counts as moving (drawn by his speed, at least 5 %).
+- Given a ghost slashes or stabs with the knife, then he is drawn at 10 % for 1 s from the attack, even if he is still.
+Gear, effects (decision 21)
+- Given a ghost carries a shield, the C4 on his back or any item drawn on his body (back weapon), then it follows the body: hidden when he is hidden,
+  at the same opacity when he is drawn.
+- Given a ghost throws a flashbang, then the grenade in flight and its effect are visible normally.
+- Given a ghost is hit, then the blood is shown normally where he was hit (this is the Special Force "I am damaging him" cue).
+- Given a ghost drops or plants the C4, then the bomb on the ground is visible normally (it is no longer carried).
+No shadow (the human's request)
+- Given any light (today's, and PrimeXT dynamic lights later), then a ghost and the gear he carries cast no shadow, for every viewer, still or moving.
+Seen by others (decision 22)
+- Given a Rebel teammate (human) sees a ghost, then he sees him at about 40 % opacity, still or moving, with the gear.
+- Given a spectator or a dead player, then he sees ghosts as his own team sees them (a Special Force spectator: hidden when still, 5-10 % when moving;
+  a Rebel spectator: 40 %); a spectator with no team sees them as the Special Force do.
+- Given the kill cam or the final kill cam, then the watcher sees ghosts as his own team sees them, under the same rules as the live game (a still
+  ghost is not in a Special Force watcher's replay).
+- The ghost's own first-person view (his view model) is unchanged.
+Radar
+- Given the minimap, then a ghost never appears as a marker on a Special Force player's minimap (the ghost fires no gun, so the heard-shooter marker
+  never shows him); Rebel teammates see each other as teammates as today.
+
+EDGE CASES
+- A ghost standing on a moving platform / elevator: "still" is measured relative to the ground he stands on where possible; the architect names the
+  rule (no flicker in and out of sending on a lift is the goal).
+- Speed hovering around 5 u/s: no visible flicker between hidden and shown (a short hold time or hysteresis is acceptable; the architect names it).
+- A dead ghost's body: drawn normally (he is no longer a ghost) or removed as the game removes bodies; it is not a still ghost.
+- Footsteps: a running ghost's footsteps are heard as a running player's; walking is silent (P15ce.7); this task does not change sounds.
+- The test build may have a debug view that shows ghosts for evidence; the real game never has it.
+
+OUT OF SCOPE
+- Ghost speed (P15cf.8); bot senses against ghosts (P15cf.9, P15cf.10); the PrimeXT map lighting itself.
+
+ALWAYS
+- Anti-wallhack (P13q) is kept and strengthened: a still ghost is never sent to a Special Force client.
+- Self-tests: the opacity rule (speed -> 5-10 %, crouch 5 %, slash 10 % for 1 s, teammates 40 %); the "still" rule; the send rule per viewer team.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch; a second client or a bot as the ghost): screenshots from
+  a Special Force view of a still ghost (nothing), a walking ghost (5 %), a running ghost (10 %), a ghost slashing; the same ghost from a Rebel
+  teammate (40 %); a server log showing the still ghost is not sent to the Special Force client; a screenshot under a light showing no shadow; a kill
+  cam of a ghost kill seen by the Special Force victim.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).

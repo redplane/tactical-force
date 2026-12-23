@@ -1,0 +1,28 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl-p15cf1\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig +maxplayers 8 +tf_mode ghost +_tfteam 2 +map de_dust2_cz +exec cf7_d.cfg 
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+tf_dev_ghost_light radius=700
+TFGHOST view ghost=2 client=1 view=enemy state=faded amt=13
+TFGHOST view ghost=3 client=1 view=enemy state=faded amt=13
+TFGHOST still player=2 on speed=0.0
+TFGHOST still player=3 on speed=0.0
+TFGHOST view ghost=2 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+===SHADOW-REVEAL-FULL 
+"tf_dev_ghost_reveal" changed to "1"
+TFGHOSTCL ent=2 team=1 noshadow=1 rendermode=2 renderamt=255 effects=0x10000000 drawn=1
+TFGHOSTCL ent=3 team=1 noshadow=1 rendermode=2 renderamt=255 effects=0x10000000 drawn=1
+TFGHOSTCL ent=4 team=2 noshadow=0 rendermode=0 renderamt=255 effects=0x0 drawn=1
+===SHADOW-FADED 
+TFGHOSTCL ent=2 team=1 noshadow=1 rendermode=2 renderamt=255 effects=0x10000000 drawn=1
+TFGHOSTCL ent=3 team=1 noshadow=1 rendermode=2 renderamt=255 effects=0x10000000 drawn=1
+TFGHOSTCL ent=4 team=2 noshadow=0 rendermode=0 renderamt=255 effects=0x0 drawn=1
+tf_dev_ghost_drive player=2 speed=60.0 yaw=90 duck=0
+TFGHOST still player=2 off speed=60.0
+TFGHOST view ghost=2 client=1 view=enemy state=faded amt=13
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+"tf_dev_ghost_reveal" changed to "0"
+===DONE 
+================================================================================
+================================================================================
