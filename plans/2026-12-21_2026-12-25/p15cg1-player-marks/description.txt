@@ -1,0 +1,36 @@
+P15cg.1: Player marks under the top-centre score display: who is alive, who is dead (Must)
+
+DERIVED FROM THE HUMAN'S WORDS (2026-12-23, relayed by the coordinator). There was no product-owner pass: the architect wrote this description
+from the request below. The product-owner may rewrite it; the human's words are the authority.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim)
+"I want to display the player under the score board (which is at the top - center of the screen), I want to know who is dead, who is alive"
+
+REFERENCE (read-only third-party material on the human's machine, written by the human for CS 1.6; never copied into the repo)
+C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\addons\amxmodx\scripting\examples\TFM_PlayerMark.sma
+It draws one mark per player under the top-centre score display: one team's marks on the left growing outward (left) from the centre, the other
+team's marks on the right growing outward (right), the living players first (nearest the centre) and then one death mark per dead player; 8 marks
+per row, then a new row below. Its layout keys (cstrike\1280x720.cfg and 1024x768.cfg): TER_MARK_X 0.467, CT_MARK_X 0.535, both Y 0.06,
+MARK_TER_SPACE 0.02 / MARK_CT_SPACE -0.02 (screen fractions), MARK_PER_ROW 8, ROW_SPACE 0.03. It is off in free-for-all. Its mark images
+(TFM_TGA\MARK_PLAYER\MARK_TER / MARK_CT / MARK_DEATH .tga) are not in that folder.
+
+Depends on: none (builds on P15az.2 / P15y the top-centre score display, tf_score_panel::PanelFor).
+Single-player / multiplayer: multiplayer only, like the top-centre score display it sits under (single-player has no other players and no score
+display; this is the same documented exception as the score display itself).
+
+USER STORY
+As a player of a team game play, I want to see one mark per player of each team under the top-centre score display, alive or dead, so that I know at
+a glance how many players of each side are still alive.
+
+ACCEPTANCE CRITERIA (the open questions of architecture-design.md may change them; the designed defaults are written here)
+- Given a multiplayer team game play (Default team rounds on de_ / cs_ / as_ / fy_ / aim_ maps, Team Deathmatch, Ghost), when the top-centre team
+  score display is shown, then one mark per Special Force player is drawn under the SF frame and one per Rebel player under the REB frame.
+- Given a player of a team is alive, then his mark is the alive mark in his team's colour; given he is dead (or on a team but not yet spawned, or
+  waiting to respawn), then his mark is the death mark.
+- Each team's marks start at the side nearest the screen centre and grow outward, the living first, then the dead; at most 8 per row, then a new
+  row below.
+- A mark changes within one server frame of a death, a spawn, a team change, a join or a leave, for every client (dead ones and spectators too).
+- Free For All, the classic mode and single-player show no marks.
+- The Tab scoreboard and the death notices start below the marks so nothing overlaps.
+- The server sends only each player's team and alive flag (no position, no health): nothing a client may not already know.
+- SP / MP: the score display and the marks are multiplayer only; single-player shows neither (checked in the evidence).
