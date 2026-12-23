@@ -1,0 +1,57 @@
+P15cf.9: Special Force bots hunt ghosts by "shooting to check" (Must)
+
+Feature: F15cf.9 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: P15cf.4 (Bots fight by the weapon they hold: fire modes), P15cf.7 (The ghost's visibility), P15cf.8 (The ghost's speed).
+Single-player / multiplayer: bots exist only in multiplayer (bots-MP-only exception); Ghost is multiplayer only. Bots in the other game plays are
+unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "For bot, they still respect their mission, but the behavior will be a bit different: For Special Force,
+since they can use any weapon but they cannot see the enemy clearly (due to invisibility), so they tends to shoot to check. That means whenever they
+hear footsteps or being attacked but cannot see the enemy clearly, they will shoot in semi-auto mode to check, once they feel that they are damaging
+the enemy, they will start attacking the enemy."
+
+USER STORY
+As a player in a Ghost match, I want the Special Force bots to search for ghosts the way a human would, firing a few checking shots at a noise, so that
+they are a fair, believable opponent (or teammate) without cheating knowledge of invisible enemies.
+
+ACCEPTANCE CRITERIA
+Senses (decision 20)
+- Given a ghost is still, then no Special Force bot knows his position (no cheating knowledge, even though bots are normally exempt from the
+  anti-wallhack culling).
+- Given a ghost is moving, then a Special Force bot notices him only when (a) it has line of sight to him within 10 m, or (b) he is within 3 m, or (c)
+  he hits that bot.
+- Given a ghost runs, then a Special Force bot can hear his footsteps as it hears any running player; a walking ghost is silent and is not heard.
+- Given a Special Force bot fights a noticed ghost, then its aim is worse than against a normal enemy (a fixed factor on top of its P15cf.3 accuracy;
+  the architect proposes the value as a named constant; it is shown in the evidence).
+- Given the ghost is lost again (still, or out of the 10 m sight rule), then the bot no longer tracks his exact position; it keeps the last spot it
+  knew.
+Shoot to check (decision 24)
+- Given a Special Force bot hears a ghost's footsteps, or is hit by a ghost, but has not noticed him, then it fires 2-3 single shots towards the noise
+  (or the direction the hit came from): a weapon with a semi-auto mode uses it; an auto-only weapon taps single shots; a shotgun fires one shot.
+- Given a checking shot hits the ghost (blood), then the bot counts as "damaging him": it attacks around the last hit point for 3 s with its normal
+  P15cf.4 fight behaviour, and the 3 s restart each time another hit lands.
+- Given the 3 s pass with no new hit, then the bot stops attacking and goes back to listening / checking.
+- Given no checking shot hits, then the bot does not spray; it waits for the next cue (another noise, a hit) or moves on with its mission.
+Mission
+- Given a Ghost round, then the Special Force bots keep their mission roles (defend the bomb sites, guard a dropped bomb (P15cf.1), defuse, protect the
+  VIP on as_) and add the checking behaviour on top.
+
+EDGE CASES
+- A noise from a teammate (another Special Force player running): never a reason to fire (no team kills from checking shots).
+- A checking shot near a teammate in the line of fire: the bot does not fire through a teammate.
+- Several ghosts heard at once: the bot checks the nearest or most recent cue; the architect names the rule.
+- Ammo: checking shots use the magazine normally; reload rules as today.
+- Flashbanged bot: as today (it cannot see), checking shots only after the flash ends.
+
+OUT OF SCOPE
+- Rebel bots (P15cf.10); human players' behaviour; Special Force bots in other game plays (unchanged).
+
+ALWAYS
+- Anti-wallhack for humans unchanged; the bots' "no knowledge of a still ghost" is a new limit on bots in Ghost only.
+- Waypoints always win (P15cb): TestNavSourcePriority keeps passing.
+- Self-tests: the notice rule (still never; 10 m sight; 3 m; hit), the check-shot count and mode per weapon kind, the 3 s attack window and its
+  extension.
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch): a Ghost round with a human or bot ghost and Special Force bots: log lines of a bot
+  hearing a running ghost and firing 2-3 single shots, a hit (blood screenshot) turning into an attack and ending 3 s after the last hit, a still ghost
+  next to a bot not being noticed, a ghost hitting a bot being noticed.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
