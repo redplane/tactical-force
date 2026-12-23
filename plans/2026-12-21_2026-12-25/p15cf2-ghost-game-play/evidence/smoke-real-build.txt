@@ -1,0 +1,27 @@
+real build (BUILD_KIND=game), x64
+
+1. single-player fy_dust_c11, 40 s, scripts\smoke-map.bat:
+smoke-map: build kind=game
+logcheck: engine log OK (0 warnings)
+
+2. Ghost server start: run.bat x64 +maxplayers 8 +tf_mode ghost +tf_bot_quota_mode fill +tf_bot_quota 6 +map de_dust2_cz, run 70 s and 150 s (quiet engine.log, 16 and 36 lines):
+the listen server config (game.cfg, listenserver.cfg) ran and the map-start cvars were applied; Host_Error / Sys_Error / crash lines: 0 in both runs.
+(The real build prints no TF lines, so the Ghost state itself is shown by the test build: ghost-*.log.)
+
+--- engine.log of the first Ghost run ---
+================================================================================
+Xash3D FWGS 0.21 (4255, bc1b4515, master, win32-amd64)
+Game started at Dec23 2026 [11:28.16]
+================================================================================
+FS_AddGameHierarchy( valve )
+Adding directory: D:/Games/valve/
+Adding directory: valve/
+FS_AddGameHierarchy( tactical-force )
+Adding directory: D:/Games/tactical-force/
+Adding directory: tactical-force_downloads/
+Adding directory: tactical-force/
+Adding directory: tactical-force/custom/
+Setting up renderer...
+VoiceCapture_Init: error creating capture device (DirectSoundCaptureCreate8: No audio device found (0x88780078))
+Warning: No microphone is available.
+Cvar_Set: variable 'room_type' not found

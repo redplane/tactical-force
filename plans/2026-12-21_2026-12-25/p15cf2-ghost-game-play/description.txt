@@ -1,0 +1,51 @@
+P15cf.2: The Ghost game play (Must)
+
+Feature: F15cf.2 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: none (builds on the Create Server game plays P15bs.2, the map rule P15cd.1, the end-of-match vote, the Default round rules).
+Second in the human's order. P15cf.6 to P15cf.10 build on it.
+Single-player / multiplayer: MULTIPLAYER ONLY (decision 14: single-player Ghost comes later). Single-player must be unchanged.
+
+USER STORY
+As a host, I want to start a Ghost match from Create Server (and have players vote for it at the end of a match) so that we can play Special Force
+against near-invisible Rebels on the usual mission maps.
+
+ACCEPTANCE CRITERIA
+- Given the Create Server screen, then its game play list offers four entries: Default, Team Deathmatch, Free For All and Ghost (this reverses P15bs.2
+  "only three"; decision 13). The chosen game play is saved and restored like the other three.
+- Given Ghost is selected, then the map list offers only de_, cs_ and as_ maps (the same single map rule as Team Deathmatch and Free For All, P15cd.1);
+  fy_, aim_ and every other prefix are not offered.
+- Given the end-of-match vote, then Ghost is one of the game plays that can be voted, and its map stage offers only de_ / cs_ / as_ maps, with the map
+  just played first when it fits (P15cd.1).
+- Given a Ghost match starts, then there are two teams, Special Force and Rebel, as in Default; the Rebels are always the ghosts and the teams never
+  swap sides (decision 16). Team choice, auto-assign, team balance and bots filling the teams work as in Default.
+- Given a Ghost match, then it plays the map's mission in rounds with Default's round time and win conditions (decision 15):
+  - de_: the Rebels must plant and detonate the bomb (or eliminate the Special Force); the Special Force must defuse it, prevent the plant until the
+    time runs out, or eliminate the Rebels;
+  - as_: the VIP rules as in Default (the Rebels must kill the VIP; the VIP is a Special Force player);
+  - cs_: elimination only (whoever eliminates the other team wins; the round time running out ends the round exactly as the Default game play ends
+    a cs_ round today), until hostages exist.
+- Given a joining client, then the game play he is told about (scoreboard, menus, any game play name shown) says Ghost.
+- Given a dedicated or listen server, then Ghost can also be selected the same way the other game plays are selected outside the menu (whatever
+  setting the other three use).
+- In this task the Ghost players have no special equipment, visibility or speed yet; those are P15cf.6 to P15cf.8. A Ghost match is fully playable
+  with these rules alone.
+
+EDGE CASES
+- A saved Create Server setting from before this change (one of the three old game plays) still loads as before.
+- A saved Ghost setting with a map that does not fit (an fy_ map) is corrected to a fitting map as the other game plays already do.
+- A client older than this change joining a Ghost server: handled by the existing handshake rules; agents never change tf_version.h (P15ax.1): if the
+  architect finds the minimum client version must change, ask the human.
+- Ghost with only bots on one side, or an empty side: as Default.
+
+OUT OF SCOPE
+- Single-player Ghost; hostages; side swap; ghost equipment, visibility, speed, bot tactics (later tasks).
+
+ALWAYS
+- The human's memory note "Create Server: 3 game plays" is superseded by this task (decision 13); the architect / developer keep CLAUDE.md and the agent
+  wiring in sync if they name the game plays.
+- Self-tests: the game play list holds four entries; MapFits for Ghost (de_, cs_, as_ yes; fy_, aim_, others no); the vote offers Ghost; Ghost's round
+  rules per map prefix.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): screenshots of Create Server with Ghost selected and
+  its map list; a Ghost round played to the end on a de_, an as_ and a cs_ map with bots (log of the win condition); the end-of-match vote offering
+  Ghost.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error), including a Ghost server start in the real build.
