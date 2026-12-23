@@ -1,4 +1,4 @@
-# P15cg.1: Player marks under the top-centre score display, and a DEAD tag in the Tab scoreboard: implementation plan
+# P15ch.1: Player marks under the top-centre score display, and a DEAD tag in the Tab scoreboard: implementation plan
 
 Status: IMPLEMENTED (plan approved by the human 2026-12-23 per the coordinator; see sections 8 and 9). PRs are open and NOT merged (the human judges the look).
 Inputs: `description.txt`, `architecture-design.md` (approved by the human 2026-12-23, including the defaults of Q11 and Q12).
@@ -22,8 +22,8 @@ The human's answers 2, 6, 7, 10 plus Q11 and Q12 change the acceptance criteria.
 
 ## 1. Branch / PR flow
 
-- PrimeXT fork: branch `tf/p15cg1-player-marks` from tag `tf-base-338`; one commit (or a few); PR into the fork's `master` (`gh pr create --base master`, ready for review); after tests pass merge (merge commit, per standing authorisation), tag `tf-base-339`.
-- hl: branch `features/p15cg1-player-marks` (this worktree's branch is renamed or a fresh branch is created from it; base `main`); PR into `main` containing the `game/primext` gitlink bump to `tf-base-339`, `plans/2026-12-21_2026-12-25/p15cg1-player-marks/` (description, design, this plan, `evidence/` logs and small screenshots). Large screenshots are not committed.
+- PrimeXT fork: branch `tf/p15ch1-player-marks` from tag `tf-base-338`; one commit (or a few); PR into the fork's `master` (`gh pr create --base master`, ready for review); after tests pass merge (merge commit, per standing authorisation), tag `tf-base-339`.
+- hl: branch `features/p15ch1-player-marks` (this worktree's branch is renamed or a fresh branch is created from it; base `main`); PR into `main` containing the `game/primext` gitlink bump to `tf-base-339`, `plans/2026-12-21_2026-12-25/p15ch1-player-marks/` (description, design, this plan, `evidence/` logs and small screenshots). Large screenshots are not committed.
 - Backport trailer not needed (no upstream fix). Commit trailers: Co-Authored-By line as given.
 - Never touch the engine, the user's dist\x64 or the user's game. Builds and runs in this worktree's own dist.
 
@@ -43,7 +43,7 @@ Changed files:
 - `server/user_messages.h`, `server/user_messages.cpp`: `gmsgTFMarks = REG_USER_MSG( "TFMarks", -1 )`.
 - `server/client.cpp`: hooks in map start `Reset`, put-in-server, disconnect, `StartFrame` (beside the `tf_name_tags_server` calls). `server/game.cpp`: register the dev command.
 - `client/CMakeLists.txt`, `server/CMakeLists.txt`: new sources.
-- `TACTICAL_FORCE.md`: new section "Player marks and the DEAD tag (P15cg.1)" (message, place rule, per-game-play rule, layout, scoreboard tag, dev commands).
+- `TACTICAL_FORCE.md`: new section "Player marks and the DEAD tag (P15ch.1)" (message, place rule, per-game-play rule, layout, scoreboard tag, dev commands).
 - No asset, FGD, loadout, weapon data, version file, engine or menu change; no database; no environment variable. (The CLAUDE.md / agent wiring blocks are not changed: this is a feature, not a project-wide rule; the coordinator may decide otherwise.)
 
 ## 3. Implementation steps (order)
@@ -102,3 +102,7 @@ The square side is 25 % of the first design: `hud_panels::kMarkSideOfFrame` = 0.
 - Evidence index (`evidence/shots/`): 01 all alive, 02 mix (dead square flips in place, order unchanged), 03 Tab DEAD tags and the scoreboard below the marks, 04 the local player dead (marks stay), 05 round restart (all alive, same places, no DEAD), 06 team change (the mover takes the outermost place, `order` before / after in the logs; the old team closes the gap on a bot kick), 07 two rows (`tf_dev_playermarks_fake "12 4 10 6"`, 1600x900 and 1280x720, Tab below the rows), 08 / 09 VIP gold square, dead VIP shows `DEAD` + `VIP`, 10 Ghost from a Special Force client, 11 Team Deathmatch, 12 Free For All (no marks, no DEAD), 13 classic (none), 14 Tab contact sheet, 15 single-player (none), 16 second client sees the same squares and DEAD tags (host and client logs show the same `order=`), 17 real build.
 - Not applied: the `description.txt` edits of section 0 (the product-owner applies them after the human approved them; this developer does not edit that file).
 - Not done: the PR merges and the tag `tf-base-339` (after the human judges the look; the hl gitlink currently points at the fork branch commit).
+
+## 10. Renumbered
+
+The task was planned as P15cg.1 but that number is another task on main (p15cg1-bot-stuck-reroute). It is P15ch.1 (folder `p15ch1-player-marks`). The branch names (`tf/p15cg1-player-marks`, `features/p15cg1-player-marks`) keep the old slug. `description.txt` still says P15cg.1 in its title and is the product-owner's file.

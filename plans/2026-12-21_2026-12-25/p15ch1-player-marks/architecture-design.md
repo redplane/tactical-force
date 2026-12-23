@@ -1,9 +1,9 @@
-# P15cg.1: Player marks under the top-centre score display, and a DEAD tag in the Tab scoreboard: architecture design
+# P15ch.1: Player marks under the top-centre score display, and a DEAD tag in the Tab scoreboard: architecture design
 
-- **Task:** P15cg.1 (`plans/2026-12-21_2026-12-25/p15cg1-player-marks/`). Derived from the human's request of 2026-12-23 (verbatim in
-  `description.txt`). First task of a new group P15cg (unrelated to the Ghost group P15cf). Multiplayer only, as the score display it sits under.
+- **Task:** P15ch.1 (`plans/2026-12-21_2026-12-25/p15ch1-player-marks/`). Derived from the human's request of 2026-12-23 (verbatim in
+  `description.txt`). First task of a new group P15ch (unrelated to the Ghost group P15cf). Multiplayer only, as the score display it sits under.
 - **Depends on:** none (builds on the merged P15y / P15az.2 top-centre score display and the P15ba.5 scoreboard VIP tag).
-- **Branches:** fork `tf/p15cg1-player-marks` from the latest `tf-base-N` (tf-base-338 at writing); hl `features/p15cg1-player-marks`.
+- **Branches:** fork `tf/p15ch1-player-marks` from the latest `tf-base-N` (tf-base-338 at writing); hl `features/p15ch1-player-marks`.
 - **Status: awaiting human confirmation** of this revision (the human answered Q1-Q10 on 2026-12-23; the design below applies the answers). Nothing is
   BLOCKED: no existing test changes. Two new open questions (Q11, Q12) have designed defaults and do not block.
 - **Author:** architect agent, 2026-12-23. Code read at fork `519c3c0d` (tf-base-338). No production code.
@@ -164,7 +164,7 @@ void RegisterDevCommands( void );   // tf_test_playermarks
 }
 ```
 
-`server/user_messages.{h,cpp}`: `gmsgTFMarks = REG_USER_MSG( "TFMarks", -1 );	// P15cg.1: byte n, n x ( byte index, byte flags: team bits 0-1, alive bit 2 ), in place order`.
+`server/user_messages.{h,cpp}`: `gmsgTFMarks = REG_USER_MSG( "TFMarks", -1 );	// P15ch.1: byte n, n x ( byte index, byte flags: team bits 0-1, alive bit 2 ), in place order`.
 Hooks in `server/client.cpp` (Reset, put-in-server, disconnect, StartFrame) and `server/game.cpp` (dev command), beside the `tf_name_tags_server` calls.
 
 ### Client
@@ -187,10 +187,10 @@ Hooks in `server/client.cpp` (Reset, put-in-server, disconnect, StartFrame) and 
   `client/hud_player_marks.cpp`, `client/tf_player_marks_selftest.cpp`.
 - Change: `client/hud.h`, `client/hud.cpp` (Init / VidInit of the element), `client/hud_panels.h`, `client/hud_panels.cpp`,
   `client/hud_panels_draw.cpp`, `client/scoreboard.cpp`, `client/CMakeLists.txt`, `server/CMakeLists.txt`, `server/user_messages.h`,
-  `server/user_messages.cpp`, `server/client.cpp`, `server/game.cpp`, `TACTICAL_FORCE.md` (new section "Player marks and the DEAD tag (P15cg.1)":
+  `server/user_messages.cpp`, `server/client.cpp`, `server/game.cpp`, `TACTICAL_FORCE.md` (new section "Player marks and the DEAD tag (P15ch.1)":
   the message, the place rule, the rule per game play, the layout, the scoreboard tag, the dev commands).
-- hl: `plans/2026-12-21_2026-12-25/p15cg1-player-marks/` (this design, `implementation-plan.md`, `evidence/`), the `game/primext` gitlink bump.
-  `features.md` / `goal.md` rows for P15cg and the description update (answers 2, 6, 7, 10) are the product-owner's (or the coordinator's).
+- hl: `plans/2026-12-21_2026-12-25/p15ch1-player-marks/` (this design, `implementation-plan.md`, `evidence/`), the `game/primext` gitlink bump.
+  `features.md` / `goal.md` rows for P15ch and the description update (answers 2, 6, 7, 10) are the product-owner's (or the coordinator's).
 - No asset, no FGD, no loadout, no weapon file.
 
 ## Tests to define
