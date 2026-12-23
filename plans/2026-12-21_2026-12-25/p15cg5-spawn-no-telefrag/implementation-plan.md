@@ -22,3 +22,10 @@ lines per spot, `crowded` lines counted; a before run of the old code; real-buil
 
 ## Database / environment
 None.
+
+## Results (test build, `TF_EXPECT_KIND=test`, `TF_NO_MOUSE=1`, scratch `TF_LOADOUT_DIR`, `scripts\run.bat`, de_dust2_cz, `+maxplayers 16`, host + 15 bots, cfgs and filtered logs in `evidence/`)
+- `tf_mode_selftest`: `SpawnPick` 10 of 10 PASS (`run-selftest.log`).
+- Before (old code, `run-BEFORE-default.log`): `TFROUND start ... players=16 rebels=9 alive=14, 12, 11, 11, 14, 11`: 2 to 5 players killed by spawns at every round start.
+- After (`run-cg5_default.log`, `run-cg5_ghost.log`, 6 rounds each; host auto-assigned Rebel in every run, 9 Rebels / 7 Special Force; `run-cg5_default_rebel.log`, `run-cg5_ghost_rebel.log` repeat with `jointeam 1`): `alive=16` of 16 in all 24 round starts, 113 `TFTEAM spawn` lines per run, 0 `crowded` fallbacks, 0 Host_Error.
+- Real build: `smoke-map.bat de_dust2_cz` logcheck OK and a 4-bot listen server, quiet `engine.log`, no error (`smoke-real-build.txt`).
+- Not exercised in game: the `crowded` fallback lines (no run filled a class; the pure test covers it), Free For All and the classic fallback (code path small; pure rule shared).
