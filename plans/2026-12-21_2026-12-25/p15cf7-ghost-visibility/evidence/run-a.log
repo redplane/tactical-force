@@ -1,0 +1,41 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl-p15cf1\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig +maxplayers 8 +tf_mode ghost +_tfteam 2 +map de_dust2_cz +exec cf7_a.cfg 
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFGHOST still player=2 on speed=0.0
+TFGHOST still player=2 off speed=25.1
+TFGHOST still player=2 on speed=0.0
+TFGHOST still player=3 on speed=3.5
+TFGHOST still player=3 off speed=19.4
+TFGHOST still player=2 off speed=25.1
+TFGHOST still player=3 on speed=0.3
+TFGHOST still player=2 on speed=0.0
+TFGHOST still player=2 off speed=25.1
+TFGHOST still player=3 off speed=25.1
+===SELFTESTS 
+tf_ghost_selftest: 45 passed, 0 failed
+tf_killcam_selftest: 305 passed, 0 failed
+===VIEW 
+TFGHOST view ghost=2 client=1 view=enemy state=still amt=0
+TFGHOSTTEST ok a still ghost is NOT SENT to a Special Force client
+TFGHOSTTEST ok the kill cam records a still ghost as 255
+TFGHOST view ghost=2 client=3 view=teammate state=still amt=102
+TFGHOSTTEST ok a Rebel teammate gets the still ghost at 102 (40 %)
+TFGHOSTTEST ok the ghost's own client is untouched
+TFGHOSTTEST ok a still ghost casts no shadow
+TFGHOSTTEST ok a walking ghost (60 u/s) is sent at 13 (5 %) (amt=13)
+TFGHOSTTEST ok the kill cam records the walking ghost as 13
+TFGHOSTTEST ok a running ghost (162.25 u/s) is sent at 26 (10 %) (amt=26)
+TFGHOSTTEST ok half way (115.5 u/s) is 7.5 % (amt=19)
+TFGHOSTTEST ok a crouch-moving ghost is 13 (5 %) (amt=13)
+TFGHOSTTEST ok a ghost in the air at 0 u/s is moving: 13 (amt=13)
+TFGHOSTTEST ok a still ghost 0.2 s after a slash is sent at 26 (10 %) (amt=26)
+TFGHOSTTEST ok 1.5 s after the slash a still ghost is not sent again
+TFGHOSTTEST ok OnStrike shows the still ghost at 26
+TFGHOSTTEST ok a Rebel teammate gets the running ghost at 102 too
+TFGHOSTTEST ok a ghost is never spotted by a Special Force player (minimap, bots)
+TFGHOSTTEST ok a Special Force player is not a ghost
+tf_test_ghost view: 17 passed, 0 failed
+===DONE 
+================================================================================
+================================================================================
