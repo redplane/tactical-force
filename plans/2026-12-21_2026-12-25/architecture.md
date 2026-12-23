@@ -474,3 +474,86 @@ Only P15ce.8 and P15ce.9 share a file (the Create server screen): P15ce.8 first.
   multiplayer-only test in `playermove.cpp:197`). Q7.2 as designed: the cap is in the client input only.
 - Q9.1 / Q9.2 / Q9.3 as designed: capacity from spawn points (Default and TDM 2 x the smaller team's spots, FFA every spot, a CSDM spawn file
   for TDM / FFA, clamped 2..32); a drop-down of even counts 2..32 plus the odd map maximum; only the menu caps it.
+
+## P15cf: bot tuning, the dropped-bomb fetch and the Ghost game play (architect, 2026-12-23)
+
+Goal, features and the 26 answered questions: `goal.md` / `features.md` section P15cf (approved by the human 2026-12-23: "Approve. I only care about
+the final result"). Code read at fork `0ba6877b` (tf-base-327). Ten task folders `p15cf1-...` to `p15cf10-...`, each with its
+`architecture-design.md`. No database, no HTTP API, no new environment variable; the only new settings are a `tf_mode` word (`ghost`) and test-build
+cvars.
+
+### Findings that shape the design
+
+| Topic | Fact (file at tf-base-327) |
+|---|---|
+| Game play vs mode | The server mode is picked once per map from `tf_mode`, else the map prefix (`tf_game_mode::Resolve`, `server/gamerules/gamerules.cpp:463`). Default sends `tf_mode ""` and the prefix decides bomb defuse / VIP / elimination. Ghost is therefore an **overlay** on those three modes, not a fourth mode class. |
+| Weapon gate | Every carry decision (spawn loadout `tf_vip_server::ApplyBan`, `CGameRules::CanHavePlayerItem` for weapon / weaponbox / armoury touches, the bot pools and pick-up targets) already asks `ITfGameMode::WeaponBanned`. The Ghost equipment rule plugs into that one hook. |
+| Sending players | `AddToFullPack` (`server/client.cpp:1390`) runs the P13q occlusion and copies `rendermode` / `renderamt` / `effects` into the per-client state: the place for the per-viewer ghost rule. `EF_NOSHADOW` (`common/const.h:138`) is honoured by the PrimeXT shadow pass (`client/render/gl_shadows.cpp:381`). The back weapon already copies the owner's render mode (`client/tf_back_weapon_draw.cpp:515`). |
+| Speed | The server (`server/player.cpp:2583`) and the client prediction (`client/weapon_predicting_context.cpp:154`) each compute `tf_speed::EffectiveMaxSpeed`; PM_Duck applies `CrouchMoveScale` (`game_shared/playermove.cpp:1815`). A per-player physinfo key (precedent `tfeye`) tells both sides that the player is a ghost. |
+| Bot knowledge | Every bot gets every enemy's position (`KnowSource::Server`, Q-B12, `server/bot/tf_bot_perception.cpp:419`) and every bomb position (line 500). Ghost and the dropped-bomb guard narrow both for the Special Force. |
+| Dropped-bomb bug | The fetcher is chosen in `tf_bot_team::Update` by `PathDist`, which turns a busy path search into "unreachable" (`server/bot/tf_bot_team.cpp:132-144`, `450-468`): with no fetcher every Rebel escorts to the plan site, exactly the human's report. The most likely cause; the P15cf.1 developer confirms it with the repro and the new `TFBOMBDROP fetch` line before the fix. |
+| Fire decision | `tf_bot::DecideFire` (`game_shared/bot/tf_bot_combat.cpp:53`) has fixed zoom / tap distances (800 / 1000 u); the bots never switch fire mode; the mode switch is `IN_ALT1` (`server/player.cpp:4215`). |
+
+### Module map (fork `redplane/PrimeXT`)
+
+| Module | New / changed | Task |
+|---|---|---|
+| `server/tf_bomb_drop.{h,cpp}` | new: the drop event, the Rebel HUD text, the Special Force sighting latch | P15cf.1 |
+| `game_shared/bot/tf_bot_dropped_bomb.{h,cpp}` | new pure: guard count, fetch give-up, guard spot score | P15cf.1 |
+| `game_shared/tf_ghost_rules.{h,cpp}` | new pure (both DLLs): the ghost setting and map rule (.2), equipment (.6), visibility (.7) | P15cf.2, .6, .7 |
+| `server/tf_ghost_server.{h,cpp}` | new: the match flag, who is a ghost, equipment hooks, still tracking, the AddToFullPack decision, the physinfo key | P15cf.2, .6, .7, .8 |
+| `game_shared/tf_create_server`, `tf_map_vote`, `tf_game_mode`, `tf_handshake` | `GamePlay::Ghost`, `Mode::Ghost` ("ghost"), `Resolution::ghost`, optional handshake key `sv_tf_ghost` | P15cf.2 |
+| `game_shared/bot/tf_bot_profile.cpp`, `weapons/tf_melee.h` | the accuracy rows x 0.75, the knife bonus 1.2 | P15cf.3 |
+| `game_shared/bot/tf_bot_weapon_tactics.{h,cpp}` | new pure: range bands, fire mode, zoom, approach (.4); crouch rule (.5) | P15cf.4, .5 |
+| `server/bot/tf_bot_tactics_run.cpp` | new CTfBot members: band state, mode switch, approach, crouch | P15cf.4, .5 |
+| `game_shared/bot/tf_bot_grenade.{h,cpp}` | `ThrowMultiplier`, `ThrowChance`, `ThrowCooldownFor`, `EntryRollGapFor` | P15cf.5 |
+| `game_shared/weapons/tf_speed.{h,cpp}` | `kGhostSpeedFactor`, factor arguments with defaults | P15cf.8 |
+| `game_shared/bot/tf_bot_ghost.{h,cpp}` | new pure: notice rule, check shots, attack window (.9); safe-to-run, attack-safe, flee, resume (.10) | P15cf.9, .10 |
+| `server/bot/tf_bot_ghost_run.cpp`, `server/bot/tf_bot_ghost_server.h` | new CTfBot members for both sides of Ghost; footstep cues, awareness counts | P15cf.9, .10 |
+
+### Cross-cutting rules
+
+- **Multiplayer only.** Every ghost check starts with `tf_ghost_server::MatchOn()`, which is false in single-player (`Resolve` never sets `ghost`
+  without `multiplayer`). Single-player is unchanged by every task (a smoke check in each evidence set).
+- **Anti-wallhack.** The ghost rule runs after the P13q decision and only ever removes or fades what P13q would send; a still ghost is never sent
+  to a Special Force or no-team client (live game, name tags, radar, kill cam).
+- **Version.** No minimum-client change is needed: Ghost travels as a `tf_mode` word, an optional handshake key that older menus ignore, a physinfo
+  key and per-client entity state; the kill-cam sample grows one byte as P15cc.4 did without a version change. `tf_version.h` is untouched.
+- **Test build only:** every `tf_test_*` / `tf_dev_*` command and cvar named in the designs (`tf_dev_ghost_reveal`, `tf_dev_bot_tactics_log` ...)
+  is inside `#ifdef TF_DEV_TESTS`; the `TF...` log lines are in both builds.
+- **Waypoints always win (P15cb):** every bot task keeps `TestNavSourcePriority` passing and runs its navigation evidence on a map with a `.pwf`.
+
+### Order and overlap
+
+Human order: P15cf.1, P15cf.2, P15cf.3, P15cf.4, P15cf.5, P15cf.6, P15cf.7, P15cf.8, P15cf.9, P15cf.10. Shared files: the bot brain
+(`server/bot/tf_bot_brain.cpp`) is touched by .4, .5, .9, .10 (build in order); `server/client.cpp` AddToFullPack by .7 only; `tf_speed` by .8 only;
+`tf_loadout_server.cpp` by .6 only. P15cf.3 touches only tables and tests.
+
+### Existing self-tests that change (all follow from answered decisions)
+
+| Task | Test | Change | Decision |
+|---|---|---|---|
+| P15cf.2 | `client/tf_create_server_selftest.cpp:170` | `GamePlay::Count == 3` -> 4, name list adds "Ghost" | 13 |
+| P15cf.2 | `client/tf_map_vote_selftest.cpp:79, 85` | the play options of the full list / one as_ map: 3 -> 4 (Ghost last) | 13 |
+| P15cf.3 | `client/tf_bot_selftest.cpp:79-82, 2354-2377` | the difficulty rows and the accuracy table x 0.75 | 1 (test change approved in goal.md) |
+| P15cf.3 | `client/tf_melee_selftest.cpp:263, 267-269`, `server/tf_melee_test.cpp:842, 862` | 49 -> 42, multiplier 1.4 -> 1.2, rounding rows | 2 (approved in goal.md) |
+
+No other existing test changes: the new behaviour enters through new fields with defaults (`FireInput::zoomFrom`, `Order::toBomb`, the speed
+factor arguments) or new functions (`ThrowChance`), so the old pure tests keep their meaning.
+
+### P15cf.11 (follow-up, 2026-12-23): the ghost runs at 250 u/s, a fleeing Rebel bot always runs
+
+Design: `p15cf11-ghost-run-250/architecture-design.md` (code read at fork `7be52790`, `tf-base-337`). Decisions 27-31 (goal.md "Follow-up
+P15cf.11"). Status: ready.
+
+| Module | Change |
+|---|---|
+| `game_shared/weapons/tf_speed.{h,cpp}` | `kGhostRunSpeed` 250 (named source), `kGhostSpeedFactor` = 250 / 147.5 (run, after the penalty), new `kGhostCrouchFactor` 1.1 and `kGhostCrouchSpeed`; `SpeedFactors { run, crouch }`, `FactorsFromKey`; the crouch functions take the pair (the crouch is decoupled from the run: about 54.0 u/s under every load) |
+| `game_shared/playermove.cpp` | `PM_Duck` passes `FactorsFromKey( tfgh )` (prediction parity: the same key, the same constants) |
+| `game_shared/tf_ghost_rules`, `server/tf_ghost_server.cpp` | `MaxSpeedCvarRaise`: during a Ghost match `sv_maxspeed` (default 320, not binding) is raised to 250 only if a server set it lower; the engine is not edited |
+| `game_shared/bot/tf_bot_ghost`, `server/bot/tf_bot_ghost_run.cpp`, `tf_bot_brain.cpp` | `GhostStepRuns` (Flee > Attack > Rush > Safe > Walk): a flee always runs; died-while-fleeing log line |
+
+Existing self-tests that change (approved by decision 31): `client/tf_ghost_selftest.cpp` `TestEnemyOpacity`, `TestRenderAmt`, `TestGhostSpeed`
+(162.25 -> 250, 129.25 -> 199.15, the crouch rows move to `SpeedFactors`), `server/tf_ghost_test.cpp` `view` stage (162.25 / 115.5 -> 250 /
+159.375) and the `speed` comment. The plain crouch rows of `client/tf_weapons_selftest.cpp` are unchanged (bit-identical default). Note: a
+shield ghost at full run is 8.6 % opaque by the linear rule of decision 29 (the description's "about 8.3 %" is an arithmetic slip).

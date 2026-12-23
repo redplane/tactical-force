@@ -121,3 +121,183 @@ None. Everything fits the decided stack (PrimeXT game code on stock Xash3D FWGS,
 ### Approval
 
 - [x] Goal approved by the human, 2026-12-22 (relayed by the coordinator with the answers above).
+
+---
+
+## P15cf: bot tuning, the dropped-bomb fetch, and the Ghost game play
+
+- **Request (human, relayed by the coordinator 2026-12-23, verbatim):**
+
+  > Bot:
+  > - Previously, I wanted to buff bot accuracy and damage to player, now I want to reduce the buff for accuracy by 25%, while decrease buff of weapon
+  >   damage by 50% in all level.
+  > - Bot now will base on weapon to attack, for shotguns & sub machine guns, bot tends to approach as near as possible to utilize the damage at the
+  >   close range. For assault rifles, bot will utilize the semi-auto or burst (if weapon supports) at the medium range while prefer auto at the close
+  >   range. For sniper rifles, bot will try to zoom to have more accuracy than shoot without scope. Only shoot without scope when he is attacked at the
+  >   closed range.
+  > - For hard & expert bots, in the gun fight, he will try to crouch to utilize the accuracy. Hard & expert bot will throw grenades more often than
+  >   normal bots.
+  > - In bomb defuse map, I held a bomb and be killed. The bomb dropped but Bot didn't try to pick up the bomb. They kept running to the bomb site
+  >   without a bomb. Now, I want that, if the bomb is dropped, Rebel bot will be noticed and try to find and pick up the bomb. If a Special Force bot
+  >   see that dropped bomb, he will notice to his friendly so Special Force bot will find a safe position to guard the bomb to try to prevent Rebel bot
+  >   from picking it up.
+  >
+  > Ghost game play:
+  > - Like default gameplay, there will be 2 teams: Special Force & Rebel.
+  > - Rebel will be the ghost who can only be equipped melee weapon (Like fy_ map). Rebel cannot use any weapon except knife & flash grenade or shield
+  >   (this depends on the map rule).
+  > - When Rebel does not move, he will be completely hidden (prevent wallhack player from seeing this ghost)
+  > - When rebel moves, he will be partially invisible, the opacity should be about 5 - 10% (depends on the speed), if he runs it will be 10%, it will
+  >   be at minimum 5% if he walks.
+  > - Ghost will move 10% faster then Special Force.
+  > - Ghost game play only supports: de_, cs_, as_ maps
+  > - There will be no shadow for ghost, so later when I fully implement PrimeXT light effect in map, his shadow will not be exposed by the light.
+  > - Since ghost gameplay will support de_, cs_, as_ map, so the mission of those map will be preserved. That means, the rebel must place the bomb,
+  >   keep the hostages (in future), or kill the VIP.
+  > - For bot, they still respect their mission, but the behavior will be a bit different:
+  > - For Special Force, since they can use any weapon but they cannot see the enemy clearly (due to invisibility), so they tends to shoot to check.
+  >   That means whenever they hear footsteps or being attacked but cannot see the enemy clearly, they will shoot in semi-auto mode to check, once they
+  >   feel that they are damaging the enemy, they will start attacking the enemy.
+  > - For Rebel, because they cannot use the full weapon so they still respect the mission but they tend to attack from the back, that means they will
+  >   walk more often than run, only run when they feel safe. When they feel it is safe to attack (from behind or front), they will run to the target and
+  >   attack. If they are attacked and they feel that there is no chance to win the fight, they will flee to a safe position and try to accomplish the
+  >   mission later when they are ready.
+
+- **Status:** **26 of 26 questions resolved. APPROVED** by the human 2026-12-23 ("Approve. I only care about the final result", relayed by the
+  coordinator with the answers below). Features in `features.md` (section P15cf), task folders `p15cf1-*` to `p15cf10-*`.
+- **Author:** product-owner agent, 2026-12-23. Code facts below come from the architect's reading (relayed by the coordinator) and only word the
+  stories; nothing below is a design.
+
+### Goal
+
+Make bots fight like soldiers who know their weapon and their mission, and add a fourth multiplayer game play, **Ghost**, in which the Rebel team are
+near-invisible knife fighters who still have to win the map's mission against a fully armed Special Force. Three outcomes:
+
+1. **Fairer bots.** The bot aim and knife bonus against humans (P15bb.3, P15as.4) is toned down, so a bot is beaten by playing well rather than by
+   luck.
+2. **Smarter bots.** A bot picks its distance and fire mode from the weapon it holds (close in with a shotgun or SMG, burst or single shots at medium
+   range with a rifle, scoped with a sniper or marksman rifle); hard and expert bots crouch to aim and throw more grenades; and a dropped bomb is
+   fetched by the Rebels and guarded by the Special Force (today the Rebels ignore it: a bug).
+3. **Ghost.** A new team game play on de_, cs_ and as_ maps: Rebels carry only melee, flashbangs and (where the map allows) a shield, vanish when
+   still, show as a faint shimmer when moving, cast no shadow and run 10 % faster; bots on both sides play it with their own tactics (Special Force
+   "shoot to check", Rebels stalk from behind and flee a lost fight).
+
+### What exists (so the stories do not repeat done work)
+
+- Bot accuracy per difficulty (P15bb.3): easy 40-60 %, normal 60-70 %, hard 70-85 %, expert 85-90 %, expert with the AWP or Scout 85-100 %; pinned
+  by a self-test.
+- The only bot damage bonus is the knife against a human: x1.4 (P15as.4, 35 -> 49), every difficulty. No gun damage bonus exists, so "decrease the
+  weapon damage buff by 50 %" applies to the knife bonus only (decision 2).
+- A dropped-bomb fetch already exists for Rebel bots, but it fires only for a bot that saw the drop itself; that is the probable cause of the human's
+  report (Rebels who did not see it keep running to the site without the bomb). P15cf.1 is therefore a bug fix plus the new Special Force guard.
+- Game plays (P15bs.2): Default, Team Deathmatch, Free For All, "only three". Ghost is a fourth (decision 13 reverses "only three").
+- The map rule behind the Create Server map list and the end-of-match vote (P15cd.1, `MapFits`); the fy_ / aim_ melee-only spawn rule (P15as.5); the
+  as_ VIP ban of shields, sniper rifles and explosive grenades (P15ba.4); the shield (P15az.5); the knife (P15as); the bot grenade carry cap 2
+  (P15bv.4).
+
+### Scope and assumptions
+
+- **In:** bot accuracy and knife bonus (every game play), bot weapon tactics, hard / expert crouch and grenades, the dropped bomb (fetch, guard, the
+  human Rebel's cue), the Ghost game play (rules, equipment, visibility, no shadow, speed, both sides' bots).
+- **Out:** Ghost in single-player (decision 14: later); hostages on cs_ (cs_ is elimination until hostages exist, decision 15); a side swap (decision
+  16); gun damage bonuses (none exist, none added); PrimeXT map lighting itself (only the ghost's "no shadow" is in scope, so it is ready when lights
+  come).
+- **Single-player / multiplayer.** Bots exist only in multiplayer (the "bots multiplayer only" exception to SP/MP parity, 2026-12-03), so P15cf.3 to
+  P15cf.5, P15cf.9 and P15cf.10 have no single-player side; Ghost is multiplayer only (decision 14). The dropped-bomb HUD cue for a human Rebel is a
+  multiplayer bomb-round rule (single-player has no bomb round). Single-player must be unchanged by every P15cf task (a smoke check in its evidence).
+- **Anti-wallhack (P13q) is kept everywhere,** and Ghost strengthens it: a still ghost is never sent to a Special Force client at all.
+
+### Constraints that affect the stack
+
+- None new: everything fits PrimeXT game code, the mod's menu and the stock engine. A fourth game play also travels in the client / server handshake;
+  `tf_version.h` is never changed by an agent (P15ax.1): if the architect finds that the minimum client version must change, that is a question for the
+  human, not a decision.
+
+### Open questions (all answered by the human 2026-12-23)
+
+Bot buffs
+- [x] **Q1 Accuracy.** **Answer:** multiply today's ranges by 0.75: easy 30-45 %, normal 45-53 %, hard 53-64 %, expert 64-68 %, expert with the AWP /
+  Scout 64-75 %.
+- [x] **Q2 Damage.** **Answer:** the knife bonus against a human goes from +40 % to +20 % (35 -> 42 instead of 49). No gun damage bonus.
+- [x] **Q3 Where.** **Answer:** every game play including Ghost; bot against human only, as today (bot against bot has no bonus).
+
+Bot tactics by weapon
+- [x] **Q4 Ranges.** **Answer:** close < 8 m, medium 8-30 m, long > 30 m. A shotgun bot tries to get within 5 m, an SMG bot within 10 m. A sniper fires
+  unscoped only when the enemy is closer than 8 m.
+- [x] **Q5 Marksman rifles and pistols.** **Answer:** marksman rifles (AR-10, Dragunov) behave as sniper rifles (zoom first). Pistols unchanged.
+- [x] **Q6 Rifle fire modes.** **Answer:** medium range: burst if the rifle has it, else semi-auto; an auto-only rifle fires short bursts of 2-3. Close
+  range: auto.
+- [x] **Q7 Approach.** **Answer:** a shotgun / SMG bot approaches cover to cover and rushes only the last metres.
+
+Hard and expert
+- [x] **Q8 Crouch.** **Answer:** crouch and stand still while firing at medium / long range; a shotgun / SMG bot closing in does not crouch; when hit
+  while the enemy has the better position, stand up and move to cover.
+- [x] **Q9 Grenades.** **Answer:** throw chance x1.5 for hard, x2 for expert. The carry cap stays 2.
+
+Dropped bomb
+- [x] **Q10 Rebels.** **Answer:** every Rebel bot learns the drop spot at once (like a "bomb dropped" radio); human Rebels get a HUD message and a
+  minimap marker (Rebel team only, anti-wallhack kept).
+- [x] **Q11 Special Force guard.** **Answer:** up to 2 Special Force bots guard (1 when the team has 3 or fewer players), from cover with line of sight
+  to the bomb; the rest keep defending the sites; they guard until the bomb is picked up or the round ends.
+- [x] **Q12 Human spotter.** **Answer:** a dropped bomb seen by a human Special Force player is shared with the Special Force bots too.
+
+Ghost rules
+- [x] **Q13 Where.** **Answer:** a fourth game play in Create Server and in the end-of-match vote (reverses P15bs.2 "only three"), de_ / cs_ / as_ maps
+  only.
+- [x] **Q14 Single-player.** **Answer:** multiplayer only (single-player later).
+- [x] **Q15 cs_ maps and rounds.** **Answer:** cs_ is elimination until hostages exist. Round time and win conditions as Default.
+- [x] **Q16 Sides.** **Answer:** the Rebels are always the ghosts; no side swap.
+
+Rebel equipment
+- [x] **Q17 Equipment.** **Answer:** the shield is allowed on de_ and cs_, banned on as_ (the existing VIP ban). A human Rebel's profile loadout is
+  filtered to its melee weapon, its flashbangs and the shield where allowed; everything else is removed. Rebel bots: the knife and 1 flashbang, no
+  shield.
+- [x] **Q18 Pick-ups and the C4.** **Answer:** ghosts cannot pick up guns; they can carry and plant the C4.
+
+Visibility
+- [x] **Q19 Opacity.** **Answer:** linear from 5 % at walk speed or below to 10 % at full run; crouch-moving 5 %. "Still" = horizontal speed below 5 u/s
+  and on the ground: the ghost is not sent to Special Force clients at all. A knife slash shows him at 10 % for 1 s.
+- [x] **Q20 Special Force bots' senses.** **Answer:** they never know a still ghost's position; they notice a moving ghost only with line of sight within
+  10 m, or within 3 m, or when hit by him; they hear his running (running audible, walking silent). Their aim against a ghost is worse than normal.
+- [x] **Q21 Gear, flashbang, blood.** **Answer:** carried gear (shield, C4 on the back, back weapon) follows the body's visibility; a thrown flashbang is
+  visible normally. Blood shows when he is hit (the "I am damaging him" cue).
+- [x] **Q22 Teammates, spectators, kill cam.** **Answer:** Rebel teammates see ghosts at about 40 % opacity. Spectators and the kill cam see what their
+  own team sees.
+
+Speed
+- [x] **Q23 Speed.** **Answer:** +10 % on the run: 162.25 u/s, derived from `tf_speed` (the multiplier applies after the weapon / shield penalty; the
+  crouch speed is also +10 %). The walk stays 68.75 u/s (still silent, below the run threshold 75).
+
+Ghost bots
+- [x] **Q24 Special Force "shoot to check".** **Answer:** 2-3 single shots at the noise or the hit direction; an auto-only weapon taps single shots; a
+  shotgun fires one shot. One hit (blood) = "damaging": attack around the last hit point for 3 s, extended while hits keep landing.
+- [x] **Q25 Rebel flee.** **Answer:** flee when health < 40 and the enemy has seen him, or when 2 or more Special Force are aware of him; the safe spot
+  is out of their sight and more than 15 m away along the waypoints; resume the mission after 10 s without seeing or hearing a Special Force player.
+- [x] **Q26 Rebel "safe to run".** **Answer:** no Special Force seen or heard within 20 m and not in their view.
+
+Order (human): the dropped-bomb fix first (a bug), then the Ghost game play, then the bot tuning, then the rest of Ghost: **P15cf.1** (dropped bomb),
+**P15cf.2** (Ghost game play), **P15cf.3 to P15cf.5** (bot tuning), **P15cf.6 to P15cf.10** (Ghost equipment, visibility, speed, Special Force bots,
+Rebel bots).
+
+Note (human, decisions 1-2): P15cf.3 changes the self-tests that pin the P15bb.3 accuracy table and the P15as.4 knife value (35 -> 49 becomes
+35 -> 42); the human approves those test changes.
+
+### Approval
+
+- [x] Goal approved by the human, 2026-12-23 ("Approve. I only care about the final result", relayed by the coordinator with the answers above).
+
+### Follow-up P15cf.11: the ghost runs at 250 u/s (2026-12-23)
+
+- **Request (human, 2026-12-23, verbatim):** "fleeing Rebel bot often dies -> I want to use speed 250 for ghost, so it can move faster"
+- **Context:** in the P15cf.10 match evidence a fleeing Rebel bot walks while the Special Force have it in view (decision 26), so most flees end in
+  death (23 flees, 2 resumes in `p15cf10-ghost-rebel-bots/evidence/run-b-match.log`).
+- **Status:** no open question. Decisions 27-31 were taken by the main session on the human's behalf (the human delegated approvals: "I only care
+  about the final result"); the human may correct them. Task folder `p15cf11-ghost-run-250`.
+- [x] **D27 Run speed.** The ghost's full run (knife) is 250 u/s: a factor 250 / 147.5 on his max speed after the weapon / shield penalty (shield
+  about 199 u/s). Supersedes the run part of decision 23. A human-named exception to "never a CS number"; the speed rule in CLAUDE.md says so.
+- [x] **D28 Walk and crouch.** Walk 68.75 u/s, silent. Crouch keeps today's +10 % (about 54 u/s), not the new factor: silent, below 75.
+- [x] **D29 Opacity.** 10 % at the new full run (250 u/s), linear from 5 % at walk speed (supersedes "full run" = 162.25 in decision 19).
+- [x] **D30 Fleeing bots run.** A fleeing Rebel bot always runs to its safe spot (overrides "walk unless safe" during a flee only; decision 26 stays
+  otherwise).
+- [x] **D31 Unchanged.** Special Force, the other game plays and single-player; client prediction matches the server; the self-tests that pin
+  162.25 change to the new values (approved).
