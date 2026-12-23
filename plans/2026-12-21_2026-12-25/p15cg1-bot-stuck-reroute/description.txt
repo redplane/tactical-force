@@ -1,0 +1,70 @@
+P15cg.1: A bot stuck for a long time finds another route to its target (Must)
+
+Feature: F15cg.1 (features.md, section P15cg). Goal: ../goal.md, section P15cg (approved by the human 2026-12-23, decisions Q1 to Q6 and Q14).
+Depends on: none. May run in parallel with P15cg.2 and P15cg.3 (build order Q14: P15cg.3, P15cg.2, then this task).
+Single-player / multiplayer: bots exist only in multiplayer (the 2026-12-03 exception to SP/MP parity). Single-player NPCs are out of scope (Q5);
+single-player must be unchanged (a smoke check).
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "If bot is stuck for a long time, it must find another route to reach the mission target"
+
+USER STORY
+As a player in a match with bots, I want a bot that cannot get through somewhere to go another way, so that the bots always play the mission (plant,
+defend, hunt the VIP, fetch the bomb) instead of standing stuck at one spot for the rest of the round.
+
+WHAT EXISTS (facts for the architect to confirm, not a design)
+- A short stuck rule: a bot that moves less than 8 u in 1 s on a link jumps and strafes once, then avoids that link for 30 s, reports it to the map's
+  shared learning (a link failed often enough is blocked for the map) and re-plans to the same goal.
+- A roam-only "no progress" rule (P15bc.2): within 64 u of one spot for 15 s -> that roam destination is dropped.
+- The known failure: on de_dust2_cz (a .pwf map) Rebel bots planning site A fail the jump link at node 396 (-1487 -225 128) at the T spawn exit
+  (P15cf.10 / P15cf.11 evidence; the base build does it too) and their logs hold no "TFBOT stuck" line: the short rule never sees it.
+
+ACCEPTANCE CRITERIA
+Detecting "stuck for a long time" (Q1, Q2)
+- Given a bot is walking toward a goal and means to move, when its remaining route to that goal has not shrunk by at least 1 m (39 u) for 8 s, then it
+  counts as stuck for a long time ("no progress").
+- Given the bot is holding, camping, guarding, planting or defusing, fighting, waiting for a teammate, or standing at its goal, then the time does not
+  count (no false "no progress").
+- Given any walk toward a goal (a mission walk: to a bomb site, the dropped bomb, the VIP, a rescue or escape zone; roam, hunt, flee, guard, cover),
+  in every game play and on every map, then the rule applies.
+- Given today's short rule (8 u in 1 s: jump and strafe, then avoid the link), then it stays; the P15bc.2 roam rule is folded into the new rule (one
+  "no progress" rule for every walk).
+Another route (Q3)
+- Given a bot has no progress, then it avoids the stretch of route it failed on (the link or links where it lost progress) for the rest of the round
+  and plans a route to the SAME target that does not use it; it then walks that route.
+- Given two different bots fail the same spot on one map, then every bot avoids it for the rest of the map, and a TF log line (both builds) names the
+  spot (nodes and position) so a waypoint can be fixed by hand.
+- Given any of this, then the waypoint file (.pwf) and the saved navigation mesh file are never written.
+No other route (Q4)
+- Given no route to the target avoids the failed stretch, then the bot picks another target of the same mission when one exists (the other bomb site,
+  another VIP escape route, another spawn exit).
+- Given the mission has no other target, then the bot tries the original route once more (a fresh attempt, the jump included); after a second failure
+  it waits 5 s and repeats the whole cycle, never giving up the mission.
+- Never a teleport, never a suicide, never a bot standing still for the rest of the round because of a failed route.
+The de_dust2_cz jump (Q6)
+- The architect finds why the jump at node 396 fails. If the cause is in the bot's jumping (not the waypoint), fixing it is in scope; the reroute rule
+  is required either way.
+- Pass mark: in a de_dust2_cz Default or Ghost match, no Rebel bot with a site A plan stays at the T spawn exit longer than 8 s plus its re-plan time;
+  each reaches a bomb site.
+
+EDGE CASES
+- A teammate or an enemy body in the way: a short wait is not a failed route (the "waiting for a teammate" exclusion); a long block by a player is
+  treated like any no-progress case but must not mark the spot for every bot on its own (two different bots are needed).
+- A door, a lift, a breakable on the link: today's handling (open, wait, shoot the breakable) is kept; the 8 s counts only while the bot means to move.
+- A goal that moves (the dropped bomb picked up, the VIP moving, a hunt target): "the remaining route" is measured to the current goal; a goal change
+  restarts the timer.
+- A new round clears the per-round avoids; a map change clears the per-map ones.
+- A map without a .pwf (navigation mesh): the same rule; a map with a .pwf uses the waypoints (waypoints always win, P15cb).
+- Many bots stuck at once at one spot: each re-plans; no burst of path searches that stalls the server (a frame-time check in the evidence).
+- Under water, on a ladder, in the air: no false "no progress" while climbing or falling toward the goal.
+
+OUT OF SCOPE
+- Single-player NPC navigation (Q5: later if the human wants it). Editing waypoint files. New bot tactics.
+
+ALWAYS
+- Waypoints always win (P15cb, R1): TestNavSourcePriority keeps passing; the evidence shows the waypoints-win case (de_dust2_cz has a .pwf).
+- Self-tests: the no-progress rule (1 m in 8 s; each exclusion; the goal change restart); the avoid scope (per round for one bot, per map after two
+  different bots); the fallback order (another route, another target of the mission, retry, wait 5 s and repeat).
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): a de_dust2_cz match log with the Rebel bots' site A
+  plans showing the no-progress detection, the new route and each bot reaching a site (counts of stuck lines and time at the spawn exit, before and
+  after); one run on a map without a .pwf (navigation mesh); a screenshot of a bot that took the other route.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
