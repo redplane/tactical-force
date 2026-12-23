@@ -189,3 +189,58 @@ Folder `p15cf11-ghost-run-250`; depends on P15cf.7, P15cf.8, P15cf.10 (merged). 
 - Opacity 5 % at walk speed -> 10 % at 250 u/s.
 - A fleeing Rebel bot runs all the way to its safe spot; outside a flee decision 26 stays. Evidence: more flees reach the spot than in the P15cf.10
   match (2 resumes of 23 flees).
+
+## P15cg - a stuck bot finds another route; the ghost hidden from his teammates; the view model takes the player's opacity
+
+Goal: `goal.md`, section P15cg (approved by the human 2026-12-23, 14 of 14 questions resolved, relayed by the coordinator; the feature list approval is
+delegated to the main session). Task folders `p15cg1-...` to `p15cg3-...`, one `description.txt` each with the full acceptance criteria, edge cases and
+evidence; the summaries below are the feature list.
+
+Shared terms:
+- **Ghost**: a living Rebel in the Ghost game play (P15cf). **Still**: as P15cf.7 (horizontal speed below 5 u/s and on the ground).
+- **Enemy opacity**: what the Special Force see of a ghost (P15cf.7 / P15cf.11): not sent when still, 5 % at walk speed or below to 10 % at 250 u/s,
+  5 % crouch-moving, 10 % for 1 s after a knife attack.
+- **No progress**: a bot walking toward a goal whose remaining route to it has not shrunk by at least 1 m (39 u) for 8 s while it means to move.
+- **Bots multiplayer only** (2026-12-03) and **Ghost multiplayer only** (P15cf decision 14). Single-player is unchanged by every P15cg task (a smoke check).
+- **Anti-wallhack** (P13q) kept and, for the ghost, strengthened. **Waypoints always win** (P15cb): `TestNavSourcePriority` keeps passing.
+- **Evidence**: test build (`TF_EXPECT_KIND=test`), `scripts\run.bat` at 1600x900, `TF_LOADOUT_DIR` set to a scratch folder; every PR also gets a
+  real-build smoke run (quiet `engine.log`, no Host_Error).
+
+Priority: all **Must**. Build order (decision Q14): **P15cg.3**, **P15cg.2**, then **P15cg.1**; P15cg.1 may run in parallel with the other two.
+
+| ID | Title | Depends on |
+|---|---|---|
+| P15cg.1 | A bot stuck for a long time finds another route to its target | none |
+| P15cg.2 | The ghost is hidden from his teammates; they see his name, health and armour | none (follows P15cg.3 in the build order) |
+| P15cg.3 | The view model takes the player's opacity | none |
+
+### F15cg.1 - A bot stuck for a long time finds another route (Must)
+As a player, I want a bot that cannot get through somewhere to go another way, so that the bots always play the mission instead of standing stuck.
+- Given a bot walking toward any goal (mission, roam, hunt, flee, guard, cover) makes no progress for 8 s while it means to move, then it avoids the
+  stretch it failed on for the rest of the round and plans another route to the same target; today's 1 s jump-and-strafe rule stays; the P15bc.2 roam
+  rule folds into this one.
+- Given two different bots fail the same spot, then every bot avoids it for the rest of the map, and a `TF` log line names it; the waypoint file is
+  never changed.
+- Given no route to the target avoids the failed stretch, then the bot takes another target of the same mission; with none, it retries the original
+  route once, then after a second failure waits 5 s and repeats; never a teleport or suicide.
+- The de_dust2_cz jump at node 396 is investigated, and a bot-side jump bug is fixed. Pass mark: no Rebel bot with a site A plan stays at the T spawn
+  exit; each reaches a site. Bots only (no NPCs); every game play, both navigation sources.
+
+### F15cg.2 - The ghost is hidden from his teammates (Must)
+As a Rebel, I want my ghost teammates to be as invisible to me as to the enemy, but still know where they are and how they are doing.
+- Given a living ghost, then his body and gear are sent to no human client except himself, still or moving (teammates no longer see 40 %). The
+  Special Force view is unchanged. Blood, a thrown flashbang, a dropped or planted C4 stay visible; no shadow.
+- Given a Rebel teammate, then he sees the ghost's existing overhead tag (name, health bar, armour bar) at his head position with the usual tag rules
+  (within 52 m, on screen, hidden behind a wall, not in the kill cam or a scope); the position, health and armour go to Rebel teammates only.
+- Rebel spectators and dead Rebels see ghosts as teammates do; Special Force and pure spectators unchanged; in the kill cam only the Special Force rule
+  shows a body, no tag; the chase camera on a ghost shows no body. The 40 % self-tests change to "not sent" (approved).
+
+### F15cg.3 - The view model takes the player's opacity (Must)
+As a ghost, I want my own weapon and arms drawn as faint as my body, so that I see myself as the enemy sees me.
+- Given the local player is drawn translucent (whatever the cause), then his v_ model (arms and weapon, shield or flashbang in hand too) is drawn at
+  the same opacity; an opaque player keeps an opaque v_ model.
+- Given a ghost, then his v_ model takes the enemy opacity: not drawn when still, 5-10 % when moving, 10 % for 1 s after a knife attack, following
+  his speed at once. No floor for now (the documented fallback is a 20 % floor).
+- Given an in-eye spectator of a ghost or a kill-cam watcher killed by a ghost, then the ghost's v_ model is drawn at the opacity the ghost saw then.
+
+Open questions: none (all 14 answered by the human 2026-12-23).
