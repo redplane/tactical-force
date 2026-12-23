@@ -1,0 +1,60 @@
+P15cf.4: Bots fight by the weapon they hold (Must)
+
+Feature: F15cf.4 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: none (P15cf.3 is independent; both touch bots, so build them one after the other). P15cf.5 and P15cf.9 build on the range bands defined
+here.
+Single-player / multiplayer: bots exist only in multiplayer (bots-MP-only exception). Single-player NPCs are unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "Bot now will base on weapon to attack, for shotguns & sub machine guns, bot tends to approach as near as
+possible to utilize the damage at the close range. For assault rifles, bot will utilize the semi-auto or burst (if weapon supports) at the medium range
+while prefer auto at the close range. For sniper rifles, bot will try to zoom to have more accuracy than shoot without scope. Only shoot without scope
+when he is attacked at the closed range."
+
+USER STORY
+As a player, I want each bot to fight the way its weapon is meant to be used so that fights feel like fights against real soldiers.
+
+DEFINITIONS (decision 4)
+- Distance to the enemy: close < 8 m, medium 8-30 m, long > 30 m (1 m = 39.37 u).
+- Weapon kinds come from the weapon registry: shotgun, submachine gun, rifle (assault rifle), marksman rifle, sniper rifle, pistol.
+
+ACCEPTANCE CRITERIA
+Shotguns and submachine guns (decisions 4, 7)
+- Given a bot holding a shotgun fights an enemy farther than 5 m (an SMG: farther than 10 m), then it closes the distance, moving from cover to cover
+  where cover exists, and rushes straight in only over the last metres; it fires when the enemy is within its weapon's useful range.
+- Given the enemy is within 5 m (shotgun) / 10 m (SMG), then the bot stops closing and fights there.
+- Given no covered route exists, then the bot still approaches (no freeze).
+Rifles (decision 6)
+- Given a bot holding a rifle fights at medium range, then it uses burst mode when the rifle has one (the FAMAS), else semi-auto; a rifle that has
+  only automatic fire is fired in short bursts of 2-3 rounds.
+- Given the enemy is at close range, then the bot switches to (or stays on) automatic fire.
+- Given long range, then the rifle is fired as at medium range (burst / semi / short bursts).
+- The bot's fire-mode switch uses the weapon's own mode switch (the same rules as a human, including the wait for the animation), so the client shows
+  the mode the bot uses.
+Sniper and marksman rifles (decisions 4, 5)
+- Given a bot holding a sniper rifle (AWP, Scout ...) or a marksman rifle (AR-10, Dragunov) sees an enemy at 8 m or more, then it zooms in before it
+  fires and fires scoped.
+- Given the enemy is closer than 8 m, then the bot may fire unscoped (it does not take the time to zoom), or switches to its secondary where today's
+  logic does so.
+Pistols (decision 5)
+- Given a bot holding a pistol, then its behaviour is unchanged.
+
+EDGE CASES
+- The enemy moves across a band boundary mid-fight: the bot changes its behaviour (fire mode, zoom) without stuttering back and forth at the boundary
+  (a small hysteresis is acceptable; the architect names it).
+- A weapon whose fire modes cannot be switched (no mode switch): the bot uses what the weapon has.
+- The bot is out of ammo in the magazine: reload rules as today.
+- A bot that has no route to close in (the enemy on a ledge): fights from where it is.
+- Ghost (P15cf.2): the Special Force bots use these tactics against a ghost they have found; their "shoot to check" against an unseen ghost is
+  P15cf.9.
+
+OUT OF SCOPE
+- Hard / expert crouching and grenade frequency (P15cf.5); bot weapon choice (loadout) unchanged; pistols; the knife.
+
+ALWAYS
+- Waypoints always win (P15cb): TestNavSourcePriority keeps passing; navigation evidence includes a map with a .pwf.
+- Self-tests cover: the range bands; the fire mode chosen per weapon kind and band; the zoom rule for sniper and marksman rifles; the approach targets
+  5 m / 10 m.
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch; bots given weapons with tf_test_give / give): log lines and screenshots of a
+  shotgun bot and an SMG bot closing in cover to cover, a rifle bot switching burst / semi at medium and auto at close range, a sniper bot zooming
+  before firing at medium range and firing unscoped under 8 m.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
