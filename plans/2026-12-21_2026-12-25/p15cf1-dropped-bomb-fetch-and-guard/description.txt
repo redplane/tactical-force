@@ -1,0 +1,61 @@
+P15cf.1: Rebels fetch a dropped bomb, Special Force guard it (Must, a bug first)
+
+Feature: F15cf.1 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: none (builds on the existing dropped-bomb fetch R2 and the bomb rounds). First in the human's order (a bug).
+Single-player / multiplayer: multiplayer bomb rounds (de_ maps, Default game play, and Ghost once P15cf.2 exists). Bots exist only in multiplayer
+(the bots-MP-only exception); single-player has no bomb round and must be unchanged.
+
+THE HUMAN'S REPORT (2026-12-23, verbatim): "In bomb defuse map, I held a bomb and be killed. The bomb dropped but Bot didn't try to pick up the bomb.
+They kept running to the bomb site without a bomb. Now, I want that, if the bomb is dropped, Rebel bot will be noticed and try to find and pick up the
+bomb. If a Special Force bot see that dropped bomb, he will notice to his friendly so Special Force bot will find a safe position to guard the bomb to
+try to prevent Rebel bot from picking it up."
+Known context: a fetch exists today, but only a bot that saw the drop itself goes for it (probable cause of the report).
+
+USER STORIES
+- As a Rebel player whose bomb carrier died, I want my bot teammates to go and get the bomb so that the round can still be won.
+- As a Special Force player, I want my bot teammates to guard a dropped bomb they know about so that the Rebels cannot simply pick it up.
+
+ACCEPTANCE CRITERIA
+Rebel side (decision 10)
+- Given a bomb round and the bomb is dropped (its carrier killed, or dropped on purpose) anywhere on the map, when it lands, then EVERY living Rebel bot
+  knows where it lies at once, whether or not it saw the drop (as if a "bomb dropped" radio call was heard).
+- Given the bomb is dropped, then at least one Rebel bot (the nearest, or the one the team logic picks) goes to the bomb and picks it up; no Rebel bot
+  keeps running to a bomb site without the bomb while the bomb lies on the ground and nobody of the team carries it.
+- Given a Rebel bot picks it up, then the round continues with that bot as the carrier (he goes to plant as today) and the other Rebels return to their
+  normal roles.
+- Given a human Rebel is alive or spectating his team, when the bomb is dropped, then he sees a HUD message (for example "The bomb has been dropped")
+  and a minimap marker at the drop spot until the bomb is picked up or the round ends. Special Force clients never get this message or marker
+  (anti-wallhack: the marker is sent to the Rebel team only).
+- Given a human Rebel picks the bomb up first, then the bots stop going for it and the marker is removed.
+Special Force side (decisions 11, 12)
+- Given a Special Force bot sees the dropped bomb (line of sight), or a human Special Force player sees it, then every Special Force bot knows where it
+  lies (shared with the team).
+- Given the Special Force bots know where the bomb lies, then up to 2 of them (1 when the Special Force team has 3 players or fewer) go to a guard
+  position: in cover, with line of sight to the bomb; the others keep defending the bomb sites as today.
+- Given a guard is in position, then he stays there watching the bomb until the bomb is picked up or the round ends, and engages a Rebel who comes for
+  it; when the bomb is picked up, the guards return to their normal roles (and chase / defend as today).
+- Given a guard dies, then another Special Force bot takes his place while the team still has more than the minimum listed above.
+- Given no Special Force player has seen the bomb, then the Special Force bots do not know where it lies (no cheating knowledge for them).
+
+EDGE CASES
+- The bomb falls where no bot can reach it (a pit, out of the waypoints): the Rebels do not loop forever; they give up after a sensible time and
+  continue the round (the round still ends on time or elimination). The architect names the rule.
+- The bomb is dropped again by the bot that picked it up (he dies): the same rules apply again.
+- The round ends or a new round starts: all fetch / guard knowledge is cleared.
+- No Rebel bot is alive (only humans): nothing happens on the bot side; the human Rebel cue still shows.
+- No guard position with line of sight exists near the bomb: the guard watches from the best reachable spot nearest the bomb.
+- Works the same in the Default game play and in Ghost (P15cf.2), where the Rebel carrier is a ghost.
+
+OUT OF SCOPE
+- Planting, defusing, bomb sites and round rules (unchanged). Hostage and VIP missions.
+
+ALWAYS
+- Anti-wallhack (P13q): no client is sent anything he could not see; the drop-spot marker goes only to the Rebel team.
+- Waypoints always win (P15cb): TestNavSourcePriority keeps passing; navigation evidence shows a map with a .pwf.
+- Self-tests cover: every Rebel bot learns the drop; the guard count rule (2, or 1 at 3 players or fewer); the Special Force knowledge rule (seen by a
+  bot or a human SF only).
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR set to a scratch folder): the human's repro on a de_ map with
+  bots (the human carrier killed out of the Rebel bots' sight): log and screenshots show a Rebel bot walking to and picking up the bomb; a Special
+  Force bot seeing it and up to 2 Special Force bots guarding from cover; the human Rebel's HUD message and minimap marker; a Special Force client
+  never receiving the marker.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error), and a single-player smoke check that nothing changed.
