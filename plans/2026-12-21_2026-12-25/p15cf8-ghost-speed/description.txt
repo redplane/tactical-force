@@ -1,0 +1,36 @@
+P15cf.8: The ghost runs 10 % faster (Must)
+
+Feature: F15cf.8 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: P15cf.2 (The Ghost game play). Independent of P15cf.6 / P15cf.7 (may run in parallel where files do not overlap).
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, decision 14). Single-player, the other game plays and the Special Force are
+unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "Ghost will move 10% faster then Special Force."
+
+USER STORY
+As a Rebel ghost, I want to run a little faster than the Special Force so that stealth plus speed can win a close fight.
+
+ACCEPTANCE CRITERIA (decision 23)
+- Given a Rebel ghost runs with nothing that slows him (the knife in hand), then his top speed is 162.25 u/s (147.5 x 1.1), derived from tf_speed
+  (never a hard-coded CS number).
+- Given a ghost carries something that slows him (the shield), then the +10 % multiplies his speed after that penalty (for example the shield's speed
+  times 1.1).
+- Given a ghost moves crouched, then his crouch speed is also 10 % higher than a Special Force player's crouch speed under the same load.
+- Given a ghost walks (walk key), then he walks at 68.75 u/s as everyone does, so walking stays silent (below the run threshold 75, P15ce.7).
+- Given a Special Force player, then his speeds are unchanged.
+- Given client prediction, then the ghost's movement on his own screen matches the server (no rubber-banding at 162.25 u/s).
+
+EDGE CASES
+- A frozen player (round start freeze) stays at 0.
+- Ladders, swimming: the ghost uses the normal values (no +10 %) unless the architect finds the +10 % applies naturally; whichever, it is the same in
+  prediction and on the server.
+- A Rebel bot gets the same speed as a human ghost.
+
+OUT OF SCOPE
+- Opacity tied to speed (P15cf.7 uses this speed as "full run"); bot tactics.
+
+ALWAYS
+- Self-tests: the ghost run 162.25 u/s, the ghost walk 68.75 u/s, the shield case, the crouch case, Special Force unchanged.
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch): a log of the measured top speed of a running ghost and a running Special Force
+  player on the same map, a ghost walking at 68.75 and making no footstep sound, a ghost with the shield.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
