@@ -1,0 +1,64 @@
+================================================================================
+================================================================================
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+===SELFTESTS 
+tf_nav_selftest: 184 passed, 0 failed
+tf_bot_selftest: 1299 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+===JUMP1 
+TFBOTJUMP node 396 origin=(-1511 -114 178) floor=(-1511 -114 96) radius=0
+TFBOTJUMP start bot=2 from=221 to=397
+TFBOTJUMP takeoff bot=2 attempt=1 origin=(-1503 -192 168) speed=136 vz=255 goal=397
+TFBOTJUMP landing bot=2 attempt=1 apex=209 origin=(-1509 -126 196)
+TFBOTJUMP takeoff bot=2 attempt=2 origin=(-1511 -112 196) speed=136 vz=-7 goal=397
+TFREROUTETEST jump PASS arrived at node 397 after 1.2 s, 2 takeoff(s)
+===JUMP2 
+TFBOTJUMP start bot=2 from=221 to=397
+TFBOTJUMP takeoff bot=2 attempt=1 origin=(-1503 -192 168) speed=136 vz=255 goal=397
+TFBOTJUMP landing bot=2 attempt=1 apex=209 origin=(-1509 -126 196)
+TFBOTJUMP takeoff bot=2 attempt=2 origin=(-1511 -112 196) speed=136 vz=-7 goal=397
+TFREROUTETEST jump PASS arrived at node 397 after 1.2 s, 2 takeoff(s)
+===JUMP3 
+TFBOTJUMP start bot=2 from=221 to=397
+TFBOTJUMP takeoff bot=2 attempt=1 origin=(-1503 -192 168) speed=136 vz=255 goal=397
+TFBOTJUMP landing bot=2 attempt=1 apex=209 origin=(-1509 -126 196)
+TFBOTJUMP takeoff bot=2 attempt=2 origin=(-1511 -112 196) speed=136 vz=-7 goal=397
+TFREROUTETEST jump PASS arrived at node 397 after 1.2 s, 2 takeoff(s)
+===JUMP4 
+TFBOTJUMP start bot=2 from=221 to=397
+TFBOTJUMP takeoff bot=2 attempt=1 origin=(-1499 -233 165) speed=0 vz=0 goal=-1
+TFBOTJUMP landing bot=2 attempt=1 apex=165 origin=(-1499 -233 164)
+TFBOTJUMP takeoff bot=2 attempt=2 origin=(-1503 -192 168) speed=136 vz=255 goal=397
+TFBOTJUMP landing bot=2 attempt=2 apex=209 origin=(-1509 -126 196)
+TFBOTJUMP takeoff bot=2 attempt=3 origin=(-1511 -112 196) speed=136 vz=-7 goal=397
+TFREROUTETEST jump PASS arrived at node 397 after 1.2 s, 3 takeoff(s)
+===HOLD 
+TFREROUTETEST hold START bot=2
+TFBOT stuck slot=2 link 443 -> 249, jump and strafe
+TFNAV stuck from=443 to=249 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT stuck slot=2 link 443 -> 249, re-planning
+TFBOT stuck slot=2 link -1 -> 442, jump and strafe
+TFNAV stuck from=250 to=252 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT stuck slot=2 link 250 -> 252, re-planning
+TFBOT stuck slot=2 link 251 -> 252, jump and strafe
+TFBOT stuck slot=2 link -1 -> 442, jump and strafe
+TFNAV stuck from=251 to=252 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT stuck slot=2 link 251 -> 252, re-planning
+TFBOT stuck slot=2 link 268 -> 252, jump and strafe
+TFNAV stuck from=268 to=252 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT stuck slot=2 link 268 -> 252, re-planning
+TFBOT stuck slot=2 link 442 -> 249, jump and strafe
+TFREROUTETEST hold FAIL no no-progress within 16 s (the bot was not walking?)
+===LEDGER 
+TFNAV no-progress from=0 to=1 at=(-832 -800 128)->(-742 -894 128) bots=1 source=waypoints reports=1
+TFNAV no-progress from=0 to=1 at=(-832 -800 128)->(-742 -894 128) bots=1 source=waypoints reports=1
+TFREROUTETEST ledger PASS one bot reporting no-progress twice: not blocked
+TFNAV no-progress from=0 to=1 at=(-832 -800 128)->(-742 -894 128) bots=1,2 source=waypoints blocked
+TFREROUTETEST ledger PASS two different bots: blocked for the map (0 -> 1)
+TFNAV stuck from=0 to=2 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=0 to=2 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=0 to=2 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFREROUTETEST ledger PASS the short stuck rule: the same bot twice does not block, a second bot does
+===END 
+================================================================================
+================================================================================
