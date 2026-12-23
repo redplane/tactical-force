@@ -96,3 +96,96 @@ As a player, I want another player's body to aim where he really looks so that I
 - Given the full range of look angles (straight down to straight up), then the drawn aim follows in the same direction over the whole range.
 - Given human NPCs, then their aim is unchanged.
 - Edge: a crouched player, a player on a ladder, a dead body: no wrong pitch. Single-player and multiplayer behave the same.
+
+## P15cf - bot tuning, the dropped-bomb fetch, and the Ghost game play
+
+Goal: `goal.md`, section P15cf (approved by the human 2026-12-23, 26 of 26 questions resolved, relayed by the coordinator). Task folders:
+`p15cf1-...` to `p15cf10-...`, one `description.txt` each, holding the full acceptance criteria, edge cases and evidence; the summaries below are the
+feature list.
+
+Shared terms:
+- **Range bands** (decision 4): close < 8 m, medium 8-30 m, long > 30 m.
+- **Ghost**: a Rebel in the Ghost game play. **Still**: horizontal speed < 5 u/s and on the ground.
+- **Bots multiplayer only** (2026-12-03): every bot story has no single-player side; Ghost is multiplayer only (decision 14). Single-player is
+  unchanged by every P15cf task.
+- **Anti-wallhack** (P13q): kept everywhere; a still ghost is never sent to a Special Force client.
+- **Evidence**: test build (`TF_EXPECT_KIND=test`), `scripts\run.bat` at 1600x900, `TF_LOADOUT_DIR` set to a scratch folder; every PR also gets a
+  real-build smoke run (quiet `engine.log`, no Host_Error).
+
+Priority: all **Must**. Build order (human): **P15cf.1** (bug), **P15cf.2**, **P15cf.3, .4, .5**, **P15cf.6, .7, .8, .9, .10**. P15cf.3 and .4 are
+independent of P15cf.1 / .2 (parallel where files do not overlap); P15cf.8 is independent of .6 / .7.
+
+| ID | Title | Depends on |
+|---|---|---|
+| P15cf.1 | Rebels fetch a dropped bomb, Special Force guard it | none |
+| P15cf.2 | The Ghost game play | none |
+| P15cf.3 | Smaller bot aim and knife bonus against humans | none |
+| P15cf.4 | Bots fight by the weapon they hold | none |
+| P15cf.5 | Hard and expert bots crouch to aim and throw more grenades | P15cf.4 |
+| P15cf.6 | Ghost equipment | P15cf.2 |
+| P15cf.7 | Ghost visibility and no shadow | P15cf.2, P15cf.6 |
+| P15cf.8 | Ghost speed | P15cf.2 |
+| P15cf.9 | Special Force bots shoot to check | P15cf.4, P15cf.7, P15cf.8 |
+| P15cf.10 | Rebel bots stalk, strike, flee | P15cf.1, P15cf.6, P15cf.7, P15cf.8, P15cf.9 |
+| P15cf.11 | Ghost runs at 250 u/s; fleeing Rebel bots run (follow-up) | P15cf.7, P15cf.8, P15cf.10 |
+
+### F15cf.1 - Rebels fetch a dropped bomb, Special Force guard it (Must, bug)
+As a Rebel, I want my bots to fetch the dropped bomb; as a Special Force player, I want my bots to guard it.
+- Given the bomb is dropped, then every living Rebel bot knows the spot at once and one goes to pick it up; no Rebel bot runs to a site without it.
+- Given a human Rebel, then he gets a HUD message and a minimap marker at the drop spot (Rebel team only).
+- Given a Special Force bot or human sees the dropped bomb, then the Special Force bots know it; up to 2 (1 when the team has 3 or fewer) guard it from
+  cover with line of sight until it is picked up or the round ends; the others defend the sites.
+- Edge: unreachable bomb (give up, no loop), guard dies (replaced), round reset clears the knowledge, works in Default and Ghost.
+
+### F15cf.2 - The Ghost game play (Must)
+As a host, I want a fourth game play, Ghost, in Create Server and the end-of-match vote.
+- Given Create Server, then it lists Default, Team Deathmatch, Free For All, Ghost (reverses P15bs.2); Ghost's map list is de_ / cs_ / as_ only.
+- Given a Ghost match, then Special Force vs Rebel, Rebels always the ghosts, no side swap; rounds and win conditions as Default (de_ bomb, as_ VIP,
+  cs_ elimination until hostages exist). Multiplayer only.
+- Edge: old saved settings load; a non-fitting saved map is corrected; tf_version.h is not changed by an agent.
+
+### F15cf.3 - Smaller bot aim and knife bonus against humans (Must)
+- Given a bot, then its accuracy is today's x 0.75: easy 30-45, normal 45-53, hard 53-64, expert 64-68, expert AWP / Scout 64-75 %.
+- Given a bot knifes a human, then the bonus is +20 % (35 -> 42); bot vs bot no bonus; every game play. Self-tests updated (approved).
+
+### F15cf.4 - Bots fight by the weapon they hold (Must)
+- Shotgun bots close to 5 m, SMG bots to 10 m, cover to cover, rushing the last metres.
+- Rifles: medium range burst if available, else semi-auto, auto-only rifles 2-3 round bursts; close range auto.
+- Sniper and marksman rifles (AR-10, Dragunov) zoom before firing; unscoped only when the enemy is < 8 m. Pistols unchanged.
+
+### F15cf.5 - Hard and expert bots crouch to aim and throw more grenades (Must)
+- Hard / expert bots crouch and stand still while firing at medium / long range; not while a shotgun / SMG bot closes in; stand and take cover when
+  hit from a better position.
+- Grenade throw chance x1.5 hard, x2 expert; carry cap 2 unchanged.
+
+### F15cf.6 - Ghost equipment (Must)
+- Human Rebels: loadout filtered to melee + flashbangs + shield (de_ / cs_ only, not as_). Rebel bots: knife + 1 flashbang.
+- Ghosts cannot pick up guns; they carry and plant the C4. Special Force: normal loadout.
+
+### F15cf.7 - Ghost visibility and no shadow (Must)
+- Still ghost: not sent to Special Force clients. Moving: 5 % at walk speed or below to 10 % at full run, crouch-moving 5 %, a knife attack 10 % for 1 s.
+- Carried gear follows the body; a thrown flashbang and blood are visible normally. No shadow ever.
+- Rebel teammates see ghosts at about 40 %; spectators and the kill cam see what their own team sees; no ghost marker on the Special Force minimap.
+
+### F15cf.8 - Ghost speed (Must)
+- Ghost run 162.25 u/s (+10 % via tf_speed, after weapon / shield penalty; crouch +10 %); walk stays 68.75 u/s and silent. Special Force unchanged.
+
+### F15cf.9 - Special Force bots shoot to check (Must)
+- Never know a still ghost; notice a moving one with sight within 10 m, within 3 m, or when hit; hear only his running; worse aim against him.
+- On a noise or a hit from an unseen ghost: 2-3 single shots (auto-only taps, shotgun one shot); a hit (blood) -> attack around the last hit point
+  for 3 s, extended per hit. Mission roles kept.
+
+### F15cf.10 - Rebel bots stalk, strike, flee (Must)
+- Walk unless safe to run (no Special Force seen or heard within 20 m and not in their view); run in and knife a target when the attack is safe.
+- Flee when health < 40 and seen, or 2+ Special Force aware; safe spot out of sight and > 15 m away; resume after 10 s without seeing / hearing a
+  Special Force player. Mission kept (plant, hunt the VIP, eliminate).
+
+Open questions: none (all 26 answered by the human 2026-12-23).
+
+### F15cf.11 - The ghost runs at 250 u/s; a fleeing Rebel bot always runs (Must, follow-up 2026-12-23)
+Folder `p15cf11-ghost-run-250`; depends on P15cf.7, P15cf.8, P15cf.10 (merged). Decisions 27-31 in `goal.md` (main session on the human's behalf).
+- Ghost run 250 u/s with the knife (factor 250 / 147.5 after the weapon / shield penalty, shield about 199); walk 68.75 silent; crouch stays about
+  54 (+10 %) silent; Special Force, other game plays and single-player unchanged; prediction matches the server.
+- Opacity 5 % at walk speed -> 10 % at 250 u/s.
+- A fleeing Rebel bot runs all the way to its safe spot; outside a flee decision 26 stays. Evidence: more flees reach the spot than in the P15cf.10
+  match (2 resumes of 23 flees).

@@ -1,0 +1,198 @@
+================================================================================
+================================================================================
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFROUND target=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND give-c4 player=none (no Rebel)
+TFROUND start round=1 players=1 rebels=0 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFBOMB client state=0 elapsed=0.0 timer=0
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFROUND late-join player=2 into=5.1 spawn=1
+TFROUND late-join player=3 into=5.1 spawn=1
+TFROUND late-join player=4 into=5.1 spawn=1
+TFROUND late-join player=5 into=5.1 spawn=1
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOST speedkey player=2 value=1
+TFBOT ghost-move slot=3 mode=run why=safe nearest=-1.0
+TFGHOST speedkey player=3 value=1
+TFGHOST still player=2 on speed=0.0
+TFGHOST still player=2 off speed=42.5
+TFBOT ghost-move slot=3 mode=walk why=sf-near nearest=5.5
+TFBOT ghost-move slot=3 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=run why=safe nearest=-1.0
+TFGHOST still player=2 on speed=0.0
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=4.2
+TFGHOST still player=2 off speed=11.7
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=walk why=sf-near nearest=19.7
+===SELFTESTS 
+tf_ghost_selftest: 67 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+===R1-WALK-SF-15M-FRONT 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=15.00m where=front sf-yaw=300 ok
+TFGHOSTREBELTEST summary pass=1 fail=0
+TFGHOST view ghost=3 client=1 view=enemy state=faded amt=13
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOST still player=3 on speed=0.0
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=14.1
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-circle slot=2 target=4 dir=1 dist=9.9
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST still player=2 on speed=0.0
+TFGHOSTREBELTEST status dist=9.74m speed=0.0 max=71.5 cap=68.8 mode=0 why=safe flee=0 node=-1 path=0.0m charges=0 flees=0 resumes=0 still=1 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=1000 sf-health=1000 task=fight
+TFGHOSTREBELTEST stage=walk top-speed-while-walk-cap-on=71.5 u/s over 2.5 s (walk 68.75, silent up to 75, and moving) nearest-sf=-1.0m ok
+TFGHOSTREBELTEST summary pass=2 fail=0
+===R2-RUN-NONE-KNOWN 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=15.00m where=front sf-yaw=445 ok
+TFGHOSTREBELTEST summary pass=3 fail=0
+TFGHOSTREBELTEST stage=evict dummy now 90.0m away ok
+TFGHOSTREBELTEST summary pass=4 fail=0
+TFGHOSTREBELTEST stage=goal node=255 ok
+TFGHOSTREBELTEST summary pass=5 fail=0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOST still player=2 off speed=42.5
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST status dist=92.70m speed=250.0 max=275.4 cap=0.0 mode=1 why=safe flee=0 node=-1 path=0.0m charges=0 flees=0 resumes=0 still=0 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=1000 sf-health=1000 task=move
+TFGHOSTREBELTEST stage=run top-speed=275.4 u/s (>= 150) nearest-sf=-1.0m ok
+TFGHOSTREBELTEST summary pass=6 fail=0
+===R3-CHARGE-BEHIND-8M 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.00m where=back sf-yaw=0 ok
+TFGHOSTREBELTEST summary pass=7 fail=0
+TFBOT ghost-attack slot=2 target=4 why=behind dist=8.0 known=1 near=0
+TFBOT ghost-move slot=2 mode=run why=attack nearest=8.0
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=8.1
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=6.7
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=3.4
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST status dist=0.84m speed=0.0 max=0.0 cap=0.0 mode=1 why=attack flee=0 node=-1 path=0.0m charges=1 flees=0 resumes=0 still=0 known=1 nearest=0.8 inview=0 safe-atk=1 target=4 health=1000 sf-health=721 task=fight
+TFGHOSTREBELTEST stage=charge attacks=1 dummy-health=1000->721 top-speed=266.9 ok
+TFGHOSTREBELTEST summary pass=8 fail=0
+===R4-NO-CHARGE-FRONT-8M 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.00m where=front sf-yaw=225 ok
+TFGHOSTREBELTEST summary pass=9 fail=0
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=8.0
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=8.0
+TFBOT ghost-circle slot=2 target=4 dir=-1 dist=8.0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-move slot=2 mode=still why=aware-target nearest=8.4
+TFGHOST still player=2 on speed=0.0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-circle slot=2 target=4 dir=-1 dist=8.4
+TFGHOST still player=2 off speed=11.7
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=8.4
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST status dist=8.41m speed=68.8 max=68.8 cap=68.8 mode=0 why=sf-near flee=0 node=-1 path=0.0m charges=0 flees=0 resumes=0 still=0 known=1 nearest=8.4 inview=1 safe-atk=0 target=4 health=1000 sf-health=1000 task=fight
+TFGHOSTREBELTEST stage=nocharge attacks=0 dummy-health=1000 dist=8.41m top-speed=68.8 ok
+TFGHOSTREBELTEST summary pass=10 fail=0
+TFGHOSTREBELTEST stage=still stood-still=1 isghost=1 ok
+TFGHOSTREBELTEST summary pass=11 fail=0
+===R5-FLEE-HEALTH-30 
+TFGHOSTREBELTEST stage=evict dummy now 90.0m away ok
+TFGHOSTREBELTEST summary pass=12 fail=0
+TFGHOSTREBELTEST stage=goal node=242 ok
+TFGHOSTREBELTEST summary pass=13 fail=0
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=90.0
+TFGHOST still player=2 on speed=0.0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOST still player=2 off speed=42.5
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=14.00m where=front sf-yaw=180 ok
+TFGHOSTREBELTEST summary pass=14 fail=0
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=14.1
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-hit slot=4 ghost=2 until=+3.0
+TFGHOSTREBELTEST stage=hurt health=30 ok
+TFGHOSTREBELTEST summary pass=15 fail=0
+TFBOT ghost-flee slot=2 pick busy (the path budget of this frame is spent, asked again next tick)
+TFBOT ghost-flee slot=2 health=30 seen=1 aware=1 spot=106 path=17.1
+TFBOT ghost-move slot=2 mode=run why=flee nearest=14.7
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-flee-walk slot=2 spot-dist=377 done=0 follower=1 speed=250.0 cap=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST status dist=25.41m speed=256.5 max=289.1 cap=0.0 mode=1 why=flee flee=1 node=106 path=17.1m charges=0 flees=1 resumes=0 still=0 known=0 nearest=25.2 inview=0 safe-atk=0 target=0 health=30 sf-health=1000 task=move
+TFGHOSTREBELTEST stage=flee flees=1 node=106 path=17.1m health=30 ok
+TFGHOSTREBELTEST summary pass=16 fail=0
+TFBOT ghost-flee-walk slot=2 spot-dist=198 done=0 follower=1 speed=257.0 cap=0
+TFBOT ghost-flee slot=2 arrived spot=106
+TFBOT ghost-move slot=2 mode=still why=hide nearest=28.2
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST still player=2 on speed=0.0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST stage=fleerun flee-frames=147 top-speed-while-fleeing=289.1 u/s (>= 200) walk-capped-frames=0 (0) ok
+TFGHOSTREBELTEST summary pass=17 fail=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFBOT ghost-resume slot=2 quiet=10.0 why=quiet
+TFBOT ghost-move slot=2 mode=still why=wait nearest=-1.0
+TFGHOST still player=2 off speed=42.5
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST status dist=35.29m speed=250.6 max=289.1 cap=0.0 mode=1 why=safe flee=0 node=-1 path=17.1m charges=0 flees=1 resumes=1 still=0 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=30 sf-health=1000 task=move
+TFGHOSTREBELTEST stage=spot reached=1 node=106 at-spot=52u speed-1s-later=0.0 visible-from-dummy=0 path=17.1m ok
+TFGHOSTREBELTEST summary pass=18 fail=0
+TFGHOSTREBELTEST stage=evict dummy now 50.0m away ok
+TFGHOSTREBELTEST summary pass=19 fail=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOST view ghost=3 client=1 view=enemy state=still amt=0
+TFGHOSTREBELTEST status dist=78.97m speed=17.3 max=301.9 cap=0.0 mode=1 why=safe flee=0 node=-1 path=17.1m charges=0 flees=1 resumes=1 still=0 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=30 sf-health=1000 task=move
+TFGHOSTREBELTEST stage=resume resumes=1 quiet=10.0s flee-state=0 ok
+TFGHOSTREBELTEST summary pass=20 fail=0
+===END 
+================================================================================
+================================================================================

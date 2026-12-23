@@ -1,0 +1,89 @@
+P15cf.11: The ghost runs at 250 u/s, and a fleeing Rebel bot always runs (Must)
+
+Feature: F15cf.11 (features.md, section P15cf, follow-up). Goal: ../goal.md, section P15cf, "Follow-up P15cf.11" (decisions 27-31, taken by the
+main session on the human's behalf, 2026-12-23; the human may correct them).
+Depends on: P15cf.7 (The ghost's visibility), P15cf.8 (The ghost's speed), P15cf.10 (Rebel bots stalk, strike, flee). All merged (fork tf-base-337,
+hl PR #388).
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, decision 14; bots are multiplayer only). Single-player, the other game
+plays (Default, Team Deathmatch, Free For All) and the Special Force are unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "fleeing Rebel bot often dies -> I want to use speed 250 for ghost, so it can move faster"
+
+WHY
+In the P15cf.10 evidence (run-b-match.log, de_dust2_cz) a fleeing Rebel bot walks (68.75 u/s) while Special Force players have it in view (decision
+26 "run only when safe"), so a flee started near armed bots usually ends in death: 23 ghost-flee lines, only 2 ghost-resume. The ghost runs at
+162.25 u/s today (P15cf.8, +10 %).
+
+USER STORY
+As a Rebel ghost (human or bot), I want to run much faster than the Special Force so that I can close in on a target or get away from a lost fight
+before the guns find me.
+
+DECISIONS (main session on the human's behalf, 2026-12-23)
+27. The ghost's full run with nothing that slows him (the knife in hand) is 250 u/s. It is a factor 250 / 147.5 (about 1.695) on the ghost's max
+    speed, applied after the weapon / shield penalty, as the +10 % is today (so a ghost with the shield runs about 117.5 x 1.695 = 199.2 u/s). It
+    replaces the +10 % of decision 23 for the run. 250 is a human-named exception to the "a speed is set in real units, never a CS number" rule;
+    the project speed rule (CLAUDE.md and the agents' wiring blocks) must say so.
+28. The walk stays 68.75 u/s and silent. The crouch keeps today's +10 % (about 54 u/s at full input under every load, the shield included), NOT the
+    new factor, so a crouched ghost stays below the run threshold 75 and silent.
+29. Opacity (P15cf.7): 10 % is reached at the new full run, 250 u/s; still linear from 5 % at walk speed (68.75) or below; crouch-moving 5 %;
+    still = not sent; the knife strike window 10 % for 1 s. A shield ghost at full run (about 199 u/s) is therefore about 8.3 %.
+30. A fleeing Rebel bot always runs (the flee overrides "walk unless safe to run"), from the moment it starts fleeing until it reaches its safe
+    spot. Outside a flee, decision 26 is unchanged (walk unless safe to run; run in to strike when the attack is safe).
+31. Special Force speeds, the other game plays and single-player are unchanged. Client prediction matches the server (no rubber-banding). The
+    self-tests that pin 162.25 u/s (P15cf.7 / P15cf.8 / P15cf.10) change to the new values; this is approved.
+
+ACCEPTANCE CRITERIA
+Speed
+- Given a Rebel ghost runs with the knife in hand (nothing slowing him), then his top speed is 250 u/s, defined once in tf_speed as the named ghost
+  run speed / factor (the 147.5 base times 250 / 147.5), not a literal scattered in code.
+- Given a ghost carries the shield, then his run is the shield's speed times the ghost factor (about 199.2 u/s); every other slowing load likewise.
+- Given a ghost moves crouched at full input, then he moves at today's ghost crouch speed (about 54.0 u/s under every load, the shield included),
+  below 75 u/s, and makes no footstep sound. The new run factor never raises the crouch speed above that.
+- Given a ghost walks (walk key), then he moves at 68.75 u/s (diagonals included, P15ce.7) and makes no footstep sound.
+- Given a ghost runs, then his footsteps are heard (above the run threshold 75), as today.
+- Given a Special Force player, a player in Default / Team Deathmatch / Free For All, or single-player, then every speed is unchanged (run 147.5,
+  walk 68.75, crouch 49.1 floor, weapon penalties as today).
+- Given the ghost moves on his own screen (listen-server host and a client), then his movement matches the server: no rubber-banding, no prediction
+  error at 250 u/s, starting, stopping, turning and jumping.
+- Given a Rebel bot, then it gets exactly the same speeds as a human ghost.
+Opacity
+- Given a moving ghost seen by a Special Force player, then his opacity is 5 % at 68.75 u/s or below, rising linearly to 10 % at 250 u/s and capped
+  there (half way, about 159 u/s, is 7.5 %); crouch-moving 5 %; still: not sent; a knife strike 10 % for 1 s; teammates still see 40 %.
+Fleeing Rebel bot
+- Given a Rebel bot starts a flee (decision 25: health < 40 and seen, or 2+ Special Force aware), then it runs (no walk cap) all the way to its safe
+  spot, even when Special Force players have it in view.
+- Given the bot reaches the safe spot, then it waits still and resumes after 10 s quiet, as today (P15cf.10).
+- Given a Rebel bot is not fleeing, then it walks unless safe to run, and runs in to strike, as today (decision 26).
+- Given a full Ghost match with the same set-up as the P15cf.10 match evidence (de_dust2_cz, a human Special Force host, 6 Rebel bots normal / hard,
+  3 easy Special Force bots, 4 rounds), then fleeing Rebel bots reach their safe spot and resume more often than in run-b-match.log (2 resumes out of
+  23 flees): the evidence reports flees, arrivals at the spot, resumes and deaths while fleeing, for both runs side by side. A higher share of flees
+  that reach the spot is the pass mark; if it is not higher, the developer reports why rather than tuning other rules.
+
+EDGE CASES
+- A frozen player (round start freeze) stays at 0; a dead or observing player is unaffected.
+- Jumping at 250 u/s: a ghost may jump farther than before; the map's clip brushes still hold; no new way out of the map is acceptable (check the
+  evidence maps' obvious gaps). Ladders and swimming follow whatever P15cf.8 chose (the same on server and prediction).
+- A server setting that caps player speed (for example the engine's maximum speed) must not silently hold the ghost below 250 u/s; if one does, the
+  architect raises it only for what Ghost needs or reports it.
+- A bot at 250 u/s still follows its waypoints and jump links (P15cb: waypoints always win): no more stuck or overshooting bots than at 162.25; the
+  "flee cannot get nearer for 5 s -> drop the spot" rule (P15cf.10) still works.
+- A fleeing bomb carrier keeps the bomb and runs.
+- A flee interrupted by "no safe spot" still fights back with the knife (P15cf.10), not a run into the guns.
+- Special Force bots (P15cf.9) hear a running ghost as today; a fleeing ghost is therefore audible and at 10 % opacity: accepted.
+
+OUT OF SCOPE
+- Any other ghost rule (equipment, visibility rules other than the opacity scale, Special Force bot tactics, the flee trigger, the safe-spot rule,
+  the 10 s resume); Special Force speed; Ghost in single-player; tf_version.h.
+
+ALWAYS
+- Self-tests: ghost run 250 (knife) and the shield case; the ghost crouch about 54.0 under every load and below 75; the walk 68.75 silent; Special
+  Force and non-Ghost speeds unchanged; the opacity 5 % / 7.5 % / 10 % points at 68.75 / about 159 / 250 and the cap above; "a fleeing bot is never
+  walk-capped" and "a non-fleeing bot keeps decision 26". The existing tests that pinned 162.25 are updated, not deleted.
+- TestNavSourcePriority keeps passing; the match evidence is on a map with a .pwf (de_dust2_cz).
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch, scripts\run.bat 1600x900): measured top speeds (TFSPEEDLOG) of a running
+  ghost with the knife (about 250) and with the shield (about 199), a ghost walking at 68.75 with no footstep, a ghost crouching at about 54 with no
+  footstep, a Special Force player at 147.5; the opacity (renderamt) of a ghost at full run (10 %); no prediction error on screen (cl_showerror 1);
+  log lines of a fleeing Rebel bot running (no walk cap) to its spot; the side-by-side flee counts against run-b-match.log.
+- CLAUDE.md's speed rule and the agents' wiring blocks name the ghost exception (250 u/s run, crouch +10 %, walk unchanged), and
+  game/primext/TACTICAL_FORCE.md's "Ghost speed" bullet is updated.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error), including a multiplayer Ghost load with bots.

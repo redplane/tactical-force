@@ -1,0 +1,54 @@
+================================================================================
+================================================================================
+===MAXSPEED-SET sv_maxspeed 
+"sv_maxspeed" is "200" ( "320" )
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFBOMB sites=2 kind=brush radius=500 timer=45
+TFGHOST maxspeed raised from=200 to=250
+TFGHOST equip player=1 kept=weapon_knife removed=none armour=0
+TFROUND target=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFGHOST equip player=1 kept=weapon_knife removed=none armour=0
+TFROUND give-c4 player=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFBOMB client state=0 elapsed=0.0 timer=0
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFGHOST speedkey player=1 value=1
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFGHOST still player=1 on speed=0.0
+TFROUND late-join player=2 into=4.9 spawn=1
+TFROUND late-join player=3 into=4.9 spawn=1
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOST speedkey player=2 value=1
+TFGHOST view ghost=2 client=1 view=teammate state=faded amt=102
+TFGHOST view ghost=2 client=1 view=teammate state=faded amt=102
+TFGHOST view ghost=2 client=1 view=teammate state=faded amt=102
+TFGHOST view ghost=2 client=1 view=teammate state=faded amt=102
+TFGHOST view ghost=2 client=1 view=teammate state=faded amt=102
+TFGHOST view ghost=2 client=1 view=teammate state=faded amt=102
+===AFTER 
+"sv_maxspeed" is "250" ( "320" )
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=0 ghost=1 t=15.94
+TFGHOST still player=1 off speed=0.0
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=1 t=16.19
+TFGHOST still player=1 on speed=0.0
+TFSPEEDLOG player=1 v=34.0 u/s (0.86 m/s, 3.1 km/h) max=250 weapon=38 duck=0 ground=1 ghost=1 t=16.44
+TFGHOST still player=1 off speed=34.0
+TFSTEP p=1 speed=34.0 played=0 fm=250.0 sm=0.0 cmd=250.0 ground=1 vz=0.0 base=0.0
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=1 t=16.70
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=1 t=16.95
+TFSTEP p=1 speed=250.0 played=1 fm=250.0 sm=0.0 cmd=250.0 ground=1 vz=0.0 base=0.0
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=1 t=17.20
+TFSTEP p=1 speed=250.0 played=1 fm=250.0 sm=0.0 cmd=250.0 ground=1 vz=0.0 base=0.0
+TFGHOSTTEST ok player 1 (ghost, weapon 38, penalty 0.0) maxspeed 250.00 expected 250.00
+TFGHOSTTEST ok sv_maxspeed 250.0 is at least the ghost run 250.0
+TFGHOSTTEST ok player 1 key tfgh="1" matches ghost=1
+TFGHOSTTEST ok player 2 (ghost, weapon 38, penalty 0.0) maxspeed 250.00 expected 250.00
+TFGHOSTTEST ok sv_maxspeed 250.0 is at least the ghost run 250.0
+TFGHOSTTEST ok player 2 key tfgh="1" matches ghost=1
+TFGHOSTTEST ok player 3 (special force, weapon 33, penalty 13.9) maxspeed 133.64 expected 133.64
+TFGHOSTTEST ok player 3 key tfgh="" matches ghost=0
+===DONE 
+================================================================================
+================================================================================
