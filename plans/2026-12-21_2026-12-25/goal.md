@@ -475,3 +475,9 @@ Open questions (6 of 6 resolved)
 - **Goal:** no spawn ever damages a player. A spawn spot counts as taken only while a living player is within 64 u; when every spot is taken the least crowded one is
   used and nobody is hurt. Multiplayer only (single-player has no deathmatch spawn pick); every team game play, the classic deathmatch and Free For All follow it.
 - [x] P15cg.5 goal approved by the main session on 2026-12-24 (authorised by the human).
+
+### P15cg.6 addition (2026-12-24): a ghost holding the shield is as invisible as a ghost holding the knife
+
+- **Request (human 2026-12-24):** "Why I cannot be invisible when hold the shield (I'm ghost)", then "I use knife and shield at my back, but I cannot be invisible." Bug fix, approved by the human via the main session; no product-owner or architect pass. Task folder `p15cg6-shield-ghost-invisible/`.
+- **Goal:** a faded ghost and the gear he holds or carries (the ballistic shield on his back) stay at 5 - 10 % (not drawn when still) even under a dynamic light; the studio dynamic-light pass scales by the entity opacity.
+- [x] P15cg.6 goal approved by the main session on 2026-12-24 (authorised by the human).

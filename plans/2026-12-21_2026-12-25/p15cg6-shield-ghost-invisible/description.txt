@@ -1,0 +1,16 @@
+P15cg.6: A ghost holding the shield is as invisible as a ghost holding the knife (Must)
+
+Bug fix, approved by the human 2026-12-24 via the main session. Feature F15cg.6 (features.md, section P15cg). No product-owner or architect pass.
+Depends on: P15cf.7 (ghost visibility), P15cg.3 (view model opacity). Multiplayer (Ghost game play).
+
+THE BUG
+The human (a ghost) said: "Why I cannot be invisible when hold the shield", then: "No, I use knife and shield at my back, but I cannot be invisible."
+
+EXPECTED
+A ghost with the ballistic shield (in hand or on his back) looks exactly like a ghost with the knife only: not drawn when still (to everybody who may see him), 5 - 10 % when moving,
+10 % for 1 s after a strike, no shadow; his own view model follows his opacity. A shield bash would be a strike (10 % for 1 s) once a bash exists.
+
+ACCEPTANCE CRITERIA
+- Given a still ghost with the shield on his back, a Special Force client gets no entity for him and no shield is drawn.
+- Given a moving ghost with the shield on his back and a dynamic light falling on him, the shield and the body stay at the faded amount (5 - 10 %), as without the light.
+- Given any other translucent entity (rendermode not normal), the dynamic-light pass scales by its renderamt; an opaque entity is drawn exactly as before.
