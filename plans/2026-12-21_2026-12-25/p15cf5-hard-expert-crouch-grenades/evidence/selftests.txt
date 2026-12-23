@@ -1,0 +1,38 @@
+PASS throw multiplier (P15cf.5): 1, 1, 1.5, 2
+PASS throw multiplier: an unknown difficulty reads 1
+PASS throw chance: easy and normal keep their willingness (0.4, 0.75)
+PASS throw chance: hard 0.75 x 1.5 and expert 0.75 x 2 are capped at 100 %
+PASS throw chance: always in ( 0, 1 ]
+PASS throw chance: always in ( 0, 1 ]
+PASS throw chance: always in ( 0, 1 ]
+PASS throw chance: always in ( 0, 1 ]
+PASS throw cooldown: 8, 8, 5.33, 4 s
+PASS entry roll gap: 4, 4, 2.67, 2 s
+PASS the carry cap stays 2 grenades per bot
+PASS ThrowWill itself is unchanged
+PASS crouch: hard, medium, still, firing, line clear -> crouch
+PASS crouch: expert -> crouch
+PASS crouch: expert at long range -> crouch
+PASS crouch: close band -> stand
+PASS crouch: no band -> stand
+PASS crouch: easy -> unchanged (stand)
+PASS crouch: normal -> unchanged (stand)
+PASS crouch: an SMG bot closing in (cover) -> stand
+PASS crouch: an SMG bot rushing -> stand
+PASS crouch: an SMG bot holding at its distance -> crouch
+PASS crouch: a non-gun -> stand
+PASS crouch: moving -> stand
+PASS crouch: reloading -> stand
+PASS crouch: not firing -> stand
+PASS crouch: the crouched line is blocked -> fires standing
+PASS crouch: 3.9 s after an outmatched stand-up -> stand
+PASS crouch: 4.0 s after an outmatched stand-up -> crouch again
+PASS outmatched: not hit by the target -> no
+PASS outmatched: the target's eye 48 u above -> yes
+PASS outmatched: 47 u above, he is seen in full -> no
+PASS outmatched: 47 u above, 1 of his points seen, 2 of mine -> yes (he is in cover)
+PASS outmatched: none of his points seen, all of mine -> yes
+PASS outmatched: 2 of his points seen -> no
+PASS outmatched: only 1 of my points seen (I am in cover too) -> no
+PASS outmatched: constants 48 u, 4 s, 0.5 s
+tf_bot_selftest: 1172 passed, 0 failed
