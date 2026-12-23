@@ -1,0 +1,39 @@
+TFTEAM join player=1 team=rebel reason=auto
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent
+TFTEAM join player=2 team=rebel reason=bot
+TFTEAM join player=3 team=rebel reason=bot
+TFTEAM join player=4 team=sf reason=auto
+TFRADARBOMB client=4 team=2 alive=1 bomb=carried entry=none
+TFBOMBDROPTEST status drop=0 seq=0 pos=(0 0 0) since=0.0 sfKnows=0 seenBy=0 gaveUp=0 fetcher=0
+TFBOMBDROPTEST status slot=2 team=rebel role=escort toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-1461 -222 164)
+TFBOMBDROPTEST status slot=3 team=rebel role=escort toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-1463 -190 164)
+TFBOMBDROPTEST summary pass=0 fail=0
+TFBOMBDROPTEST stage=dropc4 player=1 ok
+TFBOMBDROPTEST summary pass=1 fail=0
+TFBOMBDROP drop seq=1 pos=-554 -797 164 by=1
+TFBOMBDROP text seq=1 team=rebel to=1 
+TFBOMBVIS entity client=1 team=1 kind=dropped sent at=(-558 -796 164)
+TFBOMBVIS entity client=4 team=2 kind=dropped withheld at=(-561 -795 164)
+TFRADARBOMB client=1 team=1 alive=1 bomb=dropped entry=sent
+TFBOMBDROP fetch seq=1 fetcher=2 dist=2841 source=path rebels=2 paths=2
+TFBOMBDROPTEST status drop=1 seq=1 pos=(-668 -767 128) since=1.0 sfKnows=0 seenBy=0 gaveUp=0 fetcher=2
+TFBOMBDROPTEST status slot=2 team=rebel role=fetch toBomb=0 fetcher=1 guard=0 guardNode=-1 origin=(-1485 -249 164)
+TFBOMBDROPTEST status slot=3 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1439 -218 164)
+TFBOMBDROPTEST summary pass=1 fail=0
+TFBOMBDROPTEST stage=sfknow-none drop=1 sfKnows=0 seenBy=0 sfBots=0 holdingPosition=0 ok
+TFBOMBDROPTEST summary pass=2 fail=0
+TFBOMBDROPTEST stage=see player=4 at=(-933 -720 128) dist=269 ok
+TFBOMBDROPTEST summary pass=3 fail=0
+TFBOMBDROP seen seq=1 by=4 team=sf pos=-668 -767 128
+TFBOMBVIS entity client=4 team=2 kind=dropped sent at=(-668 -767 128)
+TFRADARBOMB client=4 team=2 alive=1 bomb=dropped entry=sent
+TFBOMBVIS entity client=4 team=2 kind=dropped withheld at=(-668 -767 128)
+TFRADARBOMB client=4 team=2 alive=0 bomb=dropped entry=none
+TFBOMBDROPTEST stage=sfknow-all drop=1 sfKnows=1 seenBy=4 sfBots=0 holdingPosition=0 ok
+TFBOMBDROPTEST summary pass=4 fail=0
+TFBOMBDROPTEST status drop=1 seq=1 pos=(-668 -767 128) since=9.0 sfKnows=1 seenBy=4 gaveUp=0 fetcher=2
+TFBOMBDROPTEST status slot=2 team=rebel role=fetch toBomb=0 fetcher=1 guard=0 guardNode=-1 origin=(-1073 -729 164)
+TFBOMBDROPTEST status slot=3 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1041 -712 164)
+TFBOMBDROPTEST summary pass=4 fail=0
+TFBOMBDROP end seq=1 why=round-reset
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent

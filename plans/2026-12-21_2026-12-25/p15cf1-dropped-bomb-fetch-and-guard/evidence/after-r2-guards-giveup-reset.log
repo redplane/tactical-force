@@ -1,0 +1,161 @@
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent
+TFBOT plan team=rebel site=A by=2 carrier=1
+TFBOMBVIS sf=1 why=seen kind=carried at=(0 0 0)
+TFBOMBDROPTEST stage=dropc4 player=1 ok
+TFBOMBDROPTEST summary pass=1 fail=0
+TFBOMBDROP drop seq=1 pos=1108 2490 132 by=1
+TFBOMBDROP text seq=1 team=rebel to=1 
+TFBOMBVIS entity client=1 team=1 kind=dropped sent at=(1110 2490 132)
+TFBOMBVIS sf=0 why=hidden kind=carried at=(0 0 0)
+TFRADARBOMB client=1 team=1 alive=1 bomb=dropped entry=sent
+TFBOMBDROP fetch seq=1 fetcher=6 dist=5426 source=path rebels=4 paths=4
+TFBOT mission slot=6 role=fetch site=-
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBDROP seen seq=1 by=10 team=sf pos=1200 2490 96
+TFBOMBDROP guard seq=1 slot=0 guard=12 dist=431 source=path count=2 sf=6
+TFBOMBDROP guard seq=1 slot=1 guard=10 dist=518 source=path count=2 sf=6
+TFBOT mission slot=10 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=10 seq=1 node=453 dist=587 cover=1 los=1 traced=12 floor=(1040 3047 192)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOT mission slot=12 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=12 seq=1 node=77 dist=393 cover=0 los=1 traced=36 floor=(1130 2875 128)
+TFBOMBDROPTEST status drop=1 seq=1 pos=(1200 2490 96) since=1.5 sfKnows=1 seenBy=10 gaveUp=0 fetcher=6
+TFBOMBDROPTEST status slot=2 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1496 -160 164)
+TFBOMBDROPTEST status slot=3 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1153 -602 164)
+TFBOMBDROPTEST status slot=5 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1510 -221 164)
+TFBOMBDROPTEST status slot=6 team=rebel role=fetch toBomb=0 fetcher=1 guard=0 guardNode=-1 origin=(1 -656 36)
+TFBOMBDROPTEST status slot=7 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(1369 1575 36)
+TFBOMBDROPTEST status slot=8 team=sf role=defend toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-772 2192 -91)
+TFBOMBDROPTEST status slot=9 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-290 793 34)
+TFBOMBDROPTEST status slot=10 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=453 origin=(1043 2776 162)
+TFBOMBDROPTEST status slot=11 team=sf role=defend toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-960 2322 -26)
+TFBOMBDROPTEST status slot=12 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=77 origin=(1285 2182 36)
+TFBOMBDROPTEST summary pass=1 fail=0
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBDROPTEST stage=learn drop=1 seq=1 rebels=4 known=4 fetchers=1 toBomb=3 siteEscorts=0 gaveUp=0 ok
+TFBOMBDROPTEST summary pass=2 fail=0
+TFBOMBDROPTEST stage=see player=8 at=(981 2668 96) dist=283 ok
+TFBOMBDROPTEST summary pass=3 fail=0
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBDROP guard seq=1 slot=1 guard=8 dist=404 source=path count=2 sf=6
+TFBOT mission slot=8 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=8 seq=1 node=453 dist=587 cover=1 los=1 traced=36 floor=(1040 3047 192)
+TFBOMBDROP guard-end slot=10 role=defend
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBDROPTEST stage=sfknow-all drop=1 sfKnows=1 seenBy=10 sfBots=6 holdingPosition=6 ok
+TFBOMBDROPTEST summary pass=4 fail=0
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBDROPTEST stage=guards want=2 guards=2 withSpot=2 sfPlayers=6 sfBots=6 who=8 12  ok
+TFBOMBDROPTEST summary pass=5 fail=0
+TFBOMBDROP guard seq=1 slot=1 guard=10 dist=518 source=path count=2 sf=6
+TFBOMBDROP guard-end slot=8 role=defend
+TFBOT mission slot=10 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=10 seq=1 node=453 dist=587 cover=1 los=1 traced=12 floor=(1040 3047 192)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBDROP guard seq=1 slot=1 guard=8 dist=518 source=path count=2 sf=6
+TFBOT mission slot=8 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=8 seq=1 node=453 dist=587 cover=1 los=1 traced=36 floor=(1040 3047 192)
+TFBOMBDROP guard-end slot=10 role=defend
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(1200 2490 96)
+TFBOMBDROP guard-arrived slot=12 seq=1 node=77 origin=(1162 2911 164)
+TFBOMBDROP guard seq=1 slot=0 guard=10 dist=339 source=path count=2 sf=6
+TFBOMBDROP guard seq=1 slot=1 guard=12 dist=585 source=path count=2 sf=6
+TFBOMBDROP guard-end slot=8 role=defend
+TFBOT mission slot=10 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=10 seq=1 node=453 dist=587 cover=1 los=1 traced=12 floor=(1040 3047 192)
+TFBOMBDROPTEST stage=botcam fetcher=6 ok
+TFBOMBDROPTEST summary pass=6 fail=0
+TFBOMBDROP guard seq=1 slot=0 guard=12 dist=585 source=path count=2 sf=6
+TFBOMBDROP guard seq=1 slot=1 guard=10 dist=1018 source=path count=2 sf=6
+TFBOMBDROP fetch seq=1 fetcher=3 dist=5425 source=path rebels=3 paths=3
+TFBOT mission slot=3 role=fetch site=-
+TFBOMBDROP guard seq=1 slot=1 guard=8 dist=1017 source=path count=2 sf=6
+TFBOT mission slot=8 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=8 seq=1 node=453 dist=587 cover=1 los=1 traced=36 floor=(1040 3047 192)
+TFBOMBDROP guard-end slot=10 role=defend
+TFBOMBDROPTEST stage=guards want=2 guards=2 withSpot=2 sfPlayers=6 sfBots=6 who=8 12(arrived)  ok
+TFBOMBDROPTEST summary pass=7 fail=0
+TFBOMBDROPTEST status drop=1 seq=1 pos=(1200 2490 96) since=24.0 sfKnows=1 seenBy=10 gaveUp=0 fetcher=3
+TFBOMBDROPTEST status slot=2 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1509 -188 164)
+TFBOMBDROPTEST status slot=3 team=rebel role=fetch toBomb=0 fetcher=1 guard=0 guardNode=-1 origin=(16 -593 36)
+TFBOMBDROPTEST status slot=5 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1541 -160 164)
+TFBOMBDROPTEST status slot=7 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(312 184 36)
+TFBOMBDROPTEST status slot=8 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=453 origin=(1221 2963 208)
+TFBOMBDROPTEST status slot=9 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(126 229 36)
+TFBOMBDROPTEST status slot=10 team=sf role=defend toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(1186 3056 164)
+TFBOMBDROPTEST status slot=11 team=sf role=defend toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-354 1146 -58)
+TFBOMBDROPTEST status slot=12 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=77 origin=(1148 2899 164)
+TFBOMBDROPTEST summary pass=7 fail=0
+TFBOMBDROPTEST stage=botcam guard=12 ok
+TFBOMBDROPTEST summary pass=8 fail=0
+TFBOMBDROPTEST stage=guardcam guard=12 ok
+TFBOMBDROPTEST summary pass=9 fail=0
+TFBOMBDROPTEST stage=bombcam bomb=(1200 2490 96) ok
+TFBOMBDROPTEST summary pass=10 fail=0
+TFBOMBDROPTEST stage=killguard slot=12 ok
+TFBOMBDROPTEST summary pass=11 fail=0
+TFBOMBDROP fetch seq=1 fetcher=2 dist=9484 source=path rebels=2 paths=2
+TFBOMBDROP guard seq=1 slot=0 guard=8 dist=1855 source=path count=2 sf=5
+TFBOMBDROP guard seq=1 slot=1 guard=10 dist=1855 source=path count=2 sf=5
+TFBOT mission slot=10 role=drop-guard site=-
+TFBOMBDROP guard-spot slot=10 seq=1 node=453 dist=587 cover=1 los=1 traced=36 floor=(1040 3047 192)
+TFBOT mission slot=2 role=fetch site=-
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(1200 2490 96)
+TFBOMBDROPTEST stage=guards want=2 guards=2 withSpot=2 sfPlayers=5 sfBots=5 who=8 10  ok
+TFBOMBDROPTEST summary pass=12 fail=0
+TFBOMBDROPTEST status drop=1 seq=1 pos=(1200 2490 96) since=33.0 sfKnows=1 seenBy=10 gaveUp=0 fetcher=2
+TFBOMBDROPTEST status slot=2 team=rebel role=fetch toBomb=0 fetcher=1 guard=0 guardNode=-1 origin=(-1462 -160 164)
+TFBOMBDROPTEST status slot=5 team=rebel role=escort toBomb=1 fetcher=0 guard=0 guardNode=-1 origin=(-1507 -160 164)
+TFBOMBDROPTEST status slot=7 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(308 276 36)
+TFBOMBDROPTEST status slot=8 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=453 origin=(1238 3015 204)
+TFBOMBDROPTEST status slot=9 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(267 -381 36)
+TFBOMBDROPTEST status slot=10 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=453 origin=(1186 3056 164)
+TFBOMBDROPTEST status slot=11 team=sf role=defend toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-427 82 36)
+TFBOMBDROPTEST summary pass=12 fail=0
+TFBOMBDROPTEST stage=botcam guard=8 ok
+TFBOMBDROPTEST summary pass=13 fail=0
+TFBOMBDROP end seq=1 why=gave-up reason=no-progress (the drop stays known)
+TFBOMBDROPTEST stage=movebox to=(-128 2688 356) ok
+TFBOMBDROPTEST summary pass=14 fail=0
+TFBOMBDROP end seq=1 why=moved
+TFBOMBDROP drop seq=2 pos=-128 2688 356 by=0
+TFBOMBDROP text seq=2 team=rebel to=1 
+TFBOMBDROP guard-end slot=8 role=defend
+TFBOMBDROP guard-end slot=10 role=defend
+TFBOMBDROP end seq=2 why=gave-up reason=unreachable (the drop stays known)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(-128 2688 356)
+TFBOMBDROP seen seq=2 by=9 team=sf pos=-128 2688 356
+TFBOMBDROP guard seq=2 slot=0 guard=10 dist=1378 source=straight count=2 sf=5
+TFBOMBDROP guard seq=2 slot=1 guard=8 dist=1418 source=straight count=2 sf=5
+TFBOT mission slot=8 role=drop-guard site=-
+TFBOT mission slot=10 role=drop-guard site=-
+TFBOMBDROPTEST stage=giveup drop=1 gaveUp=1 fetcher=0 fetching=0 toBomb=0 rebels=2 ok
+TFBOMBDROPTEST summary pass=15 fail=0
+TFBOMBDROPTEST status drop=1 seq=2 pos=(-128 2688 356) since=5.0 sfKnows=1 seenBy=9 gaveUp=1 fetcher=0
+TFBOMBDROPTEST status slot=2 team=rebel role=escort toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-1475 -160 164)
+TFBOMBDROPTEST status slot=5 team=rebel role=escort toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-1511 -160 164)
+TFBOMBDROPTEST status slot=7 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(278 -243 36)
+TFBOMBDROPTEST status slot=8 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=-1 origin=(1238 3015 164)
+TFBOMBDROPTEST status slot=9 team=sf role=hunt toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-219 -699 91)
+TFBOMBDROPTEST status slot=10 team=sf role=drop-guard toBomb=0 fetcher=0 guard=1 guardNode=-1 origin=(1186 3056 164)
+TFBOMBDROPTEST status slot=11 team=sf role=defend toBomb=0 fetcher=0 guard=0 guardNode=-1 origin=(-269 1452 77)
+TFBOMBDROPTEST summary pass=15 fail=0
+TFBOMBDROP guard-end slot=8 role=none
+TFBOMBDROP guard-end slot=10 role=none
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(-128 2688 356)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(-128 2688 356)
+TFBOMBVIS sf=0 why=hidden kind=dropped at=(-128 2688 356)
+TFBOMBVIS sf=1 why=seen kind=dropped at=(-128 2688 356)
+TFBOMBDROP end seq=2 why=round-reset
+TFBOT plan team=rebel site=A by=2 carrier=0
+TFBOT mission slot=5 role=carry site=A
+TFRADARBOMB client=1 team=1 alive=1 bomb=carried entry=sent
+TFBOMBDROPTEST stage=reset drop=0 sfKnows=0 gaveUp=0 guards=0 fetcher=0 ok
+TFBOMBDROPTEST summary pass=16 fail=0
