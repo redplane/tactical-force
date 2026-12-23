@@ -1,0 +1,30 @@
+P15cg.5: A player is never killed by another player's spawn (Must)
+
+Bug fix, approved by the human 2026-12-24 via the main session ("Fix that"). Feature F15cg.5 (features.md, section P15cg). No product-owner or architect pass.
+Depends on: none. Multiplayer only (single-player has no deathmatch spawn pick, so it is unchanged: a smoke check).
+
+THE BUG
+The human joined the Rebels in Ghost on de_dust2_cz (max 16 players) and was killed as the round started. CTeamModeBase::PickSpot treated a spawn spot as taken
+when any player, dead or alive, was within 128 u; when no spot was free it took one anyway and did 300 damage to every player within 128 u. de_dust2_cz has
+20 Rebel and 20 Special Force spots, the nearest ones 96 u apart, so each occupant blocked its neighbours: a greedy fill held only 8 Rebels (the 9th killed
+a teammate) and 10 Special Force.
+
+USER STORY
+As a player, I am never killed by another player spawning on me, so that a round never starts with a teammate dead.
+
+ACCEPTANCE CRITERIA
+- Given a team game play (Default, Team Deathmatch, Ghost, VIP), when a player spawns, then a spot counts as taken only while a LIVING other player is within 64 u
+  (the player hull is 32 u wide); dead players, bodies and spectators never block a spot. The 20 spots of de_dust2_cz are all usable (16 per team fit).
+- Given every spot of the class is taken, then the least crowded spot is used (the one whose nearest living player is farthest away), nobody is damaged, and the
+  console log says so (`TFTEAM spawn crowded ...`). The engine's player-stuck push separates the players.
+- Given the classic deathmatch (stock fallback in player.cpp) or Free For All, then a dead player does not block a spot and a spawn never damages anybody
+  (`TFSPAWN crowded ...`, `TFFFA spawn crowded ...`).
+- Given the CSDM spawn file path (tf_spawn_file_server.cpp), then it is unchanged: it never killed anybody (a dead player no longer blocks its point).
+- Existing logs `TFTEAM spawn`, `TFFFA spawn` and the P15cf spawn lines stay.
+- Single-player is unchanged.
+
+EDGE CASES
+- A spot a map trigger switched off stays unusable (taken) unless nothing else exists.
+- A spot at 0 0 0 is skipped as before. No spot of the class: the other team's class is used, as before.
+- Every spot taken by living players, 20 of 20: the farthest one, never a kill.
+- A player who respawns (a survivor) is not his own blocker.

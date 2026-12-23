@@ -1,0 +1,11 @@
+PASS SpawnPick: no spots -> -1, no fallback
+PASS SpawnPick: taken below 64 u, free at 64 u and beyond
+PASS SpawnPick: a taken spot is skipped
+PASS SpawnPick: the start spot is used when free
+PASS SpawnPick: start is reduced modulo n, negative is 0
+PASS SpawnPick: every spot taken: the least crowded one, fallback
+PASS SpawnPick: a tie takes the first from start
+PASS SpawnPick: 16 players on a 20-spot 96 u grid all fit, no fallback
+PASS SpawnPick: dead players leave every distance unbounded: every spot is free, the round robin walks them all
+PASS SpawnPick: 20 of 20 spots held by a living player: the least crowded spot, fallback logged, no kill
+tf_mode_selftest: 267 passed, 0 failed

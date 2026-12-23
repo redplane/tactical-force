@@ -467,3 +467,11 @@ Open questions (6 of 6 resolved)
   (P15cf.6), so an as_ Ghost match has no shield at all. If the human wants the VIP exempt, that is a one-line change of this decision.
 
 - [x] P15cg.4 goal approved by the main session on 2026-12-24 (authorised by the human).
+
+### P15cg.5 addition (2026-12-24): a player is never killed by another player's spawn
+
+- **Request (human 2026-12-24):** "Fix that" (to the main session's diagnosis: the human joined the Rebels in Ghost on de_dust2_cz with 16 players and was killed as
+  the round started). Bug fix, approved by the human via the main session; no product-owner or architect pass. Task folder `p15cg5-spawn-no-telefrag/`.
+- **Goal:** no spawn ever damages a player. A spawn spot counts as taken only while a living player is within 64 u; when every spot is taken the least crowded one is
+  used and nobody is hurt. Multiplayer only (single-player has no deathmatch spawn pick); every team game play, the classic deathmatch and Free For All follow it.
+- [x] P15cg.5 goal approved by the main session on 2026-12-24 (authorised by the human).
