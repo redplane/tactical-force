@@ -1,0 +1,22 @@
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" id=ff9e4c011d777a74
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=setting map=de_dust2_cz setting="ghost"
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFGHOSTTEST state mp=1 setting="ghost" map=de_dust2_cz matchOn=1 resolveGhost=1 refused=0 mode=bomb-defuse description="Tactical Force - Ghost"
+TFGHOSTTEST ok MatchOn follows multiplayer, tf_mode ghost and the map prefix
+TFGHOSTTEST ok Resolve agrees with MatchOn
+TFGHOSTTEST ok the active mode is the resolved mission (Default's rules)
+TFGHOSTTEST ok GetGameDescription says Ghost only in a Ghost match
+TFGHOSTTEST ok sv_tf_ghost follows MatchOn
+tf_test_ghostmatch: 5 passed, 0 failed
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost maps=8 current=Ghost resultEnd=5.2
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost seconds=10
+TFVOTE result stage=play winner=Ghost counts=0,0,0,1 why=votes
+TFVOTE stage=map options=de_dust2_cz,as_oilrig,cs_assault,de_crossfire seconds=12 current=shown
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0 why=votes
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE finished map=de_dust2_cz play=Ghost
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Bomb defuse" id=ff9e4c011d777a74
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=setting map=de_dust2_cz setting="ghost"
+TFROUND start round=1 players=1 rebels=1 t=1.0

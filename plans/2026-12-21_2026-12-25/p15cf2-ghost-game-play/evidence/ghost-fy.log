@@ -1,0 +1,12 @@
+TFMODE ghost refused map=fy_dust_c11 reason=prefix
+TFGHOST match=off mode=elimination map=fy_dust_c11
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=b3c247b4ec25a4bf
+TFGAMERULES rules=multiplay deathmatch=1 mode=elimination source=setting map=fy_dust_c11 setting="ghost"
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFGHOSTTEST state mp=1 setting="ghost" map=fy_dust_c11 matchOn=0 resolveGhost=0 refused=1 mode=elimination description="Tactical Force - Team Rounds"
+TFGHOSTTEST ok MatchOn follows multiplayer, tf_mode ghost and the map prefix
+TFGHOSTTEST ok Resolve agrees with MatchOn
+TFGHOSTTEST ok the active mode is the resolved mission (Default's rules)
+TFGHOSTTEST ok GetGameDescription says Ghost only in a Ghost match
+TFGHOSTTEST ok sv_tf_ghost follows MatchOn
+tf_test_ghostmatch: 5 passed, 0 failed

@@ -1,0 +1,25 @@
+TFGHOST match=on mode=vip-assassination map=as_oilrig
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=e4426c85a5885e3b
+TFGAMERULES rules=multiplay deathmatch=1 mode=vip-assassination source=setting map=as_oilrig setting="ghost"
+TFVIP pick none (no Special Force player) round=1
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFGHOSTTEST state mp=1 setting="ghost" map=as_oilrig matchOn=1 resolveGhost=1 refused=0 mode=vip-assassination description="Tactical Force - Ghost"
+TFGHOSTTEST ok MatchOn follows multiplayer, tf_mode ghost and the map prefix
+TFGHOSTTEST ok Resolve agrees with MatchOn
+TFGHOSTTEST ok the active mode is the resolved mission (Default's rules)
+TFGHOSTTEST ok GetGameDescription says Ghost only in a Ghost match
+TFGHOSTTEST ok sv_tf_ghost follows MatchOn
+tf_test_ghostmatch: 5 passed, 0 failed
+TFGHOSTTEST state mp=1 setting="ghost" map=as_oilrig matchOn=1 resolveGhost=1 refused=0 mode=vip-assassination description="Tactical Force - Ghost"
+TFGHOSTTEST ok MatchOn follows multiplayer, tf_mode ghost and the map prefix
+TFGHOSTTEST ok Resolve agrees with MatchOn
+TFGHOSTTEST ok the active mode is the resolved mission (Default's rules)
+TFGHOSTTEST ok GetGameDescription says Ghost only in a Ghost match
+TFGHOSTTEST ok sv_tf_ghost follows MatchOn
+tf_test_ghostmatch: 5 passed, 0 failed
+TFROUND end winner=draw why=time-up round=1 score=0-0 t=150.0
+TFVIP pick player=6 name="Uniform" bot=1 candidates=4 round=2
+TFROUND start round=2 players=8 rebels=4 t=156.0
+TFROUND end winner=rebel why=vip-not-escaped round=2 score=1-0 t=150.0
+TFVIP pick player=8 name="November" bot=1 candidates=4 round=3
+TFROUND start round=3 players=8 rebels=4 t=311.0
