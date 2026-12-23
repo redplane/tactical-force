@@ -1,0 +1,48 @@
+P15cf.6: Ghost equipment: Rebels carry melee, flashbangs and a shield where allowed (Must)
+
+Feature: F15cf.6 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: P15cf.2 (The Ghost game play).
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, decision 14). Single-player and the other game plays are unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "Rebel will be the ghost who can only be equipped melee weapon (Like fy_ map). Rebel cannot use any weapon
+except knife & flash grenade or shield (this depends on the map rule)."
+
+USER STORY
+As a Rebel in a Ghost match, I want to spawn with only my melee weapon, my flashbangs and (where the map allows) a shield so that the ghost fights with
+stealth, not firepower.
+
+ACCEPTANCE CRITERIA
+Human Rebels (decision 17)
+- Given a human Rebel spawns in a Ghost round, then he gets from his loadout profile only: its melee weapon (the knife when the melee entry is missing
+  or rejected, as today), its flashbangs (the count of his loadout), and its shield where the map allows a shield; every other weapon, grenade and its
+  ammo is removed (no primary gun, no secondary, no explosive grenade).
+- The shield is allowed on de_ and cs_ maps and not on as_ maps (the existing as_ VIP ban, P15ba.4).
+- Given his loadout has no flashbang or no shield, then he spawns without one (nothing is added in its place).
+Rebel bots (decision 17)
+- Given a Rebel bot spawns in a Ghost round, then it carries the knife and 1 flashbang, no shield, no gun.
+Special Force
+- Given a Special Force player (human or bot) spawns in a Ghost round, then his loadout is the normal one (as in Default), including the as_ rules.
+Pick-ups and the C4 (decision 18)
+- Given a Rebel touches a gun on the ground (a dropped weapon, a weaponbox, an armoury gun), then he cannot pick it up.
+- Given a Rebel touches the dropped C4, then he picks it up, carries it and can plant it (de_ mission, P15cf.1).
+- Given a Rebel touches a dropped shield on a de_ / cs_ map, or a flashbang, then he can pick it up within the normal carry limits; on an as_ map he
+  cannot pick up a shield; he never picks up an explosive grenade.
+- Given a Rebel uses any other way to get a weapon (the give command in the real game is not available; a buy or loadout change mid-round, if any
+  exists), then the same filter applies.
+
+EDGE CASES
+- A human Rebel whose loadout is invalid or empty: the knife only (as today), plus nothing else.
+- A human changes his loadout profile during the match: the filter applies at his next spawn.
+- The VIP on as_ is a Special Force player: his equipment is the Default VIP equipment.
+- The test-build give / tf_test_give commands may still give anything for evidence runs (test build only).
+
+OUT OF SCOPE
+- The ghost's visibility (P15cf.7) and speed (P15cf.8); weapon balance; the loadout menu itself (it is unchanged; the filter is applied at spawn).
+
+ALWAYS
+- Self-tests: the filter per map prefix (de_ / cs_ keep the shield, as_ drops it); the bot equipment; the pick-up rule (guns refused, C4, flashbang and
+  allowed shield accepted).
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR set to a scratch folder with a full scratch profile: gun, pistol, frag, flashbangs,
+  shield): a human Rebel on a de_ map and on an as_ map (screenshots of the HUD weapon slots), a Rebel bot's equipment in the log, a Rebel walking over a
+  gun and not picking it up, a Rebel picking up and planting the C4; a Special Force player with his full loadout.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
