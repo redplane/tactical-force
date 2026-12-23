@@ -301,3 +301,169 @@ Note (human, decisions 1-2): P15cf.3 changes the self-tests that pin the P15bb.3
   otherwise).
 - [x] **D31 Unchanged.** Special Force, the other game plays and single-player; client prediction matches the server; the self-tests that pin
   162.25 change to the new values (approved).
+
+---
+
+## P15cg: a stuck bot finds another route; the ghost hidden from his teammates; the view model takes the player's opacity
+
+- **Request (human, relayed by the coordinator 2026-12-23, verbatim):**
+
+  > Check the current repository, I want that:
+  > - If bot is stuck for a long time, it must find another route to reach the mission target
+  > - In ghost mode, I want the player to be completely hidden (even with his teammate), only display name & HP - Armor to the teammate
+  > - Base on player's opacity, the opacity of v_ model must be set
+
+- **Status:** **14 of 14 questions resolved. APPROVED** by the human 2026-12-23 ("approve": every recommended answer exactly as written, relayed by
+  the coordinator). Features in `features.md` (section P15cg), task folders `p15cg1-*` to `p15cg3-*`. The human authorised the main session to approve
+  the feature list.
+- **Author:** product-owner agent, 2026-12-23. Code read at fork `519c3c0d` (tf-base-338) only to word the stories; nothing below is a design.
+
+### Goal
+
+Three small outcomes, independent of each other:
+
+1. **Bots never stand stuck.** A bot that makes no progress toward where it is going for a long time (today: Rebel bots on de_dust2_cz stay at the
+   spawn exit when their plan is site A) gives up the route it is failing on and reaches its mission target another way, on every map and in every
+   game play.
+2. **A ghost is a ghost for his own team too.** In a Ghost match no one sees a ghost's body any more, his teammates included; a Rebel teammate sees only
+   his name and his health and armour, so the team still knows where its ghosts are and how they are doing.
+3. **The ghost feels as invisible as he looks.** His own first-person weapon and arms (the v_ model) are drawn at the same opacity as his body, so he
+   sees himself as the enemy sees him.
+
+### What exists (so the stories do not repeat done work; facts for the architect to confirm)
+
+- **Bot stuck handling today** (`server/bot/tf_bot.cpp`, SyPB port): the path follower calls a bot "stuck" when it moves less than 8 u in 1 s on a
+  link (3 s while waiting for a teammate); the first time it jumps and strafes, the second time it reports the link to the map's learned failures
+  (`tf_nav_world::ReportStuck`: after a few failures the link is blocked for every bot of that ability for the map), avoids the link for 30 s itself
+  and re-plans to the same goal. Only a **roam** walk also has a "no progress" rule (within 64 u of one spot for 15 s -> abandon that destination,
+  P15bc.2). Mission walks (go to a site, fetch the bomb, hunt the VIP, flee, guard) have no such rule.
+- **The known case:** P15cf.10 / .11 evidence on de_dust2_cz (a `.pwf` map: waypoints win): Rebel bots planning site A fail the jump link at node 396
+  (-1487 -225 128) at the T spawn exit; the base build does it too. Their logs hold **no** `TFBOT stuck` line, so the 8 u / 1 s rule does not see this
+  failure (the bot keeps moving: probably tries the jump, falls back, tries again).
+- **Ghost visibility today (P15cf.7, P15cf.11):** a Special Force client gets no packet for a still ghost and draws a moving ghost at 5 % (walk) to
+  10 % (250 u/s run), 10 % for 1 s after a knife attack; a Rebel teammate (and a Rebel spectator, a Rebel kill-cam watcher) sees ghosts at 40 %, still
+  or moving; no shadow for anyone; the ghost's own view model was left unchanged on purpose ("The ghost's own first-person view is unchanged").
+- **Teammate name tags (P15ca.20):** above each living teammate's head: name, health bar, armour bar; within 52 m, on screen, not behind a wall, not in
+  the kill cam or a scope; drawn **only when the body is in the client's packet** (today a teammate who is not sent has no tag). The minimap shows
+  teammates as today.
+- **The view model** is drawn opaque whatever the local player's render mode; the ghost's own client is not sent his opacity at all (his entity is
+  untouched for himself). Today no other player in the game is drawn translucent, so the v_ rule touches only ghosts in practice.
+
+### Scope and assumptions
+
+- **In:** a "no progress" rule for every bot walk toward a goal and what the bot does then (P15cg.1); the ghost's body hidden from his teammates and
+  his name, health and armour shown to them (P15cg.2); the local v_ model drawn at the local player's opacity (P15cg.3).
+- **Out:** editing waypoint files (`.pwf` are third-party, never written by the game); the Special Force view of a ghost (unchanged unless Q7 says
+  otherwise); bot senses against ghosts (P15cf.9 / .10 unchanged); NPC navigation in single-player (unless Q5 says otherwise).
+- **Single-player / multiplayer.** Bots exist only in multiplayer (the 2026-12-03 exception), Ghost is multiplayer only (P15cf decision 14). The v_
+  rule is a general rendering rule and holds in both; single-player shows no change because no player there is translucent (a smoke check).
+- **Anti-wallhack (P13q)** stays: P15cg.2 makes it stronger (a ghost's body is sent to nobody); a teammate's position is already his team's knowledge
+  (minimap), so sending it for the label is no new leak to the enemy.
+- **Waypoints always win (P15cb, R1):** the reroute works on both navigation sources (a `.pwf` and the navigation mesh); the evidence shows the
+  waypoints-win case (de_dust2_cz) and keeps `TestNavSourcePriority` passing.
+
+### Constraints that affect the stack
+
+- None new: PrimeXT game code and the stock engine; no menu change; `tf_version.h` is not changed by an agent (if the architect finds that the minimum
+  client version must change, that is a question for the human).
+
+### Open questions (14 of 14 resolved by the human 2026-12-23; the recommendation under each was approved as written)
+
+Bot: stuck -> another route (P15cg.1)
+- [x] **Q1 "A long time".** When is a bot "stuck for a long time"?
+  **Answer (human 2026-12-23, the recommendation):** a bot walking toward a goal whose remaining route to that goal has not shrunk by at least 1 m (39 u) for **8 s**, while it means to
+  move (not while it holds, camps, guards, plants / defuses, fights, waits for a teammate, or stands at its goal). This sits beside today's short
+  8 u / 1 s rule (jump and strafe, then avoid the link), which stays.
+- [x] **Q2 Which walks.** **Answer (human 2026-12-23, the recommendation):** every walk toward a goal, in every game play and on every map: mission walks (to a bomb site, the dropped
+  bomb, the VIP, a hostage later, a rescue / escape zone), roam, hunt, flee, guard and cover moves. The P15bc.2 roam rule (15 s within 64 u) is folded
+  into the new rule.
+- [x] **Q3 "Another route".** What does the bot avoid, for how long, and who learns it?
+  **Answer (human 2026-12-23, the recommendation):** the bot avoids the stretch of route it failed on (the link or links where it lost progress) **for the rest of the round** and plans a
+  route to the **same target** that does not use it. The failure is also reported to the map's shared learning that exists today, so when two
+  different bots fail the same spot, every bot avoids it **for the rest of the map** (a `TF...` log line names it so a waypoint can be fixed by hand).
+  The waypoint file itself is never changed.
+- [x] **Q4 No other route.** If there is no route to that target without the failed stretch?
+  **Answer (human 2026-12-23, the recommendation):** the bot picks **another target of the same mission** when one exists (the other bomb site, another VIP escape route, another
+  spawn exit); if none exists, it tries the original route again once (a fresh attempt at the jump), and after a second failure waits 5 s and repeats
+  the whole cycle, never giving up the mission. No teleport, no suicide.
+- [x] **Q5 NPCs too?** Single-player NPCs walk on the same navigation. **Answer (human 2026-12-23, the recommendation):** **bots only** in this task (the human's words say "bot"); NPCs
+  later if the human wants it.
+- [x] **Q6 The de_dust2_cz jump at node 396.** The reroute hides the symptom; the jump itself may be a bot-side jump bug. **Answer (human 2026-12-23, the recommendation):** the architect
+  also finds why the jump fails; if the cause is in the bot's jumping (not the waypoint), fixing it is in scope; the reroute rule is required either
+  way. Pass mark: no Rebel bot stays near the T spawn exit of de_dust2_cz for more than 8 s + re-plan time with a site A plan; each reaches a site.
+
+Ghost: hidden from his teammates (P15cg.2)
+- **CHANGE (human 2026-12-24, verbatim): "I don't want the teammate completely hidden to Rebel, the rebel will see the same thing as Special force sees".** Q7, Q9 and Q10 below are
+  superseded: a Rebel (teammate, spectator, dead, kill-cam watcher) sees a ghost exactly as the Special Force do; the 40 % view is replaced by that rule, not by "not sent". Q8 (the name,
+  health and armour tag at the ghost's head, also while he is not drawn) stays. The 40 % / 102 test pins now expect the Special Force amounts.
+- [x] **Q7 Who no longer sees the body.** **Answer (human 2026-12-23, the recommendation):** the body of a living ghost (with his weapon in hand, shield, C4 on the back, back weapon) is
+  **sent to no human client except himself**, still or moving: Rebel teammates no longer see him at 40 %. The **Special Force view is unchanged**
+  (not sent when still, 5-10 % when moving, 10 % after a knife attack): "completely hidden" applies to his own team. Blood, a thrown flashbang, a
+  dropped or planted C4 stay visible to everyone as today. No shadow, as today.
+- [x] **Q8 Where the name and HP / armour show.** **Answer (human 2026-12-23, the recommendation):** the **existing overhead teammate tag** (P15ca.20: name, health bar, armour bar) at
+  the hidden ghost's head position, the server sending his position, health and armour to his **Rebel teammates only**. Same rules as any teammate's
+  tag: within 52 m, on screen, hidden behind a wall, not in the kill cam or a scope; it moves smoothly with him and goes away when he dies. (Other
+  options: a tag shown through walls, or a HUD list of the ghost teammates with their health and armour.) The minimap shows teammates as today.
+- [x] **Q9 Spectators, dead players, the kill cam.** **Answer (human 2026-12-23, the recommendation):** a Rebel spectator or dead Rebel sees ghosts as a Rebel teammate (no body, the
+  tag); a Special Force spectator and a pure spectator (no team) see them as the Special Force do (unchanged); in the kill cam and the final kill cam no
+  watcher sees a ghost's body except under the Special Force rule (5-10 % when moving), and there is no tag (the kill cam has none today). A spectator
+  watching a ghost in the chase camera sees no body (the spectator bar names the watched player as today).
+- [x] **Q10 Tests that change.** The self-tests that pin the teammate opacity 40 % (renderamt 102, P15cf.7) change to "not sent". **Answer (human 2026-12-23, the recommendation):**
+  approve the change.
+
+Ghost: the view model takes the player's opacity (P15cg.3)
+- [x] **Q11 Which opacity.** The ghost's body is not drawn at all when still, 5-10 % when moving. **Answer (human 2026-12-23, the recommendation):** the v_ model (arms and weapon, the
+  shield or flashbang in hand too) takes **exactly the opacity the Special Force see** at that moment: **not drawn when still**, 5 % at walk speed or
+  below to 10 % at a full run, 10 % for 1 s after a knife attack; the change follows his speed at once, as the body does. Warning: a still ghost then
+  sees no weapon at all and a moving one barely sees it (the crosshair stays). No floor for now (human 2026-12-23); the documented fallback if it plays
+  badly is a floor (the v_ never below 20 %).
+- [x] **Q12 Only ghosts or any translucent player.** **Answer (human 2026-12-23, the recommendation):** a **general rule**: the local v_ model is drawn at the local player's own opacity,
+  whatever makes him translucent (today only a ghost; a future effect or a map that makes a player translucent gets it for free). A player drawn
+  opaque keeps an opaque v_ model (no change for anyone else, in single-player or multiplayer).
+- [x] **Q13 Watching a ghost's first-person view.** **Answer (human 2026-12-23, the recommendation):** a spectator in the first-person (in-eye) view of a ghost, and a kill-cam watcher
+  whose killer was a ghost, see the ghost's v_ model at the opacity the ghost himself saw at that moment (recorded in the kill cam).
+
+Order
+- [x] **Q14 Build order.** The three are independent. **Answer (human 2026-12-23, the recommendation):** **P15cg.3** (view model opacity, smallest), **P15cg.2** (ghost hidden from
+  teammates, uses the same per-viewer opacity code), then **P15cg.1** (bot reroute: needs the investigation of the node 396 jump); P15cg.1 may run in
+  parallel with the other two (no shared files expected). All **Must**.
+
+### Approval
+
+- [x] Goal approved by the human, 2026-12-23 ("approve", relayed by the coordinator). Feature list approval delegated to the main session.
+
+### P15cg.4 addition (2026-12-24): in a Ghost match only the ghosts may use a shield
+
+- **Request (human 2026-12-24, verbatim):** "In addition, in Ghost gameplay, Special Force cannot use Shield, only Ghost can"
+- **Status:** **6 of 6 questions resolved. APPROVED.** Q15 to Q17 were answered to the human by the main session and are treated as approved; Q18 to
+  Q20 are product-owner defaults, approved by the main session on 2026-12-24 (the human authorised the main session to approve the goal and the
+  feature list). Feature F15cg.4 in `features.md`, task folder `p15cg4-ghost-shield-rebels-only/`.
+- **Goal:** the shield becomes a ghost's tool only. In a Ghost match no Special Force player (human, bot or the VIP) carries or uses a shield, so the
+  Special Force fight the ghosts with guns and cannot turtle behind a shield; the Rebels keep the shield exactly as P15cf.6 gives it.
+- **What exists (facts for the architect to confirm):** P15cf.6 filters a Rebel's loadout at spawn (`tf_ghost_rules::FilterLoadout`) and refuses his
+  pick-ups (`tf_ghost_server::WeaponBanned`, through the mode's `WeaponBanned`, the same hook as the as_ ban list `tf_vip_rules`); it returns "not
+  banned" for every Special Force player. Special Force bots may be drawn as shield carriers (P15bb.6 / P15bc.1, the shield kit). The VIP's fixed kit
+  on as_ maps holds the ballistic shield (P15ba.3). The shield is allowed for the Rebels on de_ and cs_ maps, not on as_ maps (P15cf.6).
+- **Scope:** Ghost matches only, multiplayer only (Ghost is multiplayer only). Default, Team Deathmatch, Free For All and single-player are unchanged.
+  No change to the loadout menu, the points or the Rebels' rules.
+
+Open questions (6 of 6 resolved)
+- [x] **Q15 The Special Force loadout at spawn.** **Answer (main session to the human 2026-12-24, approved):** a shield in a Special Force player's
+  loadout is removed at spawn in a Ghost match; its points are not refunded and nothing is added in its place.
+- [x] **Q16 Pick-ups.** **Answer (main session to the human 2026-12-24, approved):** a Special Force player cannot pick up a shield from the ground
+  (a dropped shield, a weaponbox) or a map armoury, including a shield a dead ghost dropped.
+- [x] **Q17 Bots and the Rebels.** **Answer (main session to the human 2026-12-24, approved):** Special Force bots never take a shield (no shield
+  carriers drawn, none picked up); the Rebels (ghosts) keep the shield as now; every other game play is unchanged.
+- [x] **Q18 What the Special Force player gets instead.** **Answer (product-owner default, approved by the main session 2026-12-24):** the rest of his
+  loadout unchanged: his secondary, his grenades (explosive and flashbangs, with their counts), his armour and his melee weapon (the knife when the
+  melee entry is missing or rejected); his Primary slot stays empty. He spawns holding the weapon he would hold today when his loadout has no primary.
+  A `TFGHOST equip` log line names the removed shield, as P15cf.6 does for the Rebels.
+- [x] **Q19 The menus.** **Answer (product-owner default, approved by the main session 2026-12-24):** no menu change. The loadout menu does not know the
+  game play or the team (P15cf.6 left it unchanged too): a player can still choose the shield in his profile, which every other game play uses, and the
+  rule applies at spawn. Create Server is unchanged (it has no per-team weapon setting). No on-screen message.
+- [x] **Q20 The VIP.** On an as_ map the VIP is a Special Force player whose fixed kit holds the shield. **Answer (product-owner default, approved by
+  the main session 2026-12-24):** the human's rule covers every Special Force player, so in a Ghost match the VIP's kit has **no shield** (the rest of
+  his kit is unchanged, and he cannot pick one up). Outside Ghost the VIP keeps his shield as today. The ghosts have no shield on as_ maps either
+  (P15cf.6), so an as_ Ghost match has no shield at all. If the human wants the VIP exempt, that is a one-line change of this decision.
+
+- [x] P15cg.4 goal approved by the main session on 2026-12-24 (authorised by the human).

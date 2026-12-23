@@ -557,3 +557,63 @@ Existing self-tests that change (approved by decision 31): `client/tf_ghost_self
 (162.25 -> 250, 129.25 -> 199.15, the crouch rows move to `SpeedFactors`), `server/tf_ghost_test.cpp` `view` stage (162.25 / 115.5 -> 250 /
 159.375) and the `speed` comment. The plain crouch rows of `client/tf_weapons_selftest.cpp` are unchanged (bit-identical default). Note: a
 shield ghost at full run is 8.6 % opaque by the linear rule of decision 29 (the description's "about 8.3 %" is an arithmetic slip).
+
+## P15cg: a stuck bot finds another route; the ghost hidden from his teammates; the view model takes the player's opacity (architect, 2026-12-23)
+
+Goal: `goal.md` section P15cg (14 of 14 questions answered by the human 2026-12-23). Designs: `p15cg3-viewmodel-opacity/`,
+`p15cg2-ghost-hidden-from-teammates/`, `p15cg1-bot-stuck-reroute/` (`architecture-design.md` each). Code read at fork `519c3c0d` (`tf-base-338`).
+All three: no database, no API, no environment variable, no `delta.lst` change, no minimum-client change, the engine untouched.
+
+### Findings that shape the design
+
+- The ghost's opacity exists only per viewer (`AddToFullPack` + `tf_ghost_server::Decide`); his own client never learns it. `clientdata_t.vuser2`
+  is already in the clientdata delta and unused, so it carries the view-model opacity code (0 = opaque, the engine's zeroed default) to the player
+  and, through `tf_spectate::FillClientData`, to his in-eye spectators. The engine resets only the view model's `rendermode` each frame, so the
+  client sets the render state at the end of `V_CalcRefdef`.
+- A watched player must stay in the spectator's packet (the camera reads his entity), and an `EF_NODRAW` player is not interpolated by the engine;
+  a player filtered in `HUD_AddEntity` is. Hence the `kRenderFxTfCameraOnly` (74) send for the one Rebel spectator watching a hidden ghost.
+- Name tags need the subject in the packet; a hidden ghost's tag therefore comes from a new Rebel-only, 20 Hz, unreliable `TFTagPos` stream.
+- The bots' short stuck rule never reached its second stage (the follower deactivates on `Stuck`, the next `Idle` reads as arrival, `PlanTo`
+  resets the step counter), and the de_dust2_cz T-spawn jump (link 221 -> 396) fails because the takeoff rule measures the rise from a mid-air
+  waypoint (14 u) instead of the 32 u lip, and uses the base run speed instead of the bot's.
+
+### Module map (fork `redplane/PrimeXT`)
+
+| Task | New | Changed |
+|---|---|---|
+| P15cg.3 | `game_shared/tf_viewmodel_opacity`, `client/tf_viewmodel_opacity_client`, its self-test | `tf_ghost_rules` / `tf_ghost_server` (`ViewModelAmt`), `server/client.cpp` (`UpdateClientData`), `tf_spectate` (`FillClientData`), `tf_killcam_server` (killer slot), `client/entity.cpp`, `client/r_view.cpp`, `tf_killcam_client`, `gl_studio_draw.cpp` (`DrawViewModel`) |
+| P15cg.2 | message `TFTagPos` | `tf_ghost_rules` (`SendFor`, teammate -> not sent), `tf_ghost_server` (`CameraOnly`), `server/client.cpp` (`AddToFullPack`), `tf_spectate` (`WatchedPlayer`), `tf_occlusion.h` (renderfx 74), `client/entity.cpp`, `tf_back_weapon_draw`, `tf_name_tags` (pos wire, track, `cameraOnly`), `tf_name_tags_server` / `_client`, `user_messages`, `hud_msg.cpp`, `tf_killcam_server` (teammate stream) |
+| P15cg.1 | `game_shared/bot/tf_bot_reroute`, `game_shared/nav/tf_nav_noprogress`, `server/bot/tf_bot_reroute_run.cpp`, `tf_bot_reroute_test.cpp` | `tf_nav_follow` (`Resume`, `RemainingLength`, `CurrentLink`), `tf_nav_search` (`EdgeBlacklist` capacity, `Remove`), `tf_nav_takeoff` (`TakeoffAtLedge`), `tf_nav_world` (`FindPath( ignoreLearned )`, `ReportNoProgress`, `TakeoffReady( findLedgeTop, runSpeed )`), `tf_bot` / `tf_bot_mission_run` / `tf_bot_map` / `tf_bot_ghost_run` |
+
+### Order and overlap
+
+P15cg.3, then P15cg.2, then P15cg.1 (Q14). P15cg.3 and P15cg.2 both touch `server/tf_killcam_server.cpp` (`EncodeTracks`: the killer slot vs the
+teammate stream, different lines), `server/tf_ghost_server.*`, `tf_ghost_rules.*` and `server/tf_spectate.*`: build P15cg.2 on P15cg.3's tag.
+P15cg.1 shares no file with them.
+
+### Existing self-tests that change (approved by the human, Q10)
+
+| Task | Test | Change |
+|---|---|---|
+| P15cg.2 | `client/tf_ghost_selftest.cpp:181` | `RenderAmtFor( Teammate, ... )` 102 -> -1 (not sent) |
+| P15cg.2 | `server/tf_ghost_test.cpp:308, 338` | a Rebel teammate gets the still / running ghost `Faded` 102 -> `NotSent` |
+
+No other existing test changes (P15cg.1 keeps the 4-entry `EdgeBlacklist` default and the P15bc.2 pure roam types; P15cg.3 adds rows only).
+
+### P15cg.4 (addition, 2026-12-24): in a Ghost match only the ghosts may use a shield
+
+Goal: `goal.md` "P15cg.4 addition" (Q15 to Q20 resolved). Design: `p15cg4-ghost-shield-rebels-only/architecture-design.md`. Code read at fork
+`52cb29a5` (`tf-base-340`). No database, API, environment variable, `delta.lst`, menu or `tf_version.h` change. **Status: ready**; no existing test
+assertion changes.
+
+- **Finding:** every carry already goes through one gate, `tf_ghost_server::WeaponBanned` (asked first by `CTeamRoundModeBase::WeaponBanned` and
+  `CVipMode::WeaponBanned`, so by the spawn ban, every pick-up path, the bot pools, the bot pick-up targets and `ShieldPickupOk`); today it returns
+  false for every non-Rebel. The spawn filter (`ApplyLoadout`), the VIP kit (`EquipKit`, given in a grant scope) and the bot carrier draw (`ShieldsOn`)
+  are the only places that do not ask it.
+- **Design:** pure `tf_ghost_rules::SpecialForceMayCarry` (no shield), `FilterSpecialForceLoadout` (clears a shield Primary, keeps armour and every other
+  slot) and `VipKitRowKept`; `WeaponBanned` bans the shield for a non-Rebel in a match; `ApplyLoadout` filters him before the as_ ban (no chat line)
+  and logs `TFGHOST equip ... team=sf`; `RefusesBanned` logs `TFGHOST pickup refused` whenever the Ghost rule refuses; `EquipKit` drops the shield row
+  in a Ghost match; `tf_bot::ShieldBotsAllowed( ..., ghostMatch = false )` and `ShieldsOn` (why `ghost`) stop the bot carriers.
+- **Overlap:** with P15cg.1 only `server/bot/tf_bot_manager.cpp` (P15cg.4 edits `ShieldsOn` alone; P15cg.1 does not list the file) and
+  `TACTICAL_FORCE.md`; the P15cg.4 self-tests go into `client/tf_ghost_selftest.cpp`, not P15cg.1's `tf_bot_selftest.cpp`. No shared file with P15cg.2 /
+  P15cg.3 beyond `tf_ghost_rules` / `tf_ghost_server`, both already merged at `tf-base-340`.
