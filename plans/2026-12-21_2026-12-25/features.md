@@ -227,6 +227,9 @@ As a player, I want a bot that cannot get through somewhere to go another way, s
   exit; each reaches a site. Bots only (no NPCs); every game play, both navigation sources.
 
 ### F15cg.2 - The ghost is hidden from his teammates (Must)
+**CHANGE (human 2026-12-24):** "I don't want the teammate completely hidden to Rebel, the rebel will see the same thing as Special force sees". A Rebel (teammate, spectator, dead, kill-cam
+watcher) sees a living ghost exactly as the Special Force do (not shown when still, 5-10 % moving, 10 % after a knife attack); the 40 % view goes away; the tag (name, health, armour) at the
+ghost's head stays, also while he is still. The bullets below that say "not sent to a Rebel" are superseded; the 40 % self-tests now expect the Special Force amounts.
 As a Rebel, I want my ghost teammates to be as invisible to me as to the enemy, but still know where they are and how they are doing.
 - Given a living ghost, then his body and gear are sent to no human client except himself, still or moving (teammates no longer see 40 %). The
   Special Force view is unchanged. Blood, a thrown flashbang, a dropped or planted C4 stay visible; no shadow.

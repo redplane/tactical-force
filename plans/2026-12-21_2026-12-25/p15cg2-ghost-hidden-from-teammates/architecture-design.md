@@ -1,3 +1,12 @@
+> CHANGE 2026-12-24 (the human, verbatim): "I don't want the teammate completely hidden to Rebel, the rebel will see the same thing as Special force sees".
+> Recorded by the developer on the main session's authority. This SUPERSEDES the "not sent to a Rebel" parts (Q7, Q9, Q10) below: a Rebel teammate, a Rebel spectator,
+> a dead Rebel and a Rebel kill-cam watcher see a living ghost exactly as the Special Force do (not shown when still, 5-10 % when moving, 10 % for 1 s after a knife
+> attack; the 40 % teammate view is gone, replaced by the Special Force rule). Q8 stays: the teammate gets the name + health + armour tag at the ghost's head, also while
+> he is still and not drawn (the TFTagPos stream, Rebel clients only). The Q10 test pins (40 % / 102) now expect the Special Force amounts. A Rebel spectator whose
+> camera watches a still ghost still gets an undrawn camera-only entity (nothing is drawn). Spectator / kill cam: the Special Force view, plus the tag where the tag rules allow it.
+> 
+
+
 # P15cg.2: The ghost is hidden from his teammates; they see only his name, health and armour: architecture design
 
 - **Task:** P15cg.2 (`plans/2026-12-21_2026-12-25/p15cg2-ghost-hidden-from-teammates/`), feature F15cg.2, decisions Q7 to Q10 and Q14.

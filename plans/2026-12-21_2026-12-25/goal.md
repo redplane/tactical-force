@@ -393,6 +393,9 @@ Bot: stuck -> another route (P15cg.1)
   way. Pass mark: no Rebel bot stays near the T spawn exit of de_dust2_cz for more than 8 s + re-plan time with a site A plan; each reaches a site.
 
 Ghost: hidden from his teammates (P15cg.2)
+- **CHANGE (human 2026-12-24, verbatim): "I don't want the teammate completely hidden to Rebel, the rebel will see the same thing as Special force sees".** Q7, Q9 and Q10 below are
+  superseded: a Rebel (teammate, spectator, dead, kill-cam watcher) sees a ghost exactly as the Special Force do; the 40 % view is replaced by that rule, not by "not sent". Q8 (the name,
+  health and armour tag at the ghost's head, also while he is not drawn) stays. The 40 % / 102 test pins now expect the Special Force amounts.
 - [x] **Q7 Who no longer sees the body.** **Answer (human 2026-12-23, the recommendation):** the body of a living ghost (with his weapon in hand, shield, C4 on the back, back weapon) is
   **sent to no human client except himself**, still or moving: Rebel teammates no longer see him at 40 %. The **Special Force view is unchanged**
   (not sent when still, 5-10 % when moving, 10 % after a knife attack): "completely hidden" applies to his own team. Blood, a thrown flashbang, a
