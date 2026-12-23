@@ -599,3 +599,21 @@ P15cg.1 shares no file with them.
 | P15cg.2 | `server/tf_ghost_test.cpp:308, 338` | a Rebel teammate gets the still / running ghost `Faded` 102 -> `NotSent` |
 
 No other existing test changes (P15cg.1 keeps the 4-entry `EdgeBlacklist` default and the P15bc.2 pure roam types; P15cg.3 adds rows only).
+
+### P15cg.4 (addition, 2026-12-24): in a Ghost match only the ghosts may use a shield
+
+Goal: `goal.md` "P15cg.4 addition" (Q15 to Q20 resolved). Design: `p15cg4-ghost-shield-rebels-only/architecture-design.md`. Code read at fork
+`52cb29a5` (`tf-base-340`). No database, API, environment variable, `delta.lst`, menu or `tf_version.h` change. **Status: ready**; no existing test
+assertion changes.
+
+- **Finding:** every carry already goes through one gate, `tf_ghost_server::WeaponBanned` (asked first by `CTeamRoundModeBase::WeaponBanned` and
+  `CVipMode::WeaponBanned`, so by the spawn ban, every pick-up path, the bot pools, the bot pick-up targets and `ShieldPickupOk`); today it returns
+  false for every non-Rebel. The spawn filter (`ApplyLoadout`), the VIP kit (`EquipKit`, given in a grant scope) and the bot carrier draw (`ShieldsOn`)
+  are the only places that do not ask it.
+- **Design:** pure `tf_ghost_rules::SpecialForceMayCarry` (no shield), `FilterSpecialForceLoadout` (clears a shield Primary, keeps armour and every other
+  slot) and `VipKitRowKept`; `WeaponBanned` bans the shield for a non-Rebel in a match; `ApplyLoadout` filters him before the as_ ban (no chat line)
+  and logs `TFGHOST equip ... team=sf`; `RefusesBanned` logs `TFGHOST pickup refused` whenever the Ghost rule refuses; `EquipKit` drops the shield row
+  in a Ghost match; `tf_bot::ShieldBotsAllowed( ..., ghostMatch = false )` and `ShieldsOn` (why `ghost`) stop the bot carriers.
+- **Overlap:** with P15cg.1 only `server/bot/tf_bot_manager.cpp` (P15cg.4 edits `ShieldsOn` alone; P15cg.1 does not list the file) and
+  `TACTICAL_FORCE.md`; the P15cg.4 self-tests go into `client/tf_ghost_selftest.cpp`, not P15cg.1's `tf_bot_selftest.cpp`. No shared file with P15cg.2 /
+  P15cg.3 beyond `tf_ghost_rules` / `tf_ghost_server`, both already merged at `tf-base-340`.

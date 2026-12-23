@@ -247,3 +247,23 @@ As a ghost, I want my own weapon and arms drawn as faint as my body, so that I s
 - Given an in-eye spectator of a ghost or a kill-cam watcher killed by a ghost, then the ghost's v_ model is drawn at the opacity the ghost saw then.
 
 Open questions: none (all 14 answered by the human 2026-12-23).
+
+### F15cg.4 - In a Ghost match only the ghosts may use a shield (Must)
+Added 2026-12-24. Request (human, verbatim): "In addition, in Ghost gameplay, Special Force cannot use Shield, only Ghost can". Goal: `goal.md`,
+section P15cg, "P15cg.4 addition" (Q15 to Q20 resolved; approved by the main session 2026-12-24, authorised by the human). Task folder
+`p15cg4-ghost-shield-rebels-only/`. Depends on: none (P15cf.6 and the bot shield carriers are merged). Independent of P15cg.1 to P15cg.3; may run in
+parallel with them. Multiplayer only (Ghost is multiplayer only); single-player and the other game plays are unchanged.
+As a Special Force player in a Ghost match, I fight the ghosts without a shield, so that the shield stays the ghosts' tool.
+- Given a Special Force player (human) spawns in a Ghost match with a shield in his loadout, then the shield is removed (no refund, nothing in its
+  place); his secondary, grenades, armour and melee weapon are given as today.
+- Given a Special Force player touches a shield on the ground, in a weaponbox or in a map armoury (a shield a dead ghost dropped too), then he does not
+  pick it up; any other way to get a shield mid-round is refused the same way.
+- Given a Special Force bot in a Ghost match, then it is never a shield carrier and never picks up a shield.
+- Given the VIP of an as_ Ghost match, then his kit has no shield (default Q20); outside Ghost he keeps it.
+- Given a Rebel (ghost), then his shield rules are those of P15cf.6, unchanged (de_ / cs_ yes, as_ no; he may pick up a dropped shield).
+- Given any other game play (Default, Team Deathmatch, Free For All) or single-player, then nothing changes for anyone.
+- No menu change; the rule applies at spawn and at pick-up.
+
+| ID | Title | Depends on |
+|---|---|---|
+| P15cg.4 | In a Ghost match only the ghosts may use a shield | none |

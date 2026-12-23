@@ -1,0 +1,72 @@
+P15cg.4: In a Ghost match only the ghosts may use a shield (Must)
+
+Feature: F15cg.4 (features.md, section P15cg). Goal: ../goal.md, section P15cg, "P15cg.4 addition" (Q15 to Q20 resolved; approved by the main
+session on 2026-12-24, authorised by the human).
+Depends on: none (P15cf.6 Ghost equipment and the P15bb.6 / P15bc.1 bot shield carriers are merged). Independent of P15cg.1 to P15cg.3.
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, P15cf decision 14). Single-player and every other game play are unchanged
+(a smoke check).
+
+THE HUMAN'S REQUEST (2026-12-24, verbatim): "In addition, in Ghost gameplay, Special Force cannot use Shield, only Ghost can"
+
+USER STORY
+As a Special Force player in a Ghost match, I fight the ghosts without a shield, so that the shield stays the ghosts' tool and the hunters must hunt
+with their guns.
+
+WHAT CHANGES (from P15cf.6)
+- P15cf.6 said "a Special Force player (human or bot) spawns in a Ghost round with the normal loadout, including the as_ rules" and "The VIP on as_
+  ... his equipment is the Default VIP equipment". In a Ghost match both now hold without the shield.
+
+ACCEPTANCE CRITERIA
+Human Special Force players (Q15, Q18)
+- Given a human Special Force player whose loadout holds a shield spawns in a Ghost match, then he spawns without the shield; its points are not
+  refunded and nothing is added in its place.
+- Given the same player, then the rest of his loadout is given as today: his secondary, his explosive grenades and flashbangs (their counts), his
+  armour and his melee weapon (the knife when the melee entry is missing or rejected). His Primary slot is empty, and he holds the weapon he would hold
+  today with a loadout that has no primary.
+- Given his loadout holds no shield, then his spawn is exactly as today.
+- Given the shield is removed, then a TFGHOST equip log line names it as removed (the same line P15cf.6 prints for a Rebel).
+Pick-ups (Q16)
+- Given a living Special Force player touches a shield lying on the ground, in a weaponbox or in a map armoury, then he does not pick it up; this
+  includes a shield a dead ghost dropped. The shield stays where it is (a Rebel can still pick it up where P15cf.6 allows it). A refusal log line
+  names the player and the shield.
+- Given any other way to get a shield mid-round in the real game (a loadout change or buy mid-round, if one exists), then it is refused the same way.
+Special Force bots (Q17)
+- Given a Special Force bot in a Ghost match, then it is never drawn as a shield carrier (no shield kit), and it never goes for or picks up a
+  shield on the ground; it plays with its normal loadout without one.
+The VIP (Q20)
+- Given an as_ map in a Ghost match, then the VIP's fixed kit has no shield; the rest of his kit is unchanged, and he cannot pick one up.
+- Given an as_ map in any other game play, then the VIP keeps his shield as today.
+The Rebels (ghosts) (Q17)
+- Given a Rebel in a Ghost match, then his shield rules are exactly those of P15cf.6: his loadout's shield is kept on de_ and cs_ maps, removed on
+  as_ maps; he can pick up a dropped shield on de_ and cs_ maps, not on as_ maps. Rebel bots carry no shield, as today.
+Everything else
+- Given Default, Team Deathmatch or Free For All, or single-player, then no shield rule changes for anyone (as_ VIP ban, bot shield carriers,
+  pick-ups, loadouts all as today).
+- The loadout menu and Create Server are unchanged (Q19): the shield can still be chosen in a profile, which every other game play uses; the rule is
+  applied at spawn and at pick-up. No on-screen message.
+
+EDGE CASES
+- A player who changes team between rounds (Rebel to Special Force or back) gets the rule of his new team at his next spawn.
+- A Special Force player who switches to a shield-holding loadout profile during the match: the shield is removed at his next spawn.
+- A Special Force player who still holds a shield when a Ghost match starts (carried over from the round or match before, for example a surviving
+  player of a previous game play on the same map): he does not keep it into the first Ghost round; he spawns by the rule above.
+- When the game play changes away from Ghost (the end-of-match vote), the Special Force shield rules return to normal from the next spawn.
+- A dead ghost's dropped shield on an as_ map: nobody can pick it up (the as_ ban for the Rebels, this rule for the Special Force); it simply lies there.
+- Bots' combat knowledge of shields (fighting a Rebel holding a shield, tf_bot::ThroughShieldDamage) is unchanged.
+- The test-build give / tf_test_give commands may still give a shield to anyone for evidence runs (test build only).
+- tf_vip_rules::kBannedPrimaries and TestVipBanAgreement are unchanged (this is not an as_ rule).
+
+OUT OF SCOPE
+- The loadout menu, point costs, the Create Server screen; the Rebels' equipment rules (P15cf.6); the ghost's visibility and speed; the shield
+  itself (damage reduction, bash).
+
+ALWAYS
+- Self-tests: the Special Force loadout filter in a Ghost match (shield removed, every other slot kept; no shield -> unchanged); the pick-up rule per
+  team (Special Force refused a shield on every map prefix; Rebel accepted on de_ / cs_, refused on as_); the bot shield-carrier count for the Special
+  Force in Ghost is 0; the VIP kit in Ghost has no shield; outside Ghost every one of these is as today.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR set to a scratch folder with a profile holding the shield, a
+  pistol, grenades and armour): a human Special Force player spawning on a de_ map in a Ghost match (HUD weapon slots: no shield, the rest present,
+  the log line); the same player walking over a shield a ghost dropped and not picking it up (screenshot and log); a Rebel with the same profile keeping
+  the shield; Special Force bots over several rounds with no shield (log); an as_ Ghost match VIP without a shield (log or HUD); the same Special
+  Force profile in a Default match keeping the shield.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).

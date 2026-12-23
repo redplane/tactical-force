@@ -431,3 +431,39 @@ Order
 ### Approval
 
 - [x] Goal approved by the human, 2026-12-23 ("approve", relayed by the coordinator). Feature list approval delegated to the main session.
+
+### P15cg.4 addition (2026-12-24): in a Ghost match only the ghosts may use a shield
+
+- **Request (human 2026-12-24, verbatim):** "In addition, in Ghost gameplay, Special Force cannot use Shield, only Ghost can"
+- **Status:** **6 of 6 questions resolved. APPROVED.** Q15 to Q17 were answered to the human by the main session and are treated as approved; Q18 to
+  Q20 are product-owner defaults, approved by the main session on 2026-12-24 (the human authorised the main session to approve the goal and the
+  feature list). Feature F15cg.4 in `features.md`, task folder `p15cg4-ghost-shield-rebels-only/`.
+- **Goal:** the shield becomes a ghost's tool only. In a Ghost match no Special Force player (human, bot or the VIP) carries or uses a shield, so the
+  Special Force fight the ghosts with guns and cannot turtle behind a shield; the Rebels keep the shield exactly as P15cf.6 gives it.
+- **What exists (facts for the architect to confirm):** P15cf.6 filters a Rebel's loadout at spawn (`tf_ghost_rules::FilterLoadout`) and refuses his
+  pick-ups (`tf_ghost_server::WeaponBanned`, through the mode's `WeaponBanned`, the same hook as the as_ ban list `tf_vip_rules`); it returns "not
+  banned" for every Special Force player. Special Force bots may be drawn as shield carriers (P15bb.6 / P15bc.1, the shield kit). The VIP's fixed kit
+  on as_ maps holds the ballistic shield (P15ba.3). The shield is allowed for the Rebels on de_ and cs_ maps, not on as_ maps (P15cf.6).
+- **Scope:** Ghost matches only, multiplayer only (Ghost is multiplayer only). Default, Team Deathmatch, Free For All and single-player are unchanged.
+  No change to the loadout menu, the points or the Rebels' rules.
+
+Open questions (6 of 6 resolved)
+- [x] **Q15 The Special Force loadout at spawn.** **Answer (main session to the human 2026-12-24, approved):** a shield in a Special Force player's
+  loadout is removed at spawn in a Ghost match; its points are not refunded and nothing is added in its place.
+- [x] **Q16 Pick-ups.** **Answer (main session to the human 2026-12-24, approved):** a Special Force player cannot pick up a shield from the ground
+  (a dropped shield, a weaponbox) or a map armoury, including a shield a dead ghost dropped.
+- [x] **Q17 Bots and the Rebels.** **Answer (main session to the human 2026-12-24, approved):** Special Force bots never take a shield (no shield
+  carriers drawn, none picked up); the Rebels (ghosts) keep the shield as now; every other game play is unchanged.
+- [x] **Q18 What the Special Force player gets instead.** **Answer (product-owner default, approved by the main session 2026-12-24):** the rest of his
+  loadout unchanged: his secondary, his grenades (explosive and flashbangs, with their counts), his armour and his melee weapon (the knife when the
+  melee entry is missing or rejected); his Primary slot stays empty. He spawns holding the weapon he would hold today when his loadout has no primary.
+  A `TFGHOST equip` log line names the removed shield, as P15cf.6 does for the Rebels.
+- [x] **Q19 The menus.** **Answer (product-owner default, approved by the main session 2026-12-24):** no menu change. The loadout menu does not know the
+  game play or the team (P15cf.6 left it unchanged too): a player can still choose the shield in his profile, which every other game play uses, and the
+  rule applies at spawn. Create Server is unchanged (it has no per-team weapon setting). No on-screen message.
+- [x] **Q20 The VIP.** On an as_ map the VIP is a Special Force player whose fixed kit holds the shield. **Answer (product-owner default, approved by
+  the main session 2026-12-24):** the human's rule covers every Special Force player, so in a Ghost match the VIP's kit has **no shield** (the rest of
+  his kit is unchanged, and he cannot pick one up). Outside Ghost the VIP keeps his shield as today. The ghosts have no shield on as_ maps either
+  (P15cf.6), so an as_ Ghost match has no shield at all. If the human wants the VIP exempt, that is a one-line change of this decision.
+
+- [x] P15cg.4 goal approved by the main session on 2026-12-24 (authorised by the human).
