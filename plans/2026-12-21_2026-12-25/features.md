@@ -267,3 +267,13 @@ As a Special Force player in a Ghost match, I fight the ghosts without a shield,
 | ID | Title | Depends on |
 |---|---|---|
 | P15cg.4 | In a Ghost match only the ghosts may use a shield | none |
+
+## P15ch - player marks under the top-centre score display
+
+### F15ch.1 - Player marks under the score display and a DEAD tag in the Tab scoreboard (Must)
+
+One plain square per player of each team under the top-centre SF / REB score frames (team colour alive, gold for the VIP, grey with a red X dead), a fixed place per player, and a red DEAD tag on the Tab scoreboard row of every dead player. Multiplayer team game plays only (Default team rounds, Team Deathmatch, Ghost). Task folder `p15ch1-player-marks/`. It was planned as P15cg.1 and renumbered to P15ch.1 because P15cg.1 is the bot stuck-reroute task.
+
+| ID | Title | Depends on |
+|---|---|---|
+| P15ch.1 | Player marks under the score display and a DEAD tag in the Tab scoreboard | none |
