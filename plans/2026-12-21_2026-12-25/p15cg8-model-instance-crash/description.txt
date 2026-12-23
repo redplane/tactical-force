@@ -1,0 +1,13 @@
+P15cg.8: No Xash error "Mem_FreeBlockBig: not allocated or double freed" on a map change, disconnect or quit (Must)
+
+Bug fix, approved by the human 2026-12-24 via the main session ("If it is the bug, fix it"). Feature F15cg.8 (features.md, section P15cg). No product-owner or architect pass.
+Depends on: none. Single-player and multiplayer (the renderer is shared).
+
+THE BUG
+The human saw, in the real game, the Xash error: Mem_FreeBlockBig: not allocated or double freed (free at D:\big-projects\hl\game\primext\client\render\gl_studio_init.cpp:349).
+Line 349 is Mem_Free( inst->materials ) in CStudioModelRenderer::DestroyInstance, reached from DestroyAllModelInstances on a map load (changelevel, the end-of-match vote) and on shutdown.
+
+ACCEPTANCE CRITERIA
+- Given players and bots carrying back weapons (Ghost and Default), a kill cam replay and ghosts, when the map changes several times and the game quits, then no engine error and no crash appears.
+- Given an entity of the game DLL (a back weapon, a replay brush or grenade) alive across a map change, then it never uses a renderer instance that was destroyed or belongs to another entity.
+- Given the renderer's instance list after removals (sparse indices), then every live instance is destroyed at a map change.

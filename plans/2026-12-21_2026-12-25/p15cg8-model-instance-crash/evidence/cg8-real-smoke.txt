@@ -1,0 +1,37 @@
+real build smoke (kind=game, quiet), run_cg8_real.sh: Ghost listen server + client + 2 bots, 4 map changes, quit
+--- host engine.log: error-like lines other than missing dev-asset sounds:
+(none above = clean)
+--- client engine.log:
+(none above = clean)
+--- tail host:
+================================================================================
+Xash3D FWGS 0.21 (4255, bc1b4515, HEAD, win32-amd64)
+Stopped with reason "command" at Dec24 2026 [03:49.45]
+================================================================================
+--- tail client:
+================================================================================
+Xash3D FWGS 0.21 (4255, bc1b4515, HEAD, win32-amd64)
+Stopped with reason "command" at Dec24 2026 [03:49.41]
+================================================================================
+[03:46:26] send j1 step 1: connect 127.0.0.1:27115
+[03:47:06] send host step 1: tf_bot_add ct normal tf_bot_add t normal
+[03:47:21] send host step 2: changelevel as_oilrig
+[03:47:56] as_oilrig
+[03:47:56] send host step 3: changelevel de_dust2_cz
+[03:48:31] de_dust2_cz
+[03:48:31] send host step 4: changelevel as_oilrig
+[03:49:06] as_oilrig
+[03:49:06] send host step 5: changelevel de_dust2_cz
+[03:49:41] de_dust2_cz
+[03:49:41] send j1 step 2: quit
+[03:49:44] send host step 6: quit
+[03:49:45] collected /d/big-projects/hl-p15cg6/.tools/runs/real
+--- single-player real build: +map de_dust2_cz, then 'map as_oilrig', quit (cg8_sp.cfg): engine.log:
+Xash3D FWGS 0.21 (4255, bc1b4515, HEAD, win32-amd64)
+Game started at Dec24 2026 [03:50.14]
+================================================================================
+
+================================================================================
+Xash3D FWGS 0.21 (4255, bc1b4515, HEAD, win32-amd64)
+Stopped with reason "command" at Dec24 2026 [03:50.58]
+================================================================================

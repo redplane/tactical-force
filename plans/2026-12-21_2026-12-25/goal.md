@@ -487,3 +487,9 @@ Open questions (6 of 6 resolved)
 - **Request (human 2026-12-24):** "I want ghost to 1 hit one kill because game is unbalance." Reading approved by the main session on the human's behalf: in a Ghost match any hit from a ghost's melee weapon kills the Special Force player or bot it hits. Task folder `p15cg7-ghost-one-hit-kill/`.
 - **Goal:** slash and stab, human or bot ghost, kill through any health and armour; teammates, other game plays and the Special Force knife unchanged; the shield bash is not included (it is not a melee hit yet).
 - [x] P15cg.7 goal approved by the main session on 2026-12-24 (authorised by the human).
+
+### P15cg.8 addition (2026-12-24): no "Mem_FreeBlockBig: not allocated or double freed" on a map change or quit
+
+- **Request (human 2026-12-24, real game screenshot):** Xash Error "Mem_FreeBlockBig: not allocated or double freed (free at ...\client\render\gl_studio_init.cpp:349)"; "If it is the bug, fix it". Bug fix, approved by the main session; no product-owner or architect pass. Task folder `p15cg8-model-instance-crash/`.
+- **Goal:** the renderer's model instances are never shared, stale or missed across a map change: the game DLL's entities (back weapons, kill cam replay) drop their handles when the instances are destroyed, a handle is used only by its owner, and every sweep of the sparse instance list reaches every live element. Not reproduced on the unfixed build; the definite defects are fixed.
+- [x] P15cg.8 goal approved by the main session on 2026-12-24 (authorised by the human).
