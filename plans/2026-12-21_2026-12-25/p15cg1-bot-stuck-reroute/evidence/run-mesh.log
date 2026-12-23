@@ -1,0 +1,54 @@
+================================================================================
+================================================================================
+TFNAV source=mesh-cache map=cs_assault pwf=missing cache=valid
+TFBOT no-progress slot=2 kind=roam goal=143 remaining=1115 best=1115 counted=8.0 links=184->98 pos=(471 1660 304)
+TFNAV no-progress from=184 to=98 at=(460 1648 32)->(520 1684 32) bots=2 source=mesh-cache reports=1
+TFBOT reroute slot=2 step=reroute goal=143 target=143 kind=roam nodes=1
+===HOLD1 
+TFREROUTETEST hold START bot=2
+TFBOT no-progress slot=2 kind=roam goal=143 remaining=5114 best=5114 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=143 target=-1 kind=roam nodes=0
+TFREROUTETEST hold FAIL no-progress after 7.6 s; ladder steps reroute=1 other=1 retry=0 wait=0, ladder links=0
+TFBOT no-progress slot=2 kind=roam goal=332 remaining=2124 best=2124 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=332 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=40 remaining=7925 best=7925 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=40 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=287 remaining=8620 best=8620 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=287 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=19 remaining=7791 best=7791 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=19 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=296 remaining=8099 best=8099 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=296 target=-1 kind=roam nodes=0
+===HOLD2 
+TFREROUTETEST hold START bot=2
+TFBOT no-progress slot=2 kind=roam goal=177 remaining=4133 best=4133 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=177 target=-1 kind=roam nodes=0
+TFREROUTETEST hold FAIL no-progress after 5.7 s; ladder steps reroute=1 other=7 retry=0 wait=0, ladder links=0
+TFBOT no-progress slot=2 kind=roam goal=290 remaining=8169 best=8169 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=290 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=38 remaining=8641 best=8641 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=38 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=349 remaining=4548 best=4548 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=349 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=303 remaining=6495 best=6495 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=303 target=-1 kind=roam nodes=0
+TFBOT no-progress slot=2 kind=roam goal=342 remaining=4326 best=4326 counted=8.0 links=- pos=(471 1660 304)
+TFBOT reroute slot=2 step=other-target goal=342 target=-1 kind=roam nodes=0
+===LEDGER 
+TFNAV no-progress from=0 to=1 at=(-1844 -236 16)->(-1604 -236 0) bots=1 source=mesh-cache reports=1
+TFNAV no-progress from=0 to=1 at=(-1844 -236 16)->(-1604 -236 0) bots=1 source=mesh-cache reports=1
+TFREROUTETEST ledger PASS one bot reporting no-progress twice: not blocked
+TFNAV no-progress from=0 to=1 at=(-1844 -236 16)->(-1604 -236 0) bots=1,2 source=mesh-cache blocked
+TFREROUTETEST ledger PASS two different bots: blocked for the map (0 -> 1)
+TFREROUTETEST ledger PASS the short stuck rule: the same bot twice does not block, a second bot does
+===HOLDALL 
+TFBOT no-progress slot=6 kind=cover goal=162 remaining=142 best=142 counted=8.0 links=340->162 pos=(-563 2673 336)
+TFNAV no-progress from=340 to=162 at=(-572 2636 336)->(-572 2740 336) bots=6 source=mesh-cache reports=1
+TFBOT reroute slot=6 step=retry goal=162 target=162 kind=cover nodes=1
+TFBOT no-progress slot=6 kind=cover goal=263 remaining=406 best=406 counted=8.0 links=101->263 pos=(-257 1676 128)
+TFNAV no-progress from=101 to=263 at=(-308 1768 128)->(-308 1660 128) bots=6 source=mesh-cache reports=1
+TFBOT reroute slot=6 step=reroute goal=263 target=263 kind=cover nodes=1
+TFREROUTETEST stats PASS frames=3000 mean=16.68 ms max=23.35 ms
+===END 
+================================================================================
+================================================================================
