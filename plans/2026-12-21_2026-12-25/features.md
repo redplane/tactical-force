@@ -268,6 +268,18 @@ As a Special Force player in a Ghost match, I fight the ghosts without a shield,
 |---|---|---|
 | P15cg.4 | In a Ghost match only the ghosts may use a shield | none |
 
+### F15cg.5 - A player is never killed by another player's spawn (Must, bug fix)
+Added 2026-12-24. Bug fix, approved by the human 2026-12-24 via the main session. Task folder `p15cg5-spawn-no-telefrag/`. Depends on: none. Multiplayer only.
+As a player, I am never killed by another player spawning on me, so that a round never starts with a teammate dead.
+- Given a team game play (Default, Team Deathmatch, Ghost, VIP), then a spawn spot is taken only while a living other player stands within 64 u; dead players never block a spot.
+- Given every spot of the class is taken, then the least crowded spot is used (the nearest living player the farthest away), nobody is damaged, and a log line says so.
+- Given the classic deathmatch or Free For All, then the same: dead players do not block, and a spawn never damages anybody.
+- Given the CSDM spawn file path, then it is unchanged (it never killed).
+
+| ID | Title | Depends on |
+|---|---|---|
+| P15cg.5 | A player is never killed by another player's spawn | none |
+
 ## P15ch - player marks under the top-centre score display
 
 ### F15ch.1 - Player marks under the score display and a DEAD tag in the Tab scoreboard (Must)
