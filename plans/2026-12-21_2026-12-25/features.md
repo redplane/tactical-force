@@ -280,6 +280,7 @@ As a player, I am never killed by another player spawning on me, so that a round
 |---|---|---|
 | P15cg.5 | A player is never killed by another player's spawn | none |
 | P15cg.6 | A ghost holding the shield is as invisible as a ghost holding the knife | P15cf.7, P15cg.3 |
+| P15cg.7 | A ghost's knife hit kills at once | P15cf.2 |
 
 ## P15ch - player marks under the top-centre score display
 
