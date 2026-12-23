@@ -1,0 +1,61 @@
+P15cf.10: Rebel bots play as ghosts: stalk, strike, flee a lost fight (Must)
+
+Feature: F15cf.10 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: P15cf.1 (dropped bomb), P15cf.6 (Ghost equipment), P15cf.7 (The ghost's visibility), P15cf.8 (The ghost's speed), P15cf.9 (Special Force
+bots: what a Special Force player can sense of a ghost, which a Rebel bot uses to judge "safe").
+Single-player / multiplayer: bots exist only in multiplayer (bots-MP-only exception); Ghost is multiplayer only. Rebel bots in the other game plays are
+unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "For Rebel, because they cannot use the full weapon so they still respect the mission but they tend to
+attack from the back, that means they will walk more often than run, only run when they feel safe. When they feel it is safe to attack (from behind or
+front), they will run to the target and attack. If they are attacked and they feel that there is no chance to win the fight, they will flee to a safe
+position and try to accomplish the mission later when they are ready."
+
+USER STORY
+As a player in a Ghost match, I want the Rebel bots to move like stalkers, using their invisibility and silence, so that they are dangerous without
+guns and still play the map's mission.
+
+ACCEPTANCE CRITERIA
+Moving (decisions 26, 19)
+- Given a Rebel bot is on its way (to the mission, to a target), then it walks (silent, 5 % opacity) unless it is "safe to run".
+- "Safe to run" = no Special Force player seen or heard within 20 m, and the bot is not in any Special Force player's view. Then it runs (faster, 10 %
+  opacity, audible footsteps).
+- Given a Rebel bot waits in ambush, then it stands still (and so is not sent to the Special Force at all, P15cf.7).
+Attacking
+- Given a Rebel bot sees a Special Force player and judges it safe to attack (the target is not looking at it, from behind or from the side, or from
+  the front when the target is busy / unaware; the architect names the test), then it runs to the target and attacks with the knife (slash or stab as
+  the knife logic chooses).
+- Given the target is aware and facing it, then the bot prefers to wait or circle (walking) rather than charge into the gun.
+- Given the bot carries a flashbang, then it may throw it to blind a Special Force player before it charges (bot grenade rules; P15cf.5 multipliers
+  apply).
+Fleeing (decision 25)
+- Given a Rebel bot has health < 40 and a Special Force player has seen it, or 2 or more Special Force players are aware of it, then it flees.
+- Its safe spot is out of the Special Force players' sight and more than 15 m away along the waypoints / navigation.
+- Given the bot reaches the safe spot, then it waits (still, hidden) and resumes the mission after 10 s without seeing or hearing a Special Force
+  player.
+Mission (the human's request)
+- Given a de_ map, then the Rebel bots still carry, fetch (P15cf.1) and plant the bomb; the carrier prefers walking and hiding over fighting.
+- Given an as_ map, then the Rebel bots hunt the VIP (a VIP target is attacked in preference to other Special Force players when the attack is safe).
+- Given a cs_ map (elimination), then the Rebel bots hunt the Special Force players.
+- Given the round time runs low on de_, then the carrier accepts more risk to plant (runs) rather than lose the round by waiting; the architect names
+  the threshold.
+
+EDGE CASES
+- No safe spot reachable: the bot fights back with the knife rather than freezing.
+- Fleeing past the bomb carrier's route: the flee does not abandon the bomb (a carrier who flees keeps the bomb).
+- Only one Rebel left: the same rules (no suicidal charges).
+- The bot gets stuck in "flee / resume" loops: a minimum time between two flees; the architect names it.
+
+OUT OF SCOPE
+- Special Force bot behaviour (P15cf.9); human Rebels; hostages.
+
+ALWAYS
+- Waypoints always win (P15cb): TestNavSourcePriority keeps passing; navigation evidence includes a map with a .pwf.
+- Bots may know positions humans cannot see (bot exemption, 2026-12-03), but a Rebel bot's "seen / heard / in view" judgement uses what it could
+  really perceive, so its stalking is believable.
+- Self-tests: the "safe to run" rule (20 m, not in view), the flee rule (health < 40 and seen, or 2+ aware), the safe spot rule (out of sight, > 15 m),
+  the 10 s resume.
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch): a Ghost round on a de_ map and an as_ map with Rebel bots: log lines and
+  screenshots of a Rebel bot walking near the Special Force, running when safe, charging a Special Force player from behind, fleeing at low health to
+  a spot out of sight, resuming after 10 s, and planting the bomb.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).

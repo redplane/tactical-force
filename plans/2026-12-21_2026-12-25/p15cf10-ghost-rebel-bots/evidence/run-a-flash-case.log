@@ -1,0 +1,180 @@
+================================================================================
+================================================================================
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFROUND start round=1 players=1 rebels=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFBOT mission slot=2 role=escort site=-
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT mission slot=3 role=escort site=-
+TFBOT ghost-move slot=3 mode=run why=safe nearest=-1.0
+TFBOT mission slot=4 role=hunt site=-
+TFBOT mission slot=5 role=hunt site=-
+TFBOT mission slot=5 role=defend site=B
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=3.1
+TFBOT ghost-move slot=3 mode=walk why=sf-near nearest=2.9
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=run why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=1.6
+TFBOT ghost-move slot=3 mode=walk why=sf-near nearest=1.7
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=run why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=1.9
+TFBOT ghost-move slot=3 mode=walk why=sf-near nearest=1.8
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT ghost-move slot=3 mode=run why=safe nearest=-1.0
+TFBOT throw-roll slot=2 why=entry target=0 will=1.00 won=1
+TFBOT throw-flash slot=2 why=entry candidates=19 note=no-landing
+TFBOT ghost-move slot=3 mode=walk why=sf-near nearest=19.5
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=16.1
+===SELFTESTS 
+tf_bot_selftest: 1263 passed, 0 failed
+tf_ghost_selftest: 59 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_nav_selftest: 153 passed, 0 failed
+===R1-WALK-SF-15M-FRONT 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=15.00m where=front sf-yaw=320 ok
+TFGHOSTREBELTEST summary pass=1 fail=0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT throw-roll slot=2 why=entry target=0 will=1.00 won=1
+TFBOT throw-flash slot=2 why=entry candidates=19 note=no-landing
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=12.8
+TFGHOSTREBELTEST status dist=9.95m speed=68.8 max=163.7 cap=68.8 mode=0 why=sf-near flee=0 node=-1 path=0.0m charges=0 flees=0 resumes=0 still=0 known=1 nearest=10.0 inview=1 safe-atk=0 target=4 health=1000 sf-health=1000 task=fight
+TFGHOSTREBELTEST stage=walk top-speed=163.7 u/s (walk 68.75, silent up to 75, and moving) nearest-sf=10.0m FAIL
+TFGHOSTREBELTEST summary pass=1 fail=1
+===R2-RUN-NONE-KNOWN 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=15.00m where=front sf-yaw=315 ok
+TFGHOSTREBELTEST summary pass=2 fail=1
+TFGHOSTREBELTEST stage=evict dummy now 70.0m away ok
+TFGHOSTREBELTEST summary pass=3 fail=1
+TFGHOSTREBELTEST stage=goal node=9 ok
+TFGHOSTREBELTEST summary pass=4 fail=1
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOSTREBELTEST status dist=52.40m speed=162.3 max=194.1 cap=0.0 mode=1 why=safe flee=0 node=-1 path=0.0m charges=0 flees=0 resumes=0 still=0 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=1000 sf-health=1000 task=move
+TFGHOSTREBELTEST stage=run top-speed=194.1 u/s (>= 150) nearest-sf=-1.0m ok
+TFGHOSTREBELTEST summary pass=5 fail=1
+===R3-CHARGE-BEHIND-8M 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.00m where=back sf-yaw=85 ok
+TFGHOSTREBELTEST summary pass=6 fail=1
+TFBOT ghost-attack slot=2 target=4 why=behind dist=8.0 known=1 near=0
+TFBOT ghost-move slot=2 mode=run why=attack nearest=8.0
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=7.9
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=5.8
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=3.7
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=1.6
+TFGHOSTREBELTEST status dist=0.83m speed=0.0 max=162.3 cap=0.0 mode=1 why=attack flee=0 node=-1 path=0.0m charges=1 flees=0 resumes=0 still=0 known=1 nearest=0.8 inview=0 safe-atk=1 target=4 health=1000 sf-health=783 task=fight
+TFGHOSTREBELTEST stage=charge attacks=1 dummy-health=1000->783 top-speed=162.3 ok
+TFGHOSTREBELTEST summary pass=7 fail=1
+===R3B-FLASH-BEFORE-CHARGE 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.04m where=back sf-yaw=250 ok
+TFGHOSTREBELTEST summary pass=8 fail=1
+TFGHOSTREBELTEST stage=pair second dummy 5 is 2.9 m from the first ok
+TFGHOSTREBELTEST summary pass=9 fail=1
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=7.9
+TFBOT ghost-cue slot=5 ghost=2 kind=step dist=8.4
+TFBOT ghost-attack slot=2 target=4 why=behind dist=7.8 known=2 near=1
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=7.8
+TFBOT ghost-move slot=2 mode=still why=aware-target nearest=7.6
+TFBOT throw-roll slot=2 why=ghost-charge target=4 will=0.75 won=1
+TFBOT throw-plan slot=2 kind=flash why=ghost-charge target=4 land=(-392 1283 -126) dist=297 pitch=-68.2 impact-err=2
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=7.4
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT throw slot=2 kind=flash result=thrown why=ghost-charge target=4 land=(-392 1283 -126) fuse=1.5
+TFBOT ghost-flash slot=2 target=0
+TFBOT throw slot=2 kind=flash end why=preempted
+TFBOT throw-roll slot=2 why=hunt target=4 will=0.75 won=1
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=10.4
+TFBOT ghost-cue slot=4 ghost=2 kind=step dist=10.1
+TFBOT ghost-attack slot=2 target=4 why=behind dist=9.8 known=2 near=1
+TFBOT ghost-move slot=2 mode=still why=aware-target nearest=9.7
+TFBOT throw-roll slot=2 why=ghost-charge target=4 will=0.75 won=1
+TFGHOSTREBELTEST status dist=9.66m speed=0.0 max=192.9 cap=68.8 mode=2 why=aware-target flee=0 node=-1 path=0.0m charges=2 flees=0 resumes=0 still=1 known=2 nearest=9.7 inview=0 safe-atk=1 target=4 health=990 sf-health=993 task=fight
+TFGHOSTREBELTEST stage=flash flashes=1 charges=2 ok
+TFGHOSTREBELTEST summary pass=10 fail=1
+TFGHOSTREBELTEST stage=charge attacks=2 dummy-health=1000->993 top-speed=192.9 ok
+TFGHOSTREBELTEST summary pass=11 fail=1
+===R4-NO-CHARGE-FRONT-8M 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.00m where=front sf-yaw=185 ok
+TFGHOSTREBELTEST summary pass=12 fail=1
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=8.0
+TFBOT ghost-circle slot=2 target=4 dir=-1 dist=8.0
+TFBOT ghost-move slot=2 mode=still why=aware-target nearest=8.1
+TFBOT ghost-circle slot=2 target=4 dir=-1 dist=8.1
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=8.1
+TFGHOSTREBELTEST status dist=8.00m speed=19.6 max=68.8 cap=68.8 mode=0 why=sf-near flee=0 node=-1 path=0.0m charges=0 flees=0 resumes=0 still=0 known=1 nearest=8.0 inview=1 safe-atk=0 target=4 health=1000 sf-health=1000 task=fight
+TFGHOSTREBELTEST stage=nocharge attacks=0 dummy-health=1000 dist=8.00m top-speed=68.8 ok
+TFGHOSTREBELTEST summary pass=13 fail=1
+TFGHOSTREBELTEST stage=still stood-still=1 isghost=1 ok
+TFGHOSTREBELTEST summary pass=14 fail=1
+===R5-FLEE-HEALTH-30 
+TFGHOSTREBELTEST stage=evict dummy now 70.0m away ok
+TFGHOSTREBELTEST summary pass=15 fail=1
+TFGHOSTREBELTEST stage=goal node=399 ok
+TFGHOSTREBELTEST summary pass=16 fail=1
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=70.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT throw-roll slot=2 why=route target=4 will=0.75 won=0
+TFBOT throw-roll slot=2 why=entry target=0 will=1.00 won=1
+TFBOT throw-flash slot=2 why=entry candidates=30 note=no-landing
+TFBOT throw-plan slot=2 kind=flash why=entry target=0 land=(1160 2534 98) dist=355 pitch=-57.3 impact-err=24
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=14.03m where=front sf-yaw=220 ok
+TFGHOSTREBELTEST summary pass=17 fail=1
+TFBOT ghost-move slot=2 mode=walk why=sf-near nearest=14.0
+TFBOT ghost-hit slot=4 ghost=2 until=+3.0
+TFGHOSTREBELTEST stage=hurt health=30 ok
+TFGHOSTREBELTEST summary pass=18 fail=1
+TFBOT ghost-flee slot=2 health=30 seen=1 aware=1 spot=430 path=22.8
+TFBOT ghost-flee-walk slot=2 spot-dist=116 done=0 follower=1 speed=52.5
+TFBOT ghost-flee-walk slot=2 spot-dist=109 done=0 follower=1 speed=68.8
+TFGHOSTREBELTEST status dist=15.95m speed=68.8 max=68.8 cap=68.8 mode=0 why=sf-near flee=1 node=430 path=22.8m charges=0 flees=1 resumes=0 still=0 known=0 nearest=15.9 inview=0 safe-atk=0 target=0 health=30 sf-health=1000 task=move
+TFGHOSTREBELTEST stage=flee flees=1 node=430 path=22.8m health=30 ok
+TFGHOSTREBELTEST summary pass=19 fail=1
+TFBOT ghost-flee-walk slot=2 spot-dist=135 done=0 follower=1 speed=68.8
+TFBOT ghost-flee-walk slot=2 spot-dist=186 done=0 follower=1 speed=68.8
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-flee-walk slot=2 spot-dist=247 done=0 follower=1 speed=68.8
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT throw-roll slot=2 why=entry target=0 will=1.00 won=1
+TFBOT throw-flash slot=2 why=entry candidates=26 note=no-landing
+TFBOT ghost-flee slot=2 spot=430 unreachable best=116
+TFBOT ghost-flee slot=2 pick busy (the path budget of this frame is spent, asked again next tick)
+TFBOT ghost-move slot=2 mode=walk why=in-view nearest=22.9
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=22.7
+TFBOT ghost-move slot=2 mode=walk why=in-view nearest=22.5
+TFBOT ghost-flee slot=2 health=30 seen=0 aware=1 spot=352 path=16.9
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=22.1
+TFBOT ghost-move slot=2 mode=walk why=in-view nearest=22.2
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=-1.0
+TFBOT ghost-flee-walk slot=2 spot-dist=509 done=0 follower=1 speed=68.8
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFBOT ghost-flee-walk slot=2 spot-dist=433 done=0 follower=1 speed=162.3
+TFBOT throw-roll slot=2 why=hunt target=4 will=0.75 won=1
+TFBOT throw-flash slot=2 why=hunt candidates=32 note=no-landing
+TFBOT ghost-flee-walk slot=2 spot-dist=285 done=0 follower=1 speed=162.2
+TFBOT ghost-flee-walk slot=2 spot-dist=161 done=0 follower=1 speed=179.9
+TFBOT ghost-move slot=2 mode=walk why=in-view nearest=31.1
+TFBOT ghost-move slot=2 mode=walk why=safe nearest=31.1
+TFBOT ghost-flee-walk slot=2 spot-dist=65 done=0 follower=1 speed=68.8
+TFBOT ghost-flee slot=2 arrived spot=352
+TFBOT ghost-move slot=2 mode=still why=hide nearest=-1.0
+TFBOT throw-roll slot=2 why=hunt target=4 will=0.75 won=0
+TFGHOSTREBELTEST status dist=31.08m speed=0.0 max=193.6 cap=0.0 mode=2 why=hide flee=2 node=352 path=16.9m charges=0 flees=2 resumes=0 still=1 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=30 sf-health=1000 task=hunt
+TFGHOSTREBELTEST stage=spot reached=1 node=352 at-spot=55u speed-1s-later=0.0 visible-from-dummy=0 path=16.9m ok
+TFGHOSTREBELTEST summary pass=20 fail=1
+TFGHOSTREBELTEST stage=evict dummy now 90.0m away ok
+TFGHOSTREBELTEST summary pass=21 fail=1
+TFBOT ghost-resume slot=2 quiet=10.0 why=quiet
+TFBOT ghost-move slot=2 mode=still why=wait nearest=-1.0
+TFBOT ghost-move slot=2 mode=run why=safe nearest=-1.0
+TFGHOSTREBELTEST status dist=50.57m speed=165.8 max=208.5 cap=0.0 mode=1 why=safe flee=0 node=-1 path=16.9m charges=0 flees=2 resumes=1 still=0 known=0 nearest=-1.0 inview=0 safe-atk=0 target=0 health=30 sf-health=1000 task=hunt
+TFGHOSTREBELTEST stage=resume resumes=1 quiet=10.0s flee-state=0 ok
+TFGHOSTREBELTEST summary pass=22 fail=1
+===END 
+================================================================================
+================================================================================
