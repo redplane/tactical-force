@@ -1,0 +1,5 @@
+Grenade throws per difficulty: de_dust2_cz, 8 bots of one difficulty, team rounds (mp_roundtime 1), about 400 s each; lines 'TFBOT throw slot= kind= result=thrown' and 'TFBOT throw-roll ... will= won=' summed after the round-live lines.
+normal  rounds=7 thrown=1 (frag 0, flash 1) aborted=7 rolls won=65 lost=5 will={'1.00': 45, '0.75': 25} per-round=0.14
+hard    rounds=8 thrown=4 (frag 0, flash 4) aborted=7 rolls won=52 lost=0 will={'1.00': 52} per-round=0.50
+expert  rounds=8 thrown=4 (frag 0, flash 4) aborted=7 rolls won=52 lost=0 will={'1.00': 52} per-round=0.50
+Note: the throws are few (the landing search and safety rules, not willingness, limit them: P15ba.11). Hard and expert both read the capped 100 % chance, and the extra throws come from the 100 % chance (normal 75 %) with the shorter waits; the 8 bots and the map are the same, the bot logic is random-seeded per run, so only the order of magnitude is meaningful. The logged chances (will=) are the proof of the multiplier: 0.75 / 1.00 / 1.00.

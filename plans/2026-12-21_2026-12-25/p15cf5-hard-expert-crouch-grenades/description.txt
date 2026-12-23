@@ -1,0 +1,42 @@
+P15cf.5: Hard and expert bots crouch to aim and throw more grenades (Must)
+
+Feature: F15cf.5 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: P15cf.4 (Bots fight by the weapon they hold: the range bands and the shotgun / SMG approach).
+Single-player / multiplayer: bots exist only in multiplayer (bots-MP-only exception). Single-player NPCs are unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "For hard & expert bots, in the gun fight, he will try to crouch to utilize the accuracy. Hard & expert bot
+will throw grenades more often than normal bots."
+
+USER STORY
+As a player, I want hard and expert bots to use the crouch and their grenades the way skilled players do so that the harder levels feel skilled, not
+just accurate.
+
+ACCEPTANCE CRITERIA
+Crouch (decision 8)
+- Given a hard or expert bot in a gun fight at medium or long range (P15cf.4 bands: 8 m or more), then it crouches and stands still while it fires
+  (so it gets the crouched accuracy and the faster crouched recovery).
+- Given a shotgun or SMG bot closing in (P15cf.4), then it does not crouch while it moves in.
+- Given a crouched bot is hit while the enemy has the better position (the architect names the test, for example the enemy is higher or in cover
+  while the bot is exposed), then the bot stands up and moves to cover.
+- Given an easy or normal bot, then its crouch behaviour is unchanged.
+- Given the fight ends or the bot needs to move (reload in cover, chase), then it stands and moves as today.
+Grenades (decision 9)
+- Given a situation in which a bot may throw a grenade, then a hard bot's chance to throw is 1.5 times a normal bot's and an expert bot's 2 times;
+  easy and normal unchanged.
+- The carry cap stays 2 grenades per bot (tf_bot::kBotGrenadeCarry); a bot never throws more than it carries.
+- A chance that would exceed 100 % is capped at 100 %.
+
+EDGE CASES
+- A low ceiling or a spot where crouching blocks the line of sight: the bot fires standing.
+- The as_ ban (P15ba.4) and the fy_ / aim_ melee-only rule still decide whether a bot has grenades at all.
+- Ghost (P15cf.2): Rebel bots carry 1 flashbang (P15cf.6); the multiplier applies to whatever grenades a bot carries.
+
+OUT OF SCOPE
+- Grenade aiming, fuse and range (unchanged); accuracy values (P15cf.3).
+
+ALWAYS
+- Self-tests: the throw-chance multiplier per difficulty (x1 easy / normal, x1.5 hard, x2 expert, capped); the crouch rule per difficulty and band.
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch): screenshots / log of a hard and an expert bot crouched and still while firing at
+  medium range, an SMG bot not crouching while closing in, a crouched bot standing and moving to cover when hit from a better position; a log count of
+  grenade throws per difficulty over several rounds.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
