@@ -481,3 +481,9 @@ Open questions (6 of 6 resolved)
 - **Request (human 2026-12-24):** "Why I cannot be invisible when hold the shield (I'm ghost)", then "I use knife and shield at my back, but I cannot be invisible." Bug fix, approved by the human via the main session; no product-owner or architect pass. Task folder `p15cg6-shield-ghost-invisible/`.
 - **Goal:** a faded ghost and the gear he holds or carries (the ballistic shield on his back) stay at 5 - 10 % (not drawn when still) even under a dynamic light; the studio dynamic-light pass scales by the entity opacity.
 - [x] P15cg.6 goal approved by the main session on 2026-12-24 (authorised by the human).
+
+### P15cg.7 addition (2026-12-24): a ghost's knife hit kills at once
+
+- **Request (human 2026-12-24):** "I want ghost to 1 hit one kill because game is unbalance." Reading approved by the main session on the human's behalf: in a Ghost match any hit from a ghost's melee weapon kills the Special Force player or bot it hits. Task folder `p15cg7-ghost-one-hit-kill/`.
+- **Goal:** slash and stab, human or bot ghost, kill through any health and armour; teammates, other game plays and the Special Force knife unchanged; the shield bash is not included (it is not a melee hit yet).
+- [x] P15cg.7 goal approved by the main session on 2026-12-24 (authorised by the human).
