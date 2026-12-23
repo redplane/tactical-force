@@ -1,0 +1,36 @@
+P15cf.3: Smaller bot aim and knife bonus against humans (Must)
+
+Feature: F15cf.3 (features.md, section P15cf). Goal: ../goal.md, section P15cf (approved by the human 2026-12-23).
+Depends on: none (changes P15bb.3 and P15as.4). Can run in parallel with P15cf.1 and P15cf.2 where files do not overlap.
+Single-player / multiplayer: bots exist only in multiplayer (bots-MP-only exception). Single-player NPCs are unchanged.
+
+THE HUMAN'S REQUEST (2026-12-23, verbatim): "Previously, I wanted to buff bot accuracy and damage to player, now I want to reduce the buff for accuracy
+by 25%, while decrease buff of weapon damage by 50% in all level."
+
+USER STORY
+As a player, I want the bots to hit me a little less often and their knife to hurt a little less so that I win a fight by playing well.
+
+ACCEPTANCE CRITERIA
+- Given a bot of each difficulty, then its accuracy range is today's range times 0.75 (decision 1):
+    easy 30-45 %, normal 45-53 %, hard 53-64 %, expert 64-68 %, expert holding the AWP or the Scout 64-75 %.
+  (Today: easy 40-60, normal 60-70, hard 70-85, expert 85-90, expert AWP / Scout 85-100.)
+- Given a bot hits a human with the knife, then the damage bonus is +20 % instead of +40 % (decision 2): a knife hit that does 35 to a human from a
+  human does 42 from a bot (today 49); the same factor for the slash and the stab, every difficulty.
+- Given a bot hits another bot, then there is no bonus (unchanged); a human hitting anyone: no bonus (unchanged).
+- Given any game play (Default, Team Deathmatch, Free For All, Ghost once it exists), then the same values apply (decision 3).
+- No gun damage bonus exists and none is added (decision 2).
+- The self-tests that pin the P15bb.3 accuracy table and the P15as.4 knife value (35 -> 49) are updated to the new values (35 -> 42); the human
+  approved these test changes (decisions 1-2).
+
+EDGE CASES
+- An accuracy rounded to a whole percent uses the human's values above exactly (53, 64, 68, 75), not the unrounded 52.5 / 63.75 / 67.5.
+- Armour still applies to the knife after the bonus as today (P15ce.6: 10 % absorbed).
+- Other effects that scale with accuracy (the sustained-fire accuracy drop, moving, crouching) still apply on top as today.
+
+OUT OF SCOPE
+- Reaction time, aim speed and every other difficulty value (unchanged); bot tactics (P15cf.4, P15cf.5).
+
+ALWAYS
+- Evidence (test build, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch): the self-test results (TestBotAccuracy and the knife test) with the new values; a
+  multiplayer run with an expert bot knifing a human showing 42 damage before armour in the log; a log line of the bot accuracy per difficulty.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
