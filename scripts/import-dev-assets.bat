@@ -1207,6 +1207,18 @@ call :row "%CS%\sound\weapons\knife_hit4.wav" "sound\npc\zombie\knife_hit4.wav" 
 call :row "%CS%\sound\weapons\knife_stab.wav" "sound\npc\zombie\knife_stab.wav" 84b8e8acd0e311a59c526bd41f6948139a8922c0d5a3e4eaf10a6ecd29ccb562
 call :row "%CS%\sound\weapons\knife_hitwall1.wav" "sound\npc\zombie\knife_hitwall1.wav" 8f04f1a580f13c21b02b8beaa8de9894ba69d9ee70e87fbb1197f011d556d82a
 
+rem P15ci.2 (the Classic zombie of the Zombie game play): the same Zombie Plague model also as the PLAYER model (the engine draws models\player\<key>\<key>.mdl, the terror / sas exception), plain row, same SHA-256 as the NPC row above;
+rem the TFM (Counter Strike RED) hand and regain sounds under sound\zombie\classic\ (the code-based layout sound\zombie\<class>\<role>.wav; the pain and death sounds are the ZP files above). Plain rows. The hand model v_zombie-classic.mdl
+rem (v_NANO_KNIFE re-sequenced by the human to the six melee sequences) comes from the skins folder by "call :skin zombie-classic" at the end. Third-party, dev install only, never committed.
+call :row "%TF_ZOMBIE_DIR%\models\player\zombie\zombie.mdl" "models\player\zombie\zombie.mdl" e1b2a27420db72c6b37f23f699544c69f032c14d2e8eb05fd56f2544d37c43c4
+set "TFZ=%TF_TFM_TGA_DIR%\..\sound\TFM_Zombie"
+call :row "%TFZ%\default_zombie\Hand_Slash.wav" "sound\zombie\classic\hand_slash.wav" 6bf27d007a2b5798593b8da66489acb0f458ada8535f276cb3fd0272a43caef2
+call :row "%TFZ%\default_zombie\Hand_HitBody.wav" "sound\zombie\classic\hand_hitbody.wav" fcee49297f976e21bc5cea114737490a2a004cad9cd426ac3d8a6ac6b304e352
+call :row "%TFZ%\default_zombie\Hand_HitWall.wav" "sound\zombie\classic\hand_hitwall.wav" 2bf234b696153a36b52c0b50dae60fa02dd1e3cb0348f6e298362e37890f1dd8
+call :row "%TFZ%\default_zombie\Hand_Stab.wav" "sound\zombie\classic\hand_stab.wav" 4c94101632fdd7898dc824ca4a583d0a7c937e5d60c8017f8f7c66e5aad0d263
+call :row "%TFZ%\default_zombie\HandDraw.wav" "sound\zombie\classic\hand_draw.wav" 0148ce5933f0b025b3367ffe13555cdc5f89c2872c8ba8eb6a6fccd21ffc6a02
+call :row "%TFZ%\HealthRegain\RegainHealthMale-1.wav" "sound\zombie\classic\regain.wav" a162c6e11d05c158bd13da6f8a14d3563c8fbf97878c85bc77e0cc5b5180dc25
+
 rem P15g: the bomb-planted notification (NOTIFY_BOMB.tga renamed to gfx\icons\bomb_notification.tga). Plain row.
 call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e29048c3c85bf3633a44b26a6b6a1305a30e53a1032a8033dca72428d6452401
 
@@ -1291,6 +1303,8 @@ rem 2026-12-09 (P15ar): the Dragunov v_ model on the named 11-animation set (bui
 call :skin dragunov
 rem 2026-12-09 (P15as): the knife v_ and p_ models on the 6-animation melee set (build_knife\{v,p}_knife.mdl); a knife has no old model, so a missing skins folder prints SKIP and no knife model is installed
 call :skin knife
+rem P15ci.2: the Classic zombie's hand (the human's v_NANO_KNIFE, re-sequenced to the melee set): build_zombie-classic\v_zombie-classic.mdl; until it exists the knife's own v_ model is the logged fallback
+call :skin zombie-classic
 rem 2026-12-10 (P15av): the Colt Python v_ and p_ models on the named 11-animation set (build_colt-python\{v,p}_colt-python.mdl, right-handed), over the P11i download's Deagle-reskin models above; the models play weaponsull_draw.wav and bull_reload.wav (installed above)
 call :skin colt-python
 rem 2026-12-10 (P15aw): the TMP v_ and p_ models on the named 11-animation set (build_tmp\{v,p}_tmp.mdl, right-handed; the skins folder uses the code itself); a TMP has no old model, so a missing skins folder prints SKIP and no TMP model is installed
