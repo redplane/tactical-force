@@ -1136,7 +1136,8 @@ goto d2cz_done
 echo de_dust2_cz skipped: a source is missing or differs; no de_dust2_cz map file installed
 :d2cz_done
 rem The SyPB waypoint file (Apache-2.0, github.com/CCNHsK-Dev/SyPB_Waypoint, Waypoints/de_dust2_cz.pwf) sits next to its map; its own unit so a missing download does not block the map.
-call :row "%TF_NAV_WAYPOINT_DIR%\de_dust2_cz.pwf" "maps\de_dust2_cz.pwf" 67888927203d89357ffddae28f33507b508a0aff5abc68c30d2052c5957bcb70
+rem 2026-12-24 (plan dust2cz-waypoint-climbs): the pinned file is the SyPB original edited by scripts\assets\dust2cz_climbs.py (2 climbs edited, +4 nodes: 481 nodes). The original (sha256 67888927203d89357ffddae28f33507b508a0aff5abc68c30d2052c5957bcb70) is kept next to it as de_dust2_cz.pwf.orig-2026-12-24. To rebuild the pinned file: python -I scripts\assets\dust2cz_climbs.py ORIGINAL.pwf PATCHED.pwf
+call :row "%TF_NAV_WAYPOINT_DIR%\de_dust2_cz.pwf" "maps\de_dust2_cz.pwf" 3490458829af256a46159fde6944cf9d2476994efb8106e4a7bedcb9c6865eec
 rem P15bk.1: the CSDM 2.1.2 spawn point files (data read by the game in team deathmatch and free-for-all). The evidence map's file is a pinned row, the rest a bounded bulk copy.
 call :row "%TF_CSDM_SPAWNS_DIR%\de_dust2_cz.spawns.cfg" "maps\de_dust2_cz.spawns.cfg" 8960de46e8d82273b833a6054498296978211a29735224547fede15fb224a6b4
 call :csdmspawns

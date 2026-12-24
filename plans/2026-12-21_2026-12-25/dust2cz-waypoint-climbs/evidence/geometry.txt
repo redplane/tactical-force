@@ -1,0 +1,20 @@
+Geometry read from de_dust2_cz.bsp (hull-1 clip nodes of the world and the func_wall / func_breakable models; origin z = floor + 36, hull 32 x 32 x 72)
+
+B-site crates (climb 1)
+  model 1  func_breakable  x -1472..-1344  y 2592..2656  z   0..64     crate 1 (128 x 64), ground below it traces z 8..11
+  model 12 func_breakable  x -1392..-1344  y 2608..2656  z  64..112    crate 2 on crate 1 (48 x 48)
+  model 2  func_breakable  x -1408..-1344  y 2656..2720  z   0..128    crate 3 behind crate 2
+  node 360 (-1390, 2616) = 2 u inside the NW corner of crate 2; 368 (-1363, 2584) hangs 8 u in front of crate 1 (traced floor 11); 367 (-1363, 2566)
+  rises: ground 11 -> 64 = 53, 64 -> 112 = 48 (a standing jump clears 41, a crouch-jump 62)
+
+Ramp ledge (climb 2)
+  plateau floor 0 for x < 757; ramp floor (hull) -56 at x 760, -50 at 780, -46 at 800, -40 at 820, -36 at 840, -30 at 860, -26 at 880, 0 at x 1010 (rises east)
+  ledge face height seen from the ramp: 56 at x 760, 46 at x 800, 40 at x 832, 34 at x 860
+  node 431 (782, 2363) was 25 u from the face; 429 (699, 2355) 24 u from the landing
+
+36 x 36 crate (climb 3)
+  model 61 func_wall  x -1792..-1756  y 2765..2801  z 32..85 (top 85); model 60 func_wall x -1863..-1800 y 2621..2684 top 85 (a second crate south-west of it)
+  the 64 u platform east of it starts at x -1750
+  pillars (hull-blocked at standing height): x -1925..-1895, y 2730..2760 / 2620 / 2860..2880 -> the straight line 175 -> 172 is blocked at (-1923, 2749)
+  the channel from 171 north: free hull centres x -1782..-1762 for y 2640..2690, opens at y 2700; it points at the middle of the crate (x -1774)
+  free lane for a west run-up: y 2770..2850 between the pillars (the new lane runs at y 2790)
