@@ -1,0 +1,44 @@
+P15ci.3: The Zombie round: the 20 s countdown, the first zombies, infection and who wins (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-24, no product-owner pass); the product owner may reword it after Z1 to Z35.
+Feature: the human's request of 2026-12-24 (../architecture.md, section P15ci).
+Depends on: P15ci.1 (mode, sides), P15ci.2 (Zombify, the class table, the TFZombie message).
+Single-player / multiplayer: multiplayer only (Z1).
+
+USER STORY
+As a human, I want 20 seconds at the start of a round to reach a high spot or a choke point before the zombies appear, and as a zombie I want to
+infect the humans, so that a round is a race: the zombies win by infecting every human, the humans win by surviving the clock.
+
+ACCEPTANCE CRITERIA
+- Given a round starts, then every player sees "Zombies appear in 20" counting down to 1 in the centre of the screen; from 10 to 1 each number plays
+  its countdown sound (Z10).
+- Given the countdown reaches 0 with at least 2 living players, then the first zombies are picked at random among the living (1 up to 8 living
+  players, 2 for 9-15, 3 for 16-29, 4 for 30-32; the previous round's first zombies skipped when possible) and become Classic zombies in place with
+  2500 + 1000 per other player HP, at most 8000 (Z12, Z13). With fewer than 2, "Waiting for players" until there are 2 (Z11).
+- Given a zombie's knife hits a human (slash or stab, any part of the body) after the selection (Z14, human 2026-12-24): armour never prevents
+  it; the human is infected at once: he becomes a Classic zombie in place with 2500 HP, his weapons are
+  removed (Z15), he hears the infected sound, everybody hears an appear sound, the kill feed shows infector -> victim with the hand icon, the infector
+  gets +1 frag and the victim no death (Z16).
+- Given damage: humans never hurt humans, zombies never hurt zombies; bullets, the knife and every grenade of the humans hurt zombies:
+  the frag grenade and the flashbang alike (the flashbang still blinds; its damage is the existing up to 15 HP concussion, see the design D3.6a) (Z17, human
+  2026-12-24); the knock-back stays the P15cd.3 rule (Z18).
+- Given the round (Z7): every human infected or dead -> Zombies win (infecting the last human ends it at once); the clock runs out with a human
+  alive -> Humans win; every zombie dead after the selection (or the last zombie leaves) -> Humans win. The win sound and image of the winning side
+  play (Z34); the team score counts the round wins; the match ends by the Rounds target (Z5).
+- Given a zombie dies, then he waits for the next round (Z6); a human killed by the world waits too.
+- Given a player joins during the countdown, then he spawns as a human; later, he waits for the next round (Z8).
+- Kill cam (Z19): a killed zombie gets the personal kill cam; an infection has none; the final kill cam plays when the last zombie's death ends the round.
+
+EDGE CASES
+- A first zombie leaves before the selection ends; every human disconnects; two zombies hit the last human in the same frame; a human infected
+  while holding a grenade with the pin pulled (the grenade is not thrown); a human infected while planting nothing (no mission) or reloading;
+  a human on a ladder; the round clock ends in the same frame as the last infection (the infection wins).
+
+OUT OF SCOPE
+- The skill (P15ci.4); bot behaviour (P15ci.5, P15ci.6).
+
+ALWAYS
+- Self-tests: the selection count, the first-zombie health, the infection decision, the countdown sound list, the round decision with selection.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): the countdown (screenshots at 15 and 10, the sound
+  log), a selection with 6 and with 10 players, an armoured human hit and an unarmoured one (both infected at once, armour untouched before), a flashbang that blinds and hurts a zombie,
+  a round won by each side, the last-human infection ending the round, a late joiner. Real-build smoke; single-player unchanged.

@@ -1,0 +1,31 @@
+P15ci.4: The Classic zombie's skill: a sprint to 275 u/s (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-24, no product-owner pass); the product owner may reword it after Z1 to Z35.
+Feature: the human's request of 2026-12-24 (../architecture.md, section P15ci): "Classic zombie will have the movement speed to 250 (while running)
+and can be increased to 275 while using skill."
+Depends on: P15ci.2 (the class table, the zombie key, the TFZombie message).
+Single-player / multiplayer: multiplayer only (Z1).
+
+USER STORY
+As a Classic zombie, I want to press a key to sprint at 275 u/s for a short time so that I can close in on a human or get away.
+
+ACCEPTANCE CRITERIA (values from Z24, recommended)
+- Given a living Classic zombie with more than 500 HP and the skill ready, when he presses the skill key (the fire-mode key T), then for 10 s he runs
+  at 275 u/s (client prediction agrees), pays 500 HP, hears the sprint sound, and his HUD shows the time left.
+- Given the sprint ends, then the skill is not ready for 20 s; the HUD shows the wait; a press meanwhile does nothing but a short "not ready" cue.
+- Given a zombie with 500 HP or less, then the press is refused ("not enough health") and nothing is paid.
+- Given a bot zombie, then the same rules apply (the bot pays too).
+- Given walking or crouching during the sprint, then the walk (68.75) and the crouch (54) are unchanged and silent.
+- Given the zombie dies, the round ends or he is made human, then the sprint stops and the cooldown is cleared.
+
+EDGE CASES
+- A press during the round end or before the selection; a press while on a ladder (the ladder speed is unchanged); a held key does not re-trigger.
+- A human pressing T keeps the fire-mode switch exactly as today.
+
+OUT OF SCOPE
+- Other classes' skills (future rows of the class table); bot use of the skill (P15ci.6).
+
+ALWAYS
+- Self-tests: the skill clock (ready, active, cooldown, refused for health), the 275 factor.
+- Evidence (test build): a speed log at 275 u/s during the sprint and 250 after it, the HP before and after, the HUD timer screenshot, a refused
+  press, a human's T unchanged. Real-build smoke; single-player unchanged.

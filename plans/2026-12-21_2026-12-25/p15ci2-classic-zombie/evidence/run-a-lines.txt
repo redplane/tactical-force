@@ -1,0 +1,229 @@
+================================================================================
+================================================================================
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE warning: hand model models/weapons/zombie-classic/v_zombie-classic.mdl is missing (the zombie hand is the knife's own v_ model)
+TFZOMBIE precache model=1 hand=0 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=choice
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE spawn player=2 side=Human look=sf class=info_player_start origin=(256 2464 -88)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-736 -704 176)
+===STEP-host-1 
+===SELFTESTS 
+tf_zombie_selftest: 99 passed, 0 failed
+SKIP TestMeleeModelsComplete: the Classic hand model models/weapons/zombie-classic/v_zombie-classic.mdl is not installed (the knife's own v_ model is used and TFZOMBIE warns once)
+tf_melee_selftest: 168 passed, 0 failed
+SKIP TestMigratedModelsComplete: meter v_ model not installed
+FAIL P15ao M4A1 installed model: draw 0.567, draw_initial 1.3, shoot 0.6, reload 2.5, reload_empty 3.033, holster 0.433 s (within 1 ms)
+tf_weapon_anim_selftest: 198 passed, 1 failed
+tf_hud_selftest: 239 passed, 0 failed
+tf_create_server_selftest: 111 passed, 0 failed
+tf_map_vote_selftest: 82 passed, 0 failed
+tf_mode_selftest: 267 passed, 0 failed
+tf_handshake_selftest: 29 passed, 0 failed
+tf_server_list_selftest: 39 passed, 0 failed
+tf_team_choice_selftest: 30 passed, 0 failed
+tf_ghost_selftest: 112 passed, 0 failed
+tf_bot_selftest: 1300 passed, 0 failed
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+tf_nametags_selftest: 119 passed, 0 failed
+tf_playermarks_selftest: 76 passed, 0 failed
+tf_spectate_selftest: 43 passed, 0 failed
+tf_intermission_selftest: 18 passed, 0 failed
+tf_loadout_selftest: 355 passed, 0 failed
+tf_locked_rules_selftest: 37 passed, 0 failed
+tf_map_capacity_selftest: 27 passed, 0 failed
+tf_version_selftest: 33 passed, 0 failed
+tf_killcam_selftest: 307 passed, 0 failed
+tf_shield_selftest: 79 passed, 0 failed
+tf_armour_selftest: 47 passed, 0 failed
+tf_damage_kind_selftest: 19 passed, 0 failed
+SKIP P15bu.1 profiles: c4 v_ model not installed
+FAIL P15bu.1 profiles: v_m4a1.mdl carries no viewmodel block (it is drawn the GoldSrc way; ok)
+SKIP P15bu.1 profiles: dev-melee v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-1 v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-2 v_ model not installed
+SKIP P15bu.1 profiles: dev-grenade-3 v_ model not installed
+SKIP P15bu.1 profiles: meter v_ model not installed
+tf_viewmodel_style_selftest: 87 passed, 1 failed
+tf_view_tilt_selftest: 28 passed, 0 failed
+tf_scope_selftest: 166 passed, 0 failed
+tf_accuracy_selftest: 413 passed, 0 failed
+tf_grenade_selftest: 184 passed, 0 failed
+SKIP installed model: c4 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-melee last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-1 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-2 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-3 last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: meter last-shot sequence in range (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: c4 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-melee last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-1 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-2 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: dev-grenade-3 last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+SKIP installed model: meter last-shot sequence (dev assets missing, run scripts\import-dev-assets.bat)
+tf_trigger_selftest: 996 passed, 0 failed
+FAIL P13l a missing file: the warning names the file and the weapon is not drawn
+FAIL P13l a deleted file warns (missing) and does not crash; the same file loaded before it was deleted
+FAIL P13p a missing ground file warns (missing, automatic row) and leaves no row
+FAIL P13p a bad reload keeps the previous ground row
+SKIP P13p precache: weapon_awp: models/weapons/awp/p_awp.mdl is not installed in this game folder
+SKIP P13p precache: weapon_famasg2: models/weapons/famas-g2/p_famas-g2.mdl is not installed in this game folder
+SKIP P13p precache: weapon_c4: models/weapons/c4/p_c4.mdl is not installed in this game folder
+SKIP P13p placed mesh awp: models/weapons/awp/p_awp.mdl is not loaded (run it in a map)
+SKIP P13p placed mesh famas-g2: models/weapons/famas-g2/p_famas-g2.mdl is not loaded (run it in a map)
+SKIP P13p placed mesh c4: models/weapons/c4/p_c4.mdl is not loaded (run it in a map)
+tf_weapons_selftest: 1301 passed, 4 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_nav_selftest: 184 passed, 0 failed
+tf_nav_danger_selftest: 66 passed, 0 failed
+===SELFTESTS-DONE 
+===STEP-host-2 
+===MATCH 
+TFZOMBIETEST state mp=1 setting="zombie" map=de_dust2_cz matchOn=1 mode=zombie refused=0 spDowngraded=0 description="Tactical Force - Zombie"
+TFZOMBIETEST ok MatchOn follows multiplayer, tf_mode zombie and the map prefix
+TFZOMBIETEST ok Resolve agrees with MatchOn
+TFZOMBIETEST ok the active mode is the resolved one
+TFZOMBIETEST ok GetGameDescription says Zombie only in a Zombie match
+TFZOMBIETEST ok sv_tf_zombie follows MatchOn
+TFZOMBIETEST ok sv_tf_gameplay stays Team rounds in a Zombie match (an older menu still lists the server)
+tf_test_zombie: 6 passed, 0 failed
+===ZOMBIFY-HOST 
+TFZOMBIETEST before player=1 items=3 armour=100 health=100 team=2 model=terror
+TFZOMBIETEST ok zombify: the human holds a rifle, a grenade and the knife and wears armour
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+TFZOMBIETEST ok Zombify returns true for a living human
+TFZOMBIETEST ok in place: the origin moved less than 1 u
+TFZOMBIETEST ok in place: the stance is kept
+TFZOMBIETEST ok the side is Zombie (team 1, named Zombie)
+TFZOMBIETEST ok he holds only the knife, selected
+TFZOMBIETEST ok armour 0
+TFZOMBIETEST ok no ammunition
+TFZOMBIETEST ok health and max health are the class health 2500
+TFZOMBIETEST ok the key tfzm names the Classic hand model
+TFZOMBIETEST view viewmodel=models/weapons/knife/v_knife.mdl weaponmodel=- hand-installed=0 model=zombie model-installed=1
+TFZOMBIETEST ok the view model is the class hand model (the knife's own when the hand model is not installed)
+TFZOMBIETEST ok no third-person weapon model
+TFZOMBIETEST ok the player model is the zombie's (the look model when it is not installed)
+TFZOMBIETEST ok the physics key tfzm is 1 and the ghost key is off
+TFZOMBIE pickup refused player=1 what=weapon_ak47
+TFZOMBIETEST ok a give of a rifle and a grenade is refused: he still holds only the knife
+TFZOMBIETEST ok an armoury, a weapon box and armour are refused
+TFZOMBIETEST ok the mode bans every class but melee for a zombie
+TFZOMBIETEST ok a zombie may not change his loadout or take from the world
+TFZOMBIETEST ok a loadout applied to a zombie keeps only the melee entry
+TFZOMBIETEST ok another player is still a human
+TFZOMBIETEST ok another player is still a human
+TFZOMBIETEST zombify others=2
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=test
+TFZOMBIETEST ok Humanize: the side is Human, no class
+TFZOMBIETEST ok Humanize: the look model is back
+TFZOMBIETEST ok Humanize: the key tfzm is 0
+TFZOMBIETEST humanized player=1 model=terror items=1 health=2500 max=2500
+tf_test_zombie: 24 passed, 0 failed
+===ZOMBIFY-BOT 
+TFZOMBIETEST before player=2 items=5 armour=100 health=100 team=2 model=sas
+TFZOMBIETEST ok zombify: the human holds a rifle, a grenade and the knife and wears armour
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=test
+TFZOMBIETEST ok Zombify returns true for a living human
+TFZOMBIETEST ok in place: the origin moved less than 1 u
+TFZOMBIETEST ok in place: the stance is kept
+TFZOMBIETEST ok the side is Zombie (team 1, named Zombie)
+TFZOMBIETEST ok he holds only the knife, selected
+TFZOMBIETEST ok armour 0
+TFZOMBIETEST ok no ammunition
+TFZOMBIETEST ok health and max health are the class health 2500
+TFZOMBIETEST ok the key tfzm names the Classic hand model
+TFZOMBIETEST view viewmodel=models/weapons/knife/v_knife.mdl weaponmodel=- hand-installed=0 model=zombie model-installed=1
+TFZOMBIETEST ok the view model is the class hand model (the knife's own when the hand model is not installed)
+TFZOMBIETEST ok no third-person weapon model
+TFZOMBIETEST ok the player model is the zombie's (the look model when it is not installed)
+TFZOMBIETEST ok the physics key tfzm is 1 and the ghost key is off
+TFZOMBIETEST ok a give of a rifle and a grenade is refused: he still holds only the knife
+TFZOMBIETEST ok an armoury, a weapon box and armour are refused
+TFZOMBIETEST ok the mode bans every class but melee for a zombie
+TFZOMBIETEST ok a zombie may not change his loadout or take from the world
+TFZOMBIETEST ok a loadout applied to a zombie keeps only the melee entry
+TFZOMBIETEST ok another player is still a human
+TFZOMBIETEST ok another player is still a human
+TFZOMBIETEST zombify others=2
+TFZOMBIE speedkey player=2 value=0
+TFZOMBIE humanize player=2 reason=test
+TFZOMBIETEST ok Humanize: the side is Human, no class
+TFZOMBIETEST ok Humanize: the look model is back
+TFZOMBIETEST ok Humanize: the key tfzm is 0
+TFZOMBIETEST humanized player=2 model=sas items=1 health=2500 max=2500
+tf_test_zombie: 24 passed, 0 failed
+===SPEED-PLAIN 
+TFZOMBIETEST speed player=1 zombie=0 maxspeed=147.50 want=147.50 key=0
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=2 zombie=0 maxspeed=133.27 want=147.50 key=0
+TFZOMBIETEST FAIL player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=3 zombie=0 maxspeed=134.01 want=134.01 key=
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed zombies=0 others=3
+tf_test_zombie: 8 passed, 1 failed
+===MAKE 
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+TFZOMBIETEST speed player=1 zombie=1 maxspeed=147.50 want=250.00 key=1
+TFZOMBIETEST FAIL player maxspeed matches the rule
+TFZOMBIETEST FAIL a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=2 zombie=0 maxspeed=133.27 want=147.50 key=0
+TFZOMBIETEST FAIL player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=3 zombie=0 maxspeed=134.01 want=134.01 key=
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST ok sv_maxspeed is at least the fastest zombie speed (275)
+TFZOMBIETEST speed zombies=1 others=2
+tf_test_zombie: 7 passed, 3 failed
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=test
+TFZOMBIETEST speed player=1 zombie=0 maxspeed=147.50 want=147.50 key=0
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=2 zombie=0 maxspeed=133.27 want=147.50 key=0
+TFZOMBIETEST FAIL player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=3 zombie=0 maxspeed=134.01 want=134.01 key=
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed zombies=0 others=3
+tf_test_zombie: 8 passed, 1 failed
+===MAKE-DONE 
+===STEP-host-3 
+===HEAL 
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+TFZOMBIETEST heal armed player=1 health=2000 max=2500 t=31.95
+tf_test_zombie: 0 passed, 0 failed
+===STEP-host-4 
+TFZOMBIE heal player=1 +300 health=2300
+TFZOMBIE heal player=1 +200 health=2500
+TFZOMBIETEST heal check events=2 first=35.30 armed=31.95 health=2500 want=2500
+TFZOMBIETEST ok heal: armed first
+TFZOMBIETEST ok the first heal came 3 s or more after he stood still and unhurt
+TFZOMBIETEST ok his health is the start plus 300 per heal, never above his start health
+tf_test_zombie: 3 passed, 0 failed
+===HEAL-DONE 
+===STEP-host-5 
+================================================================================
+================================================================================
