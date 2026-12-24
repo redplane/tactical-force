@@ -1,0 +1,49 @@
+TFZOMBIE select living=3 count=1 picked=3
+===BEFORE-JOIN 
+TFZOMBIETEST round live=1 phase=2 left=0 humans=2 zombies=1 living-humans=2 living-zombies=1 time=48.56
+TFZOMBIETEST round total=3 want-first-zombies=1 zombies=1
+TFZOMBIETEST round zombie=3 health=4500 max=4500
+TFZOMBIE assign player=4 look=sf why=choice
+TFTEAM join player=4 team=sf reason=choice
+TFZOMBIE spawn player=4 side=Human file point origin=(-1768 980 83)
+TFSPAWNFILE spawn player=4 team=any line=6 origin=(-1768 980 83) view=(0 34 0) nearest=1559 free=30/32
+TFLOADOUT melee-default player=4 why=empty
+TFLOADOUT equip player=4 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=zombie sp=0 map-rule=full ghost=0
+TFROUND late-join player=4 into=20.6 spawn=0 (waits for the next round)
+TFSPECTATE start player=4 setting=team target=2 view=eye why=nearest name=Player (2) fake=0
+===AFTER-JOIN 
+TFZOMBIETEST round live=1 phase=2 left=0 humans=3 zombies=1 living-humans=2 living-zombies=1 time=60.22
+TFZOMBIETEST round total=4 want-first-zombies=1 zombies=1
+TFZOMBIETEST round zombie=3 health=4500 max=4500
+===SPAWN-SPOT-ABOVE 
+===SPAWN-SPOT-SIDE 
+===HOST-SCORES-ON 
+TFZOMBIETEST round live=1 phase=2 left=0 humans=3 zombies=1 living-humans=2 living-zombies=1 time=100.73
+TFZOMBIETEST round total=4 want-first-zombies=1 zombies=1
+TFZOMBIETEST round zombie=3 health=4500 max=4500
+===ROUND-CLOCK 
+TFZOMBIE round-end winner=human why=time-up
+TFROUND end winner=sf why=time-up round=2 score=0-1 t=73.8
+TFZOMBIE spawn player=1 side=Human file point origin=(1767 1930 108)
+TFZOMBIE spawn player=2 side=Human file point origin=(-1430 676 83)
+TFZOMBIE humanize player=3 reason=round
+TFZOMBIE spawn player=3 side=Human file point origin=(1125 217 51)
+TFSPECTATE stop player=4 why=spawn
+TFZOMBIE spawn player=4 side=Human file point origin=(-151 1589 67)
+TFSPAWNFILE spawn player=4 team=any line=21 origin=(-151 1589 67) view=(-1 -95 0) nearest=1572 free=29/32
+TFLOADOUT melee-default player=4 why=empty
+TFLOADOUT equip player=4 why=round round=3 stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=zombie sp=0 map-rule=full ghost=0
+TFROUND start round=3 players=4 rebels=0 alive=4 t=111.7
+TFROUND live round=3 clock=540 t=111.7
+===NEXT-ROUND 
+TFZOMBIETEST round live=1 phase=0 left=9 humans=4 zombies=0 living-humans=4 living-zombies=0 time=116.90
+TFZOMBIE spawn player=1 side=Human file point origin=(-2172 -561 179)
+TFZOMBIETEST player=1 name=Player team=2 side=Human look=rebel model=terror spawn=tf_spawnfile_point
+TFZOMBIE spawn player=2 side=Human file point origin=(-485 -241 51)
+TFZOMBIETEST player=2 name=Player (1) team=2 side=Human look=sf model=sas spawn=tf_spawnfile_point
+TFZOMBIE spawn player=3 side=Human file point origin=(1583 62 -129)
+TFZOMBIETEST player=3 name=Anchor team=2 side=Human look=sf model=sas spawn=tf_spawnfile_point
+TFZOMBIE spawn player=4 side=Human file point origin=(-858 -983 200)
+TFZOMBIETEST player=4 name=Player (2) team=2 side=Human look=sf model=sas spawn=tf_spawnfile_point
+===NEXT-ROUND-DONE 
+TFZOMBIE select living=4 count=1 picked=3
