@@ -1,0 +1,261 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE warning: hand model models/weapons/zombie-classic/v_zombie-classic.mdl is missing (the zombie hand is the knife's own v_ model)
+TFZOMBIE precache model=1 hand=0 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=choice
+TFTEAM join player=1 team=sf reason=choice
+TFZOMBIE spawn player=1 side=Human file point origin=(-1646 1634 51)
+TFROUND target=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE spawn player=1 side=Human file point origin=(466 2493 -76)
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=540 t=1.0
+TFZOMBIE countdown start round=1 seconds=5
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFMISSION client result=0
+TFROUND client phase=2 left=540 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=540 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE waiting living=1 need=2
+TFZOMBIE look player=2 look=sf reason=bot
+TFTEAM join player=2 team=sf reason=bot
+TFZOMBIE spawn player=2 side=Human file point origin=(-1430 676 83)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFTEAM join player=3 team=sf reason=bot
+TFZOMBIE spawn player=3 side=Human file point origin=(-1589 2836 51)
+TFZOMBIE look player=4 look=sf reason=bot
+TFTEAM join player=4 team=sf reason=bot
+TFZOMBIE spawn player=4 side=Human file point origin=(1767 1930 108)
+TFZOMBIE look player=5 look=rebel reason=bot
+TFTEAM join player=5 team=sf reason=bot
+TFZOMBIE spawn player=5 side=Human file point origin=(1125 217 51)
+TFZOMBIE look player=6 look=sf reason=bot
+TFTEAM join player=6 team=sf reason=bot
+TFZOMBIE spawn player=6 side=Human file point origin=(-2172 -561 179)
+TFROUND late-join player=2 into=8.4 spawn=1
+TFROUND late-join player=3 into=8.4 spawn=1
+TFROUND late-join player=4 into=8.4 spawn=1
+TFROUND late-join player=5 into=8.4 spawn=1
+TFROUND late-join player=6 into=8.4 spawn=1
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=7500 why=first
+TFZOMBIE select living=6 count=1 picked=1
+TFZOMBIE appear sound=zombie/appear_4.wav
+TFZOMBIE round-end winner=draw why=
+TFROUND end winner=draw why=dev round=1 score=0-0 t=16.4
+TFROUND client phase=3 left=5 round=1 winner=3 wins=0-0 limit=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE spawn player=1 side=Human file point origin=(-2172 -561 179)
+TFZOMBIE spawn player=2 side=Human file point origin=(352 -486 51)
+TFZOMBIE spawn player=3 side=Human file point origin=(-858 -983 200)
+TFZOMBIE spawn player=4 side=Human file point origin=(288 2707 147)
+TFZOMBIE spawn player=5 side=Human file point origin=(-151 1589 67)
+TFZOMBIE spawn player=6 side=Human file point origin=(-1589 2836 51)
+TFROUND start round=2 players=6 rebels=0 alive=6 t=22.4
+TFROUND live round=2 clock=540 t=22.4
+TFZOMBIE countdown start round=2 seconds=5
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFMISSION client result=0
+TFROUND client phase=2 left=540 round=2 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=7500 why=first
+TFZOMBIE select living=6 count=1 picked=1
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFZOMBIETEST round live=1 phase=2 left=0 humans=5 zombies=1 living-humans=5 living-zombies=1 time=28.74
+TFZOMBIETEST round total=6 want-first-zombies=1 zombies=1
+TFZOMBIETEST round zombie=1 health=7500 max=7500
+tf_test_zombie: 3 passed, 0 failed
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE zombify player=3 class=zombie-classic health=2500 why=test
+TFZOMBIE damage blocked attacker=2 victim=4 side=Human
+TFZOMBIE damage blocked attacker=1 victim=3 side=Zombie
+TFZOMBIE damage blocked attacker=1 victim=2 side=Human
+TFZOMBIE damage blocked attacker=2 victim=4 side=Human
+TFZOMBIE damage blocked attacker=1 victim=3 side=Zombie
+TFZOMBIE damage blocked attacker=1 victim=2 side=Human
+tf_test_zombie: 12 passed, 0 failed
+TFZOMBIE grenade victim=1 kind=flash dmg=12.9
+TFZOMBIE damage blocked attacker=2 victim=4 side=Human
+TFZOMBIETEST grenade kind=flash zombie=1 thrower=2 dist=2m lost=12.0 armour=0->0 push=0.00 other-human-health=100->100
+tf_test_zombie: 4 passed, 0 failed
+TFZOMBIE grenade victim=1 kind=frag dmg=116.5
+TFZOMBIE damage blocked attacker=2 victim=4 side=Human
+TFZOMBIETEST grenade kind=frag zombie=1 thrower=2 dist=2m lost=116.0 armour=0->0 push=59.06 other-human-health=100->100
+tf_test_zombie: 4 passed, 0 failed
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=1 victim=2 armour=100 kind=slash
+TFZOMBIE appear sound=zombie/appear_5.wav
+TFZOMBIETEST infect how=armoured zombie=1 human=2 armour-before=100 after: zombie=1 health=2500 armour=0 frags 0->1 deaths 0->0
+tf_test_zombie: 8 passed, 0 failed
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=1 victim=4 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_5.wav
+TFZOMBIETEST infect how=plain zombie=1 human=4 armour-before=0 after: zombie=1 health=2500 armour=0 frags 1->2 deaths 0->0
+tf_test_zombie: 8 passed, 0 failed
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=1 victim=5 armour=100 kind=stab
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIETEST infect how=stab zombie=1 human=5 armour-before=100 after: zombie=1 health=2500 armour=0 frags 2->3 deaths 0->0
+tf_test_zombie: 8 passed, 0 failed
+TFZOMBIETEST round live=1 phase=2 left=0 humans=1 zombies=5 living-humans=1 living-zombies=5 time=30.90
+TFZOMBIETEST round total=6 want-first-zombies=1 zombies=5
+TFZOMBIETEST round zombie=1 health=2384 max=2500
+TFZOMBIETEST round zombie=2 health=2500 max=2500
+TFZOMBIETEST round zombie=3 health=2500 max=2500
+TFZOMBIETEST round zombie=4 health=2500 max=2500
+TFZOMBIETEST round zombie=5 health=2500 max=2500
+tf_test_zombie: 7 passed, 0 failed
+TFZOMBIE heal player=1 +116 health=2500
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE zombify player=6 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=1 victim=6 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_4.wav
+TFZOMBIE round-end winner=zombie why=humans-infected
+TFZOMBIE win sound=zombie/win_zombie.wav
+TFROUND end winner=rebel why=humans-infected round=2 score=1-0 t=11.2
+TFMISSION round=2 winner=zombie image=zombie_win sent=1
+TFZOMBIETEST infect how=plain zombie=1 human=6 armour-before=0 after: zombie=1 health=2500 armour=0 frags 3->4 deaths 0->0
+tf_test_zombie: 8 passed, 0 failed
+TFROUND client phase=3 left=5 round=2 winner=1 wins=1-0 limit=9
+TFMISSION client result=3
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE spawn player=1 side=Human file point origin=(-86 2255 -76)
+TFZOMBIE speedkey player=2 value=0
+TFZOMBIE humanize player=2 reason=round
+TFZOMBIE spawn player=2 side=Human file point origin=(350 456 67)
+TFZOMBIE speedkey player=3 value=0
+TFZOMBIE humanize player=3 reason=round
+TFZOMBIE spawn player=3 side=Human file point origin=(1767 1930 108)
+TFZOMBIE speedkey player=4 value=0
+TFZOMBIE humanize player=4 reason=round
+TFZOMBIE spawn player=4 side=Human file point origin=(-1242 2447 68)
+TFZOMBIE speedkey player=5 value=0
+TFZOMBIE humanize player=5 reason=round
+TFZOMBIE spawn player=5 side=Human file point origin=(1054 3035 243)
+TFZOMBIE speedkey player=6 value=0
+TFZOMBIE humanize player=6 reason=round
+TFZOMBIE spawn player=6 side=Human file point origin=(-1768 980 83)
+TFROUND start round=3 players=6 rebels=0 alive=6 t=38.6
+TFROUND live round=3 clock=540 t=38.6
+TFZOMBIE countdown start round=3 seconds=5
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFMISSION client result=0
+TFROUND client phase=2 left=540 round=3 winner=0 wins=1-0 limit=9
+TFZOMBIE look player=7 look=sf reason=bot
+TFTEAM join player=7 team=sf reason=bot
+TFZOMBIE spawn player=7 side=Human file point origin=(-485 -241 51)
+TFZOMBIE look player=8 look=rebel reason=bot
+TFTEAM join player=8 team=sf reason=bot
+TFZOMBIE spawn player=8 side=Human file point origin=(-285 1342 -76)
+TFZOMBIE look player=9 look=sf reason=bot
+TFTEAM join player=9 team=sf reason=bot
+TFZOMBIE spawn player=9 side=Human file point origin=(743 1185 51)
+TFZOMBIE look player=10 look=rebel reason=bot
+TFTEAM join player=10 team=sf reason=bot
+TFZOMBIE spawn player=10 side=Human file point origin=(1125 217 51)
+TFROUND late-join player=7 into=0.7 spawn=1
+TFROUND late-join player=8 into=0.7 spawn=1
+TFROUND late-join player=9 into=0.7 spawn=1
+TFROUND late-join player=10 into=0.7 spawn=1
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=8000 why=first
+TFZOMBIE speedkey player=8 value=1
+TFZOMBIE zombify player=8 class=zombie-classic health=8000 why=first
+TFZOMBIE select living=10 count=2 picked=1,8
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIETEST round live=1 phase=2 left=0 humans=8 zombies=2 living-humans=8 living-zombies=2 time=45.04
+TFZOMBIETEST round total=10 want-first-zombies=2 zombies=2
+TFZOMBIETEST round zombie=1 health=8000 max=8000
+TFZOMBIETEST round zombie=8 health=7910 max=8000
+tf_test_zombie: 4 passed, 0 failed
+TFROUND client phase=2 left=3 round=3 winner=0 wins=1-0 limit=9
+TFZOMBIE speedkey player=7 value=1
+TFZOMBIE zombify player=7 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=8 victim=7 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFZOMBIE round-end winner=human why=time-up
+TFZOMBIE win sound=zombie/win_human.wav
+TFROUND end winner=sf why=time-up round=3 score=1-1 t=10.5
+TFMISSION round=3 winner=human image=human_win sent=1
+TFROUND client phase=3 left=5 round=3 winner=2 wins=1-1 limit=9
+TFMISSION client result=4
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE spawn player=1 side=Human file point origin=(-151 1589 67)
+TFZOMBIE spawn player=2 side=Human file point origin=(-998 -348 196)
+TFZOMBIE spawn player=3 side=Human file point origin=(-2172 -561 179)
+TFZOMBIE spawn player=4 side=Human file point origin=(743 1185 51)
+TFZOMBIE spawn player=5 side=Human file point origin=(1773 918 115)
+TFZOMBIE spawn player=6 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE speedkey player=7 value=0
+TFZOMBIE humanize player=7 reason=round
+TFZOMBIE spawn player=7 side=Human file point origin=(466 2493 -76)
+TFZOMBIE speedkey player=8 value=0
+TFZOMBIE humanize player=8 reason=round
+TFZOMBIE spawn player=8 side=Human file point origin=(-2014 612 83)
+TFZOMBIE spawn player=9 side=Human file point origin=(1054 3035 243)
+TFZOMBIE spawn player=10 side=Human file point origin=(1767 1930 108)
+TFROUND start round=4 players=10 rebels=0 alive=10 t=54.1
+TFROUND live round=4 clock=540 t=54.1
+TFZOMBIE countdown start round=4 seconds=5
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFMISSION client result=0
+TFROUND client phase=2 left=540 round=4 winner=0 wins=1-1 limit=9
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE countdown n=0 sound=none
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=8000 why=first
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=8000 why=first
+TFZOMBIE select living=10 count=2 picked=1,4
+TFZOMBIE appear sound=zombie/appear_5.wav
+TFZOMBIE speedkey player=1 value=0
+TFROUND dev kill player=1
+TFZOMBIE speedkey player=4 value=0
+TFROUND dev kill player=4
+TFZOMBIE round-end winner=human why=zombies-eliminated
+TFZOMBIE win sound=zombie/win_human.wav
+TFROUND end winner=sf why=zombies-eliminated round=4 score=1-2 t=6.5
+TFMISSION round=4 winner=human image=human_win sent=1
+TFROUND client phase=3 left=5 round=4 winner=2 wins=1-2 limit=9
+TFMISSION client result=4
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE spawn player=1 side=Human file point origin=(-151 1589 67)
+TFZOMBIE spawn player=2 side=Human file point origin=(-1646 1634 51)
+TFZOMBIE spawn player=3 side=Human file point origin=(-2172 -561 179)
+TFZOMBIE humanize player=4 reason=round
+TFZOMBIE spawn player=4 side=Human file point origin=(-485 -241 51)
+TFZOMBIE spawn player=5 side=Human file point origin=(1773 918 115)
+TFZOMBIE spawn player=6 side=Human file point origin=(743 1185 51)
+TFZOMBIE spawn player=7 side=Human file point origin=(724 -329 51)
+TFZOMBIE spawn player=8 side=Human file point origin=(-1242 2447 68)
+TFZOMBIE spawn player=9 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE spawn player=10 side=Human file point origin=(-1430 676 83)
+TFROUND start round=5 players=10 rebels=0 alive=10 t=65.6
+TFROUND live round=5 clock=540 t=65.6
+TFZOMBIE countdown start round=5 seconds=5
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFMISSION client result=0
+TFROUND client phase=2 left=540 round=5 winner=0 wins=1-2 limit=9
