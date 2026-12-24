@@ -1,0 +1,261 @@
+================================================================================
+================================================================================
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFZOMBIE countdown start round=1 seconds=8
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=29 source=waypoint-camp countdown=4
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0
+===STEP-host-1 
+TFZOMBIE select living=9 count=2 picked=2,5
+TFBOTZ role bot=3 trait=aggressive chance=0.80 roll=0.882 role=holder group=-1 arrived=0
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.916 role=holder group=-1 arrived=0
+TFBOTZ role bot=6 trait=aggressive chance=0.80 roll=0.149 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=6 zombie=2 dist=57.4m
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.010 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=7 zombie=2 dist=23.1m
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.376 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=8 zombie=2 dist=27.6m
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.259 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=9 zombie=5 dist=29.3m
+TFTRIGGER switch w=aug-a3 from=full-auto to=semi side=server
+TFBOT firemode slot=7 from=auto to=semi presses=1 result=ok
+TFBOTZ backaway bot=7 zombie=2 dist=7.9m role=hunter steps=1
+TFTRIGGER switch w=aug-a3 from=semi to=full-auto side=server
+TFBOT firemode slot=7 from=semi to=auto presses=1 result=ok
+TFZOMBIE infect attacker=2 victim=7 armour=100 kind=slash
+TFBOTZ infected bot=7 rounds=1 trait=neutral
+TFBOTZ infected-bot bot=7 role=hunter
+TFBOTZ backaway bot=8 zombie=2 dist=8.0m role=hunter steps=1
+===ROUND-0 
+===STEP-host-2 
+TFBOTZ backaway bot=8 zombie=2 dist=4.5m role=hunter steps=62
+TFTRIGGER switch w=aug-a3 from=full-auto to=semi side=server
+TFBOT firemode slot=6 from=auto to=semi presses=1 result=ok
+TFBOTZ backaway bot=8 zombie=2 dist=1.3m role=hunter steps=122
+===STATUS-0 
+TFBOTZTEST status bot=3 group=-1 role=holder trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=smg mask=7 mode=2 back=0 infected=0 pos=976,2371,32 ducking=0
+TFBOTZTEST status bot=4 group=-1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=-709,484,36 ducking=0
+TFBOTZTEST status bot=6 group=-1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=0 holddist=0.0m weapon=pistol mask=1 mode=1 back=0 infected=0 pos=-1652,593,68 ducking=0
+TFBOTZTEST status bot=8 group=-1 role=hunter trait=neutral base=neutral grouped=0 arrived=0 holddist=0.0m weapon=sniper mask=1 mode=1 back=155 infected=0 pos=-1620,952,68 ducking=0
+TFBOTZTEST status bot=9 group=-1 role=hunter trait=neutral base=neutral grouped=0 arrived=0 holddist=0.0m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-296,768,36 ducking=0
+===STEP-host-3 
+TFZOMBIE countdown start round=2 seconds=8
+TFBOTZ mode bot=6 weapon=rifle grouped=0 want=1 short=0 current=2 role=hunter
+TFBOTZ mode bot=7 weapon=smg grouped=0 want=1 short=0 current=2 role=none
+TFBOTZ nospot group=0 pass=0 from-node=205 prelim=0 paths-found=0 time=4s speed=104
+TFBOTZ group id=0 bots=2,6,8,9 spot=401 score=4.4 source=waypoint-camp path=344 height=-152 eta=3s pos=-912,1296,-112 yaw=180
+TFBOTZ nospot group=1 pass=0 from-node=44 prelim=0 paths-found=0 time=4s speed=105
+TFBOTZ group id=1 bots=3,4,5,7 spot=435 score=7.0 source=waypoint-camp path=222 height=-134 eta=2s pos=-112,2288,-128 yaw=315
+TFBOTZ groups serial=2 bots=8 groups=2 candidates=29 source=waypoint-camp countdown=4
+TFZOMBIE select living=9 count=2 picked=3,1
+TFBOTZ countdown-end serial=2 groups=2 with-spot=2 all-at-spot=0 members=8 members-at-spot=1
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.206 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=8 zombie=3 dist=59.8m
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.277 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=9 zombie=1 dist=40.6m
+TFBOTZ infected-bot bot=3 role=none
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.296 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=4 zombie=3 dist=32.2m
+TFBOTZ role bot=5 trait=neutral chance=0.50 roll=0.723 role=holder group=1 arrived=0
+TFBOTZ stop bot=5 group=1 dist=28.0m
+TFBOTZ role bot=6 trait=aggressive chance=0.80 roll=0.852 role=holder group=0 arrived=0
+TFBOTZ stop bot=6 group=0 dist=48.2m
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.539 role=holder group=1 arrived=0
+TFBOTZ stop bot=7 group=1 dist=53.5m
+TFBOTZ role bot=2 trait=neutral chance=0.50 roll=0.305 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=2 zombie=1 dist=32.2m
+===DIRECT-DRIFT 
+TFBOTZ infected bot=3 rounds=1 trait=aggressive
+TFBOTZ infected bot=3 rounds=2 trait=aggressive
+TFBOTZTEST stage=drift base=aggressive rounds=0->2 now=aggressive ok
+TFBOTZTEST summary pass=1 fail=0
+===STEP-host-4 
+TFBOTZ mode bot=4 weapon=rifle grouped=0 want=4 short=0 current=2 role=hunter
+TFTRIGGER switch w=sg-552 from=full-auto to=burst side=server
+TFBOT firemode slot=4 from=auto to=burst presses=1 result=ok
+===ROUND-1 
+===STEP-host-5 
+TFBOTZ backaway bot=4 zombie=3 dist=8.0m role=hunter steps=1
+TFBOTZ mode bot=4 weapon=rifle grouped=0 want=4 short=0 current=4 role=hunter
+TFZOMBIE countdown start round=3 seconds=8
+TFBOTZ mode bot=4 weapon=rifle grouped=0 want=1 short=0 current=2 role=hunter
+TFBOTZ group id=0 bots=2,6,7,8 spot=407 score=4.9 source=waypoint-camp path=255 height=-7 eta=2s pos=-1923,2947,32 yaw=270
+TFBOTZ nospot group=1 pass=0 from-node=324 prelim=1 paths-found=1 time=4s speed=105
+TFBOTZ nospot group=1 pass=1 from-node=28 prelim=0 paths-found=0 time=4s speed=105
+TFBOTZ group id=1 bots=3,4,5,9 spot=414 score=0.3 source=waypoint-camp path=1103 height=-20 eta=11s pos=1352,688,-30 yaw=90
+TFBOTZ groups serial=3 bots=8 groups=2 candidates=29 source=waypoint-camp countdown=4
+TFBOTZ arrive bot=2 group=0 node=407 dist=0.8m crouch=0 countdown=7
+TFBOTZ arrive bot=5 group=1 node=390 dist=0.8m crouch=0 countdown=2
+TFBOTZ arrive bot=3 group=1 node=414 dist=0.8m crouch=0 countdown=1
+TFZOMBIE select living=9 count=2 picked=2,7
+TFBOTZ countdown-end serial=3 groups=2 with-spot=2 all-at-spot=0 members=8 members-at-spot=3
+TFBOTZ infected-bot bot=2 role=none
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.458 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=8 zombie=7 dist=35.3m
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.833 role=holder group=1 arrived=0
+TFBOTZ stop bot=9 group=1 dist=20.3m
+TFBOTZ role bot=3 trait=aggressive chance=0.80 roll=0.211 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=3 zombie=7 dist=94.4m
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.835 role=holder group=1 arrived=0
+TFBOTZ stop bot=4 group=1 dist=27.3m
+TFBOTZ role bot=5 trait=neutral chance=0.50 roll=0.284 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=5 zombie=7 dist=95.1m
+TFBOTZ role bot=6 trait=aggressive chance=0.80 roll=0.259 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=6 zombie=2 dist=56.5m
+TFBOTZ infected-bot bot=7 role=none
+===INFECT-1 
+TFZOMBIE infect attacker=2 victim=4 armour=100 kind=slash
+TFBOTZ infected bot=4 rounds=1 trait=neutral
+TFBOTZTEST stage=infect attacker=2 victim=4 ok
+TFBOTZTEST summary pass=2 fail=0
+===STEP-host-6 
+TFBOTZ infected-bot bot=4 role=holder
+TFTRIGGER switch w=aug-a3 from=full-auto to=semi side=server
+TFBOT firemode slot=5 from=auto to=semi presses=1 result=ok
+TFBOTZ hunt bot=6 zombie=4 dist=38.7m
+TFBOTZ backaway bot=3 zombie=4 dist=7.9m role=hunter steps=1
+TFTRIGGER switch-refused w=hk-usp reason=deploy side=server
+TFBOTZ hunt bot=6 zombie=7 dist=53.2m
+TFBOTZ backaway bot=5 zombie=4 dist=2.4m role=hunter steps=1
+TFBOTZ backaway bot=3 zombie=4 dist=4.6m role=hunter steps=62
+TFBOTZTEST status bot=3 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=sniper mask=1 mode=1 back=68 infected=2 pos=1299,593,-30 ducking=0
+TFBOTZTEST status bot=5 group=1 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=pistol mask=1 mode=1 back=27 infected=0 pos=1442,721,18 ducking=0
+TFBOTZTEST status bot=6 group=0 role=hunter trait=aggressive base=aggressive grouped=0 arrived=0 holddist=0.0m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=288,2707,132 ducking=0
+TFBOTZTEST status bot=8 group=0 role=hunter trait=neutral base=neutral grouped=0 arrived=0 holddist=0.0m weapon=rifle mask=3 mode=2 back=155 infected=0 pos=-1156,2212,36 ducking=0
+TFBOTZTEST status bot=9 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.4m weapon=rifle mask=3 mode=2 back=0 infected=0 pos=663,312,18 ducking=1
+===STEP-host-7 
+TFZOMBIE infect attacker=4 victim=5 armour=100 kind=slash
+TFBOTZ infected bot=5 rounds=1 trait=neutral
+TFBOTZ infected-bot bot=5 role=hunter
+TFBOTZ mode bot=8 weapon=rifle grouped=0 want=1 short=0 current=2 role=hunter
+TFBOTZ backaway bot=8 zombie=7 dist=7.1m role=hunter steps=156
+TFTRIGGER switch w=m4a1 from=full-auto to=semi side=server
+TFBOT firemode slot=8 from=auto to=semi presses=1 result=ok
+TFZOMBIE infect attacker=7 victim=8 armour=100 kind=slash
+TFBOTZ infected bot=8 rounds=1 trait=neutral
+TFBOTZ infected-bot bot=8 role=hunter
+TFBOTZ hunt bot=6 zombie=8 dist=43.3m
+===ROUND-2 
+===STEP-host-8 
+TFZOMBIE countdown start round=4 seconds=8
+TFBOTZ mode bot=4 weapon=rifle grouped=0 want=4 short=0 current=2 role=none
+TFBOTZ nospot group=0 pass=0 from-node=28 prelim=0 paths-found=0 time=4s speed=97
+TFBOTZ nospot group=0 pass=1 from-node=265 prelim=1 paths-found=1 time=4s speed=97
+TFBOTZ group id=0 bots=2,3,7,8 spot=400 score=5.0 source=waypoint-camp path=620 height=-99 eta=6s pos=-560,1296,-112 yaw=135
+TFBOTZ nospot group=1 pass=0 from-node=194 prelim=0 paths-found=0 time=4s speed=97
+TFBOTZ nospot group=1 pass=1 from-node=11 prelim=0 paths-found=0 time=4s speed=97
+TFBOTZ nospot group=1 pass=2 from-node=11 prelim=0 paths-found=0 time=12s speed=97
+TFBOTZ group id=1 bots=4,5,6,9 spot=-1 score=0.0 source=none path=0 height=0 eta=0s pos=0,0,0 yaw=0
+TFBOTZ groups serial=4 bots=8 groups=2 candidates=29 source=waypoint-camp countdown=4
+TFBOTZ arrive bot=2 group=0 node=400 dist=0.8m crouch=0 countdown=4
+TFZOMBIE select living=9 count=2 picked=2,6
+TFBOTZ countdown-end serial=4 groups=2 with-spot=1 all-at-spot=0 members=4 members-at-spot=1
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.915 role=holder group=1 arrived=1
+TFBOTZ infected-bot bot=6 role=none
+TFBOTZ infected-bot bot=2 role=none
+TFBOTZ role bot=3 trait=aggressive chance=0.80 roll=0.760 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=3 zombie=2 dist=1.1m
+TFBOTZ backaway bot=3 zombie=2 dist=1.1m role=hunter steps=69
+TFBOTZ role bot=5 trait=neutral chance=0.50 roll=0.448 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=5 zombie=2 dist=40.9m
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.998 role=holder group=0 arrived=0
+TFBOTZ stop bot=7 group=0 dist=4.5m
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.771 role=holder group=0 arrived=0
+TFBOTZ stop bot=8 group=0 dist=40.4m
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.510 role=holder group=1 arrived=1
+===INFECT-2 
+TFZOMBIE infect attacker=2 victim=4 armour=0 kind=slash
+TFBOTZ infected bot=4 rounds=2 trait=neutral
+TFBOTZTEST stage=infect attacker=2 victim=4 ok
+TFBOTZTEST summary pass=3 fail=0
+===STEP-host-9 
+TFBOTZ infected-bot bot=4 role=holder
+TFBOTZ grenade-guard bot=5 kind=frag humans=5 inside=1 radius=315
+TFZOMBIE infect attacker=2 victim=3 armour=100 kind=slash
+TFBOTZ infected bot=3 rounds=3 trait=aggressive
+TFBOTZ infected-bot bot=3 role=hunter
+TFBOTZ mode bot=7 weapon=rifle grouped=0 want=1 short=0 current=2 role=holder
+TFTRIGGER switch w=galil from=full-auto to=semi side=server
+TFBOT firemode slot=7 from=auto to=semi presses=1 result=ok
+TFBOTZTEST status bot=5 group=1 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=sniper mask=1 mode=1 back=29 infected=1 pos=-1706,486,36 ducking=0
+TFBOTZTEST status bot=7 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.5m weapon=rifle mask=3 mode=1 back=54 infected=1 pos=-413,1204,-73 ducking=0
+TFBOTZTEST status bot=8 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.4m weapon=sniper mask=1 mode=1 back=160 infected=1 pos=690,305,18 ducking=1
+TFBOTZTEST status bot=9 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.6m weapon=smg mask=7 mode=2 back=0 infected=0 pos=1709,893,82 ducking=1
+===STEP-host-10 
+TFZOMBIE infect attacker=2 victim=7 armour=100 kind=slash
+TFBOTZ infected bot=7 rounds=2 trait=neutral
+TFBOTZ reroll bot=8 trait=neutral chance=0.50 roll=0.732 role=holder
+TFBOTZ infected-bot bot=7 role=holder
+TFZOMBIE infect attacker=4 victim=1 armour=0 kind=slash
+===ROUND-DRIFT 
+===STEP-host-11 
+TFZOMBIE countdown start round=5 seconds=8
+TFBOTZ drift bot=7 neutral->defensive rounds=2
+TFBOTZ drift bot=4 neutral->defensive rounds=2
+TFBOTZ nospot group=0 pass=0 from-node=11 prelim=0 paths-found=0 time=4s speed=107
+TFBOTZ nospot group=0 pass=1 from-node=1 prelim=0 paths-found=0 time=4s speed=107
+TFBOTZ nospot group=0 pass=2 from-node=1 prelim=0 paths-found=0 time=12s speed=107
+TFBOTZ group id=0 bots=2,4,5,8 spot=-1 score=0.0 source=none path=0 height=0 eta=0s pos=0,0,0 yaw=0
+TFBOTZ nospot group=1 pass=0 from-node=289 prelim=0 paths-found=0 time=4s speed=105
+TFBOTZ group id=1 bots=3,6,7,9 spot=419 score=8.3 source=waypoint-camp path=0 height=60 eta=0s pos=1776,1904,60 yaw=135
+TFBOTZ groups serial=5 bots=8 groups=2 candidates=29 source=waypoint-camp countdown=4
+TFBOTZ arrive bot=6 group=1 node=65 dist=0.8m crouch=1 countdown=8
+===STATUS-DRIFT-COUNTDOWN 
+TFBOTZTEST status bot=2 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.5m weapon=smg mask=3 mode=2 back=0 infected=0 pos=-832,-919,170 ducking=0
+TFBOTZTEST status bot=3 group=1 role=none trait=aggressive base=aggressive grouped=0 arrived=0 holddist=31.1m weapon=rifle mask=3 mode=2 back=123 infected=3 pos=596,2231,-71 ducking=0
+TFBOTZTEST status bot=4 group=0 role=none trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=smg mask=3 mode=2 back=41 infected=2 pos=-2104,-549,146 ducking=1
+TFBOTZTEST status bot=5 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.6m weapon=shotgun mask=1 mode=1 back=29 infected=1 pos=-1950,624,68 ducking=0
+TFBOTZTEST status bot=6 group=1 role=none trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.5m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=1682,1934,55 ducking=1
+TFBOTZTEST status bot=7 group=1 role=none trait=defensive base=neutral grouped=0 arrived=0 holddist=52.2m weapon=rifle mask=7 mode=2 back=54 infected=2 pos=-278,1972,-92 ducking=0
+TFBOTZTEST status bot=8 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.5m weapon=sniper mask=1 mode=1 back=160 infected=1 pos=291,-520,18 ducking=1
+TFBOTZTEST status bot=9 group=1 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=22.9m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=1558,1028,42 ducking=0
+===STEP-host-12 
+TFZOMBIE select living=9 count=2 picked=2,5
+TFBOTZ countdown-end serial=5 groups=2 with-spot=1 all-at-spot=0 members=4 members-at-spot=1
+TFBOTZ infected-bot bot=2 role=none
+TFBOTZ role bot=4 trait=defensive chance=0.20 roll=0.569 role=holder group=0 arrived=1
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.613 role=holder group=0 arrived=1
+TFBOTZ role bot=6 trait=aggressive chance=0.80 roll=0.448 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=6 zombie=2 dist=96.6m
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.600 role=holder group=1 arrived=0
+TFBOTZ stop bot=9 group=1 dist=7.3m
+TFBOTZ role bot=3 trait=aggressive chance=0.80 roll=0.058 role=hunter group=1 arrived=0
+TFBOTZ hunt bot=3 zombie=5 dist=87.8m
+TFBOTZ infected-bot bot=5 role=none
+TFBOTZ role bot=7 trait=defensive chance=0.20 roll=0.587 role=holder group=1 arrived=0
+TFBOTZ stop bot=7 group=1 dist=38.4m
+TFBOTZTEST stage=freeze zombie bots frozen=2 (they stand, they never walk) ok
+TFBOTZTEST summary pass=4 fail=0
+===STATUS-LIVE 
+TFBOTZTEST status bot=3 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=0 holddist=0.0m weapon=rifle mask=3 mode=2 back=123 infected=3 pos=1097,2236,36 ducking=0
+TFBOTZTEST status bot=4 group=0 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=smg mask=3 mode=2 back=41 infected=2 pos=-2104,-549,146 ducking=1
+TFBOTZTEST status bot=6 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=1584,1760,48 ducking=0
+TFBOTZTEST status bot=7 group=1 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=rifle mask=7 mode=2 back=54 infected=2 pos=316,2233,-92 ducking=0
+TFBOTZTEST status bot=8 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.5m weapon=sniper mask=1 mode=1 back=160 infected=1 pos=291,-520,18 ducking=1
+TFBOTZTEST status bot=9 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.6m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=1551,1753,22 ducking=1
+===STEP-host-13 
+===PLACE 
+TFBOTZTEST stage=place zombie=2 bot=3 at 6.0m zombie-is-zombie=1 bot-human=1 ok
+TFBOTZTEST summary pass=5 fail=0
+===STEP-host-14 
+TFBOTZ mode bot=3 weapon=rifle grouped=0 want=1 short=0 current=2 role=hunter
+TFBOTZ backaway bot=3 zombie=2 dist=6.0m role=hunter steps=1
+TFTRIGGER switch w=ak-47 from=full-auto to=semi side=server
+TFBOT firemode slot=3 from=auto to=semi presses=1 result=ok
+TFBOTZ hunt bot=6 zombie=2 dist=24.0m
+TFBOTZ hunt bot=6 zombie=2 dist=24.1m
+TFBOTZ mode bot=3 weapon=rifle grouped=0 want=1 short=0 current=1 role=hunter
+===BACKAWAY 
+TFBOTZTEST stage=backaway steps=40 placed=6.0m now=8.5m ok
+TFBOTZTEST summary pass=6 fail=0
+TFBOTZTEST status bot=3 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=0 holddist=0.0m weapon=pistol mask=1 mode=1 back=40 infected=3 pos=1161,2188,36 ducking=0
+TFBOTZTEST status bot=4 group=0 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=smg mask=3 mode=2 back=41 infected=2 pos=-2104,-549,146 ducking=1
+TFBOTZTEST status bot=6 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=1568,1721,44 ducking=0
+TFBOTZTEST status bot=7 group=1 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=rifle mask=7 mode=2 back=54 infected=2 pos=316,2233,-92 ducking=0
+TFBOTZTEST status bot=8 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.5m weapon=sniper mask=1 mode=1 back=160 infected=1 pos=291,-520,18 ducking=1
+TFBOTZTEST status bot=9 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.6m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=1551,1753,22 ducking=1
+TFBOTZTEST stage=mode weapon=pistol grouped=0 mask=1 want=0 short=0 current=1 (this kind keeps today's rules) ok
+TFBOTZTEST summary pass=7 fail=0
+===STEP-host-15 
+TFBOTZ hunt bot=6 zombie=2 dist=24.0m
+================================================================================
+================================================================================
