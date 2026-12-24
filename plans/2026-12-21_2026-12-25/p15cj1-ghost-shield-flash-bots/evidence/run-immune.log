@@ -1,0 +1,48 @@
+================================================================================
+================================================================================
+TFGHOST bot-shield round=1 rebels=0 count=0 carriers=none allowed=1
+TFGHOST bot-equip slot=2 shield=1 flash=1 trait=neutral style=front why=spawn
+TFGHOST bot-equip slot=3 shield=0 flash=1 trait=neutral style=none why=spawn
+TFGHOST bot-shield round=2 rebels=2 count=1 carriers=2 allowed=1
+TFGHOST bot-equip slot=2 shield=1 flash=1 trait=neutral style=front why=round
+TFGHOST bot-equip slot=3 shield=0 flash=1 trait=neutral style=none why=round
+===I1-HUMAN-GHOST-AND-SF-BOT-IN-THE-SAME-BURST 
+TFGHOST immune player=1 kind=concussion dmg=15.0
+TFGHOSTTEST ok immune: concussion 15 on ghost 1 leaves health 100 and armour 0 (returned 0)
+TFGHOSTTEST ok immune: a blast carrying the concussion bit is concussion: nothing (returned 0)
+TFGHOSTTEST ok immune: a bullet of 1 still hurts him (200 -> 199)
+TFGHOSTTEST ok immune: a flashbang thrown 80 u ahead of ghost 1 (fuse 0.1 s): read the result a second later
+tf_test_ghost immune: 4 passed, 0 failed
+TFFLASH immune ent=1 why=ghost d=2.03
+TFFLASH immune ent=2 why=ghost d=5.46
+TFGHOSTTEST ok the ghost 1 got no flash message from the burst (sent=0 img=0 tin=0)
+TFGHOSTTEST ok the Special Force player 5 beside him is flashed by the same burst (message=0 img=0 bot=1)
+tf_test_ghost immune: 2 passed, 0 failed
+===I2-GHOST-BOT-AND-SF-BOT-IN-THE-SAME-BURST 
+TFGHOST immune player=2 kind=concussion dmg=15.0
+TFGHOSTTEST ok immune: concussion 15 on ghost 2 leaves health 100 and armour 0 (returned 0)
+TFGHOSTTEST ok immune: a blast carrying the concussion bit is concussion: nothing (returned 0)
+TFGHOSTTEST ok immune: a bullet of 1 still hurts him (200 -> 199)
+TFGHOSTTEST ok immune: a flashbang thrown 80 u ahead of ghost 2 (fuse 0.1 s): read the result a second later
+tf_test_ghost immune: 4 passed, 0 failed
+TFFLASH immune ent=1 why=ghost d=9.06
+TFFLASH immune ent=2 why=ghost d=1.74
+TFGHOSTTEST ok the ghost 2 got no flash message from the burst (sent=0 img=0 tin=0)
+TFGHOSTTEST ok the ghost bot 2 is not blind after the burst
+TFGHOSTTEST ok the Special Force player 5 beside him is flashed by the same burst (message=0 img=0 bot=1)
+tf_test_ghost immune: 3 passed, 0 failed
+===I3-OWN-FLASHBANG-HUMAN-GHOST 
+TFGHOST immune player=1 kind=concussion dmg=15.0
+TFGHOSTTEST ok immune: concussion 15 on ghost 1 leaves health 100 and armour 0 (returned 0)
+TFGHOSTTEST ok immune: a blast carrying the concussion bit is concussion: nothing (returned 0)
+TFGHOSTTEST ok immune: a bullet of 1 still hurts him (200 -> 199)
+TFGHOSTTEST ok immune: a flashbang thrown 80 u ahead of ghost 1 (fuse 0.1 s): read the result a second later
+tf_test_ghost immune: 4 passed, 0 failed
+TFGHOST immune player=2 kind=concussion dmg=0.9
+TFFLASH immune ent=1 why=ghost d=2.03
+TFFLASH immune ent=2 why=ghost d=8.59
+TFGHOSTTEST ok the ghost 1 got no flash message from the burst (sent=0 img=0 tin=0)
+tf_test_ghost immune: 1 passed, 0 failed
+===END 
+================================================================================
+================================================================================

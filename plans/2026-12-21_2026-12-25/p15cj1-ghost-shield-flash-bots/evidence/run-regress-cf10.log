@@ -1,0 +1,36 @@
+================================================================================
+================================================================================
+TFGHOSTREBELTEST stage=flash-give flashbangs=0 ok
+TFGHOSTREBELTEST stage=shield carries-shield=0 ok
+===SELFTESTS 
+tf_bot_selftest: 1485 passed, 0 failed
+tf_ghost_selftest: 125 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_nav_selftest: 201 passed, 0 failed
+===R1-WALK-SF-15M-FRONT 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=15.00m where=front sf-yaw=435 ok
+TFGHOSTREBELTEST stage=walk top-speed-while-walk-cap-on=72.8 u/s over 2.5 s (walk 68.75, silent up to 75, and moving) nearest-sf=9.8m ok
+===R2-RUN-NONE-KNOWN 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=15.00m where=front sf-yaw=220 ok
+TFGHOSTREBELTEST stage=evict dummy now 70.0m away ok
+TFGHOSTREBELTEST stage=goal node=44 ok
+TFGHOSTREBELTEST stage=run top-speed=258.9 u/s (>= 150) nearest-sf=-1.0m ok
+===R3-CHARGE-BEHIND-8M 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.00m where=back sf-yaw=0 ok
+TFGHOSTREBELTEST stage=charge attacks=1 dummy-health=1000000->991200 top-speed=250.6 ok
+===R4-NO-CHARGE-FRONT-8M 
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=8.00m where=front sf-yaw=180 ok
+TFGHOSTREBELTEST stage=nocharge attacks=0 dummy-health=1000000 dist=9.16m top-speed=4.1 ok
+TFGHOSTREBELTEST stage=still stood-still=1 isghost=1 ok
+===R5-FLEE-HEALTH-30 
+TFGHOSTREBELTEST stage=evict dummy now 70.0m away ok
+TFGHOSTREBELTEST stage=goal node=61 ok
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=14.02m where=front sf-yaw=265 ok
+TFGHOSTREBELTEST stage=hurt health=30 ok
+TFGHOSTREBELTEST stage=flee flees=1 node=181 path=22.6m health=30 ok
+TFGHOSTREBELTEST stage=spot reached=1 node=181 at-spot=52u speed-1s-later=0.0 visible-from-dummy=0 path=22.6m ok
+TFGHOSTREBELTEST stage=evict dummy now 50.0m away ok
+TFGHOSTREBELTEST stage=resume resumes=1 quiet=10.1s flee-state=0 ok
+===END 
+================================================================================
+================================================================================
