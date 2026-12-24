@@ -1,0 +1,373 @@
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=maps/as_oilrig.spawns.cfg result=fallback reason=missing lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(812 -884 -96)
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(110 -1758 240)
+P15CI7 BEGIN 
+TFZOMBIETEST state mp=1 setting="zombie" map=as_oilrig matchOn=1 mode=zombie refused=0 spDowngraded=0 description="Tactical Force - Zombie"
+TFZOMBIETEST ok MatchOn follows multiplayer, tf_mode zombie and the map prefix
+TFZOMBIETEST ok Resolve agrees with MatchOn
+TFZOMBIETEST ok the active mode is the resolved one
+TFZOMBIETEST ok GetGameDescription says Zombie only in a Zombie match
+TFZOMBIETEST ok sv_tf_zombie follows MatchOn
+TFZOMBIETEST ok sv_tf_gameplay stays Team rounds in a Zombie match (an older menu still lists the server)
+tf_test_zombie: 6 passed, 0 failed
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-184 -502 264)
+TFZOMBIETEST player=1 name=Player team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is a file point (map with a spawn file) or of his look's class (no file)
+TFZOMBIETEST ok the team name is Human
+TFZOMBIETEST looks humans=1 rebel-look=1 sf-look=0
+tf_test_zombie: 5 passed, 0 failed
+TFSPAWNFILETEST map=as_oilrig mode=zombie rules=mp
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=maps/as_oilrig.spawns.cfg result=fallback reason=missing lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile mode gate: active only in a file mode (multiplayer) with a valid file
+PASS tf_test_spawnfile modes without files keep the map spawns (off, no points)
+SKIP tf_test_spawnfile points match the load: the map has no valid spawn file
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(10 33 0) nearest=none free=2/2
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(-20 -160 0) nearest=none free=2/2
+PASS tf_test_spawnfile the spawn view is the file's view (pitch included, roll 0, fixangle), not the body angles
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(812 -884 -96)
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(812 -884 -96)
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(812 -884 -96)
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(812 -884 -96)
+TFSPAWNFILE spawn player=1 team=any line=1 origin=(812 -884 -96) view=(5 90 0) nearest=none free=2/2
+TFZOMBIE spawn player=1 side=Human file point origin=(272 176 -612)
+TFSPAWNFILE spawn player=1 team=any line=2 origin=(272 176 -612) view=(5 90 0) nearest=none free=2/2
+PASS tf_test_spawnfile a 6-column point uses its body angles as the view
+PASS tf_test_spawnfile the spawn places the player on the file point (origin + 1 z, v_angle = angles, fixangle)
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=selftest result=fallback reason=empty lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile an empty text is no file (empty)
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(96 -38 32)
+PASS tf_test_spawnfile map spots keep the level view (v_angle 0, spot angles)
+PASS tf_test_spawnfile world check: a map spot is Ok
+PASS tf_test_spawnfile world check: a point 18 below the floor rest is Lifted to the rest origin
+PASS tf_test_spawnfile world check: a point outside the world is Solid
+PASS tf_test_spawnfile world check: a spot 2000 up is Solid or NoFloor
+TFSPAWNFILE point line=1 check=angles-disagree body=(0 0 0) view=(10 33 0)
+TFSPAWNFILE point line=2 check=angles-disagree body=(0 90 0) view=(-20 200 0)
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=selftest result=used reason=used lines=2 parsed=2 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=2 min=2
+SKIP tf_test_spawnfile occupied point: needs a second living player
+SKIP tf_test_spawnfile team filter / team fallback: not team deathmatch
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=selftest result=fallback reason=too-few lines=1 parsed=1 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile invalid text: 1 good point -> too-few, no points
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=selftest result=fallback reason=empty lines=2 parsed=0 bad=2 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+TFSPAWNFILE bad line=1 why=columns
+TFSPAWNFILE bad line=2 why=columns
+PASS tf_test_spawnfile invalid text: garbage -> empty, bad lines counted
+TFSPAWNFILE map=as_oilrig mode=zombie rules=mp file=maps/as_oilrig.spawns.cfg result=fallback reason=missing lines=0 parsed=0 bad=0 ignored=0 solid=0 nofloor=0 lifted=0 used=0 min=2
+PASS tf_test_spawnfile restored: the map's own file is loaded again
+tf_test_spawnfile: 14 passed, 0 failed
+PASS FromSetting: empty, blank, auto, AUTO, nullptr are undefined
+PASS FromSetting: classic, dm -> Classic; ffa -> FreeForAll
+PASS FromSetting: de, DE, defuse, bomb, bombdefuse -> BombDefuse (trimmed)
+PASS FromSetting: unknown words -> Classic, not known (prefixes and extensions do not match)
+PASS FromMapName: de_ -> BombDefuse (case-insensitive)
+PASS FromMapName: cs_ -> Elimination (team rounds) with the missing hostage mode named; as_ -> VipAssassination, no missing mode (P15ba.1); es_ -> Classic with the missing mode named
+PASS FromMapName: fy_ aim_ -> Elimination; awp_ dm_ ka_ -> Classic (P15az.7)
+PASS FromMapName: no underscore, no prefix, empty, nullptr, a path -> Classic/None
+PASS Resolve: classic on de_x -> Classic/setting (the setting wins)
+PASS Resolve: de on fy_x -> BombDefuse/setting (the setting wins)
+PASS Resolve: undefined, de_x -> BombDefuse/prefix
+PASS Resolve: undefined, cs_x -> Elimination/prefix with Missing::Hostage (P15az.7)
+PASS Resolve: undefined, fy_x / AIM_x -> Elimination/prefix (P15az.7)
+PASS Resolve: no prefix row (or no map) -> Classic/default
+PASS Resolve: unknown setting on de_x -> Classic/setting-unknown
+PASS Name: exact strings, out of range is empty
+PASS SourceName: exact strings, out of range is empty
+PASS MissingName: exact strings, out of range is empty
+PASS KeepsBombSites: BombDefuse only
+PASS Singleplayer: de_dust2_cz, undefined -> Classic, downgraded, source prefix
+PASS Singleplayer: de on fy_x -> Classic, downgraded, source setting
+PASS Singleplayer: classic on de_x -> Classic, not downgraded
+PASS Singleplayer: awp_x is classic as in multiplayer; as_x (VIP assassination in multiplayer, P15ba.1) -> Classic, downgraded
+PASS Singleplayer: fy_x and cs_x (team rounds in multiplayer) -> Classic, downgraded (P15az.7)
+PASS Multiplayer: BombDefuse is never downgraded
+PASS FromSetting: elimination, rounds, teamrounds, ROUNDS -> Elimination (known, trimmed)
+PASS FromSetting: round, team, eliminations, 'rounds x' -> Classic, unknown
+PASS Resolve: a forced classic / tdm / ffa / de wins over the fy_ / aim_ / cs_ prefix
+PASS Resolve: rounds / elimination forces team rounds on any map
+PASS Resolve: rounds in single-player -> Classic, downgraded, requested Elimination
+PASS Resolve: multiplayer fy_dust_c11 is never downgraded
+PASS Name: Elimination is elimination; wire value 4 (TFMode)
+PASS HasTeams: Elimination has teams; KeepsBombSites: no bomb sites
+PASS PlaysTeamRounds: BombDefuse and Elimination only
+PASS HasTeams: the other four modes unchanged
+PASS FromSetting: tdm, TDM, ' tdm ', teamdeathmatch -> TeamDeathmatch (known)
+PASS FromSetting: td, tdmx, 'tdm x', team -> Classic, unknown
+PASS Resolve: tdm on de_x / fy_x (multiplayer) -> TeamDeathmatch/setting (the setting wins over the prefix)
+PASS Resolve: tdm_x with no setting -> Classic/default (no map prefix gives TDM)
+PASS Resolve: tdm in single-player -> Classic, downgraded, requested TeamDeathmatch
+PASS Resolve: de_x in single-player -> Classic, downgraded, requested BombDefuse
+PASS Resolve: requested equals mode when not downgraded
+PASS Name: TeamDeathmatch is team-deathmatch
+PASS HasTeams: BombDefuse and TeamDeathmatch only
+PASS KeepsBombSites: TeamDeathmatch removes the bomb sites
+PASS TDM time limit: NaN, -1, 5, 10, 12.5, 30, 45, +inf -> 10, 10, 10, 10, 12.5, 30, 30, 30
+PASS TDM kill limit: NaN, -5, 49, 50, 99.9, 150, 151 -> 100, 50, 50, 50, 99, 150, 150
+PASS TDM ScoreFor: an enemy kill scores for the killer's team
+PASS TDM ScoreFor: suicide or world death scores nothing
+PASS TDM ScoreFor: a killer or victim on no team scores nothing
+PASS TDM ScoreFor: a team kill scores nothing
+PASS TDM AddKill: Unassigned changes nothing
+PASS TDM AddKill: +1 per kill, the first kill's team is recorded once
+PASS TDM Decide: below the limit, clock running -> nobody yet
+PASS TDM Decide: a team at the kill limit wins (kill-limit)
+PASS TDM Decide: both over the limit: the higher score wins
+PASS TDM Decide: both at the limit and equal: the first kill decides
+PASS TDM Decide: both at the limit, equal, no first kill -> draw
+PASS TDM Decide: clock out: the higher score wins (time-score)
+PASS TDM Decide: clock out, equal and above 0: the team of the first kill wins (time-first-kill)
+PASS TDM Decide: clock out, equal, no first kill / 0-0 -> draw (time-draw)
+PASS TDM WhyName: exact strings, None is empty
+PASS TDM RespawnDue: 6.99 false, 7.0 true, NaN false, negative false
+PASS TDM RespawnCountdown: 0 -> 7, 0.01 -> 7, 3 -> 4, 6.5 -> 1, 7 -> 0, negative and NaN -> 7
+PASS TDM Protected: 0 and 2.99 true, 3.0 false, negative and NaN false
+PASS TDM DamageBlock: world damage is never blocked, protected victim or match ended
+PASS TDM DamageBlock: a player's damage to a protected victim is blocked (self too)
+PASS TDM DamageBlock: a protected attacker's damage counts (the victim is not protected)
+PASS TDM DamageBlock: after the match ended, player damage is blocked
+PASS TDM BlockName: exact strings
+PASS TDM glow: Special Force blue 0 70 255
+PASS TDM glow: Rebel red 220 20 20
+PASS TDM glow: Unassigned has no colour (out untouched)
+PASS TDM HUD colours: SF 110 165 255, Rebel 255 110 90, Unassigned none
+PASS P15ca.4: HudColourForTeamName Rebel = 255 110 90
+PASS P15ca.4: HudColourForTeamName 'special force' (lower case) = 110 165 255
+PASS P15ca.4: HudColourForTeamName empty / Spectator / null -> false, out untouched
+PASS P15ca.4: GetClientColor Rebel (team number 2) = red
+PASS P15ca.4: GetClientColor Special Force (team number 1) = blue
+PASS P15ca.4: GetClientColor no team = the HUD colour
+PASS TDM constants: a dropped weapon stays 15 s
+PASS TDM constants: 7 s respawn, 3 s protection, 5 s end, glow 16, 100 kills, 10 min
+PASS FromSetting: ffa, FFA, ' ffa ', freeforall -> FreeForAll (known)
+PASS FromSetting: ff, ffax, 'ffa x', free -> Classic, unknown
+PASS FromSetting: classic and dm stay Classic (known)
+PASS Resolve: ffa on de_x / fy_x / sm_x (multiplayer) -> FreeForAll/setting (the setting wins over the prefix)
+PASS Resolve: no setting: sm_x -> Classic/default (no map prefix gives free-for-all), de_x -> BombDefuse/prefix
+PASS Resolve: ffa in single-player -> Classic, downgraded, requested FreeForAll
+PASS Resolve: no setting in single-player is unchanged (an unprefixed map)
+PASS Resolve: no setting in single-player on fy_x is downgraded from team rounds (P15az.7)
+PASS Resolve: requested equals mode when free-for-all is not downgraded
+PASS Name: FreeForAll is free-for-all
+PASS HasTeams: FreeForAll has no teams
+PASS KeepsBombSites: FreeForAll removes the bomb sites
+PASS FreeForAll is wire value 3 (TFMode)
+PASS IsGhostSetting: the word ghost, spaces and case ignored
+PASS Resolve ghost on de_x -> BombDefuse, ghost
+PASS Resolve ghost on as_x -> VipAssassination, ghost
+PASS Resolve ghost on CS_x -> Elimination, ghost
+PASS Resolve ghost on fy_x -> Elimination, no ghost, refused
+PASS Resolve ghost on aim_x -> refused
+PASS Resolve ghost on crossfire -> Classic, refused
+PASS Resolve ghost, no map -> refused
+PASS Resolve ghost in single-player -> Classic, no ghost (single-player unchanged)
+PASS Resolve tdm -> no ghost
+PASS Resolve with no setting -> no ghost
+PASS FFA time limit: NaN, -1, 5, 10, 12.5, 30, 45, +inf, -inf -> 10, 10, 10, 10, 12.5, 30, 30, 30, 10
+PASS FFA frag limit: NaN, -5, 9, 10, 29.9, 100, 101, +inf, 1e12, -inf -> 30, 10, 10, 10, 29, 100, 100, 100, 100, 10
+PASS FFA constants: 10 min / 30 frags by default, ranges 10..30 and 10..100
+PASS FFA glow colour: white 255 255 255
+PASS FFA FragDelta: a live kill of another player is +1
+PASS FFA FragDelta: a suicide or a world death is 0 (never -1)
+PASS FFA FragDelta: outside the live match is 0
+PASS FFA Decide: below the limit, clock running -> nobody yet
+PASS FFA Decide: one player at the limit wins (frag-limit)
+PASS FFA Decide: two over the limit: the higher frags win
+PASS FFA Decide: equal at the limit: the lowest reach wins
+PASS FFA Decide: clock out, a unique top wins (time-score)
+PASS FFA Decide: clock out, a tie above 0: the lowest reach wins (time-first-reach)
+PASS FFA Decide: clock out, nobody scored -> draw (time-draw)
+PASS FFA Decide: nobody in the game: draw at the clock, nothing before
+PASS FFA Decide: reach 0 (frags from a map's game_score) never beats a scored reach
+PASS FFA Decide: equal frags and no reach: the earlier entry
+PASS FFA Decide: a top of 0 with a negative score elsewhere is still a draw
+PASS FFA Leader: nobody scored -> 0
+PASS FFA Leader: a tie -> the lower reach
+PASS FFA Leader: the highest frags
+PASS FFA WhyName: exact strings, None and out of range are empty
+PASS Winner::Player is 4, named player
+PASS FFA PickSpawn: no spots -> -1, no telefrag
+PASS FFA PickSpawn: one free spot -> it
+PASS FFA PickSpawn: 9 free spots: only the top third is chosen, over rolls 0, 0.5, 0.999 each of them
+PASS FFA PickSpawn: ties with the k-th largest distance are all eligible
+PASS FFA PickSpawn: an occupied spot is never taken while a free one exists
+PASS FFA PickSpawn: all occupied -> the farthest spot and a telefrag
+PASS FFA PickSpawn: no enemy at all (every distance equal): every free spot is reachable
+PASS FFA PickSpawn: a NaN distance ranks last
+PASS FFA PickSpawn: a NaN, negative or too large roll is clamped
+PASS SpawnPick: no spots -> -1, no fallback
+PASS SpawnPick: taken below 64 u, free at 64 u and beyond
+PASS SpawnPick: a taken spot is skipped
+PASS SpawnPick: the start spot is used when free
+PASS SpawnPick: start is reduced modulo n, negative is 0
+PASS SpawnPick: every spot taken: the least crowded one, fallback
+PASS SpawnPick: a tie takes the first from start
+PASS SpawnPick: 16 players on a 20-spot 96 u grid all fit, no fallback
+PASS SpawnPick: dead players leave every distance unbounded: every spot is free, the round robin walks them all
+PASS SpawnPick: 20 of 20 spots held by a living player: the least crowded spot, fallback logged, no kill
+PASS FFA PickModel: sas not installed -> terror
+PASS FFA PickModel: fewer sas than terror -> sas
+PASS FFA PickModel: equal (or more sas) -> terror
+PASS FFA ResultForFfa: the winner Success, everyone else Failed
+PASS FFA ResultForFfa: a draw shows no image
+PASS IsBombSiteClass: func_bomb_target and info_bomb_target (case-insensitive), at any time
+PASS IsBombSiteClass: weapon_c4 only while the map loads
+PASS IsBombSiteClass: buyzone, hostage, vip, escape, map parameters, objective, empty, nullptr and near-names are not bomb sites
+PASS ShouldRemove: truth table over class x keepsBombSites x mapLoading
+PASS ShouldRemove: bomb defuse keeps everything; classic removes func_bomb_target always, weapon_c4 only while loading
+PASS NoteBombSiteRemoved: per-class counters, other names ignored, out of range is 0
+PASS ResetCounters clears the bomb-site counters
+PASS LoadingMapEntities: set and cleared
+PASS TeamTables: display names
+PASS TeamTables: model keys
+PASS TeamTables: model paths
+PASS TeamTables: spawn classes (Rebel on deathmatch, Special Force on start)
+PASS TeamTables: Unassigned and out-of-range values give an empty name and nullptr
+PASS TeamTables: FromInt
+PASS TeamTables: FromDisplayName (case-insensitive, exact)
+PASS AutoAssign 0/0 -> Rebel
+PASS AutoAssign 1/0 -> Special Force
+PASS AutoAssign 0/1 -> Rebel
+PASS AutoAssign 2/2 -> Rebel (a tie goes to Rebel)
+PASS AutoAssign 3/5 -> Rebel
+PASS AutoAssign 5/3 -> Special Force
+PASS AutoAssign: negative counts are 0
+PASS JoinArg "0" -> auto
+PASS JoinArg "1" -> Rebel
+PASS JoinArg "2" -> Special Force
+PASS JoinArg " 1 " (trimmed) -> Rebel
+PASS JoinArg "3", "-1", "x", "", "12", "1x", nullptr -> invalid, the output untouched
+PASS SameTeam: the same team
+PASS SameTeam: the other team
+PASS SameTeam: Unassigned is never a teammate
+PASS CanDamage: teammates, friendly fire off -> no
+PASS CanDamage: teammates, friendly fire on -> yes
+PASS CanDamage: enemies -> yes
+PASS CanDamage: self or world -> yes
+PASS CanDamage: an unassigned player hurts and is hurt
+PASS CanCarryC4: a Rebel carries the C4
+PASS CanCarryC4: Special Force, an unassigned player and a bad value do not
+PASS PlayerCorrection: a valid file parses
+PASS PlayerCorrection: the model key is case-insensitive
+PASS PlayerCorrection: another model key is refused
+PASS PlayerCorrection: no expected model is refused
+PASS PlayerCorrection: an empty file is refused
+PASS PlayerCorrection: not JSON is refused
+PASS PlayerCorrection: a top-level array is refused
+PASS PlayerCorrection: no version is refused
+PASS PlayerCorrection: no backCorrection is refused
+PASS PlayerCorrection: an origin of 2 numbers is refused
+PASS PlayerCorrection: an angle outside +-360 is refused
+PASS PlayerCorrection: a newer version is read with the known keys
+PASS LoadPlayerCorrection: no key, empty key or a missing file -> no correction
+PASS P15c data/players/sas.json exists and is valid (sas.mdl is installed)
+PASS P15ba.3 data/players/vip.json exists and is valid (vip.mdl is installed)
+PASS P15c terror.mdl has no correction file (its Bomb bone is the anchor)
+PASS P15bk.1 FileName: de_dust2_cz -> maps/de_dust2_cz.spawns.cfg
+PASS P15bk.1 FileName: null, empty and 65 characters refused, 64 accepted
+PASS P15bk.1 FileName: '/', '\', ':' and '..' refused
+PASS P15bk.1 FileName: a too small buffer is refused (exact fit accepted)
+PASS P15bk.1 ModeUsesFile: team deathmatch and free-for-all
+PASS P15bk.1 ModeUsesFile: classic, bomb defuse, team rounds and VIP rounds keep the map spawns
+PASS P15ci.7 ModeUsesFile: the Zombie game play reads the file too
+PASS P15ci.7 ModeUsesFile: zombie in single-player resolves to classic, no file
+PASS P15ci.7 ModeUsesFile: zombie on a de_ map in multiplayer reads the file, a refused map (fy_) plays its own mode with none
+PASS P15bk.1 ModeUsesFile: tdm and ffa in single-player resolve to classic, no file
+PASS P15bk.1 Parse: a 10-column line (origin, body, team any, view, line number)
+PASS P15bk.1 Parse: a 6-column line has no view, the body serves
+PASS P15bk.1 Parse: team 1 Rebel, 2 Special Force, 0 any
+PASS P15bk.1 Parse: decimals, signs and negatives
+PASS P15bk.1 Parse: no final newline
+PASS P15bk.1 Parse: LF ends, a final newline adds no line
+PASS P15bk.1 Parse: a UTF-8 BOM is skipped
+PASS P15bk.1 Parse: blank, whitespace, '[', ';', '#' and '//' lines are comments (line numbers kept)
+PASS P15bk.1 Parse: 5, 11 and 7 tokens are Columns
+PASS P15bk.1 Parse: 12abc, x, nan, inf, a lone sign, an exponent and a lone dot are Number
+PASS P15bk.1 Parse: |origin| above 65536 is Range (65536 itself is kept)
+PASS P15bk.1 Parse: a team other than 0, 1, 2 is Team
+PASS P15bk.1 Parse: a 300-character line is TooLong
+PASS P15bk.1 Parse: a long comment line is still a comment
+PASS P15bk.1 Parse: the first 4 bad lines are recorded in order, the rest only counted
+PASS P15bk.1 Parse: 130 good lines -> 128 points, 2 ignored
+PASS P15bk.1 Parse: a smaller maxOut is respected
+PASS P15bk.1 Parse: empty text and length 0 -> 0 points
+PASS P15bk.1 Parse: null text -> 0 points
+PASS P15bk.1 Parse: only `length` bytes are read
+PASS P15bk.1 Parse: a line cut by `length` is judged as cut
+PASS P15bk.1 Decide: a mode without files is Off whatever else
+PASS P15bk.1 Decide: a bad map name
+PASS P15bk.1 Decide: no file
+PASS P15bk.1 Decide: over 64 KiB is TooLarge, exactly 64 KiB is fine
+PASS P15bk.1 Decide: no parsed point is Empty
+PASS P15bk.1 Decide: 1 usable is TooFew, 2 is Used, 128 is Used
+PASS P15bk.1 ReasonName: every value, empty out of range
+PASS P15bk.1 LineErrorName: every value, empty out of range
+PASS P15bk.1 TeamAllows: free-for-all allows every team
+PASS P15bk.1 TeamAllows: a team 0 point is for both teams
+PASS P15bk.1 TeamAllows: a Rebel point only for Rebel
+PASS P15bk.1 TeamAllows: a Special Force point only for Special Force
+PASS P15bk.1 NormalizeAngle: (-180, 180]
+PASS P15bk.1 ViewFor: a 10-column point uses columns 8-10 (view pitch -3, not body pitch 10)
+PASS P15bk.1 ViewFor: a 6-column point uses its body angles, never disagrees
+PASS P15bk.1 ViewFor: pitch 120 -> 89 and -95 -> -89, flagged
+PASS P15bk.1 ViewFor: pitch 89 is not clamped
+PASS P15bk.1 ViewFor: a view roll becomes 0, flagged
+PASS P15bk.1 ViewFor: a body roll is flagged too
+PASS P15bk.1 ViewFor: a zero roll is not flagged
+PASS P15bk.1 ViewFor: body yaw 10 / view yaw 12 disagree
+PASS P15bk.1 ViewFor: body yaw 10 / view yaw 10.5 agree
+PASS P15bk.1 ViewFor: 179 and -179 are 2 degrees apart (wrap-around)
+PASS P15bm.1 Decide: stay -1 -> Keep at any time
+PASS P15bm.1 Decide: a tiny negative stay -> Keep
+PASS P15bm.1 Decide: stay 5, died 100, now 101 -> HideAt 105
+PASS P15bm.1 Decide: now == hideAt (the boundary) -> HideNow
+PASS P15bm.1 Decide: now past hideAt -> HideNow
+PASS P15bm.1 Decide: died in the future (clock reset) -> HideAt diedAt + stay
+PASS P15bm.1 Decide: NaN or infinite now / diedAt / stay -> Keep
+PASS P15bm.1 Decide: stay 0 -> HideNow at once
+PASS P15bm.1 ActionName: each value and an out-of-range one
+PASS P15bm.1 kCorpseStaySeconds is 5 and shorter than the 7 s respawn (the body is gone before the respawn)
+tf_mode_selftest: 270 passed, 0 failed
+P15CI7 END 

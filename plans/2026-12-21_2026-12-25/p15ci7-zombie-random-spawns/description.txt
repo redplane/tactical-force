@@ -1,0 +1,18 @@
+P15ci.7: Zombie mode spawns players at random from the CSDM spawn file (Must)
+
+Request (human, 2026-12-24): "Also, same to team deathmatch, zombie mode will spawn player randomly. It will use the same spawn spot file."
+Replaces answer Z9 of P15ci ("a human spawns on his look team's spawn points"). A follow-up the same day withdrew the GitHub download of missing
+files: "just refer to csdm folder to copy it". Spawn files keep coming only from the CSDM folder copy of scripts\import-dev-assets.bat.
+Depends on: P15ci.1 (the Zombie game play), P15bk.1 (the spawn files). Multiplayer only (the Zombie game play is multiplayer only).
+
+USER STORY
+As a player in a Zombie match, I want everybody to spawn at random places of the map, as in team deathmatch, so that humans cannot camp a known base and
+zombies do not start in a fixed spot.
+
+ACCEPTANCE CRITERIA
+- Given a Zombie match on a map with a valid maps/<map>.spawns.cfg, then every spawn (a human at round start, a zombie after infection, a respawn) is a
+  random point of that file, whatever the point's team column says; the same points as team deathmatch, the same view angles, the same world checks.
+- Given a map with no usable file (missing, empty, too few points), then the Zombie match spawns on the map's spawns as before (the look team's).
+- The look (Rebel or Special Force model) is unchanged; only where a player spawns changes.
+- Team deathmatch and free-for-all behave exactly as before; single-player is unchanged (no Zombie game play, no file).
+- The spawn files reach a dev install only through the CSDM folder copy (TF_CSDM_SPAWNS_DIR, :csdmspawns); nothing is downloaded or committed.

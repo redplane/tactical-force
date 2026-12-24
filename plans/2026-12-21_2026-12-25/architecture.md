@@ -792,6 +792,10 @@ Scope and rules
   as a human; a player who joins during the countdown spawns as a human, later he waits for the next round. *Recommended: yes.*
 - [x] **Z9 Spawn points.** A human spawns on his look team's spawn points (Rebel: info_player_deathmatch, Special Force: info_player_start); the
   reference used random CSDM spawns. *Recommended: the look team's spawns.*
+  **CHANGED by the human 2026-12-24 (task P15ci.7, `p15ci7-zombie-random-spawns`): "same to team deathmatch, zombie mode will spawn player randomly. It will use the
+  same spawn spot file."** Zombie spawns every player (human or zombie) at a random point of `maps/<map>.spawns.cfg` (any team column); a map with no
+  usable file keeps the look-team spawns above. The look (model) is unchanged. The file copy stays the CSDM folder copy of `import-dev-assets.bat`
+  (`TF_CSDM_SPAWNS_DIR`); no download (the human withdrew it the same day).
 
 Countdown and first zombies
 - [x] **Z10 Countdown [ref].** Centre text "Zombies appear in N" for 20..1; the sound `TFM_Zombie/CountDown/N.wav` for 10..1 from your CS RED folder
