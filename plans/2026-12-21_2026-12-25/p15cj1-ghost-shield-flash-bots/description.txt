@@ -1,0 +1,55 @@
+P15cj.1: Ghosts carry the shield and the flashbang and use them; a living ghost is immune to concussion (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-24); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15cf.6 (Ghost equipment), P15cf.10 (Rebel ghost bots), P15cf.11 (ghost run 250), P15cg.4 (shield: ghosts only), P15cg.6 (shield ghost invisible),
+P15cg.7 (one-hit kill), P15cd.2 (damage kinds: concussion = DMG_CONCUSSION = DMG_SONIC, the flashbang).
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, P15cf decision 14; bots are multiplayer only). Single-player and the other game
+plays are unchanged (a smoke check).
+
+THE HUMAN'S REQUEST (2026-12-24, verbatim):
+"In ghost mode (played in cs_italy_cz), I didn't see ghost equip shield and flashgrenade. I want ghost immune to conclusion damage, that means it cannot be blind by flash. 70% ghost will carry shield, aggressive bot will approach the special force by equip shield as backweapon when head it back to special force. Defensive or neutral bot will approach the special force by heading shield to the special force (if it holds shield).
+Bot must use flashgrenade to approach special force"
+
+THE ARCHITECT'S READING (to be confirmed)
+1. Bug: on cs_italy_cz in a Ghost match the ghosts (the Rebel side) were never seen with a shield or a flashbang. Find out why and fix it.
+2. "conclusion damage" = concussion damage (the flashbang's damage kind, P15cd.2). A living ghost takes no concussion damage and is never blinded or deafened by
+   a flashbang (his own, a teammate's or a Special Force player's).
+3. 70 % of the ghosts carry the ballistic shield.
+4. Approaching a Special Force player:
+   - an aggressive ghost bot (personality Rusher) carries the shield on his back (the knife in hand) and turns his back, and so the shield, toward the
+     Special Force player while he closes in;
+   - a defensive (Careful) or neutral (Normal) ghost bot that carries a shield holds it in hand, facing the Special Force player, while he closes in.
+5. A ghost bot always throws its flashbang at the Special Force player it approaches before it charges (when it carries one).
+
+USER STORY
+As a Special Force player in a Ghost match, I want the ghosts to come at me behind a shield and a flashbang, so that a ghost is a real threat even when I
+see him coming; as a ghost, I want my own side's flashbangs never to blind me.
+
+ACCEPTANCE CRITERIA (architect's draft, see the design for the numbers)
+Immunity
+- Given a living ghost within a flashbang's burst, then he takes no damage from it, sees no white flash, hears no tinnitus, his minimap is not "flashed",
+  and a ghost bot is not blinded; a Special Force player in the same burst is flashed as today.
+- Given any other concussion damage reaches a living ghost, then it does nothing. Every other damage kind reaches him as today.
+- Given a Special Force player, a dead or spectating Rebel, any other game play or single-player, then nothing changes.
+The shield share
+- Given a Ghost round starts on a de_ or cs_ map, then 70 % of the Rebel bots (rounded to the nearest whole bot) carry the ballistic shield; on an as_ map
+  none (the as_ shield ban, P15cf.6, is kept).
+- Human Rebels keep their loadout's shield rule (P15cf.6) unless the human decides otherwise (Q3).
+- Special Force players never carry a shield in a Ghost match (P15cg.4, unchanged).
+Approach
+- Given a ghost bot with the shield approaches a Special Force player who can see it, then an aggressive bot keeps the knife in hand and the shield on its
+  back, its back toward him; a defensive or neutral bot holds the shield in hand, facing him. Bullets that hit the shield are stopped as today (P15az.6).
+- Given a ghost bot without a shield, then it approaches as in P15cf.10.
+The flashbang
+- Given a ghost bot that carries a flashbang closes in on a Special Force player, then it throws the flashbang at him before its charge, with no chance roll;
+  it charges when the flashbang has gone off (or after a short wait when no throw is possible).
+- Given the ghost bot has no flashbang left, then it approaches and charges without one.
+Root cause
+- The cause of "no shield and no flashbang seen" is written down with log evidence from cs_italy_cz.
+
+ALWAYS
+- Self-tests (test build) for every pure rule (immunity, the 70 % count, the shield style per personality, the approach steps, the forced flash rule) and live
+  checks for the immunity, the shield draw and the approach / flash of a ghost bot.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch): cs_italy_cz in a Ghost match, a de_ map, an as_ map.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
