@@ -392,6 +392,20 @@ def install(rows, cz_dir, waypoint_dir, dest_dir, out=print):
 
 # ---- fetch -------------------------------------------------------------------
 
+# A waypoint file the project edits (plans/.../italy-balcony-waypoints): the manifest pins the EDITED file; `fetch` downloads the SyPB original (checked against its own hash) and runs the
+# edit script (scripts/assets/<script>.py: patch(bytes) -> bytes) on it, then checks the manifest hash.
+PATCHED_PWF = {"cs_italy_cz.pwf": ("2916c9607a1a55c777c6a0bdc2d331719ed57e457e77230acea61f2f074f35ae", "italycz_balcony")}
+
+
+def load_patch(script):
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), script + ".py")
+    spec = importlib.util.spec_from_file_location(script, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.patch
+
+
 def fetch(rows, dest_dir, commit, opener=urllib.request.urlopen, out=print):
     """Download exactly the manifest's .pwf files at the pinned commit; returns the number of failures."""
     os.makedirs(dest_dir, exist_ok=True)
@@ -411,6 +425,13 @@ def fetch(rows, dest_dir, commit, opener=urllib.request.urlopen, out=print):
             out("fetch failed: %s (%s)" % (url, e))
             failures += 1
             continue
+        if name in PATCHED_PWF:
+            orig_sha, script = PATCHED_PWF[name]
+            if hashlib.sha256(body).hexdigest() != orig_sha:
+                out("fetch hash mismatch (the SyPB original), not saved: %s" % name)
+                failures += 1
+                continue
+            body = load_patch(script)(body)
         if hashlib.sha256(body).hexdigest() != r.sha256:
             out("fetch hash mismatch, not saved: %s" % name)
             failures += 1
