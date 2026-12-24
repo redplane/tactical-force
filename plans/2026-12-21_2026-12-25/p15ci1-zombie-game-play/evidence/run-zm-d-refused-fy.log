@@ -1,0 +1,32 @@
+================================================================================
+================================================================================
+TFZOMBIE match=off map=fy_zmtest
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=b59decd49c73a0dd
+TFGAMERULES rules=multiplay deathmatch=1 mode=elimination source=setting map=fy_zmtest setting="zombie"
+TFMODE zombie refused map=fy_zmtest reason=prefix
+TFHANDSHAKE accept name="Player" version=1.0.0
+TFTEAM assign player=1 team=rebel why=auto pref=0
+TFTEAM join player=1 team=rebel reason=auto
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=elimination sp=0 map-rule=melee-only ghost=0
+TFROUND target=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFTEAM spawn player=1 team=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFLOADOUT equip player=1 why=round round=1 stripped=1 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=elimination sp=0 map-rule=melee-only ghost=0
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMISSION client result=0
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFMODE client mode=4
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+===STATE 
+TFZOMBIETEST state mp=1 setting="zombie" map=fy_zmtest matchOn=0 mode=elimination refused=1 spDowngraded=0 description="Tactical Force - Team Rounds"
+TFZOMBIETEST ok MatchOn follows multiplayer, tf_mode zombie and the map prefix
+TFZOMBIETEST ok Resolve agrees with MatchOn
+TFZOMBIETEST ok the active mode is the resolved one
+TFZOMBIETEST ok GetGameDescription says Zombie only in a Zombie match
+TFZOMBIETEST ok sv_tf_zombie follows MatchOn
+TFZOMBIETEST ok sv_tf_gameplay stays Team rounds in a Zombie match (an older menu still lists the server)
+tf_test_zombie: 6 passed, 0 failed
+================================================================================
+================================================================================

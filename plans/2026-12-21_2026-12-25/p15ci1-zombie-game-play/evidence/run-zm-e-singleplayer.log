@@ -1,0 +1,20 @@
+================================================================================
+================================================================================
+TFZOMBIE match=off map=de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Deathmatch" id=31ae55a7de67b078
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=setting map=de_dust2_cz setting="zombie"
+TFMODE singleplayer: zombie is multiplayer only, using classic map=de_dust2_cz source=setting
+TFHANDSHAKE accept name="Player" version=1.0.0
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_ballisticshield,weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_ballisticshield mode=classic sp=1 map-rule=full ghost=0
+TFMODE client mode=0
+===STATE 
+TFZOMBIETEST state mp=0 setting="zombie" map=de_dust2_cz matchOn=0 mode=classic refused=0 spDowngraded=1 description="Tactical Force"
+TFZOMBIETEST ok MatchOn follows multiplayer, tf_mode zombie and the map prefix
+TFZOMBIETEST ok Resolve agrees with MatchOn
+TFZOMBIETEST ok the active mode is the resolved one
+TFZOMBIETEST ok GetGameDescription says Zombie only in a Zombie match
+TFZOMBIETEST ok sv_tf_zombie follows MatchOn
+TFZOMBIETEST ok sv_tf_gameplay stays Team rounds in a Zombie match (an older menu still lists the server)
+tf_test_zombie: 6 passed, 0 failed
+================================================================================
+================================================================================

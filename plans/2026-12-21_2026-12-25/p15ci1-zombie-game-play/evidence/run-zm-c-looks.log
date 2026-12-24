@@ -1,0 +1,59 @@
+================================================================================
+================================================================================
+TFZOMBIE match=on map=de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=f5b150a5b2f50354
+TFGAMERULES rules=multiplay deathmatch=1 mode=zombie source=setting map=de_dust2_cz setting="zombie"
+TFHANDSHAKE accept name="Player" version=1.0.0
+TFZOMBIE assign player=1 look=sf why=choice
+TFTEAM join player=1 team=sf reason=choice
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(256 2464 -88)
+TFZOMBIE equip player=1 removed=weapon_ballisticshield
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=zombie sp=0 map-rule=full ghost=0
+TFROUND target=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(160 2464 -88)
+TFZOMBIE equip player=1 removed=weapon_ballisticshield
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=zombie sp=0 map-rule=full ghost=0
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMISSION client result=0
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFMODE client mode=6
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFMODELSOUND weapons/usp_cloth.wav
+TFMODELSOUND weapons/usp_slideback.wav
+TFMODELSOUND weapons/usp_sliderelease.wav
+TFZOMBIE look player=2 look=rebel reason=bot
+TFTEAM join player=2 team=sf reason=bot
+TFZOMBIE spawn player=2 side=Human look=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFZOMBIE look player=3 look=sf reason=bot
+TFTEAM join player=3 team=sf reason=bot
+TFZOMBIE spawn player=3 side=Human look=sf class=info_player_start origin=(256 2112 -88)
+TFROUND late-join player=2 into=9.9 spawn=1
+TFROUND late-join player=3 into=9.9 spawn=1
+===LOOKS 
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(64 2112 -88)
+TFZOMBIETEST player=1 name=Player team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=2 side=Human look=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFZOMBIETEST player=2 name=India team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=3 side=Human look=sf class=info_player_start origin=(448 2240 -88)
+TFZOMBIETEST player=3 name=Sierra team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIETEST looks humans=3 rebel-look=1 sf-look=2
+tf_test_zombie: 15 passed, 0 failed
+================================================================================
+================================================================================

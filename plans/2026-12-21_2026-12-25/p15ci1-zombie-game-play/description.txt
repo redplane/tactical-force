@@ -1,0 +1,42 @@
+P15ci.1: The Zombie game play: Create Server, the vote, the mode, the two sides and the human looks (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-24: the request went straight to the architect, no product-owner pass). The product
+owner may reword it once the human has answered Z1 to Z35 (../architecture.md, section P15ci).
+Feature: the human's request of 2026-12-24 (verbatim in ../architecture.md, section P15ci).
+Depends on: none (builds on the game plays P15bs.2 / P15cf.2, the map rule P15cd.1, the vote, CTeamRoundModeBase).
+Single-player / multiplayer: MULTIPLAYER ONLY (Z1, recommended). Single-player must be unchanged.
+
+USER STORY
+As a host, I want to start a Zombie match from Create Server (and have players vote for it) so that we can play humans against zombies on our maps,
+each human keeping the Rebel or Special Force look of the team he joined.
+
+ACCEPTANCE CRITERIA
+- Given the Create Server screen, then its game play list offers five entries: Default, Team Deathmatch, Free For All, Ghost and Zombie (Z4). The
+  choice is saved and restored like the others; Zombie uses the round settings (round time default 3:00, Z5; the Rounds target; bots; spectate).
+- Given Zombie is selected, then the map list offers only the maps of Z2 (recommended: de_, cs_, as_ and zm_).
+- Given the end-of-match vote, then Zombie can be voted (Z3) and its map stage follows the same map rule (the current map first when it fits).
+- Given a Zombie match, then the two sides are Human and Zombie (the scoreboard, the team score and every team name say so); the team menu picks the
+  human look only (Rebel or Special Force; auto-assign: the smaller look), and a human wears the model of his look (Z8).
+- Given a round starts, then every player on a side spawns as a human on his look team's spawn points (Z9), with no freeze time (Z5); humans never
+  hurt humans.
+- Given the map has a mission (de_ bomb sites, as_ escape zone and VIP), then it is switched off: no C4 is given, no VIP is drawn, the sites and the
+  zone do nothing (Z2).
+- Given nobody is a zombie yet (this task has no zombies), then the round ends when the clock runs out: Humans win (Z7). A match is playable end to end.
+- Given anybody, then no shield is carried in a Zombie match: a shield Primary is removed from a human's loadout, bots carry none, a shield cannot be
+  picked up (Z25).
+- Given a joining client or the server browser, then the game play shows as Zombie.
+
+EDGE CASES
+- An older saved Create Server setting still loads; a saved Zombie with a map that does not fit is corrected to a fitting map.
+- tf_mode zombie on a map that does not fit (console only) plays that map's Default mode and logs why.
+- Single-player with tf_mode zombie: classic, as every team mode.
+- tf_version.h is not changed (P15ax.1).
+
+OUT OF SCOPE
+- The countdown, the first zombies, infection, the zombie itself and its skill (P15ci.2 to P15ci.4); bots' Zombie tactics (P15ci.5, P15ci.6).
+
+ALWAYS
+- Self-tests: five game plays; MapFits for Zombie; the vote; Resolve( "zombie" ); the side and look rules; the round decision with no zombie.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): Create Server with Zombie and its map list;
+  a round on a de_ and an as_ map with bots (Rebel-look and Special Force-look humans on one side, the mission off, Humans win at the clock); the vote
+  offering Zombie; a real-build smoke run (+tf_mode zombie) and an unchanged single-player smoke run.

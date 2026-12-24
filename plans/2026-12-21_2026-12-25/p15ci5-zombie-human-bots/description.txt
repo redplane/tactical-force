@@ -1,0 +1,38 @@
+P15ci.5: Human bots in a Zombie match: hunt or hold, camp spots, groups, distance and fire mode (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-24, no product-owner pass); the product owner may reword it after Z1 to Z35.
+Feature: the human's request of 2026-12-24 (../architecture.md, section P15ci), the bot paragraph for the human side.
+Depends on: P15ci.3 (the countdown phase, infection events, the round decision).
+Single-player / multiplayer: multiplayer only (bots exist only in multiplayer, 2026-12-03).
+
+USER STORY
+As a player in a Zombie match with bots, I want the human bots to behave like soldiers holding out against zombies (taking a good spot during the
+countdown, sticking together, keeping their distance, hunting according to their character) so that a match with bots is a real fight.
+
+ACCEPTANCE CRITERIA (values from Z26-Z30, recommended)
+- Given the bot characters, then Aggressive = Rusher, Neutral = Normal, Defensive = Careful (Z26).
+- Given the countdown, then human bots form groups of up to 4 and move to a camp spot: a "zombie-mode human camp" waypoint when the map's waypoints
+  have one, else a high cover or sniper spot of the navigation mesh with few ways in; they arrive and stand or crouch there together (Z29).
+- Given the countdown ends, then each human bot rolls once: a hunter (Aggressive 80 %, Neutral 50 %, Defensive 20 %) leaves his group to seek the
+  zombies (the last seen or heard one); a holder stays at the group's spot; a holder whose group is all gone rolls once more (Z27).
+- Given a zombie closer than 8 m, then the bot backs away while firing (never off a ledge, never into another zombie) (Z30).
+- Given the bot's weapon has fire modes: alone (fewer than 2 living humans within 6 m) it fires burst, else semi-auto, an auto-only weapon in short
+  bursts of 2-3; grouped it fires full auto (Z30). Shotguns, pistols and sniper rifles keep today's rules.
+- Given zombies in range, then human bots throw frag grenades and flashbangs at them under today's bot grenade rules (every grenade now hurts
+  zombies, Z17 as answered 2026-12-24), never when a human stands within the grenade's radius of the aim point.
+- Given a Neutral bot is infected in 2 rounds of the same match, then it is Defensive for the rest of the match (until the map changes) (Z28).
+- Given a human bot is infected, then from that moment the zombie rules of P15ci.6 drive it.
+
+EDGE CASES
+- A map with no waypoint camp flags and no saved mesh spots (the bot holds where it is, with its group); a spot taken by another group; a group
+  member infected on the way; the countdown too short to reach the spot (the group stops where it is at 0).
+- Hard / expert crouch rule (P15cf.5) and the spacing rule (P15bb.5, 4 m) still apply; 4 m spacing fits inside the 6 m group.
+
+OUT OF SCOPE
+- Zombie bots (P15ci.6); any change to bots in the other game plays.
+
+ALWAYS
+- Waypoints always win (P15cb): TestNavSourcePriority passes; the evidence runs on a map with a .pwf.
+- Self-tests: the hunt roll, the personality drift, grouped / alone, the fire mode table, the back-away rule, the camp spot score.
+- Evidence (test build): a match with 8+ bots on de_dust2_cz: TFBOTZ lines (groups, spots, rolls, mode switches, backing away, drift), screenshots of a
+  group at its spot. Real-build smoke; single-player unchanged.
