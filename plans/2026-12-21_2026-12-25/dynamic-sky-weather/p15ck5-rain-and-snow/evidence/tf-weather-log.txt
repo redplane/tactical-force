@@ -1,0 +1,15 @@
+892:tf_weather_selftest: 44 passed, 0 failed
+893:weather columns: 784 cells, 256 open, 0 mismatches
+894:PASS weather: the open-sky cells are exactly the courtyard (256 cells of 64 u), nothing under the room roof, in the tunnel or in a solid
+895:PASS weather: an open cell starts its drops just under the sky (z 760 to 800, the top of the sky ceiling)
+896:weather drops from the room: 420 of 2000 made, 0 in the room, 0 under the floor
+897:PASS weather: 2000 candidates around a viewer in the room: none ends inside the room, all end on the courtyard floor or a crate
+898:PASS weather: a trace from inside the room never reports Open
+899:PASS weather: openness is 0 in the room and in the tunnel, 1 in the middle of the courtyard
+900:weather trace through a player at z=36: normal trace ends z=0.0 (ent 0), world-only ends z=0.0 (ent 0)
+901:PASS weather: a world-only down trace through a player ends on the floor, not on him
+903:tf_weather_columns_test: 6 passed, 0 failed
+912:TFWEATHERSTATS tf=1 mode=0 dps=5500 drops=1766 fx=0 spawned=1200 dropped=1714 cells_resolved=728 openness=1.00 smoothed=1.00 rainvol=0.350 windvol=0.000
+918:TFWEATHERSTATS tf=1 mode=0 dps=5500 drops=1157 fx=0 spawned=1221 dropped=2964 cells_resolved=728 openness=0.20 smoothed=0.20 rainvol=0.140 windvol=0.000
+924:TFWEATHERSTATS tf=1 mode=0 dps=5500 drops=337 fx=0 spawned=420 dropped=3606 cells_resolved=728 openness=0.00 smoothed=0.00 rainvol=0.087 windvol=0.000
+928:TFWEATHERSTATS tf=1 mode=0 dps=5500 drops=579 fx=0 spawned=800 dropped=4637 cells_resolved=772 openness=0.00 smoothed=0.00 rainvol=0.087 windvol=0.000
