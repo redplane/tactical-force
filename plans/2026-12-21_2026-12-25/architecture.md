@@ -617,3 +617,254 @@ assertion changes.
 - **Overlap:** with P15cg.1 only `server/bot/tf_bot_manager.cpp` (P15cg.4 edits `ShieldsOn` alone; P15cg.1 does not list the file) and
   `TACTICAL_FORCE.md`; the P15cg.4 self-tests go into `client/tf_ghost_selftest.cpp`, not P15cg.1's `tf_bot_selftest.cpp`. No shared file with P15cg.2 /
   P15cg.3 beyond `tf_ghost_rules` / `tf_ghost_server`, both already merged at `tf-base-340`.
+
+## P15ci: the Zombie game play, Classic zombie first (architect, 2026-12-24)
+
+**Status: ANSWERED by the human 2026-12-24 (relayed by the coordinator): Z14 and Z17 changed, every other question approved as recommended
+(Z20 = v_NANO_KNIFE, Z24 = the T key, Z35 confirmed). P15ci.1 and P15ci.3 to P15ci.6 are ready; P15ci.2 is ready but waits for the human's
+re-sequenced hand model.** The human handed this request straight to the architect (no product-owner pass), so this section holds the request, the
+answered questions and the task split; each `p15ci*` folder has a `description.txt` **drafted by the architect** (the product owner may reword it)
+and an `architecture-design.md` updated to the final answers. Code read at fork
+`2e89c58b` (`tf-base-347`), hl `93f4973`. No production code.
+
+### Request (human, 2026-12-24, verbatim)
+
+> I want to add Classic zombie game play, there will be 2 teams, Human and zombie. Human can be rebel model or Special Force model (base on the team
+> player joins at the beginning of game).
+> When the round starts, there will be count down from 20 seconds to allow human to find high or choke points, once the count down reaches 10, the
+> count down sound will be played.
+>
+> For bot behavior, in zombie gameplay, base on characteristic of bot : Aggressive, Neutral, Defensive. Aggressive will hunt the zombie (80%), Neutral
+> will hunt the zombie (50%) and Defensive will hunt (20%). If neutral bot becomes infected more frequent, they will change to defensive
+> characteristic. Bot will prefer standing/crouching with each other to utilize the fire power. They will keep the distance between zombie, they will
+> try to use Burst shot or semi-auto shot to keep distance. When they go together, they will change to full-auto to try to kill zombie.
+> For zombie, at the beginning, they will try to do surprise attack because they are outnumbered than human. Once they are crowded enough (40% of total
+> number), they will try to attack in swarm to utilize their number. If they got hurt too much, they will flee to safe point to recover the HP. They
+> only try to attack to death if they don't have any chance to flee.
+>
+> Refer GamePlay_ZombieMod1 in C:\Users\Techbank Software\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\addons\amxmodx\scripting\examples\TFM.
+>
+> For now, I just need to have classic zombie, in future, we can have more zombie classes.
+> Human and zombie cannot use shield, zombie can only be equiped with knife (zombie hand model). Classic zombie will have the movement speed to 250
+> (while running) and can be increased to 275 while using skill.
+>
+> Bot will try to utilize the skill for each zombie class as much as possible
+> Thiis zombie game play is like a deathmatch mode, that means when zombie can infect all human, zombie will win, otherwise, human will win.
+
+### What the reference does (read only, never copied: third-party AMX Mod X, outside the repo)
+
+`GamePlay_ZombieMod1.sma` with `TFM_ZombieModMain.sma`, `MiniModule_Zombie.sma` and the class plugins (`TFM_ZbClass_Nano.sma` is the 250 u/s class):
+
+| Topic | Reference behaviour |
+|---|---|
+| Teams | Everybody spawns a human (CS Counter-Terrorist slot); a chosen zombie is moved to the Terrorist slot; the player model is reset to his own after the team move. Friendly fire and freeze time forced to 0. |
+| Countdown | 20 s ("zombie appears in N" centre text) from the round start, then the selection; a countdown sound `TFM_Zombie/CountDown/<N>.wav` plays for the numbers that have a file (1 to 10 exist). |
+| First zombies | Picked at random among the living players: 1 (up to 8 alive), 2 (9 to 15), 3 (16 to 29), 4 (30 or more); fewer than 2 alive: retry every second. A first zombie's health is the class health + 1000 per player (minus the zombies already picked), at most 9000. |
+| Infection | Only a zombie's knife (claw) infects. A hit removes the class's "armour damage" (52 for Nano) from the human's armour and does nothing else while armour is left; a hit with no armour left infects; a head hit on a human without a helmet infects at once; infecting the last human ends the round (zombies win). The infected turns in place: weapons replaced by the claw, armour 0, class health, speed, model; an "infected" sound to him and an "appear" sound to everybody; a death notice infector -> victim. |
+| Damage | Zombie vs zombie and human vs human: none. Grenade damage: none at all (`DMG_GRENADE` superseded). Gunfire pushes a zombie back (knock-back with distance fall-off, x0.75 crouched, a class factor). |
+| Round | 3 minutes from the round start; the clock running out is a human (CT) win; all zombies dead is a human win (CS elimination); 9 round wins end the match. A dead zombie does not respawn in ZM1 (ZM3 respawns them and adds +300 HP every 3 s of healing). |
+| Classes | Nano: 2500 HP, speed 250, gravity 0.9, claw 70, armour damage 52; skill (key-triggered): +30 u/s per level for 10 s, costs 500 HP (bots pay nothing), FOV 110, a speed-up sound. |
+| Zombie limits | Cannot touch armouries, weapon boxes or any non-knife weapon; zombie-only armour. |
+
+### Findings in our code (tf-base-347)
+
+| Topic | Fact |
+|---|---|
+| Mode vs overlay | Ghost is an overlay on the Default missions (`Resolution::ghost`). Zombie has its own sides, round decision and spawn rule, so it is a **mode class**: `CZombieMode : CTeamRoundModeBase` (`server/gamerules/tf_team_round_mode.h`), picked by `tf_mode zombie` only (no prefix), `tf_game_mode::Mode::Zombie` = 6 (the next TFMode wire value). |
+| Teams | `CBasePlayer::m_tfTeam` is read in 189 places over 46 files (relationship, damage, radar, name tags, scoreboard, spectating, bots). Mapping the two sides onto the two team numbers (Human = 2, the Special Force slot; Zombie = 1, the Rebel slot) makes every one of them right with no change; the joined team is kept apart as the **look team** (model and spawn points). The reference does exactly this with the CS teams. |
+| Hooks | `ITfGameMode` already has `PlayerModelKey`, `GetPlayerSpawnSpot`, `FPlayerCanTakeDamage`, `PlayerRelationship`, `CanHavePlayerItem`, `WeaponBanned`, `AllowsWorldPickup`, `FPlayerCanRespawn`, `FragDelta`, `GetMissionFacts`. |
+| Health on the wire | `delta.lst` (`game_dir/delta.lst:29`) sends `clientdata.health` in **10 signed bits** (max 511) and the HUD `Health` message is **one byte** (`server/player.cpp:772`, `client/health.cpp:101`). A 2500 to 9000 HP zombie does not fit either. `delta.lst` is a mod file (the engine is untouched) sent by the server to every client. |
+| Speed | `tf_speed::SpeedFactors`, `FactorsFromKey`, physics key `tfgh` (server `tf_ghost_server::SyncPhysKey`, client `weapon_predicting_context.cpp:156`, `PM_Duck` `playermove.cpp:1816`). A zombie needs its own key so prediction matches. |
+| Knife | The knife (`weapon_knife`, id 38, P15as) is a `CPlayerBaseMelee` context, client-predicted; `ViewModel()` / `PlayerWeaponModel()` are virtual. A zombie's hand is the knife with the class's hand model, chosen from the same physics key on both sides. |
+| Fire mode | `tf_bot::WantedMode` (P15cf.4) gives burst / semi / short bursts / auto by range band; the switch is `IN_ALT1`. A Zombie-match rule replaces the band choice by "grouped or not". |
+| Personality | `tf_bot::Personality { Normal, Rusher, Careful }` drawn 60 / 20 / 20 % (`tf_bot_profile.h:28`), `CTfBot::m_personality` is a plain member. Aggressive = Rusher, Neutral = Normal, Defensive = Careful. |
+| Camp spots | The SyPB waypoint format already has `kNodeZmHmCamp` (zombie-mode human camp, `game_shared/nav/tf_nav_types.h:50`), parsed and unused; the generated mesh has cover / sniper / ideal-sniper spots (P15cb.3). |
+| Flee / stalk | The Ghost Rebel bots (P15cf.10, P15cf.11) already flee to a spot out of sight more than 15 m away, stalk from behind, and walk when unsafe (`tf_bot_ghost`). The zombie bots reuse these rules. |
+| Handshake | A new `sv_tf_gameplay` name would make older menus drop the server ("no answer", `tf_handshake.cpp:121`). As for Ghost, an optional key `sv_tf_zombie` and `DisplayName` "Zombie". |
+| Assets | Zombie player model `models/npc/zombie/zombie.mdl` (Zombie Plague, P14r) is installed for the NPC; a player model must also sit at `models/player/zombie/zombie.mdl` (the engine's player-model rule, like terror / sas). Hand models: ZP `v_knife_zombie.mdl`, TFM `v_NANO_KNIFE.mdl` (both use CS knife sequence names, not the P15as melee set). The human's CS RED folder holds `sound/TFM_Zombie/CountDown/1..10.wav`, `INFECTED_MALE_1/2`, `ZB_APPEAR_1..5`, `SoldierWin`, `ZombieWin`, `speed_up_skill`, `HealthRegain/*`, `default_zombie/Hand_*`. |
+| Single-player | `npc_zombie` NPCs exist; bots are multiplayer only. |
+
+### Approach
+
+1. **Zombie is a fifth game play and a sixth mode** (`tf_mode zombie`), multiplayer only, round based on `CTeamRoundModeBase`.
+2. **Sides on the team numbers, the look apart.** Human = team 2, Zombie = team 1, display names "Human" / "Zombie"; `CBasePlayer::m_tfLookTeam`
+   (Rebel or Special Force, chosen in the team menu) gives the human model and the spawn points. Every team-aware system keeps working.
+3. **Pure rules in `game_shared`** (map rule, selection count, first-zombie health, infection decision, round decision, regeneration, skill clock,
+   speed factors, bot rules) with self-tests; the server applies them in `tf_zombie_server` and `CZombieMode`.
+4. **Zombie classes are a table** (`tf_zombie_class::Table`, Classic first): health, speeds, hand model, player model key, sounds,
+   regeneration, skill. A future class is one row plus its skill handler (`SkillKind`).
+5. **The zombie's hand is the knife** with the class's hand model (no new weapon id, no loadout row, no FGD item); no p_ model while a zombie.
+6. **Health over 511** gets 14 bits in `delta.lst` (max 8191, plus a clamp at 8191) and the zombie HUD number comes from a new short message.
+7. **Bots** get a Zombie-match brain layer on top of the existing one: human side (hunt or hold, camp spots, grouping, distance, fire mode),
+   zombie side (surprise, swarm, flee and heal, fight to death, skill).
+
+### Module map (fork `redplane/PrimeXT`)
+
+| Module | New / changed | Task |
+|---|---|---|
+| `game_shared/tf_zombie_rules.{h,cpp}` | new pure: map rule, sides, names, selection count, first-zombie health, infection, round decision, regeneration, countdown sound | .1, .2, .3 |
+| `game_shared/tf_zombie_class.{h,cpp}` | new pure: the class table (Classic), skill timing | .2, .4 |
+| `game_shared/tf_game_mode`, `tf_create_server`, `tf_map_vote`, `tf_handshake`, `tf_server_list` | `Mode::Zombie` (6, "zombie"), `GamePlay::Zombie`, `MapFits`, vote, `sv_tf_zombie` | .1 |
+| `server/gamerules/tf_zombie_mode.{h,cpp}` | new `CZombieMode : CTeamRoundModeBase` | .1, .3 |
+| `server/tf_zombie_server.{h,cpp}` | new: match flag, side and look, `Zombify`, `Humanize`, physics key, health clamp, regeneration, skill, sounds, logs `TFZOMBIE` | .1 to .4 |
+| `server/player.{h,cpp}` | `m_tfLookTeam`; health message for > 255 | .1, .2 |
+| `game_shared/weapons/tf_speed.{h,cpp}`, `playermove.cpp`, `client/weapon_predicting_context.cpp` | zombie factors (250 / 275), key `tfzm` | .2, .4 |
+| `game_shared/weapons/knife.{h,cpp}` | hand model per class while a zombie | .2 |
+| `game_dir/delta.lst` | `health` 10 -> 14 bits | .2 |
+| `client/tf_zombie_hud.{h,cpp}`, `client/hud_msg.cpp`, `server/user_messages.cpp` | message `TFZombie` (phase, countdown, health, skill); countdown text, zombie health, skill bar | .2, .3, .4 |
+| `menu/tf_create_server_menu.cpp`, `menu/tf_vote_menu.cpp`, `menu/tf_join_server_menu.cpp` | the fifth game play | .1 |
+| `game_shared/bot/tf_bot_zombie.{h,cpp}` | new pure: hunt roll, personality drift, grouping, distance, fire mode, camp spot score (.5); phase, target, swarm, flee, last stand, skill use (.6) | .5, .6 |
+| `server/bot/tf_bot_zombie_run.cpp`, `server/bot/tf_bot_zombie_server.h` | new CTfBot members for both sides | .5, .6 |
+| `scripts/import-dev-assets.bat` | rows for the zombie player model copy, the hand model (`call :skin`), the TFM sounds | .2, .3, .4 |
+
+### Cross-cutting rules
+
+- **Multiplayer only** (Z1): `tf_zombie_server::MatchOn()` is false in single-player (`Resolve` downgrades `zombie` like every team mode). SP smoke
+  check in every task's evidence.
+- **Speed exception (human-named):** the Classic zombie runs at 250 u/s and 275 u/s with the skill: a second named exception to "never a CS number",
+  like the ghost (P15cf.11). Derived from `tf_speed` (`kZombieClassicRunSpeed` 250, `kZombieClassicSkillSpeed` 275, factors over `kBaseMaxSpeed`);
+  CLAUDE.md's speed rule gains a "Zombie exception (P15ci)" sentence.
+- **Anti-wallhack (P13q)** unchanged: zombies and humans are sent by the P13q rule; bots may know positions (bots exemption).
+- **Version:** no `tf_version.h` change; Zombie travels as a `tf_mode` word, an optional handshake key, a physics key, a TFMode value 6 (an older
+  client draws the round HUD as team rounds) and a new user message; `delta.lst` is sent by the server.
+- **Test build only:** `tf_test_zombie*`, `tf_dev_zombie_*` (for example `tf_dev_zombie_countdown`, `tf_dev_zombie_pick <player>`) are inside
+  `#ifdef TF_DEV_TESTS`; the `TFZOMBIE ...` and `TFBOTZ ...` log lines are in both builds.
+- **Waypoints always win (P15cb):** P15ci.5 and .6 keep `TestNavSourcePriority` passing and run their bot evidence on a map with a `.pwf`.
+- **Weapon rules:** no new weapon (the hand is the knife), so no loadout row, FGD item, ballistics row or back row; the hand model obeys the melee
+  animation set and `TestMeleeModelsComplete` covers every class's hand model.
+
+### Tasks (dependency order)
+
+| # | Folder | Depends on | Status |
+|---|---|---|---|
+| P15ci.1 | `p15ci1-zombie-game-play` | none | ready |
+| P15ci.2 | `p15ci2-classic-zombie` | .1 | ready; cannot be finished until the human delivers `v_NANO_KNIFE.mdl` re-sequenced to the melee set (skins folder, `zombie-classic`) |
+| P15ci.3 | `p15ci3-zombie-countdown-infection` | .1, .2 | ready |
+| P15ci.4 | `p15ci4-zombie-skill` | .2 | ready |
+| P15ci.5 | `p15ci5-zombie-human-bots` | .3 | ready |
+| P15ci.6 | `p15ci6-zombie-bots` | .3, .4 | ready |
+
+A match is playable by humans after .3; .4 adds the skill; .5 and .6 make the bots play it. .5 and .6 share `server/bot/tf_bot_brain.cpp`: build in order.
+
+### Existing self-tests that change (Z35: confirmed by the human 2026-12-24)
+
+| Task | Test | Change |
+|---|---|---|
+| P15ci.1 | `client/tf_create_server_selftest.cpp:170` | `(int)GamePlay::Count == 4` -> 5, the name list adds "Zombie" |
+| P15ci.1 | `client/tf_map_vote_selftest.cpp:79, 85` | the play options of the full list / one as_ map: 4 -> 5 (Zombie last) |
+| P15ci.1 | `client/tf_map_vote_selftest.cpp:161` | `kMaxPlayOptions == 4` -> 5 and `PlayOptions( { "de_x" } ).back() == Ghost` -> `Zombie` |
+
+No other existing assertion changes: the delta.lst width, the speed factors and the bot rules enter through new constants, new keys and new
+functions with defaults.
+
+### Decisions of the human (2026-12-24)
+
+- **Z14 (changed):** armour never prevents infection. Every zombie hit (slash or stab, any hit group, armoured or not) infects the human at once; no
+  armour removal step, no helmet rule. The class table has no armour-damage field.
+- **Z17 (changed):** every grenade hurts zombies, the frag grenade and the flashbang alike; the flashbang still blinds. A human's grenade never hurts a
+  human.
+- **Flashbang damage to a zombie (architect's decision under Z17, 2026-12-24; the human may correct it):** the existing flashbang damage, unchanged,
+  no zombie multiplier: up to 15 HP (`FLASHBANG_MAX_DAMAGE`) at the blast, linear to 0 at 15 m, reduced by walls, damage kind Concussion. Armour
+  (P15cd.2): concussion is never absorbed and wears nothing; a zombie has armour 0 anyway, so the rule changes nothing. Knock-back (P15cd.3):
+  concussion pushes 0, so a flashbang never moves a zombie. 15 HP is 0.6 % of a Classic zombie's 2500 HP: the flashbang stays a blinding tool, the
+  frag (up to 150 HP, 8 m) is the damage grenade. A zombie-only multiplier is the one change if the human wants more.
+- **Bots and grenades:** human bots throw frags and flashbangs at zombies under the existing bot grenade rules (no throw with a human within the
+  radius of the aim point); zombie bots step out of a live frag's radius unless in a last stand or about to hit (P15ci.5 D5.7a, P15ci.6 D6.6a).
+- **Every other question:** approved as recommended; Z20 = TFM `v_NANO_KNIFE.mdl` (the human re-sequences it), Z24 = the T key, Z35 confirmed.
+
+### Questions for the human (Z1 to Z35; answered 2026-12-24, see above)
+
+Borrowed from the reference: Z5, Z6, Z10-Z18, Z22-Z24 (marked **[ref]**).
+
+Scope and rules
+- [x] **Z1 Single-player.** Zombie is multiplayer only (like Ghost); single-player keeps its zombie NPCs and is unchanged. *Recommended: yes.*
+- [x] **Z2 Maps.** Which maps does Zombie play? *Recommended: de_, cs_ and as_ (the Team Deathmatch / FFA / Ghost rule) plus zm_ maps when
+  installed; the map's mission is switched off (no C4, no VIP, bomb sites and escape zones do nothing). fy_ and aim_ no.*
+- [x] **Z3 Vote.** Zombie is a fifth game play in the end-of-match vote with the same map rule (the current map first when it fits). *Recommended: yes.*
+- [x] **Z4 Name.** "Zombie" in Create Server, the vote and the server list; the class shown as "Classic". *Recommended: yes.*
+- [x] **Z5 Round and match [ref].** Round time 3:00 including the 20 s countdown (Create Server's round time field, default 3:00 for Zombie); no
+  freeze time; the match ends by the Create Server Rounds setting (the reference: 9 wins). *Recommended: yes.*
+- [x] **Z6 "Like deathmatch" [ref ZM1].** A killed zombie does not respawn in the round (Classic = ZM1); a human killed by the world (a fall) waits for
+  the next round. Respawning zombies would be a later game play (ZM3). *Recommended: no respawn.*
+- [x] **Z7 Winning [ref].** Zombies win when every human is infected or dead (infecting the last human ends the round); humans win when the clock
+  runs out with a human alive, or when every zombie is dead after the selection (also when the last zombie leaves). *Recommended: yes.*
+- [x] **Z8 Joining.** The team menu picks only the human look (Rebel or Special Force; auto-assign: the smaller look); everybody starts the round
+  as a human; a player who joins during the countdown spawns as a human, later he waits for the next round. *Recommended: yes.*
+- [x] **Z9 Spawn points.** A human spawns on his look team's spawn points (Rebel: info_player_deathmatch, Special Force: info_player_start); the
+  reference used random CSDM spawns. *Recommended: the look team's spawns.*
+
+Countdown and first zombies
+- [x] **Z10 Countdown [ref].** Centre text "Zombies appear in N" for 20..1; the sound `TFM_Zombie/CountDown/N.wav` for 10..1 from your CS RED folder
+  (imported by `import-dev-assets.bat`, never committed). *Recommended: yes.*
+- [x] **Z11 Too few players [ref].** At 0 with fewer than 2 living players, wait ("Waiting for players") and pick as soon as there are 2.
+  *Recommended: yes.*
+- [x] **Z12 How many first zombies [ref].** 1 (up to 8 living players), 2 (9-15), 3 (16-29), 4 (30-32), random among the living, humans and bots
+  alike; the previous round's first zombies are skipped when possible. *Recommended: yes.*
+- [x] **Z13 Zombie health [ref].** Classic 2500 HP (the reference's 250 u/s class); a first zombie: 2500 + 1000 per other player, at most 8000 (the
+  reference's 9000 does not fit the 14-bit health of the design; 8191 is the wire limit). No armour. *Recommended: yes.*
+
+Infection and damage
+- [x] **Z14 Infection rule [ref]. ANSWER (changed): every zombie hit infects at once, armour and helmet ignored.** Asked: A zombie's hit on an armoured human removes 52 armour points and nothing else; a hit on a human with no armour
+  left, or a head hit on a human without a helmet, infects at once; slash and stab alike. (Alternative: every hit infects.) *Recommended: the
+  reference rule.*
+- [x] **Z15 The infected's weapons.** Removed (not dropped), armour 0. (Alternative: dropped for the humans.) *Recommended: removed.*
+- [x] **Z16 Infection effects [ref].** In place (same spot and view, no respawn); class health; the "infected" sound to him and an "appear" sound to
+  everybody; the kill feed shows infector -> victim with the hand icon; +1 frag to the infector, no death for the victim. *Recommended: yes.*
+- [x] **Z17 Grenades. ANSWER (changed): every grenade hurts zombies, frag and flashbang alike (flashbang: up to 15 HP concussion, above).** Asked: The reference blocks all grenade damage. *Recommended: frag grenades hurt zombies (P15cd.2 explosion rules), the flashbang
+  blinds zombies (bots too); humans never hurt humans.*
+- [x] **Z18 Knock-back.** The reference pushes zombies back hard with gunfire. *Recommended: keep the real-unit P15cd.3 knock-back (0.25 m/s at most)
+  for now; a later class can name its own.*
+- [x] **Z19 Score and kill cam.** The top score counts Human / Zombie round wins; +1 frag for a human who kills a zombie; a killed zombie gets the
+  personal kill cam; an infection has no kill cam; the final kill cam plays when the round ends by the last zombie's death. *Recommended: yes.*
+
+The Classic zombie
+- [x] **Z20 Models.** Player model: the Zombie Plague `zombie.mdl` already imported for the NPC (also installed as `models/player/zombie/zombie.mdl`).
+  Hand model: which one, ZP `v_knife_zombie.mdl` or TFM `v_NANO_KNIFE.mdl`? Either must be re-sequenced by you to the 6-sequence melee set
+  (`idle`, `slash`, `draw`, `stab_start`, `stab_release`, `holster`) and placed in the skins folder as `zombie-classic`. *Recommended: v_NANO_KNIFE.*
+- [x] **Z21 Hand = knife.** The zombie's hand is the knife (`weapon_knife`) with the class's hand model, no model in the third-person hand; its sounds
+  are the TFM `default_zombie/Hand_*` sounds; zombies pick nothing up. *Recommended: yes.*
+- [x] **Z22 Walk, crouch, jump [ref].** Run 250, walk 68.75 (silent); crouch like the ghost (54 u/s, silent) so a zombie can sneak; normal gravity
+  (the reference's 0.9 not used). *Recommended: yes.*
+- [x] **Z23 Healing [ref ZM3].** Needed for "flee to recover": after 3 s unhurt and standing still, +300 HP every 3 s up to his start health, with the
+  TFM "regain" sound. *Recommended: yes.*
+
+The skill
+- [x] **Z24 Classic skill [ref].** Sprint to 275 u/s for 10 s, costs 500 HP (refused at 500 HP or less; bots pay too), cooldown 20 s after it ends,
+  the TFM `speed_up_skill.wav` sound, a remaining-time bar; no FOV change. Key: the fire-mode key (T), which a zombie has no other use for; or a new
+  bindable "zombie skill" key in Options? *Recommended: the T key, the values above.*
+
+Shields and loadouts
+- [x] **Z25 Equipment.** No shield for anybody (human loadouts lose a shield Primary, bots carry none); humans keep the rest of their loadout
+  (grenades, armour) and may pick up guns; zombies only the hand. *Recommended: yes.*
+
+Bots, human side
+- [x] **Z26 Personalities.** Aggressive = Rusher, Neutral = Normal, Defensive = Careful (drawn 20 / 60 / 20 % as today). *Recommended: yes.*
+- [x] **Z27 Hunting.** A hunter leaves his group to seek the zombies (towards the last seen or heard one); a holder stays with his group at its spot.
+  Rolled once per round at the end of the countdown: 80 / 50 / 20 %; a holder whose group is all gone rolls once more. *Recommended: yes.*
+- [x] **Z28 Neutral -> Defensive.** A Neutral bot infected in 2 rounds of the same match becomes Defensive until the map changes (Zombie matches
+  only). *Recommended: yes.*
+- [x] **Z29 Countdown spots.** During the 20 s human bots form groups of up to 4 and go to a camp spot: the waypoint flag "zombie-mode human camp"
+  when the map's waypoints have it, else a high cover / sniper spot of the navigation mesh with few ways in. *Recommended: yes.*
+- [x] **Z30 Grouped, distance, fire mode.** "Grouped" = 2 or more living humans within 6 m; a bot backs away from a zombie closer than 8 m (never off
+  a ledge); alone: burst (if the weapon has it), else semi-auto, an auto-only weapon in short bursts of 2-3; grouped: full auto (if the weapon has
+  it). Shotguns, pistols and snipers keep today's rules. *Recommended: yes.*
+
+Bots, zombie side
+- [x] **Z31 Surprise and swarm.** Surprise while zombies are under 40 % of the living players: pick the most isolated human, approach out of sight
+  (walk or crouch, silent, within 20 m), rush at 5 m or when seen. Swarm at 40 % or more: gather out of sight near the target group (until 3 zombies
+  are there or 10 s pass) and rush together. *Recommended: yes.*
+- [x] **Z32 Flee and last stand.** Flee below 30 % of his start health to a spot out of every human's sight more than 15 m away (the Ghost rule), stand
+  still and heal to 80 %; fight to the death when no such spot can be reached without passing within 5 m of a human, or a human is within 3 m and
+  the way out is blocked. *Recommended: yes.*
+- [x] **Z33 Skill use.** A zombie bot sprints whenever the skill is ready and his health after the cost stays above the flee level: for the last 15 m
+  of a rush, a swarm rush and a flee. *Recommended: yes.*
+
+Assets and tests
+- [x] **Z34 Assets.** Import from your CS RED folder (dev install only, never committed): the countdown 1-10, the infected (male / female), the
+  appear 1-5, SoldierWin / ZombieWin, speed_up_skill, RegainHealth and default_zombie hand sounds, plus the TFM zombie / soldier win images in the
+  mission-result style. *Recommended: yes.*
+- [x] **Z35 Existing tests.** Confirm the three existing self-test changes listed above (four game plays become five). *Recommended: confirm.*
+
+### Approval
+
+- [x] The human answered Z1 to Z35 on 2026-12-24 (relayed by the coordinator); the designs and their status are updated.

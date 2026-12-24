@@ -1,0 +1,79 @@
+================================================================================
+================================================================================
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE warning: hand model models/weapons/zombie-classic/v_zombie-classic.mdl is missing (the zombie hand is the knife's own v_ model)
+TFZOMBIE precache model=1 hand=0 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=choice
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE spawn player=2 side=Human look=sf class=info_player_start origin=(256 2464 -88)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-736 -704 176)
+===STEP-host-1 
+===STEP-host-2 
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=test
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=1500 why=test
+===STEP-host-3 
+===ZOMBIE-LIVE 
+===STEP-host-4 
+===KILL 
+TFZOMBIE speedkey player=2 value=0
+===STEP-host-5 
+===CORPSE-SIDE 
+===STEP-host-6 
+===CORPSE-FRONT 
+===STEP-host-7 
+===ROUND-CLOCK 
+===STEP-host-8 
+TFZOMBIE round-end winner=human why=time-up
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-736 -800 176)
+TFZOMBIE humanize player=2 reason=round
+TFZOMBIE spawn player=2 side=Human look=sf class=info_player_start origin=(160 2464 -88)
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-736 -896 192)
+===NEXT-ROUND 
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-640 -896 192)
+TFZOMBIETEST player=1 name=Player team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=2 side=Human look=sf class=info_player_start origin=(256 2112 -88)
+TFZOMBIETEST player=2 name=Oscar team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-544 -800 176)
+TFZOMBIETEST player=3 name=November team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIETEST looks humans=3 rebel-look=2 sf-look=1
+tf_test_zombie: 15 passed, 0 failed
+TFZOMBIETEST speed player=1 zombie=0 maxspeed=147.50 want=147.50 key=0
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=2 zombie=0 maxspeed=134.76 want=134.76 key=0
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=3 zombie=0 maxspeed=132.14 want=132.14 key=
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed zombies=0 others=3
+tf_test_zombie: 9 passed, 0 failed
+===NEXT-ROUND-DONE 
+===STEP-host-9 
+================================================================================
+================================================================================

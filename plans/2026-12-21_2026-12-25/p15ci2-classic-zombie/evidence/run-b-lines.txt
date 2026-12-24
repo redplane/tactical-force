@@ -1,0 +1,183 @@
+================================================================================
+================================================================================
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE warning: hand model models/weapons/zombie-classic/v_zombie-classic.mdl is missing (the zombie hand is the knife's own v_ model)
+TFZOMBIE precache model=1 hand=0 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=choice
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFZOMBIE spawn player=1 side=Human look=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE spawn player=2 side=Human look=sf class=info_player_start origin=(256 2464 -88)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-736 -704 176)
+===STEP-host-1 
+===STEP-host-2 
+===HUMAN-LOOK 
+===STEP-host-3 
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=test
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE zombify player=3 class=zombie-classic health=1200 why=test
+===STEP-host-4 
+===SPEED-STILL 
+TFZOMBIETEST speed player=1 zombie=1 maxspeed=250.00 want=250.00 key=1
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=2 zombie=1 maxspeed=250.00 want=250.00 key=1
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST speed player=3 zombie=1 maxspeed=250.00 want=250.00 key=1
+TFZOMBIETEST ok player maxspeed matches the rule
+TFZOMBIETEST ok a Classic zombie with the knife has a top speed of exactly 250 u/s
+TFZOMBIETEST ok the key tfzm is 1 exactly for a zombie
+TFZOMBIETEST ok sv_maxspeed is at least the fastest zombie speed (275)
+TFZOMBIETEST speed zombies=3 others=0
+tf_test_zombie: 10 passed, 0 failed
+===FIRSTPERSON 
+===STEP-host-5 
+===SIDE-ZOMBIES 
+===STEP-host-6 
+===FRONT-ZOMBIES 
+===STEP-host-7 
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+===STEP-host-8 
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=0 ghost=0 t=42.24
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=42.51
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=42.78
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=43.04
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=43.29
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=43.56
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=43.83
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=44.09
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=44.36
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=44.63
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=44.89
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=45.14
+===RUN 
+===STEP-host-9 
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=45.41
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=45.66
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=45.93
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=46.18
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=46.43
+TFSPEEDLOG player=1 v=250.0 u/s (6.35 m/s, 22.9 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=46.69
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=46.96
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=47.21
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=47.48
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=47.74
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=48.01
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=48.26
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=48.53
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=48.78
+===RUN-DONE 
+===STEP-host-10 
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=49.04
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=49.31
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=49.58
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=49.83
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=50.09
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=50.36
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=50.63
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=50.88
+===WALK 
+===STEP-host-11 
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=51.14
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=51.41
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=51.68
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=51.93
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=52.19
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=52.44
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=52.71
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=52.98
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=53.24
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=53.51
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=53.76
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=54.03
+TFSPEEDLOG player=1 v=68.0 u/s (1.73 m/s, 6.2 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=54.29
+===WALK-DONE 
+===STEP-host-12 
+TFSPEEDLOG player=1 v=1.6 u/s (0.04 m/s, 0.1 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=54.56
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=54.83
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=55.09
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=55.36
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=55.63
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=55.88
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=56.13
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=56.39
+===CROUCH 
+===STEP-host-13 
+TFSPEEDLOG player=1 v=34.6 u/s (0.88 m/s, 3.2 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=56.66
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=56.93
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=57.18
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=57.44
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=57.69
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=57.96
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=58.21
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=58.48
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=58.74
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=58.99
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=59.26
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=59.53
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=59.79
+TFSPEEDLOG player=1 v=54.0 u/s (1.37 m/s, 4.9 km/h) max=250 weapon=38 duck=1 ground=1 ghost=0 t=60.04
+===CROUCH-DONE 
+===STEP-host-14 
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=60.31
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=60.58
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=60.83
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=61.09
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=61.34
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=61.59
+TFSPEEDLOG player=1 v=0.0 u/s (0.00 m/s, 0.0 km/h) max=250 weapon=38 duck=0 ground=1 ghost=0 t=61.84
+===HUD 
+===STEP-host-15 
+===KILL-ZOMBIE 
+TFZOMBIE speedkey player=2 value=0
+===STEP-host-16 
+===CORPSE 
+===STEP-host-17 
+===ROUND-CLOCK 
+===STEP-host-18 
+===NEXT-ROUND 
+TFZOMBIETEST before player=1 items=3 armour=100 health=2500 team=1 model=zombie
+TFZOMBIETEST FAIL zombify: the human holds a rifle, a grenade and the knife and wears armour
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+TFZOMBIETEST ok Zombify returns true for a living human
+TFZOMBIETEST ok in place: the origin moved less than 1 u
+TFZOMBIETEST ok in place: the stance is kept
+TFZOMBIETEST ok the side is Zombie (team 1, named Zombie)
+TFZOMBIETEST ok he holds only the knife, selected
+TFZOMBIETEST ok armour 0
+TFZOMBIETEST ok no ammunition
+TFZOMBIETEST ok health and max health are the class health 2500
+TFZOMBIETEST ok the key tfzm names the Classic hand model
+TFZOMBIETEST view viewmodel=models/weapons/knife/v_knife.mdl weaponmodel=- hand-installed=0 model=zombie model-installed=1
+TFZOMBIETEST ok the view model is the class hand model (the knife's own when the hand model is not installed)
+TFZOMBIETEST ok no third-person weapon model
+TFZOMBIETEST ok the player model is the zombie's (the look model when it is not installed)
+TFZOMBIETEST ok the physics key tfzm is 1 and the ghost key is off
+TFZOMBIE pickup refused player=1 what=weapon_ak47
+TFZOMBIETEST ok a give of a rifle and a grenade is refused: he still holds only the knife
+TFZOMBIETEST ok an armoury, a weapon box and armour are refused
+TFZOMBIETEST ok the mode bans every class but melee for a zombie
+TFZOMBIETEST ok a zombie may not change his loadout or take from the world
+TFZOMBIETEST ok a loadout applied to a zombie keeps only the melee entry
+TFZOMBIETEST FAIL another player is still a human
+TFZOMBIETEST FAIL another player is still a human
+TFZOMBIETEST zombify others=2
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=test
+TFZOMBIETEST ok Humanize: the side is Human, no class
+TFZOMBIETEST ok Humanize: the look model is back
+TFZOMBIETEST ok Humanize: the key tfzm is 0
+TFZOMBIETEST humanized player=1 model=terror items=1 health=2500 max=2500
+tf_test_zombie: 21 passed, 3 failed
+===NEXT-ROUND-DONE 
+===STEP-host-19 
+TFZOMBIE round-end winner=human why=time-up
+================================================================================
+================================================================================

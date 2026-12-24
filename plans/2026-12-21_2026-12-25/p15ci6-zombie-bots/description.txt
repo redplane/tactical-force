@@ -1,0 +1,39 @@
+P15ci.6: Zombie bots: surprise, swarm, flee and heal, fight to the death, use the skill (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-24, no product-owner pass); the product owner may reword it after Z1 to Z35.
+Feature: the human's request of 2026-12-24 (../architecture.md, section P15ci), the zombie paragraph and "Bot will try to utilize the skill for each
+zombie class as much as possible".
+Depends on: P15ci.3 (infection, the phase), P15ci.4 (the skill), P15ci.5 (shared bot files; build after it).
+Single-player / multiplayer: multiplayer only.
+
+USER STORY
+As a human player in a Zombie match, I want the zombie bots to hunt like a pack (ambushes while they are few, a swarm once they are many, retreating
+to heal when hurt and fighting to the death when cornered, sprinting whenever it helps) so that surviving takes teamwork.
+
+ACCEPTANCE CRITERIA (values from Z31-Z33, recommended)
+- Given the zombies are under 40 % of the living players (surprise), then a zombie bot picks the most isolated human, approaches out of the humans'
+  sight, walks or crouches silently within 20 m, and rushes when within 5 m or when seen.
+- Given the zombies are 40 % or more (swarm), then the zombie bots pick one target group, gather out of its sight near it until 3 zombies are there or
+  10 s pass, then rush together.
+- Given a zombie bot below 30 % of its start health, then it flees to a spot out of every human's sight more than 15 m away along its path, stands
+  still and heals to 80 %, then rejoins the phase's plan.
+- Given no such spot can be reached without passing within 5 m of a human, or a human is within 3 m and the way out is blocked, then it fights to the
+  death.
+- Given the skill is ready and its health after the cost stays above the flee level, then it sprints for the last 15 m of a rush, for a swarm rush and
+  for a flee.
+- Given a live frag grenade within 8 m, then a zombie bot steps out of its radius unless it is in a last stand or within 2 m of its target; a
+  flashbang is not avoided for its small damage, and its blind works as today (Z17 as answered 2026-12-24).
+- Given a human bot infected mid-round, then it takes these rules at once.
+
+EDGE CASES
+- One zombie against one human; every human on one camp spot; a zombie bot that cannot reach any human (path blocked): it waits out of sight at the
+  nearest reachable point; the phase changes mid-gather; a fleeing bot whose spot becomes visible re-picks one.
+
+OUT OF SCOPE
+- Human bots (P15ci.5); other zombie classes' skills (the class table's future rows plug a SkillKind use rule).
+
+ALWAYS
+- Waypoints always win (P15cb): TestNavSourcePriority passes; evidence on a map with a .pwf.
+- Self-tests: phase from the counts, target choice, gather / rush, flee / heal / resume, last stand, skill use.
+- Evidence (test build): a full match with 8+ bots on de_dust2_cz: TFBOTZ lines for each state, a surprise kill, a swarm rush, a flee and heal, a last
+  stand, skill uses; screenshots of a swarm. Real-build smoke; single-player unchanged.

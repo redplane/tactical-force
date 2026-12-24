@@ -1,0 +1,38 @@
+P15ci.2: The Classic zombie: the class table, the zombie's body, hand, health, speed and healing (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-24, no product-owner pass); the product owner may reword it after Z1 to Z35.
+Feature: the human's request of 2026-12-24 (../architecture.md, section P15ci).
+Depends on: P15ci.1 (the mode, the sides, MatchOn).
+Single-player / multiplayer: multiplayer only (Z1). Single-player and the other game plays unchanged.
+
+USER STORY
+As a player who becomes a zombie, I want to look, move and fight as the Classic zombie (zombie body, zombie hands, 2500 HP, 250 u/s) so that the
+two sides play differently; and as a developer I want the zombie defined by a class table so that more classes can be added later.
+
+ACCEPTANCE CRITERIA
+- Given the class table, then it holds one row, Classic, with: health 2500 (Z13), run speed 250 u/s (the human's number), walk 68.75 u/s, crouch
+  54 u/s (Z22), the player model, the hand model (Z20: v_NANO_KNIFE re-sequenced by the human), the sounds, the healing (Z23) and the skill row (used by P15ci.4).
+- Given a player is made a zombie (in this task by the test-build command; from P15ci.3 by selection and infection), then in place, without a
+  respawn: he moves to the Zombie side; his weapons and armour are removed; he holds only the knife drawn with the Classic hand model (no model in
+  his third-person hand); he wears the zombie player model; his health is the class health; he runs at 250 u/s (client prediction agrees: no
+  stutter), walks and crouches silently.
+- Given a zombie, then he cannot pick up, be given or keep any weapon, armour or item but his hand (armouries, weapon boxes, a dropped C4).
+- Given a zombie with more than 255 HP, then his HUD shows his real health (up to the maximum of Z13) and nothing on the network wraps (no false
+  death, no negative health on the client).
+- Given a zombie stands still and unhurt for 3 s, then he heals 300 HP every 3 s up to his start health, with a sound (Z23).
+- Given a zombie is killed, then he plays a zombie death sound and his body lies on the floor; he does not respawn in the round (Z6).
+- Given the next round starts, then every zombie is a human again with his look and his loadout.
+
+EDGE CASES
+- A zombie who changes team or disconnects; a zombie on a ladder; a zombie crouched under a low ceiling when made one.
+- The hand model or the player model is missing on a dev install: the knife's own v_ model and the look model are used, and a TFZOMBIE warning is
+  logged once (no crash).
+
+OUT OF SCOPE
+- When zombies appear (the countdown, the selection) and infection (P15ci.3); the skill (P15ci.4); bots (P15ci.5, P15ci.6).
+
+ALWAYS
+- The 250 u/s run is a human-named exception to "never a CS number" (CLAUDE.md speed rule gains it, as the ghost's 250).
+- Self-tests: the class table; the speed factors and the key; the healing clock; the health clamp; TestMeleeModelsComplete covers the hand model.
+- Evidence (test build): screenshots of a zombie (third person, side) and his first-person hands; a speed log at 250 u/s; the HUD at 2500 HP;
+  healing log lines; a killed zombie lying on the floor; the next round human again. Real-build smoke run; single-player smoke unchanged.
