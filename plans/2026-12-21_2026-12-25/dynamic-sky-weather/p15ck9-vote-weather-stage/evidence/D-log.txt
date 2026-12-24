@@ -1,0 +1,15 @@
+TFWEATHER map=de_dust2_cz family=open time=dusk sky=tf_dusk1 precip=none fog=none storm=0 seed=25268 why=random
+TFVOTE stage=weather skipped why=off
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Default resultEnd=16.5
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie seconds=10
+TFVOTE vote player=1 stage=play option=1
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Default counts=1,0,0,0,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,as_oilrig,de_aztec_cz,de_chateau_cz,de_inferno_cz,de_train seconds=12 current=shown
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE finished map=de_dust2_cz play=Default weather=""
+TFNEXTMAP current=de_dust2_cz kind=de_ candidates=28 skipped=0 next=de_dust2_cz why=vote
+TFWEATHER map=de_dust2_cz family=off time=original sky=map:dust precip=none fog=none storm=0 seed=30558 why=off

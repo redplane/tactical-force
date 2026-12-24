@@ -1,0 +1,24 @@
+TFWEATHER map=de_dust2_cz family=open time=night sky=tf_overcast1 precip=rain fog=none storm=0 seed=15905 why=random
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Default resultEnd=18.0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie seconds=10
+TFVOTE vote player=1 stage=play option=1
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Default counts=1,0,0,0,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,cs_backalley,cs_office,de_airstrip_cz,de_storm,de_vertigo seconds=12 current=shown
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=weather map=de_dust2_cz play=Default times=random,original,dawn,dusk,night kinds=random,clear,rain,fog,storm seconds=10
+TFVOTE vote player=1 stage=weather option=1
+TFVOTE vote player=1 stage=weather option=6
+TFVOTE close stage=weather why=all-voted
+TFVOTE weather row=time time=random kind=random why=random-tile counts=1,0,0,0,0
+TFVOTE weather row=kind time=random kind=random why=random-tile counts=1,0,0,0,0
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE finished map=de_dust2_cz play=Default weather="random random"
+TFVOTE weather tf_weather_vote="random random"
+TFNEXTMAP current=de_dust2_cz kind=de_ candidates=28 skipped=0 next=de_dust2_cz why=vote
+TFWEATHER vote time=random kind=random
+TFWEATHER map=de_dust2_cz family=open time=original sky=map:dust precip=none fog=none storm=0 seed=22053 why=random
+TFNEXTMAP current=de_dust2_cz kind=de_ candidates=28 skipped=0 next=de_airstrip_cz why=random
+TFWEATHER map=de_airstrip_cz family=open time=dawn sky=tf_overcast1 precip=rain fog=light storm=0 seed=36847 why=forced
