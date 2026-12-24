@@ -49,7 +49,7 @@ rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder 
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...), and the pinned P228 sounds of build_p228\sound\weapons\p228 (P15ca.13). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in the total: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 405 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 428 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -1219,6 +1219,33 @@ call :row "%TFZ%\default_zombie\Hand_Stab.wav" "sound\zombie\classic\hand_stab.w
 call :row "%TFZ%\default_zombie\HandDraw.wav" "sound\zombie\classic\hand_draw.wav" 0148ce5933f0b025b3367ffe13555cdc5f89c2872c8ba8eb6a6fccd21ffc6a02
 call :row "%TFZ%\HealthRegain\RegainHealthMale-1.wav" "sound\zombie\classic\regain.wav" a162c6e11d05c158bd13da6f8a14d3563c8fbf97878c85bc77e0cc5b5180dc25
 
+rem P15ci.3 (the Zombie round): the TFM (Counter Strike RED) round sounds under sound\zombie\ and the two winner images. The countdown 1 to 10 (sound\zombie\countdown\<n>.wav), the infected cries (male / female, 2 each),
+rem the appear sounds (ZB_APPEAR_1 to 5) and the win sounds (SoldierWin = the humans, ZombieWin = the zombies); SOLDIER_WIN.tga / ZOMBIE_WIN.tga (512 x 256 TGAs like the mission images) as gfx\icons\missions\human_win.tga /
+rem zombie_win.tga. Plain rows, each on its own (a missing one is not played / not shown). Third-party, dev install only, never committed.
+call :row "%TFZ%\CountDown\1.wav" "sound\zombie\countdown\1.wav" 2ae83b2cc084b53e0ba51014e3d6d71165bf0091881cac84c09e1f83bffef45b
+call :row "%TFZ%\CountDown\2.wav" "sound\zombie\countdown\2.wav" 57077e3c541656e7f64742522dd487a2b9ce8a6c26d77ce7a945003470edd593
+call :row "%TFZ%\CountDown\3.wav" "sound\zombie\countdown\3.wav" ce0b2d1ebb4c48c78391c2a49613a76c6c05df57c8daa9b1461b5203c490ca22
+call :row "%TFZ%\CountDown\4.wav" "sound\zombie\countdown\4.wav" ed2e1f48e8b6b066d0ea6cc29560c80c4f04466d7e269c4edd72112527d33a44
+call :row "%TFZ%\CountDown\5.wav" "sound\zombie\countdown\5.wav" 033874befcd80a5598486c3c125516043f99f66d1560bff8081988863a640baf
+call :row "%TFZ%\CountDown\6.wav" "sound\zombie\countdown\6.wav" 31d5dbd457476d1988e9defbbfbb17e2b8d7b7460fac29998b04232ee228527e
+call :row "%TFZ%\CountDown\7.wav" "sound\zombie\countdown\7.wav" 261693546162f7c38f7a032023985d26d86b8dd326918cdf1f03fb6b5b792c1d
+call :row "%TFZ%\CountDown\8.wav" "sound\zombie\countdown\8.wav" 022aece7bffa23bff8a25e20d474abad18867dc9507a7fabf687ac2116b64224
+call :row "%TFZ%\CountDown\9.wav" "sound\zombie\countdown\9.wav" 9ba61a61fb2340f50124d812effbe287939668d2426a7a410602ee582b1527f0
+call :row "%TFZ%\CountDown\10.wav" "sound\zombie\countdown\10.wav" 44ceeaa5d6ffd571058884853679f88cf4feb5cc1278cdfde6a31b837b5fbd0f
+call :row "%TFZ%\INFECTED_MALE_1.wav" "sound\zombie\infected_male_1.wav" b874d1ad3cb465709a2bbe30c858cbc1a1ea633e73db66073bcd6df9805a3bcd
+call :row "%TFZ%\INFECTED_MALE_2.wav" "sound\zombie\infected_male_2.wav" 3e3d276f6ccd59c06c5b23d7cf4ebb48cc70d17b3da75e22af034134e6462d3a
+call :row "%TFZ%\INFECTED_FEMALE_1.wav" "sound\zombie\infected_female_1.wav" 56e2f69acbaf5183570a615946d5ba6774b65593d9dc7d7ddcc2d54582b47318
+call :row "%TFZ%\INFECTED_FEMALE_2.wav" "sound\zombie\infected_female_2.wav" a562e43a5a49d869cb9688d96f5108360dbe1a5a9d8523c9fcbb55a1d1aec065
+call :row "%TFZ%\ZB_APPEAR_1.wav" "sound\zombie\appear_1.wav" 109a5ab0bae94081e29dcbe580b8b1784ce41f1b7b0aeeb1ce7051448817f2a7
+call :row "%TFZ%\ZB_APPEAR_2.wav" "sound\zombie\appear_2.wav" c09438e94e7226c65ef7039e66fc1265203657d997688b198ab847e41c00dfc8
+call :row "%TFZ%\ZB_APPEAR_3.wav" "sound\zombie\appear_3.wav" 95e459ab23f802259fc237c73fed6aa2da66578d14374b728f80bb5a16c4c9e8
+call :row "%TFZ%\ZB_APPEAR_4.wav" "sound\zombie\appear_4.wav" 105f437a64eea4bbe76ddf448f8d90e5e73095e7c45b5f3ccd5c609df767ed8a
+call :row "%TFZ%\ZB_APPEAR_5.wav" "sound\zombie\appear_5.wav" 75f59eea5dbc9ffd868134cebe18d1cdb0d2d1daf648d21c63a902926ceff137
+call :row "%TFZ%\SoldierWin.wav" "sound\zombie\win_human.wav" e6cada928fa7b072794543b5d34aad23d3bee32841a4d5dc30e401883ba85623
+call :row "%TFZ%\ZombieWin.wav" "sound\zombie\win_zombie.wav" 5b2be8e1c91ce16011bddc9f672af3a289e57a41121b0adfeeed5d33a44b03fc
+call :row "%TF_TFM_TGA_DIR%\MISSION_MESSAGE\SOLDIER_WIN.tga" "gfx\icons\missions\human_win.tga" 8995805b90d009867c796d37fafd04c24d9d4d183d112b626ee297404994e553
+call :row "%TF_TFM_TGA_DIR%\MISSION_MESSAGE\ZOMBIE_WIN.tga" "gfx\icons\missions\zombie_win.tga" 7bc4977057f7914edf6945341249b3b3eb6ffea5da9b4ee0d4eb5391ad83daef
+
 rem P15g: the bomb-planted notification (NOTIFY_BOMB.tga renamed to gfx\icons\bomb_notification.tga). Plain row.
 call :row "%TF_TFM_TGA_DIR%\NOTIFY_BOMB.tga" "gfx\icons\bomb_notification.tga" e29048c3c85bf3633a44b26a6b6a1305a30e53a1032a8033dca72428d6452401
 
@@ -1334,7 +1361,7 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-echo import-dev-assets: %COPIED% of 405 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 428 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
