@@ -1,0 +1,51 @@
+PASS TestConcussionImmune: a living ghost is immune to concussion
+PASS TestConcussionImmune: a bullet, a knife, an explosion and any other damage still hurt him
+PASS TestConcussionImmune: a player who is not a living ghost (Special Force, dead, spectator, no Ghost match) is not immune
+PASS TestConcussionImmune: an out-of-range kind is never immune
+PASS TestConcussionImmune: the flashbang's damage is concussion and a ghost is immune to it
+PASS TestConcussionImmune: the frag's damage is an explosion and a ghost is not immune to it
+PASS TestConcussionImmune: a blast that also carries the concussion bit is concussion (FromBits' precedence)
+PASS TestGhostShieldCount: the share is 70 %
+PASS TestGhostShieldCount: 0 1 2 3 4 5 6 10 32 Rebel bots -> 0 1 1 2 3 4 4 7 22 carriers (rounded to the nearest)
+PASS TestGhostShieldCount: on a map that bans the shield (as_) nobody carries one
+PASS TestGhostShieldCount: a negative bot count is 0
+PASS TestGhostShieldCount: never above the number of bots, never negative
+PASS TestGhostShieldCount: a lone Rebel bot carries the shield (0.7 rounds to 1)
+PASS flash landing immune: an open bot eye and an open teammate eye refuse the landing for an ordinary thrower
+PASS flash landing immune: a ghost thrower (immune, immune teammates) takes it
+PASS flash landing immune: the enemy's eye must still see the burst, immune or not
+PASS flash landing immune: the flight must still reach it, immune or not
+PASS flash landing immune: a NaN distance is never picked
+PASS flash landing immune: the nearest valid one to the enemy wins (an unreachable nearer one is skipped)
+PASS flash landing immune: an empty list: none
+PASS flash useful: a flashbang at a target that can be flashed is useful
+PASS flash useful: a flashbang at a target that is immune to it (a living ghost) is wasted
+PASS ghost shield style: no shield -> None for every personality
+PASS ghost shield style: the aggressive bot (Rusher) keeps the shield on its back
+PASS ghost shield style: the neutral (Normal) and the defensive (Careful) bot hold it in front
+PASS ghost shield style: the names
+PASS ghost shield style: TraitName neutral / aggressive / defensive, anything else ?
+PASS ghost shield style: ZombieTraitName and TraitName agree for all three
+PASS ghost approach: no shield, no flash, not safe, 15 m -> Stalk (P15cf.10 as before)
+PASS ghost approach: waiting for the throw or the burst -> Flash, at any distance within the wait
+PASS ghost approach: the wait wins over every other rule (shield, safe, far)
+PASS ghost approach: a flashbang not thrown yet at exactly 12 m (inclusive) -> Flash
+PASS ghost approach: a flashbang, just beyond 12 m, no shield -> Stalk
+PASS ghost approach: a flashbang beyond 12 m, front shield -> ShieldFront
+PASS ghost approach: a flashbang beyond 12 m, back shield, the target aware -> ShieldBack
+PASS ghost approach: back shield, the target not aware -> Stalk (to his back, as P15cf.10)
+PASS ghost approach: safe to charge but the flashbang is not thrown: Flash first
+PASS ghost approach: the flash given up or thrown and safe -> Charge
+PASS ghost approach: no flashbang and safe -> Charge
+PASS ghost approach: front shield just beyond 4 m, no flash -> ShieldFront
+PASS ghost approach: front shield at exactly 4 m (inclusive), no flash -> Charge (the knife is drawn)
+PASS ghost approach: front shield within 4 m -> Charge
+PASS ghost approach: beyond the 20 m approach range, even with a shield -> Stalk
+PASS ghost approach: exactly 20 m, front shield -> ShieldFront
+PASS ghost approach: a back-shield bot keeps its back to an aware target all the way in (no 4 m drop)
+PASS ghost approach: a back-shield bot charges when the attack test is safe
+PASS ghost approach: a NaN distance -> Stalk
+PASS ghost approach: the step names
+PASS ghost approach: the constants (20 m, 12 m, 4 m, 3 s, 2 s)
+tf_ghost_selftest: 125 passed, 0 failed
+tf_bot_selftest: 1485 passed, 0 failed
