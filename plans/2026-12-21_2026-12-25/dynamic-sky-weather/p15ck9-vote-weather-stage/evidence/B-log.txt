@@ -1,0 +1,26 @@
+TFWEATHER map=de_dust2_cz family=open time=dusk sky=tf_dusk4 precip=none fog=none storm=0 seed=18259 why=random
+TFMAPVOTETEST options play=Ghost map=de_dust2_cz bans=0100 times=random,dusk,night kinds=random,clear,rain,fog,storm
+TFMAPVOTETEST options play=Zombie map=de_dust2_cz bans=0100 times=random,dusk,night kinds=random,clear,rain,fog,storm
+TFMAPVOTETEST options play=Default map=de_torn bans=0100 times=random,original,dawn,dusk,night kinds=random,clear,rain,fog,storm
+TFMAPVOTETEST timeline: ok weather=0 order=result>play>map>show>finished showEnd=129.0
+TFMAPVOTETEST timeline: ok weather=1 order=result>play>map>weather>show>finished showEnd=139.0
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Default resultEnd=18.2
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie seconds=10
+TFVOTE vote player=1 stage=play option=4
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Ghost counts=0,0,0,1,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,cs_office,de_crossfire,de_dust,de_inferno,de_tides_cz seconds=12 current=shown
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=weather map=de_dust2_cz play=Ghost times=random,dusk,night kinds=random,clear,rain,fog,storm seconds=10
+TFVOTE close stage=weather why=time
+TFVOTE weather row=time time=random kind=random why=none-random counts=0,0,0
+TFVOTE weather row=kind time=random kind=random why=none-random counts=0,0,0,0,0
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE finished map=de_dust2_cz play=Ghost weather="random random"
+TFVOTE mode tf_mode="ghost"
+TFVOTE weather tf_weather_vote="random random"
+TFNEXTMAP current=de_dust2_cz kind=de_ candidates=28 skipped=0 next=de_dust2_cz why=vote
+TFWEATHER vote time=random kind=random
+TFWEATHER map=de_dust2_cz family=dark time=night sky=tf_night1 precip=none fog=none storm=0 seed=9976 why=random
