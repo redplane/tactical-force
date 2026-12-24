@@ -1,0 +1,151 @@
+================================================================================
+================================================================================
+TFZOMBIE match=on map=de_dust2_cz
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=fb9a55c424c4d753
+TFGAMERULES rules=multiplay deathmatch=1 mode=zombie source=setting map=de_dust2_cz setting="zombie"
+TFHANDSHAKE accept name="Player" version=1.0.0
+TFZOMBIE assign player=1 look=sf why=choice
+TFTEAM join player=1 team=sf reason=choice
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(256 2464 -88)
+TFZOMBIE equip player=1 removed=weapon_ballisticshield
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=zombie sp=0 map-rule=full ghost=0
+TFROUND target=9
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(160 2464 -88)
+TFZOMBIE equip player=1 removed=weapon_ballisticshield
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=zombie sp=0 map-rule=full ghost=0
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMISSION client result=0
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFMODE client mode=6
+TFROUND client phase=2 left=150 round=1 winner=0 wins=0-0 limit=9
+TFMODELSOUND weapons/usp_cloth.wav
+TFMODELSOUND weapons/usp_slideback.wav
+TFMODELSOUND weapons/usp_sliderelease.wav
+TFZOMBIE look player=2 look=rebel reason=bot
+TFTEAM join player=2 team=sf reason=bot
+TFZOMBIE spawn player=2 side=Human look=rebel class=info_player_deathmatch origin=(-832 -800 176)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFTEAM join player=3 team=sf reason=bot
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-832 -896 192)
+TFZOMBIE look player=4 look=sf reason=bot
+TFTEAM join player=4 team=sf reason=bot
+TFZOMBIE spawn player=4 side=Human look=sf class=info_player_start origin=(256 2112 -88)
+TFZOMBIE look player=5 look=sf reason=bot
+TFTEAM join player=5 team=sf reason=bot
+TFZOMBIE spawn player=5 side=Human look=sf class=info_player_start origin=(64 2112 -88)
+TFROUND late-join player=2 into=10.0 spawn=1
+TFROUND late-join player=3 into=10.0 spawn=1
+TFROUND late-join player=4 into=10.0 spawn=1
+TFROUND late-join player=5 into=10.0 spawn=1
+===MATCH 
+TFZOMBIETEST state mp=1 setting="zombie" map=de_dust2_cz matchOn=1 mode=zombie refused=0 spDowngraded=0 description="Tactical Force - Zombie"
+TFZOMBIETEST ok MatchOn follows multiplayer, tf_mode zombie and the map prefix
+TFZOMBIETEST ok Resolve agrees with MatchOn
+TFZOMBIETEST ok the active mode is the resolved one
+TFZOMBIETEST ok GetGameDescription says Zombie only in a Zombie match
+TFZOMBIETEST ok sv_tf_zombie follows MatchOn
+TFZOMBIETEST ok sv_tf_gameplay stays Team rounds in a Zombie match (an older menu still lists the server)
+tf_test_zombie: 6 passed, 0 failed
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(448 2240 -88)
+TFZOMBIETEST player=1 name=Player team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=2 side=Human look=rebel class=info_player_deathmatch origin=(-736 -704 176)
+TFZOMBIETEST player=2 name=Anchor team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-736 -800 176)
+TFZOMBIETEST player=3 name=Victor team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=4 side=Human look=sf class=info_player_start origin=(256 2240 -88)
+TFZOMBIETEST player=4 name=Mike team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=5 side=Human look=sf class=info_player_start origin=(544 2240 -64)
+TFZOMBIETEST player=5 name=Whiskey team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIETEST looks humans=5 rebel-look=2 sf-look=3
+tf_test_zombie: 25 passed, 0 failed
+===SHOT-SIDE-BY-SIDE 
+===SHOT-SCOREBOARD 
+===CLOCK-12S 
+TFROUND client phase=2 left=12 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE round-end winner=human why=time-up
+TFROUND end winner=sf why=time-up round=1 score=0-1 t=40.2
+TFMISSION round=1 winner=sf success=1 failed=0
+TFROUND client phase=3 left=3 round=1 winner=2 wins=0-1 limit=9
+TFMISSION client result=1
+===AFTER-ROUNDEND 
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(160 2368 -88)
+TFZOMBIETEST player=1 name=Player team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=2 side=Human look=rebel class=info_player_deathmatch origin=(-736 -896 192)
+TFZOMBIETEST player=2 name=Anchor team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-640 -896 192)
+TFZOMBIETEST player=3 name=Victor team=2 side=Human look=rebel model=terror spawn=info_player_deathmatch
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=4 side=Human look=sf class=info_player_start origin=(352 2368 -88)
+TFZOMBIETEST player=4 name=Mike team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIE spawn player=5 side=Human look=sf class=info_player_start origin=(448 2368 -88)
+TFZOMBIETEST player=5 name=Whiskey team=2 side=Human look=sf model=sas spawn=info_player_start
+TFZOMBIETEST ok the player is on the Human side (team 2)
+TFZOMBIETEST ok the player has a look
+TFZOMBIETEST ok the player wears the model of his look
+TFZOMBIETEST ok the spawn spot is of his look's class
+TFZOMBIETEST ok the team name is Human
+TFZOMBIETEST looks humans=5 rebel-look=2 sf-look=3
+tf_test_zombie: 25 passed, 0 failed
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFZOMBIE spawn player=1 side=Human look=sf class=info_player_start origin=(256 2368 -88)
+TFZOMBIE equip player=1 removed=weapon_ballisticshield
+TFLOADOUT equip player=1 why=round round=2 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=zombie sp=0 map-rule=full ghost=0
+TFZOMBIE spawn player=2 side=Human look=rebel class=info_player_deathmatch origin=(-544 -800 176)
+TFZOMBIE spawn player=3 side=Human look=rebel class=info_player_deathmatch origin=(-448 -704 160)
+TFZOMBIE spawn player=4 side=Human look=sf class=info_player_start origin=(544 2128 -64)
+TFZOMBIE spawn player=5 side=Human look=sf class=info_player_start origin=(160 2240 -88)
+TFROUND start round=2 players=5 rebels=0 alive=5 t=44.2
+TFROUND live round=2 clock=150 t=44.2
+TFMISSION client result=0
+TFROUND client phase=2 left=150 round=2 winner=0 wins=0-1 limit=9
+TFMODELSOUND weapons/usp_cloth.wav
+TFMODELSOUND weapons/usp_slideback.wav
+TFMODELSOUND weapons/usp_sliderelease.wav
+================================================================================
+================================================================================
