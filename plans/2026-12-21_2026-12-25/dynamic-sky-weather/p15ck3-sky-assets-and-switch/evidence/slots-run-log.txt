@@ -1,0 +1,212 @@
+1:================================================================================
+4:================================================================================
+361:TFWEATHER map=de_dust2 family=open time=dawn sky=tf_overcast1 precip=none fog=dense storm=0 seed=31589 why=random
+702:SKY:  tf_overcast1rt, tf_overcast1bk, tf_overcast1lf, tf_overcast1ft, tf_overcast1up, tf_overcast1dn. done
+798:TFWEATHERCL family=open time=dawn precip=none fog=dense storm=0 seed=31589 active=1
+891:===TESTS 
+892:TFWEATHERTEST ok chance table: Open and Dark rows are the human's numbers
+893:TFWEATHERTEST ok open: time of day within 2 points of the table over 10000 seeds
+894:TFWEATHERTEST ok open: precipitation within 2 points of the table
+895:TFWEATHERTEST ok open: fog within 2 points of the table
+896:TFWEATHERTEST ok open: thunderstorm share of the rainy plans within 2 points
+897:TFWEATHERTEST ok open: after the fairness limits Original and Dawn follow the table shifted by Snow + Original
+898:TFWEATHERTEST ok open: after the fairness limits Light and Dense follow the table shifted by Night + Dense
+899:TFWEATHERTEST ok dark: time of day within 2 points of the table over 10000 seeds
+900:TFWEATHERTEST ok dark: precipitation within 2 points of the table
+901:TFWEATHERTEST ok dark: fog within 2 points of the table
+902:TFWEATHERTEST ok dark: thunderstorm share of the rainy plans within 2 points
+903:TFWEATHERTEST ok dark: after the fairness limits Original and Dawn follow the table shifted by Snow + Original
+904:TFWEATHERTEST ok dark: after the fairness limits Light and Dense follow the table shifted by Night + Dense
+905:TFWEATHERTEST ok Dark: never Original, Dawn or snow (10000 seeds)
+906:TFWEATHERTEST ok Dark: forced snow, Original and Dawn are refused (RefusedFamily) and re-drawn
+907:TFWEATHERTEST ok Dark: a forced snow is never snow; a forced Night is kept without a refusal
+908:TFWEATHERTEST ok Open: Original and Dawn are used when forced
+909:TFWEATHERTEST ok fairness: a seed with Night + Dense exists
+910:TFWEATHERTEST ok fairness: Night + Dense fog becomes Light fog (bit set)
+911:TFWEATHERTEST ok fairness: a forced Night never has Dense fog
+912:TFWEATHERTEST ok fairness: Snow + Original becomes Dawn (bit set)
+913:TFWEATHERTEST ok fairness: a thunderstorm always has rain
+914:TFWEATHERTEST ok fairness: no plan, random, forced or voted, breaks a limit (2000 seeds x every choice x both families)
+915:TFWEATHERTEST ok host: Clear = no precipitation, no fog, no storm
+916:TFWEATHERTEST ok host: Rain = rain without a storm
+917:TFWEATHERTEST ok host: Snow = snow without a storm (Open)
+918:TFWEATHERTEST ok host: Fog = no precipitation, fog present
+919:TFWEATHERTEST ok host: Thunderstorm = rain + storm
+920:TFWEATHERTEST ok host: Off = family Off, no plan
+921:TFWEATHERTEST ok rules: family Off gives no plan
+922:TFWEATHERTEST ok host: why is random without a setting, forced with one
+923:TFWEATHERTEST ok host: an unknown kind word is unknown and Random
+924:TFWEATHERTEST ok host: an unknown time word is unknown and Random
+925:TFWEATHERTEST ok host: words ignore spaces and letter case
+926:TFWEATHERTEST ok host: an empty or missing word is Random
+927:TFWEATHERTEST ok host: every word round-trips; the storm label is Thunderstorm
+928:TFWEATHERTEST ok host: Dark offers neither Snow, Original nor Dawn
+929:TFWEATHERTEST ok vote: both rows
+930:TFWEATHERTEST ok vote: the time row random
+931:TFWEATHERTEST ok vote: the kind row random
+932:TFWEATHERTEST ok vote: junk is random
+933:TFWEATHERTEST ok vote: empty is random
+934:TFWEATHERTEST ok vote: null is random
+935:TFWEATHERTEST ok vote: extra spaces and words
+936:TFWEATHERTEST ok vote: FormatVote
+937:TFWEATHERTEST ok vote: random random round-trips
+938:TFWEATHERTEST ok vote: a voted row gives why = Voted
+939:TFWEATHERTEST ok vote: a voted kind gives why = Voted
+940:TFWEATHERTEST ok vote: a voted flag on a random row is not a vote
+941:TFWEATHERTEST ok vote: a voted Snow + Original becomes Dawn
+942:TFWEATHERTEST ok maps: good JSON parses
+943:TFWEATHERTEST ok maps: a prefix row matches de_dust
+944:TFWEATHERTEST ok maps: prefix match ignores letter case and matches the _cz name
+945:TFWEATHERTEST ok maps: several rows are united; rain bans the storm; urban is true if any row says so
+946:TFWEATHERTEST ok maps: an exact row (stored in mixed case) matches
+947:TFWEATHERTEST ok maps: an exact row does not match a longer name
+948:TFWEATHERTEST ok maps: fog and storm bans
+949:TFWEATHERTEST ok maps: a map missing from the file has no ban
+950:TFWEATHERTEST ok maps: an empty name matches nothing
+951:TFWEATHERTEST ok maps: a null name matches nothing
+952:TFWEATHERTEST ok maps: a prefix longer than the name does not match
+953:TFWEATHERTEST ok maps: an empty file is refused
+954:TFWEATHERTEST ok maps: broken JSON is refused with a reason
+955:TFWEATHERTEST ok maps: a non-object is refused
+956:TFWEATHERTEST ok maps: a wrong version is refused
+957:TFWEATHERTEST ok maps: a missing version is refused
+958:TFWEATHERTEST ok maps: a missing maps array is refused
+959:TFWEATHERTEST ok maps: a row without match is refused
+960:TFWEATHERTEST ok maps: a non-string match is refused
+961:TFWEATHERTEST ok maps: an empty list is fine (no bans)
+962:TFWEATHERTEST ok bans: rain and snow banned still gives every time of day and fog
+963:TFWEATHERTEST ok bans: a random plan never picks a banned snow
+964:TFWEATHERTEST ok bans: a forced banned snow is re-drawn (Banned)
+965:TFWEATHERTEST ok bans: a banned rain also bans a forced storm
+966:TFWEATHERTEST ok bans: a banned storm is never picked, forced or random; rain stays possible
+967:TFWEATHERTEST ok bans: banned fog is never picked; a forced banned Fog is re-drawn
+968:TFWEATHERTEST ok bans: the plan still says forced
+969:TFWEATHERTEST ok bans: CorrectionsText
+970:TFWEATHERTEST ok singleplayer: family Sp gives no plan, whatever the settings
+971:TFWEATHERTEST ok singleplayer: the wire marks the plan inactive
+972:TFWEATHERTEST ok multiplayer: this map's game play family is Open or Dark
+973:TFWEATHERTEST ok wire: Encode / Decode round-trips every time, precipitation, fog, family and storm value
+974:TFWEATHERTEST ok wire: 10 bytes
+975:TFWEATHERTEST ok wire: a picked plan round-trips, the sky flag is clear
+976:TFWEATHERTEST ok wire: a wrong length or null is refused
+977:TFWEATHERTEST ok wire: version 0 is refused
+978:TFWEATHERTEST ok wire: another version is refused
+979:TFWEATHERTEST ok wire: an out-of-range time, precipitation, fog, family or flag is refused
+980:TFWEATHERTEST ok shipped: data/weather/maps.json is installed
+981:TFWEATHERTEST ok shipped: the file parses
+982:TFWEATHERTEST ok shipped: snow is banned on every de_dust* map
+983:TFWEATHERTEST ok shipped: de_inferno has no ban
+984:TFWEATHERTEST ok shipped: urban maps are marked
+985:TFWEATHERTEST ok skies: 14 slots, FindSlot ignores letter case and refuses unknown names
+986:TFWEATHERTEST ok skies: face sizes, the 1024 px slots, urban-only night3, darkened storm1 and overcast1
+987:TFWEATHERTEST ok skies: clear Original keeps the map's own sky (empty pool)
+988:TFWEATHERTEST ok skies: clear Dawn -> dawn1, dawn2
+989:TFWEATHERTEST ok skies: fog at Dusk -> storm1, overcast1
+990:TFWEATHERTEST ok skies: clear Dusk -> dusk1 to dusk4
+991:TFWEATHERTEST ok skies: clear Night -> night1, night2 (night3 is urban only)
+992:TFWEATHERTEST ok skies: clear Night on an urban map adds night3
+993:TFWEATHERTEST ok skies: urban changes no other pool
+994:TFWEATHERTEST ok skies: rain or fog at Original or Dawn -> overcast1
+995:TFWEATHERTEST ok skies: rain at Dusk or Night -> storm1, overcast1
+996:TFWEATHERTEST ok skies: a thunderstorm always -> storm1 (urban or not)
+997:TFWEATHERTEST ok skies: snow Dawn -> snow2, Dusk -> snow1, snow3, Night -> snow1 (snow with fog is still snow)
+998:TFWEATHERTEST ok skies: the never-picked Snow + Original is safe (snow2)
+999:TFWEATHERTEST ok skies: an inactive plan (Off, single-player) has no pool
+1000:TFWEATHERTEST ok skies: 4000 random plans: valid slots, no urban-only sky off urban maps, empty pool only for clear Original
+1001:TFWEATHERTEST ok skies: brightness 1.00 / 0.85 / 0.60 / 0.32 by time when darkened, 1.0 when not
+1002:TFWEATHERTEST ok pick: seed modulo the installed members, catalogue order
+1003:TFWEATHERTEST ok pick: a missing member is never picked and is reported
+1004:TFWEATHERTEST ok pick: 500 seeds never give a slot that is not installed
+1005:TFWEATHERTEST ok pick: nothing installed -> the map's own sky (-1), fallback set, every candidate reported missing
+1006:TFWEATHERTEST ok pick: an empty pool -> the map's own sky, not a fallback
+1007:TFWEATHERTEST ok pick: no installed list -> the map's own sky
+1008:TFWEATHERTEST ok pick: out-of-range candidates are ignored
+1009:TFWEATHERTEST info sky slot tf_dawn1: six faces 256x256 24-bit valid
+1010:TFWEATHERTEST info sky slot tf_dawn2: six faces 256x256 24-bit valid
+1011:TFWEATHERTEST info sky slot tf_dusk1: six faces 256x256 24-bit valid
+1012:TFWEATHERTEST info sky slot tf_dusk2: six faces 256x256 24-bit valid
+1013:TFWEATHERTEST info sky slot tf_dusk3: six faces 256x256 24-bit valid
+1014:TFWEATHERTEST info sky slot tf_dusk4: six faces 1024x1024 24-bit valid
+1015:TFWEATHERTEST info sky slot tf_night1: six faces 256x256 24-bit valid
+1016:TFWEATHERTEST info sky slot tf_night2: six faces 256x256 24-bit valid
+1017:TFWEATHERTEST info sky slot tf_night3: six faces 256x256 24-bit valid
+1018:TFWEATHERTEST info sky slot tf_storm1: six faces 256x256 24-bit valid
+1019:TFWEATHERTEST info sky slot tf_overcast1: six faces 1024x1024 24-bit valid
+1020:TFWEATHERTEST info sky slot tf_snow1: six faces 256x256 24-bit valid
+1021:TFWEATHERTEST info sky slot tf_snow2: six faces 256x256 24-bit valid
+1022:TFWEATHERTEST info sky slot tf_snow3: six faces 1024x1024 24-bit valid
+1023:TFWEATHERTEST ok installed: every installed sky slot has six faces of a valid size (24-bit uncompressed TGA)
+1024:TFWEATHERTEST info 14 of 14 sky slots installed
+1025:TFWEATHERTEST ok installed: the running plan's sky is an installed slot or the map's own
+1026:tf_test_weather: 119 passed, 0 failed
+1028:TFWEATHERCL family=dark time=night precip=rain fog=light storm=1 seed=321 active=1
+1032:TFWEATHERCL refuse len=10
+1034:TFWEATHERCL refuse len=3
+1036:TFWEATHERCL family=sp time=original precip=none fog=none storm=0 seed=5 active=0
+1038:TFWEATHERCL family=open time=dusk precip=snow fog=light storm=0 seed=321 active=1
+1046:TFWEATHERCL family=open time=original precip=none fog=dense storm=0 seed=9 active=1
+1048:tf_weather_selftest: 15 passed, 0 failed
+1049:TFWEATHERINFO family=open modefamily=open time=dawn precip=none fog=dense storm=0 seed=31589 wind=8,87 why=random active=1 mapsky=des sky=tf_overcast1 mapfog=0 bans=rain:0,snow:1,fog:0,storm:0 ur
+1055:===SLOT-LOOP 
+1056:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk1 precip=none fog=none storm=0 seed=34964 why=forced
+1057:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1058:SKY:  tf_dusk1rt, tf_dusk1bk, tf_dusk1lf, tf_dusk1ft, tf_dusk1up, tf_dusk1dn. done
+1059:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dawn1 precip=none fog=none storm=0 seed=34964 why=forced
+1060:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1061:SKY:  tf_dawn1rt, tf_dawn1bk, tf_dawn1lf, tf_dawn1ft, tf_dawn1up, tf_dawn1dn. done
+1063:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dawn2 precip=none fog=none storm=0 seed=34964 why=forced
+1064:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1065:SKY:  tf_dawn2rt, tf_dawn2bk, tf_dawn2lf, tf_dawn2ft, tf_dawn2up, tf_dawn2dn. done
+1067:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk1 precip=none fog=none storm=0 seed=34964 why=forced
+1068:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1069:SKY:  tf_dusk1rt, tf_dusk1bk, tf_dusk1lf, tf_dusk1ft, tf_dusk1up, tf_dusk1dn. done
+1071:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk2 precip=none fog=none storm=0 seed=34964 why=forced
+1072:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1073:SKY:  tf_dusk2rt, tf_dusk2bk, tf_dusk2lf, tf_dusk2ft, tf_dusk2up, tf_dusk2dn. done
+1075:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk3 precip=none fog=none storm=0 seed=34964 why=forced
+1076:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1077:SKY:  tf_dusk3rt, tf_dusk3bk, tf_dusk3lf, tf_dusk3ft, tf_dusk3up, tf_dusk3dn. done
+1079:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk4 precip=none fog=none storm=0 seed=34964 why=forced
+1080:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1081:SKY:  tf_dusk4rt, tf_dusk4bk, tf_dusk4lf, tf_dusk4ft, tf_dusk4up, tf_dusk4dn. done
+1083:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_night1 precip=none fog=none storm=0 seed=34964 why=forced
+1084:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1085:SKY:  tf_night1rt, tf_night1bk, tf_night1lf, tf_night1ft, tf_night1up, tf_night1dn. done
+1088:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_night2 precip=none fog=none storm=0 seed=34964 why=forced
+1089:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1090:SKY:  tf_night2rt, tf_night2bk, tf_night2lf, tf_night2ft, tf_night2up, tf_night2dn. done
+1092:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_night3 precip=none fog=none storm=0 seed=34964 why=forced
+1093:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1094:SKY:  tf_night3rt, tf_night3bk, tf_night3lf, tf_night3ft, tf_night3up, tf_night3dn. done
+1096:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_storm1 precip=none fog=none storm=0 seed=34964 why=forced
+1097:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1098:SKY:  tf_storm1rt, tf_storm1bk, tf_storm1lf, tf_storm1ft, tf_storm1up, tf_storm1dn. done
+1100:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_overcast1 precip=none fog=none storm=0 seed=34964 why=forced
+1101:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1102:SKY:  tf_overcast1rt, tf_overcast1bk, tf_overcast1lf, tf_overcast1ft, tf_overcast1up, tf_overcast1dn. done
+1104:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_snow1 precip=none fog=none storm=0 seed=34964 why=forced
+1105:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1106:SKY:  tf_snow1rt, tf_snow1bk, tf_snow1lf, tf_snow1ft, tf_snow1up, tf_snow1dn. done
+1108:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_snow2 precip=none fog=none storm=0 seed=34964 why=forced
+1109:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1110:SKY:  tf_snow2rt, tf_snow2bk, tf_snow2lf, tf_snow2ft, tf_snow2up, tf_snow2dn. done
+1112:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_snow3 precip=none fog=none storm=0 seed=34964 why=forced
+1113:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1114:SKY:  tf_snow3rt, tf_snow3bk, tf_snow3lf, tf_snow3ft, tf_snow3up, tf_snow3dn. done
+1116:TFWEATHER map=de_dust2 family=open time=dusk sky=map:des precip=none fog=none storm=0 seed=34964 why=forced
+1117:TFWEATHERCL family=open time=dusk precip=none fog=none storm=0 seed=34964 active=1
+1118:SKY:  desrt, desbk, deslf, desft, desup, desdn. done
+1121:===STORM-TIMES 
+1122:TFWEATHER map=de_dust2 family=open time=original sky=tf_storm1 precip=rain fog=none storm=1 seed=43784 why=forced
+1123:TFWEATHERCL family=open time=original precip=rain fog=none storm=1 seed=43784 active=1
+1124:SKY:  tf_storm1rt, tf_storm1bk, tf_storm1lf, tf_storm1ft, tf_storm1up, tf_storm1dn. done
+1126:TFWEATHER map=de_dust2 family=open time=dawn sky=tf_storm1 precip=rain fog=none storm=1 seed=24152 why=forced
+1127:TFWEATHERCL family=open time=dawn precip=rain fog=none storm=1 seed=24152 active=1
+1129:TFWEATHER map=de_dust2 family=open time=dusk sky=tf_storm1 precip=rain fog=none storm=1 seed=37063 why=forced
+1130:TFWEATHERCL family=open time=dusk precip=rain fog=none storm=1 seed=37063 active=1
+1132:TFWEATHER map=de_dust2 family=open time=night sky=tf_storm1 precip=rain fog=light storm=1 seed=27596 why=forced fix=night-dense-to-light
+1133:TFWEATHERCL family=open time=night precip=rain fog=light storm=1 seed=27596 active=1
+1135:TFWEATHERINFO family=open modefamily=open time=night precip=rain fog=light storm=1 seed=27596 wind=18,-9 why=forced active=1 mapsky=des sky=tf_storm1 mapfog=0 bans=rain:0,snow:1,fog:0,storm:0 urb
+1136:===DONE 
+1242:================================================================================
+1245:================================================================================
