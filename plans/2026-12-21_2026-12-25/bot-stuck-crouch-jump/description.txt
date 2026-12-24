@@ -1,0 +1,15 @@
+Bot stuck at corners: crouch-jump (bug report, human 2026-12-24)
+
+THE HUMAN'S REPORT (verbatim): "in dust2 map, there are some corner that BOT stuck, seems that bot didn't know jumping while crouching to move out of those corners"
+
+USER STORY
+As a player in a match with bots, I want a bot to get over a ledge or crate that needs a crouch-jump (jump, duck in the air), and to try one when it
+is stuck, so that bots never stay stuck at a corner.
+
+ACCEPTANCE CRITERIA
+- Given a waypoint or mesh jump link whose target floor is higher than a standing jump clears (more than 41 u), then the bot takes it as a crouch-jump
+  (jump from the ground, duck in the air), in every game play and on every map.
+- Given a bot that is stuck on a link (less than 8 u in 1 s), then it tries, in order: a jump with a strafe, a crouch-jump with the other strafe, a
+  crouched walk; only then it avoids the link and re-plans (today: one jump and strafe, then the re-plan).
+- Given the waypoint file of the map, then it is never edited; if a node is bad the log names it.
+- Single-player NPCs follow the same link style (a crouch-jump link is launched like a jump); the rule is not per map.
