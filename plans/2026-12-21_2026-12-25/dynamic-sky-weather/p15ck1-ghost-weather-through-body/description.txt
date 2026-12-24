@@ -1,0 +1,41 @@
+P15ck.1: Rain, snow, particles and fog pass through a ghost body: no weather-free silhouette (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md, ../features.md F15ck.1; proposal section 7, part W4).
+Depends on: none (can start first; it also fixes a ghost giveaway that already exists today with particles and a map's own env_rain).
+Single-player / multiplayer: the rule applies to any faded model in both. The ghost exists only in multiplayer (Ghost game play), and
+single-player has no weather (P15ck.2), so the evidence is multiplayer, plus an unchanged single-player smoke run.
+
+USER STORY
+As a Special Force player hunting a ghost in rain, snow or fog, I want the weather to look the same behind the ghost as everywhere else, so
+that the only way to spot him is his own faint shimmer, never a sharp hole in the rain.
+
+ACCEPTANCE CRITERIA
+- Given a visible (moving) ghost in front of falling rain or snow, when any other player looks at him, then the drops and flakes behind him are
+  drawn through his body, tinted only by his own faint opacity; no drop-free or flake-free outline of his shape is visible.
+- Given particles behind a ghost (smoke, sparks, a map's own env_rain or env_snow, grenade smoke), then they are drawn through his body the
+  same way.
+- Given fog, when a ghost moves in it, then he fades with the background like the walls behind him and never stands out more than he does
+  without fog; the fog never makes him more opaque than his normal ghost opacity.
+- Given any model drawn faded (translucent with less than full opacity), then the same rule holds; a normal (opaque) model still hides what is
+  behind it, and walls still hide a ghost behind them.
+- Given a still ghost, then nothing changes: he is not sent at all (P15cg anti-wallhack).
+- The rule lives in shared rendering for every faded model, not in ghost-only code.
+
+EDGE CASES
+- A ghost in front of another ghost, and a ghost in front of a translucent window or water: no new hole, no flicker.
+- A ghost partly behind a wall corner: the wall still cuts him off.
+- The ghost's own view model (P15cg.3 view-model opacity) is unchanged.
+- The kill cam replaying a ghost: the same rule.
+
+OUT OF SCOPE
+- The weather itself (P15ck.2 to P15ck.7). This task is proven with a map's own rain or particles and with the test-build weather commands
+  once they exist; the full weather case is re-shown in P15ck.10.
+- Any change to the ghost's opacity values, visibility rules or networking.
+
+ALWAYS
+- Self-test (test build): a faded translucent model is drawn without blocking what is behind it; an opaque model still blocks it.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): a moving ghost in front of rain (a map's own
+  env_rain or a test map), in front of particles and in fog, each side by side with the same view without the ghost; no outline visible.
+- Real-build smoke run (quiet engine.log, no Host_Error); single-player smoke run unchanged.
+- CLAUDE.md: P15ck.2 writes the weather convention bullet; this task adds its sentence "rain, snow, particles and fog pass through a faded model
+  (the ghost): a faded model never hides what is behind it" when it merges (and keeps the .claude/agents wiring blocks in sync).

@@ -1,0 +1,36 @@
+P15ck.7: Thunderstorm: lightning flashes and thunder (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q9, Q13; ../features.md F15ck.7; proposal section 9, part W7).
+Depends on: 3 (P15ck.3, storm sky), 4 (P15ck.4, darkness), 5 (P15ck.5, rain and sounds).
+Single-player / multiplayer: multiplayer only (single-player has no weather).
+
+USER STORY
+As a player in a storm, I want lightning to flash the sky and the map now and then, followed by thunder, so that a stormy match feels dramatic,
+without being blinded or mistaking it for a flashbang.
+
+ACCEPTANCE CRITERIA
+- Given a thunderstorm plan, then the storm sky, heavy rain and strong wind are shown (P15ck.3, P15ck.5), and a lightning strike happens at random
+  every 6 to 25 s for the whole map.
+- Given a strike, then every player sees the same flash at the same moment: 1 to 3 short pulses that brighten the sky strongly and the map a
+  little (indoor walls brighten too, accepted, Q13); it never whites out the screen and never looks like a flashbang.
+- Given a strike, then a thunder sound (thunder1, thunder2 or thunder_clap) follows 0.3 to 3 s later, the same choice and delay for everyone, at a
+  moderate volume (Q9).
+- Given a late joiner, then he gets the next strikes like everyone (past ones are not replayed).
+- Strikes have no gameplay effect: no damage, bots ignore them, the HUD and minimap are unchanged.
+- Network: a strike costs one small message to all players.
+
+EDGE CASES
+- A strike during a flashbang white-out, the kill cam, spectating, the end-of-match vote, the intermission: nothing breaks (the flash may show
+  under the white-out; the vote screen and HUD are unchanged).
+- A missing thunder sound: the flash still plays, no error.
+- A storm at night: the flash lights the night scene and returns to night darkness exactly.
+
+OUT OF SCOPE
+- Lightning bolts drawn in the sky, lightning hitting players or lighting only the outdoors.
+
+ALWAYS
+- Self-tests (test build): the strike message round-trips; the same seed gives the same flash pattern and thunder choice and delay; the light
+  returns exactly to the time-of-day level after a strike.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): screenshots before / during / after a strike at
+  dusk and night (a test-build command triggers one); two clients seeing the same strike (log); a recording with the thunder.
+- Real-build smoke run (quiet engine.log, no Host_Error).

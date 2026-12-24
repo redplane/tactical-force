@@ -292,3 +292,10 @@ One plain square per player of each team under the top-centre SF / REB score fra
 | ID | Title | Depends on |
 |---|---|---|
 | P15ch.1 | Player marks under the score display and a DEAD tag in the Tab scoreboard | none |
+
+---
+
+## P15ck - dynamic sky and weather
+
+The feature list lives in `dynamic-sky-weather/features.md` (F15ck.1 to F15ck.10), with the goal in `dynamic-sky-weather/goal.md` and the task
+folders `dynamic-sky-weather/p15ck1-*` to `p15ck10-*`.

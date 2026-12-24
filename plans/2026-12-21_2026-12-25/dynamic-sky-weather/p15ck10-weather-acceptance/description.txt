@@ -1,0 +1,56 @@
+P15ck.10: Weather end to end: every game play, the conventions, and videos for the human (Must, final)
+
+Feature: P15ck dynamic sky and weather (../goal.md, all answers and D1 to D9; ../features.md F15ck.10).
+Depends on: 1 to 9 (every P15ck task merged).
+Single-player / multiplayer: both: multiplayer shows the weather, single-player proves it has none.
+
+USER STORY
+As the human, I want to see the finished weather working together in every game play, recorded as videos I can watch on my phone, so that I can
+judge the final result without running the game myself.
+
+ACCEPTANCE CRITERIA
+- Given the merged work, then in one test-build session each of these is shown working together (sky, darkness, tint, rain or snow, fog,
+  thunderstorm, sounds) with bots:
+  - Default on de_dust2: Original, Dawn, Dusk, Night; rain, snow refused on de_dust2 (banned) and shown on another map, light and dense fog, a
+    thunderstorm.
+  - Team Deathmatch and Free For All: one random plan each.
+  - Ghost: dusk or night, a moving ghost in rain and in fog with no outline (side by side with the same view without him).
+  - Zombie: dusk and night with the zombie HUD visible and unchanged.
+  - Create Server: a forced plan; Weather Off giving every map its original look.
+  - End-of-match vote: the weather stage, a voted plan played on the next map; a vote with no weather votes giving a random plan.
+  - Single-player: +map de_dust2 looks exactly as before (sky, light, fog), with a TFWEATHER family=sp line.
+- Every value tuned by eye (darkness, tint, floor, rain and snow amount, fog strength, sound volumes, flash strength) is shown in screenshots and
+  confirmed by the human; a value he rejects is retuned before merge.
+- The FPS budget holds (storm vs clear on de_dust2, at most 10 % drop), the HUD / crosshair / scope / minimap are unchanged at night, and no rain
+  falls indoors.
+- CLAUDE.md has the complete "Dynamic sky and weather (P15ck)" convention bullet (written by P15ck.2, extended by P15ck.1, .8 and .9) and the
+  .claude/agents "Project wiring" blocks match it; it states at least: multiplayer only, single-player keeps the map's own look (a human-named
+  exception to the SP/MP parity rule, 2026-12-25); one plan per map load; the Dark family (Ghost, Zombie: dusk or night, no snow) and the Open
+  family; the chances pinned by a self-test and changed only by the human; the fairness limits; the per-map data file; no client setting to
+  lower or turn off weather; Create Server rows; the vote's weather stage (no votes -> random by the rules, skipped when Off); rain, snow,
+  particles and fog pass through a faded model (the ghost); skies and sounds reach a dev install only through the import script.
+- game/primext/TACTICAL_FORCE.md documents the weather settings, data file and test-build commands.
+
+EVIDENCE (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch; plus a real-build smoke run)
+- Screenshots of every case above, and the TFWEATHER / TFVOTE log lines.
+- VIDEO RECORDINGS (the human wants them sent to his phone): short MP4 clips of the 1600x900 game window, about 10 to 30 s each, playable on a phone
+  (common codec, small enough to send, sound included where the case has sound):
+  1. de_dust2 at dawn, dusk and night (a walk through the same route), clear weather.
+  2. Rain outdoors, walking into a building (rain stops at the roof, sound drops) and looking out through a door or window.
+  3. Snow on a non-desert map.
+  4. Light and dense fog with a bot appearing out of it.
+  5. A thunderstorm at night with at least two strikes and their thunder.
+  6. Ghost: a moving ghost in rain and fog, seen by a Special Force player (no outline).
+  7. Zombie at night with the zombie HUD.
+  8. The end-of-match vote including the weather stage, and the next map loading with the voted weather.
+  9. Create Server with the weather rows.
+  The clips are sent to the human's phone with a one-line caption each; they are never committed (like large screenshots); the PR lists them by
+  name.
+- Real-build smoke run (quiet engine.log, no Host_Error, no engine sky warning) with and without the imported skies.
+
+EDGE CASES
+- A clip that shows a defect is not sent as "done": the defect is fixed (or reported to the human as an open issue) first.
+- Agent runs never grab the mouse or take focus and use the worktree's own dist, never the human's dist\x64 or a running game.
+
+OUT OF SCOPE
+- New behaviour: this task only integrates, retunes on the human's feedback, documents and records.

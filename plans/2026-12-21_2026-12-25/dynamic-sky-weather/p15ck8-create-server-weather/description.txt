@@ -1,0 +1,37 @@
+P15ck.8: Create Server weather rows (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q5, D1, D4, D5; ../features.md F15ck.8).
+Depends on: 2 (P15ck.2, the host weather settings). Independent of 3 to 7 (can run in parallel with them).
+Single-player / multiplayer: multiplayer only (Create Server starts a multiplayer game; single-player has no weather).
+
+USER STORY
+As a host, I want to choose the weather and the time of day (or leave them random, or switch the weather off) when I create a server, so that
+my server plays the look I want.
+
+ACCEPTANCE CRITERIA
+- Given the Create Server screen, then it has a "Weather" row (Random, Off, Clear, Rain, Snow, Fog, Thunderstorm; default Random) and a "Time of
+  day" row (Random, Original, Dawn, Dusk, Night; default Random), in the menu's existing style.
+- Given Weather Off, then the Time of day row is greyed out and every map of the server plays its original sky, light and fog (D5).
+- Given the game play Ghost or Zombie is selected, then Snow, Original and Dawn are not offered; a choice that no longer fits after changing the
+  game play falls back to Random (visibly).
+- Given the server starts, then the rows are applied as the host's weather settings and the first map's TFWEATHER line shows why=forced (or
+  random / off).
+- The rows are saved and restored like the other Create Server rows; an older saved setting without them loads as Random / Random.
+- The host's settings apply to every map played without a vote (first map, vote off, bot-only server, console map change); a map chosen by the
+  vote uses the voted weather (P15ck.9).
+
+EDGE CASES
+- Clicking each option works on the first click (P15ce.8 option-click rule).
+- A dedicated server without the menu uses the same settings from its configuration.
+- Forced Snow on a desert map: the per-map ban wins (P15ck.2), logged.
+
+OUT OF SCOPE
+- A client weather setting (Q11), per-map weather in Create Server, the chance numbers as settings.
+
+ALWAYS
+- Self-tests (test build): the rows to settings mapping, the game-play filtering, an old saved setting loads as Random.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): the Create Server screen with both rows (Default and
+  Ghost, showing the filtered lists, and Off greying out Time of day); a server started with forced Night + Rain (TFWEATHER line and a screenshot);
+  settings kept after restarting the menu.
+- Real-build smoke run (quiet engine.log, no Host_Error).
+- CLAUDE.md weather bullet (P15ck.2): add the Create Server rows sentence.

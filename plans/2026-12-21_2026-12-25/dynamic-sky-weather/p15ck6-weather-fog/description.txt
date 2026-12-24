@@ -1,0 +1,41 @@
+P15ck.6: Weather fog, the map fog colour fix, fog anti-wallhack, and fog shortens bot sight (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q4, D4; ../features.md F15ck.6; proposal section 8 and Q4, part W6).
+Depends on: 2 (P15ck.2, the weather plan), 4 (P15ck.4, darkness: the fog colour follows the time of day).
+Single-player / multiplayer: weather fog is multiplayer only. The map fog colour fix applies to both (a map's own fog shows its real colour in
+single-player and multiplayer alike).
+
+USER STORY
+As a player, I want light or dense fog that hides distant enemies for everyone equally (bots included), coloured like the time of day, so that a
+foggy map plays closer and nobody can cheat through it.
+
+ACCEPTANCE CRITERIA
+- Given a plan with Light or Dense fog, then every player sees fog of that strength (dense about the reference plugin's strength; values tuned on
+  screenshots), coloured by the time of day (day grey, dusk grey-orange, night dark blue-grey).
+- Given a plan with no fog, then the map's own fog (if any) is shown as the map author made it.
+- Given a map with its own fog colour, then the fog shows that colour (today every map fog reads the wrong colour: fixed, in single-player too).
+- Given fog, then the sky is fogged less than the world, as today's map fog.
+- Given a human viewer and a player or NPC farther than the distance where the fog is almost opaque, then the server does not send that player to
+  him (anti-wallhack, like P13q); sounds, the kill feed and the 25 m minimap shooter marker are unchanged. Bots are exempt from this cull.
+- Given fog, then bots do not see an enemy beyond the fog distance (they may still hear him as today); at night without fog, bots see as by day
+  (Q4).
+- No client setting turns the fog down or off.
+
+EDGE CASES
+- Fog with rain or snow, fog at night (always Light, P15ck.2 fairness), fog in a thunderstorm (the flash does not remove the fog).
+- A ghost in fog fades with the background (P15ck.1).
+- A scoped player in fog: the scope does not see through the fog (the cull distance does not depend on zoom).
+- A player who becomes visible as he walks out of the fog appears smoothly enough (no pop at a clearly visible distance; the cull is beyond the
+  almost-opaque distance).
+- The kill cam shows only what the killer could see, which now includes the fog limit.
+
+OUT OF SCOPE
+- Volumetric or height fog, fog that changes during the map.
+- Single-player NPC sight (single-player has no weather fog).
+
+ALWAYS
+- Self-tests (test build): the map fog colour unpack; the fog cull distance and that bots are exempt from it; the bot sight cap in fog.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): light and dense fog at day, dusk and night from
+  the same view; a map's own fog colour before and after the fix (single-player and multiplayer); a bot not engaging beyond the fog distance and
+  engaging within it (log); a far player not sent to a human viewer in dense fog (log).
+- Real-build smoke run (quiet engine.log, no Host_Error).

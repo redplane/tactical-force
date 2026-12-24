@@ -1,0 +1,50 @@
+P15ck.3: Imported skies and the sky swap, with a safe fallback (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q8, D8; ../features.md F15ck.3; proposal section 3 and the sky-brightness part of section 5,
+part W2).
+Depends on: 2 (P15ck.2, the weather plan).
+Single-player / multiplayer: multiplayer only (single-player has no weather, P15ck.2); single-player keeps the map's own sky.
+
+USER STORY
+As a player, I want the sky to match the time of day and the weather (a dawn sky at dawn, a storm sky in a storm, a snowy sky with snow), so
+that the map looks like one believable scene; as the human, I want the skies I chose copied into the game from my sky pack.
+
+ACCEPTANCE CRITERIA
+Import
+- Given the human's sky pack folder and the import script, then the approved sky slots are installed into the dev game: tf_dawn1, tf_dawn2,
+  tf_dusk1 to tf_dusk4, tf_night1, tf_night2, tf_night3 (city night, c2nite), tf_storm1, tf_overcast1, tf_snow1 to tf_snow3 (sources as in
+  proposal section 3.2; tf_dusk4, tf_overcast1 and tf_snow3 are the 1024 px skies).
+- The repository holds only names and checksums (a manifest), never an image; each source is checked against its checksum; a sky installs all six
+  faces or none; an installed file is never overwritten.
+- The pack folder can be set by an environment setting (default the human's Downloads\counter_strike_sky); a missing 7-Zip skips only the 1024 px
+  skies and says so; a wrong checksum or a missing source stops that sky with a clear message and a distinct exit code.
+- Every sky slot the game can choose has a manifest row (a self-test catches drift between the game's list and the manifest).
+Sky in game
+- Given a weather plan, then every player sees the plan's sky: Original keeps the map's own sky; clear weather uses the time-of-day pool; rain,
+  fog and storm use the storm or overcast sky; snow uses the snow pool; the city night sky only on maps marked urban (P15ck.2 data file).
+- Given a storm or overcast sky at dusk or night, then the sky is drawn darker to match the time of day (one sky serves every time of day).
+- Given a late joiner, then he sees the same sky as everyone.
+- Reflections that follow the sky are right for the chosen sky (the sky is set when the map starts).
+Fallback
+- Given a chosen sky whose faces are not all installed (the real game without the imported pack, or a deleted file), then that sky is never used:
+  another installed sky of the same pool is used, and with none left the map's own sky is kept with the plan's darkness. The game never shows the
+  engine's fallback "desert" sky and never logs a missing-sky warning from the engine. The server logs TFWEATHER sky-missing=<slot>.
+
+EDGE CASES
+- Upper-case file extensions, RLE and 32-bit sources, BMP sources inside archives: all install as working faces.
+- A pack with a name clash (two "des" skies): only the approved source is used.
+- Re-running the import is safe (nothing re-copied, no error).
+- A map with no sky name of its own: Original keeps the engine's default behaviour of today.
+
+OUT OF SCOPE
+- Darkness of the world and models (P15ck.4), the lightning sky flash (P15ck.7).
+- Shipping the skies in a real-game installer (assets reach dev installs only, project rule).
+
+ALWAYS
+- Self-tests (test build): catalogue vs manifest; every installed slot has six faces of a valid size; a missing slot is never picked; an empty
+  pool falls back to the original sky.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): a screenshot of each installed sky slot (the same
+  view on de_dust2 or a test map); the storm sky at dawn, dusk and night; a missing-sky run (a slot removed in the worktree's dist) showing the
+  fallback and the TFWEATHER sky-missing line; the import script output.
+- Real-build smoke run (quiet engine.log, no Host_Error, no engine sky warning).
+- Never commit sky images; the manifest and the helper only.
