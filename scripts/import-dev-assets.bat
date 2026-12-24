@@ -36,6 +36,8 @@ rem   TF_MAP_DUST2CZ_DIR the Counter Strike RED cstrike folder holding maps\de_d
 rem   TF_CSDM_SPAWNS_DIR the CSDM 2.1.2 download's addons\amxmodx\configs\csdm folder holding <map>.spawns.cfg files (P15bk.1). Default: %USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm
 rem   TF_NAV_WAYPOINT_DIR the folder holding downloaded SyPB .pwf waypoint files (de_dust2_cz.pwf, P14a; as_oilrig.pwf, P15ba.1). Default: %USERPROFILE%\Downloads
 rem   TF_SYPB_WAYPOINT_DIR the folder holding the downloaded SyPB .pwf files of the CZ maps (P15by.1; one command downloads them: python -I scripts\assets\cz_maps.py fetch --manifest scripts\assets\cz-maps.tsv --dest <that folder>; this script never uses the network). Default: %USERPROFILE%\Downloads\SyPB_Waypoint
+rem   TF_SKY_PACK_DIR the human sky pack folder (holds skies\<n>\*.tga and "high resolution skies\0n\0n.rar"; P15ck.3). Default: %USERPROFILE%\Downloads\counter_strike_sky. A missing folder: the sky block prints one line and is skipped (exit code unchanged).
+rem   TF_7ZIP           7-Zip, which unpacks the three 1024 px skies (P15ck.3). Default: C:\Program Files\7-Zip\7z.exe. Missing: only those three skies are skipped, with a line each.
 rem   PYTHON            Python 3 for the CZ map block (P15by.1). Default: %LOCALAPPDATA%\Programs\Python\Python314\python.exe. Missing: the CZ maps are skipped with one line and the exit code is 7.
 rem   TF_BLACKOPS_MODEL_DIR the folder holding massn.mdl, the CBG Male Assassins HQ model (P14c). Default: %USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models
 rem   TF_ZOMBIE_DIR    the Zombie Plague download folder (holds models\player\zombie\zombie.mdl and sound\zombie_plague; P14r). Default: %USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main
@@ -74,6 +76,8 @@ if "%TF_MAP_DUST2CZ_DIR%"=="" set "TF_MAP_DUST2CZ_DIR=%USERPROFILE%\Downloads\Co
 if "%TF_NAV_WAYPOINT_DIR%"=="" set TF_NAV_WAYPOINT_DIR=%USERPROFILE%\Downloads
 if "%TF_SYPB_WAYPOINT_DIR%"=="" set "TF_SYPB_WAYPOINT_DIR=%USERPROFILE%\Downloads\SyPB_Waypoint"
 if "%PYTHON%"=="" set "PYTHON=%LOCALAPPDATA%\Programs\Python\Python314\python.exe"
+if "%TF_SKY_PACK_DIR%"=="" set "TF_SKY_PACK_DIR=%USERPROFILE%\Downloads\counter_strike_sky"
+if "%TF_7ZIP%"=="" set "TF_7ZIP=C:\Program Files\7-Zip\7z.exe"
 if "%TF_CSDM_SPAWNS_DIR%"=="" set "TF_CSDM_SPAWNS_DIR=%USERPROFILE%\Downloads\csdm-2.1.2\addons\amxmodx\configs\csdm"
 if "%TF_BLACKOPS_MODEL_DIR%"=="" set "TF_BLACKOPS_MODEL_DIR=%USERPROFILE%\Downloads\cbg_s_male_assassins_hq_\[CBG]'s Male Assassins [HQ]\gearbox\models"
 if "%TF_ZOMBIE_DIR%"=="" set "TF_ZOMBIE_DIR=%USERPROFILE%\Downloads\ZP-Special-Final-main\ZP-Special-Final-main"
@@ -1181,6 +1185,8 @@ rem The Counter-Strike decals.wad (Q2, decided by the human): it carries the bom
 call :row "%CS%\decals.wad" "decals.wad" c9e852b60197177f1e6f54992c3f0e886425ab6e6cafe9f1b1e5e6b3bf80850c
 rem P15by.1: the CZ maps with a SyPB waypoint (after the blocks above, whose files they depend on: cs_dust.wad, the dust sky, czde_dust.wad, czritual_standard.wad).
 call :czmaps
+rem P15ck.3: the dynamic-weather skies (14 slots, gfx\env\tf_<slot><side>.tga) from scripts\assets\tf-skies.tsv: a manifest block like the CZ maps, not counted in the total; its exit codes 6 / 7 set the mismatch / missing flags
+call :skies
 rem P14c: the Opposing Force Male Black Ops Assassin (CBG HQ edition, one file, textures inside), new models\npc\<code>\<code>.mdl convention
 call :row "%TF_BLACKOPS_MODEL_DIR%\massn.mdl" "models\npc\blackops\blackops.mdl" cbb8831c211adb8f669524ddf0343aa29ce2ab1debf041257ea24bf0850d617f
 rem P14r: the zombie (P14r, Zombie Plague download: the player model and the pain / death / idle sounds; the knife swing and hit sounds come from the Counter-Strike install), models\npc\zombie and sound\npc\zombie. Plain rows: each file on its own.
@@ -1370,6 +1376,18 @@ call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.
 echo import-dev-assets: %COPIED% of 430 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
+exit /b 0
+
+rem P15ck.3: the sky block. python -I (nothing from the current folder is imported), paths as arguments, never the network; each sky is all-or-nothing and an installed file is never overwritten.
+:skies
+if not exist "%TF_SKY_PACK_DIR%\skies" (echo Sky pack skipped: %TF_SKY_PACK_DIR% not found, set TF_SKY_PACK_DIR & exit /b 0)
+"%PYTHON%" --version >nul 2>&1 || (echo Skies skipped: Python 3 not found, set PYTHON & set MISSING=1 & exit /b 0)
+"%PYTHON%" -I "%~dp0assets\tf_skies.py" install --manifest "%~dp0assets\tf-skies.tsv" --pack "%TF_SKY_PACK_DIR%" --dest "%DST%" --sevenzip "%TF_7ZIP%" --unpack "%ROOT%\.tools\skies-unpack"
+set SKYRC=!ERRORLEVEL!
+if "!SKYRC!"=="0" exit /b 0
+if "!SKYRC!"=="6" (set MISMATCH=1& exit /b 0)
+echo Skies: tf_skies.py exited with !SKYRC! ^(7 a source file is missing, 5 a folder is missing, 8 manifest invalid^)
+set MISSING=1
 exit /b 0
 
 rem P15by.1: the CZ map manifest block. python -I (nothing from the current folder is imported), paths as arguments, never the network.

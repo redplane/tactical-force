@@ -1,0 +1,71 @@
+## first run (7-Zip present), into an empty game folder
+INSTALLED 256x256 tf_dawn1
+INSTALLED 256x256 tf_dawn2
+INSTALLED 256x256 tf_dusk1
+INSTALLED 256x256 tf_dusk2
+INSTALLED 256x256 tf_dusk3
+INSTALLED 1024x1024 tf_dusk4
+INSTALLED 256x256 tf_night1
+INSTALLED 256x256 tf_night2
+INSTALLED 256x256 tf_night3
+INSTALLED 256x256 tf_storm1
+INSTALLED 1024x1024 tf_overcast1
+INSTALLED 256x256 tf_snow1
+INSTALLED 256x256 tf_snow2
+INSTALLED 1024x1024 tf_snow3
+skies: 14 installed, 0 kept, 0 skipped, 0 verified, 0 failed
+exit=0
+## re-run (nothing re-copied)
+KEEP tf_dawn1
+KEEP tf_dawn2
+KEEP tf_dusk1
+KEEP tf_dusk2
+KEEP tf_dusk3
+KEEP tf_dusk4
+KEEP tf_night1
+KEEP tf_night2
+KEEP tf_night3
+KEEP tf_storm1
+KEEP tf_overcast1
+KEEP tf_snow1
+KEEP tf_snow2
+KEEP tf_snow3
+skies: 0 installed, 14 kept, 0 skipped, 0 verified, 0 failed
+exit=0
+## 7-Zip missing: only the three 1024 px skies are skipped
+INSTALLED 256x256 tf_dawn1
+INSTALLED 256x256 tf_dawn2
+INSTALLED 256x256 tf_dusk1
+INSTALLED 256x256 tf_dusk2
+INSTALLED 256x256 tf_dusk3
+SKIP tf_dusk4 no-7zip (the 1024 px skies need 7-Zip: set TF_7ZIP)
+INSTALLED 256x256 tf_night1
+INSTALLED 256x256 tf_night2
+INSTALLED 256x256 tf_night3
+INSTALLED 256x256 tf_storm1
+SKIP tf_overcast1 no-7zip (the 1024 px skies need 7-Zip: set TF_7ZIP)
+INSTALLED 256x256 tf_snow1
+INSTALLED 256x256 tf_snow2
+SKIP tf_snow3 no-7zip (the 1024 px skies need 7-Zip: set TF_7ZIP)
+skies: 11 installed, 0 kept, 3 skipped, 0 verified, 0 failed
+exit=0
+## verify (hashes only, nothing written to a game folder)
+OK tf_dawn1
+OK tf_dawn2
+OK tf_dusk1
+OK tf_dusk2
+OK tf_dusk3
+OK tf_dusk4
+OK tf_night1
+OK tf_night2
+OK tf_night3
+OK tf_storm1
+OK tf_overcast1
+OK tf_snow1
+OK tf_snow2
+OK tf_snow3
+skies: 0 installed, 0 kept, 0 skipped, 14 verified, 0 failed
+exit=0
+## installed files
+84
+66
