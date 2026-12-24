@@ -1,0 +1,40 @@
+P15ck.4: Dawn, dusk and night darkness and colour, with fair visibility (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q3, Q10; ../features.md F15ck.4; proposal section 5, part W3).
+Depends on: 2 (P15ck.2, the weather plan).
+Single-player / multiplayer: multiplayer only (single-player has no weather); single-player lighting is unchanged.
+
+USER STORY
+As a player, I want dawn, dusk and night to look darker and coloured like the real time of day, while still seeing other players and reading my
+HUD, so that the darkness adds mood and tension without becoming unfair.
+
+ACCEPTANCE CRITERIA
+- Given Dawn, Dusk or Night, then the world, decals and models are darker than Original by the time-of-day level: Dawn about 0.80, Dusk about 0.60,
+  Night about 0.38 of normal (final values tuned on screenshots and approved by eye; Original is exactly today's look).
+- Given Dawn, Dusk or Night, then the scene has a colour tint: dawn warm pink, dusk orange, night blue and slightly less saturated.
+- Given a player or bot standing in shade at night, then he is never drawn black: player models keep at least about half of their normal light
+  (the same floor for every player and bot; tuned by screenshot).
+- Given lit map lights that switch (lamps, signs) and self-lit textures, then they stay at full brightness and glow at night.
+- Given a muzzle flash or another dynamic light at night, then it lights the scene as today (a shooter lights up).
+- Given any time of day, then the HUD, crosshair, scope overlay, name tags, player marks, minimap, kill feed, menus and the vote screen are
+  unchanged (no darkening, no tint), and the minimap image is as bright as by day.
+- Given a flashbang at night, then its white-out is the same as by day.
+- Given the player's own brightness / gamma settings, then they are left untouched (Q10).
+- Every player sees the same darkness; no client setting changes it (Q11).
+
+EDGE CASES
+- A map that is already dark (Original on a night map): Dusk or Night still applies its factor; the model floor keeps players visible.
+- The ghost (P15cg opacity) and the zombie HUD keep their own looks; the floor does not make the ghost more visible than his opacity rules allow.
+- The kill cam and spectator views use the same darkness as the live game.
+- Switching map from Night to Original restores full light (nothing left over).
+
+OUT OF SCOPE
+- The sky picture (P15ck.3), fog (P15ck.6), lightning flashes (P15ck.7).
+- Bots seeing less at night (Q4: night does not change bot sight).
+
+ALWAYS
+- Self-tests (test build): the factors, the model floor, the minimap baked at the normal light.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): de_dust2 Original, Dawn, Dusk, Night from the
+  same view; a bot in shade at night; HUD, crosshair, scope and minimap at night side by side with day; a Zombie round at dusk and night with the
+  zombie HUD visible.
+- Real-build smoke run (quiet engine.log, no Host_Error); single-player smoke run with unchanged lighting.

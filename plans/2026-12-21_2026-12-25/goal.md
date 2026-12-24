@@ -493,3 +493,11 @@ Open questions (6 of 6 resolved)
 - **Request (human 2026-12-24, real game screenshot):** Xash Error "Mem_FreeBlockBig: not allocated or double freed (free at ...\client\render\gl_studio_init.cpp:349)"; "If it is the bug, fix it". Bug fix, approved by the main session; no product-owner or architect pass. Task folder `p15cg8-model-instance-crash/`.
 - **Goal:** the renderer's model instances are never shared, stale or missed across a map change: the game DLL's entities (back weapons, kill cam replay) drop their handles when the instances are destroyed, a handle is used only by its owner, and every sweep of the sparse instance list reaches every live element. Not reproduced on the unfixed build; the definite defects are fixed.
 - [x] P15cg.8 goal approved by the main session on 2026-12-24 (authorised by the human).
+
+---
+
+## P15ck: dynamic sky and weather
+
+- **Status:** APPROVED by the human 2026-12-25 (13 of 13 questions resolved, decisions D1 to D9 made by the product owner under the human's
+  pre-approval). Goal, answers and decisions: `dynamic-sky-weather/goal.md`; design basis: `dynamic-sky-weather/proposal.md`; features:
+  `dynamic-sky-weather/features.md`; task folders `dynamic-sky-weather/p15ck1-*` to `p15ck10-*`.

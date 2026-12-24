@@ -1,0 +1,54 @@
+P15ck.9: End-of-match vote: the weather stage (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q5, D2, D3, D4; ../features.md F15ck.9). Builds on the end-of-match vote (P15ca.17, P15cd.1).
+Depends on: 2 (P15ck.2, the weather plan and its rules). Uses P15ck.8's choice names but does not need it merged first (can run in parallel
+with 8).
+Single-player / multiplayer: multiplayer only (single-player has no match end and no vote).
+
+THE HUMAN'S WORDS (2026-12-25, relayed): "In the end-of-match map vote, after the map is selected, players get a further stage to vote for the
+weather (time of day / weather kind, define sensible choices incl. Random). If nobody votes, the weather is randomized by the rules."
+
+USER STORY
+As a player at the end of a match, after we have chosen the next map, I want to vote for its time of day and weather (or leave it to chance), so
+that we play the next map in the look we want.
+
+ACCEPTANCE CRITERIA
+- Given the end-of-match vote with weather on, when the map stage has closed, then a third stage "Weather" opens for every human (10 s, closes 1 s
+  after every human has voted), on the same graphical vote screen.
+- The stage shows two rows of tiles: Time of day (Random, Original, Dawn, Dusk, Night) and Weather (Random, Clear, Rain, Snow, Fog,
+  Thunderstorm). Each human picks one tile per row and can change it until the stage closes; live counts per tile are shown to everyone; the
+  player's own picks are highlighted; Random is highlighted until he picks.
+- Only choices allowed for the winning game play and the winning map are offered (Ghost / Zombie: no Original, Dawn or Snow; a kind banned on the
+  map by the data file is not offered).
+- The two rows are tallied separately. A tie is broken at random among the tied choices. A row with no votes, or won by Random, is chosen by the
+  P15ck.2 rules for that game play and map (so with no votes at all the weather is fully random by those rules).
+- A combination the fairness limits forbid is corrected as a random one would be (Snow + Original -> Dawn, Night + Dense fog -> Light fog), and
+  the log says so (D3).
+- The result screen (3 s) shows the map and the weather together; the next map plays exactly that plan (its TFWEATHER line says why=voted, or
+  random for a row that was random).
+- The voted weather applies to that one next map; the map after it, if reached without a vote, uses the host's settings again.
+- Given the host's weather is Off, then the weather stage is skipped (the vote goes straight from the map to the result).
+- Bots never vote; a bot-only server skips the vote as today (the host's weather settings apply).
+- A player who joins during the vote sees the weather stage and can vote (V8). Escape closes the screen without ending the vote; tf_vote_menu
+  reopens it.
+- Log lines: TFVOTE weather time=<..> kind=<..> why=<votes|tie-random|none-random|random-tile> for each row.
+
+EDGE CASES
+- Only one human: the stage closes 1 s after he has picked both rows (or one row and the timer for the other).
+- A human who picks only one row: the other row counts as no vote from him.
+- The vote ends early by an all-humans-voted close in the map stage: the weather stage still runs.
+- The winning map bans every precipitation: the Weather row offers Random, Clear and Fog (and Thunderstorm is hidden).
+- The total intermission grows by the weather stage; the kill cam / final killcam order (P15ca.14 F4) is unchanged.
+
+OUT OF SCOPE
+- Voting the chance numbers or per-round weather; a weather vote during a match.
+
+ALWAYS
+- Self-tests (test build): the stage timeline with the weather stage (and skipped when Off); the options per game play and map bans; the two-row
+  tally, ties, no votes, Random tiles; the fairness correction; the wire format; a staged tf_test_mapvote run including the weather stage.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): the weather stage screen for Default and for Ghost
+  (filtered tiles); a vote by two humans (host + a second instance) for Night + Rain and the next map playing it (screenshot + TFWEATHER line); a
+  vote with no weather votes (random, logged); Off skipping the stage.
+- Real-build smoke run (quiet engine.log, no Host_Error).
+- CLAUDE.md weather bullet (P15ck.2): add the vote stage sentence (stage after the map, two rows with Random, no votes -> the P15ck.2 rules, skipped
+  when Off, applies to the next map only).

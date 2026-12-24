@@ -1,0 +1,68 @@
+P15ck.2: One weather plan per map, chosen by fixed rules; single-player has none (Must, foundation)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q1, Q2, Q6, Q7, Q11, Q12, D1, D3 to D7; ../features.md F15ck.2; proposal sections 4 and 10,
+part W1).
+Depends on: none.
+Single-player / multiplayer: MULTIPLAYER ONLY. Single-player has no weather: a human-named exception to the SP/MP parity rule (Q12,
+2026-12-25), recorded in CLAUDE.md by this task.
+
+USER STORY
+As a player on a multiplayer server, I want each map to get its own time of day and weather, picked fairly by the game, so that matches feel
+different; as a host, I want to force or switch off the weather; as a single-player, I want each map exactly as its author made it.
+
+ACCEPTANCE CRITERIA
+Selection
+- Given a multiplayer map loads with weather on and nothing forced, then one weather plan is picked before players load the world: a time of
+  day (Original, Dawn, Dusk, Night), a precipitation (None, Rain, Snow), a fog (None, Light, Dense), a thunderstorm yes/no, and a sky.
+- Given Ghost or Zombie (the Dark family), then the chances are: Dusk 50 %, Night 50 % (never Original or Dawn); no rain 55 %, rain 45 %, never
+  snow; fog none 60 %, light 30 %, dense 10 %; a thunderstorm on 35 % of the rainy maps.
+- Given Default, Team Deathmatch, Free For All or classic (the Open family), then: Original 40 %, Dawn 20 %, Dusk 20 %, Night 20 %; none 70 %, rain
+  18 %, snow 12 %; fog none 80 %, light 15 %, dense 5 %; a thunderstorm on 30 % of the rainy maps.
+- Fairness limits, always applied (to random, forced and voted plans alike, D3): Night + Dense fog becomes Light fog; Snow + Original becomes Dawn;
+  a thunderstorm always has rain and the storm sky.
+- Given the plan is picked, then it holds for the whole map: every round of a round-based play keeps it; it changes only when a new map loads.
+- Given every player on the server (late joiners and reconnecting players included), then each sees the same plan.
+Per-map data file (Q6, Q7, D7, D8)
+- Given a data file shipped with the mod that names maps (one map or a group by name prefix) and the weather kinds banned on them, then a banned
+  kind is never picked for that map (random, forced or voted: a forced or voted banned kind falls back to a random allowed one and is logged).
+- The first file bans snow on every de_dust* map and on the other desert maps the developer names in the PR; it marks the urban maps allowed to
+  use the city night sky (used by P15ck.3); the PR lists both.
+- A map missing from the file has no ban; a broken or missing file means no bans (logged once), never a crash.
+Host settings (the real game; set by Create Server in P15ck.8)
+- Weather Random / Off / Clear / Rain / Snow / Fog / Thunderstorm and Time of day Random / Original / Dawn / Dusk / Night (D1, D4, D5); Random is
+  the default. Off: every map plays its original sky, light and fog with no weather, exactly as today.
+- Given a forced value that the game play never uses (Snow, Original or Dawn in Ghost or Zombie), then it is refused, a random allowed value is
+  used, and the refusal is logged.
+- There is no player (client) setting that lowers, hides or turns off any weather (Q11).
+Single-player (Q12, D6)
+- Given single-player, then no weather plan is made: the map's own sky, light and fog are unchanged, whatever the host settings or test-build
+  weather commands say (the commands are refused and logged in single-player); a save from before this feature loads unchanged.
+Messages and log
+- Every map load logs one line, in both builds: TFWEATHER map=<map> family=<open|dark|off|sp> time=<..> sky=<..> precip=<..> fog=<..> storm=<0|1>
+  seed=<n> why=<random|forced|voted|off|sp> (plus any correction, refusal or ban applied).
+- A map's own rain or fog keeps working when the plan is Original with no weather or the weather is Off.
+Test build
+- Commands to apply a plan now (time, kind, fog), replay a seed and print the current plan, for evidence runs.
+
+EDGE CASES
+- A map change by console, by the vote, by tf_next_map and by changelevel all pick a plan; a restart of the same map picks a new one.
+- A bot-only server and a dedicated server pick plans the same way.
+- An invalid host value (a typo) is treated as Random and logged.
+- A map whose data file bans every precipitation still gets a time of day and fog.
+
+OUT OF SCOPE
+- Drawing anything (sky, darkness, rain, fog, thunder: P15ck.3 to P15ck.7). This task makes, sends and logs the plan.
+- The Create Server rows (P15ck.8) and the vote stage (P15ck.9).
+- Weather changing during a map.
+
+ALWAYS
+- Self-tests (test build): the distribution over 10000 seeds is within 2 % of the chance table for each family; Dark never gives Original, Dawn or
+  snow; the fairness limits; forced values and refused values; the per-map bans; single-player gives no plan; the plan message round-trips.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): TFWEATHER lines over several map loads in Default,
+  Ghost and Zombie, a forced plan, a refused value, a banned snow on de_dust2, a late joiner receiving the plan (second instance), single-player
+  logging family=sp with no change.
+- Real-build smoke run (quiet engine.log, no Host_Error).
+- CLAUDE.md gets a convention bullet "Dynamic sky and weather (P15ck)" (and the same in the .claude/agents "Project wiring" blocks): multiplayer
+  only, single-player keeps the map's own look (a human-named exception to the SP/MP parity rule, 2026-12-25); one plan per map load; the two
+  families and their chances (pinned by a self-test, changed only by the human); the fairness limits; the per-map data file; no client setting.
+  P15ck.1, P15ck.8 and P15ck.9 add their sentences to it.

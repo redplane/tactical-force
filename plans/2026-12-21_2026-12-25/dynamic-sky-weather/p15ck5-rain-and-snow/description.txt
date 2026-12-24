@@ -1,0 +1,41 @@
+P15ck.5: Rain and snow that stay outdoors, with their sounds (Must)
+
+Feature: P15ck dynamic sky and weather (../goal.md Q9, Q11; ../features.md F15ck.5; proposal section 6, part W5).
+Depends on: 1 (P15ck.1, weather through the ghost body), 2 (P15ck.2, the weather plan).
+Single-player / multiplayer: multiplayer only (single-player has no weather); a single-player map's own env_rain keeps working as today.
+
+USER STORY
+As a player, I want rain or snow to fall outdoors around me and stop at roofs, with the sound of rain and wind, so that a rainy or snowy map
+feels real and I can still fight indoors without rain falling through the ceiling.
+
+ACCEPTANCE CRITERIA
+- Given a plan with rain, then rain falls around every player outdoors, with splashes on water, slanted by the plan's wind; a thunderstorm plan
+  rains harder with stronger wind. Given snow, then snowflakes fall slowly around the player. Amounts are tuned on screenshots.
+- Given a roof, a building, a tunnel or an overhang, then no rain or snow falls under it; rain stops at the roof edge; rain is seen falling
+  outside through windows and doors.
+- Given a player, a bot, a ghost or any other entity, then drops never stop on them (no dry shape around a player, no gap in the snow).
+- Given rain, then the rain loop plays: full volume in the open, about a quarter indoors, moderate overall so footsteps and gunfire stay audible
+  (Q9); snow and storms add a wind loop. A missing sound file means silence, never an error.
+- Given every client, then the amount of rain and snow follows the server's plan; there is no client setting to lower or turn it off (Q11).
+- Performance: on de_dust2 with storm rain, FPS drops at most 10 % against clear weather (test build measure).
+- A map's own env_rain / env_snow keeps working when the plan has no TF precipitation; with TF rain or snow, the plan's weather is used instead.
+- The rain, thunder and wind sounds (CS RED ambience: rain, thunder1, thunder2, thunder_clap, wind, coldwind) are installed into the dev game by
+  the import script from names and checksums only (never committed).
+
+EDGE CASES
+- Standing in water, on a ladder, in a vent, at the map's sky ceiling, on a high roof: no drops spawn inside solid or above the sky.
+- Going in and out of a building: the rain volume follows smoothly, no pops.
+- A very large or very small map, and a map with no sky at all (no open cells: no rain, no sound, no error).
+- Map change while raining: rain and sounds stop and the cache resets.
+- Kill cam and spectator views show the weather around the viewed position.
+
+OUT OF SCOPE
+- Thunder and lightning (P15ck.7), fog (P15ck.6), wet surfaces or puddles, rain hiding footsteps on purpose.
+
+ALWAYS
+- Self-tests (test build): on a new test map tf_weather (a courtyard, a roofed room with a window, a tunnel) the open-sky area is exactly the
+  courtyard and no drop ends inside the room; drop traces ignore entities.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): rain and snow on de_dust2-like open ground;
+  rain stopping at a roof edge, none inside a room, rain through a window; a player and a ghost in rain with no dry outline; FPS clear vs storm;
+  the rain volume indoors vs outdoors (log or recording).
+- Real-build smoke run (quiet engine.log, no Host_Error). The tf_weather test map is test-build only (P15by.1).
