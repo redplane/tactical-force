@@ -1,0 +1,59 @@
+===COUNTDOWN 
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=4 -> zombie
+TFZOMBIE skill player=4 class=zombie-classic result=not-ready health=2500
+tf_dev_zombie_skill player=4 result=1
+===COUNTDOWN-DONE 
+TFZOMBIE speedkey player=4 value=0
+TFZOMBIE humanize player=4 reason=round
+TFZOMBIE countdown start round=2 seconds=25
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=7500 why=first
+TFZOMBIE select living=6 count=1 picked=2
+TFZOMBIE appear sound=zombie/appear_3.wav
+===HUMAN-T 
+===GAVE 
+TFHUD firemode full-auto mode=2 bullets=2
+===T-1 
+TFTRIGGER switch w=ak-47 from=full-auto to=semi side=client
+TFTRIGGER switch w=ak-47 from=full-auto to=semi side=server
+TFHUD firemode semi mode=1 bullets=1
+===T-2 
+TFTRIGGER switch w=ak-47 from=semi to=full-auto side=client
+TFTRIGGER switch w=ak-47 from=semi to=full-auto side=server
+TFHUD firemode full-auto mode=2 bullets=2
+===HUMAN-T-DONE 
+===HUMANIZE 
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=4 -> zombie
+TFZOMBIE speedkey player=4 value=1s
+TFZOMBIE skill player=4 class=zombie-classic result=started health=2000
+tf_dev_zombie_skill player=4 result=0
+TFZOMBIE skill end player=4 why=humanize
+TFZOMBIE speedkey player=4 value=0
+TFZOMBIE humanize player=4 reason=test
+tf_dev_zombie_human player=4
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=4 -> zombie
+TFZOMBIE speedkey player=4 value=1s
+TFZOMBIE skill player=4 class=zombie-classic result=started health=2000
+TFZOMBIETEST skill armed player=4 result=0 health=2500->2000 t=60.89
+TFZOMBIE skill player=4 class=zombie-classic result=not-ready health=2000
+tf_test_zombie: 6 passed, 0 failed
+===DEATH 
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=5 -> zombie
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2000
+tf_dev_zombie_skill player=5 result=0
+TFZOMBIE speedkey player=5 value=0
+tf_dev_zombie_skill player=5 result=3
+===DEATH-DONE 
+TFZOMBIE skill end player=5 why=gone
+===DONE 
+================================================================================
+================================================================================
