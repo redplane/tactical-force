@@ -322,6 +322,30 @@ class Install(InstallBase):
 
 
 class Fetch(InstallBase):
+    def test_fetch_patched_pwf_checks_original_then_patched(self):
+        orig = make_pwf("a")
+        patched = orig + b"edited"
+        rows = [cz.Row("a", "pwf", "maps/a.pwf", sha(patched))]
+        old_p, old_l = cz.PATCHED_PWF, cz.load_patch
+        cz.PATCHED_PWF = {"a.pwf": (sha(orig), "unused")}
+        cz.load_patch = lambda script: (lambda body: body + b"edited")
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+        try:
+            self.assertEqual(cz.fetch(rows, self.wp, "c", lambda url: Resp(orig), out=self.log.append), 0)
+            with open(os.path.join(self.wp, "a.pwf"), "rb") as f:
+                self.assertEqual(f.read(), patched)
+            os.remove(os.path.join(self.wp, "a.pwf"))
+            self.assertEqual(cz.fetch(rows, self.wp, "c", lambda url: Resp(b"not the original"), out=self.log.append), 1)
+            self.assertFalse(os.path.exists(os.path.join(self.wp, "a.pwf")))
+        finally:
+            cz.PATCHED_PWF, cz.load_patch = old_p, old_l
+
     def test_fetch_uses_pinned_commit_and_checks_hash(self):
         good, bad = make_pwf("a"), make_pwf("b")
         rows = [cz.Row("a", "pwf", "maps/a.pwf", sha(good)), cz.Row("b", "pwf", "maps/b.pwf", sha(bad)), cz.Row("a", "file", "maps/a.bsp", "a" * 64)]
