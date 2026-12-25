@@ -1,0 +1,42 @@
+# host (server + its own client)
+===HOST-UP 
+TFWEATHER map=de_dust2 family=open time=dusk sky=tf_storm1 precip=rain fog=none storm=1 seed=5114 why=forced
+TFTHUNDER seed=16319 next=12.8
+TFWEATHERCL thunder seed=16319 pulses=2 thunder=2 delay=2.54
+TFTHUNDER seed=11945 next=10.2
+TFWEATHERCL thunder seed=11945 pulses=1 thunder=1 delay=2.36
+TFTHUNDER seed=11820 next=22.6
+TFWEATHERCL thunder seed=11820 pulses=3 thunder=0 delay=0.63
+===HOST-T+2000 
+TFTHUNDER seed=54293 next=22.4
+TFWEATHERCL thunder seed=54293 pulses=2 thunder=0 delay=2.07
+TFTHUNDER seed=40822 next=14.2
+TFWEATHERCL thunder seed=40822 pulses=1 thunder=2 delay=0.37
+===HOST-T+4000 
+TFTHUNDER seed=49573 next=10.0
+TFWEATHERCL thunder seed=49573 pulses=2 thunder=0 delay=2.68
+TFTHUNDER seed=47007 next=13.9
+TFWEATHERCL thunder seed=47007 pulses=1 thunder=1 delay=2.19
+TFTHUNDER seed=49215 next=11.9
+TFWEATHERCL thunder seed=49215 pulses=3 thunder=0 delay=2.01
+===HOST-T+6000 
+# client B (joined at the start, left early)
+===CLIENT-UP 
+TFWEATHERCL family=open time=dusk precip=rain fog=none storm=1 seed=5114 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERCL thunder seed=16319 pulses=2 thunder=2 delay=2.54
+TFWEATHERCL thunder seed=11945 pulses=1 thunder=1 delay=2.36
+TFWEATHERCL thunder seed=11820 pulses=3 thunder=0 delay=0.63
+===CLIENT-T+2000 
+TFWEATHERCL thunder seed=54293 pulses=2 thunder=0 delay=2.07
+TFWEATHERCL thunder seed=40822 pulses=1 thunder=2 delay=0.37
+===CLIENT-T+4000 
+# client C (late joiner)
+===CLIENT-UP 
+TFWEATHERCL family=open time=dusk precip=rain fog=none storm=1 seed=5114 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERCL thunder seed=40822 pulses=1 thunder=2 delay=0.37
+TFWEATHERCL thunder seed=49573 pulses=2 thunder=0 delay=2.68
+===CLIENT-T+2000 
+TFWEATHERCL thunder seed=47007 pulses=1 thunder=1 delay=2.19
+TFWEATHERCL thunder seed=49215 pulses=3 thunder=0 delay=2.01

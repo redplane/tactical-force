@@ -1,0 +1,40 @@
+TFWEATHER map=de_dust2 family=dark time=dusk sky=tf_dusk3 precip=none fog=none storm=0 seed=1766 why=random
+TFWEATHERCL family=dark time=dusk precip=none fog=none storm=0 seed=1766 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERINFO family=dark modefamily=dark time=dusk precip=none fog=none storm=0 seed=1766 wind=-7,27 why=random active=1 mapsky=des sky=tf_dusk3 mapfog=0 bans=rain:0,snow:1,fog:0,storm:0 urban=0
+===MODE-STORM-BEFORE 
+TFWEATHER map=de_dust2 family=dark time=night sky=tf_storm1 precip=rain fog=none storm=1 seed=19654 why=forced
+TFWEATHERCL family=dark time=night precip=rain fog=none storm=1 seed=19654 active=1
+TFWEATHERCL light time=night factor=0.162 floor=0.330 tint=0.72,0.88,1.22,0.55
+TFTHUNDER seed=2173 next=dev
+TFWEATHERCL thunder seed=2173 pulses=3 thunder=2 delay=2.27
+===MODE-STORM-PEAK 
+===MODE-STORM-AFTER 
+TFWEATHERCL family=dark time=night precip=rain fog=light storm=1 seed=321 active=1
+TFWEATHERCL light time=night factor=0.162 floor=0.330 tint=0.72,0.88,1.22,0.55
+TFWEATHERCL refuse len=10
+TFWEATHERCL refuse len=3
+TFWEATHERCL family=sp time=original precip=none fog=none storm=0 seed=5 active=0
+TFWEATHERCL light time=original factor=1.000 floor=0.330 tint=1.00,1.00,1.00,1.00
+TFWEATHERCL family=open time=dusk precip=snow fog=light storm=0 seed=321 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERCL family=open time=original precip=none fog=dense storm=0 seed=9 active=1
+TFWEATHERCL light time=original factor=1.000 floor=0.330 tint=1.00,1.00,1.00,1.00
+TFWEATHERCL family=dark time=night precip=none fog=none storm=0 seed=77 active=1
+TFWEATHERCL light time=night factor=0.162 floor=0.330 tint=0.72,0.88,1.22,0.55
+TFWEATHERCL family=sp time=original precip=none fog=none storm=0 seed=3 active=0
+TFWEATHERCL light time=original factor=1.000 floor=0.330 tint=1.00,1.00,1.00,1.00
+TFWEATHERCL family=open time=dawn precip=none fog=none storm=0 seed=77 active=1
+TFWEATHERCL light time=dawn factor=0.771 floor=0.330 tint=1.10,0.96,0.98,1.00
+TFWEATHERCL thunder seed=1234 ignored (no storm plan)
+TFWEATHERCL family=open time=dusk precip=rain fog=none storm=1 seed=55 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERCL thunder seed=1234 pulses=1 thunder=0 delay=0.65
+TFWEATHERCL family=open time=dusk precip=rain fog=none storm=0 seed=55 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERCL thunder seed=99 ignored (no storm plan)
+TFWEATHERCL family=open time=dusk precip=rain fog=none storm=1 seed=55 active=1
+TFWEATHERCL light time=dusk factor=0.465 floor=0.330 tint=1.12,0.94,0.80,0.95
+TFWEATHERCL thunder seed=99 pulses=2 thunder=0 delay=2.13
+tf_weather_selftest: 85 passed, 0 failed
+===DONE 
