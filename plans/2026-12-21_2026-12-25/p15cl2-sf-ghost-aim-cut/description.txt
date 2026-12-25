@@ -1,0 +1,30 @@
+P15cl.2: Special Force bots in a Ghost match hit 30 % less often (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-25); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15bb.3 (bot accuracy as a hit share), P15cf.3 (bot accuracy table), P15cf.9 (Special Force bots against ghosts: x0.5 aim).
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; Ghost is multiplayer only). Every other game play is unchanged.
+
+THE HUMAN'S REQUEST (2026-12-25, item 5, first part):
+"Special Force in Ghost game play is very powerful, their accuracy is very high. Reduce their accuracy by 30 %."
+
+THE ARCHITECT'S READING (to be confirmed)
+1. Only the Special Force BOTS of a Ghost match; human Special Force players keep their weapons' accuracy.
+2. "30 %" = the bot lands 30 % fewer of its aimed shots on a ghost than it does today, at every distance (today's hit share x 0.70), on top of the
+   P15cf.9 x0.5. Today the "half" of P15cf.9 is measured at 20 m only; the aim error is a fixed angle, so at the 2 to 10 m where a ghost charges, a bot
+   still hits almost every shot. That is why the bots feel very accurate. The cut is therefore measured at the real distance of each shot.
+3. Every shot a Special Force bot fires at a ghost takes the cut: the normal fight, the checking shots, the probing and guessing fire of P15cl.3.
+
+USER STORY
+As a ghost, I want the Special Force bots to miss me more often, so that a ghost has a real chance to close in.
+
+ACCEPTANCE CRITERIA (architect's draft)
+- Given a Special Force bot in a Ghost match fires at a ghost at distance d, then the share of its aim rays that land on the ghost's body is 0.70 x the
+  share today's rule gives at d (within the measurement tolerance of tf_test_botaim), at 3 m, 5 m, 10 m and 20 m, standing and crouched targets.
+- Given any other target, game play, or a human Special Force player, then nothing changes.
+- The weapon cone and the sustained-fire drop still apply on top.
+
+ALWAYS
+- Self-tests (test build) for the pure rule; a live measurement of the hit share in a Ghost match.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch).
+- Every PR also gets a real-build smoke run.
