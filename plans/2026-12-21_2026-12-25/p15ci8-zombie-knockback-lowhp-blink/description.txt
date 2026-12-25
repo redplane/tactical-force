@@ -1,0 +1,71 @@
+P15ci.8: A human's hit shoves a zombie back, a nearly dead zombie blinks red, a zombie heals only 3 s after his last damage (Must)
+
+Request (human, 2026-12-25), verbatim:
+  "I want to have knockback when human shoots zombie, the knockback should be gentle but enough to push zombie back a bit (not enough to push them
+   fly like balloon). For zombies, whose health < 20% will have a blinking red body to notify human that he is nearly dead."
+Addition (human, 2026-12-25), verbatim:
+  "In addition, zombie can only recover their health when not taking damage. That means if they are attacked, HP cannot be generated, after the
+   last time he was attacked for 3 seconds, the health regeneration can start."
+Clarification (human, 2026-12-25), verbatim:
+  "Also, like now, he cannot regenerate HP when move or attack (as current behavior)"
+
+Written by the architect: the product-owner step was skipped at the human's request. The numbers below are the architect's recommended defaults
+(see the open questions in architecture-design.md); the human confirms or changes them before development starts.
+
+Depends on: P15ci.2 (the Classic zombie, the healing Z23), P15ci.3 (infection, the round), P15ci.4 (the skill), P15cd.3 (the knockback rule),
+P13q (the anti-wallhack send decision), P15ck.4 (weather darkness and tint).
+Multiplayer only, by construction: a zombie exists only in a Zombie match (the Zombie game play is multiplayer only). Single-player has no zombie
+players, so nothing changes there; the shared knockback rule for every other hit is unchanged in single-player and multiplayer alike.
+
+USER STORY
+As a human in a Zombie match, I want my hits to shove a zombie back a little and to see when a zombie is nearly dead, so that holding a zombie off
+and finishing him feel rewarding; and a zombie under fire must not heal while he is being hurt.
+
+ACCEPTANCE CRITERIA
+
+Knockback (a zombie hit by a human)
+- Given a live Zombie round, when a living human's bullet, knife or frag grenade damages a living zombie, then the zombie is shoved straight away
+  from the attacker (from the blast for a grenade), horizontally only: his vertical speed is never raised, he never floats or flies.
+- The shove is gentle: the push speed is 3.0 m/s (118.1 u/s) for a bullet or knife hit of 40 damage or more, linear below, never below a quarter
+  (29.5 u/s); a frag grenade gives 4.0 m/s (157.5 u/s) at 100 damage, linear below, never below a quarter. His speed toward the attacker is
+  removed first, and his speed away from the attacker never exceeds the push maximum, however many hits land.
+- For 0.15 s after a shove the zombie runs at a fifth of his speed (250 -> 50 u/s, 275 -> 55 u/s while his skill runs), so the shove shows as a
+  visible step back of about 0.3 to 0.5 m; after it he runs at full speed at once. His skill clock is not paused or shortened by a shove.
+- A zombie is shoved at most once per 1.0 s, whoever hits him and however many humans shoot; a hit inside that second pushes him like any other
+  player hit (the P15cd.3 rule). Under the steady fire of one rifle he still closes in (about 70 % of his run), he is never pinned in place.
+- A flashbang never shoves a zombie (concussion: no push, as today). Fall, world, self damage and every hit of a zombie on a human keep the
+  P15cd.3 rule; humans, bots, single-player and every other game play are unchanged.
+- Zombie bots get exactly the same shove and stagger as a human zombie.
+
+Low-health blink
+- Given a living zombie whose health is below 20 % of his start health (pev->max_health: 2500 -> below 500; a first zombie of 8000 -> below 1600),
+  then every human (and every viewer with no side: an unassigned spectator, HLTV) who is sent that zombie sees his body blink red twice a second
+  (2 Hz: red 0.25 s, normal 0.25 s, soft edges). At exactly 20 % or above he does not blink; a dead zombie does not blink.
+- Zombies (including the zombie himself) do not see the blink.
+- Only one bit travels: the server marks an entity it already sends (the P13q / P15cf send decision is unchanged); a hidden zombie (not sent,
+  shadow-only, camera-only) carries nothing; his health is never sent to other clients.
+- The red is the zombie's own body tinted in the studio renderer (no overlay, no shell, no sprite) and stays clearly red at every time of day and
+  weather (Original, Dawn, Dusk, Night; rain, snow, Light and Dense fog), with the P15ck.4 player light floor and night tint applied; fog hides it
+  exactly as it hides the body (it never shows through fog).
+- No client setting turns the blink off.
+
+Healing only when not hurt, not moving, not attacking
+- A living zombie heals (300 HP every 3 s, up to his start health, as today) only while all three hold:
+  (a) he is still (below 5 u/s on the ground, held 0.3 s: the current rule, unchanged),
+  (b) he has not attacked (a slash or a stab of his hand, hit or miss) for 3 s,
+  (c) he has not taken damage for 3 s.
+  The first heal comes 3 s after the latest of: becoming still, his last attack, his last damage; then every 3 s while all three still hold.
+  Any move, attack or damage stops the healing and restarts the 3 s.
+- Damage counts whenever the server accepts it with an amount above 0, whatever the int health shows (a hit that leaves the shown number the
+  same still counts); damage refused by the rules (a zombie's hand on a zombie, a ghost-style immunity) and damage of 0 do not count. Fall, world
+  and self damage count (recommended default, open question Q7). The skill's 500 HP payment counts as damage (as today).
+- Death, infection (zombify), humanize, the round start and the map start reset the clocks; a new zombie starts with no pending block.
+- A zombie that heals from below 20 % to 20 % or more stops blinking at that tick.
+
+Builds, tests, evidence
+- Self-tests (test build) cover every rule above, including the three healing conditions, the edges (damage 0, refused damage, damage during the
+  skill, death and respawn), the 20 % edge, the shove cap and interval, and the weather-independent red.
+- Evidence with bots (test build, TF_LOADOUT_DIR set to a scratch folder): log lines and screenshots / a short clip of a zombie shoved by rifle and
+  shotgun fire (standing and running, with and without his skill), a zombie at 19 % blinking seen by a human at Original, Night and Night + Light
+  fog, a zombie at 20 % not blinking, a zombie host not seeing the blink, and the healing log (no heal while hit every 2 s; first heal 3 s after
+  the last hit; a swing restarts the 3 s). A real-build smoke run is clean.
