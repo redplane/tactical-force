@@ -1,0 +1,68 @@
+# P15cl.6 evidence (test build, de_dust2_cz, tf_mode ghost, scratch TF_LOADOUT_DIR)
+
+## Final low-health run (fin1): self-tests and live checks
+tf_bot_selftest: 1681 passed, 0 failed
+tf_ghost_selftest: 125 passed, 0 failed
+tf_bomb_selftest: 339 passed, 0 failed
+TFGHOSTREBELTEST stage=groupformed group=0/0 size=2 ok
+TFGHOSTREBELTEST stage=lowflee2 wounded: low-flees=1 flees=1 | mate: group-flees=1 flees=1 | flee-start-gap=0.03 s (<= 0.6) ok
+TFGHOSTREBELTEST stage=fleerun flee-frames=119 top-speed-while-fleeing=320.9 u/s (>= 200) walk-capped-frames=0 (0) ok
+TFGHOSTREBELTEST stage=revenge goals wounded=1 mate=1 | goal-to-nearest-dummy wounded=0.01 m mate=0.01 m (<= 2) ok
+TFGHOSTREBELTEST stage=revenge2 goals wounded=1 mate=1 | goal-to-nearest-dummy wounded=0.01 m mate=0.01 m (<= 2) ok
+TFGHOSTREBELTEST stage=lowpush wounded: pushes=1 flees=0 charges=1 | mate: group-pushes=1 flees=0 charges=1 ok
+TFGHOSTREBELTEST stage=flee flees=1 node=191 path=29.8m health=30 ok
+
+## Log excerpt of the group flee / revenge / push (same run)
+TFBOT ghost-lowhealth slot=2 health=30 teammates=1 enemies=2 choice=flee nearest=8.6
+TFBOT ghost-order kind=flee from=2 group=0 members=2 sent=1 positions=2
+TFBOT ghost-flee slot=2 health=30 seen=1 aware=1 spot=221 path=35.2 why=low-health from=2 teammates=1
+TFBOT ghost-flee slot=3 health=1000 seen=0 aware=0 spot=222 path=31.3 why=group-order from=2 teammates=1
+TFBOT ghost-flee slot=3 arrived spot=222
+TFBOT ghost-flee slot=2 arrived spot=221
+TFBOT ghost-resume slot=2 quiet=10.1 why=quiet
+TFBOT ghost-resume slot=2 quiet=10.1 goal=revenge pos=-1521,266,36 dist=13.3 for=30
+TFBOT ghost-resume slot=3 quiet=10.0 why=quiet
+TFBOT ghost-resume slot=3 quiet=10.0 goal=revenge pos=-1521,266,36 dist=14.9 for=30
+TFBOT ghost-lowhealth slot=2 health=30 teammates=1 enemies=2 choice=flee nearest=5.9
+TFBOT ghost-order kind=flee from=2 group=0 members=2 sent=1 positions=2
+TFBOT ghost-flee slot=2 health=30 seen=0 aware=1 spot=221 path=41.6 why=low-health from=2 teammates=1
+TFBOT ghost-flee slot=3 pick busy (the path budget of this frame is spent, asked again next tick)
+TFBOT ghost-flee slot=3 health=1000 seen=0 aware=0 spot=-1 path=0.0 note=no-spot-fights-back
+TFBOT ghost-attack slot=3 target=4 why=flash-guess dist=6.6 left=2.0 known=2 near=1 style=none flash=0
+TFBOT ghost-flee slot=2 arrived spot=221
+TFBOT ghost-lowhealth slot=2 health=30 teammates=1 enemies=1 choice=attack nearest=9.3
+TFBOT ghost-order kind=push from=2 group=0 members=2 sent=1 target=4 teammates=1 enemies=1
+TFBOT ghost-attack slot=2 target=4 why=low-health-push dist=9.3 teammates=1 enemies=1 style=none flash=0
+TFBOT ghost-push slot=3 target=4 why=group-order from=2 teammates=1 enemies=1
+TFBOT ghost-attack slot=3 target=4 why=low-health-push dist=10.1 teammates=1 enemies=1 style=none flash=0
+TFBOT ghost-lowhealth slot=2 health=30 teammates=0 enemies=1 choice=flee nearest=8.5
+TFBOT ghost-order kind=flee from=2 group=-1 members=0 sent=0 positions=1
+TFBOT ghost-flee slot=2 pick busy (the path budget of this frame is spent, asked again next tick)
+TFBOT ghost-attack slot=2 target=4 why=fight-back dist=8.5 known=1 near=0 style=none flash=0
+TFBOT ghost-flee slot=2 health=30 seen=1 aware=1 spot=191 path=29.8 why=low-health from=2 teammates=0
+
+## Combined check on the merged result (P15cl.3 / P15cl.5 live checks)
+c3a: ok lines=33 fail lines=0 Host_Error/Sys_Error/Crash=0
+c3cf9a: ok lines=27 fail lines=0 Host_Error/Sys_Error/Crash=0
+c3cf9b: ok lines=24 fail lines=0 Host_Error/Sys_Error/Crash=0
+c3group: ok lines=20 fail lines=0 Host_Error/Sys_Error/Crash=0
+
+## Natural Ghost match, 240 s, 8 bots (nat1)
+TFROUND end winner=sf why=target-saved round=1 score=0-1 t=120.0
+TFBOT ghost-lowhealth slot=4 health=38 teammates=0 enemies=2 choice=flee nearest=6.8
+TFBOT ghost-order kind=flee from=4 group=-1 members=0 sent=0 positions=2
+TFBOT ghost-flee slot=4 health=38 seen=1 aware=1 spot=146 path=17.7 why=low-health from=4 teammates=0
+TFROUND end winner=sf why=bomb-defused round=2 score=0-2 t=49.0
+TFBOT ghost-lowhealth slot=3 health=24 teammates=0 enemies=1 choice=flee nearest=4.5
+TFBOT ghost-order kind=flee from=3 group=-1 members=0 sent=0 positions=1
+TFBOT ghost-flee slot=3 health=24 seen=2 aware=1 spot=157 path=15.5 why=low-health from=3 teammates=0
+TFROUND end winner=rebel why=target-bombed round=3 score=1-2 t=72.2
+TFBOT ghost-lowhealth slot=3 health=21 teammates=0 enemies=1 choice=flee nearest=1.6
+TFBOT ghost-order kind=flee from=3 group=-1 members=0 sent=0 positions=1
+TFBOT ghost-flee slot=3 health=21 seen=2 aware=1 spot=387 path=20.7 why=low-health from=3 teammates=0
+Host_Error/Sys_Error/Crash lines: 0
+
+## Real build
+smoke-map: build kind=game
+logcheck: engine log OK (0 warnings)
+real-build Ghost listen server (mpreal1, 4 bots, ~100 s): errors=0; Stopped with reason "command" at Dec26 2026 [01:47.59]
