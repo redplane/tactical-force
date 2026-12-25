@@ -1,0 +1,52 @@
+P15ci.5c: Human bots in a Zombie match take and hold high ground first; only an aggressive bot hunts, and only after a long quiet time (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-25, as for P15ci.5; no product-owner pass); the product owner may reword it once the open
+questions HG1 to HG8 of architecture-design.md are answered. The values below are the recommended answers.
+Feature: the human's report of 2026-12-25 (Zombie game play, cs_italy_cz): "Human bots didn't prioritize taking the high ground (the balcony) as a
+defensive point to prevent infection from zombie, they kept hunting zombie, even for aggressive bot, it must prioritize taking the high ground to defend
+first, then if there is a long time zombie does not show up, that's the time for aggressive bot to find and hunt zombie."
+Changes: P15ci.5 (Z27 hunt roll, Z29 camp spots), P15ci.5b (the countdown budget), zombie-bot-group-4 (meeting points).
+Depends on: P15ci.5, P15ci.5b, zombie-bot-group-4, italy-balcony-waypoints (the patched cs_italy_cz.pwf with the balcony route).
+Single-player / multiplayer: multiplayer only (bots exist only in multiplayer, 2026-12-03). Single-player is untouched.
+
+USER STORY
+As a player in a Zombie match with bots, I want the human bots to take the high ground (on cs_italy_cz, the west balcony) and defend it together, and
+only the aggressive ones to go looking for zombies after a long time with none showing up, so that the bots fight like soldiers holding out, not like
+lone hunters who get infected one by one.
+
+ACCEPTANCE CRITERIA
+- Given the countdown starts, then every human bot, whatever its trait (aggressive included), is sent with its group (up to 4) to a high-ground spot
+  when one is within its reach: a place it can stand on with its group that overlooks a drop of at least 2.4 m (96 u) and has few ways in; the best
+  such spot first (higher, fewer ways in), then the nearer. On cs_italy_cz the west balcony is the best spot of the map.
+- Given no high-ground spot is within a bot's reach, then it falls back to today's choice (camp waypoint or meeting point within the countdown).
+- Given the countdown ends before a bot reaches its high-ground spot, then it keeps going to it (fighting on the way) for up to 15 s after the
+  countdown (HG4); only then does it stop where it is.
+- Given the countdown ends, then no bot rolls to hunt: every human bot is a holder.
+- Given a group has neither seen nor heard a zombie nor been hit by one for 45 s since the countdown ended (or since its last such contact) (HG1, HG5),
+  then each aggressive bot of the group that is at its place becomes a hunter and goes after the nearest zombie; neutral and defensive bots keep
+  holding for the whole round (HG2).
+- Given a zombie is seen, heard or hits a member of the group, then the group's quiet clock starts again.
+- Given a hunter's hunt ends (the zombie it went for is dead, or it fought and has seen no zombie for 10 s), then it walks back to its group's place
+  as a holder and the quiet clock starts again (HG3).
+- Given a holder's group is all gone (infected or dead), then it keeps holding its place (no second roll, HG6).
+- Given a human bot climbs to its spot along jump or crouch-jump links (the cs_italy_cz barrel, moulding and deck lip), then it uses the same careful
+  climb as the zombie bots (land on the ledge, slow approach, a few tries before the link counts as stuck) (HG7).
+- Grouping, the back-away rule, the fire modes, grenades and the personality drift of P15ci.5 / P15ci.5b are unchanged.
+
+EDGE CASES
+- A map with no high ground (or none reachable): today's spot choice; no change in behaviour.
+- More bots than the best high ground holds (the balcony takes 2 groups, 8 bots, at least 6 m apart): the next best high ground, then the fallback.
+- A bot spawned on the high ground (no walk); a group member infected on the way; a zombie that climbs the high ground (the bots fight from it and back
+  away, never off the edge); a hunter infected during its hunt; the round ending during a hunt.
+- A spot that a member cannot reach (a failed plan) is dropped for the map (P15ci.5b) and the group falls back.
+
+OUT OF SCOPE
+- Zombie bots (P15ci.6 / P15cj), bots in other game plays, the waypoint files (no edit; the balcony nodes need no new flag), the engine.
+
+ALWAYS
+- Waypoints always win (P15cb): TestNavSourcePriority passes; the evidence runs on cs_italy_cz with its .pwf (TFNAV source=waypoints).
+- Self-tests: the high-ground score and the room / overlook rules, the assignment that puts the best high spot first, the quiet clock and the hunt
+  trigger per trait, the end of a hunt, the late walk after the countdown.
+- Evidence (test build, own dist, TF_LOADOUT_DIR scratch, no mouse capture): on cs_italy_cz bots on the balcony (TFBOTZ lines and screenshots from the
+  street and on the deck), an aggressive bot leaving only after 45 s with no zombie seen or heard (and not before), neutral and defensive bots staying;
+  de_dust2_cz as the control. Real-build smoke run; single-player unchanged.
