@@ -1,0 +1,35 @@
+P15cl.5: Ghost bots moving as a group all attack when a flashbang goes off (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-25); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15cl.4 (the flash guess and the flash charge), P15cf.10, P15cj.1.
+Single-player / multiplayer: multiplayer only (bots and Ghost are multiplayer only). Every other game play is unchanged.
+
+THE HUMAN'S REQUEST (2026-12-25, item 2):
+"When ghosts go in a group, if a flashbang is thrown, they will be aggressive and try to attack."
+
+THE ARCHITECT'S READING (to be confirmed)
+1. A ghost group = living ghosts (bots and humans) close to each other (each within 8 m of another member, same floor). It is found again twice a second.
+2. When a flashbang bursts near a group, the guess of P15cl.4 is shared inside the group (what one member knows, every member knows), and every ghost bot
+   of the group attacks a guessed-blind Special Force player at once, even one it did not see itself; the attackers are spread over the guessed-blind
+   players (nearest first, at most 2 bots per player while another one is still free).
+3. A group is bolder than a lone ghost: a group charge is not stopped by one Special Force player who is not blinded but sees a member, while the group
+   has more members than such players.
+4. A group member that carries a flashbang and has a target in throw range throws it first when no other member's flash is already on the way (one
+   flash per group at a time), and the whole group charges on its burst.
+
+USER STORY
+As a Special Force player, I want a flashbang thrown by a group of ghosts to mean a group rush, so that ghosts that stay together are dangerous.
+
+ACCEPTANCE CRITERIA (architect's draft)
+- Given two or more ghosts within 8 m of each other, then they form one group (logged on a change).
+- Given a flashbang bursts and any member guesses a Special Force player blinded, then every ghost bot of the group that can reach a guessed-blind
+  player in time charges within 0.5 s of the burst, spread over the blinded players.
+- Given a group of N ghosts and K Special Force players who are not guessed blind and have a member in view, then the group charges when N > K.
+- Given a group member is about to throw a flashbang, then the other members hold theirs (one flash per group at a time).
+- A lone ghost keeps P15cl.4's rule.
+
+ALWAYS
+- Self-tests for the pure rules; live checks (tf_test_ghostrebel) with two and three ghost bots.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch).
+- Every PR also gets a real-build smoke run.
