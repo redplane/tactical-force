@@ -1,0 +1,45 @@
+P15cl.3: Special Force bots fire probing shots to find ghosts, guess where a ghost is after a hit, and aim properly only at a running ghost they see (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-25); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15cf.9 (Special Force bots: notice rule, shoot to check, attack window), P15cl.2 (the 30 % aim cut), P15cf.7 (ghost visibility), P15cb (nav graph).
+Single-player / multiplayer: multiplayer only (bots and Ghost are multiplayer only). Every other game play is unchanged.
+
+THE HUMAN'S REQUEST (2026-12-25, item 5, second part):
+"I don't see them shoot to check for ghosts; they just hold the gun and wait for a ghost to appear. I want them to shoot to check whether a ghost is
+around. If they shoot and learn ghosts are around, they start attacking, but they must guess the position; they only focus fire when a ghost is running
+and they can see it."
+
+WHY TODAY'S "SHOOT TO CHECK" IS NOT SEEN (architect, from the code)
+P15cf.9 fires checking shots only at a cue: a running ghost's footsteps within 10 m, or the place a ghost hit the bot. A ghost bot walks (silent) whenever a
+Special Force player is within 20 m (P15cf.10) and a ghost's knife kills at once (P15cg.7), so near a Special Force bot there is almost never a cue:
+the bot waits.
+
+THE ARCHITECT'S READING (to be confirmed)
+1. Probing fire: with no cue, a Special Force bot that is not fighting fires 1 or 2 single shots every few seconds at a place where a ghost could be
+   (a corner, a doorway, behind or beside it, near where a ghost was last sensed or a teammate was knifed), within 3 to 15 m.
+2. A probing or checking shot that hurts a ghost tells the bot (and its Special Force bot teammates nearby) that a ghost is there: they attack.
+3. The attack guesses the position: short bursts at points around the last known position, spread wider as the information gets older; never a
+   locked-on aim.
+4. Focused (normally aimed) fire only at a ghost that is running and that the bot can see (or one that just hit it). A walking ghost in sight, or one that
+   brushes past within 3 m, is a guess (the bot fires at about where he is), not a lock.
+
+USER STORY
+As a ghost, I want the Special Force to fire into the dark to find me and to spray where they think I am, so that the hunt feels tense; as the Special
+Force side I want my bot teammates to take the initiative instead of waiting.
+
+ACCEPTANCE CRITERIA (architect's draft, numbers in the design)
+- Given a Special Force bot with a loaded gun that is not fighting, not blind, not defusing and not the VIP, when it has fired no probe for its probe gap
+  (4 to 8 s, halved for 20 s after ghost evidence nearby), then it turns to a probe point 3 to 15 m away that it can see, not near a teammate, and fires
+  1 or 2 single shots (a shotgun 1), then goes on with its mission.
+- Given a probe shot hurts a ghost, then the bot attacks (guess fire) and every Special Force bot within 20 m with a clear line to the point gets a cue there.
+- Given the attack, then each burst aims at a new point drawn around the last known position within a radius that grows with its age; the cut aim of
+  P15cl.2 applies on top.
+- Given a ghost is running (above the run threshold, footsteps heard) and in the bot's sight within 10 m, then the bot fights him as a seen target
+  (focused fire). Given he walks, stands or is only within 3 m unseen, then he is not a seen target; a walking ghost in sight or within 3 m makes a cue.
+- A probe never fires through a teammate's line, never below a third of the magazine (the bot reloads instead) and never while the round is frozen.
+
+ALWAYS
+- Self-tests for every pure rule; live checks (tf_test_ghostsf) for the probe, the shared cue, the guess fire and the focus rule.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch): cs_italy_cz and a de_ map, Ghost match with bots.
+- Every PR also gets a real-build smoke run.
