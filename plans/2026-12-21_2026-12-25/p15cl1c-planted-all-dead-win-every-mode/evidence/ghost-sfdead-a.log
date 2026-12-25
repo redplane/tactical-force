@@ -1,0 +1,15 @@
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFROUND end winner=draw why=dev round=1 score=0-0 t=29.9
+TFGHOSTTEST ok bombround: the owner-less bomb is planted at site a
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 4 living Rebels (ghosts) killed, none alive
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (42.0 s left)
+TFGHOSTTEST ok bombround: 3 living Special Force killed (needs at least one), none alive
+TFROUND end winner=rebel why=sf-eliminated round=2 score=1-0 t=9.0
+TFGHOSTTEST ok bombround: every Special Force dead with the bomb planted: the round ends at once, winner rebel (expected rebel), 0.0 s after the last death
+TFGHOSTTEST bombround finished (done)
+tf_test_ghost bombround: 6 passed, 0 failed
+TFGHOSTTEST bombround waiting for a ghost bot to plant (150 s)
+TFGHOSTTEST FAIL bombround: no ghost bot planted within 150 s (phase 3 round 3)
+TFGHOSTTEST bombround finished (no plant)
+tf_test_ghost bombround: 0 passed, 1 failed

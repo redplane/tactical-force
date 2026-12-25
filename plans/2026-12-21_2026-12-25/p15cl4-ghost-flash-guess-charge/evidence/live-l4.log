@@ -1,0 +1,26 @@
+TFGHOSTREBELTEST stage=trait trait=neutral style=none ok
+TFGHOSTREBELTEST stage=shield carries-shield=0 ok
+TFGHOSTREBELTEST stage=flash-give flashbangs=0 ok
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=9.04m where=front sf-yaw=250 ok
+TFGHOSTREBELTEST stage=cam host follows the Rebel bot 2 (the dummy 4) ok
+TFBOT ghost-burst id=1 thrower=0 radius=15.0
+TFGHOSTREBELTEST stage=burst at=(417 1994 149) known=1 sf-real-dist=2.0m ok
+TFBOT ghost-flashguess slot=2 burst=1 sf=4 d=2.0 wall=0.00 left=3.4
+TFBOT ghost-attack slot=2 target=4 why=flash-guess dist=8.5 left=3.4 known=1 near=0 style=none flash=0
+TFGHOSTREBELTEST stage=flashguess guesses=1 want=yes ok
+TFGHOSTREBELTEST stage=flashcharge flash-guess charges=1 top-speed=253.0 ok
+TFGHOSTREBELTEST stage=charge attacks=1 dummy-health=1000000->995188 top-speed=253.0 ok
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=9.00m where=front sf-yaw=260 ok
+TFBOT ghost-burst id=2 thrower=0 radius=15.0
+TFGHOSTREBELTEST stage=burst at=(312 1779 149) known=1 sf-real-dist=16.0m ok
+TFGHOSTREBELTEST stage=flashguess guesses=0 want=no ok
+TFGHOSTREBELTEST stage=nocharge attacks=0 dummy-health=1000000 dist=6.91m top-speed=90.3 ok
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=9.04m where=front sf-yaw=210 ok
+TFGHOSTREBELTEST stage=evict dummy now 90.0m away ok
+TFBOT ghost-burst id=3 thrower=0 radius=15.0
+TFGHOSTREBELTEST stage=burst at=(514 2356 181) known=1 sf-real-dist=96.8m ok
+TFBOT ghost-flashguess slot=2 burst=3 sf=4 d=2.0 wall=0.00 left=3.4
+TFGHOSTREBELTEST stage=flashguess guesses=1 want=yes ok
+TFGHOSTREBELTEST stage=noreal guess made, the dummy really stood 96.8m from the burst and is not flashed ok
+TFGHOSTREBELTEST stage=setup rebel=2 sf=4 dist=9.04m where=front sf-yaw=225 ok
+TFGHOSTREBELTEST stage=nocharge attacks=0 dummy-health=1000000 dist=8.32m top-speed=68.8 ok
