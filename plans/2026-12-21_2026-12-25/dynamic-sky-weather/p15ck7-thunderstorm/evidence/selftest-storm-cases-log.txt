@@ -1,0 +1,22 @@
+PASS storm: the TFThunder message (a short seed) round-trips for every seed
+PASS storm: a bad length or no data is refused and the seed is untouched
+PASS storm: over 10000 seeds a strike has 1 to 3 pulses, boosts 0.30-0.50 (map) and 2-3 (sky), thunder 0 to 2 and a delay of 0.3 to 3.0 s
+PASS storm: every pulse lasts 0.08 to 0.25 s and the pause between two pulses 0.05 to 0.20 s
+PASS storm: the same seed gives the identical strike (pattern, thunder choice and delay) every time
+PASS storm: the seeds use every pulse count and every thunder sound
+PASS storm: different seeds give different strikes
+PASS storm: the flash is 0 before the first pulse, between pulses and after the last one, and never leaves 0..1
+PASS storm: a pulse peaks at exactly 1 after its 20 ms rise
+PASS storm: the three thunder sounds are thunder1, thunder2 and thunder_clap
+PASS storm: the gap between strikes is 6 to 25 s over 10000 draws and spreads over the range, a zero state still works
+PASS storm: a strike without a plan (single-player, Off) is ignored
+PASS storm: the storm plan gives the plain dusk factor before a strike
+PASS storm: a strike is accepted in a storm plan
+PASS storm: at the peak the map light is x ( 1 + worldBoost ) and the sky x skyBoost
+PASS storm: the sky brightens more than the map and the map by at most half
+PASS storm: the thunder is not due before its delay
+PASS storm: the thunder is due at its delay
+PASS storm: after the strike the light and the sky are exactly the time-of-day level again
+PASS storm: a strike in a rain plan (no storm) is ignored
+PASS storm: a strike under way lights the map
+PASS storm: a map change drops the strike and the flash
