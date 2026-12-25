@@ -1,0 +1,36 @@
+P15cl.6: A wounded ghost attacks when his group outnumbers the Special Force, else the group flees and attacks later (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-25); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15cl.5 (ghost groups, shared knowledge), P15cf.10 (flee, resume), P15cf.11 (a fleeing bot runs).
+Single-player / multiplayer: multiplayer only (bots and Ghost are multiplayer only). Every other game play is unchanged.
+
+THE HUMAN'S REQUEST (2026-12-25, item 3):
+"A ghost who has low health will try to attack or flee: if he goes alone or with fewer teammates (than the enemy), he and his teammates will flee and
+try to attack later."
+
+THE ARCHITECT'S READING (to be confirmed)
+1. Low health = below 40 (today's flee threshold, P15cf.10).
+2. When a ghost bot's health drops below it, it counts its teammates (the other ghosts of its group, P15cl.5; none when it is alone) and the Special Force
+   players the group knows of near it (seen or heard in the last 3 s, within 20 m). Fewer teammates than Special Force players (always the case when it is
+   alone): the whole group flees (each bot to its own safe spot, running), and later attacks: after 10 s of quiet the group goes back toward where it last
+   knew those Special Force players and stalks them. As many teammates or more: the wounded ghost attacks (charges the nearest known Special Force player,
+   with a flash first when it has one) and its group joins.
+3. Human ghosts count in the numbers but are not commanded.
+
+USER STORY
+As a ghost bot team, I want a wounded ghost to either push when we are stronger or pull everyone back when we are weaker, so that the ghosts fight like a team.
+
+ACCEPTANCE CRITERIA (architect's draft)
+- Given a ghost bot drops below 40 health and it has fewer teammates in its group than the Special Force players its group knows of within 20 m, then every
+  ghost bot of the group flees (running) within 0.5 s, each to a spot no known Special Force player sees, more than 15 m away.
+- Given it has as many teammates or more, then the wounded bot charges the nearest known Special Force player (flash first when it has one and is not
+  already within 4 m) and the other bots of the group charge too.
+- Given the group has fled, then after 10 s without seeing, hearing or being hit by a Special Force player (counted per bot, P15cf.10) the bots resume
+  and head for the last known position of the Special Force players they fled from, stalking (walking unless safe), then attack by the normal rules.
+- A lone wounded ghost with no known Special Force player near keeps the P15cf.10 behaviour.
+
+ALWAYS
+- Self-tests for the pure rules; live checks (tf_test_ghostrebel) for both branches and the later attack.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch).
+- Every PR also gets a real-build smoke run.
