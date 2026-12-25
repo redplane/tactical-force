@@ -1,0 +1,34 @@
+P15cl.4: A ghost bot attacks the Special Force players it guesses a flashbang has blinded (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-25); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15cf.10 (Rebel ghost bots: attack test, stalk, charge), P15cf.11 (ghost run 250), P15cj.1 (ghost flashbang use, immunity), P15ag (flashbang).
+Single-player / multiplayer: multiplayer only (bots and Ghost are multiplayer only). Every other game play is unchanged.
+
+THE HUMAN'S REQUEST (2026-12-25, item 1):
+"I see the ghost is not very aggressive. I want them to be more aggressive: when a flashbang is thrown and a ghost guesses that the enemy is blinded,
+they will attack."
+
+THE ARCHITECT'S READING (to be confirmed)
+1. Any flashbang burst in a Ghost match (a ghost's, the bot's own, or a Special Force player's) is an opportunity. Every ghost bot that saw or heard the
+   burst guesses, from what it knows (where the burst was, where each Special Force player it knows of stands and which way he faced, walls between),
+   which Special Force players are blinded and for how long. It does not read the real blind state.
+2. A ghost bot that guesses a Special Force player is blinded and can reach him in the time left runs at him and knifes him, from farther than today's
+   10 m charge (up to 15 m) and even when another Special Force player it guesses blinded too could see it.
+
+USER STORY
+As a Special Force player, I want a flashbang near me to be the signal for the ghosts to rush in, so that a flash is a real danger.
+
+ACCEPTANCE CRITERIA (architect's draft, numbers in the design)
+- Given a flashbang bursts within 25 m of a ghost bot (or in its sight), then the bot computes a guess for every Special Force player it knows of
+  (seen or heard in the last 3 s) within the burst radius: guessed blind for 0.8 x strength x 5 s when the guessed strength is at least 0.5.
+- Given a guessed-blind Special Force player that the bot can reach (path distance / 250 u/s + 0.5 s <= the guess time left) within 15 m, then the bot
+  charges him at once (running), and the charge is not refused because another guessed-blind Special Force player could see it.
+- Given the guess is wrong (he was not blinded), then the bot finds out the normal way (he fires at it, P15cf.10's fight back).
+- The real blind state of a player is not used for the guess.
+- Given no flashbang, the P15cf.10 / P15cj.1 approach is unchanged.
+
+ALWAYS
+- Self-tests for the pure rules; live checks (tf_test_ghostrebel) for the guess and the charge.
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch): cs_italy_cz and a de_ map, Ghost match with bots.
+- Every PR also gets a real-build smoke run.
