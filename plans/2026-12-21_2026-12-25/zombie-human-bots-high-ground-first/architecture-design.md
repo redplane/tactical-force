@@ -3,13 +3,13 @@
 - **Task:** P15ci.5c (`plans/2026-12-21_2026-12-25/zombie-human-bots-high-ground-first/`), the human's report of 2026-12-25 on cs_italy_cz.
 - **Depends on:** P15ci.5 (`tf-base-354`), P15ci.5b (`tf-base-357`), zombie-bot-group-4, italy-balcony-waypoints (`tf-base-368`, the patched `cs_italy_cz.pwf`, sha256 `ebc5e945...`).
 - **Branches:** fork `tf/zombie-human-bots-high-ground-first` from the latest tag (`tf-base-379` today); hl `features/zombie-human-bots-high-ground-first`.
-- **Status: BLOCKED: awaiting the human's answers to HG1 to HG8 and his confirmation of the existing tests that change (HG8).**
+- **Status: CONFIRMED (2026-12-25): the human answered HG1 to HG8 with "all recommended" (every recommended answer below is the decision), including the replacement of the existing tests of HG8.**
 - **Author:** architect agent, 2026-12-25. Code read at fork `0bec1c70` (`tf-base-379`), the patched `cs_italy_cz.pwf` (491 nodes) parsed read-only. No production code.
 - **Single-player:** untouched (bots are multiplayer only; every change sits behind `ZombieHuman()` / `tf_zombie_server::MatchOn()`).
 
-## Open questions (each with the recommended answer)
+## Questions HG1 to HG8: RESOLVED 2026-12-25 (the human: "all recommended")
 
-| # | Question | Recommended answer |
+| # | Question | Decision (the recommended answer, confirmed) |
 |---|---|---|
 | HG1 | How long is "a long time with no zombie showing up" before an aggressive bot goes hunting? | **45 s** (`kHuntQuietS`). The countdown is 20 s and the default round 2:30, so about 130 s of live play: 45 s is a real wait, still leaves time for a hunt, and is longer than a zombie bot needs to cross cs_italy_cz (~4000 u at 250 u/s = 16 s). Alternatives: 30 s or 60 s. |
 | HG2 | What do neutral and defensive bots do after the quiet time? | **They never hunt: they hold the high ground for the whole round.** The human named only the aggressive bot; the Human side wins on time-up (D1.9), so holding is the winning play. Alternative: a neutral bot hunts with 50 % after twice the quiet time, a defensive bot never. |
@@ -134,7 +134,7 @@ Server `tf_test_botzombie human` (test build, cs_italy_cz with its `.pwf`, then 
 
 ## Existing tests that must change
 
-**BLOCKED: awaiting human confirmation (HG8).**
+**CONFIRMED by the human 2026-12-25 (HG8).**
 
 - `client/tf_bot_selftest.cpp` `TestZombieHuntRoll`: pins `HuntChance` 0.8 / 0.5 / 0.2 and `RollRole`; the roll is removed by the human's new rule. Its trait-name and role-name checks move to `TestZombieHuntQuiet`.
 - `client/tf_bot_selftest.cpp` `TestZombieReroll`: pins the second roll of a lone holder (Z27), removed by HG6.

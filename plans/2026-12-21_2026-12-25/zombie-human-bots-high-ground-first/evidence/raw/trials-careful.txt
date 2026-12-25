@@ -1,0 +1,119 @@
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+===TRIAL-1 
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ group id=0 bots=2 spot=486 score=14.2 source=high path=4402 height=276 eta=41s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=1 groups=1 candidates=44 source=waypoint-camp countdown=600 searches=30 build-ms=1.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=1 fail=0
+TFBOTZ arrive bot=2 group=0 node=486 dist=0.8m crouch=0 countdown=588 blocked=0 cost=4402
+===RESULT-1 
+TFBOTZTEST status bot=2 group=0 role=none trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.3m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-1073,796,196 ducking=0
+===TRIAL-2 
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ group id=0 bots=3,2 spot=486 score=14.2 source=high path=4563 height=140 eta=43s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=2 groups=1 candidates=44 source=waypoint-camp countdown=600 searches=60 build-ms=2.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=2 fail=0
+TFBOTZ arrive bot=2 group=0 node=486 dist=0.8m crouch=1 countdown=593 blocked=0 cost=4563
+TFBOT no-progress slot=3 kind=roam goal=486 remaining=3221 best=3221 counted=8.0 links=107->337 pos=(730 2144 169)
+TFNAV no-progress from=107 to=337 at=(702 2168 128)->(725 2107 152) bots=3 source=waypoints reports=1
+TFBOT no-progress slot=3 kind=roam goal=486 remaining=3223 best=3223 counted=8.0 links=334->473 pos=(544 2462 128)
+TFNAV no-progress from=334 to=473 at=(561 2465 128)->(496 2464 161) bots=3 source=waypoints reports=1
+===RESULT-2 
+TFBOTZTEST status bot=2 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-1072,795,178 ducking=1
+TFBOTZTEST status bot=3 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=56.9m weapon=rifle mask=3 mode=2 back=0 infected=0 pos=753,2080,36 ducking=0
+===TRIAL-3 
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOT no-progress slot=2 kind=roam goal=378 remaining=496 best=496 counted=8.0 links=107->337 pos=(724 2144 152)
+TFNAV no-progress from=107 to=337 at=(702 2168 128)->(725 2107 152) bots=2 source=waypoints reports=1
+TFBOTZ group id=0 bots=4,3,2 spot=486 score=14.2 source=high path=4959 height=183 eta=51s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=3 groups=1 candidates=44 source=waypoint-camp countdown=600 searches=90 build-ms=1.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=3 fail=0
+TFBOT no-progress slot=4 kind=roam goal=486 remaining=3220 best=3220 counted=8.0 links=107->337 pos=(722 2144 166)
+TFNAV no-progress from=107 to=337 at=(702 2168 128)->(725 2107 152) bots=2,4 source=waypoints blocked
+TFBOT no-progress slot=2 kind=roam goal=486 remaining=422 best=422 counted=8.0 links=481->482 pos=(-857 850 43)
+TFNAV no-progress from=481 to=482 at=(-846 850 8)->(-884 848 69) bots=2 source=waypoints reports=1
+TFBOT no-progress slot=4 kind=roam goal=486 remaining=3223 best=3223 counted=8.0 links=334->473 pos=(544 2466 128)
+TFNAV no-progress from=334 to=473 at=(561 2465 128)->(496 2464 161) bots=4 source=waypoints reports=1
+TFBOTZ unreachable bot=2 group=0 node=486 dist=5.9m tries=20
+===RESULT-3 
+TFBOTZTEST status bot=2 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=7 mode=2 back=0 infected=0 pos=-858,850,75 ducking=0
+TFBOTZTEST status bot=3 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=32.0m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=-720,1917,36 ducking=0
+TFBOTZTEST status bot=4 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=61.4m weapon=smg mask=3 mode=2 back=0 infected=0 pos=950,2099,164 ducking=0
+===TRIAL-4 
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ group id=0 bots=5,2,3,4 spot=486 score=14.2 source=high path=4426 height=240 eta=43s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=4 groups=1 candidates=44 source=waypoint-camp countdown=600 searches=120 build-ms=3.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=4 fail=0
+TFBOT no-progress slot=2 kind=roam goal=486 remaining=420 best=420 counted=8.0 links=481->482 pos=(-857 850 46)
+TFNAV no-progress from=481 to=482 at=(-846 850 8)->(-884 848 69) bots=2 source=waypoints reports=1
+TFBOT no-progress slot=5 kind=roam goal=486 remaining=2826 best=2826 counted=8.0 links=341->342 pos=(-268 -288 -61)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=5 source=waypoints reports=1
+TFNAV stuck from=340 to=341 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTZ unreachable bot=2 group=0 node=486 dist=5.9m tries=20
+TFBOT no-progress slot=3 kind=roam goal=486 remaining=2818 best=2818 counted=8.0 links=341->342 pos=(-269 -288 -87)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=3,5 source=waypoints blocked
+===RESULT-4 
+TFBOTZTEST status bot=2 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=-857,850,57 ducking=1
+TFBOTZTEST status bot=3 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=34.0m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=-250,-326,-51 ducking=0
+TFBOTZTEST status bot=4 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=37.8m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=335,56,-124 ducking=0
+TFBOTZTEST status bot=5 group=0 role=none trait=defensive base=defensive grouped=0 arrived=0 holddist=39.3m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=341,193,-124 ducking=0
+===TRIAL-5 
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ group id=0 bots=5 spot=484 score=14.2 source=high path=4353 height=276 eta=41s pos=-840,838,160 yaw=0 drop=320 ways=0.5
+TFBOTZ group id=1 bots=4,2,6,3 spot=486 score=14.2 source=high path=4179 height=198 eta=40s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=5 groups=2 candidates=44 source=waypoint-camp countdown=600 searches=150 build-ms=4.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=5 fail=0
+TFBOTZ arrive bot=2 group=1 node=486 dist=0.8m crouch=1 countdown=593 blocked=0 cost=1537
+TFBOT no-progress slot=6 kind=roam goal=486 remaining=2817 best=2817 counted=8.0 links=341->342 pos=(-288 -241 -116)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=6 source=waypoints reports=1
+TFBOTZ arrive bot=4 group=1 node=486 dist=1.3m crouch=0 countdown=585 blocked=1 cost=1009
+TFBOT no-progress slot=3 kind=roam goal=487 remaining=2866 best=2866 counted=8.0 links=341->342 pos=(-269 -288 -78)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=3,6 source=waypoints blocked
+===RESULT-5 
+TFBOTZTEST status bot=2 group=1 role=none trait=defensive base=defensive grouped=0 arrived=1 holddist=0.3m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-1072,795,178 ducking=1
+TFBOTZTEST status bot=3 group=1 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=38.3m weapon=smg mask=3 mode=2 back=0 infected=0 pos=322,-8,-124 ducking=0
+TFBOTZTEST status bot=4 group=1 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=1.4m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-1040,762,196 ducking=0
+TFBOTZTEST status bot=5 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=25.3m weapon=rifle mask=3 mode=2 back=0 infected=0 pos=-818,1833,36 ducking=0
+TFBOTZTEST status bot=6 group=1 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=40.9m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=519,357,-124 ducking=0
+===TRIAL-6 
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=47 spots=30 best=486 score=14.2 drop=320 ways=0.5 ms=5.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=600 searches=0 build-ms=5.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ group id=0 bots=4,3 spot=484 score=14.2 source=high path=5976 height=196 eta=57s pos=-840,838,160 yaw=0 drop=320 ways=0.5
+TFBOTZ group id=1 bots=5,7,2,6 spot=486 score=14.2 source=high path=4959 height=260 eta=47s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=6 groups=2 candidates=44 source=waypoint-camp countdown=600 searches=180 build-ms=5.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=6 fail=0
+TFBOTZ arrive bot=2 group=1 node=486 dist=0.8m crouch=0 countdown=593 blocked=0 cost=4317
+TFBOTZ arrive bot=5 group=1 node=486 dist=1.3m crouch=0 countdown=574 blocked=1 cost=3133
+TFBOT no-progress slot=7 kind=roam goal=487 remaining=2880 best=2880 counted=8.0 links=341->342 pos=(-288 -247 -136)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=7 source=waypoints reports=1
+===RESULT-6 
+TFBOTZTEST status bot=2 group=1 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-1073,796,196 ducking=0
+TFBOTZTEST status bot=3 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=37.0m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=-83,2066,-108 ducking=0
+TFBOTZTEST status bot=4 group=0 role=none trait=neutral base=neutral grouped=0 arrived=0 holddist=26.1m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-505,-135,4 ducking=0
+TFBOTZTEST status bot=5 group=1 role=none trait=aggressive base=aggressive grouped=0 arrived=1 holddist=1.3m weapon=rifle mask=3 mode=2 back=0 infected=0 pos=-1041,771,196 ducking=0
+TFBOTZTEST status bot=6 group=1 role=none trait=defensive base=defensive grouped=0 arrived=0 holddist=25.4m weapon=rifle mask=3 mode=2 back=0 infected=0 pos=-809,1694,36 ducking=0
+TFBOTZTEST status bot=7 group=1 role=none trait=defensive base=defensive grouped=0 arrived=0 holddist=30.1m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=-345,-212,-124 ducking=0

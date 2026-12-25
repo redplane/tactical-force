@@ -1,0 +1,393 @@
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=20 searches=0 build-ms=0.0
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.637 role=holder group=-1 arrived=0
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.230 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=5 zombie=10 dist=25.9m
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.944 role=holder group=-1 arrived=0
+TFBOTZ role bot=2 trait=neutral chance=0.50 roll=0.451 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=2 zombie=10 dist=18.2m
+TFBOTZ role bot=3 trait=neutral chance=0.50 roll=0.143 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=3 zombie=10 dist=31.3m
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.007 role=hunter group=-1 arrived=0
+TFBOTZ hunt bot=4 zombie=8 dist=34.0m
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.551 role=holder group=-1 arrived=0
+===ROUND-1 
+TFBOTZ group id=0 bots=2 spot=7 score=8.1 source=waypoint-camp path=128 height=-36 eta=1s pos=-1064,-1796,-152 yaw=45
+TFBOTZ group id=1 bots=3,6,4 spot=71 score=9.1 source=waypoint-camp path=1460 height=-36 eta=14s pos=1069,-129,-152 yaw=135
+TFBOTZ group id=2 bots=5,7 spot=365 score=9.1 source=waypoint-camp path=1570 height=-116 eta=15s pos=-1164,-479,-152 yaw=0
+TFBOTZ group id=3 bots=9 spot=441 score=8.1 source=waypoint-camp path=1623 height=-36 eta=15s pos=-192,610,-152 yaw=90
+TFBOTZ group id=4 bots=8,10 spot=343 score=6.0 source=waypoint-camp path=1608 height=-112 eta=15s pos=-672,1499,8 yaw=225
+TFBOTZ groups serial=2 bots=9 groups=5 candidates=44 source=waypoint-camp countdown=20 searches=191 build-ms=10.0
+TFBOTZ arrive bot=2 group=0 node=7 dist=0.8m crouch=0 countdown=19 blocked=0 cost=128
+TFBOTZ arrive bot=3 group=1 node=71 dist=0.8m crouch=0 countdown=12 blocked=0 cost=718
+TFBOTZ arrive bot=7 group=2 node=185 dist=0.8m crouch=1 countdown=11 blocked=0 cost=1570
+TFNAV stuck from=485 to=484 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTZ arrive bot=6 group=1 node=72 dist=0.8m crouch=1 countdown=11 blocked=0 cost=916
+TFNAV stuck from=187 to=186 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTZ arrive bot=10 group=4 node=257 dist=0.8m crouch=1 countdown=9 blocked=0 cost=1608
+TFBOTZ arrive bot=9 group=3 node=441 dist=0.7m crouch=0 countdown=9 blocked=0 cost=1623
+TFBOTZ arrive bot=4 group=1 node=71 dist=2.5m crouch=0 countdown=6 blocked=1 cost=1460
+TFBOTZ arrive bot=8 group=4 node=343 dist=1.5m crouch=0 countdown=5 blocked=1 cost=1388
+TFBOTZ arrive bot=5 group=2 node=365 dist=2.0m crouch=0 countdown=3 blocked=1 cost=1026
+TFBOTZ countdown-end serial=2 groups=5 with-spot=5 all-at-spot=5 members=9 members-at-spot=9 strict-at-place=6 no-spot=0 percent=100
+TFBOTZ role bot=2 trait=neutral chance=0.50 roll=0.642 role=holder group=0 arrived=1
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.587 role=holder group=1 arrived=1
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.667 role=holder group=4 arrived=1
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.237 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=9 zombie=7 dist=35.2m
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.931 role=holder group=1 arrived=1
+TFBOTZ role bot=10 trait=neutral chance=0.50 roll=0.038 role=hunter group=4 arrived=1
+TFBOTZ hunt bot=10 zombie=7 dist=50.4m
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.126 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=5 zombie=7 dist=1.4m
+===END-1 
+TFBOTZTEST stage=roles bots=6 rolled=6 neutral(hunt/hold)=2/3 aggressive=0/0 defensive=0/1 ok
+TFBOTZTEST summary pass=1 fail=0
+TFBOTZTEST stage=groups bots=6 grouped=6 groups=5 spots=5 over4=0 min-spot-separation=26.0m serial=2 ok
+TFBOTZTEST summary pass=2 fail=0
+TFBOTZTEST stage=arrived groups-with-spot=5 all-arrived=5 share=100% ok
+TFBOTZTEST summary pass=3 fail=0
+TFBOTZTEST status bot=2 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=smg mask=3 mode=2 back=0 infected=0 pos=-1059,-1808,-116 ducking=0
+TFBOTZTEST status bot=4 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=2.5m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=1072,-84,-80 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=0.1m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=1066,-54,-134 ducking=1
+TFBOTZTEST status bot=8 group=4 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=1.5m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-707,1451,44 ducking=0
+TFBOTZTEST status bot=9 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-155,792,-124 ducking=0
+TFBOTZTEST status bot=10 group=4 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-741,1650,44 ducking=0
+TFNAV stuck from=71 to=72 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=186 to=187 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=186 to=187 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+===LATE-1 
+TFBOTZTEST status bot=2 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=smg mask=3 mode=1 back=0 infected=0 pos=-1059,-1808,-116 ducking=0
+TFBOTZTEST status bot=4 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=2.5m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=1072,-84,-80 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=0.1m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=1066,-54,-134 ducking=1
+TFBOTZTEST status bot=8 group=4 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=1.5m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-707,1451,44 ducking=0
+TFBOTZTEST status bot=9 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-1233,317,-124 ducking=0
+TFBOTZTEST status bot=10 group=4 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=0 pos=-133,1541,-124 ducking=0
+===ROUND-2 
+TFBOTZ group id=0 bots=4,3,5,2 spot=140 score=7.1 source=waypoint-camp path=1479 height=-72 eta=14s pos=-277,1735,-152 yaw=90
+TFBOTZ group id=1 bots=7 spot=357 score=8.3 source=waypoint-camp path=1314 height=153 eta=13s pos=597,1776,-3 yaw=315
+TFBOTZ group id=2 bots=6,9 spot=16 score=8.1 source=waypoint-camp path=1225 height=-98 eta=12s pos=-869,-1062,-214 yaw=90
+TFBOTZ group id=3 bots=8,10 spot=283 score=11.5 source=waypoint-camp path=1328 height=-16 eta=13s pos=-486,182,8 yaw=135
+TFBOTZ groups serial=3 bots=9 groups=4 candidates=44 source=waypoint-camp countdown=20 searches=245 build-ms=17.0
+TFBOTZ arrive bot=4 group=0 node=140 dist=0.8m crouch=0 countdown=16 blocked=0 cost=588
+TFBOTZ unreachable bot=10 group=3 node=282 dist=13.3m tries=20
+TFBOTZ unreachable bot=8 group=3 node=283 dist=8.4m tries=20
+TFBOTZ arrive bot=9 group=2 node=16 dist=0.8m crouch=1 countdown=11 blocked=0 cost=1225
+TFBOTZ arrive bot=5 group=0 node=140 dist=0.8m crouch=0 countdown=10 blocked=0 cost=1020
+TFBOTZ arrive bot=6 group=2 node=16 dist=0.8m crouch=0 countdown=8 blocked=0 cost=1215
+TFBOTZ arrive bot=7 group=1 node=357 dist=0.8m crouch=0 countdown=7 blocked=0 cost=1314
+TFBOTZ arrive bot=2 group=0 node=140 dist=1.2m crouch=1 countdown=7 blocked=1 cost=1479
+TFBOTZ arrive bot=3 group=0 node=328 dist=0.8m crouch=1 countdown=5 blocked=0 cost=932
+TFBOTZ countdown-end serial=3 groups=4 with-spot=4 all-at-spot=4 members=9 members-at-spot=9 strict-at-place=8 no-spot=0 percent=100
+TFBOTZ role bot=3 trait=neutral chance=0.50 roll=0.510 role=holder group=0 arrived=1
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.473 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=9 zombie=6 dist=1.4m
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.080 role=hunter group=0 arrived=1
+TFBOTZ hunt bot=4 zombie=2 dist=1.0m
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.183 role=hunter group=0 arrived=1
+TFBOTZ hunt bot=5 zombie=2 dist=3.0m
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.201 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=8 zombie=6 dist=26.7m
+TFBOTZ role bot=10 trait=neutral chance=0.50 roll=0.625 role=holder group=3 arrived=1
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.794 role=holder group=1 arrived=1
+===END-2 
+TFBOTZTEST stage=roles bots=5 rolled=5 neutral(hunt/hold)=1/3 aggressive=1/0 defensive=0/0 ok
+TFBOTZTEST summary pass=4 fail=0
+TFBOTZTEST stage=groups bots=5 grouped=5 groups=4 spots=4 over4=0 min-spot-separation=22.5m serial=3 ok
+TFBOTZTEST summary pass=5 fail=0
+TFBOTZTEST stage=arrived groups-with-spot=4 all-arrived=4 share=100% ok
+TFBOTZTEST summary pass=6 fail=0
+TFBOTZTEST status bot=3 group=0 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.8m weapon=smg mask=3 mode=2 back=22 infected=0 pos=-389,1764,-134 ducking=1
+TFBOTZTEST status bot=5 group=0 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=31 infected=1 pos=-348,1743,-116 ducking=0
+TFBOTZTEST status bot=7 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=600,1765,32 ducking=0
+TFBOTZTEST status bot=8 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=3 mode=2 back=0 infected=0 pos=-332,-243,17 ducking=0
+TFBOTZTEST status bot=10 group=3 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-728,768,26 ducking=1
+TFBOTZ hunt bot=10 zombie=4 dist=25.9m
+TFNAV stuck from=328 to=140 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=8 kind=hunt goal=374 remaining=486 best=486 counted=8.0 links=341->342 pos=(-261 -288 -64)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=8 source=waypoints reports=1
+===LATE-2 
+TFBOTZTEST status bot=7 group=1 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=600,1765,32 ducking=0
+TFBOTZTEST status bot=10 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=other mask=0 mode=0 back=0 infected=0 pos=-797,914,36 ducking=0
+===ROUND-3 
+TFBOTZ group id=0 bots=5 spot=278 score=9.1 source=waypoint-camp path=1539 height=84 eta=16s pos=-605,-76,-32 yaw=90
+TFBOTZ group id=1 bots=3,6,8 spot=129 score=8.1 source=waypoint-camp path=1385 height=-92 eta=14s pos=-89,1946,-160 yaw=270
+TFBOTZ group id=2 bots=7,4,9,2 spot=16 score=8.1 source=waypoint-camp path=1225 height=-73 eta=13s pos=-869,-1062,-214 yaw=90
+TFBOTZ group id=3 bots=10 spot=443 score=12.8 source=waypoint-camp path=1284 height=12 eta=13s pos=646,1360,48 yaw=90
+TFBOTZ groups serial=4 bots=9 groups=4 candidates=43 source=waypoint-camp countdown=20 searches=194 build-ms=5.0
+TFBOTZ arrive bot=7 group=2 node=16 dist=0.8m crouch=0 countdown=19 blocked=0 cost=129
+TFBOTZ arrive bot=3 group=1 node=129 dist=0.8m crouch=0 countdown=16 blocked=0 cost=494
+TFBOTZ arrive bot=6 group=1 node=129 dist=0.7m crouch=1 countdown=13 blocked=0 cost=584
+TFBOTZ arrive bot=4 group=2 node=16 dist=1.5m crouch=1 countdown=13 blocked=1 cost=905
+TFBOTZ arrive bot=2 group=2 node=16 dist=0.8m crouch=1 countdown=12 blocked=0 cost=1225
+TFBOTZ arrive bot=9 group=2 node=16 dist=0.8m crouch=0 countdown=12 blocked=0 cost=967
+TFBOTZ arrive bot=8 group=1 node=129 dist=1.2m crouch=0 countdown=8 blocked=1 cost=1385
+TFNAV stuck from=446 to=444 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=5 kind=roam goal=278 remaining=512 best=512 counted=8.0 links=341->342 pos=(-261 -288 -49)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=5,8 source=waypoints blocked
+TFBOTZ late bot=5 group=0 dist=16.1m task=roam follower=1 pathdone=0 planfails=0 speed=134 maxspeed=134 hold-node=278 cost=1539
+TFBOTZ late bot=10 group=3 dist=7.0m task=roam follower=1 pathdone=0 planfails=0 speed=90 maxspeed=134 hold-node=443 cost=1284
+TFBOTZ countdown-end serial=4 groups=4 with-spot=4 all-at-spot=2 members=9 members-at-spot=7 strict-at-place=5 no-spot=0 percent=77
+TFBOTZ role bot=3 trait=neutral chance=0.50 roll=0.838 role=holder group=1 arrived=1
+TFBOTZ role bot=10 trait=neutral chance=0.50 roll=0.040 role=hunter group=3 arrived=0
+TFBOTZ hunt bot=10 zombie=8 dist=20.3m
+TFBOTZ role bot=2 trait=neutral chance=0.50 roll=0.268 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=2 zombie=9 dist=1.0m
+TFBOTZ role bot=4 trait=neutral chance=0.50 roll=0.615 role=holder group=2 arrived=1
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.729 role=hunter group=0 arrived=0
+TFBOTZ hunt bot=5 zombie=9 dist=25.7m
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.418 role=holder group=1 arrived=1
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.336 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=7 zombie=9 dist=1.0m
+===END-3 
+TFBOTZTEST stage=roles bots=5 rolled=5 neutral(hunt/hold)=3/0 aggressive=1/0 defensive=0/1 ok
+TFBOTZTEST summary pass=7 fail=0
+TFBOTZTEST stage=groups bots=5 grouped=5 groups=4 spots=4 over4=0 min-spot-separation=24.5m serial=4 ok
+TFBOTZTEST summary pass=8 fail=0
+TFBOTZTEST stage=arrived groups-with-spot=4 all-arrived=2 share=50% FAIL
+TFBOTZTEST summary pass=8 fail=1
+TFBOTZTEST status bot=2 group=2 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=3 mode=1 back=0 infected=0 pos=-880,-1045,-175 ducking=0
+TFBOTZTEST status bot=5 group=0 role=hunter trait=aggressive base=aggressive grouped=0 arrived=0 holddist=0.0m weapon=shotgun mask=1 mode=1 back=32 infected=2 pos=-165,-446,-116 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=0.4m weapon=rifle mask=3 mode=1 back=0 infected=0 pos=-151,1963,-124 ducking=0
+TFBOTZTEST status bot=7 group=2 role=hunter trait=neutral base=neutral grouped=1 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-855,-1077,-180 ducking=0
+TFBOTZTEST status bot=10 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=0 holddist=0.0m weapon=sniper mask=1 mode=1 back=0 infected=0 pos=672,1721,18 ducking=0
+===LATE-3 
+TFBOTZTEST status bot=10 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=0 holddist=0.0m weapon=sniper mask=1 mode=1 back=25 infected=0 pos=36,2370,44 ducking=0
+===ROUND-4 
+TFBOTZ group id=0 bots=2 spot=365 score=9.1 source=waypoint-camp path=1026 height=-36 eta=10s pos=-1164,-479,-152 yaw=0
+TFBOTZ group id=1 bots=3 spot=441 score=8.1 source=waypoint-camp path=786 height=-35 eta=8s pos=-192,610,-152 yaw=90
+TFBOTZ group id=2 bots=5 spot=321 score=10.1 source=waypoint-camp path=1528 height=108 eta=15s pos=-1084,1117,-8 yaw=90
+TFBOTZ group id=3 bots=9,7,4,8 spot=222 score=7.1 source=waypoint-camp path=1611 height=-64 eta=16s pos=551,-410,-152 yaw=180
+TFBOTZ group id=4 bots=6,10 spot=355 score=11.0 source=waypoint-camp path=1598 height=88 eta=15s pos=544,2544,128 yaw=0
+TFBOTZ groups serial=5 bots=9 groups=5 candidates=43 source=waypoint-camp countdown=20 searches=212 build-ms=7.0
+TFBOTZ arrive bot=9 group=3 node=222 dist=0.8m crouch=0 countdown=16 blocked=0 cost=642
+TFBOTZ arrive bot=3 group=1 node=441 dist=0.8m crouch=0 countdown=15 blocked=0 cost=786
+TFBOTZ arrive bot=2 group=0 node=365 dist=0.8m crouch=0 countdown=11 blocked=0 cost=1026
+TFBOTZ arrive bot=8 group=3 node=222 dist=0.8m crouch=1 countdown=10 blocked=0 cost=1611
+TFBOTZ arrive bot=5 group=2 node=321 dist=0.8m crouch=0 countdown=9 blocked=0 cost=1528
+TFBOTZ arrive bot=7 group=3 node=222 dist=0.8m crouch=1 countdown=9 blocked=0 cost=1159
+TFBOTZ arrive bot=6 group=4 node=355 dist=0.8m crouch=0 countdown=8 blocked=0 cost=1348
+TFBOTZ arrive bot=4 group=3 node=222 dist=0.7m crouch=0 countdown=6 blocked=0 cost=1587
+TFBOTZ arrive bot=10 group=4 node=334 dist=0.8m crouch=1 countdown=3 blocked=0 cost=1598
+TFBOTZ countdown-end serial=5 groups=5 with-spot=5 all-at-spot=5 members=9 members-at-spot=9 strict-at-place=9 no-spot=0 percent=100
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.718 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=5 zombie=2 dist=40.4m
+TFBOTZ role bot=3 trait=defensive chance=0.20 roll=0.280 role=holder group=1 arrived=1
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.248 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=7 zombie=2 dist=42.3m
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.311 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=8 zombie=2 dist=43.0m
+TFBOTZ role bot=10 trait=neutral chance=0.50 roll=0.478 role=hunter group=4 arrived=1
+TFBOTZ hunt bot=10 zombie=6 dist=1.4m
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.206 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=9 zombie=2 dist=43.2m
+TFBOTZ role bot=4 trait=defensive chance=0.20 roll=0.186 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=4 zombie=2 dist=42.8m
+===END-4 
+TFBOTZTEST stage=roles bots=6 rolled=6 neutral(hunt/hold)=3/0 aggressive=1/0 defensive=1/1 ok
+TFBOTZTEST summary pass=9 fail=1
+TFBOTZTEST stage=groups bots=6 grouped=6 groups=5 spots=5 over4=0 min-spot-separation=26.3m serial=5 ok
+TFBOTZTEST summary pass=10 fail=1
+TFBOTZTEST stage=arrived groups-with-spot=5 all-arrived=5 share=100% ok
+TFBOTZTEST summary pass=11 fail=1
+TFBOTZTEST status bot=3 group=1 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.3m weapon=rifle mask=3 mode=2 back=45 infected=2 pos=-192,623,-116 ducking=0
+TFBOTZTEST status bot=4 group=3 role=hunter trait=defensive base=neutral grouped=1 arrived=1 holddist=0.0m weapon=sniper mask=1 mode=1 back=39 infected=2 pos=552,-494,-116 ducking=0
+TFBOTZTEST status bot=5 group=2 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=smg mask=7 mode=2 back=32 infected=3 pos=-1019,1247,28 ducking=0
+TFBOTZTEST status bot=7 group=3 role=hunter trait=neutral base=neutral grouped=1 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=1 pos=472,-517,-116 ducking=0
+TFBOTZTEST status bot=8 group=3 role=hunter trait=neutral base=neutral grouped=1 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=107 infected=1 pos=393,-537,-116 ducking=0
+TFBOTZTEST status bot=9 group=3 role=hunter trait=neutral base=neutral grouped=1 arrived=1 holddist=0.0m weapon=rifle mask=3 mode=2 back=4 infected=1 pos=495,-561,-116 ducking=0
+TFBOT no-progress slot=6 kind=hunt goal=390 remaining=3995 best=3995 counted=8.0 links=334->473 pos=(544 2464 128)
+TFNAV no-progress from=334 to=473 at=(561 2465 128)->(496 2464 161) bots=6 source=waypoints reports=1
+===LATE-4 
+TFBOTZTEST status bot=3 group=1 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=3.1m weapon=rifle mask=3 mode=1 back=45 infected=2 pos=-97,689,-116 ducking=0
+TFBOTZTEST status bot=4 group=3 role=hunter trait=defensive base=neutral grouped=1 arrived=1 holddist=0.0m weapon=sniper mask=1 mode=1 back=39 infected=2 pos=-611,-1291,-200 ducking=0
+TFBOTZTEST status bot=7 group=3 role=hunter trait=neutral base=neutral grouped=1 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=1 pos=-679,-1363,-204 ducking=0
+TFBOTZTEST status bot=8 group=3 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=107 infected=1 pos=-900,-1011,-170 ducking=0
+TFBOTZTEST status bot=9 group=3 role=hunter trait=neutral base=neutral grouped=1 arrived=1 holddist=0.0m weapon=rifle mask=3 mode=2 back=4 infected=1 pos=-788,-1233,-195 ducking=0
+===ROUND-5 
+TFBOTZ group id=0 bots=4 spot=271 score=10.2 source=waypoint-camp path=994 height=4 eta=9s pos=-319,416,8 yaw=180
+TFBOTZ group id=1 bots=8,6 spot=345 score=10.2 source=waypoint-camp path=905 height=-32 eta=9s pos=-603,2160,8 yaw=270
+TFBOTZ group id=2 bots=9,7,2 spot=16 score=8.1 source=waypoint-camp path=1225 height=-98 eta=12s pos=-869,-1062,-214 yaw=90
+TFBOTZ group id=3 bots=5,3,10 spot=79 score=8.1 source=waypoint-camp path=1635 height=-62 eta=15s pos=813,659,-147 yaw=90
+TFBOTZ groups serial=6 bots=9 groups=4 candidates=43 source=waypoint-camp countdown=20 searches=186 build-ms=9.0
+TFBOTZ arrive bot=9 group=2 node=16 dist=0.8m crouch=0 countdown=19 blocked=0 cost=129
+TFBOTZ arrive bot=5 group=3 node=79 dist=0.8m crouch=0 countdown=17 blocked=0 cost=331
+TFBOTZ arrive bot=8 group=1 node=345 dist=0.8m crouch=0 countdown=17 blocked=0 cost=483
+TFBOTZ arrive bot=6 group=1 node=345 dist=1.1m crouch=1 countdown=13 blocked=1 cost=905
+TFBOTZ arrive bot=2 group=2 node=16 dist=0.8m crouch=0 countdown=12 blocked=0 cost=1225
+TFBOTZ arrive bot=3 group=3 node=79 dist=2.2m crouch=1 countdown=11 blocked=1 cost=1038
+TFBOTZ arrive bot=4 group=0 node=271 dist=0.8m crouch=0 countdown=10 blocked=0 cost=994
+TFBOTZ arrive bot=7 group=2 node=16 dist=1.5m crouch=1 countdown=9 blocked=1 cost=1215
+TFBOTZ arrive bot=10 group=3 node=79 dist=0.8m crouch=0 countdown=6 blocked=0 cost=1635
+TFBOTZ countdown-end serial=6 groups=4 with-spot=4 all-at-spot=4 members=9 members-at-spot=9 strict-at-place=6 no-spot=0 percent=100
+TFBOTZ role bot=10 trait=neutral chance=0.50 roll=0.804 role=holder group=3 arrived=1
+TFBOTZ role bot=2 trait=neutral chance=0.50 roll=0.895 role=holder group=2 arrived=1
+TFBOTZ role bot=3 trait=defensive chance=0.20 roll=0.817 role=holder group=3 arrived=1
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.667 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=5 zombie=4 dist=29.9m
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.566 role=holder group=1 arrived=1
+TFBOTZ role bot=7 trait=neutral chance=0.50 roll=0.426 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=7 zombie=9 dist=1.0m
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.380 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=8 zombie=4 dist=44.7m
+TFBOTZ hunt bot=2 zombie=9 dist=2.5m
+===END-5 
+TFBOTZTEST stage=roles bots=6 rolled=6 neutral(hunt/hold)=2/1 aggressive=1/0 defensive=0/2 ok
+TFBOTZTEST summary pass=12 fail=1
+TFBOTZTEST stage=groups bots=6 grouped=6 groups=4 spots=4 over4=0 min-spot-separation=29.7m serial=6 ok
+TFBOTZTEST summary pass=13 fail=1
+TFBOTZTEST stage=arrived groups-with-spot=4 all-arrived=4 share=100% ok
+TFBOTZTEST summary pass=14 fail=1
+TFBOTZTEST status bot=2 group=2 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=sniper mask=1 mode=1 back=0 infected=1 pos=-867,-1066,-178 ducking=0
+TFBOTZTEST status bot=3 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=2.2m weapon=smg mask=3 mode=2 back=45 infected=2 pos=832,620,-131 ducking=1
+TFBOTZTEST status bot=5 group=3 role=hunter trait=aggressive base=aggressive grouped=1 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=44 infected=4 pos=817,652,-68 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=1.1m weapon=shotgun mask=1 mode=1 back=0 infected=1 pos=-592,2118,26 ducking=1
+TFBOTZTEST status bot=8 group=1 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=7 mode=2 back=192 infected=1 pos=-593,2150,53 ducking=0
+TFBOTZTEST status bot=10 group=3 role=holder trait=neutral base=neutral grouped=1 arrived=1 holddist=0.7m weapon=rifle mask=7 mode=2 back=285 infected=1 pos=819,684,-109 ducking=0
+===LATE-5 
+TFBOTZTEST status bot=3 group=3 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=2.2m weapon=smg mask=3 mode=2 back=45 infected=2 pos=832,620,-131 ducking=1
+TFBOTZTEST status bot=5 group=3 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=44 infected=4 pos=187,1933,36 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=1.1m weapon=shotgun mask=1 mode=1 back=0 infected=1 pos=-592,2118,26 ducking=1
+TFBOTZTEST status bot=8 group=1 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=7 mode=4 back=200 infected=1 pos=-745,1067,44 ducking=0
+TFBOTZTEST status bot=10 group=3 role=holder trait=neutral base=neutral grouped=0 arrived=1 holddist=0.7m weapon=rifle mask=7 mode=2 back=285 infected=1 pos=819,684,-109 ducking=0
+===ROUND-6 
+TFBOTZ group id=0 bots=4 spot=385 score=9.1 source=waypoint-camp path=1276 height=-188 eta=13s pos=-728,763,8 yaw=0
+TFBOTZ group id=1 bots=2,5 spot=222 score=7.1 source=waypoint-camp path=1337 height=-36 eta=14s pos=551,-410,-152 yaw=180
+TFBOTZ group id=2 bots=6,3,7 spot=16 score=8.1 source=waypoint-camp path=1225 height=-71 eta=13s pos=-869,-1062,-214 yaw=90
+TFBOTZ group id=3 bots=8,9 spot=326 score=9.1 source=waypoint-camp path=1564 height=-84 eta=16s pos=-585,2063,-120 yaw=0
+TFBOTZ group id=4 bots=10 spot=443 score=11.9 source=waypoint-camp path=0 height=-36 eta=0s pos=646,1360,48 yaw=90
+TFBOTZ groups serial=7 bots=9 groups=5 candidates=43 source=waypoint-camp countdown=20 searches=184 build-ms=8.0
+TFBOTZ arrive bot=10 group=4 node=443 dist=0.8m crouch=0 countdown=20 blocked=0 cost=0
+TFBOTZ arrive bot=4 group=0 node=385 dist=0.8m crouch=0 countdown=19 blocked=0 cost=1276
+TFBOTZ arrive bot=8 group=3 node=326 dist=0.8m crouch=0 countdown=16 blocked=0 cost=494
+TFBOTZ arrive bot=2 group=1 node=222 dist=0.8m crouch=0 countdown=15 blocked=0 cost=642
+TFBOTZ arrive bot=6 group=2 node=16 dist=0.8m crouch=0 countdown=14 blocked=0 cost=905
+TFBOTZ arrive bot=7 group=2 node=16 dist=0.8m crouch=0 countdown=13 blocked=0 cost=1225
+TFBOTZ arrive bot=3 group=2 node=16 dist=1.5m crouch=1 countdown=10 blocked=1 cost=1215
+TFBOTZ arrive bot=9 group=3 node=145 dist=0.8m crouch=1 countdown=7 blocked=0 cost=1564
+TFBOTZ arrive bot=5 group=1 node=222 dist=0.8m crouch=1 countdown=7 blocked=0 cost=1337
+TFBOTZ countdown-end serial=7 groups=5 with-spot=5 all-at-spot=5 members=9 members-at-spot=9 strict-at-place=8 no-spot=0 percent=100
+TFBOTZ role bot=9 trait=neutral chance=0.50 roll=0.046 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=9 zombie=8 dist=2.2m
+TFBOTZ role bot=2 trait=defensive chance=0.20 roll=0.892 role=holder group=1 arrived=1
+TFBOTZ role bot=3 trait=defensive chance=0.20 roll=0.861 role=holder group=2 arrived=1
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.724 role=holder group=2 arrived=1
+TFBOTZ role bot=4 trait=defensive chance=0.20 roll=0.448 role=holder group=0 arrived=1
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.269 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=5 zombie=7 dist=38.3m
+TFBOTZ role bot=10 trait=neutral chance=0.50 roll=0.188 role=hunter group=4 arrived=1
+TFBOTZ hunt bot=10 zombie=8 dist=36.4m
+TFBOTZ hunt bot=3 zombie=6 dist=1.1m
+===END-6 
+TFBOTZTEST stage=roles bots=5 rolled=5 neutral(hunt/hold)=1/0 aggressive=1/0 defensive=1/2 ok
+TFBOTZTEST summary pass=15 fail=1
+TFBOTZTEST stage=groups bots=5 grouped=5 groups=5 spots=5 over4=0 min-spot-separation=33.4m serial=7 ok
+TFBOTZTEST summary pass=16 fail=1
+TFBOTZTEST stage=arrived groups-with-spot=5 all-arrived=5 share=100% ok
+TFBOTZTEST summary pass=17 fail=1
+TFBOTZTEST status bot=2 group=1 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.3m weapon=rifle mask=7 mode=2 back=0 infected=2 pos=560,-420,-116 ducking=0
+TFBOTZTEST status bot=3 group=2 role=hunter trait=defensive base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=3 mode=1 back=73 infected=2 pos=-854,-1174,-194 ducking=0
+TFBOTZTEST status bot=4 group=0 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.4m weapon=sniper mask=1 mode=1 back=116 infected=2 pos=-719,750,196 ducking=0
+TFBOTZTEST status bot=5 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=44 infected=4 pos=370,-542,-116 ducking=0
+TFBOTZTEST status bot=10 group=4 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=3 mode=2 back=285 infected=1 pos=605,1564,84 ducking=0
+===LATE-6 
+TFBOTZTEST status bot=4 group=0 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.4m weapon=sniper mask=1 mode=1 back=116 infected=2 pos=-719,750,196 ducking=0
+===ROUND-7 
+TFBOTZ group id=0 bots=3 spot=474 score=9.1 source=waypoint-camp path=319 height=-36 eta=3s pos=-324,-1167,-152 yaw=90
+TFBOTZ group id=1 bots=5,6 spot=367 score=7.1 source=waypoint-camp path=1494 height=-116 eta=15s pos=-1212,1317,-152 yaw=270
+TFBOTZ group id=2 bots=4,8 spot=490 score=13.2 source=waypoint-camp path=1628 height=44 eta=17s pos=-1128,712,160 yaw=225
+TFBOTZ group id=3 bots=7,9,10,2 spot=444 score=8.9 source=waypoint-camp path=1596 height=60 eta=16s pos=617,1478,48 yaw=45
+TFBOTZ groups serial=8 bots=9 groups=4 candidates=43 source=waypoint-camp countdown=20 searches=222 build-ms=7.0
+TFBOTZ arrive bot=5 group=1 node=367 dist=0.8m crouch=0 countdown=19 blocked=0 cost=159
+TFBOTZ arrive bot=7 group=3 node=444 dist=0.8m crouch=0 countdown=19 blocked=0 cost=369
+TFBOTZ arrive bot=3 group=0 node=474 dist=0.7m crouch=0 countdown=19 blocked=0 cost=319
+TFBOTZ arrive bot=4 group=2 node=490 dist=0.8m crouch=0 countdown=16 blocked=0 cost=480
+TFBOTZ arrive bot=6 group=1 node=36 dist=0.8m crouch=1 countdown=6 blocked=0 cost=1494
+TFBOTZ arrive bot=8 group=2 node=486 dist=0.8m crouch=1 countdown=4 blocked=0 cost=1628
+TFBOTZ arrive bot=10 group=3 node=444 dist=1.3m crouch=0 countdown=4 blocked=1 cost=1483
+TFBOTZ arrive bot=2 group=3 node=444 dist=1.6m crouch=1 countdown=3 blocked=1 cost=1596
+TFBOTZ arrive bot=9 group=3 node=444 dist=2.3m crouch=1 countdown=1 blocked=1 cost=1446
+TFBOTZ countdown-end serial=8 groups=4 with-spot=4 all-at-spot=4 members=9 members-at-spot=9 strict-at-place=5 no-spot=0 percent=100
+TFBOTZ role bot=2 trait=defensive chance=0.20 roll=0.840 role=holder group=3 arrived=1
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.184 role=hunter group=2 arrived=1
+TFBOTZ hunt bot=8 zombie=10 dist=47.9m
+TFBOTZ role bot=4 trait=defensive chance=0.20 roll=0.463 role=holder group=2 arrived=1
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.125 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=6 zombie=10 dist=50.5m
+TFBOTZ role bot=7 trait=defensive chance=0.20 roll=0.802 role=holder group=3 arrived=1
+TFBOTZ role bot=9 trait=defensive chance=0.20 roll=0.691 role=holder group=3 arrived=1
+TFBOTZ role bot=3 trait=defensive chance=0.20 roll=0.313 role=holder group=0 arrived=1
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.712 role=hunter group=1 arrived=1
+TFBOTZ hunt bot=5 zombie=10 dist=48.1m
+===END-7 
+TFBOTZTEST stage=roles bots=8 rolled=8 neutral(hunt/hold)=1/0 aggressive=1/0 defensive=1/5 ok
+TFBOTZTEST summary pass=18 fail=1
+TFBOTZTEST stage=groups bots=8 grouped=8 groups=4 spots=4 over4=0 min-spot-separation=17.4m serial=8 ok
+TFBOTZTEST summary pass=19 fail=1
+TFBOTZTEST stage=arrived groups-with-spot=4 all-arrived=4 share=100% ok
+TFBOTZTEST summary pass=20 fail=1
+TFBOTZTEST status bot=2 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=1.6m weapon=smg mask=7 mode=2 back=27 infected=3 pos=658,1529,-19 ducking=1
+TFBOTZTEST status bot=3 group=0 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.4m weapon=sniper mask=1 mode=1 back=90 infected=3 pos=-333,-1157,-116 ducking=0
+TFBOTZTEST status bot=4 group=2 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=3.2m weapon=rifle mask=7 mode=2 back=116 infected=2 pos=-1256,707,-124 ducking=0
+TFBOTZTEST status bot=5 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=smg mask=3 mode=2 back=61 infected=5 pos=-1181,1093,-124 ducking=0
+TFBOTZTEST status bot=6 group=1 role=hunter trait=defensive base=defensive grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=2 pos=-1182,1165,-116 ducking=0
+TFBOTZTEST status bot=7 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=0.6m weapon=rifle mask=7 mode=2 back=82 infected=2 pos=629,1458,84 ducking=0
+TFBOTZTEST status bot=8 group=2 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=3 mode=2 back=200 infected=1 pos=-856,799,208 ducking=0
+TFBOTZTEST status bot=9 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=2.3m weapon=rifle mask=7 mode=2 back=56 infected=2 pos=658,1529,17 ducking=1
+===LATE-7 
+TFBOTZTEST status bot=2 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=1.6m weapon=smg mask=7 mode=2 back=27 infected=3 pos=658,1529,-19 ducking=1
+TFBOTZTEST status bot=3 group=0 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.4m weapon=sniper mask=1 mode=1 back=90 infected=3 pos=-333,-1157,-116 ducking=0
+TFBOTZTEST status bot=4 group=2 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=3.2m weapon=rifle mask=7 mode=2 back=116 infected=2 pos=-1256,707,-124 ducking=0
+TFBOTZTEST status bot=5 group=1 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=smg mask=3 mode=2 back=61 infected=5 pos=512,341,-124 ducking=0
+TFBOTZTEST status bot=6 group=1 role=hunter trait=defensive base=defensive grouped=0 arrived=1 holddist=0.0m weapon=rifle mask=7 mode=2 back=0 infected=2 pos=562,368,-124 ducking=0
+TFBOTZTEST status bot=7 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=0.6m weapon=rifle mask=7 mode=2 back=82 infected=2 pos=629,1458,84 ducking=0
+TFBOTZTEST status bot=8 group=2 role=hunter trait=neutral base=neutral grouped=0 arrived=1 holddist=0.0m weapon=smg mask=3 mode=2 back=200 infected=1 pos=-179,2054,76 ducking=0
+TFBOTZTEST status bot=9 group=3 role=holder trait=defensive base=neutral grouped=1 arrived=1 holddist=2.3m weapon=rifle mask=7 mode=2 back=56 infected=2 pos=658,1529,17 ducking=1
+===ROUND-8 
+TFBOTZ group id=0 bots=3 spot=278 score=8.7 source=waypoint-camp path=1539 height=84 eta=16s pos=-605,-76,-32 yaw=90
+TFBOTZ group id=1 bots=6 spot=170 score=10.5 source=waypoint-camp path=284 height=-36 eta=3s pos=-1372,29,8 yaw=90
+TFBOTZ group id=2 bots=8 spot=443 score=12.3 source=waypoint-camp path=1284 height=12 eta=13s pos=646,1360,48 yaw=90
+TFBOTZ group id=3 bots=5,9 spot=7 score=8.1 source=waypoint-camp path=1482 height=-36 eta=15s pos=-1064,-1796,-152 yaw=45
+TFBOTZ group id=4 bots=10,2,4,7 spot=129 score=8.1 source=waypoint-camp path=1370 height=-66 eta=14s pos=-89,1946,-160 yaw=270
+TFBOTZ groups serial=9 bots=9 groups=5 candidates=43 source=waypoint-camp countdown=20 searches=201 build-ms=8.0
+TFBOTZ arrive bot=5 group=3 node=7 dist=0.8m crouch=0 countdown=19 blocked=0 cost=128
+TFBOTZ arrive bot=6 group=1 node=170 dist=0.8m crouch=0 countdown=18 blocked=0 cost=284
+TFBOTZ arrive bot=10 group=4 node=129 dist=0.8m crouch=0 countdown=16 blocked=0 cost=494
+TFBOTZ arrive bot=2 group=4 node=129 dist=0.8m crouch=1 countdown=15 blocked=0 cost=588
+TFNAV stuck from=446 to=444 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOTZ arrive bot=7 group=4 node=129 dist=1.3m crouch=1 countdown=6 blocked=1 cost=1370
+TFNAV stuck from=5 to=7 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTZ arrive bot=4 group=4 node=129 dist=0.8m crouch=0 countdown=4 blocked=0 cost=1356
+TFBOTZ late bot=3 group=0 dist=49.8m task=roam follower=1 pathdone=0 planfails=0 speed=139 maxspeed=136 hold-node=278 cost=1539
+TFBOTZ late bot=8 group=2 dist=6.8m task=roam follower=1 pathdone=0 planfails=0 speed=3 maxspeed=134 hold-node=443 cost=1284
+TFBOTZ late bot=9 group=3 dist=4.5m task=roam follower=1 pathdone=0 planfails=0 speed=138 maxspeed=136 hold-node=7 cost=1482
+TFBOTZ countdown-end serial=9 groups=5 with-spot=5 all-at-spot=2 members=9 members-at-spot=6 strict-at-place=5 no-spot=0 percent=66
+TFBOTZ role bot=5 trait=aggressive chance=0.80 roll=0.068 role=hunter group=3 arrived=1
+TFBOTZ hunt bot=5 zombie=3 dist=92.4m
+TFBOTZ role bot=2 trait=defensive chance=0.20 roll=0.185 role=hunter group=4 arrived=1
+TFBOTZ hunt bot=2 zombie=4 dist=1.3m
+TFBOTZ role bot=7 trait=defensive chance=0.20 roll=0.821 role=holder group=4 arrived=1
+TFBOTZ role bot=8 trait=neutral chance=0.50 roll=0.372 role=hunter group=2 arrived=0
+TFBOTZ hunt bot=8 zombie=3 dist=7.4m
+TFBOTZ role bot=6 trait=defensive chance=0.20 roll=0.802 role=holder group=1 arrived=1
+TFBOTZ role bot=10 trait=defensive chance=0.20 roll=0.884 role=holder group=4 arrived=1
+TFBOTZ role bot=9 trait=defensive chance=0.20 roll=0.365 role=holder group=3 arrived=0
+TFBOTZ stop bot=9 group=3 dist=4.2m
+===END-8 
+TFBOTZTEST stage=roles bots=6 rolled=6 neutral(hunt/hold)=1/0 aggressive=1/0 defensive=0/4 ok
+TFBOTZTEST summary pass=21 fail=1
+TFBOTZTEST stage=groups bots=6 grouped=6 groups=5 spots=5 over4=0 min-spot-separation=19.7m serial=9 ok
+TFBOTZTEST summary pass=22 fail=1
+TFBOTZTEST stage=arrived groups-with-spot=5 all-arrived=4 share=80% ok
+TFBOTZTEST summary pass=23 fail=1
+TFBOTZTEST status bot=5 group=3 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=61 infected=5 pos=-1015,-1657,-116 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=0.4m weapon=sniper mask=1 mode=1 back=0 infected=2 pos=-1369,44,44 ducking=0
+TFBOTZTEST status bot=7 group=4 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=1.4m weapon=sniper mask=1 mode=1 back=106 infected=2 pos=-58,1902,-142 ducking=1
+TFBOTZTEST status bot=8 group=2 role=hunter trait=neutral base=neutral grouped=0 arrived=0 holddist=0.0m weapon=rifle mask=7 mode=4 back=200 infected=1 pos=661,1582,2 ducking=0
+TFBOTZTEST status bot=9 group=3 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=smg mask=3 mode=2 back=56 infected=3 pos=-1036,-1625,-134 ducking=1
+TFBOTZTEST status bot=10 group=4 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.3m weapon=rifle mask=3 mode=2 back=296 infected=2 pos=-87,1934,-124 ducking=0
+===LATE-8 
+TFBOTZTEST status bot=5 group=3 role=hunter trait=aggressive base=aggressive grouped=0 arrived=1 holddist=0.0m weapon=shotgun mask=1 mode=1 back=61 infected=5 pos=94,-401,-116 ducking=0
+TFBOTZTEST status bot=6 group=1 role=holder trait=defensive base=defensive grouped=0 arrived=1 holddist=0.4m weapon=other mask=0 mode=0 back=0 infected=2 pos=-1369,44,44 ducking=0
+TFBOTZTEST status bot=9 group=3 role=holder trait=defensive base=neutral grouped=0 arrived=1 holddist=0.5m weapon=smg mask=3 mode=2 back=56 infected=3 pos=-1036,-1625,-134 ducking=1
