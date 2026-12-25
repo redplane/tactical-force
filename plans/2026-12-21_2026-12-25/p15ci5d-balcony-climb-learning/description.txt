@@ -1,0 +1,70 @@
+P15ci.5d: Human bots of a Zombie match climb to the cs_italy_cz balcony reliably, secure the nearest high ground first, and learn when to go up and when to give up (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-25, as for P15ci.5 and P15ci.5c; no product-owner pass). The open questions BC1 to BC9 at the top of
+architecture-design.md need the human's answer; the values below are the recommended answers and change with them.
+Feature: the human's request of 2026-12-25, after P15ci.5c: "Do it [fix the barrel jump so more bots reach the balcony], also since the time is limited, bot will
+try to reach the nearest high ground, but they will try to reach the highest position like balcony, if they cannot reach it in the past, they will learn when to
+move to balcony, when should give up to find another high ground."
+Changes: P15ci.5c (tier 0 "best high ground first", the late walk, the careful climb HG7), P15ci.5b (a spot a member could not reach is dropped for the map),
+P15cg.1 (two different bots close a link for the map: only for the careful climbers' jump links, BC6), italy-balcony-waypoints (the careful climb).
+Depends on: P15ci.5c (tf-base-380), italy-balcony-waypoints (the patched cs_italy_cz.pwf, sha256 ebc5e945...), P15cb.5 (the per-map learning file pattern).
+Single-player / multiplayer: multiplayer only (bots exist only in multiplayer, 2026-12-03). Single-player is untouched (no file is read or written there).
+
+USER STORY
+As a player in a Zombie match with bots, I want the human bots to get up the cs_italy_cz balcony reliably, to take the nearest high ground when the balcony is
+too far for the time left, to move up to the balcony when they can still make it, and to learn from earlier rounds how long the trip really takes and when it
+fails, so that over a few rounds more bots end up on the best high ground and fewer are caught half-way.
+
+ACCEPTANCE CRITERIA
+The climb
+- Given a human bot (or a zombie bot) on the cs_italy_cz balcony route, when it reaches the barrel, then it takes off from a run-up inside the window where a
+  crouch-jump lands on the barrel top (not from wherever the link starts), backs off and runs up again when it is too close or not lined up, and lands on the
+  barrel in at least 9 of 10 single-bot trials (measured today: 0 of 10 first jumps land on the barrel; 8 of 10 bots still reach the deck by a second
+  hop or the 4 s stuck nudge from the corner they fall into, 2 of 10 hang there until the link is reported); the whole route (barrel, moulding, deck lip,
+  railing) in at least 9 of 10.
+- Given several bots reach the barrel together, then one climbs at a time and the others wait their turn a little back (their no-progress and stuck clocks
+  paused while they wait); four bots sent together all reach the deck in at least 9 of 10 trials (measured today: 1 of 6 trials, 9 of 24 bots, and the
+  barrel link closed for the map in 5 of 6).
+- Given a careful climber fails one climb link, then it tries again (up to 3 tries per trip); a failure is recorded in the map's learning, it does not close the
+  link for the map after two bots (BC6), and it does not drop the high spot for the map (a spot is dropped only when no route to it exists at all).
+Nearest first, then the best
+- Given the countdown starts, when the best high ground of the map (the balcony) can be reached in the time left (countdown + the 15 s late walk) with a
+  learned chance of at least 60 % (BC5), then the bot's group goes straight to it (as today).
+- Given it cannot (too far for the time left, or its learned chance is too low), then the group takes the nearest high ground it can reach in time (the shortest
+  learned trip, not the best score), and keeps the best high ground as its upgrade.
+- Given a group holds a lower high ground and has an upgrade, when the learned trip from its place to the free part of the best high ground fits the time left
+  of the countdown and the late walk with a chance of at least 60 %, then the whole group moves up; after the countdown only when the group has had no zombie
+  contact for 15 s and the learned live-phase trip takes at most 20 s with a chance of at least 60 % (BC4).
+- Given the best high ground is full (2 groups on the balcony), then no group moves up to it.
+Learning
+- Given a bot sets out for a high spot (directly or as an upgrade), then the trip is recorded when it ends: arrived (with its time), gave up, infected or killed
+  on the way, round ended; every take-off on a climb link is recorded as a success (landed on the far node) or a failure, with its time.
+- Given records exist for a trip or a link, then the bots use them (blended with the route model while they are few) for the expected trip time, the chance of
+  arriving, and the path cost of a climb link (a link that often fails costs more); with no record the route model decides (the route length at the bot's
+  speed, 2 s and a 75 % chance per climb link).
+- Given a bot is on its way, when the trip has taken longer than its learned 80 % time plus 5 s, or it failed one climb link 3 times, then it gives up, the
+  failure is recorded, and it goes to the nearest other high ground it can still reach in the time left, else back to its group's previous high ground, else it
+  holds where it is (TFBOTZ giveup lines).
+- Given the map is loaded again (the same BSP), then the learning is still there (BC1: the per-map file maps/<map>.tfclimb in the writable game folder, beside the
+  .tfdanger); a foreign, damaged or older-model file is discarded, never trusted; old records fade (half-life 1 h of play, weight cap 20, BC3).
+- Given the bots learn over the rounds on cs_italy_cz, then the balcony holds more human bots per round in the later rounds than in the first ones, and fewer
+  trips are given up or caught half-way (the evidence, from an empty store).
+
+EDGE CASES
+- A map with no high ground or no climb links (de_dust2_cz has jump links too): the same rules; nothing is learned that is not used; de_dust2_cz as the control.
+- A bot infected while queueing at the barrel or on the moulding; a zombie on the route; the round ending during a trip; a group whose members split (one gives
+  up, the others arrive); a bot whose weapon makes it slow (times are kept per unit of run speed); a full balcony; the learning file missing, read-only, damaged.
+- A link that really cannot be climbed any more (BC6): closed only when its learned success stays below 15 % after at least 6 attempts by at least 2 bots; tried
+  again after 3 minutes of play.
+
+OUT OF SCOPE
+- Bots in other game plays (BC7: the take-off window and the queue apply to the careful climbers of a Zombie match: human and zombie bots); the waypoint files (no
+  edit); the engine; single-player NPCs.
+
+ALWAYS
+- Waypoints always win (P15cb): nothing is added to the graph; TestNavSourcePriority passes; the evidence runs on cs_italy_cz with its .pwf (TFNAV source=waypoints).
+- Self-tests: the take-off window, the queue rule, the learning store (records, blend, decay, cap, the file: round trip, every truncation and bit flip refused,
+  foreign map, older model), the go / upgrade / give-up rules, the nearest-first assignment.
+- Evidence (test build, own dist, TF_LOADOUT_DIR scratch, no mouse capture): the barrel trials before / after (single bot and four bots), balcony occupancy per
+  round over at least 24 rounds on cs_italy_cz from an empty store and across a restart (the file kept), de_dust2_cz as the control; real-build smoke run;
+  single-player unchanged.

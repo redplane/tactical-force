@@ -1,0 +1,7 @@
+Real build (BUILD_KIND game, TF_TEST_BUILD=OFF, the final code on tf-base-390), quiet engine.log.
+1) Zombie match: +tf_mode zombie +tf_bot_quota 8, cs_italy_cz, 190 s (harness/run_real_zombie.sh):
+   logcheck: engine log OK (0 warnings); Host_Error / Sys_Error / Crash lines: 0; no TF line in the quiet log;
+   maps/cs_italy_cz.tfclimb written by the match at 05:22:52 (210 bytes).
+2) single-player: scripts\smoke-map.bat cs_italy_cz 40 at 05:23:
+   logcheck: engine log OK (0 warnings); the file's time stamp is still 05:22:52 (single-player neither reads nor writes it).
+3) the test-build single-player run (sp-smoke-test-build.txt): no TFCLIMB line (the store is not loaded in single-player), no file created for de_dust2_cz.
