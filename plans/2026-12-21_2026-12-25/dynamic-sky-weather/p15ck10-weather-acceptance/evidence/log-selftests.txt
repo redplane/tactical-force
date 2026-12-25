@@ -1,0 +1,143 @@
+== tests (multiplayer)
+tf_weather_selftest: 92 passed, 0 failed
+tf_test_weather: 145 passed, 0 failed
+tf_studio_blend_selftest: 46 passed, 0 failed, 0 skipped
+PASS weather timeline: 4 + 10 + 12 + 10 + 3 s
+PASS weather timeline: StageAt returns Weather from the map end for 10 s
+PASS weather timeline: no weather stage = the two-argument timeline, Weather is never reached
+PASS weather timeline: closing Weather moves the show up
+PASS weather timeline: a close is never later
+PASS weather timeline: closing the map moves Weather and the show up, Weather keeps its 10 s
+PASS weather timeline: closing play moves every later stage up
+PASS weather timeline: the early close is 1 s after every human has voted
+PASS weather stage: name; the old wire values keep their numbers
+PASS weather stage: Order is chronological although the value 6 is not
+PASS weather stage: known stage bytes and option limits
+PASS weather options: Default offers every time and kind, Random first, no Off
+PASS weather options: Team Deathmatch and Free For All are as Default
+PASS weather options: Ghost and Zombie offer no Original, Dawn or Snow
+PASS weather options: a map that bans snow does not offer it
+PASS weather options: a map that bans rain hides Rain and Thunderstorm
+PASS weather options: a map that bans only the storm hides Thunderstorm
+PASS weather options: a map that bans fog does not offer it
+PASS weather options: every precipitation banned -> Random, Clear, Fog
+PASS weather options: Ghost with every precipitation banned -> Random, Clear, Fog
+PASS weather options: everything banned -> Random, Clear
+PASS weather options: the lists fit the wire limits
+PASS weather vote: two picks pack into one byte and back
+PASS weather vote: no picks
+PASS weather vote: one row only
+PASS weather vote: a pick out of range packs as none
+PASS weather vote: the largest picks round-trip
+PASS weather context: <map>|<time options> round-trips
+PASS weather context: junk is refused and clears the outputs
+PASS weather show context: <map>|<time>|<kind> round-trips
+PASS weather show context: not exactly two separators is refused
+PASS weather tally: a clear winner in each row (Night, Rain)
+PASS weather tally: a tie is broken at random among the tied (roll 0 -> the first, Dawn)
+PASS weather tally: roll 0.99 -> the last tied (Dusk)
+PASS weather tally: no votes -> both rows random (none-random)
+PASS weather tally: no voters at all
+PASS weather tally: the Random tile winning makes the row random (random-tile)
+PASS weather tally: one row voted and the other not -> that row is chosen, the other random
+PASS weather tally: picks out of range are no votes
+PASS weather tally: Night beats one Random vote
+PASS weather tally: Ghost rows index their own (shorter) lists
+PASS weather tally: no options -> random
+PASS weather tally: why names
+PASS weather tally: the handoff text of Night + Rain is 'night rain'
+PASS weather tally: the handoff text of no votes is 'random random'
+PASS weather wire: a Weather stage with 11 options and strings encodes and decodes in 192 bytes
+PASS weather wire: stage, packed votes, counts, context and labels round-trip
+PASS weather wire: counts only (the refresh without strings)
+PASS weather wire: 11 options only for the Weather stage; 12 is refused
+PASS weather wire: Decode refuses N = 12
+PASS weather wire: Decode refuses 9 options in the map stage
+PASS weather wire: Decode refuses unknown stage bytes (77, 7) and takes 6
+PASS weather wire: the Show stage carries the map and the weather
+PASS weather state text: 11 counts round-trip in the Weather stage
+PASS weather state text: 7 counts refused in the map stage, 12 in the Weather stage, stage 7 refused
+tf_map_vote_selftest: 137 passed, 0 failed
+tf_create_server_selftest: 135 passed, 0 failed
+TFMAPVOTETEST timeline: ok weather=0 order=result>play>map>show>finished showEnd=129.0
+TFMAPVOTETEST timeline: ok weather=1 order=result>play>map>weather>show>finished showEnd=139.0
+TFMAPVOTETEST summary passed=2 failed=0
+TFMAPVOTETEST options play=Ghost map=de_dust2_cz bans=0100 times=random,dusk,night kinds=random,clear,rain,fog,storm
+TFMAPVOTETEST summary passed=2 failed=0
+TFMAPVOTETEST options play=Default map=de_dust2 bans=0100 times=random,original,dawn,dusk,night kinds=random,clear,rain,fog,storm
+TFMAPVOTETEST summary passed=2 failed=0
+SKIP weather columns: load the map tf_weather first
+SKIP weather trace vs entities: no other player (add a bot: addbot / tf_bot_add)
+tf_weather_columns_test: 0 passed, 0 failed
+== sp (single-player)
+tf_weather_selftest: 92 passed, 0 failed
+tf_test_weather: 136 passed, 0 failed
+tf_studio_blend_selftest: 46 passed, 0 failed, 0 skipped
+PASS weather timeline: 4 + 10 + 12 + 10 + 3 s
+PASS weather timeline: StageAt returns Weather from the map end for 10 s
+PASS weather timeline: no weather stage = the two-argument timeline, Weather is never reached
+PASS weather timeline: closing Weather moves the show up
+PASS weather timeline: a close is never later
+PASS weather timeline: closing the map moves Weather and the show up, Weather keeps its 10 s
+PASS weather timeline: closing play moves every later stage up
+PASS weather timeline: the early close is 1 s after every human has voted
+PASS weather stage: name; the old wire values keep their numbers
+PASS weather stage: Order is chronological although the value 6 is not
+PASS weather stage: known stage bytes and option limits
+PASS weather options: Default offers every time and kind, Random first, no Off
+PASS weather options: Team Deathmatch and Free For All are as Default
+PASS weather options: Ghost and Zombie offer no Original, Dawn or Snow
+PASS weather options: a map that bans snow does not offer it
+PASS weather options: a map that bans rain hides Rain and Thunderstorm
+PASS weather options: a map that bans only the storm hides Thunderstorm
+PASS weather options: a map that bans fog does not offer it
+PASS weather options: every precipitation banned -> Random, Clear, Fog
+PASS weather options: Ghost with every precipitation banned -> Random, Clear, Fog
+PASS weather options: everything banned -> Random, Clear
+PASS weather options: the lists fit the wire limits
+PASS weather vote: two picks pack into one byte and back
+PASS weather vote: no picks
+PASS weather vote: one row only
+PASS weather vote: a pick out of range packs as none
+PASS weather vote: the largest picks round-trip
+PASS weather context: <map>|<time options> round-trips
+PASS weather context: junk is refused and clears the outputs
+PASS weather show context: <map>|<time>|<kind> round-trips
+PASS weather show context: not exactly two separators is refused
+PASS weather tally: a clear winner in each row (Night, Rain)
+PASS weather tally: a tie is broken at random among the tied (roll 0 -> the first, Dawn)
+PASS weather tally: roll 0.99 -> the last tied (Dusk)
+PASS weather tally: no votes -> both rows random (none-random)
+PASS weather tally: no voters at all
+PASS weather tally: the Random tile winning makes the row random (random-tile)
+PASS weather tally: one row voted and the other not -> that row is chosen, the other random
+PASS weather tally: picks out of range are no votes
+PASS weather tally: Night beats one Random vote
+PASS weather tally: Ghost rows index their own (shorter) lists
+PASS weather tally: no options -> random
+PASS weather tally: why names
+PASS weather tally: the handoff text of Night + Rain is 'night rain'
+PASS weather tally: the handoff text of no votes is 'random random'
+PASS weather wire: a Weather stage with 11 options and strings encodes and decodes in 192 bytes
+PASS weather wire: stage, packed votes, counts, context and labels round-trip
+PASS weather wire: counts only (the refresh without strings)
+PASS weather wire: 11 options only for the Weather stage; 12 is refused
+PASS weather wire: Decode refuses N = 12
+PASS weather wire: Decode refuses 9 options in the map stage
+PASS weather wire: Decode refuses unknown stage bytes (77, 7) and takes 6
+PASS weather wire: the Show stage carries the map and the weather
+PASS weather state text: 11 counts round-trip in the Weather stage
+PASS weather state text: 7 counts refused in the map stage, 12 in the Weather stage, stage 7 refused
+tf_map_vote_selftest: 137 passed, 0 failed
+tf_create_server_selftest: 135 passed, 0 failed
+== tests-weathermap (multiplayer)
+weather columns: 784 cells, 256 open, 0 mismatches
+PASS weather: the open-sky cells are exactly the courtyard (256 cells of 64 u), nothing under the room roof, in the tunnel or in a solid
+PASS weather: an open cell starts its drops just under the sky (z 760 to 800, the top of the sky ceiling)
+weather drops from the room: 405 of 2000 made, 0 in the room, 0 under the floor
+PASS weather: 2000 candidates around a viewer in the room: none ends inside the room, all end on the courtyard floor or a crate
+PASS weather: a trace from inside the room never reports Open
+PASS weather: openness is 0 in the room and in the tunnel, 1 in the middle of the courtyard
+weather trace through a player at z=36: normal trace ends z=0.0 (ent 0), world-only ends z=0.0 (ent 0)
+PASS weather: a world-only down trace through a player ends on the floor, not on him
+tf_weather_columns_test: 6 passed, 0 failed

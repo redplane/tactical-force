@@ -441,6 +441,10 @@ Since P15a no NPC spawns by itself and none is ever placed on a player spawn poi
 | `VCPKG_DEFAULT_BINARY_CACHE` | vcpkg binary cache directory | optional | `.tools\vcpkg-cache` | `D:\cache\vcpkg` |
 | `PYTHON` | Python for the engine build (`build-engine.bat`) and for the map pipeline (`build-maps.bat`, `smoke-map.bat`) | optional | `%LOCALAPPDATA%\Programs\Python\Python314\python.exe` | `C:\Python312\python.exe` |
 | `SMOKE_DIST` | Copy of `dist\x64` that `smoke-map.bat` runs from (so a running game is not disturbed) | optional | the repo's `dist\x64` | `D:\p5-run\x64` |
+| `TF_SKY_PACK_DIR` | P15ck.3: the human's sky pack folder that `scripts\import-dev-assets.bat` reads the 14 weather skies from (never committed; a missing folder skips the sky block and the game then uses each map's own sky) | optional | `%USERPROFILE%\Downloads\counter_strike_sky` | `D:\assets\counter_strike_sky` |
+| `TF_7ZIP` | P15ck.3: 7-Zip, which unpacks the three 1024 px skies at import (missing: only those three skies are skipped) | optional | `C:\Program Files\7-Zip\7z.exe` | `D:\tools\7-Zip\7z.exe` |
+| `TF_FFMPEG` | P15ck.10: the ffmpeg executable of `scripts\record-clip.ps1` and `scripts\make-clip.py` (a portable build in the git-ignored `.tools`, never committed; missing: exit code 2) | optional | `.tools\ffmpeg\bin\ffmpeg.exe` | `C:\tools\ffmpeg\bin\ffmpeg.exe` |
+| `TF_AUDIO_DEVICE` | P15ck.10: the DirectShow loopback capture device `scripts\record-clip.ps1` records sound from (for example a virtual cable's output); unset = a silent clip | optional | unset | `CABLE Output (VB-Audio Virtual Cable)` |
 
 No secrets are used.
 

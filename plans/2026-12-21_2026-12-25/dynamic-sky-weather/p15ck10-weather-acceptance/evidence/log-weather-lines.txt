@@ -1,0 +1,76 @@
+== clip1
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=open time=dawn sky=tf_dawn1 precip=none fog=none storm=0 seed=1090 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2 setting=""
+TFWEATHER map=de_dust2 family=open time=original sky=map:des precip=none fog=none storm=0 seed=13798 why=forced
+TFWEATHER map=de_dust2 family=open time=dawn sky=tf_dawn1 precip=none fog=none storm=0 seed=38368 why=forced
+TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk1 precip=none fog=none storm=0 seed=61088 why=forced
+TFWEATHER map=de_dust2 family=open time=night sky=tf_night2 precip=none fog=none storm=0 seed=21601 why=forced
+== clip2
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=tf_weather family=open time=night sky=tf_storm1 precip=rain fog=none storm=1 seed=12192 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=classic source=default map=tf_weather setting=""
+TFWEATHER map=tf_weather family=open time=dusk sky=tf_storm1 precip=rain fog=none storm=0 seed=4850 why=forced
+== clip3
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=de_cbble family=open time=dawn sky=tf_overcast1 precip=rain fog=none storm=0 seed=33863 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_cbble setting=""
+TFWEATHER map=de_cbble family=open time=dawn sky=tf_snow2 precip=snow fog=none storm=0 seed=39319 why=forced
+TFWEATHER map=de_cbble family=open time=night sky=tf_snow1 precip=snow fog=none storm=0 seed=37720 why=forced
+== clip4
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=open time=night sky=tf_night1 precip=none fog=none storm=0 seed=49826 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2 setting=""
+TFWEATHER map=de_dust2 family=open time=original sky=tf_overcast1 precip=none fog=light storm=0 seed=32250 why=forced
+TFWEATHER map=de_dust2 family=open time=original sky=tf_overcast1 precip=none fog=dense storm=0 seed=2297 why=forced
+== clip5
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=open time=original sky=map:des precip=none fog=none storm=0 seed=39655 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2 setting=""
+TFWEATHER map=de_dust2 family=open time=night sky=tf_storm1 precip=rain fog=none storm=1 seed=42418 why=forced
+== clip6b
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=ghost target=9
+TFWEATHER map=de_dust2 family=dark time=night sky=tf_storm1 precip=rain fog=light storm=1 seed=28298 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=setting map=de_dust2 setting="ghost"
+TFWEATHER map=de_dust2 family=dark time=night sky=tf_overcast1 precip=rain fog=none storm=0 seed=20129 why=forced
+TFWEATHER map=de_dust2 family=dark time=dusk sky=tf_overcast1 precip=none fog=dense storm=0 seed=42275 why=forced
+== clip7
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=6 public=0 mode=zombie target=9
+TFWEATHER map=de_dust2 family=dark time=night sky=tf_storm1 precip=rain fog=none storm=0 seed=21022 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=zombie source=setting map=de_dust2 setting="zombie"
+TFWEATHER map=de_dust2 family=dark time=dusk sky=tf_dusk3 precip=none fog=none storm=0 seed=3910 why=forced
+TFWEATHER map=de_dust2 family=dark time=night sky=tf_night1 precip=none fog=none storm=0 seed=4894 why=forced
+== tdm
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=tdm target=9
+TFWEATHER map=de_dust2 family=open time=dusk sky=tf_dusk1 precip=none fog=none storm=0 seed=57972 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=de_dust2 setting="tdm"
+== ffa
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=ffa target=9
+TFWEATHER map=de_dust2 family=open time=night sky=tf_night1 precip=none fog=none storm=0 seed=17202 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=free-for-all source=setting map=de_dust2 setting="ffa"
+== default
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=open time=night sky=tf_storm1 precip=none fog=light storm=0 seed=26086 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2 setting=""
+== clip10
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=1 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=sp time=original sky=map:des precip=none fog=none storm=0 seed=60356 why=sp
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2 setting=""
+TFWEATHER refuse cmd=tf_dev_weather why=singleplayer
+TFWEATHER refuse cmd=tf_dev_thunder why=singleplayer
+== sp
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=1 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=sp time=original sky=map:des precip=none fog=none storm=0 seed=6372 why=sp
+TFGAMERULES rules=singleplay deathmatch=0 mode=classic source=prefix map=de_dust2 setting=""
+TFWEATHER refuse cmd=tf_dev_weather why=singleplayer
+TFWEATHER refuse cmd=tf_dev_weather_info why=singleplayer
+TFWEATHER refuse cmd=tf_dev_thunder why=singleplayer
+== vote3
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=default target=9
+TFWEATHER map=de_dust2 family=open time=dawn sky=tf_overcast1 precip=rain fog=none storm=0 seed=62586 why=random
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2 setting=""
+TFSERVER hostname="Tactical Force 0.1" password=empty maxplayers=4 public=0 mode=tdm target=9
+TFWEATHER vote time=night kind=rain
+TFWEATHER map=de_dust2 family=open time=night sky=tf_storm1 precip=rain fog=none storm=0 seed=50552 why=voted
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=de_dust2 setting="tdm"
+== clip9

@@ -1,0 +1,16 @@
+================================================================================
+================================================================================
+TFWEATHER map=de_dust2 family=open time=dusk sky=tf_overcast1 precip=none fog=dense storm=0 seed=58859 why=random
+===SNOW-ON-DUST2-BANNED 
+TFWEATHER map=de_dust2 family=open time=dawn sky=tf_dawn2 precip=none fog=none storm=0 seed=61837 why=forced fix=banned
+TFWEATHERINFO family=open modefamily=open time=dawn precip=none fog=none storm=0 seed=61837 wind=-50,22 why=forced active=1 mapsky=des sky=tf_dawn2 mapfog=0 bans=rain:0,snow:1,fog:0,storm:0 urban=0
+===ORIGINAL-RAIN-NO-CORRECTION 
+TFWEATHER map=de_dust2 family=open time=original sky=tf_overcast1 precip=rain fog=none storm=0 seed=14921 why=forced
+===NIGHT-DENSE-FOG-FAIRNESS 
+TFWEATHER map=de_dust2 family=open time=night sky=tf_storm1 precip=none fog=light storm=0 seed=29128 why=forced fix=night-dense-to-light
+===STORM-HAS-RAIN 
+TFWEATHER map=de_dust2 family=open time=dusk sky=tf_storm1 precip=rain fog=none storm=1 seed=60082 why=forced
+TFWEATHERINFO family=open modefamily=open time=dusk precip=rain fog=none storm=1 seed=60082 wind=-2,19 why=forced active=1 mapsky=des sky=tf_storm1 mapfog=0 bans=rain:0,snow:1,fog:0,storm:0 urban=0
+===DONE 
+================================================================================
+================================================================================
