@@ -1,0 +1,135 @@
+== cs_italy_cz
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFCLIMB plan from=325 to=326 valid=1 offset=-24 speed=135 window=24..58 width=34 flights=912 ms=17.0 at=(-585 2063 -120)
+TFCLIMB plan-use from=325 to=326 own-line=18 needed=0
+TFCLIMB plan from=329 to=330 valid=1 offset=24 speed=135 window=54..96 width=42 flights=1119 ms=739.0 at=(419 2253 32)
+TFCLIMB plan-use from=329 to=330 own-line=38 needed=0
+TFCLIMB plan from=330 to=331 valid=0 offset=0 speed=0 window=0..0 width=0 flights=12 ms=218.0 at=(458 2242 65)
+TFCLIMB plan-use from=330 to=331 own-line=0 needed=0
+TFCLIMB plan from=331 to=332 valid=1 offset=0 speed=60 window=42..56 width=14 flights=474 ms=201.0 at=(454 2288 97)
+TFCLIMB plan-use from=331 to=332 own-line=14 needed=0
+TFCLIMB plan from=333 to=473 valid=0 offset=0 speed=0 window=0..0 width=0 flights=234 ms=203.0 at=(496 2464 161)
+TFCLIMB plan-use from=333 to=473 own-line=0 needed=0
+TFCLIMB plan from=334 to=473 valid=0 offset=0 speed=0 window=0..0 width=0 flights=936 ms=200.0 at=(496 2464 161)
+TFCLIMB plan-use from=334 to=473 own-line=0 needed=0
+TFCLIMB plan from=339 to=340 valid=1 offset=0 speed=135 window=40..90 width=50 flights=1356 ms=202.0 at=(-243 -364 -104)
+TFCLIMB plan-use from=339 to=340 own-line=50 needed=0
+TFCLIMB plan from=342 to=450 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=200.0 at=(-345 -222 -16)
+TFCLIMB plan-use from=342 to=450 own-line=0 needed=0
+TFCLIMB plan from=481 to=482 valid=1 offset=-16 speed=90 window=36..62 width=26 flights=327 ms=201.0 at=(-884 848 69)
+TFCLIMB plan-use from=481 to=482 own-line=12 needed=1
+TFCLIMB plan from=482 to=483 valid=1 offset=16 speed=90 window=14..30 width=16 flights=195 ms=200.0 at=(-858 838 110)
+TFCLIMB plan-use from=482 to=483 own-line=4 needed=0
+TFCLIMB plan from=483 to=484 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=201.0 at=(-840 838 160)
+TFCLIMB plan-use from=483 to=484 own-line=0 needed=0
+tf_nav_selftest: 325 passed, 0 failed
+tf_bot_selftest: 1660 passed, 0 failed
+tf_zombie_selftest: 263 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_climb_selftest: 114 passed, 0 failed
+TFREROUTETEST ledger PASS one bot reporting no-progress twice: not blocked
+TFREROUTETEST ledger PASS two different bots: blocked for the map (0 -> 1)
+TFREROUTETEST ledger PASS the short stuck rule: the same bot twice does not block, a second bot does
+TFCLIMBTEST stage=plans tight=11 valid=6 pending=0 ok
+TFCLIMBTEST stage=queue-one-holder holder=1 waiting=2 ok
+TFCLIMBTEST stage=queue-order gap=1 first=1 second-waits=1 ok
+TFCLIMBTEST stage=queue-expiry holder-after-silence=3 ok
+TFCLIMBTEST stage=store-roundtrip bytes=2054 links=2 trips=49 ok
+TFCLIMBTEST stage=store-flipped refused=1 why=checksum ok
+TFCLIMBTEST stage=store-file saved=1 links 2 -> 2 trips 49 -> 49 ok
+TFCLIMB plan from=325 to=326 valid=1 offset=-24 speed=135 window=24..58 width=34 flights=912 ms=141.0 at=(-585 2063 -120)
+TFCLIMB plan-use from=325 to=326 own-line=18 needed=0
+TFCLIMB plan from=329 to=330 valid=1 offset=24 speed=135 window=54..96 width=42 flights=1119 ms=201.0 at=(419 2253 32)
+TFCLIMB plan-use from=329 to=330 own-line=38 needed=0
+TFCLIMB plan from=330 to=331 valid=0 offset=0 speed=0 window=0..0 width=0 flights=12 ms=200.0 at=(458 2242 65)
+TFCLIMB plan-use from=330 to=331 own-line=0 needed=0
+TFCLIMB plan from=331 to=332 valid=1 offset=0 speed=60 window=42..56 width=14 flights=474 ms=201.0 at=(454 2288 97)
+TFCLIMB plan-use from=331 to=332 own-line=14 needed=0
+TFCLIMB plan from=333 to=473 valid=0 offset=0 speed=0 window=0..0 width=0 flights=234 ms=201.0 at=(496 2464 161)
+TFCLIMB plan-use from=333 to=473 own-line=0 needed=0
+TFCLIMB plan from=334 to=473 valid=0 offset=0 speed=0 window=0..0 width=0 flights=936 ms=201.0 at=(496 2464 161)
+TFCLIMB plan-use from=334 to=473 own-line=0 needed=0
+TFCLIMB plan from=339 to=340 valid=1 offset=0 speed=135 window=40..90 width=50 flights=1356 ms=202.0 at=(-243 -364 -104)
+TFCLIMB plan-use from=339 to=340 own-line=50 needed=0
+TFCLIMB plan from=342 to=450 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=200.0 at=(-345 -222 -16)
+TFCLIMB plan-use from=342 to=450 own-line=0 needed=0
+TFCLIMB plan from=481 to=482 valid=1 offset=-16 speed=90 window=36..62 width=26 flights=327 ms=201.0 at=(-884 848 69)
+TFCLIMB plan-use from=481 to=482 own-line=12 needed=1
+TFCLIMB plan from=482 to=483 valid=1 offset=16 speed=90 window=14..30 width=16 flights=195 ms=201.0 at=(-858 838 110)
+TFCLIMB plan-use from=482 to=483 own-line=4 needed=0
+TFCLIMB plan from=483 to=484 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=199.0 at=(-840 838 160)
+TFCLIMB plan-use from=483 to=484 own-line=0 needed=0
+
+== de_dust2_cz
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFCLIMB plan from=76 to=451 valid=1 offset=0 speed=135 window=38..96 width=58 flights=1173 ms=13.0 at=(1222 3047 182)
+TFCLIMB plan-use from=76 to=451 own-line=58 needed=0
+TFCLIMB plan from=278 to=356 valid=1 offset=0 speed=60 window=32..38 width=6 flights=45 ms=646.0 at=(-1155 2481 64)
+TFCLIMB plan-use from=278 to=356 own-line=6 needed=1
+TFCLIMB plan from=342 to=459 valid=1 offset=20 speed=135 window=52..96 width=44 flights=216 ms=201.0 at=(1268 2376 128)
+TFCLIMB plan-use from=342 to=459 own-line=0 needed=0
+TFCLIMB plan from=356 to=466 valid=0 offset=0 speed=0 window=0..0 width=0 flights=138 ms=200.0 at=(-1193 2498 112)
+TFCLIMB plan-use from=356 to=466 own-line=2 needed=0
+TFCLIMB plan from=368 to=360 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=202.0 at=(-1390 2616 112)
+TFCLIMB plan-use from=368 to=360 own-line=0 needed=0
+TFCLIMB plan from=429 to=427 valid=1 offset=0 speed=135 window=34..64 width=30 flights=1452 ms=201.0 at=(621 2365 40)
+TFCLIMB plan-use from=429 to=427 own-line=30 needed=0
+TFCLIMB plan from=444 to=445 valid=1 offset=8 speed=135 window=40..88 width=48 flights=1554 ms=201.0 at=(-241 1439 32)
+TFCLIMB plan-use from=444 to=445 own-line=46 needed=0
+TFCLIMB plan from=454 to=455 valid=1 offset=-4 speed=135 window=54..94 width=40 flights=576 ms=201.0 at=(1220 2533 160)
+TFCLIMB plan-use from=454 to=455 own-line=36 needed=0
+TFCLIMB plan from=458 to=454 valid=1 offset=0 speed=135 window=48..96 width=48 flights=1359 ms=200.0 at=(1265 2596 128)
+TFCLIMB plan-use from=458 to=454 own-line=48 needed=0
+TFCLIMB plan from=468 to=467 valid=0 offset=0 speed=0 window=0..0 width=0 flights=156 ms=200.0 at=(-1191 2542 112)
+TFCLIMB plan-use from=468 to=467 own-line=0 needed=0
+TFCLIMB plan from=470 to=468 valid=1 offset=0 speed=60 window=40..46 width=6 flights=87 ms=199.0 at=(-1143 2542 64)
+TFCLIMB plan-use from=470 to=468 own-line=6 needed=1
+TFCLIMB plan from=477 to=429 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=201.0 at=(722 2366 0)
+TFCLIMB plan-use from=477 to=429 own-line=0 needed=0
+TFCLIMB plan from=479 to=461 valid=1 offset=-20 speed=135 window=52..94 width=42 flights=1305 ms=200.0 at=(-1774 2785 85)
+TFCLIMB plan-use from=479 to=461 own-line=38 needed=0
+TFCLIMB plan from=480 to=461 valid=1 offset=12 speed=135 window=58..96 width=38 flights=711 ms=199.0 at=(-1774 2785 85)
+TFCLIMB plan-use from=480 to=461 own-line=36 needed=0
+tf_nav_selftest: 325 passed, 0 failed
+tf_bot_selftest: 1660 passed, 0 failed
+tf_zombie_selftest: 263 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_climb_selftest: 114 passed, 0 failed
+TFREROUTETEST ledger PASS one bot reporting no-progress twice: not blocked
+TFREROUTETEST ledger PASS two different bots: blocked for the map (0 -> 1)
+TFREROUTETEST ledger PASS the short stuck rule: the same bot twice does not block, a second bot does
+TFCLIMBTEST stage=plans tight=14 valid=10 pending=0 ok
+TFCLIMBTEST stage=queue-one-holder holder=1 waiting=2 ok
+TFCLIMBTEST stage=queue-order gap=1 first=1 second-waits=1 ok
+TFCLIMBTEST stage=queue-expiry holder-after-silence=3 ok
+TFCLIMBTEST stage=store-roundtrip bytes=506 links=3 trips=7 ok
+TFCLIMBTEST stage=store-flipped refused=1 why=checksum ok
+TFCLIMBTEST stage=store-file saved=1 links 3 -> 3 trips 7 -> 7 ok
+TFCLIMB plan from=76 to=451 valid=1 offset=0 speed=135 window=38..96 width=58 flights=1173 ms=139.0 at=(1222 3047 182)
+TFCLIMB plan-use from=76 to=451 own-line=58 needed=0
+TFCLIMB plan from=278 to=356 valid=1 offset=0 speed=60 window=32..38 width=6 flights=45 ms=200.0 at=(-1155 2481 64)
+TFCLIMB plan-use from=278 to=356 own-line=6 needed=1
+TFCLIMB plan from=342 to=459 valid=1 offset=20 speed=135 window=52..96 width=44 flights=216 ms=201.0 at=(1268 2376 128)
+TFCLIMB plan-use from=342 to=459 own-line=0 needed=0
+TFCLIMB plan from=356 to=466 valid=0 offset=0 speed=0 window=0..0 width=0 flights=138 ms=199.0 at=(-1193 2498 112)
+TFCLIMB plan-use from=356 to=466 own-line=2 needed=0
+TFCLIMB plan from=368 to=360 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=200.0 at=(-1390 2616 112)
+TFCLIMB plan-use from=368 to=360 own-line=0 needed=0
+TFCLIMB plan from=429 to=427 valid=1 offset=0 speed=135 window=34..64 width=30 flights=1452 ms=202.0 at=(621 2365 40)
+TFCLIMB plan-use from=429 to=427 own-line=30 needed=0
+TFCLIMB plan from=444 to=445 valid=1 offset=8 speed=135 window=40..88 width=48 flights=1554 ms=200.0 at=(-241 1439 32)
+TFCLIMB plan-use from=444 to=445 own-line=46 needed=0
+TFCLIMB plan from=454 to=455 valid=1 offset=-4 speed=135 window=54..94 width=40 flights=576 ms=201.0 at=(1220 2533 160)
+TFCLIMB plan-use from=454 to=455 own-line=36 needed=0
+TFCLIMB plan from=458 to=454 valid=1 offset=0 speed=135 window=48..96 width=48 flights=1359 ms=200.0 at=(1265 2596 128)
+TFCLIMB plan-use from=458 to=454 own-line=48 needed=0
+TFCLIMB plan from=468 to=467 valid=0 offset=0 speed=0 window=0..0 width=0 flights=156 ms=201.0 at=(-1191 2542 112)
+TFCLIMB plan-use from=468 to=467 own-line=0 needed=0
+TFCLIMB plan from=470 to=468 valid=1 offset=0 speed=60 window=40..46 width=6 flights=87 ms=201.0 at=(-1143 2542 64)
+TFCLIMB plan-use from=470 to=468 own-line=6 needed=1
+TFCLIMB plan from=477 to=429 valid=0 offset=0 speed=0 window=0..0 width=0 flights=0 ms=200.0 at=(722 2366 0)
+TFCLIMB plan-use from=477 to=429 own-line=0 needed=0
+TFCLIMB plan from=479 to=461 valid=1 offset=-20 speed=135 window=52..94 width=42 flights=1305 ms=202.0 at=(-1774 2785 85)
+TFCLIMB plan-use from=479 to=461 own-line=38 needed=0
+TFCLIMB plan from=480 to=461 valid=1 offset=12 speed=135 window=58..96 width=38 flights=711 ms=200.0 at=(-1774 2785 85)
+TFCLIMB plan-use from=480 to=461 own-line=36 needed=0
