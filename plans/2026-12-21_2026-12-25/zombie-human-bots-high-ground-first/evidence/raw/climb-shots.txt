@@ -1,0 +1,26 @@
+TFNAV source=waypoints map=cs_italy_cz pwf=valid cache=not-read
+TFBOT highground map=cs_italy_cz candidates=131 filtered=6 spots=4 best=486 score=14.2 drop=320 ways=0.5 ms=6.0
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=44 source=waypoint-camp countdown=90 searches=0 build-ms=6.0
+===ROUND 
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ group id=0 bots=3,4,2,5 spot=486 score=14.2 source=high path=6258 height=198 eta=60s pos=-1084,796,160 yaw=225 drop=320 ways=0.5
+TFBOTZ groups serial=2 bots=4 groups=1 candidates=44 source=waypoint-camp countdown=90 searches=16 build-ms=1.0
+TFBOTZTEST stage=goto bot=2 node=486 ok
+TFBOTZTEST summary pass=1 fail=0
+TFBOTZ arrive bot=2 group=0 node=486 dist=0.8m crouch=0 countdown=78 blocked=0 cost=4961
+TFBOT no-progress slot=3 kind=roam goal=486 remaining=2812 best=2812 counted=8.0 links=341->342 pos=(-288 -243 -110)
+TFNAV no-progress from=341 to=342 at=(-243 -312 -87)->(-266 -249 -87) bots=3 source=waypoints reports=1
+TFBOTZTEST stage=goto bot=3 node=487 ok
+TFBOTZTEST summary pass=2 fail=0
+TFBOTZ arrive bot=3 group=0 node=487 dist=0.8m crouch=0 countdown=70 blocked=0 cost=3578
+TFBOTZTEST stage=goto bot=4 node=488 ok
+TFBOTZTEST summary pass=3 fail=0
+TFBOTZ arrive bot=4 group=0 node=488 dist=0.8m crouch=1 countdown=60 blocked=0 cost=4226
+TFBOTZTEST stage=goto bot=5 node=489 ok
+TFBOTZTEST summary pass=4 fail=0
+TFBOTZ arrive bot=5 group=0 node=489 dist=0.8m crouch=1 countdown=39 blocked=0 cost=6258
+===STATUS 
+TFBOTZTEST status bot=2 group=0 role=none trait=defensive base=defensive grouped=1 arrived=1 holddist=0.3m weapon=rifle mask=3 mode=2 back=0 infected=0 pos=-1073,796,196 ducking=0
+TFBOTZTEST status bot=3 group=0 role=none trait=neutral base=neutral grouped=1 arrived=1 holddist=0.3m weapon=shotgun mask=1 mode=1 back=0 infected=0 pos=-1073,710,196 ducking=0
+TFBOTZTEST status bot=4 group=0 role=none trait=neutral base=neutral grouped=1 arrived=1 holddist=0.3m weapon=marksman mask=3 mode=2 back=0 infected=0 pos=-906,723,178 ducking=1
+TFBOTZTEST status bot=5 group=0 role=none trait=neutral base=neutral grouped=0 arrived=1 holddist=0.3m weapon=smg mask=7 mode=2 back=0 infected=0 pos=-660,711,178 ducking=1
