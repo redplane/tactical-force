@@ -1,0 +1,25 @@
+tf_ghost_selftest: 125 passed, 0 failed
+tf_bot_selftest: 1569 passed, 0 failed
+PASS guess blind: the flashbang row exists
+PASS guess blind: 2 m, open, at the burst -> about 0.8 x the effect time (3 to 4 s)
+PASS guess blind: 14 m (strength under 0.5) -> 0
+PASS guess blind: wall thickness alone does not change the screen effect (only a blocked eye line does, the flashbang rule)
+PASS guess blind: the eye line blocked -> 0
+PASS guess blind: each second since the burst takes a second off
+PASS guess blind: past the end -> 0
+PASS guess blind: a NaN input -> 0
+PASS guess blind: a negative input -> 0
+PASS guess blind: the constants (0.5, 0.8, 15 m, 0.5 s, 25 m)
+PASS flash charge: exactly 15 m with plenty of time -> worth (inclusive)
+PASS flash charge: 15.1 m -> not worth
+PASS flash charge: it arrives with the slack to spare -> worth
+PASS flash charge: it arrives after the guessed blindness ends -> not worth
+PASS flash charge: no time left -> not worth
+PASS flash charge: NaN or a negative path -> not worth
+PASS ghost approach guess: guessed blind at 14 m -> Charge for every style, even with an unthrown flashbang and an unsafe test
+PASS ghost approach guess: a flash wait in progress still wins -> Flash
+PASS ghost approach guess: exactly 15 m (inclusive) -> Charge
+PASS ghost approach guess: beyond 15 m -> the old order (front shield)
+PASS ghost approach guess: guessBlind false -> the old order (Stalk)
+PASS ghost approach guess: the appended field defaults to false
+PASS ghost approach guess: a NaN distance -> Stalk
