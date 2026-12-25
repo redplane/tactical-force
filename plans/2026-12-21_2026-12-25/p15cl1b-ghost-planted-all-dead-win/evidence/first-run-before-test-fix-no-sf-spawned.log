@@ -1,0 +1,35 @@
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFGHOSTTEST ok bombround: the owner-less bomb is planted at site a
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 1 living Rebels (ghosts) killed, none alive
+TFROUND rebels-dead bomb=planted left=45.0
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (42.0 s left)
+TFGHOSTTEST ok bombround: 0 living Special Force killed, none alive
+TFGHOSTTEST FAIL bombround: Ghost play: the round did not end 2 s after every Special Force died with the bomb planted
+TFGHOSTTEST bombround finished (timeout)
+tf_test_ghost bombround: 5 passed, 1 failed
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 0 living Rebels (ghosts) killed, none alive
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (29.4 s left)
+TFGHOSTTEST ok bombround: 0 living Special Force killed, none alive
+TFGHOSTTEST FAIL bombround: Ghost play: the round did not end 2 s after every Special Force died with the bomb planted
+TFGHOSTTEST bombround finished (timeout)
+tf_test_ghost bombround: 4 passed, 1 failed
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 0 living Rebels (ghosts) killed, none alive
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (16.2 s left)
+TFROUND end winner=rebel why=target-bombed round=1 score=1-0 t=67.6
+TFMISSION round=1 winner=rebel success=1 failed=0
+TFGHOSTTEST ok bombround: the blast ends the round: winner rebel (expected rebel)
+TFGHOSTTEST bombround finished (done)
+tf_test_ghost bombround: 4 passed, 0 failed
+TFGHOSTTEST ok bombround: the owner-less bomb is planted at site a
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 4 living Rebels (ghosts) killed, none alive
+TFROUND rebels-dead bomb=planted left=45.0
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (42.0 s left)
+TFROUND end winner=sf why=bomb-defused round=2 score=1-1 t=6.5
+TFMISSION round=2 winner=sf success=0 failed=1
+TFGHOSTTEST ok bombround: the defuse ends the round: winner sf (expected sf)
+TFGHOSTTEST bombround finished (done)
+tf_test_ghost bombround: 5 passed, 0 failed
