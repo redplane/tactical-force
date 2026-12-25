@@ -1,0 +1,49 @@
+TFGHOST match=on mode=bomb-defuse map=de_dust2_cz
+TFROUND live round=1 clock=180 t=4.0
+TFBOMB planted player=0 site=21 timer=45 at=-1536 2680 0
+TFMODE bomb planted planter=0
+TFGHOSTTEST ok bombround: the owner-less bomb is planted at site a
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 1 living Rebels (ghosts) killed, none alive
+TFROUND rebels-dead bomb=planted left=45.0
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (42.0 s left)
+TFBOMB defused player=0 left=42.0
+TFMODE bomb defused defuser=0
+TFROUND end winner=sf why=bomb-defused round=1 score=0-1 t=50.1
+TFMISSION round=1 winner=sf success=0 failed=1
+TFGHOSTTEST ok bombround: the defuse ends the round: winner sf (expected sf)
+TFGHOSTTEST bombround finished (done)
+tf_test_ghost bombround: 5 passed, 0 failed
+TFROUND live round=2 clock=180 t=59.2
+TFBOMB planted player=0 site=33 timer=45 at=1152 2464 96
+TFMODE bomb planted planter=0
+TFGHOSTTEST ok bombround: the owner-less bomb is planted at site b
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 4 living Rebels (ghosts) killed, none alive
+TFROUND rebels-dead bomb=planted left=45.0
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (42.0 s left)
+TFBOMB exploded damage=500 radius=1750 hurt=0 killed=0
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=2 score=1-1 t=9.1
+TFMISSION round=2 winner=rebel success=1 failed=0
+TFGHOSTTEST ok bombround: the blast ends the round: winner rebel (expected rebel)
+TFGHOSTTEST bombround finished (done)
+tf_test_ghost bombround: 5 passed, 0 failed
+TFROUND live round=3 clock=180 t=73.3
+TFBOMB planted player=0 site=21 timer=45 at=-1536 2680 0
+TFMODE bomb planted planter=0
+TFGHOSTTEST ok bombround: the owner-less bomb is planted at site a
+TFGHOSTTEST ok bombround: the bomb is planted (state and entity)
+TFGHOSTTEST ok bombround: 4 living Rebels (ghosts) killed, none alive
+TFROUND rebels-dead bomb=planted left=45.0
+TFGHOSTTEST ok bombround: 3.0 s with every ghost dead the round is still Live and the bomb planted (42.0 s left)
+TFGHOSTTEST ok bombround: 3 living Special Force killed, none alive
+TFGHOSTTEST ok bombround: 1.5 s with every ghost and every Special Force dead the round is still Live and the bomb planted (40.4 s left)
+TFBOMB exploded damage=500 radius=1750 hurt=0 killed=0
+TFMODE bomb exploded
+TFROUND end winner=rebel why=target-bombed round=3 score=2-1 t=10.0
+TFMISSION round=3 winner=rebel success=1 failed=0
+TFGHOSTTEST ok bombround: the blast ends the round: winner rebel (expected rebel)
+TFGHOSTTEST bombround finished (done)
+tf_test_ghost bombround: 7 passed, 0 failed
+TFROUND live round=4 clock=180 t=88.4

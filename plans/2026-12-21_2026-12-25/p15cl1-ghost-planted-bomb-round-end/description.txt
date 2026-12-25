@@ -1,0 +1,35 @@
+P15cl.1: In a Ghost match a planted bomb decides the round even when every ghost is dead (Must)
+
+Written by the architect (the human sent the request straight to the architect, 2026-12-25); the product-owner may rewrite this description.
+The reading below is the architect's and is NOT confirmed by the human: see the open questions at the top of architecture-design.md.
+Depends on: P15f (bomb-defuse round rules), P15az.1 (elimination rows), P15cf.2 (Ghost game play), P15cf.6 (ghost equipment: the C4).
+Single-player / multiplayer: multiplayer only (Ghost is multiplayer only, P15cf decision 14). Single-player and the other game plays are unchanged (a smoke check).
+
+THE HUMAN'S REQUEST (2026-12-25, item 4, lightly cleaned up by the coordinator):
+"When the bomb is planted but all ghosts die, the mission is marked as failed. It must work like the bomb-defused rule: even if all ghosts die, once the
+bomb is planted the ghosts lose only when the bomb is defused (or presumably win when it explodes)."
+
+THE ARCHITECT'S READING (to be confirmed)
+1. On a de_ map in a Ghost match, once the C4 is planted, the death of the last ghost never ends the round. The round ends only when the bomb is defused
+   (Special Force win, the ghosts see mission_failed) or explodes (Rebel win, the ghosts see mission_success, also when every ghost is dead).
+2. The pure rule (tf_round_rules::Decide) already says exactly this and its self-test pins it; the server code that calls it was read and looks right.
+   So this task first reproduces what the human saw, live, and fixes the real cause if there is one. If the server already behaves as above, the
+   evidence is sent to the human with the question of what he saw (most likely the Special Force bots defused the bomb quickly once no ghost guarded it).
+
+USER STORY
+As a ghost who planted the bomb, I want the round to go on after my team dies, so that the bomb can still win it for us.
+
+ACCEPTANCE CRITERIA (architect's draft)
+- Given a Ghost match on a de_ map and the bomb planted, when the last living ghost dies, then the round does not end (no TFROUND end line, no
+  mission image, the bomb clock keeps running).
+- Given that state, when a Special Force player defuses the bomb, then the round ends Special Force / bomb-defused (ghosts: mission_failed).
+- Given that state, when the bomb explodes, then the round ends Rebel / target-bombed (ghosts: mission_success), with every ghost dead.
+- Given that state and every Special Force player dead too (for example killed by the blast), then the bomb still decides (exploded: Rebel).
+- Given the bomb is NOT planted, when the last ghost dies, then the round ends Special Force / rebels-eliminated as today.
+- The default (non-Ghost) bomb-defuse rounds behave the same (they already do; a regression check).
+- The cause of what the human saw is written down with log evidence.
+
+ALWAYS
+- Self-tests (test build) for the rule, a live check of the round in a Ghost match (the real game rules, the real kill path).
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat at 1600x900, TF_LOADOUT_DIR scratch): a Ghost match on a de_ map with bots.
+- Every PR also gets a real-build smoke run (quiet engine.log, no Host_Error).
