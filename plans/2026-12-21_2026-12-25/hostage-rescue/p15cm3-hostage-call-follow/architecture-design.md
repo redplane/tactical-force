@@ -1,7 +1,8 @@
 # P15cm.3: Calling and following: architecture design
 
 - **Task:** `p15cm3-hostage-call-follow`, feature F15cm.3. **Depends on:** P15cm.2.
-- **Status:** ready. Fork branch `tf/p15cm3-hostage-call-follow`.
+- **Status:** done (merged, `tf-base-395`). **Amended 2026-12-26 by P15cm.3b** (H41 to H43): the hostage also takes crouch, drop and small jump
+  links on both navigation sources, waits whenever it has no route (not only beyond 25 m) and goes round a blocking non-leader body. Fork branch `tf/p15cm3-hostage-call-follow`.
 
 ## Goal
 

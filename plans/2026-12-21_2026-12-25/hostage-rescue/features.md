@@ -41,13 +41,26 @@ As a Special Force member, I point at a hostage and press Use to call it, then l
 - Given a hostage follows me and I press Use on it again, then it stops and stays; another Special Force member may call it to him (H18).
 - Given a Rebel presses Use on a hostage, then it only plays the scared pose (H19).
 - Given a gunshot, bullet impact or explosion within 10 m of a hostage in the last 3 s, then a coward flees to the nearest cover out of sight (at most 15 m) and cowers until a Special Force member comes within 2 m and presses Use; a neutral refuses calls, and a following neutral stops and crouches until 3 s of quiet; a brave ignores it (H21, H22).
-- Given a hostage follows me, then it runs 1.5 to 3 m behind me on the navigation, waits when I am more than 25 m away with no path, and stays where it is if I die (H23).
+- Given a hostage follows me, then it runs 1.5 to 3 m behind me on the navigation, waits when there is no route to me (amended by H42: at any distance; was beyond 25 m), and stays where it is if I die (H23).
 - Given a following hostage enters a rescue zone, then it is rescued, disappears and I get +1 frag (H28, H29).
 - Given a following hostage is out of a human's sight, then it is not sent to him (anti-wallhack, H24).
 
 | ID | Title | Depends on |
 |---|---|---|
 | P15cm.3 | Calling and following | P15cm.2 |
+
+### F15cm.3b - The hostage navigates on waypoints and on the navigation mesh (Must)
+Added 2026-12-26 (human: "the hostage can use waypoint and nav mesh to navigate as well"). Task folder `p15cm3b-hostage-nav-sources/`. Decisions H41 to H44.
+As a Special Force player, I want a hostage to follow me along any route a person could take, on a map with waypoints and on a map with only the navigation mesh.
+- Given a valid .pwf, then the hostage routes on the waypoints; else on the navigation mesh, saved or generated at map load (the rule of every bot and NPC; waypoints win) (H41).
+- Given its leader crouches through a vent, drops at most 210 u or jumps a small gap or low ledge (at most 46 u up, 96 u across), then the hostage follows over the same link (H42).
+- Given the leader takes a link a person cannot (a ladder, a crouch-jump, a boost jump, a longer jump or higher drop, deep water), then the hostage finds its own way or waits where it is; it never walks off a ledge (H42).
+- Given a player who is not its leader, or another hostage, blocks its way, then it slides past, else goes round, else waits (H43).
+- Given a Special Force bot leads hostages, then its route to the zone uses only links the hostages can take (H44, applied in P15cm.6).
+
+| ID | Title | Depends on |
+|---|---|---|
+| P15cm.3b | Hostage navigation on both sources, with crouch, drop and small jump links | P15cm.3 (built after P15cm.4, before P15cm.6) |
 
 ### F15cm.4 - Hostages remember (Must)
 As a player, what happened to hostages in earlier rounds of the map changes how they behave.
@@ -80,7 +93,7 @@ As a player with bots, the Special Force bots rescue the hostages and the Rebel 
 
 | ID | Title | Depends on |
 |---|---|---|
-| P15cm.6 | Bots play hostage rescue | P15cm.3 |
+| P15cm.6 | Bots play hostage rescue | P15cm.3, P15cm.3b |
 
 ### F15cm.7 - Special Force bots flank and distract (Should)
 As a player with bots, the Special Force bots attack an objective from two sides when they can.
@@ -97,4 +110,4 @@ As a player with bots, the Special Force bots attack an objective from two sides
 
 | ID | Title | Depends on |
 |---|---|---|
-| P15cm.8 | Hostage rescue acceptance | P15cm.1 to P15cm.7 |
+| P15cm.8 | Hostage rescue acceptance | P15cm.1 to P15cm.7, P15cm.3b |

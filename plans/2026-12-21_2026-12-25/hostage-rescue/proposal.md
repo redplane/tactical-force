@@ -69,6 +69,7 @@
 | P15cm.1 | `p15cm1-hostage-mode` | Hostage rescue mode on `cs_` maps: `Mode::HostageRescue` (7), `CHostageMode`, round decision with the new `Why` values (hostages rescued, hostages not rescued, last hostage killed), rescue zones and the fallback, hostages placed back at every round start, game-play interplay (Default / Ghost play it, TDM / FFA / Zombie remove the hostages), handshake / TFMode / Create Server / vote unchanged or updated, SP downgrade. Uses a placeholder hostage (no AI) so the round can be tested. | none |
 | P15cm.2 | `p15cm2-hostage-npc` | The hostage NPC: `CNpcHostage : CNpcBase`, model and voice import (`import-dev-assets.bat` rows), health, every damage kind, death on the floor, the three characteristics, sees SF -> yields + "over here", gun pointed at it -> scared animation, no fleeing on its own. | .1 |
 | P15cm.3 | `p15cm3-hostage-call-follow` | Calling and following: Use + crosshair within 15 m, the obey rolls (coward 2 m, neutral 50 %, brave 80 %), the gunfight test, the coward's flight to cover, following the leader on the navigation (waypoints win, `kNodeNoHostage` respected), rescue when it enters a zone. | .2 |
+| P15cm.3b | `p15cm3b-hostage-nav-sources` | Added 2026-12-26 (H41 to H44): the hostage navigates on waypoints and on the navigation mesh (the source every agent uses), with crouch, drop and small jump links (the zombie NPC's movement code shared); waits when it has no route; goes round a blocking non-leader body; bot leaders use the hostage's links. Built after .4, before .6. | .3 |
 | P15cm.4 | `p15cm4-hostage-memory` | Memory across rounds: the hostage-killer refusal (50 %, flee from him), the braveness decrease after a following hostage dies (stacking, floor), the last-hostage killer's team loss and his secondary + knife spawn next round. | .3 |
 | P15cm.5 | `p15cm5-hostage-hud` | HUD and feedback: hostages left / rescued on the round HUD, round-end texts / images, kill-feed line, minimap markers for Special Force (if wanted), scoreboard effect (if any). | .1 (texts), .3 (states) |
 | P15cm.6 | `p15cm6-hostage-bots` | Bots play hostage rescue: SF bots go to the hostages, call them (same Use rule and rolls), escort them to the nearest rescue zone, re-call a coward; Rebel bots guard the hostages (split over hostage groups like the site defence); no bot fires when a hostage is in its line of fire. | .3 |
@@ -252,6 +253,19 @@ Units: 1 m = 39.37 u.
 | H38 | An SF bot uses the same call rules and rolls (no cheat), leads its followers to the nearest rescue zone and goes back for a refused or fled hostage. |
 | H39 | Evidence on `cs_office` and `cs_italy` (SyPB waypoints) and a test-build map `tf_hostage`. |
 | H40 | The `tf_mode_selftest` `cs_` rows change (section 4 table). |
+
+### Added 2026-12-26: hostage navigation (human: "the hostage can use waypoint and nav mesh to navigate as well"; pre-approved "I only care about the final result")
+
+Decided by the architect under that pre-approval; task P15cm.3b (`p15cm3b-hostage-nav-sources/`), before P15cm.6. Reading of "as well": the
+hostage navigates like a bot or NPC on both sources and takes the moves **a person** can make, not every bot technique, and only what the NPC base
+can execute (it has no ladder climbing).
+
+| # | Decision |
+|---|---|
+| H41 | The hostage routes through `tf_nav_world` on the source `tf_nav_source::Choose` picks for every bot and NPC: the SyPB waypoints when a valid `.pwf` exists, else the navigation mesh (the saved `.tfnav`, else generated at map load and saved). Waypoints win (P15cb); no hostage-specific source rule or setting. Evidence on `cs_office` (waypoints) and on a `cs_` map without a `.pwf` (mesh). |
+| H42 | Links: walk, run, **crouch** (it ducks), **drops up to 210 u** (the player's safe fall) and **plain jumps up to 46 u up and 96 u across**. Closed: crouch-jumps, boost (double) jumps, longer or higher jumps and drops, **ladders** (no NPC type can climb one) and swimming (not asked; no swim sequence). The jump / drop / crouch execution is the zombie NPC's (`CBaseNpcPlayer`), moved to a shared `tf_npc_move` and reused, not copied. With no route to its leader the hostage waits where it is at any distance and re-plans every second (H23 amended: was "waits only beyond 25 m"). |
+| H43 | A body that is not its leader (a standing player, another hostage) in its way: it slides past when there is room; blocked 1.5 s, it re-routes around that link (avoided 5 s) when the new route is at most twice as long; else it waits. Its own leader keeps the P15cm.3 side-step. Nothing is learned map-wide. |
+| H44 | A Special Force bot leading hostages (P15cm.6) plans its way to the rescue zone with the hostage's link rules, so it never leads them over a ladder or a jump they cannot take. |
 
 ### Points the human did not decide (left out of scope until he asks)
 

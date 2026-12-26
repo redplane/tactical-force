@@ -1,6 +1,6 @@
 # P15cm.6: Bots play hostage rescue: architecture design
 
-- **Task:** `p15cm6-hostage-bots`, feature F15cm.6. **Depends on:** P15cm.3 (P15cm.4's refusal is read when present).
+- **Task:** `p15cm6-hostage-bots`, feature F15cm.6. **Depends on:** P15cm.3, P15cm.3b (the hostage links, H44); P15cm.4's refusal is read when present.
 - **Status:** ready. Fork branch `tf/p15cm6-hostage-bots`. Must be merged before P15cm.7 (both change `tf_bot_brain.cpp` and `tf_bot_manager.cpp`).
 
 ## Goal
@@ -72,6 +72,8 @@ bool HostageInLineOfFire( const float muzzle[3], const float target[3], const fl
     (`Send( ..., kBtnUse, ... )`, as the defuse) every `kCallRepeat`. The press goes through `PlayerUse` exactly as a human's (same rolls,
     locks, 2 m rule, refusal). Logs `TFBOTH call slot=<s> ent=<e> dist=<d> result=<r>`.
   - **LeadOut:** a walk to the nearest rescue zone by path (`tf_hostage_server` zones; the zone's centre or nearest point on the navigation),
+    **planned with the hostage's links (H44, P15cm.3b):** `tf_hostage_rules::kAbilityHostage` and `tf_hostage_server::HostageLinkCost()`, never
+    `kAbilityPlayerLike`, so the route has no ladder, crouch-jump, boost jump, long jump or high drop the followers cannot take; on either source,
     walking when `LeaderShouldWalk`; logs `TFBOTH lead ...` and `TFBOTH rescued ...`.
   - **Hunt:** no mission (the elimination behaviour).
   - An enemy in view always wins over the hostage task (the normal fight), as in the VIP and bomb missions.
@@ -109,6 +111,9 @@ bool HostageInLineOfFire( const float muzzle[3], const float target[3], const fl
 - `TestHostageLineOfFire`: a hostage between muzzle and target -> true; beside the ray at 15.9 / 16.1 u; behind the target -> false; above the
   head height -> false; n = 0 -> false.
 - `TestLeaderWalk`: 236.1 / 236.3 u.
+
+Server stage addition: `lead-links` (a bot leads a hostage on a map where the player route has a ladder or a long jump: the lead route avoids it;
+the `TFBOTH lead` line names the ability mask). Evidence adds one bot-led rescue on the mesh map of P15cm.3b.
 - `TestHostageExperience`: the new `LossScore` row; existing site and zone rows unchanged.
 
 **Server stages** `tf_test_bot_hostage` (on `cs_office`, 1 SF bot, then 5 v 5): `call` (a bot reaches a forced-brave hostage and its Use gives
