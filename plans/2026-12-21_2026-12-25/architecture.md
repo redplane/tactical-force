@@ -872,3 +872,64 @@ Assets and tests
 ### Approval
 
 - [x] The human answered Z1 to Z35 on 2026-12-24 (relayed by the coordinator); the designs and their status are updated.
+
+## P15cl: Ghost follow-up, more aggressive ghosts, a weaker and more active Special Force, the planted bomb (architect, 2026-12-25)
+
+**Status: DONE (2026-12-26).** The human answered "Defaults OK" to every open question (2026-12-25) and added two round rules (P15cl.1b, P15cl.1c:
+a planted bomb with every Special Force dead is an immediate Rebel win, in every bomb round). Merged: P15cl.1 tf-base-382, P15cl.1b tf-base-383,
+P15cl.1c tf-base-384, P15cl.4 tf-base-386, P15cl.2 tf-base-387, P15cl.5 tf-base-388, P15cl.3 tf-base-389, P15cl.6 tf-base-390; each folder's
+`implementation-plan.md` has its outcome. Original status follows. The human handed this request straight to the architect (no product-owner pass); each `p15cl*` folder has a
+`description.txt` **drafted by the architect** (the product owner may reword it, and add F15cl.1 - F15cl.6 to `features.md` / `goal.md`) and an
+`architecture-design.md` whose questions table must be answered first. Code read at fork `tf-base-379`, hl `6118d85`. No production code.
+
+### Request (human, 2026-12-25, lightly cleaned up by the coordinator)
+
+> I see the ghost is not very aggressive. I want them to be more aggressive, that means:
+> 1. When a flashbang is thrown and a ghost guesses that the enemy is blinded, they will attack.
+> 2. When ghosts go in a group, if a flashbang is thrown, they will be aggressive and try to attack.
+> 3. A ghost who has low health will try to attack or flee: if he goes alone or with fewer teammates (than the enemy), he and his teammates will flee and
+>    try to attack later.
+> 4. When the bomb is planted but all ghosts die, the mission is marked as failed. It must work like the bomb-defused rule: even if all ghosts die, once
+>    the bomb is planted the ghosts lose only when the bomb is defused (or presumably win when it explodes).
+> 5. Special Force in Ghost game play is very powerful, their accuracy is very high. Reduce their accuracy by 30 %. I don't see them shoot to check for
+>    ghosts; they just hold the gun and wait for a ghost to appear. I want them to shoot to check whether a ghost is around. If they shoot and learn
+>    ghosts are around, they start attacking, but they must guess the position; they only focus fire when a ghost is running and they can see it.
+
+### Findings from the code (why the human sees what he sees)
+
+- Item 4: `tf_round_rules::Decide` already lets a planted bomb decide when every Rebel is dead, and its self-test pins it; no server path found that
+  ends the round early. P15cl.1 reproduces it live first; the likely explanation is an unopposed Special Force bot defusing quickly.
+- Item 5: the P15cf.9 "x0.5 against a ghost" is measured at 20 m; the aim error is a fixed angle, so at 2 - 10 m (where ghosts charge) a bot still hits
+  almost every shot. Checking shots fire only at a cue (running footsteps or a hit), and a ghost walks silently near the Special Force (P15cf.10) and
+  kills with one knife hit (P15cg.7), so a cue almost never comes: the bots wait.
+- Items 1 - 3: the ghost bot reacts to a flash only through its own target's **real** blind state within 10 m (`GhostAttackSafe`), has no notion of a
+  group, and flees alone by its own health and awareness (`ShouldFlee`).
+
+### Module map (all in the fork, `game_shared/bot/tf_bot_ghost.{h,cpp}` pure rules, `server/bot/tf_bot_ghost_run.cpp` server)
+
+| Part | Pure rules (new) | Server |
+|------|------------------|--------|
+| Round (P15cl.1) | none (Decide unchanged) | `tf_test_ghost bombround`, a `TFROUND rebels-dead bomb=planted` line, the fix if a cause is found |
+| Aim cut (P15cl.2) | `GhostSfAimConeDeg`, `kGhostSfHitCut` 0.70 | `CTfBot::AimShot` takes the distance |
+| Probe / guess / focus (P15cl.3) | `FocusFor`, `ProbeGap`, `ScoreProbePoint`, `PickProbePoint`, `ProbeShots`, `ProbeAllowed`, `GuessPoint`, `GuessBurst`, `CheckPhase::Probe` | `GhostCheckStep`, `GhostAttackFire`, perception, team cue, `tf_ghost_server::IsRunning` |
+| Flash guess (P15cl.4) | `GuessBlindLeft`, `FlashChargeWorth`, `GhostApproachIn::guessBlind` | `tf_ghost_bot::OnFlashBurst` from `TF_FlashBlast`, `GhostRebelStep` |
+| Groups (P15cl.5) | `GhostGroups`, `PickGroupTarget`, `GroupChargeSafe` | `tf_ghost_bot::GroupOf / GroupKnows / GroupFlashBusy` |
+| Low health (P15cl.6) | `ChooseLowHealth`, `AwareFleeStays` | `OrderGroupFlee`, `OrderGroupAttack`, the revenge goal |
+
+Cross-cutting: everything is keyed on `tf_ghost_server::MatchOn()` / `IsGhost()` (false in single-player; bots are multiplayer only), every new
+behaviour logs one `TFBOT ghost-*` / `TFGHOST` line (both builds), every pure rule has a `tf_bot_selftest` test, every behaviour a live check in
+`tf_test_ghostsf` / `tf_test_ghostrebel` / `tf_test_ghost` (test build). No database, no API, no new environment variable, no wire change.
+
+### Tasks (dependency order)
+
+| # | Folder | Item | Depends on | Status |
+|---|--------|------|------------|--------|
+| P15cl.1 | `p15cl1-ghost-planted-bomb-round-end` | 4 | P15f, P15az.1, P15cf.2 | awaiting L1.1 - L1.3 |
+| P15cl.2 | `p15cl2-sf-ghost-aim-cut` | 5a | P15bb.3, P15cf.3, P15cf.9 | awaiting L2.1 - L2.4 |
+| P15cl.3 | `p15cl3-sf-ghost-probe-fire` | 5b | P15cf.9, P15cl.2 | awaiting L3.1 - L3.7 |
+| P15cl.4 | `p15cl4-ghost-flash-guess-charge` | 1 | P15cf.10, P15cj.1 | awaiting L4.1 - L4.5 |
+| P15cl.5 | `p15cl5-ghost-group-flash-attack` | 2 | P15cl.4 | awaiting L5.1 - L5.5 |
+| P15cl.6 | `p15cl6-ghost-low-health-group-flee` | 3 | P15cl.5 | awaiting L6.1 - L6.6 |
+
+P15cl.1, P15cl.2 and P15cl.4 are independent of each other and may go in parallel (separate `tf/<slug>` branches); P15cl.3 follows P15cl.2 (both change
+`AimShot`), P15cl.5 follows P15cl.4, P15cl.6 follows P15cl.5.
