@@ -1,0 +1,59 @@
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+===S start: nothing remembered 
+TFHOSTAGETEST multiplayer mem-status-empty: ok killers=0 followingDeaths=0 penaltyPending=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGE memory killers=0 followingDeaths=0 penaltyPending=0 penalised=none
+===S the last-hostage killer: an SF bot kills the last hostage (his team loses) 
+TFHOSTAGE memory killer=India sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=India sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=India sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=India sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory last-hostage-killer=India penalty-pending=1
+TFROUND end winner=rebel why=last-hostage-killed round=1 score=1-0 t=24.0
+TFHOSTAGETEST multiplayer mem-lastkill-sfbot: ok killer=India (bot, team 2) killed the last 4 hostages: frags 0->-4 (-1 each), the round ends in this frame (TFHOSTAGE end why=last-hostage-killed)
+TFLOADOUT hostage-penalty player=4 name=India bot=1 team=2 roll=0.00 applied=1 removed=3 kept=weapon_hkusp,weapon_knife
+TFROUND start round=2 players=7 rebels=4 alive=7 t=27.0
+TFHOSTAGETEST multiplayer mem-weapons-penalty: ok player=India (bot) items=[weapon_hkusp,weapon_knife] primary=0 secondary=1 melee=1 grenades=0
+===S the human host , roll 0.99: the 20 percent case , he keeps the full kit 
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory last-hostage-killer=Player penalty-pending=1
+TFROUND end winner=sf why=last-hostage-killed round=2 score=1-1 t=18.0
+TFHOSTAGETEST multiplayer mem-lastkill-host: ok killer=Player (human, team 1) killed the last 4 hostages: frags 0->-4 (-1 each), the round ends in this frame (TFHOSTAGE end why=last-hostage-killed)
+TFLOADOUT hostage-penalty player=1 name=Player bot=0 team=1 roll=0.99 applied=0 removed=0 kept=all
+TFROUND start round=3 players=7 rebels=4 alive=7 t=47.0
+TFHOSTAGETEST multiplayer mem-weapons-full: ok player=Player (human) items=[weapon_ak47,weapon_hkusp,weapon_knife,weapon_m61] primary=1 secondary=1 melee=1 grenades=1
+===S the human host , roll 0.00: only the secondary and the knife 
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=Player sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory last-hostage-killer=Player penalty-pending=1
+TFROUND end winner=sf why=last-hostage-killed round=3 score=1-2 t=18.0
+TFHOSTAGETEST multiplayer mem-lastkill-host: ok killer=Player (human, team 1) killed the last 4 hostages: frags -4->-8 (-1 each), the round ends in this frame (TFHOSTAGE end why=last-hostage-killed)
+TFLOADOUT hostage-penalty player=1 name=Player bot=0 team=1 roll=0.00 applied=1 removed=2 kept=weapon_hkusp,weapon_knife
+TFROUND start round=4 players=7 rebels=4 alive=7 t=67.0
+TFHOSTAGETEST multiplayer mem-weapons-penalty: ok player=Player (human) items=[weapon_hkusp,weapon_knife] primary=0 secondary=1 melee=1 grenades=0
+===S a Rebel bot kills the last hostage (Special Force wins) , roll 0.00: the Rebel is penalised too 
+TFHOSTAGE memory killer=November sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=November sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=November sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory killer=November sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE memory last-hostage-killer=November penalty-pending=1
+TFROUND end winner=sf why=last-hostage-killed round=4 score=1-3 t=18.0
+TFHOSTAGETEST multiplayer mem-lastkill-rebelbot: ok killer=November (bot, team 1) killed the last 4 hostages: frags 1->-3 (-1 each), the round ends in this frame (TFHOSTAGE end why=last-hostage-killed)
+TFLOADOUT hostage-penalty player=3 name=November bot=1 team=1 roll=0.00 applied=1 removed=3 kept=weapon_hkusp,weapon_knife
+TFROUND start round=5 players=7 rebels=4 alive=7 t=87.0
+TFHOSTAGETEST multiplayer mem-weapons-penalty: ok player=November (bot) items=[weapon_hkusp,weapon_knife] primary=0 secondary=1 melee=1 grenades=0
+===S the next round: the penalty was for one round only 
+TFROUND end winner=draw why=dev round=5 score=1-3 t=18.0
+TFROUND start round=6 players=7 rebels=4 alive=7 t=107.0
+TFHOSTAGETEST multiplayer mem-end: ok round=5->6 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGETEST multiplayer mem-weapons-full: ok player=November (bot) items=[weapon_ak47,weapon_hkusp,weapon_knife,weapon_flashbang,weapon_m61] primary=1 secondary=1 melee=1 grenades=2
+TFHOSTAGETEST multiplayer mem-status: ok killers=1 followingDeaths=0 penaltyPending=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGE memory killers=1 followingDeaths=0 penaltyPending=0 penalised=none
+TFHOSTAGE memory killer[0]=India id=(none)
+TFHOSTAGE memory killers=1 followingDeaths=0 penaltyPending=0 penalised=none
+TFHOSTAGE memory killer[0]=India id=(none)
