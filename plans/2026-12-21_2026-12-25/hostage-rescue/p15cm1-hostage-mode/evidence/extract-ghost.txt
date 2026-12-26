@@ -1,0 +1,29 @@
+================================================================================
+================================================================================
+TFGHOST match=on mode=hostage-rescue map=cs_office
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=setting map=cs_office setting="ghost"
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+TFHOSTAGE spawn ent=63 origin=(1784 734 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=64 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=65 origin=(2064 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=66 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=hostage-rescue func_bomb_target=0 info_bomb_target=0 weapon_c4=0
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE map hostages=4
+TFHOSTAGE spawn ent=243 origin=(1784 734 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=251 origin=(1744 802 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=252 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=253 origin=(2000 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMODE client mode=7
+===S ghost on cs_office: hostage rescue with ghosts 
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=1 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+TFHOSTAGETEST multiplayer zones: ok zones=2 centre-inside=1 farPt-inside=0
+===DONE 
+================================================================================
+================================================================================

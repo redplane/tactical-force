@@ -1,6 +1,6 @@
 # P15cm.1 Hostage rescue mode on cs_ maps: implementation plan
 
-Status: PLAN ONLY, waiting for the human's approval. No code written.
+Status: IMPLEMENTED (plan approved by the human 2026-12-26; answers to the four questions applied, see "Implementation notes" at the end).
 Design: `architecture-design.md` (same folder), decisions `../proposal.md` section 8 (H1 to H40, approved 2026-12-26).
 
 ## Branch / PR plan
@@ -72,3 +72,15 @@ Build x64 test and real (`scripts\build-game.bat x64 test`, then real); run all 
 2. OK to add the small trait enum + single `ModelFor` mapping now (H14 note), rather than waiting for P15cm.2?
 3. FGD: the weapon rule does not apply; OK to add the three hostage entities to the FGD if they are missing (no other FGD change)?
 4. The shell hostage needs a model: the design falls back to the installed `models/hostage.mdl` (CS asset, dev install only). Confirm that file is present in the dev install, else I use a placeholder player model for evidence only.
+
+## Implementation notes (2026-12-26, after the approval)
+
+Human answers applied: (1) the plans tree rides in this PR; (2) the trait enum and the single `ModelFor` mapping are in `tf_hostage_rules`; (3) the FGD already lists `hostage_entity`, `func_hostage_rescue` and `info_hostage_rescue`, so it is unchanged; (4) the hostage models reach a dev install through nine plain rows in `scripts\import-dev-assets.bat` (`hostage.mdl`, `hostage01..08.mdl` from `%TF_CZ_ROOT%\cstrike\models`, SHA-256 pinned; 436 -> 445 files), no placeholder model. Time-out rule restated by the human: any living hostage not rescued at time 0 means the Rebels win; the planned "clock out with 0 alive -> TimeUp draw" test is replaced by a test that zero alive is always decided by (a) or (b), never a draw.
+
+Deviations from the architect's design (all small, none change a decision):
+- **No `hostage` row in `tf_npc_types`**: the table is the Black Ops soldier's (gun poses, weapons body group) and two existing tests pin `TypeCount() == 1` (`tf_npc_selftest.cpp:85`, `:932`); an extra row would break them. The hostage constants live in `tf_hostage_rules` (class name, model, 100 HP) instead.
+- `TestDecideHostage` and the new mode checks are in the new `tf_hostage_selftest.cpp` (not appended to `tf_bomb_selftest.cpp` / `tf_mode_selftest.cpp`), so no existing test file gains cases; only the four H40 lines of `tf_mode_selftest.cpp` change.
+- **Two more existing test lines change, forced by the same decision (cs_ is no longer Elimination, mode 7 exists)**, found by running the self-tests: `tf_ghost_selftest.cpp` "Ghost on cs_: elimination as Default" now expects `HostageRescue` (H2), and `tf_zombie_selftest.cpp` "Mode::Zombie is wire value 6" used `Name( (Mode)7 ) == ""` as its out-of-range probe (7 is now named), now `(Mode)9`. Reported to the human in the PR.
+- `game_shared/tf_name_tags.cpp` `HudAllows` capped the team modes at `Mode::Zombie`; raised to `Mode::HostageRescue` (found by reading every `Mode::Zombie` use), with a check in `tf_hostage_selftest`.
+- A test stage `killone` was added to `tf_test_hostage` (the world kills one hostage, the round goes on) for the corpse evidence; `CNpcHostage::Dying()` makes a hostage count as dead in the frame it is killed (`pev->deadflag` follows later), so the last kill ends the round in its own frame.
+- The scientist replacement runs before the Half-Life filter in `DispatchSpawn` (the filter would otherwise remove `monster_scientist` first).
