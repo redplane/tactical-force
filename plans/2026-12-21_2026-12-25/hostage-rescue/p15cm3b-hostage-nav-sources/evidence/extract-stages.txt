@@ -1,0 +1,32 @@
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TFHOSTAGETEST multiplayer nav-source: ok source=waypoints nodes=357 links=1309 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/851/225/3/0/0/108/0 refused=0/47/11/39/1/0/12/12 refused-by-rule: boost=0 crouch-jump=12 long-jump=38 high-drop=0; nodes: crouch=56 ladder=2 no-hostage=28
+TFHOSTAGETEST multiplayer link-crouch: 0 crouch links a hostage may take on this map (the best first); stage number 0
+TFHOSTAGETEST multiplayer link-crouch: start node 18, the link 64 -> 63 (rise -8, gap 116), the leader's goal node 63 (-528 -416 -288), the hostage's own route has 7 nodes
+TFHOSTAGE link ent=247 style=crouch from=64 to=63
+TFHOSTAGETEST multiplayer link-crouch: ok link 64 -> 63, leader goal node 63: the hostage arrived 2.9 m from its leader after 7.2 s; ducked=1 airborne=0 (route nodes 7)
+TFHOSTAGETEST multiplayer link-drop: 96 drop links a hostage may take on this map (the best first); stage number 0
+TFHOSTAGETEST multiplayer link-drop: start node 255, the link 255 -> 75 (rise -160, gap 188), the leader's goal node 76 (-983 -729 -336), the hostage's own route has 3 nodes
+TFHOSTAGE link ent=247 style=drop from=255 to=75
+TFHOSTAGETEST multiplayer link-drop: ok link 255 -> 75, leader goal node 76: the hostage arrived 2.9 m from its leader after 4.7 s; ducked=0 airborne=1 (route nodes 3)
+TFHOSTAGETEST multiplayer link-jump: 3 jump links a hostage may take on this map (the best first); stage number 2
+TFHOSTAGETEST multiplayer link-jump: start node 58, the link 81 -> 82 (rise 32, gap 87), the leader's goal node 82 (-574 -384 -176), the hostage's own route has 15 nodes
+TFHOSTAGE link ent=247 style=drop from=286 to=79
+TFHOSTAGETEST multiplayer link-jump: ok link 81 -> 82, leader goal node 82: the hostage arrived 3.0 m from its leader after 12.6 s; ducked=0 airborne=1 (route nodes 15)
+TFHOSTAGE wait ent=247 leader=2 why=no-route dist=2.6m
+TFHOSTAGETEST multiplayer link-refused: refused by long-jump: node 24 (-1546 -556 -240) -> node 19 (-1349 -485 -336), the hostage's search finds no route
+TFHOSTAGE wait ent=247 leader=2 why=no-route dist=5.9m
+TFHOSTAGETEST multiplayer link-refused: ok refused by long-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 5.9 m from its leader, airborne=0, still following=1
+TFHOSTAGE wait ent=247 leader=2 why=no-route dist=5.9m
+TFHOSTAGE wait ent=247 leader=2 why=no-route dist=5.9m
+TFHOSTAGETEST multiplayer blocked: the hostage at node 96, its leader's goal node 150, the blocker (a Special Force bot, not the leader, and a second bot beside it) at (1210 459 -160), the free width there 80 u
+TFHOSTAGE blocked ent=247 by=4 action=slide for=0.0s link=116->117 route=0->0
+TFHOSTAGE blocked ent=247 by=4 action=wait for=1.5s link=116->117 route=979->3314
+TFHOSTAGE blocked ent=247 by=4 action=wait for=3.9s link=116->117 route=979->3314
+TFHOSTAGE blocked ent=247 by=4 action=wait for=6.3s link=116->117 route=979->3314
+TFHOSTAGETEST multiplayer blocked: ok blocker at (1210 459 -160) (free width 80 u): the hostage reached its leader (3.0 m) after 19.8 s, 4 block events, after the blocker left
+TFHOSTAGETEST multiplayer blocked: the hostage at node 114, its leader's goal node 180, the blocker (a Special Force bot, not the leader, and a second bot beside it) at (54 -150 -160), the free width there 83 u
+TFHOSTAGE blocked ent=247 by=4 action=slide for=0.0s link=280->281 route=0->0
+TFHOSTAGE blocked ent=247 by=4 action=wait for=2.1s link=280->281 route=435->1706
+TFHOSTAGE blocked ent=247 by=4 action=slide for=0.0s link=280->281 route=0->0
+TFHOSTAGE blocked ent=247 by=4 action=wait for=2.1s link=280->281 route=435->1706
+TFHOSTAGETEST multiplayer blocked: ok blocker at (54 -150 -160) (free width 83 u): the hostage reached its leader (2.9 m) after 16.9 s, 4 block events, after the blocker left
