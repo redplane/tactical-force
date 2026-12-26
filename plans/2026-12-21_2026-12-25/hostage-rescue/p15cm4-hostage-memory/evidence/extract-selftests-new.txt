@@ -1,0 +1,38 @@
+PASS P15cm.4 IsRealAuthId: null and empty are not real
+PASS P15cm.4 IsRealAuthId: BOT, STEAM_ID_LAN, VALVE_ID_LAN, UNKNOWN, HLTV, STEAM_ID_PENDING and the engine's ID_BOT / ID_LOOPBACK / ID_LAN / ID_ are not real
+PASS P15cm.4 IsRealAuthId: letter case ignored
+PASS P15cm.4 IsRealAuthId: STEAM_0:1:123 and ID_5f3a9c are real
+PASS P15cm.4 MakeKey: a LAN id is blanked, a real id kept
+PASS P15cm.4 SameKey: both ids present and equal -> the same player (the name may differ)
+PASS P15cm.4 SameKey: both ids present and different -> not the same, even with the same name
+PASS P15cm.4 SameKey: one id absent -> by name
+PASS P15cm.4 SameKey: both ids absent -> by name
+PASS P15cm.4 SameKey: an empty name never matches
+PASS P15cm.4 MakeKey: a long name is cut to 31 characters and still matches itself
+PASS P15cm.4 MakeKey: a null name is empty
+PASS P15cm.4 Clear: nothing remembered
+PASS P15cm.4 NoteHostageDeath: a Special Force killer is added
+PASS P15cm.4 NoteHostageDeath: the same killer twice is added once (H32, no stacking)
+PASS P15cm.4 NoteHostageDeath: a Rebel killer is not added
+PASS P15cm.4 NoteHostageDeath: the world, following: only the following death counts
+PASS P15cm.4 NoteHostageDeath: no killer key with killerIsSf adds nobody
+PASS P15cm.4 NoteHostageDeath: an SF killer of a following hostage: both counted
+PASS P15cm.4 IsSfKiller: by id when both have one (a renamed player is still remembered)
+PASS P15cm.4 NoteHostageDeath: the table holds kMaxKillers and ignores the rest
+PASS P15cm.4 NoteLastHostageKiller: the killer is penalised, nobody else
+PASS P15cm.4 NoteLastHostageKiller: nullptr (the world) -> no pending penalty
+PASS P15cm.4 IsPenalised: not pending -> nobody
+PASS P15cm.4 Clear: a map change forgets everything
+PASS P15cm.4 ObeyChance: neutral 50 40 30 20 10 10 10 for 0..6 deaths (floor 10)
+PASS P15cm.4 ObeyChance: brave 80 70 60 50 40 30 30 for 0..6 deaths (floor 30)
+PASS P15cm.4 ObeyChance: a coward stays 0
+PASS P15cm.4 ObeyChance: a negative count counts as 0
+PASS P15cm.4 ObeyChance: an unknown trait 0; a huge count stays at the floor
+PASS P15cm.4 RollRefuses: 0.49 refuses, 0.50 does not (50 %)
+PASS P15cm.4 RollPenalty: 0.79 applies, 0.80 does not (80 %)
+PASS P15cm.4 PenaltyLoadout: the primary and the grenades are cleared
+PASS P15cm.4 PenaltyLoadout: the secondary and the melee weapon are kept
+PASS P15cm.4 PenaltyLoadout: no secondary -> the HK USP
+PASS P15cm.4 PenaltyLoadout: no melee weapon -> the knife
+PASS P15cm.4 PenaltyLoadout: the result is a valid loadout inside the budget
+PASS P15cm.4 kPenaltySecondary is a catalogue row
