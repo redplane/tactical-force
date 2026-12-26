@@ -14,6 +14,7 @@ rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites fold
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   TF_CZ_ROOT        a Condition Zero install (its cstrike folder holds maps\as_oilrig.bsp, tswad.wad, gfx\env\blue*.tga, models\orange.mdl, models\orangeT.mdl and models\player\vip\vip.mdl; P15ba.1). Default: C:\Games\Counter-Strike Condition Zero
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
+rem   TF_HOSTAGE_SOUND_DIR the CS RED cstrike\sound\hostage folder (holds the hwavect, hseenbyct, hseenbyt, hpain, hdie, hflash, hgrenade, huse, hunuse, hrescued, hseezone, hretreat sub-folders of .wav files; the .ztmp twins are never copied; P15cm.2; read as data only). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\hostage
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
 rem   TF_AUGA3_SOUND_DIR  the AUG A3 download's sound\weapons\aug folder (holds aug-1.wav and the six aug_*.wav; P15ca.1, replaces TF_AUGA1_SOUND_DIR; read as data only). Default: %USERPROFILE%\Downloads\csgo_aug\GO_AUG\cstrike\sound\weapons\aug
@@ -51,7 +52,7 @@ rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder 
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...), and the pinned P228 sounds of build_p228\sound\weapons\p228 (P15ca.13). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in the total: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 445 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 514 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -100,6 +101,7 @@ if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloa
 if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN"
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
+if "%TF_HOSTAGE_SOUND_DIR%"=="" set TF_HOSTAGE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\hostage
 if "%TF_PLAYER_MODEL_SAS_DIR%"=="" set TF_PLAYER_MODEL_SAS_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 if "%TF_TFM_TGA_DIR%"=="" set "TF_TFM_TGA_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA"
@@ -1380,18 +1382,90 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-rem 2026-12-26 (P15cm.1): the Condition Zero hostage models (hostage.mdl and hostage01..08.mdl from %TF_CZ_ROOT%\cstrike\models, 9 plain rows): hostage_entity shows models\hostage.mdl until P15cm.2 picks the per-hostage model
-call :row "%Z%\models\hostage.mdl" "models\hostage.mdl" de4b65c44ce12615bdee14719e887c85ac3070b3a736ca0b6572b7583f457816
-call :row "%Z%\models\hostage01.mdl" "models\hostage01.mdl" 48409e478108a7b96224fe4b0f0fb139fe48d497985a430d7bfcb55aedbdfbbb
-call :row "%Z%\models\hostage02.mdl" "models\hostage02.mdl" c67bba28ae91ff8588fb1b8aa12755557b45b440961e667ebcd93b4cac138a5c
-call :row "%Z%\models\hostage03.mdl" "models\hostage03.mdl" c1d73e3b72cdb3c1048cc4566b10379f1b7f1cc52503cf9b5f56bb82f68d0143
-call :row "%Z%\models\hostage04.mdl" "models\hostage04.mdl" 96396ffc2559c871d81ffab4110917d741a93591f76a4c31bca6aaf3f4c98c59
-call :row "%Z%\models\hostage05.mdl" "models\hostage05.mdl" 9fb8fa3890e8e9dc64dfc2dfeb16a006dcdcb3896f9b7d45203bbf40c6f7d9d3
-call :row "%Z%\models\hostage06.mdl" "models\hostage06.mdl" 9186a47c9e2f2251a0f42815e6b1941d403fe3a1e6074ccdd93d6ecbac625f66
-call :row "%Z%\models\hostage07.mdl" "models\hostage07.mdl" 0edad9f26cb28df727285cfea9e50a23f9422a61b03dd0214fc371bcf9cbbe3c
-call :row "%Z%\models\hostage08.mdl" "models\hostage08.mdl" e70d68975c17170a20671faf40b6d706736bd5e342b3dcf4c08ed84dd7a2f747
+rem 2026-12-26 (P15cm.1): the Condition Zero hostage models (hostage.mdl and hostage01..08.mdl from %TF_CZ_ROOT%\cstrike\models, 9 plain rows): P15cm.2: the model is models\npc\hostage\hostage.mdl and hostage01..08.mdl are its nine sequence groups (IDSQ files the engine loads from the same folder: the wave and the cowering are in them), so they sit next to it
+call :row "%Z%\models\hostage.mdl" "models\npc\hostage\hostage.mdl" de4b65c44ce12615bdee14719e887c85ac3070b3a736ca0b6572b7583f457816
+call :row "%Z%\models\hostage01.mdl" "models\npc\hostage\hostage01.mdl" 48409e478108a7b96224fe4b0f0fb139fe48d497985a430d7bfcb55aedbdfbbb
+call :row "%Z%\models\hostage02.mdl" "models\npc\hostage\hostage02.mdl" c67bba28ae91ff8588fb1b8aa12755557b45b440961e667ebcd93b4cac138a5c
+call :row "%Z%\models\hostage03.mdl" "models\npc\hostage\hostage03.mdl" c1d73e3b72cdb3c1048cc4566b10379f1b7f1cc52503cf9b5f56bb82f68d0143
+call :row "%Z%\models\hostage04.mdl" "models\npc\hostage\hostage04.mdl" 96396ffc2559c871d81ffab4110917d741a93591f76a4c31bca6aaf3f4c98c59
+call :row "%Z%\models\hostage05.mdl" "models\npc\hostage\hostage05.mdl" 9fb8fa3890e8e9dc64dfc2dfeb16a006dcdcb3896f9b7d45203bbf40c6f7d9d3
+call :row "%Z%\models\hostage06.mdl" "models\npc\hostage\hostage06.mdl" 9186a47c9e2f2251a0f42815e6b1941d403fe3a1e6074ccdd93d6ecbac625f66
+call :row "%Z%\models\hostage07.mdl" "models\npc\hostage\hostage07.mdl" 0edad9f26cb28df727285cfea9e50a23f9422a61b03dd0214fc371bcf9cbbe3c
+call :row "%Z%\models\hostage08.mdl" "models\npc\hostage\hostage08.mdl" e70d68975c17170a20671faf40b6d706736bd5e342b3dcf4c08ed84dd7a2f747
 
-echo import-dev-assets: %COPIED% of 445 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+rem 2026-12-26 (P15cm.2): the Counter-Strike hostage voices: every <group>\*.wav of %TF_HOSTAGE_SOUND_DIR% (the CS RED cstrike\sound\hostage folder, no .ztmp twins), 69 rows, the same relative paths under sound\hostage\; a missing file is silence in the game
+set "HS=%TF_HOSTAGE_SOUND_DIR%"
+call :row "%HS%\hwavect\helpme1.wav" "sound\hostage\hwavect\helpme1.wav" a55442d7fef2781a788aae5f1567a815d9245737dadb60abe7957601f21dce6a
+call :row "%HS%\hwavect\helpme2.wav" "sound\hostage\hwavect\helpme2.wav" 0055c22123198f01aae893cda2de64869f43d7e7bd042cde8c998ab2ac7a5ffe
+call :row "%HS%\hwavect\hey1.wav" "sound\hostage\hwavect\hey1.wav" 202955976fcfc79d95493a363b9f51698306b4b793bbba2c6e9b97cb14e320fe
+call :row "%HS%\hwavect\hey2.wav" "sound\hostage\hwavect\hey2.wav" f0d81c1738b0f7453bb53b8c1a08d06f835468585167fcebe33dd0f768fa9044
+call :row "%HS%\hwavect\overhere1.wav" "sound\hostage\hwavect\overhere1.wav" b0321e2fbd91df2a238d303f0c0098d23e62f7f55f99715597c267e311143dbd
+call :row "%HS%\hwavect\overhere2.wav" "sound\hostage\hwavect\overhere2.wav" 281307754421b1fc036702f0382de992d0ad78f5e876186dcdaea26890a4a78f
+call :row "%HS%\hseenbyct\areyousave.wav" "sound\hostage\hseenbyct\areyousave.wav" 1f68f08db4af73372e8988c9a794b575bb3f00749a2b56f45ec61d33cd287ddf
+call :row "%HS%\hseenbyct\finallyhere.wav" "sound\hostage\hseenbyct\finallyhere.wav" 3300a1e2b75d937201d5cb04794a8d1e71c02ff13ae0b4d236abb6fffc6773d9
+call :row "%HS%\hseenbyct\getmeoutta1.wav" "sound\hostage\hseenbyct\getmeoutta1.wav" d885f91a7f96fae117f8290b9a7599ef90597af954804fc705be8444242b8cee
+call :row "%HS%\hseenbyct\getmeoutta2.wav" "sound\hostage\hseenbyct\getmeoutta2.wav" e62bca69a08d772214b2d3307bbb50e0e24aaa653b612134cdf29116cffce0d3
+call :row "%HS%\hseenbyct\imahostage.wav" "sound\hostage\hseenbyct\imahostage.wav" c7118cc3300d214bcac331485ecc77799b3c7d32f998b96eb2e94e1354970b8a
+call :row "%HS%\hseenbyct\rescueme1.wav" "sound\hostage\hseenbyct\rescueme1.wav" 286faa267648bd7bb2a561bd0fb49c5fef885fa71fe57f23e1c7af9bfe333a5e
+call :row "%HS%\hseenbyct\rescueme2.wav" "sound\hostage\hseenbyct\rescueme2.wav" d45fdfd19367cb8f376a5f5f935969cddf9c90e147946da043778be2eeb46c51
+call :row "%HS%\hseenbyct\theyregonna.wav" "sound\hostage\hseenbyct\theyregonna.wav" 19bd2b5eaf8bfc629e7d437914730d35ce1c50b39c9ec4f68434d88276f93066
+call :row "%HS%\hseenbyt\donthurtme1.wav" "sound\hostage\hseenbyt\donthurtme1.wav" baa3ed9f39f091a3b277e970b0a4d06c5f8d24913d8df13309a6986f760e248c
+call :row "%HS%\hseenbyt\donthurtme2.wav" "sound\hostage\hseenbyt\donthurtme2.wav" 7c68f1d7513915ca106d3b142b944da8aab5d9fc35f736a177fa706c88eb522a
+call :row "%HS%\hseenbyt\dontkill.wav" "sound\hostage\hseenbyt\dontkill.wav" 86d0e43b1166a818733fde869e1677285ef221d0953b50dd182b667e2200759e
+call :row "%HS%\hseenbyt\endpeace.wav" "sound\hostage\hseenbyt\endpeace.wav" 8843291443a009dc0d229435c9f8e7d1f1fe862f87ecbe11dd909026041c5f00
+call :row "%HS%\hseenbyt\nevernegotiate.wav" "sound\hostage\hseenbyt\nevernegotiate.wav" 7bf8145da221ccbfa8bee57f916582936de915ddd076291cba9feec36320e282
+call :row "%HS%\hseenbyt\nottellanything.wav" "sound\hostage\hseenbyt\nottellanything.wav" 29845aedbd95283e3c8ea7f02564af753d8a665700697ade5f0e2f38ee7722c1
+call :row "%HS%\hseenbyt\surrender.wav" "sound\hostage\hseenbyt\surrender.wav" 63dfa96171c60d568dc24e6ee33b17e7390b30b81fae3cc95d469fb881e7b878
+call :row "%HS%\hseenbyt\whatdoyou.wav" "sound\hostage\hseenbyt\whatdoyou.wav" 2faae4d871a14c3cb3d93a886fb80e46e8a05f1ad8713bdddaf9aa36fdcf16cc
+call :row "%HS%\hseenbyt\whyareyou.wav" "sound\hostage\hseenbyt\whyareyou.wav" 4af1b2c32c46d7219224dce5bc3682efeaecc349dee2d44cbbc5c085d22322a2
+call :row "%HS%\hpain\hpain1.wav" "sound\hostage\hpain\hpain1.wav" c91c123af3252bf569a5327e56fa4ba173d0c038f460954b5bf17b254e8283a8
+call :row "%HS%\hpain\hpain2.wav" "sound\hostage\hpain\hpain2.wav" cef6be8343d87cb4c3a8bde1bc40372b5150b3207bfe8b37da506f030d464896
+call :row "%HS%\hpain\hpain3.wav" "sound\hostage\hpain\hpain3.wav" 80c02374766a4ba1f82e942e2ede0bc93a63968fe2131eb753f6623f99397b16
+call :row "%HS%\hpain\hpain4.wav" "sound\hostage\hpain\hpain4.wav" 938c7f7eb5115b4416b9335f2fcf80e1ee8687bd79a11342dd41b1da4ed440be
+call :row "%HS%\hpain\hpain5.wav" "sound\hostage\hpain\hpain5.wav" cd49ec5a3a00e5af75007f8d60a65bdc2ea472acbedce78a3695d98236232486
+call :row "%HS%\hpain\hpain6.wav" "sound\hostage\hpain\hpain6.wav" bf788ecdae544da5df6b57bf943b3f19f164b8b3ecb08f34cf57203bac55c00e
+call :row "%HS%\hdie\hdeath1.wav" "sound\hostage\hdie\hdeath1.wav" edb816c836554dfb73eb91743034f9009a904a04eab7dcf20eb5b1f54865c11c
+call :row "%HS%\hdie\hdeath2.wav" "sound\hostage\hdie\hdeath2.wav" fa9500b5257e223f6ec2f6c956691a8d72c762ee7eb8d5af5e9e2ad98844c059
+call :row "%HS%\hdie\hdeath3.wav" "sound\hostage\hdie\hdeath3.wav" d087977c6df4ec6c714d84e3bfff47eb61c6ba5bd3095c94be5a4ca9fb4d4d77
+call :row "%HS%\hflash\cantsee.wav" "sound\hostage\hflash\cantsee.wav" 8dd4c237f379002d93705cf420ee3de82f5e733bc923944692ab2b89b0791a04
+call :row "%HS%\hflash\myeyes.wav" "sound\hostage\hflash\myeyes.wav" a615cec57157264b08046ce048ac9d4ae9ec0b6b4e0b7c56fd7bc61425e9831e
+call :row "%HS%\hgrenade\grenade1.wav" "sound\hostage\hgrenade\grenade1.wav" aefeb33244e1ce8fddff7b870eed58d3be727daab55739c00857c410f90f232e
+call :row "%HS%\hgrenade\grenade2.wav" "sound\hostage\hgrenade\grenade2.wav" bf4638d1c951c06aa9588a6d7602a5826e53db7260f8c8d297a1acdbd1ac40a6
+call :row "%HS%\hgrenade\run.wav" "sound\hostage\hgrenade\run.wav" 2e5c52d5ee70307f1534c36de79cc1cadfce6667ffdc2e19398bc01987afc3c1
+call :row "%HS%\hgrenade\watchout.wav" "sound\hostage\hgrenade\watchout.wav" 0e279d8aba71eded4b92badfca59a04c21dc3333f9df58ae57f431e3173abe98
+call :row "%HS%\huse\getouttahere.wav" "sound\hostage\huse\getouttahere.wav" 8f2dffbfd7cd737c5995fa11eed28faa66c0ee9325c18d2c7a732e465b52f9e3
+call :row "%HS%\huse\illfollow.wav" "sound\hostage\huse\illfollow.wav" b1b1c1553cc58a6e5c28b8655a029fc369c12d58b226866c9d34229492e30860
+call :row "%HS%\huse\letsdoit.wav" "sound\hostage\huse\letsdoit.wav" 228a50f7728ec1387ad726741c5afa4fe7fc334e4e34c14f548e1ace18766142
+call :row "%HS%\huse\letsgo.wav" "sound\hostage\huse\letsgo.wav" deb0b7c50c1dfac2e499155c6c1311c1811bc10532eb5b407644b3a4fdf034f1
+call :row "%HS%\huse\letshurry.wav" "sound\hostage\huse\letshurry.wav" c93541867d2f6d4c0c4ae8633f5d5e992fec6c9e3ca3a17d22e9c78331686056
+call :row "%HS%\huse\letsmove.wav" "sound\hostage\huse\letsmove.wav" 39ec22a56873b2d3cf4ec72279da6893aec5df094b308bc3842078f389e4ab8b
+call :row "%HS%\huse\okletsgo.wav" "sound\hostage\huse\okletsgo.wav" 57180233b123de106637175782c370a2d495bab82c5c544111052509826de6b1
+call :row "%HS%\huse\youlead.wav" "sound\hostage\huse\youlead.wav" 7307afefe4a9d38844dddfde6f6e62494ff376921ffaa8d03f3ad558367abcb9
+call :row "%HS%\hunuse\comeback.wav" "sound\hostage\hunuse\comeback.wav" 453f9c6f9a4d53bcce6af1f6af45261962bc97bc305f0327fdf449c4ea6301e4
+call :row "%HS%\hunuse\dontleaveme.wav" "sound\hostage\hunuse\dontleaveme.wav" 17fef7904facd3d1541e0056a1668e25de71bbe6eb70825b191f82c2ffb7f474
+call :row "%HS%\hunuse\illstayhere.wav" "sound\hostage\hunuse\illstayhere.wav" 3ee375c413fcb4606d24bea2641578ef6a470c1c40578ea28ae140cb6e79c503
+call :row "%HS%\hunuse\notleaveme.wav" "sound\hostage\hunuse\notleaveme.wav" 9acd7418e7c839ab2d6116187ff75628025c883d4822950b78332ab858d790f0
+call :row "%HS%\hunuse\yeahillstay.wav" "sound\hostage\hunuse\yeahillstay.wav" 23afde53eeecba0c7424234b626144d9ffb275405cc2beee6c03b53870a7516a
+call :row "%HS%\hrescued\finally.wav" "sound\hostage\hrescued\finally.wav" f1f792f035b494bab703ab91dabdb314a6aa00a70e20799fb2ebc1920995632b
+call :row "%HS%\hrescued\finallysafe.wav" "sound\hostage\hrescued\finallysafe.wav" d0a338d70d9a438cc41c1f68a2c4a91215246573024fad6693c97dc38fc0c45d
+call :row "%HS%\hrescued\thankyou.wav" "sound\hostage\hrescued\thankyou.wav" 16d86074d235f150083f5b54554eec3fac8effe52de3551edbda7250ee3a0762
+call :row "%HS%\hrescued\wemadeit1.wav" "sound\hostage\hrescued\wemadeit1.wav" 758aa984664571f2894edd99f8ff0c53ed50d99e45fd6aa7008dde0f33a3be25
+call :row "%HS%\hrescued\wemadeit2.wav" "sound\hostage\hrescued\wemadeit2.wav" 72960e8138fe45b40f36f074ddec796cc8906a1b0f6225be39ae5c9aa1e002c2
+call :row "%HS%\hrescued\wemadeit3.wav" "sound\hostage\hrescued\wemadeit3.wav" 9f3e96c7fcd977224b455a67ba702674efa2889610639a62db3f58709621c44b
+call :row "%HS%\hseezone\almostouttahere.wav" "sound\hostage\hseezone\almostouttahere.wav" 9b37ed01ca019d53e6f667cf85478bb829701c7b791f115f5042bba022220ffc
+call :row "%HS%\hseezone\almostthere.wav" "sound\hostage\hseezone\almostthere.wav" 9908b822babe4002ed81ced6730a27a761661190df3b2520743ae77308dd8bec
+call :row "%HS%\hseezone\keepgoing.wav" "sound\hostage\hseezone\keepgoing.wav" ec79431abc8f1a432016d8e8cc5e078d4dc88f6c6f9ddb072dda81df8ba80003
+call :row "%HS%\hseezone\notfar.wav" "sound\hostage\hseezone\notfar.wav" b11f01937bc40441e3ed8012f0403ccb5023527fb8e08536a8b0a65143644ab1
+call :row "%HS%\hseezone\thereitis.wav" "sound\hostage\hseezone\thereitis.wav" 0baa1413c4607b437d24636332a658bb2911623123e36c170bec143164368d9a
+call :row "%HS%\hretreat\illgoback1.wav" "sound\hostage\hretreat\illgoback1.wav" 835b7ef47887fdc5d794ce841aadfba45841fc93e34cc0fdf1b6a04f4c55be62
+call :row "%HS%\hretreat\illgoback2.wav" "sound\hostage\hretreat\illgoback2.wav" 7dc348a67da5104771727a6bfa4b5f29e9e1d825d72944ab0191edecca3ffb0a
+call :row "%HS%\hretreat\okokgoing.wav" "sound\hostage\hretreat\okokgoing.wav" 85736202976093b9800a8b7fb8ef88432aa1b85f9b8964c45a4a22e0d66bf3bf
+call :row "%HS%\hretreat\okokgoing2.wav" "sound\hostage\hretreat\okokgoing2.wav" f5734f74db90382e85f325f9cd4b2ad3dd21f65fa3e651e617ec515bbc414b99
+call :row "%HS%\hretreat\sorry1.wav" "sound\hostage\hretreat\sorry1.wav" 50be6c248bc47c974d6593a650eb5ca7a7d49578ced9757c6a2e5a9e73b36fb6
+call :row "%HS%\hretreat\sorry2.wav" "sound\hostage\hretreat\sorry2.wav" a5ae9d6a4bc54454fa3c7f2c8f4920f2b71ff3b3441f30430cfaad493bb43c42
+call :row "%HS%\hretreat\sorry3.wav" "sound\hostage\hretreat\sorry3.wav" b505fd1508a7b55bdea8800ab891f0f46bd2c84f5007fd4698e2a0f8c2de16ed
+
+echo import-dev-assets: %COPIED% of 514 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
