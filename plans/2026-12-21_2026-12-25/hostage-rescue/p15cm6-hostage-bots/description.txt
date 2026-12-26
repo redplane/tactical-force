@@ -1,0 +1,30 @@
+P15cm.6: Bots play hostage rescue (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.6.
+Depends on: P15cm.3 (calls and following). P15cm.4 refusals apply to bots when present.
+Single-player / multiplayer: multiplayer (bots are multiplayer only).
+
+USER STORY
+As a player with bots, I want the Special Force bots to rescue the hostages and the Rebel bots to guard them, without anyone shooting hostages.
+
+ACCEPTANCE CRITERIA
+- Given a Special Force bot in a Live round, then it walks to a hostage group, calls the hostages with the human rules and rolls (crosshair, Use,
+  15 m, 2 m; no cheat), leads its followers to the nearest rescue zone, and goes back for a refused or fled hostage (H38).
+- Given Rebel bots, then they split over the hostage groups like the bomb-site defence (DecideDefence) and hold near them; ghost Rebel bots
+  (Ghost on cs_) keep their P15cf behaviour (H37).
+- Given a hostage is in a bot's line of fire (either team), then the bot does not fire that shot (H37).
+- Given a bot leader, then it walks (not runs) when its followers lag more than 6 m, and fights normally when an enemy is seen.
+- The waypoints-win rule holds (TestNavSourcePriority); evidence on maps with a .pwf.
+
+EDGE CASES
+- Every hostage rescued or dead: Special Force bots hunt the Rebels (elimination). A refused bot (P15cm.4) leaves that hostage to another bot.
+
+OUT OF SCOPE
+- Flank / distract (P15cm.7).
+
+ALWAYS
+- Self-tests: the hostage mission decision table; the line-of-fire test; the guard split.
+- Evidence (test build): cs_office and cs_italy, 5 v 5 bots, at least 5 rounds each: TFBOTH lines (call, roll, lead, rescued), at least one bot
+  rescue that wins a round, no hostage killed by a bot shot the line-of-fire rule should have held (TFBOTH holdfire lines).

@@ -1,0 +1,40 @@
+P15cm.2: The hostage NPC (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.2.
+Depends on: P15cm.1 (the mode, the CNpcHostage shell, the round reset).
+Single-player / multiplayer: multiplayer (hostages exist only in hostage rescue rounds, H3).
+
+USER STORY
+As a player, I want hostages that look and sound like Counter-Strike hostages, react to Special Force, Rebels and guns, and can be hurt by anything.
+
+ACCEPTANCE CRITERIA
+- Given scripts\import-dev-assets.bat, then the CZ cstrike\models\hostage.mdl is installed as models\npc\hostage\hostage.mdl and the CS RED
+  sound\hostage\<group>\*.wav files at the same paths (never committed; .ztmp twins skipped; H5, H7). A missing model is a clear error line and
+  the hostage is not spawned; a missing voice file is silence.
+- Given the mapper's keys, then skin is used (and body for monster_scientist); model is used only when installed (H6).
+- Given a hostage sees a Special Force member (line of sight, 25 m; a ghost never), then it turns to him, waves and says a hwavect / hseenbyct
+  line, at most once per member per 10 s, and does not move (H8, H9).
+- Given it sees a Rebel, then the scared pose and a hseenbyt line, same limits (H10).
+- Given a living player of either team holds a gun (not the knife, a grenade or the shield) within 10 degrees of its body, within 15 m, with line
+  of sight, for 0.3 s, then it plays the scared animation while aimed at and 1 s after (H11).
+- Given damage of any kind from anyone (bullet, melee, explosion, concussion, other), then it loses health from 100 (no armour); pain line hpain;
+  death line hdie; a flashbang also plays hflash and a blinded pose for the effect time (H12, H13).
+- Given it dies (on stairs, a ledge edge, a ramp, crouched, while walking), then its body rests on the floor (inherited from CNpcBase).
+- Given a round start, then its characteristic is coward / neutral / brave, one third each, or the mapper's trait key (H14); never shown to players.
+- At most one voice line every 3 s per hostage (H7). It never flees on its own (the coward's gunfight flight is P15cm.3).
+
+EDGE CASES
+- hostage01..08 (CZ) are used only if they load as studio models with the needed sequences (else not used, logged once).
+- monster_scientist on a hostage rescue map: the scientist model when installed, else the hostage model (H4).
+- A sequence missing from the model: the next named alternative, else the idle; logged once per model.
+
+OUT OF SCOPE
+- Calls, following, the gunfight reaction (P15cm.3); memory (P15cm.4).
+
+ALWAYS
+- Self-tests: the trait draw and the trait key; the aim test (cone, range, weapon kind, hold time); the "sees" limits; the voice gap; every
+  name of the sequence table exists in the installed model.
+- Evidence (test build): cs_office: a hostage seen by an SF player (line, wave), by a Rebel (scared), a gun pointed (scared), the knife pointed
+  (no reaction); damage of each kind (TFHOSTAGE lines); death-on-the-floor side screenshots (stairs, ledge, crouched), tf_npc_selftest passing.

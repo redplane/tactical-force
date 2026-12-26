@@ -1,0 +1,37 @@
+P15cm.4: Hostage memory across rounds (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.4.
+Depends on: P15cm.3.
+Single-player / multiplayer: multiplayer (H3).
+
+USER STORY
+As a player, I want hostages to remember who killed hostages and how often hostages died following Special Force, and I want the player who
+killed the last hostage to pay for it.
+
+ACCEPTANCE CRITERIA
+- Given a Special Force player killed a hostage earlier on this map (any round), then at each round start every hostage rolls once: with 50 % it
+  refuses him for the round (his calls never work, even at 2 m) and backs away from him when he comes within 5 m. Not stacked by the number of
+  kills (H32, architect conservative).
+- Given a hostage died while following (any killer), then every hostage's obey chance in every later round of the map is 10 points lower per such
+  death, never below brave 30 % / neutral 10 %; cowards unchanged; toward every caller (H33, architect conservative).
+- Given a player killed the last hostage of a round (every hostage dead, none rescued), then his team lost the round (P15cm.1), and next round he
+  spawns with 80 % chance with only his loadout's secondary (the HK USP if he has none) and his melee weapon, no primary and no grenades. Bots and
+  Rebel killers included (H34, architect conservative). Next round only.
+- Given a hostage is killed by a player, then he loses 1 frag (H28; the kill-feed line "<name> killed a hostage" is drawn by P15cm.5).
+- Players are remembered by name plus their client id when present (the engine's auth id; there is no handshake client id today), bots by name,
+  across a team change (H30). A map change clears it (H31).
+
+EDGE CASES
+- The killer reconnects under the same name and id: still remembered.
+- A Rebel who kills a hostage is not refused (refusal is for Special Force killers); he still loses 1 frag.
+- The penalty roll fails (20 %): he spawns with his full loadout.
+
+OUT OF SCOPE
+- Any memory across map changes.
+
+ALWAYS
+- Self-tests: the memory keys; the refusal roll; the braveness drop and floors; the penalty roll and the penalty loadout; the clear on map change.
+- Evidence (test build): tf_test_hostage stages on cs_office: an SF kill, then the next round's refusals (TFHOSTAGE refuse lines); two following
+  deaths and the obey chance of the next round; the last-hostage killer's next spawn (TFLOADOUT lines) for a human and for a bot.

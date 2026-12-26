@@ -1,7 +1,8 @@
 # P15cm: hostage rescue on cs_ maps (architect proposal, 2026-12-26)
 
-- **Status: BLOCKED - awaiting the human's answers (H1 to H40) and approval of the task split.** No per-task `architecture-design.md`
-  is written until then. No production code.
+- **Status: ACCEPTED by the human 2026-12-26** ("Accept the suggestion", relayed by the coordinator): every recommended default of H1 to H40
+  and the 8-task split. The sub-questions that had no default were settled by the architect on the conservative side (section 8, marked
+  "architect"). The answers are recorded in section 8; `features.md` and the task folders `p15cm1-*` to `p15cm8-*` follow from them.
 - **Basis:** the human's request (relayed by the coordinator, 2026-12-26), no product-owner breakdown yet. The architect drafted the
   requirement and the split below; the product owner may turn them into `features.md` / `description.txt` after the answers.
 - **Number:** P15cm (P15cl.6 is the last one used). Sprint folder by the date rule (Saturday 2026-12-26 -> Monday 2026-12-21):
@@ -202,3 +203,58 @@ build in order. .7 also touches the bomb-defuse bot code (`tf_bot_mission_run.cp
 
 After the answers the product owner (or the architect, as for P15ci) writes `features.md` and each task's `description.txt` in this folder;
 the architect then writes each `architecture-design.md` in the order of section 4, starting with P15cm.1.
+
+## 8. Decisions (accepted by the human 2026-12-26)
+
+The human wrote "Accept the suggestion": every recommended default below is **accepted by the human 2026-12-26**. A sub-question that had no
+default is marked **architect (conservative)**: the architect chose it on the human's behalf, as the coordinator asked; the human may change it.
+Units: 1 m = 39.37 u.
+
+| # | Decision |
+|---|---|
+| H1 | Hostage rescue on every `cs_` map (prefix), and with `tf_mode hostage` on any map. A map with no `hostage_entity` decides its rounds as the elimination rounds of today (`DecideElimination`). |
+| H2 | Default and Ghost play hostage rescue on `cs_`; Team Deathmatch, Free For All and Zombie (and any mode other than hostage rescue) remove `hostage_entity` and the rescue zones at load. No Create Server or vote change (`cs_office: team rounds` stays the Create Server label). |
+| H3 | Multiplayer only. In single-player the hostages and zones are removed (`cs_` stays classic, downgraded). A named exception to the SP/MP parity rule, like VIP and Zombie. |
+| H4 | `monster_scientist` on a hostage-rescue map is a hostage (scientist model when installed, else the hostage model); elsewhere unchanged. |
+| H5 | The CZ `cstrike/models/hostage.mdl` is copied to `models/npc/hostage/hostage.mdl` by `import-dev-assets.bat`; its two skins are used. `hostage01..08` only if they load (checked in P15cm.2; else not used). |
+| H6 | The mapper's `skin` is honoured (and `body` for the scientist); a `model` key is used only when the file is installed, else the hostage model. |
+| H7 | CS RED `sound/hostage/<group>/*.wav` at the same paths: seen by SF `hwavect` / `hseenbyct`; call obeyed `huse`; refused `hunuse`; seen by a Rebel `hseenbyt`; pain `hpain`; death `hdie`; flashed `hflash`; grenade near `hgrenade`; rescued `hrescued`; near a zone `hseezone`; flees `hretreat`. A world sound, at most one line every 3 s per hostage. |
+| H8 | Yield: the hostage turns to the SF member, waves (a sequence chosen by name), says an "over here" line; it does not move. The same for every characteristic. |
+| H9 | Seeing SF: line of sight, within 25 m, at most once per SF member per 10 s. A ghost is never seen. |
+| H10 | Seen by a Rebel: the scared pose and a "don't hurt me" line (same limits). |
+| H11 | Gun pointed: any living player of either team whose view ray passes within 10 degrees of the hostage's body, within 15 m, with line of sight, holding a gun (not the knife, a grenade or the shield) for 0.3 s; the scared animation plays while it holds and 1 s after. The knife does not count; a Rebel's aim counts. |
+| H12 | 100 HP, no armour, every damage kind at full; the flashbang also plays the "my eyes" line and a blinded pose for its effect time. |
+| H13 | Both teams can always hurt hostages, whatever `mp_friendlyfire`. |
+| H14 | Characteristic drawn at random for each hostage at each round start, one third each; the mapper key `trait` (coward / neutral / brave / random) overrides it. **Visible to players: no, architect (conservative)**: nothing on the HUD, the name tag or the wire; players learn it only from the behaviour. |
+| H15 | The call is a crosshair trace on the hostage within 15 m (line of sight required); the normal Use search (`PLAYER_SEARCH_RADIUS`) also reaches it. |
+| H16 | One roll per (hostage, caller) per press; a failed roll blocks that caller for 5 s; a success follows that caller until rescued, dead, called off (H18) or the leader dies. |
+| H17 | Within 2 m a Use press always works for every characteristic (no roll), except the H32 refusal. |
+| H18 | A second Use by the leader: it stops and stays. Another SF member can take a follower over with his own call (same rules). |
+| H19 | A Rebel's Use: only the scared pose. |
+| H20 | Unlimited followers per leader. |
+| H21 | Gunfight nearby = a gunshot fired, a bullet impact or an explosion within R of the hostage in the last 3 s. Coward: R = 10 m, it flees to cover and stops following. Neutral: R = 10 m, it refuses a call; a following neutral stops and crouches until 3 s of quiet, then follows again. Brave: ignores it. |
+| H22 | Cover: the nearest reachable spot out of line of sight of the fight position, at most 15 m away; it crouches and cowers there until an SF member comes within 2 m **and** presses Use. |
+| H23 | Follows 1.5 to 3 m behind, waits when the leader is farther than 25 m with no path, stops following when the leader dies (stays, does not flee). **Crouches with the leader: no, architect (conservative)**: it walks or runs upright; it crouches only in the H21 pause and when cowering. |
+| H24 | A hostage standing still is always sent; a following hostage is culled by the anti-wallhack like a player. |
+| H25 | Win order: (a) every hostage dead -> the team of the player who killed the last one loses (H27); (b) every living hostage rescued, at least one rescued -> Special Force; (c) every Rebel dead -> Special Force; (d) every Special Force dead -> Rebels; (e) clock out with a living hostage not rescued -> Rebels. **(e) is kept exactly as written, architect (conservative)**: no CS "more than half rescued" rule. |
+| H26 | The last-hostage rule applies only when every hostage of the round ends up dead (none rescued). |
+| H27 | The killer is the attacker of the killing damage (a grenade's thrower, the C4's planter); his team loses, whichever team he is on. Killed by the world, a fall or a map hazard: no penalty; the round goes on by the other rows, or a draw when every hostage is dead. |
+| H28 | Killing a hostage: -1 frag and a kill-feed line "X killed a hostage"; a rescue: +1 frag to the leader. |
+| H29 | Zones: `func_hostage_rescue` brush; `info_hostage_rescue` point with a 128 u box; a map with neither: within 4 m of any Special Force spawn point. **A rescued hostage disappears, architect (conservative)**, as in CS (it counts as rescued for the round and is removed). |
+| H30 | Humans are remembered by name plus the handshake client id when present, bots by name; a team change keeps it. |
+| H31 | The memory lasts the whole map and is cleared on a map change. |
+| H32 | At each round start each hostage rolls once per remembered SF hostage-killer: 50 % it refuses him (his calls never work, even at 2 m) and backs away when he comes within 5 m. **Stacking with a second kill: no, architect (conservative)**: 50 % whatever the number of kills. |
+| H33 | Every hostage that dies while following lowers the obey chance of every hostage in later rounds by 10 points (brave 80 -> 70 ..., neutral 50 -> 40 ...), floor brave 30 %, neutral 10 %, for the map; coward unchanged. **Toward every caller (global), architect (conservative)**: the human wrote "hostage braveness decreases", not toward one player. |
+| H34 | The last-hostage killer: 80 %, next round only, spawns with his loadout's secondary (the HK USP when he has none) and his melee weapon; no primary, no grenades. **Applies to bots and to a Rebel killer too, architect (conservative)**: the human wrote "whoever kills the last hostage". |
+| H35 | SF bots plan routes to the objective; when a second route reaches it from another side (the last 15 m of the two routes share no link) the team splits: about 1/3 to 1/2 flank by it, the rest press on the main route and distract, and push in when the flankers arrive or after 20 s; when no other side exists the whole team takes the main route in two waves. |
+| H36 | In bomb defuse the flank / distract planner is used by Special Force retaking a planted site. |
+| H37 | Rebel bots split over the hostage groups like the site defence (`DecideDefence`), hold near them, never shoot a hostage on purpose, and hold fire while a hostage is in the line of fire. SF bots keep the same line-of-fire rule. A ghost Rebel bot (Ghost on `cs_`) keeps its P15cf behaviour. |
+| H38 | An SF bot uses the same call rules and rolls (no cheat), leads its followers to the nearest rescue zone and goes back for a refused or fled hostage. |
+| H39 | Evidence on `cs_office` and `cs_italy` (SyPB waypoints) and a test-build map `tf_hostage`. |
+| H40 | The `tf_mode_selftest` `cs_` rows change (section 4 table). |
+
+### Points the human did not decide (left out of scope until he asks)
+
+- **Minimap hostage markers** (CS shows hostages on the CT radar): not asked; **none** in P15cm (architect, conservative).
+- **Hostage count on the HUD**: part of the accepted P15cm.5 split ("hostages left / rescued on the round HUD"); shown to both teams.
+- **Collision:** hostages are solid to players (as CS); a follower that blocks a doorway steps aside when its leader comes within 1 m and pushes into it.
