@@ -1,0 +1,42 @@
+P15cm.3: Calling and following (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.3.
+Depends on: P15cm.2.
+Single-player / multiplayer: multiplayer (H3).
+
+USER STORY
+As a Special Force member, I want to call a hostage with my crosshair and Use and lead it to the rescue zone, with each hostage reacting by its
+character and to the fighting around it.
+
+ACCEPTANCE CRITERIA
+- Given my crosshair on a hostage within 15 m (line of sight) and Use, then: coward -> yields (no follow); neutral -> follows with its obey
+  chance (50 % base); brave -> follows with its obey chance (80 % base). The normal short Use also reaches it (H15, H16).
+- Given a failed roll, then my calls to that hostage do nothing for 5 s (H16).
+- Given I am within 2 m and press Use, then every characteristic follows (no roll), unless it refuses me (P15cm.4) (H17).
+- Given I am its leader and press Use on it, then it stops and stays; another Special Force member may call it with the same rules (H18).
+- Given a Rebel presses Use, then only the scared pose (H19). No limit of followers per leader (H20).
+- Given a gunshot fired, a bullet impact or an explosion within 10 m of a hostage in the last 3 s (a gunfight): a coward stops following, flees
+  to the nearest reachable spot out of sight of the fight (at most 15 m) and crouches there until a Special Force member within 2 m presses Use;
+  a neutral refuses calls, and a following neutral stops and crouches until 3 s of quiet, then follows again; a brave ignores it (H21, H22).
+- Given it follows, then it runs 1.5 to 3 m behind the leader along the navigation (waypoints win; kNodeNoHostage nodes avoided), upright,
+  waits when the leader is farther than 25 m with no path, and stays where it is when the leader dies (H23).
+- Given a following hostage enters a rescue zone, then it says a hrescued line, is rescued and removed, and the leader gets +1 frag (H28, H29).
+- Given a human cannot see a following hostage, then it is not sent to him (anti-wallhack, H24); a hostage standing still is always sent.
+- Voice lines: obeyed huse, refused or yielding hunuse, near a zone hseezone, flees hretreat, grenade near hgrenade.
+
+EDGE CASES
+- The leader disconnects, changes team or dies: the follower stays.
+- A follower blocking a doorway steps aside when its leader pushes into it.
+- A hostage the navigation cannot route (no path): it waits and logs once.
+
+OUT OF SCOPE
+- Memory (refusal, braveness drop; P15cm.4); bots calling (P15cm.6).
+
+ALWAYS
+- Self-tests: the call outcome, every branch (side, trait, range, roll, lock, 2 m, refusal, gunfight); the gunfight window; the cover pick;
+  the follow distances; TestNavSourcePriority still passing.
+- Evidence (test build): cs_office and cs_italy: each characteristic called at 10 m and at 2 m (TFHOSTAGE call lines with the roll); a follower
+  led to the zone (rescued, round won); a coward fleeing to cover from shots at 8 m and re-called; a neutral pausing; the anti-wallhack line of a
+  following hostage.

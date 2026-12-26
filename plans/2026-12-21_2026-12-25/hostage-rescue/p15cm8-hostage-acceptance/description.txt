@@ -1,0 +1,19 @@
+P15cm.8: Hostage rescue acceptance (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.8.
+Depends on: P15cm.1 to P15cm.7.
+
+USER STORY
+As the human, I want to see every part of hostage rescue working together before calling it done.
+
+ACCEPTANCE CRITERIA
+- cs_office and cs_italy, listen server, 5 v 5 with bots, Default and Ghost, at least 6 rounds each: hostages seen, aimed at, called, refused,
+  fleeing, rescued, killed; every win row reached at least once over the runs (tf_test_hostage may force the rarer ones); memory between rounds.
+- Team Deathmatch on cs_office: no hostage. Single-player cs_office: no hostage, no error.
+- A real-build smoke run (quiet engine.log, no Host_Error).
+- Clips for the human's phone (scripts\record-clip.ps1 or scripts\make-clip.py): a rescue, a coward fleeing, a last-hostage penalty.
+
+ALWAYS
+- Every self-test of P15cm.1 to P15cm.7 passing; tf_npc_selftest and TestNavSourcePriority passing.

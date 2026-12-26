@@ -1,0 +1,33 @@
+P15cm.7: Special Force bots flank and distract (Should)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.7.
+Depends on: P15cm.6.
+Single-player / multiplayer: multiplayer (bots).
+
+USER STORY
+As a player with bots, I want the Special Force bots to attack an objective from two sides when the map allows it, the rest holding the Rebels'
+attention, in hostage rescue and when retaking a planted bomb site.
+
+ACCEPTANCE CRITERIA
+- Given an objective (the hostage group the team goes for; the planted bomb's site), then the team plans a main route and looks for a second
+  route whose last 15 m share no link with the main one (H35).
+- Given such a route, then 1/3 to 1/2 of the bots (at least 1 each side) flank by it; the rest press the main route and distract (stop at the
+  last cover before the objective, fire at what they see, hold); everyone pushes in when the flankers are within 10 m of the objective or after
+  20 s (H35).
+- Given no such route, then the whole team takes the main route in two waves, the second 4 s behind the first (H35).
+- Given bomb defuse with the bomb planted, then Special Force uses the same plan toward the site; the defuser rules (P15o) are unchanged (H36).
+- Different routes come from the existing route search with a cost on links already used (ILinkCost), on waypoints and on the generated mesh.
+
+EDGE CASES
+- One Special Force bot: no split. A flanker dies: the push starts at once. The planted-bomb clock too short for a flank (the DefuseFeasible
+  margin): no flank, everyone goes straight.
+
+OUT OF SCOPE
+- Rebel flanking.
+
+ALWAYS
+- Self-tests: the route-distinct test, the split counts, the push trigger, the bomb-time guard.
+- Evidence (test build): cs_italy and de_dust2 (planted bomb) with 5 v 5 bots: TFBOTFLANK lines (plan, roles, push reason) and two screenshots
+  of the two groups on different routes.

@@ -933,3 +933,13 @@ behaviour logs one `TFBOT ghost-*` / `TFGHOST` line (both builds), every pure ru
 
 P15cl.1, P15cl.2 and P15cl.4 are independent of each other and may go in parallel (separate `tf/<slug>` branches); P15cl.3 follows P15cl.2 (both change
 `AimShot`), P15cl.5 follows P15cl.4, P15cl.6 follows P15cl.5.
+
+## P15cm: hostage rescue on cs_ maps (architect, 2026-12-26)
+
+**Status: ACCEPTED by the human 2026-12-26** (every recommended default of H1 to H40 and the 8-task split; the sub-questions with no default were
+settled by the architect on the conservative side, recorded in `hostage-rescue/proposal.md` section 8). Features: `hostage-rescue/features.md`;
+task folders `hostage-rescue/p15cm1-*` to `p15cm8-*`, each with `description.txt` (drafted by the architect) and `architecture-design.md`.
+Order: .1 -> .2 -> .3 -> (.4, .5, .6) -> .7 -> .8; .4 and .5 both touch `tf_hostage_server.cpp`, .6 and .7 share the bot brain and manager: build in
+that order. The developer starts with P15cm.1. In short: a new team-round mode `Mode::HostageRescue` (7) on `cs_` maps (`CHostageMode : CTeamRoundModeBase`, multiplayer only), one
+NPC class `CNpcHostage : CNpcBase` (inherits the dead body on the floor), pure rules in `game_shared/tf_hostage_rules`, per-map memory, Special
+Force rescue bots and a shared flank / distract team planner (`tf_bot_flank`, distinct routes through `ILinkCost`) also used by bomb defuse.
