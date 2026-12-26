@@ -1,0 +1,36 @@
+PASS P15cm.5 EncodeCounts 4/0/0: kind 0, three bytes, size 4
+PASS P15cm.5 DecodeHostageMsg: the round trip 4/0/0
+PASS P15cm.5 the round trip 255/255/255
+PASS P15cm.5 EncodeCounts: 300, 1000 and 256 clamp to 255
+PASS P15cm.5 EncodeCounts: negative values clamp to 0
+PASS P15cm.5 the round trip 2/1/1
+PASS P15cm.5 EncodeKilled 5: kind 1, the index, size 2
+PASS P15cm.5 DecodeHostageMsg: kind 1 gives the killer
+PASS P15cm.5 EncodeKilled 0 clamps to 1
+PASS P15cm.5 EncodeKilled 99 clamps to 32
+PASS P15cm.5 a kind 1 message longer than 2 bytes still decodes
+PASS P15cm.5 DecodeHostageMsg: a counts message shorter than 4 bytes, 1 byte, 0 bytes and a negative size: false
+PASS P15cm.5 DecodeHostageMsg: a kill message of 1 byte: false
+PASS P15cm.5 DecodeHostageMsg: an unknown kind 2: false
+PASS P15cm.5 DecodeHostageMsg: an unknown kind 255: false
+PASS P15cm.5 DecodeHostageMsg: nullptr: false
+PASS P15cm.5 DecodeHostageMsg: a failed decode leaves the outputs untouched
+PASS P15cm.5 the message constants
+PASS P15cm.5 RoundEndText HostagesRescued
+PASS P15cm.5 RoundEndText HostagesNotRescued
+PASS P15cm.5 RoundEndText LastHostageKilled
+PASS P15cm.5 RoundEndText HostagesDead
+PASS P15cm.5 RoundEndText: nullptr for every reason None .. ZombiesEliminated
+PASS P15cm.5 RoundEndText: nullptr past the end
+PASS P15cm.5 the LastHostageKilled text holds exactly one %s
+PASS P15cm.5 the other three texts hold no format character
+PASS P15cm.5 the kill-feed victim is "a hostage"
+PASS P15cm.5 ShowsHostageCounts: mode 7 in Freeze, Live and Ended
+PASS P15cm.5 ShowsHostageCounts: mode 7 Idle, -1 and past the end: false
+PASS P15cm.5 ShowsHostageCounts: modes 0..6, 8 and -1 never
+PASS P15cm.5 LayoutHostage 1600x900: inside the screen and the frames
+PASS P15cm.5 LayoutHostage 1600x900: three equal frames, left to right, centred, above the clock
+PASS P15cm.5 LayoutHostage 1920x1080: inside the screen and the frames
+PASS P15cm.5 LayoutHostage 1920x1080: three equal frames, left to right, centred, above the clock
+PASS P15cm.5 LayoutHostage 1024x768: inside the screen and the frames
+PASS P15cm.5 LayoutHostage 1024x768: three equal frames, left to right, centred, above the clock
