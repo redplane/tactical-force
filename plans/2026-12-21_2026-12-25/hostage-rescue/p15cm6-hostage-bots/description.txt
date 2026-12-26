@@ -3,7 +3,7 @@ P15cm.6: Bots play hostage rescue (Must)
 DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
 without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
 Feature: F15cm.6.
-Depends on: P15cm.3 (calls and following). P15cm.4 refusals apply to bots when present.
+Depends on: P15cm.3 (calls and following), P15cm.3b (hostage navigation: the leader's route uses the hostage's links, H44). P15cm.4 refusals apply to bots when present.
 Single-player / multiplayer: multiplayer (bots are multiplayer only).
 
 USER STORY
@@ -16,6 +16,8 @@ ACCEPTANCE CRITERIA
   (Ghost on cs_) keep their P15cf behaviour (H37).
 - Given a hostage is in a bot's line of fire (either team), then the bot does not fire that shot (H37).
 - Given a bot leader, then it walks (not runs) when its followers lag more than 6 m, and fights normally when an enemy is seen.
+- Given a bot leads hostages, then its route to the zone uses only the links a hostage can take (no ladder, crouch-jump, boost jump, long jump or
+  high drop; H44), on waypoints and on the navigation mesh.
 - The waypoints-win rule holds (TestNavSourcePriority); evidence on maps with a .pwf.
 
 EDGE CASES

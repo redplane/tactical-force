@@ -1,6 +1,6 @@
 # P15cm.8: Hostage rescue acceptance: architecture design
 
-- **Task:** `p15cm8-hostage-acceptance`, feature F15cm.8. **Depends on:** P15cm.1 to P15cm.7.
+- **Task:** `p15cm8-hostage-acceptance`, feature F15cm.8. **Depends on:** P15cm.1 to P15cm.7 and P15cm.3b.
 - **Status:** ready once P15cm.1 to P15cm.7 are merged.
 
 ## Goal
@@ -22,6 +22,7 @@ None. No production code unless a defect is found; a defect is fixed in its own 
 | E | `cs_office` | Team Deathmatch | no hostage, no zone |
 | F | `cs_office` | single-player | classic, downgraded, no hostage, no error |
 | G | `de_dust2` | Default, 5 v 5 bots, bomb planted rounds | the SF retake flank plan (P15cm.7) |
+| I | `cs_militia` without its `.pwf` (moved aside in the worktree dist) | Default, 5 v 5 bots, 4 rounds | the navigation mesh used (`TFNAV source=` line), hostages following over crouch / drop / jump links, a bot-led rescue (H41 to H44); the `.pwf` put back: waypoints win |
 | H | `cs_office` | **real build** | quiet `engine.log`, no `Host_Error` (`scripts\smoke-map.bat`) |
 
 Every self-test passes in the same build: `tf_hostage_selftest`, `tf_bomb_selftest`, `tf_mode_selftest`, `tf_bot_selftest`,
