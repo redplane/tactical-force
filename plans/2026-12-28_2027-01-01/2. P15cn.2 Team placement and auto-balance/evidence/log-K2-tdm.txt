@@ -1,0 +1,47 @@
+Spawn Server: de_dust2_cz
+TFGAMERULES rules=multiplay deathmatch=1 mode=bomb-defuse source=prefix map=de_dust2_cz setting=""
+TFTEAM assign player=1 team=rebel why=auto pref=0
+TFTEAM assign player=2 team=sf why=auto pref=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie seconds=10
+TFVOTE stage=map options=de_dust2_cz,cs_backalley,cs_office,de_chateau,de_dust,de_survivor seconds=12 current=shown
+TFVOTE stage=team map=de_dust2_cz play=Team Deathmatch mode=team-deathmatch options=Rebel,Special Force,Random seconds=10
+TFVOTE vote player=2 stage=team option=1 order=1
+TFVOTE vote player=1 stage=team option=1 order=2
+TFVOTE close stage=team why=all-voted
+TFVOTE team player=1 userid=1 pick=rebel order=2
+TFVOTE team player=2 userid=2 pick=rebel order=1
+TFVOTE result stage=team counts=2,0,0
+TFTEAMVOTE decide humans=2 bots=0 force=any rebels=1 sf=1 botsRebel=0 botsSf=0 moved=1 unbalanced=0
+TFTEAMVOTE place player=1 userid=1 pick=rebel team=sf why=moved
+TFTEAMVOTE place player=2 userid=2 pick=rebel team=rebel why=voted
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE finished map=de_dust2_cz play=Team Deathmatch weather=""
+TFTEAMVOTE commit map=de_dust2_cz entries=2
+CHANGE LEVEL: de_dust2_cz
+Spawn Server: de_dust2_cz []
+TFTEAMVOTE plan active map=de_dust2_cz entries=2 ghost=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=de_dust2_cz setting="tdm"
+TFBOT quota expect-back humans=2 window=60
+TFTEAMVOTE apply player=1 id=ID_LOOPB team=sf why=moved
+TFTEAM assign player=1 team=sf why=vote-moved pref=0
+TFTEAMVOTETEST status: pending=0() active=1(de_dust2_cz) entries=2 reserve_left=56.9
+TFTEAMVOTETEST player slot=1 id=ID_LOOPBACK userid=3 name=Player fake=0 team=sf
+TFTEAMVOTETEST entry slot=1 id=ID_LOOPBACK team=sf why=moved pick=rebel applied=1 gone=0
+TFTEAMVOTETEST entry slot=2 id=ID_b90e05272ad75b24690e6d8894ec396 team=rebel why=voted pick=rebel applied=0 gone=0
+TFTEAMVOTE apply player=2 id=ID_b90e0 team=rebel why=voted
+TFTEAM assign player=2 team=rebel why=vote pref=0
+TFTEAMVOTETEST check: ok player=1 team=sf want=sf why=moved want=moved
+TFTEAMVOTETEST check: ok player=2 team=rebel want=rebel why=voted want=voted
+TFTEAMVOTETEST balance: ok rebel=1 sf=1
+TFTEAMVOTETEST counts: rebel=1 sf=1 reserved=0
+Spawn Server: de_dust2_cz []
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=de_dust2_cz setting="tdm"
+TFBOT quota expect-back humans=2 window=60
+TFTEAM assign player=1 team=rebel why=auto pref=0
+TFTEAM assign player=2 team=sf why=auto pref=0
+TFTEAMVOTETEST status: pending=0() active=0() entries=0 reserve_left=0.0
+TFTEAMVOTETEST player slot=1 id=ID_LOOPBACK userid=5 name=Player fake=0 team=rebel
+TFTEAMVOTETEST player slot=2 id=ID_b90e05272ad75b24690e6d8894ec396 userid=6 name=Player (1) fake=0 team=sf
+TFTEAMVOTETEST check: ok player=1 team=rebel want=any why=none want=none
+TFTEAMVOTETEST check: ok player=2 team=sf want=any why=none want=none
+TFTEAMVOTETEST counts: rebel=1 sf=1 reserved=0

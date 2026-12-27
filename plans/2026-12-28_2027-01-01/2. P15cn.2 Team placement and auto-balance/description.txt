@@ -1,0 +1,44 @@
+Feature: F2 (P15cn.2) Team placement and auto-balance for the next match — Must
+Phase: P15cn (vote for your team at the end of the match, with auto-balance)
+Depends on: 1. P15cn.1 Team stage in the end-of-match vote
+Source: plans/2026-12-28_2027-01-01/goal.md (approved by the human 2026-12-28) and features.md
+
+Vote order after this phase: result -> Game play -> Map -> Team (only for a winning game play with teams: Default, Team Deathmatch, Ghost)
+-> Weather (unless the host's weather is Off) -> the winning choices shown -> level change.
+Multiplayer only; single-player is unaffected. Bots never vote and never get a message, but count for balance.
+
+User story: As a human player, I want to get the team I voted for when the teams stay fair, and to be placed fairly when I did not vote, so
+that the next match starts with even teams.
+
+Acceptance criteria
+- Given the Team stage closes, then the server decides one team for every human connected at that moment, from the players connected at that
+  moment (humans and bots).
+- Balanced means the two teams differ by at most 1 player, humans and bots counted together (Ghost included).
+- Given humans who did not vote or picked Random, then they are shuffled at random and each goes to the team that is smaller at that moment
+  (a coin flip on a tie); a non-voter alone never unbalances the teams.
+- Given bots in the match (and the host does not force bots onto one team), then bots are placed on the smaller team first, so humans keep their
+  vote whenever bots can even the teams (4 humans vote Rebel + 4 bots -> 4 v 4, nobody moved).
+- Given the teams cannot be balanced by placing bots and non-voters (for example 6 humans vote Rebel, 2 bots), then voters of the bigger team are
+  moved to the other team one at a time, the one who made his final pick last first, until the teams are balanced.
+- Given the host forces bots onto one team (`tf_bot_join_team`), then the bots stay on that team and the humans are balanced around them.
+- Given the next map loads, when a human who took part in the vote spawns for the first time, then he is on the team decided for him; that team
+  holds for the whole match (every round, no swap).
+- Given a voter does not come back after the map change, then nobody already placed is moved again; bots and late joiners fill his place.
+- Given a human who did not take part in the vote joins the voted map (late joiner, new player), then he is placed as today (his Create / Join
+  Server team choice, else the smaller team).
+- Given the next map after that one is reached (by a new vote with no Team stage, or by the host), then the vote's placement no longer applies;
+  the menu team choice is used again (the placement is for the next map only).
+- Given Ghost wins, then the decided team is the side: Rebel = ghost, Special Force = hunter.
+- The server logs, per human, the vote, the decided team and why (voted, random, moved for balance), so an evidence run can check it.
+
+Edge cases
+- Every human votes the same team and there are no bots: they are split to within 1 by the "voted last" order.
+- An odd total: the extra player may be on either team (difference 1 is balanced).
+- The vote ends but the host changes the map by hand before the level change: the placement applies only to the map the vote chose.
+- Bot quota changes on the new map: bots join the smaller team as today; voters are not moved again.
+- The Create / Join Server team choice outside a voted map keeps today's behaviour (no balance, goal Q12).
+
+Out of scope: balancing the Create / Join Server team choice; balancing during a match or between rounds; Zombie looks.
+
+Evidence: multiplayer with bots (test build, TF_LOADOUT_DIR set to a scratch folder), covering Default, Team Deathmatch, Ghost, and a
+Free For All / Zombie win (no Team stage); single-player checked unchanged; a real-build smoke run for the PR.
