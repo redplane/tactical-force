@@ -1,0 +1,25 @@
+Feature: F3 (P15cn.3) Telling a moved player why — Must
+Phase: P15cn (vote for your team at the end of the match, with auto-balance)
+Depends on: 2. P15cn.2 Team placement and auto-balance
+Source: plans/2026-12-28_2027-01-01/goal.md (approved by the human 2026-12-28) and features.md
+
+Vote order after this phase: result -> Game play -> Map -> Team (only for a winning game play with teams: Default, Team Deathmatch, Ghost)
+-> Weather (unless the host's weather is Off) -> the winning choices shown -> level change.
+Multiplayer only; single-player is unaffected. Bots never vote and never get a message, but count for balance.
+
+User story: As a human who voted for a team but was moved, I want to be told on the new map that I was moved to keep the teams even, so that
+I am not confused about my team.
+
+Acceptance criteria
+- Given a human was moved by F2's balance step, when he first spawns on the new map, then a centre-screen text shows for about 5 s, for example
+  "Teams were uneven: you were moved to Special Force" (Ghost: the side names), and the same line appears in his chat.
+- Given a human got the team he voted for, or did not vote, then he gets no such message.
+- Given the message has been shown once, then it is not shown again on later rounds or respawns of that match.
+- Bots never get the message; single-player never shows it.
+- The final text is approved by the human on a screenshot.
+
+Edge cases: a moved human who joins the new map while a round is already running sees the message at his first spawn, not before; a moved
+human who does not come back gets nothing.
+
+Evidence: multiplayer with bots (test build, TF_LOADOUT_DIR set to a scratch folder), covering Default, Team Deathmatch, Ghost, and a
+Free For All / Zombie win (no Team stage); single-player checked unchanged; a real-build smoke run for the PR.
