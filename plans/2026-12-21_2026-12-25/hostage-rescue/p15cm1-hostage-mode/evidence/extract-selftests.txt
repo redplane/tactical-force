@@ -1,0 +1,48 @@
+================================================================================
+================================================================================
+TFGHOST match=off mode=hostage-rescue map=cs_office
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_office setting=""
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+TFHOSTAGE spawn ent=63 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=64 origin=(1744 802 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=65 origin=(2064 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=66 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=hostage-rescue func_bomb_target=0 info_bomb_target=0 weapon_c4=0
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE map hostages=4
+TFHOSTAGE spawn ent=243 origin=(1784 734 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=251 origin=(1744 802 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=252 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=253 origin=(2000 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMODE client mode=7
+===RUN tf_hostage_selftest 
+tf_hostage_selftest: 61 passed, 0 failed
+===RUN tf_mode_selftest 
+tf_mode_selftest: 270 passed, 0 failed
+===RUN tf_bomb_selftest 
+tf_bomb_selftest: 339 passed, 0 failed
+===RUN tf_create_server_selftest 
+tf_create_server_selftest: 135 passed, 0 failed
+===RUN tf_handshake_selftest 
+tf_handshake_selftest: 29 passed, 0 failed
+===RUN tf_spectate_selftest 
+tf_spectate_selftest: 43 passed, 0 failed
+===RUN tf_vip_selftest 
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+===RUN tf_ghost_selftest 
+tf_ghost_selftest: 125 passed, 0 failed
+===RUN tf_npc_selftest 
+tf_npc_selftest: 372 passed, 0 failed
+===RUN tf_zombie_selftest 
+tf_zombie_selftest: 263 passed, 0 failed
+===RUN tf_hud_selftest 
+tf_hud_selftest: 239 passed, 0 failed
+===DONE 
+================================================================================
+================================================================================

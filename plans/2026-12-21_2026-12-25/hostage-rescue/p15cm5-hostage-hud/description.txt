@@ -1,0 +1,28 @@
+P15cm.5: Hostage HUD and round-end texts (Should)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.5.
+Depends on: P15cm.1 (the reasons), P15cm.3 (the rescued state).
+Single-player / multiplayer: multiplayer (H3).
+
+USER STORY
+As a player, I want to see how many hostages are alive, rescued and dead, and why a round ended.
+
+ACCEPTANCE CRITERIA
+- Given a hostage rescue round, then under the round clock both teams see three small numbers: hostages alive (not rescued), rescued, dead.
+- Given the round ends by a hostage reason, then the centre text says: "All hostages have been rescued" (rescued), "The hostages have not been
+  rescued" (time out), "<name> killed the last hostage" (last hostage killed), "Every hostage is dead" (world draw); the mission-result images
+  work as in every team round.
+- Given a player kills a hostage, then the kill feed shows "<name> killed a hostage" to everybody (H28; this task sends and draws it).
+- No minimap hostage markers (not decided by the human); the characteristic is never shown (H14).
+
+EDGE CASES
+- A late joiner gets the current counts at once. A client of an older build ignores the new message.
+
+OUT OF SCOPE
+- Minimap markers.
+
+ALWAYS
+- Self-tests: the counts message encode / decode; RoundEndText for every hostage reason and nullptr for the rest.
+- Evidence (test build): screenshots of the counter during a round (alive, one rescued, one dead) and of each round-end text.
