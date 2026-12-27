@@ -1,0 +1,37 @@
+P15cm.7d: make cs_italy rescuable by bots; a crowd rule for hostages at narrow links; the spectator text no longer covers the hostage counts (Should)
+
+DECIDED BY THE HUMAN 2026-12-28 after the P15cm.7c evidence (cs_italy: 1 hostage rescued by bots in 22 rounds): the human said "Do it, I only care about the final result".
+Decision: ../proposal.md section 8, H51. Depends on: P15cm.7c (fork tf-base-410). Single-player / multiplayer: the hostage movement and the crowd rule are shared hostage code and
+apply in both; the bots are multiplayer only.
+
+USER STORY
+As a player with bots, I want the Special Force bots to bring the hostages out of cs_italy (and every map like it) into the rescue zone, and I want the HUD text to stay readable.
+
+THE 7c FINDINGS
+- Its rescue zone is a 128 u box with no waypoint inside, so the old search to the zone middle still runs.
+- Its hostage rooms end in links the hostages fail.
+- Hostages block each other at ledges and doorways.
+
+CHANGE 1: the waypoints / routes (general code, other maps gain too)
+- Review the hostage routes room by room (each hostage room to the rescue zone) on the installed cs_italy.pwf; find every failing link from the logs and fix it in code.
+- A zone with no waypoint inside: the rescue spot is the nearest node by route that a hostage can reach and leave and that has a clear straight walk into the box (an approach node); the leader
+  walks the last stretch off the graph into the box.
+- Hostage-ability checks on links: what the review shows.
+- Waypoint files are third-party data installed by import-dev-assets and are never committed; the .pwf is not edited. A fix that only a data change could make is reported as a decision for the human.
+
+CHANGE 2: a crowd rule at ledges and doorways
+- Following hostages take turns at a narrow link (one at a time, the others wait a short distance back) instead of pushing each other and failing. Shared hostage code: single-player and multiplayer.
+
+CHANGE 3: a small HUD bug
+- In spectator mode the "Spectating <name> HP ... / FIRE next ALT-FIRE previous SPACE view" text is drawn over the ALIVE / RESCUED / DEAD hostage counter. They never overlap.
+
+NOT CHANGED
+- DecideHostage and the win rules; the trait chances, the coward flee rule and the follow rolls; H37, H48 and H50's leader-lag rule; waypoints always win.
+
+ACCEPTANCE CRITERIA
+- Given a rescue zone with no waypoint inside, then the leader walks to an approach node (reachable and leavable by a hostage, within 10 m of the zone's middle, a clear straight walk into the zone), then
+  straight to a spot inside the box on the side away from the approach, and the followers are rescued.
+- Given two or more following hostages at a narrow link (jump, drop, crouch, a step of 18 u or more, a clear width under 76 u), then one crosses at a time and the others stand 72 u before its start, in the order they came;
+  a holder that stops asking loses the ticket after 0.75 s, a ticket lasts at most 6 s, a hostage that waited 8 s goes anyway.
+- Given a spectator in a hostage round, then the Spectating text and the hostage counts do not overlap at any resolution.
+- Natural play (5 v 5 bots, 5:00 clock): at least 20 completed rounds on cs_italy per build and at least 15 on cs_office and cs_747; the before / after table is in evidence.md.
