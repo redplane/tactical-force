@@ -1,0 +1,46 @@
+Feature: F7 (P15co.4) Server notes: joins, leaves and loadout changes — Must
+Phase: P15co (in-game text chat)
+Depends on: 6 (P15co.3)
+Source: plans/2026-12-28_2027-01-01/goal.md (section P15co, approved by the human 2026-12-27) and features.md
+
+Shared terms and rules (every P15co task):
+- **Multiplayer only.** In single-player Enter (or the Chat key) does nothing, no chat line is ever drawn, and nothing else changes (a smoke check
+  in every task). Bots exist only in multiplayer.
+- **Channels:** Everyone (every player on both teams and spectators) and Teammates (the sender's team only; the line starts with (TEAM)). In Free
+  For All and the classic mode there are no teams: Teammates is greyed out and everything goes to everyone. A spectator or a player with no team
+  reads and sends Everyone only. Dead players chat exactly like living ones (same channels, same readers, no tag).
+- **The server chooses the receivers**: an enemy's game is never sent a team line or a team-only note (anti-wallhack principle).
+- **Colours:** the sender's name in his real team's HUD colour (`tf_tdm_rules::HudColour`: Rebel 255 110 90, Special Force 110 165 255; the same
+  colours as the score and the kill feed in every game play, Ghost and Zombie included); Free For All and classic: HUD yellow for everyone;
+  server notes grey-green italics. Every bot line carries a **BOT** tag.
+- **Builds:** the chat, mute, notes and bot chat are in the real game; commands that make a bot speak, fill the history or fake a player exist
+  only in the test build. Evidence runs: test build (`TF_EXPECT_KIND=test`), `scripts\run.bat` at 1600x900, `TF_LOADOUT_DIR` set to a scratch
+  folder, multiplayer with bots; every PR also gets a real-build smoke run (quiet `engine.log`, no Host_Error). The engine is never edited.
+- Text strings and the look of the box are final only when the human approves screenshots (compare with the mock-up,
+  https://claude.ai/artifact/AiKNXBjwT4K4sm9ydMkxf9; local source `.tools/chat-design/project/`).
+
+User story: As a multiplayer player, I want to see in the chat who joined, who left, and when my teammates (or I) change loadout, so that I know who I am playing with and what they carry.
+
+Acceptance criteria
+- Given a player or bot joins, then everyone sees a grey-green note "<name> joined <team>." (no team in Free For All / classic: "<name> joined."); given a player or bot leaves, then everyone sees "<name> left the game."
+- Given a human changes loadout and the change is applied now ("Use now" near the spawn point), then he sees "You now use Loadout <n>: <weapons>" (the weapons by their display names, grenades with their count, the melee weapon), and his teammates see "<name> changed loadout: <primary and secondary weapons>". Enemies are sent nothing.
+- Given the change is refused or chosen for the next spawn (or while dead), then only he sees "Loadout <n> will be used at your next spawn"; teammates are sent nothing.
+- Given Free For All or the classic mode, then only the player himself gets his loadout notes.
+- Bots never change loadout, so they make no loadout note.
+- Given the note's player is muted by a reader, then his loadout notes are hidden for that reader like his lines.
+- Given P15cn.3 (moved-player message) is in the game, then its "you were moved" line appears in the moved human's chat as a grey-green note (to him only). Kills and round results never appear in the chat.
+
+Edge cases
+- A player who joins and leaves within a second still gets both notes, in order.
+- A map change does not produce leave / join notes for everybody (players carried to the next map are not announced again); a player who does not come back after a map change gets a leave note.
+- Choosing the loadout already in use makes no note.
+- A double confirm (two applies within 0.5 s) makes one note.
+
+Out of scope: Kill messages, round results, name-change notes, announcing a bot's weapons.
+
+Evidence (always)
+- Self-tests for the rules of this task (test build), passing.
+- A multiplayer run with bots (test build, TF_LOADOUT_DIR scratch, scripts\run.bat 1600x900) with screenshots of each visible behaviour and the
+  server log lines that prove who received what; for team lines, a second client or a log showing the enemy was not sent the line.
+- Single-player smoke: the Chat key does nothing, nothing else changes.
+- Real-build smoke run (quiet engine.log, no Host_Error).
