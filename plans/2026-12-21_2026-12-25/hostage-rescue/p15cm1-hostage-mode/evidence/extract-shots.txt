@@ -1,0 +1,56 @@
+================================================================================
+================================================================================
+TFGHOST match=off mode=hostage-rescue map=cs_office
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_office setting=""
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+TFHOSTAGE spawn ent=63 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=64 origin=(1744 802 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=65 origin=(2064 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=66 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=hostage-rescue func_bomb_target=0 info_bomb_target=0 weapon_c4=0
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE map hostages=4
+TFHOSTAGE spawn ent=243 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=251 origin=(1744 802 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=252 origin=(2064 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=253 origin=(2000 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMODE client mode=7
+TFCORPSE settled ent=3 supported=5/5 tries=0 rest=-124 floors=-124 -124 -124 -124 -124 yaw=-111
+TFHOSTAGE end why= winner=draw hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFROUND end winner=draw why=dev round=1 score=0-0 t=31.9
+TFHOSTAGE spawn ent=66 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=96 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=97 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=238 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=2 hostages=4 removed=4 created=4
+TFROUND start round=2 players=7 rebels=4 alive=7 t=33.9
+TFROUND live round=2 clock=150 t=33.9
+===S the hostages spawned at their map positions 
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=2 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+===S one hostage is killed (the world): after the death animation the body lies on the floor 
+TFHOSTAGE killed ent=66 attacker=0 team=none alive=3 rescued=0 dead=1
+TFHOSTAGETEST multiplayer killone: ok ent=66 alive 4->3 dead 0->1 origin=(1784 734 -160)
+TFCORPSE settled ent=7 supported=5/5 tries=0 rest=-188 floors=-188 -188 -188 -188 -188 yaw=-92
+TFCORPSE settled ent=6 supported=5/5 tries=0 rest=-244 floors=-244 -244 -244 -244 -244 yaw=85
+===S the round is called off: every hostage is back , alive , at full health 
+TFHOSTAGE killed ent=96 attacker=0 team=none alive=2 rescued=0 dead=2
+TFHOSTAGE end why= winner=draw hostages=4 alive=2 rescued=0 dead=2 killer=0
+TFROUND end winner=draw why=dev round=2 score=0-0 t=33.6
+TFHOSTAGE spawn ent=66 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=110 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=172 origin=(2064 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=237 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=3 hostages=4 removed=3 created=4
+TFROUND start round=3 players=7 rebels=4 alive=7 t=68.7
+TFROUND live round=3 clock=150 t=68.7
+TFHOSTAGETEST multiplayer reset: ok round=2->3 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=3 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+===DONE 
+================================================================================
+================================================================================

@@ -1,0 +1,41 @@
+================================================================================
+================================================================================
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFBOTFLANK plan objective=hostages kind=waves bots=4 flankers=0 main=5723 second=7190 distinct=0
+TFBOTFLANK role slot=6 role=wave1
+TFBOTFLANK role slot=2 role=wave1
+TFBOTFLANK role slot=4 role=wave2
+TFBOTFLANK role slot=8 role=wave2
+===STAGE plan 
+TFBOTFLANKTEST stage=status active=1 kind=waves objective=1 pushed=0 hops=0 sf-alive=3 roles=2:wave1 4:wave2 6:wave1 8:wave2  ok
+TFBOTFLANKTEST summary pass=1 fail=0
+TFBOTFLANKTEST stage=check kind=waves flankers=0 distractors=0 wave1=1 wave2=1 sf-alive=3 hops=0 ok
+TFBOTFLANKTEST summary pass=2 fail=0
+TFBOTFLANKTEST stage=status active=1 kind=waves objective=1 pushed=0 hops=0 sf-alive=3 roles=2:wave1 4:wave2 6:wave1 8:wave2  ok
+TFBOTFLANKTEST summary pass=3 fail=0
+===STAGE push-timeout 
+TFBOTFLANK push why=timeout age=27.9 alive=-1 nearest=-1 (forced)
+TFBOTFLANKTEST stage=push why=timeout ok
+TFBOTFLANKTEST summary pass=4 fail=0
+TFBOTFLANKTEST stage=status active=1 kind=waves objective=1 pushed=1 hops=0 sf-alive=3 roles=2:wave1 4:wave2 6:wave1 8:wave2  ok
+TFBOTFLANKTEST summary pass=5 fail=0
+===STAGE forget 
+TFBOTFLANKTEST stage=forget the next tick makes a new plan ok
+TFBOTFLANKTEST summary pass=6 fail=0
+TFBOTFLANK plan objective=hostages kind=waves bots=3 flankers=0 main=3434 second=4564 distinct=0
+TFBOTFLANK role slot=10 role=wave1
+TFBOTFLANK role slot=8 role=wave1
+TFBOTFLANK role slot=2 role=wave2
+TFBOTFLANKTEST stage=status active=1 kind=waves objective=1 pushed=0 hops=0 sf-alive=2 roles=2:wave2 8:wave1 10:wave1  ok
+TFBOTFLANKTEST summary pass=7 fail=0
+TFBOTFLANKTEST stage=check kind=waves flankers=0 distractors=0 wave1=1 wave2=1 sf-alive=2 hops=0 ok
+TFBOTFLANKTEST summary pass=8 fail=0
+===STAGE push-arrived 
+TFBOTFLANK push why=arrived age=1.8 alive=-1 nearest=-1 (forced)
+TFBOTFLANKTEST stage=push why=arrived ok
+TFBOTFLANKTEST summary pass=9 fail=0
+TFBOTFLANKTEST stage=status active=1 kind=waves objective=1 pushed=1 hops=0 sf-alive=2 roles=2:wave2 8:wave1 10:wave1  ok
+TFBOTFLANKTEST summary pass=10 fail=0
+===DONE 
+================================================================================
+================================================================================

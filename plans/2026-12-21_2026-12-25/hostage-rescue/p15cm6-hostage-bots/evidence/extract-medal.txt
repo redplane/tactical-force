@@ -1,0 +1,30 @@
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TFNAV load map=cs_office nodes=357 links=1309 jump=54 crouch=56 ladder=2 lift=0 water=0 noFloor=15 ignored=0 drop=120 author="official waypoint file"
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=2.1
+TFBOT exp-init map=cs_office kind=hostages targets=2
+TFBOTH task slot=4 task=goto ent=251 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=251 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=82 to=286 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=82 to=286 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFNAV stuck from=182 to=64 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=80 to=318 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH unreachable slot=4 ent=243 (no progress for 25 s, 2412 u away, follower=1, way left 3651)
+TFBOTH task slot=4 task=goto ent=252 followers=0 hostages=4 alive=4 rescued=0
+TFKILLMARK none killer=1 victim=243 why=hostage
+TFHOSTAGE killed ent=243 attacker=1 team=rebel alive=3 rescued=0 dead=1
+TFKILLMARK none killer=1 victim=251 why=hostage
+TFHOSTAGE killed ent=251 attacker=1 team=rebel alive=2 rescued=0 dead=2
+TFBOTH task slot=2 task=goto ent=253 followers=0 hostages=2 alive=2 rescued=0
+TFKILLMARK none killer=1 victim=252 why=hostage
+TFHOSTAGE killed ent=252 attacker=1 team=rebel alive=1 rescued=0 dead=3
+TFKILLMARK none killer=1 victim=253 why=hostage
+TFHOSTAGE killed ent=253 attacker=1 team=rebel alive=0 rescued=0 dead=4
+TFHOSTAGE end-text why=last-hostage-killed
+TFHOSTAGE end why=last-hostage-killed winner=sf hostages=4 alive=0 rescued=0 dead=4 killer=1
+TFBOT exp-update map=cs_office round=1 winner=sf reason=last-hostage-killed target=- events=- rounds=1
+TFROUND end winner=sf why=last-hostage-killed round=1 score=0-1 t=37.4
+TFKILLMARKTEST multiplayer hostage-kill: ok

@@ -1,0 +1,44 @@
+P15cm.1: Hostage rescue mode on cs_ maps (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26): the request went straight to the architect, no product-owner pass. The product owner may reword it
+without changing its meaning. Decisions: ../proposal.md section 8 (H1 to H40, accepted by the human 2026-12-26). Features: ../features.md.
+Feature: F15cm.1.
+Depends on: none (builds on CTeamRoundModeBase, the VIP mode P15ba as the pattern, the game plays P15cf.2 / P15ci.1, the map filter P15b).
+Single-player / multiplayer: MULTIPLAYER ONLY (H3, a named exception to the SP/MP parity rule). Single-player: the hostages are removed.
+
+USER STORY
+As a player on a cs_ map, I want hostage rescue rounds, so that Special Force has to rescue the hostages and the Rebels have to stop them.
+
+ACCEPTANCE CRITERIA
+- Given multiplayer, the Default game play (no tf_mode, or auto) and a cs_ map, then the mode is hostage rescue (TFMode 7, "hostage-rescue").
+- Given tf_mode hostage (also "hr", "rescue") on any map, then the mode is hostage rescue (H1).
+- Given the Ghost game play on a cs_ map, then the mode is hostage rescue with the Rebels as ghosts (H2).
+- Given Team Deathmatch, Free For All, Zombie, elimination, classic, bomb defuse, VIP, or single-player, then hostage_entity, monster_scientist
+  (cs_ maps only), func_hostage_rescue and info_hostage_rescue are removed at load (H2, H3, H4).
+- Given a hostage rescue round, then the round decision is, in order: (a) every hostage dead -> the last killer's team loses (a world kill: a draw);
+  (b) every living hostage rescued, at least one rescued -> Special Force; (c) every Rebel dead -> Special Force; (d) every Special Force dead ->
+  Rebels; (e) the clock runs out with a living hostage not rescued -> Rebels (H25 to H27).
+- Given a hostage rescue map with no hostage, then the round is decided exactly as today's elimination rounds (H1).
+- Given a round starts, then every hostage is put back at its map position, alive, at full health, not following.
+- Given rescue zones: func_hostage_rescue (brush), info_hostage_rescue (a 128 u box around the point), and with neither, the area within 4 m of
+  any Special Force spawn point (H29). A hostage that enters a zone while following is rescued and removed (it counts for the round).
+- This task places a plain hostage (the CNpcHostage shell: model, health, death, rescue, round reset; no behaviour). The behaviour comes in
+  P15cm.2 and P15cm.3.
+- Given a joining client, the server browser, Create Server and the vote, then nothing changes (cs_ already fits Default and Ghost; the Create
+  Server label stays "team rounds"; the handshake game play stays Team Rounds).
+
+EDGE CASES
+- A hostage killed by world damage; a hostage killed by a grenade of a player who has left: the attacker index is latched at the kill (H27).
+- Every hostage rescued while Rebels are alive: Special Force wins at once.
+- A late joiner, a team change, a disconnect: the CTeamRoundModeBase rules, unchanged.
+- tf_version.h is not changed.
+
+OUT OF SCOPE
+- The hostage's behaviour (P15cm.2, P15cm.3), memory (P15cm.4), HUD texts (P15cm.5), bots (P15cm.6, P15cm.7).
+
+ALWAYS
+- Self-tests: Resolve for cs_ / tf_mode hostage / Ghost / single-player; the map filter; DecideHostage every row; the rescue-zone fallback;
+  the existing tf_mode_selftest cs_ rows changed (H40).
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch): cs_office listen server with bots:
+  TFGAMERULES mode=hostage-rescue; a forced rescue (tf_test_hostage) ends the round for Special Force; hostages back at round start; Team
+  Deathmatch on cs_office has no hostage; single-player cs_office has no hostage; a real-build smoke run.

@@ -1,0 +1,41 @@
+P15cm.3b: The hostage navigates on waypoints and on the navigation mesh, with crouch, drop and small jump links (Must)
+
+DRAFTED BY THE ARCHITECT (2026-12-26) from the human's instruction of 2026-12-26 ("the hostage can use waypoint and nav mesh to navigate as well";
+pre-approved: "I only care about the final result"). The product owner may reword it without changing its meaning. Decisions: ../proposal.md
+section 8 (H41 to H44). Features: ../features.md (F15cm.3b).
+Depends on: P15cm.3 (following). Build after P15cm.4 is merged (both change server/npc/npc_hostage.cpp) and before P15cm.6 (the bot leaders use
+the hostage's link set, H44).
+Single-player / multiplayer: multiplayer (hostages exist only in hostage rescue rounds, H3).
+
+USER STORY
+As a Special Force player, I want a hostage to follow me along any route a person could take, on every map: one with SyPB waypoints and one that
+only has the navigation mesh, so that I am not left alone because I crouched through a vent or dropped from a ledge.
+
+ACCEPTANCE CRITERIA
+- Given a map with a valid .pwf, then the hostage routes on the waypoints; given a map without one, then on the navigation mesh (the saved .tfnav,
+  or the one generated at map load): the source tf_nav_source::Choose picks for every bot and NPC (P15cb, waypoints win) (H41).
+- Given its leader crouches through a vent or under a low obstacle on a crouch link, then the hostage crouches through it too (H42).
+- Given its leader drops from a ledge no higher than the safe-fall height (210 u, 5.3 m), then the hostage drops after him (H42).
+- Given its leader jumps a small gap or onto a low ledge (a plain jump link: at most 46 u up, at most 96 u across), then the hostage jumps it (H42).
+- Given its leader takes a link a person cannot (a crouch-jump, a "double" boost jump, a longer jump, a higher drop, a ladder, deep water), then the
+  hostage plans its own way to him; with no way it waits where it is (never walks off a ledge) and re-plans every second (H42, H23).
+- Given a standing player (or another hostage) who is not its leader blocks its way, then it slides past when there is room, else re-routes around
+  him (that link avoided for 5 s) when another way exists, else waits for him to move (H43).
+- Given both sources on the same map, then the waypoints still win when the .pwf is present (TestNavSourcePriority passing).
+
+EDGE CASES
+- A drop, a jump or a crouch while following that fails three times on the same link: the link is reported stuck for this hostage (re-plan).
+- A leader who stands on a ledge the hostage cannot reach: it waits below (no endless jumping).
+- The coward's flight to cover (P15cm.3) and the P15cm.4 back-away use the same links.
+
+OUT OF SCOPE
+- Ladders and swimming for hostages (the NPC base cannot climb a ladder; H42). Bots' own movement (unchanged).
+
+ALWAYS
+- Self-tests: the hostage link rule (every flag and size boundary), the blocked-body rule; TestNavSourcePriority, tf_npc_selftest and
+  tf_navmesh_selftest passing; the zombie NPC behaviour unchanged (the shared movement code is moved, not changed).
+- Evidence (test build, TF_EXPECT_KIND=test, scripts\run.bat 1600x900, TF_LOADOUT_DIR scratch, a worktree dist): cs_office on its waypoints
+  (TFNAV source=waypoints) and a cs_ map without a .pwf (cs_militia with its .pwf moved aside for the run: generated mesh, then the saved
+  .tfnav at the second load; source=mesh), each with a hostage following through a crouch link, a drop and a small jump (screenshots and
+  TFHOSTAGE / TFNPC lines), a ladder or long jump the hostage waits at, and a blocking non-leader player it goes round or waits for; then the
+  .pwf put back: source=waypoints again (waypoints win). Real-build smoke.

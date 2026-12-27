@@ -1,0 +1,121 @@
+================================================================================
+================================================================================
+TFGHOST match=off mode=hostage-rescue map=cs_office
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_office setting=""
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+TFHOSTAGE spawn ent=63 origin=(1784 734 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=64 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=65 origin=(2064 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=66 origin=(2000 -384 -124) model=models/hostage.mdl trait=brave
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=hostage-rescue func_bomb_target=0 info_bomb_target=0 weapon_c4=0
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE map hostages=4
+TFHOSTAGE spawn ent=243 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=251 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=252 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=253 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=150 t=1.0
+TFMODE client mode=7
+TFCORPSE settled ent=3 supported=5/5 tries=0 rest=-124 floors=-124 -124 -124 -124 -124 yaw=-121
+===S status and zones 
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=1 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+TFHOSTAGETEST multiplayer zones: ok zones=2 centre-inside=1 farPt-inside=0
+===S killone 
+TFHOSTAGE killed ent=243 attacker=0 team=none alive=3 rescued=0 dead=1
+TFHOSTAGETEST multiplayer killone: ok ent=243 alive 4->3 dead 0->1 origin=(1784 734 -160)
+TFCORPSE settled ent=2 supported=5/5 tries=0 rest=-124 floors=-124 -124 -124 -124 -124 yaw=70
+TFCORPSE settled ent=7 supported=5/5 tries=0 rest=-124 floors=-124 -124 -124 -124 -124 yaw=-9
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=1 phase=2 zones=2 hostages=4 alive=3 rescued=0 dead=1
+===S reset (a hostage dies , the round is called off , the next round has every hostage back) 
+TFHOSTAGE killed ent=251 attacker=0 team=none alive=2 rescued=0 dead=2
+TFHOSTAGE end why= winner=draw hostages=4 alive=2 rescued=0 dead=2 killer=0
+TFROUND end winner=draw why=dev round=1 score=0-0 t=37.6
+TFHOSTAGE spawn ent=22 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=97 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=277 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=278 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=2 hostages=4 removed=4 created=4
+TFROUND start round=2 players=7 rebels=4 alive=7 t=39.6
+TFROUND live round=2 clock=150 t=39.6
+TFHOSTAGETEST multiplayer reset: ok round=1->2 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=2 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+===S rescue (every hostage follows a Special Force player into the zone) 
+TFHOSTAGE rescued ent=22 leader=2 alive=3 rescued=1 dead=0
+TFHOSTAGE rescued ent=97 leader=2 alive=2 rescued=2 dead=0
+TFHOSTAGE rescued ent=277 leader=2 alive=1 rescued=3 dead=0
+TFHOSTAGE rescued ent=278 leader=2 alive=0 rescued=4 dead=0
+TFHOSTAGE end why=hostages-rescued winner=sf hostages=4 alive=0 rescued=4 dead=0 killer=0
+TFROUND end winner=sf why=hostages-rescued round=2 score=0-1 t=17.0
+TFHOSTAGETEST multiplayer rescue: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+TFHOSTAGE spawn ent=14 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=15 origin=(1744 802 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=16 origin=(2064 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=22 origin=(2000 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE round=3 hostages=4 removed=0 created=4
+TFROUND start round=3 players=7 rebels=4 alive=7 t=57.7
+TFROUND live round=3 clock=150 t=57.7
+===S lastkill-rebel 
+TFHOSTAGE killed ent=14 attacker=1 team=rebel alive=3 rescued=0 dead=1
+TFHOSTAGE killed ent=15 attacker=1 team=rebel alive=2 rescued=0 dead=2
+TFHOSTAGE killed ent=16 attacker=1 team=rebel alive=1 rescued=0 dead=3
+TFHOSTAGE killed ent=22 attacker=1 team=rebel alive=0 rescued=0 dead=4
+TFHOSTAGE end why=last-hostage-killed winner=sf hostages=4 alive=0 rescued=0 dead=4 killer=1
+TFROUND end winner=sf why=last-hostage-killed round=3 score=0-2 t=18.4
+TFHOSTAGETEST multiplayer lastkill-rebel: ok winner=sf why=last-hostage-killed hostages=4 alive=0 rescued=0 dead=4 killer=1
+TFHOSTAGE spawn ent=267 origin=(1784 734 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=268 origin=(1744 802 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=269 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=270 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=4 hostages=4 removed=4 created=4
+TFROUND start round=4 players=7 rebels=4 alive=7 t=77.2
+TFROUND live round=4 clock=150 t=77.2
+===S lastkill-sf 
+TFHOSTAGE killed ent=267 attacker=2 team=sf alive=3 rescued=0 dead=1
+TFHOSTAGE killed ent=268 attacker=2 team=sf alive=2 rescued=0 dead=2
+TFHOSTAGE killed ent=269 attacker=2 team=sf alive=1 rescued=0 dead=3
+TFHOSTAGE killed ent=270 attacker=2 team=sf alive=0 rescued=0 dead=4
+TFHOSTAGE end why=last-hostage-killed winner=rebel hostages=4 alive=0 rescued=0 dead=4 killer=2
+TFROUND end winner=rebel why=last-hostage-killed round=4 score=1-2 t=17.5
+TFHOSTAGETEST multiplayer lastkill-sf: ok winner=rebel why=last-hostage-killed hostages=4 alive=0 rescued=0 dead=4 killer=2
+TFHOSTAGE spawn ent=14 origin=(1784 734 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=15 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=16 origin=(2064 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=22 origin=(2000 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE round=5 hostages=4 removed=4 created=4
+TFROUND start round=5 players=7 rebels=4 alive=7 t=95.9
+TFROUND live round=5 clock=150 t=95.9
+===S lastkill-world 
+TFHOSTAGE killed ent=14 attacker=0 team=none alive=3 rescued=0 dead=1
+TFHOSTAGE killed ent=15 attacker=0 team=none alive=2 rescued=0 dead=2
+TFHOSTAGE killed ent=16 attacker=0 team=none alive=1 rescued=0 dead=3
+TFHOSTAGE killed ent=22 attacker=0 team=none alive=0 rescued=0 dead=4
+TFHOSTAGE end why=hostages-dead winner=draw hostages=4 alive=0 rescued=0 dead=4 killer=0
+TFROUND end winner=draw why=hostages-dead round=5 score=1-2 t=18.1
+TFHOSTAGETEST multiplayer lastkill-world: ok winner=draw why=hostages-dead hostages=4 alive=0 rescued=0 dead=4 killer=0
+TFHOSTAGE spawn ent=172 origin=(1784 734 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=266 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=267 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=268 origin=(2000 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE round=6 hostages=4 removed=4 created=4
+TFROUND start round=6 players=7 rebels=4 alive=7 t=115.0
+TFROUND live round=6 clock=150 t=115.0
+===S timeout 
+TFHOSTAGE end why=hostages-not-rescued winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFROUND end winner=rebel why=hostages-not-rescued round=6 score=2-2 t=18.9
+TFHOSTAGE spawn ent=14 origin=(1784 734 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=15 origin=(1744 802 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=16 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=22 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=7 hostages=4 removed=4 created=4
+TFROUND start round=7 players=7 rebels=4 alive=7 t=134.9
+TFROUND live round=7 clock=150 t=134.9
+TFHOSTAGETEST multiplayer timeout: ok winner=rebel why=hostages-not-rescued hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=7 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+===DONE 
+================================================================================
+================================================================================

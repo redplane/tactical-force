@@ -1,0 +1,78 @@
+TFROUND live round=1 clock=150 t=1.0
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=1 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+TFHOSTAGE call ent=243 caller=2 team=sf trait=coward dist=10.0m los=1 via=crosshair roll=0.99 chance=0 locked=0 fight=0 cowering=0 following=0 result=yield
+TFHOSTAGE call ent=243 caller=2 team=sf trait=coward dist=10.0m los=1 via=crosshair roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 result=yield
+TFHOSTAGE call ent=243 caller=2 team=sf trait=coward dist=1.8m los=1 via=crosshair roll=0.99 chance=0 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=coward takeover=0
+TFHOSTAGETEST multiplayer call-coward: ok crosshair=1 | 10 m roll 0.99: yield following=0 | 10 m roll 0.00: yield following=0 | 1.7 m roll 0.99: follow following=1
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=neutral dist=10.0m los=1 via=crosshair roll=0.99 chance=50 locked=0 fight=0 cowering=0 following=0 result=roll-failed
+TFHOSTAGE call ent=243 caller=2 team=sf trait=neutral dist=10.0m los=1 via=crosshair roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=neutral takeover=0
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=neutral dist=1.8m los=1 via=crosshair roll=0.99 chance=50 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=neutral takeover=0
+TFHOSTAGETEST multiplayer call-neutral: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.99 chance=80 locked=0 fight=0 cowering=0 following=0 result=roll-failed
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=brave takeover=0
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.99 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=brave takeover=0
+TFHOSTAGETEST multiplayer call-brave: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=brave takeover=0
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=8.4m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=1 result=stop
+TFHOSTAGE unfollow ent=243 leader=2 why=called-off
+TFHOSTAGETEST multiplayer stop: ok followed=1, second Use: stop, then following=0 state=yielding move=stand
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=brave takeover=0
+TFHOSTAGE call ent=243 caller=4 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.99 chance=80 locked=0 fight=0 cowering=0 following=1 result=follow
+TFHOSTAGE follow ent=243 leader=4 trait=brave takeover=1
+TFHOSTAGETEST multiplayer takeover: ok first leader=1, second member (1.7 m): follow, leader now 4 (the second member is 4)
+TFHOSTAGE unfollow ent=243 leader=4 why=test
+TFHOSTAGE call ent=243 caller=3 team=rebel trait=brave dist=3.1m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=scared
+TFHOSTAGETEST multiplayer rebel-use: ok a Rebel's Use: scared, state=scared following=0
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.99 chance=80 locked=0 fight=0 cowering=0 following=0 result=roll-failed
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.00 chance=80 locked=1 fight=0 cowering=0 following=0 result=locked
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=10.0m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=brave takeover=0
+TFHOSTAGETEST multiplayer lock: ok t=0 roll 0.99: roll-failed (lock 5.0 s); t=4.0 roll 0.00: locked following=0; t=5.1 roll 0.00: follow following=1
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE flee ent=243 trait=coward fight=(1551 597 -147) candidates=8
+TFHOSTAGE cover ent=243 node=117 goal=(1212 316 -160) path=551 candidates=8 evaluated=8
+TFHOSTAGE cowering ent=243 at=(1212 339 -160) after=4.9s
+TFHOSTAGE call ent=243 caller=2 team=sf trait=coward dist=1.8m los=1 via=crosshair roll=0.99 chance=0 locked=0 fight=0 cowering=1 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=coward takeover=0
+TFHOSTAGETEST multiplayer gunfight-coward: ok after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=1 moved=337 u hidden=1; Use at 1.7 m: follow, then following=1 cowering=0
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=neutral dist=1.8m los=1 via=crosshair roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=neutral takeover=0
+TFHOSTAGE pause ent=243 fight=(1010 98 -125)
+TFHOSTAGE call ent=243 caller=4 team=sf trait=neutral dist=10.0m los=1 via=crosshair roll=0.00 chance=50 locked=0 fight=1 cowering=0 following=1 result=gunfight
+TFHOSTAGE resume ent=243 (no shot, impact or blast within 10 m for 3 s)
+TFHOSTAGETEST multiplayer gunfight-neutral: ok following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: gunfight; 5 s later: state=following paused=0
+TFHOSTAGE unfollow ent=243 leader=2 why=test
+TFHOSTAGE call ent=243 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=2 trait=brave takeover=0
+TFHOSTAGE unfollow ent=243 leader=2 why=leader-dead
+TFHOSTAGETEST multiplayer leader-dead: ok followed=1, the leader died: following=0 move=stand state=yielding moved=0 u in 0.6 s
+TFHOSTAGE call ent=243 caller=4 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=4 trait=brave takeover=0
+TFHOSTAGE sidestep ent=243 leader=4 to=(1243 331 -160)
+TFHOSTAGE sidestep ent=243 leader=4 to=(1268 324 -160)
+TFHOSTAGETEST multiplayer doorway: ok followed=1, the leader walked into it: it moved 26 u, 26 u of it to the side (a 32 u step-aside)
+TFHOSTAGE sidestep ent=243 leader=4 to=(1276 330 -160)
+TFHOSTAGE sidestep ent=243 leader=4 to=(1268 324 -160)
+TFHOSTAGE unfollow ent=243 leader=4 why=test
+TFHOSTAGE flee ent=243 trait=coward fight=(1053 240 -116) candidates=15
+TFHOSTAGE cover ent=243 node=117 goal=(1212 316 -160) path=0 candidates=15 evaluated=8
+TFHOSTAGE cowering ent=243 at=(1229 325 -160) after=0.2s
+TFHOSTAGETEST multiplayer real-shot: ok 3 real bullets 8 m away: 6 marks logged (3 shots + their impacts), the coward: state=cowering cowering=1 hasCover=1
+TFHOSTAGE call ent=243 caller=4 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 result=follow
+TFHOSTAGE follow ent=243 leader=4 trait=brave takeover=0
+TFHOSTAGETEST multiplayer cull: ok behind a wall (host at (1423 460 -123), 6.1 m): following hostage decision=culled; in the open (6 m): sent; a hostage that follows nobody: class 0, never decided = always sent
+TFHOSTAGE end why=hostages-not-rescued winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFROUND end winner=rebel why=hostages-not-rescued round=1 score=1-0 t=150.0

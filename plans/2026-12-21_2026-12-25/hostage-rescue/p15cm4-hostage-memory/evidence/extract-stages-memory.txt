@@ -1,0 +1,137 @@
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+===S start: nothing remembered 
+TFHOSTAGETEST multiplayer mem-status-empty: ok killers=0 followingDeaths=0 penaltyPending=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGE memory killers=0 followingDeaths=0 penaltyPending=0 penalised=none
+TFHOSTAGETEST multiplayer status: ok mode=hostage-rescue round=1 phase=2 zones=2 hostages=4 alive=4 rescued=0 dead=0
+===S round A: an SF bot kills a hostage (-1 frag , remembered) , again (no duplicate) , a Rebel bot kills one (-1 frag , not remembered) 
+TFHOSTAGE memory killer=Quebec sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGETEST multiplayer mem-sfkill: ok killer=Quebec team=sf remembered-before=0 killers 0->1 frags 1->0 followingDeaths 0->0
+TFHOSTAGE memory killer=Quebec sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGETEST multiplayer mem-sfkill: ok killer=Quebec team=sf remembered-before=1 killers 1->1 frags 0->-1 followingDeaths 0->0
+TFHOSTAGE memory killer=Yankee sf=0 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGETEST multiplayer mem-rebelkill: ok killer=Yankee team=rebel remembered-before=0 killers 1->1 frags 0->-1 followingDeaths 0->0
+TFHOSTAGETEST multiplayer mem-status: ok killers=1 followingDeaths=0 penaltyPending=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGE memory killers=1 followingDeaths=0 penaltyPending=0 penalised=none
+TFHOSTAGE memory killer[0]=Quebec id=(none)
+===S next round , every refusal roll 0.00: every hostage refuses the killer , his call at 1.7 m is Refused , the hostage backs away 
+TFHOSTAGE refuse ent=69 killer=Quebec roll=0.00 trait=neutral
+TFHOSTAGE refuse ent=70 killer=Quebec roll=0.00 trait=coward
+TFHOSTAGE refuse ent=100 killer=Quebec roll=0.00 trait=neutral
+TFHOSTAGE refuse ent=289 killer=Quebec roll=0.00 trait=brave
+TFHOSTAGE round-rolls round=2 hostages=4 killers=1 refusals=4 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGETEST multiplayer mem-end: ok round=1->2 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=69 caller=2 team=sf trait=neutral dist=1.8m los=1 via=use roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE call ent=70 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE call ent=100 caller=2 team=sf trait=neutral dist=1.8m los=1 via=use roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE call ent=289 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGETEST multiplayer mem-call: ok caller=Quebec at 1.7 m, roll 0.00: 4 of 4 hostages refused him [ent69:refused ent70:refused ent100:refused ent289:refused]
+TFHOSTAGE backaway ent=289 from=2 dist=1.9m to=(1893 -334 -160)
+TFHOSTAGE backaway ent=69 from=2 dist=3.1m to=(1708 644 -160)
+TFHOSTAGE backaway ent=70 from=2 dist=1.6m to=(1726 685 -160)
+TFHOSTAGE backaway ent=69 from=2 dist=4.0m to=(1744 544 -160)
+TFHOSTAGETEST multiplayer mem-backaway: ok the refused SF bot stood 3.0 m away: the hostage moved 3.5 m, now 5.3 m from him (3 m wanted)
+TFHOSTAGE backaway ent=70 from=2 dist=2.1m to=(1713 632 -160)
+===S three more rounds with the real random rolls: about half of the hostages refuse him 
+TFHOSTAGE refuse ent=26 killer=Quebec roll=0.49 trait=coward
+TFHOSTAGE round-rolls round=3 hostages=4 killers=1 refusals=1 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGETEST multiplayer mem-end: ok round=2->3 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=19 caller=2 team=sf trait=neutral dist=1.8m los=1 via=use roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=20 caller=2 team=sf trait=neutral dist=1.8m los=1 via=use roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=26 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGETEST multiplayer mem-call: ok caller=Quebec at 1.7 m, roll 0.00: 1 of 4 hostages refused him [ent18:follow ent19:follow ent20:follow ent26:refused]
+TFHOSTAGE backaway ent=26 from=2 dist=1.9m to=(1893 -334 -160)
+TFHOSTAGE refuse ent=100 killer=Quebec roll=0.29 trait=brave
+TFHOSTAGE round-rolls round=4 hostages=4 killers=1 refusals=1 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGETEST multiplayer mem-end: ok round=3->4 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=69 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=70 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=100 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE call ent=286 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGETEST multiplayer mem-call: ok caller=Quebec at 1.7 m, roll 0.00: 1 of 4 hostages refused him [ent69:follow ent70:follow ent100:refused ent286:follow]
+TFHOSTAGE refuse ent=19 killer=Quebec roll=0.36 trait=coward
+TFHOSTAGE refuse ent=20 killer=Quebec roll=0.14 trait=coward
+TFHOSTAGE refuse ent=26 killer=Quebec roll=0.33 trait=brave
+TFHOSTAGE round-rolls round=5 hostages=4 killers=1 refusals=3 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGETEST multiplayer mem-end: ok round=4->5 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=19 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE call ent=20 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE call ent=26 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGETEST multiplayer mem-call: ok caller=Quebec at 1.7 m, roll 0.00: 3 of 4 hostages refused him [ent18:follow ent19:refused ent20:refused ent26:refused]
+===S braveness: two hostages die while following in each round (the world kills them) 
+TFHOSTAGE call ent=18 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.50 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=18 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.50 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=roll-failed
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.80 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.81 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=roll-failed
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=yield
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=yield
+TFHOSTAGETEST multiplayer mem-obey: ok followingDeaths=0: neutral chance=50 (roll just under: follow, just over: roll-failed); brave chance=80 (roll just under: follow, just over: roll-failed); coward chance=0 (roll just under: yield, just over: yield)
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=1 killers=1 frag=0
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=2 killers=1 frag=0
+TFHOSTAGETEST multiplayer mem-followkill: ok 2 following hostages killed by the world: followingDeaths 0->2, killers 1->1, next round obey(neutral)=30 obey(brave)=60
+TFHOSTAGETEST multiplayer mem-status: ok killers=1 followingDeaths=2 penaltyPending=0 obey(neutral)=30 obey(brave)=60
+TFHOSTAGE memory killers=1 followingDeaths=2 penaltyPending=0 penalised=none
+TFHOSTAGE memory killer[0]=Quebec id=(none)
+TFHOSTAGE round-rolls round=6 hostages=4 killers=1 refusals=0 followingDeaths=2 obey(neutral)=30 obey(brave)=60
+TFHOSTAGETEST multiplayer mem-end: ok round=5->6 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=69 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.29 chance=30 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=2 result=follow
+TFHOSTAGE call ent=69 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.31 chance=30 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=2 result=roll-failed
+TFHOSTAGE call ent=69 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.60 chance=60 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=2 result=follow
+TFHOSTAGE call ent=69 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.61 chance=60 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=2 result=roll-failed
+TFHOSTAGE call ent=69 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=2 result=yield
+TFHOSTAGE call ent=69 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=2 result=yield
+TFHOSTAGETEST multiplayer mem-obey: ok followingDeaths=2: neutral chance=30 (roll just under: follow, just over: roll-failed); brave chance=60 (roll just under: follow, just over: roll-failed); coward chance=0 (roll just under: yield, just over: yield)
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=3 killers=1 frag=0
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=4 killers=1 frag=0
+TFHOSTAGETEST multiplayer mem-followkill: ok 2 following hostages killed by the world: followingDeaths 2->4, killers 1->1, next round obey(neutral)=10 obey(brave)=40
+TFHOSTAGE refuse ent=18 killer=Quebec roll=0.31 trait=neutral
+TFHOSTAGE refuse ent=20 killer=Quebec roll=0.11 trait=neutral
+TFHOSTAGE refuse ent=26 killer=Quebec roll=0.25 trait=neutral
+TFHOSTAGE round-rolls round=7 hostages=4 killers=1 refusals=3 followingDeaths=4 obey(neutral)=10 obey(brave)=40
+TFHOSTAGETEST multiplayer mem-end: ok round=6->7 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=18 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.09 chance=10 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=4 result=follow
+TFHOSTAGE call ent=18 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.10 chance=10 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=4 result=roll-failed
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.40 chance=40 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=4 result=follow
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.41 chance=40 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=4 result=roll-failed
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=4 result=yield
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=4 result=yield
+TFHOSTAGETEST multiplayer mem-obey: ok followingDeaths=4: neutral chance=10 (roll just under: follow, just over: roll-failed); brave chance=40 (roll just under: follow, just over: roll-failed); coward chance=0 (roll just under: yield, just over: yield)
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=5 killers=1 frag=0
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=6 killers=1 frag=0
+TFHOSTAGETEST multiplayer mem-followkill: ok 2 following hostages killed by the world: followingDeaths 4->6, killers 1->1, next round obey(neutral)=10 obey(brave)=30
+TFHOSTAGE refuse ent=275 killer=Quebec roll=0.32 trait=neutral
+TFHOSTAGE round-rolls round=8 hostages=4 killers=1 refusals=1 followingDeaths=6 obey(neutral)=10 obey(brave)=30
+TFHOSTAGETEST multiplayer mem-end: ok round=7->8 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=69 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.09 chance=10 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=6 result=follow
+TFHOSTAGE call ent=69 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.10 chance=10 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=6 result=roll-failed
+TFHOSTAGE call ent=69 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.29 chance=30 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=6 result=follow
+TFHOSTAGE call ent=69 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.31 chance=30 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=6 result=roll-failed
+TFHOSTAGE call ent=69 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=6 result=yield
+TFHOSTAGE call ent=69 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=6 result=yield
+TFHOSTAGETEST multiplayer mem-obey: ok followingDeaths=6: neutral chance=10 (roll just under: follow, just over: roll-failed); brave chance=30 (roll just under: follow, just over: roll-failed); coward chance=0 (roll just under: yield, just over: yield)
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=7 killers=1 frag=0
+TFHOSTAGE memory killer=world sf=0 following=1 followingDeaths=8 killers=1 frag=0
+TFHOSTAGETEST multiplayer mem-followkill: ok 2 following hostages killed by the world: followingDeaths 6->8, killers 1->1, next round obey(neutral)=10 obey(brave)=30
+TFHOSTAGE refuse ent=18 killer=Quebec roll=0.02 trait=neutral
+TFHOSTAGE refuse ent=19 killer=Quebec roll=0.36 trait=brave
+TFHOSTAGE refuse ent=20 killer=Quebec roll=0.13 trait=neutral
+TFHOSTAGE round-rolls round=9 hostages=4 killers=1 refusals=3 followingDeaths=8 obey(neutral)=10 obey(brave)=30
+TFHOSTAGETEST multiplayer mem-end: ok round=8->9 hostages=4 alive=4 rescued=0 dead=0 at-full-health=1
+TFHOSTAGE call ent=18 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.09 chance=10 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=8 result=follow
+TFHOSTAGE call ent=18 caller=2 team=sf trait=neutral dist=10.0m los=1 via=use roll=0.10 chance=10 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=8 result=roll-failed
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.29 chance=30 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=8 result=follow
+TFHOSTAGE call ent=18 caller=2 team=sf trait=brave dist=10.0m los=1 via=use roll=0.31 chance=30 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=8 result=roll-failed
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=8 result=yield
+TFHOSTAGE call ent=18 caller=2 team=sf trait=coward dist=10.0m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=8 result=yield
+TFHOSTAGETEST multiplayer mem-obey: ok followingDeaths=8: neutral chance=10 (roll just under: follow, just over: roll-failed); brave chance=30 (roll just under: follow, just over: roll-failed); coward chance=0 (roll just under: yield, just over: yield)
+TFHOSTAGETEST multiplayer mem-status: ok killers=1 followingDeaths=8 penaltyPending=0 obey(neutral)=10 obey(brave)=30
+TFHOSTAGE memory killers=1 followingDeaths=8 penaltyPending=0 penalised=none
+TFHOSTAGE memory killer[0]=Quebec id=(none)
+===S map change: the memory is cleared 
+TFHOSTAGE memory clear killers=1 followingDeaths=8 penaltyPending=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGETEST multiplayer mem-status-empty: ok killers=0 followingDeaths=0 penaltyPending=0 obey(neutral)=50 obey(brave)=80
+TFHOSTAGE memory killers=0 followingDeaths=0 penaltyPending=0 penalised=none
+TFHOSTAGE memory killers=0 followingDeaths=0 penaltyPending=0 penalised=none

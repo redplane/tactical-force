@@ -1,0 +1,677 @@
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TFNAV load map=cs_office nodes=357 links=1309 jump=54 crouch=56 ladder=2 lift=0 water=0 noFloor=15 ignored=0 drop=120 author="official waypoint file"
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=2.0
+TFBOT exp-init map=cs_office kind=hostages targets=2
+TFBOTH task slot=4 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=257 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=80 to=318 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=80 to=318 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFNAV stuck from=182 to=64 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=182 to=64 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFNAV stuck from=225 to=190 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=225 to=190 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOT no-progress slot=6 kind=guard goal=92 remaining=2608 best=2608 counted=8.0 links=225->190 pos=(954 -1074 -134)
+TFNAV no-progress from=225 to=190 at=(969 -1042 -176)->(916 -852 -160) bots=6 source=waypoints reports=1
+TFNAV stuck from=225 to=190 abilities=walk|run|crouch|jump|swim|ladder|drop failures=3 blocked
+TFNAV stuck from=82 to=286 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=4 kind=guard goal=246 remaining=2201 best=2201 counted=8.0 links=224->225 pos=(943 -1059 -176)
+TFNAV no-progress from=224 to=225 at=(1040 -1111 -220)->(969 -1042 -176) bots=4 source=waypoints reports=1
+TFNAV stuck from=286 to=79 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=230 to=225 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=225 to=195 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH unreachable slot=4 ent=256 (no progress for 25 s, 1169 u away, follower=1, way left 2139)
+TFBOTH unreachable slot=6 ent=247 (no progress for 25 s, 2102 u away, follower=1, way left 3995)
+TFBOTH unreachable slot=8 ent=255 (no progress for 25 s, 2957 u away, follower=1, way left 4338)
+TFBOTH unreachable slot=10 ent=257 (no progress for 25 s, 1142 u away, follower=1, way left 2139)
+TFBOTH task slot=4 task=goto ent=257 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOT no-progress slot=4 kind=guard goal=246 remaining=3194 best=3194 counted=8.0 links=222->221 pos=(1272 -1119 -313)
+TFNAV no-progress from=222 to=221 at=(1197 -1066 -176)->(1288 -1118 -176) bots=4 source=waypoints reports=1
+TFNAV stuck from=225 to=195 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFNAV stuck from=190 to=203 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=8 kind=guard goal=92 remaining=3756 best=3756 counted=8.0 links=334->336 pos=(-996 328 -227)
+TFNAV no-progress from=334 to=336 at=(-996 317 -272)->(-928 308 -167) bots=8 source=waypoints reports=1
+TFNAV stuck from=225 to=195 abilities=walk|run|crouch|jump|swim|ladder|drop failures=3 blocked
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=1 winner=sf reason=rebels-eliminated target=- events=death-rebel=1@H0 rounds=1
+TFROUND end winner=sf why=rebels-eliminated round=1 score=0-1 t=75.2
+TFHOSTAGE round=2 hostages=4 removed=4 created=4
+TFROUND start round=2 players=11 rebels=6 alive=11 t=84.2
+TFROUND live round=2 clock=180 t=85.2
+TFBOTH guard slot=3 group=0 hostages-in-group=2
+TFBOTH guard slot=5 group=0 hostages-in-group=2
+TFBOTH guard slot=7 group=0 hostages-in-group=2
+TFBOTH guard slot=9 group=1 hostages-in-group=2
+TFBOT split map=cs_office round=2 team=rebel kind=hostages mode=stack alloc=H0:3,H1:1 guards=4 hunters=1 groups=2 hostages=4 exp=H0:loss=0.5,d=1.0,resc=0.0;H1:loss=0.0,d=0.0,resc=0.0 rounds=1
+TFBOTH task slot=8 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=119 to=92 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=8 hostage=242 target=7
+TFBOTH holdfire slot=6 hostage=242 target=7
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH task slot=4 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=6 hostage=242 target=7
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH task slot=10 task=goto ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=91 to=92 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFHOSTAGE flee ent=243 trait=coward fight=(2064 -312 -104) candidates=6
+TFBOTH holdfire slot=4 hostage=243 target=9
+TFBOTH hostage-hurt ent=243 attacker=9 kind=bullet dmg=28.0 hp=100->72 inflictor=player
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFHOSTAGE cowering ent=243 at=(1930 155 -160) after=4.2s
+TFBOTH holdfire slot=8 hostage=241 target=3
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=8 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH task slot=10 task=call ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH task slot=10 task=goto ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=call ent=292 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=8 hostage=242 target=5
+TFHOSTAGE call ent=292 caller=10 team=sf trait=neutral dist=1.0m los=1 via=crosshair roll=0.92 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=292 leader=10 trait=neutral takeover=0
+TFBOTH task slot=4 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH task slot=8 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=lead ent=292 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH lead slot=10 zone=0 by=path path=9235 followers=1 abilities=0x4f lag=31
+TFBOTH holdfire slot=8 hostage=242 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH lead-pace slot=10 pace=walk lag=237 followers=1
+TFBOTH task slot=4 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=8 hostage=241 target=3
+TFBOTH task slot=4 task=call ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFHOSTAGE call ent=243 caller=4 team=sf trait=coward dist=1.0m los=1 via=crosshair roll=0.59 chance=0 locked=0 fight=0 cowering=1 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=243 leader=4 trait=coward takeover=0
+TFBOTH task slot=4 task=lead ent=243 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH lead slot=4 zone=0 by=path path=9582 followers=1 abilities=0x4f lag=33
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH task slot=6 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH lead-pace slot=4 pace=walk lag=237 followers=1
+TFBOTH holdfire slot=6 hostage=242 target=5
+TFBOTH holdfire slot=6 hostage=242 target=5
+TFBOTH holdfire slot=6 hostage=242 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH lead-pace slot=10 pace=run lag=136 followers=1
+TFHOSTAGE wait ent=292 leader=10 why=no-route dist=1.8m dz=15 from=182(0x0) to=182(0x0) search=0 busy=0
+TFBOTH lead-pace slot=4 pace=run lag=136 followers=1
+TFHOSTAGE wait ent=243 leader=4 why=no-route dist=1.7m dz=15 from=182(0x0) to=182(0x0) search=0 busy=0
+TFBOT no-progress slot=4 kind=guard goal=7 remaining=1785 best=1785 counted=8.0 links=182->64 pos=(-252 -475 -144)
+TFNAV no-progress from=182 to=64 at=(-210 -502 -160)->(-475 -520 -280) bots=4 source=waypoints reports=1
+TFBOTH lead-pace slot=4 pace=walk lag=237 followers=1
+TFBOTH lead-pace slot=4 pace=run lag=133 followers=1
+TFBOTH lead-pace slot=4 pace=walk lag=240 followers=1
+TFNAV stuck from=182 to=64 abilities=walk|run|crouch|jump|swim|ladder|drop failures=3 blocked
+TFBOTH lead-pace slot=10 pace=walk lag=238 followers=1
+TFBOTH lead-pace slot=10 pace=run lag=131 followers=1
+TFBOTH lead-pace slot=4 pace=run lag=132 followers=1
+TFBOTH lead-pace slot=10 pace=walk lag=236 followers=1
+TFBOTH lead-pace slot=10 pace=run lag=137 followers=1
+TFBOTH lead-pace slot=10 pace=walk lag=237 followers=1
+TFBOTH lead-pace slot=10 pace=run lag=133 followers=1
+TFHOSTAGE wait ent=292 leader=10 why=no-route dist=2.6m dz=15 from=286(0x0) to=286(0x0) search=0 busy=0
+TFBOT no-progress slot=10 kind=guard goal=8 remaining=1656 best=1656 counted=8.0 links=286->79,254->286 pos=(-528 -323 -98)
+TFNAV no-progress from=286 to=79 at=(-569 -251 -160)->(-569 -444 -208) bots=10 source=waypoints reports=1
+TFNAV no-progress from=254 to=286 at=(-512 -305 -160)->(-569 -251 -160) bots=10 source=waypoints reports=1
+TFBOT no-progress slot=4 kind=guard goal=7 remaining=1695 best=1695 counted=8.0 links=286->79 pos=(-584 -332 -144)
+TFNAV no-progress from=286 to=79 at=(-569 -251 -160)->(-569 -444 -208) bots=4,10 source=waypoints blocked
+TFHOSTAGE wait ent=292 leader=10 why=no-route dist=2.9m dz=70 from=286(0x0) to=-1(0x0) search=-1 busy=0
+TFHOSTAGE end-text why=hostages-not-rescued
+TFHOSTAGE end why=hostages-not-rescued winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=2 winner=rebel reason=hostages-not-rescued target=- events=death-rebel=1@H0,death-rebel=1@H1,death-sf=2@H0,death-sf=1@H1 rounds=2
+TFROUND end winner=rebel why=hostages-not-rescued round=2 score=1-1 t=180.0
+TFHOSTAGE round=3 hostages=4 removed=4 created=4
+TFROUND start round=3 players=11 rebels=6 alive=11 t=268.2
+TFROUND live round=3 clock=180 t=269.2
+TFBOTH guard slot=3 group=0 hostages-in-group=2
+TFBOTH guard slot=5 group=0 hostages-in-group=2
+TFBOTH guard slot=7 group=1 hostages-in-group=2
+TFBOTH guard slot=9 group=1 hostages-in-group=2
+TFBOT split map=cs_office round=3 team=rebel kind=hostages mode=split alloc=H0:2,H1:2 guards=4 hunters=1 groups=2 hostages=4 exp=H0:loss=0.4,d=1.8,resc=0.0;H1:loss=0.2,d=1.0,resc=0.0 rounds=2
+TFBOTH task slot=10 task=goto ent=249 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=249 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=249 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=249 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=249 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE flee ent=247 trait=coward fight=(1820 484 -106) candidates=9
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFBOTH holdfrag slot=10 radius=315 hostages=4
+TFBOTH holdfrag slot=10 radius=315 hostages=4
+TFBOTH task slot=8 task=call ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE call ent=256 caller=8 team=sf trait=brave dist=1.5m los=1 via=crosshair roll=0.71 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=256 leader=8 trait=brave takeover=0
+TFBOTH task slot=8 task=goto ent=255 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=call ent=255 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH call slot=8 ent=256 dist=42 result=none
+TFHOSTAGE call ent=255 caller=8 team=sf trait=neutral dist=1.1m los=1 via=crosshair roll=0.82 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=255 leader=8 trait=neutral takeover=0
+TFBOTH task slot=8 task=lead ent=255 followers=2 hostages=4 alive=4 rescued=0
+TFBOTH lead slot=8 zone=0 by=path path=9127 followers=2 abilities=0x4f lag=49
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=3 winner=sf reason=rebels-eliminated target=- events=death-rebel=3@H0,death-rebel=2@H1,death-sf=2@H1 rounds=3
+TFROUND end winner=sf why=rebels-eliminated round=3 score=1-2 t=47.1
+TFHOSTAGE round=4 hostages=4 removed=4 created=4
+TFROUND start round=4 players=11 rebels=6 alive=11 t=323.3
+TFROUND live round=4 clock=180 t=324.4
+TFBOTH guard slot=3 group=0 hostages-in-group=2
+TFBOTH guard slot=5 group=0 hostages-in-group=2
+TFBOTH guard slot=7 group=0 hostages-in-group=2
+TFBOTH guard slot=9 group=1 hostages-in-group=2
+TFBOT split map=cs_office round=4 team=rebel kind=hostages mode=stack alloc=H0:3,H1:1 guards=4 hunters=1 groups=2 hostages=4 exp=H0:loss=1.8,d=4.4,resc=0.0;H1:loss=0.7,d=2.8,resc=0.0 rounds=3
+TFBOTH task slot=6 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=240 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=129 to=131 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=82 to=286 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFNAV stuck from=82 to=286 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOT no-progress slot=10 kind=hunt goal=118 remaining=3500 best=3500 counted=8.0 links=334->336 pos=(-997 310 -229)
+TFNAV no-progress from=334 to=336 at=(-996 317 -272)->(-928 308 -167) bots=8,10 source=waypoints blocked
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFNAV stuck from=334 to=336 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOTH holdfire slot=4 hostage=241 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=240 target=3
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=240 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=240 target=3
+TFBOT no-progress slot=10 kind=hunt goal=118 remaining=6075 best=6075 counted=8.0 links=334->335 pos=(-997 310 -234)
+TFNAV no-progress from=334 to=335 at=(-996 317 -272)->(-1056 314 -272) bots=10 source=waypoints reports=1
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=241 target=5
+TFBOTH holdfire slot=4 hostage=241 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFNAV stuck from=332 to=339 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=5
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFNAV stuck from=332 to=331 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFHOSTAGE flee ent=240 trait=coward fight=(1698 715 -113) candidates=8
+TFBOTH holdfire slot=4 hostage=240 target=3
+TFBOTH holdfire slot=6 hostage=241 target=3
+TFBOTH holdfire slot=6 hostage=240 target=3
+TFBOT no-progress slot=10 kind=hunt goal=118 remaining=6366 best=6366 counted=8.0 links=332->331,334->332 pos=(-997 310 -234)
+TFNAV no-progress from=332 to=331 at=(-1169 186 -336)->(-1302 152 -336) bots=10 source=waypoints reports=1
+TFNAV no-progress from=334 to=332 at=(-996 317 -272)->(-1169 186 -336) bots=10 source=waypoints reports=1
+TFBOTH holdfire slot=6 hostage=241 target=7
+TFBOTH holdfire slot=6 hostage=241 target=7
+TFBOTH holdfire slot=6 hostage=241 target=7
+TFBOTH holdfire slot=6 hostage=240 target=7
+TFBOTH holdfire slot=6 hostage=240 target=7
+TFBOT no-progress slot=10 kind=hunt goal=118 remaining=4953 best=4953 counted=8.0 links=334->335 pos=(-997 310 -234)
+TFNAV no-progress from=334 to=335 at=(-996 317 -272)->(-1056 314 -272) bots=10 source=waypoints reports=1
+TFNAV stuck from=311 to=312 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=332 to=331 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=311->312 pos=(-739 916 -294)
+TFNAV no-progress from=311 to=312 at=(-771 987 -336)->(-769 917 -256) bots=8 source=waypoints reports=1
+TFBOT no-progress slot=10 kind=hunt goal=118 remaining=6366 best=6366 counted=8.0 links=332->331,334->332 pos=(-997 310 -234)
+TFNAV no-progress from=332 to=331 at=(-1169 186 -336)->(-1302 152 -336) bots=10 source=waypoints reports=1
+TFNAV no-progress from=334 to=332 at=(-996 317 -272)->(-1169 186 -336) bots=10 source=waypoints reports=1
+TFBOTH unreachable slot=10 ent=240 (no path)
+TFBOTH unreachable slot=10 ent=241 (no path)
+TFBOTH unreachable slot=10 ent=242 (no path)
+TFBOTH unreachable slot=10 ent=243 (no path)
+TFBOTH task slot=10 task=hunt ent=0 followers=0 hostages=4 alive=4 rescued=0
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3852 best=3852 counted=8.0 links=- pos=(-739 916 -276)
+TFBOT no-progress slot=5 kind=guard goal=95 remaining=709 best=709 counted=8.0 links=- pos=(1744 723 -129)
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFBOTH unreachable slot=10 ent=240 (no path)
+TFBOTH task slot=10 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=241 (no path)
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=242 (no path)
+TFBOTH unreachable slot=10 ent=243 (no path)
+TFBOTH task slot=10 task=hunt ent=0 followers=0 hostages=4 alive=4 rescued=0
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFBOTH unreachable slot=10 ent=240 (no path)
+TFBOTH task slot=10 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFBOTH unreachable slot=10 ent=241 (no path)
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=242 (no path)
+TFBOTH unreachable slot=10 ent=243 (no path)
+TFBOTH task slot=10 task=hunt ent=0 followers=0 hostages=4 alive=4 rescued=0
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFBOTH unreachable slot=10 ent=240 (no path)
+TFBOTH task slot=10 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=241 (no path)
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=242 (no path)
+TFBOTH unreachable slot=10 ent=243 (no path)
+TFBOTH task slot=10 task=hunt ent=0 followers=0 hostages=4 alive=4 rescued=0
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFBOTH unreachable slot=10 ent=240 (no path)
+TFBOTH task slot=10 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=241 (no path)
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH unreachable slot=10 ent=242 (no path)
+TFBOTH unreachable slot=10 ent=243 (no path)
+TFBOTH task slot=10 task=hunt ent=0 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=119 to=92 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFNAV stuck from=91 to=92 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFHOSTAGE end-text why=hostages-not-rescued
+TFHOSTAGE end why=hostages-not-rescued winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=4 winner=rebel reason=hostages-not-rescued target=- events=death-sf=1@H0 rounds=4
+TFROUND end winner=rebel why=hostages-not-rescued round=4 score=2-2 t=180.0
+TFBOT no-progress slot=8 kind=hunt goal=115 remaining=3865 best=3865 counted=8.0 links=- pos=(-739 916 -294)
+TFHOSTAGE round=5 hostages=4 removed=4 created=4
+TFROUND start round=5 players=11 rebels=6 alive=11 t=507.4
+TFROUND live round=5 clock=180 t=508.4
+TFBOTH guard slot=3 group=0 hostages-in-group=2
+TFBOTH guard slot=5 group=0 hostages-in-group=2
+TFBOTH guard slot=7 group=1 hostages-in-group=2
+TFBOTH guard slot=9 group=1 hostages-in-group=2
+TFBOT split map=cs_office round=5 team=rebel kind=hostages mode=split alloc=H0:2,H1:2 guards=4 hunters=1 groups=2 hostages=4 exp=H0:loss=1.2,d=3.6,resc=0.0;H1:loss=0.6,d=2.2,resc=0.0 rounds=4
+TFBOTH task slot=6 task=goto ent=101 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=101 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=101 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=101 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=101 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=114 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=100 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=176 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFHOSTAGE flee ent=114 trait=coward fight=(2025 -335 -133) candidates=5
+TFBOTH holdfrag slot=6 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=114 target=7
+TFBOTH holdfire slot=6 hostage=114 target=9
+TFHOSTAGE blocked ent=114 by=9 action=slide for=0.0s link=250->251 route=0->0
+TFBOTH holdfrag slot=10 radius=315 hostages=4
+TFBOTH task slot=4 task=goto ent=114 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=10 hostage=114 target=9
+TFHOSTAGE blocked ent=114 by=9 action=slide for=1.1s link=250->251 route=0->0
+TFHOSTAGE blocked ent=114 by=9 action=reroute for=2.3s link=250->251 route=560->562
+TFHOSTAGE cowering ent=114 at=(1768 -66 -160) after=8.3s
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFNAV stuck from=118 to=119 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH task slot=2 task=call ent=100 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE call ent=100 caller=2 team=sf trait=neutral dist=1.2m los=1 via=crosshair roll=0.68 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=100 leader=2 trait=neutral takeover=0
+TFBOTH task slot=2 task=goto ent=101 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=call ent=101 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH call slot=2 ent=100 dist=49 result=none
+TFHOSTAGE call ent=101 caller=2 team=sf trait=neutral dist=1.3m los=1 via=crosshair roll=0.92 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=101 leader=2 trait=neutral takeover=0
+TFBOTH task slot=2 task=lead ent=100 followers=2 hostages=4 alive=4 rescued=0
+TFBOTH lead slot=2 zone=0 by=path path=9099 followers=2 abilities=0x4f lag=49
+TFBOTH task slot=8 task=goto ent=114 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH lead-pace slot=2 pace=walk lag=236 followers=2
+TFBOTH unreachable slot=8 ent=114 (no progress for 25 s, 805 u away, follower=0, way left 805)
+TFBOTH task slot=8 task=goto ent=176 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=114 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH lead-pace slot=2 pace=run lag=138 followers=2
+TFBOTH unreachable slot=8 ent=114 (no progress for 25 s, 805 u away, follower=0, way left 805)
+TFBOTH task slot=8 task=goto ent=176 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=114 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE wait ent=100 leader=2 why=no-route dist=3.0m dz=61 from=286(0x0) to=-1(0x0) search=-1 busy=0
+TFBOTH unreachable slot=8 ent=114 (no progress for 25 s, 805 u away, follower=0, way left 805)
+TFBOTH task slot=8 task=goto ent=176 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE end-text why=hostages-not-rescued
+TFHOSTAGE end why=hostages-not-rescued winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=5 winner=rebel reason=hostages-not-rescued target=- events=death-rebel=2@H0,death-sf=1@H0,death-sf=2@H1 rounds=5
+TFROUND end winner=rebel why=hostages-not-rescued round=5 score=3-2 t=180.0
+TFHOSTAGE round=6 hostages=4 removed=4 created=4
+TFROUND start round=6 players=11 rebels=6 alive=11 t=691.5
+TFROUND live round=6 clock=180 t=692.5
+TFBOTH guard slot=3 group=0 hostages-in-group=2
+TFBOTH guard slot=5 group=0 hostages-in-group=2
+TFBOTH guard slot=7 group=0 hostages-in-group=2
+TFBOTH guard slot=9 group=1 hostages-in-group=2
+TFBOT split map=cs_office round=6 team=rebel kind=hostages mode=stack alloc=H0:3,H1:1 guards=4 hunters=1 groups=2 hostages=4 exp=H0:loss=1.7,d=4.8,resc=0.0;H1:loss=-0.1,d=1.8,resc=0.0 rounds=5
+TFBOTH task slot=8 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=270 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=271 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=250 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=129 to=131 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOTH task slot=10 task=goto ent=270 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfire slot=10 hostage=266 target=3
+TFBOTH holdfire slot=10 hostage=266 target=3
+TFBOTH holdfire slot=10 hostage=266 target=3
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFNAV stuck from=97 to=118 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH holdfire slot=4 hostage=266 target=3
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=266 target=3
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=266 target=3
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFBOTH holdfire slot=6 hostage=266 target=3
+TFBOTH holdfire slot=6 hostage=266 target=3
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFHOSTAGE flee ent=250 trait=coward fight=(1516 680 -121) candidates=9
+TFHOSTAGE flee ent=266 trait=coward fight=(1516 680 -121) candidates=7
+TFHOSTAGE link ent=250 style=crouch from=92 to=93
+TFBOTH holdfire slot=6 hostage=250 target=3
+TFBOTH holdfire slot=2 hostage=266 target=3
+TFHOSTAGE link ent=266 style=crouch from=92 to=93
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFHOSTAGE cowering ent=266 at=(1633 805 -160) after=2.3s
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH task slot=10 task=goto ent=250 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFBOTH task slot=2 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE cowering ent=250 at=(1611 794 -160) after=3.7s
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH task slot=8 task=goto ent=266 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH task slot=8 task=goto ent=250 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFBOTH task slot=8 task=call ent=250 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE call ent=250 caller=8 team=sf trait=coward dist=1.1m los=1 via=crosshair roll=0.08 chance=0 locked=0 fight=0 cowering=1 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=250 leader=8 trait=coward takeover=0
+TFBOTH task slot=8 task=call ent=266 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH call slot=8 ent=250 dist=53 result=none-cowering
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFHOSTAGE call ent=266 caller=8 team=sf trait=coward dist=1.3m los=1 via=crosshair roll=0.49 chance=0 locked=0 fight=0 cowering=1 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=266 leader=8 trait=coward takeover=0
+TFBOTH task slot=8 task=lead ent=250 followers=2 hostages=4 alive=4 rescued=0
+TFBOTH lead slot=8 zone=0 by=path path=9065 followers=2 abilities=0x4f lag=48
+TFBOTH task slot=4 task=goto ent=270 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=3.8m dz=-1 from=-1(0x0) to=91(0x10) search=-1 busy=0
+TFBOTH lead-pace slot=8 pace=walk lag=236 followers=2
+TFHOSTAGE unfollow ent=266 leader=8 why=gunfight
+TFHOSTAGE flee ent=266 trait=coward fight=(1726 256 -77) candidates=4
+TFBOTH task slot=8 task=goto ent=266 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=call ent=266 followers=1 hostages=4 alive=4 rescued=0
+TFBOTH call slot=8 ent=266 dist=53 result=none-cowering
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=5.3m dz=-1 from=-1(0x0) to=123(0x0) search=-1 busy=0
+TFHOSTAGE call ent=266 caller=8 team=sf trait=coward dist=1.0m los=1 via=crosshair roll=0.21 chance=0 locked=0 fight=0 cowering=1 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=266 leader=8 trait=coward takeover=0
+TFBOTH task slot=8 task=lead ent=250 followers=2 hostages=4 alive=4 rescued=0
+TFBOTH lead slot=8 zone=0 by=path path=8723 followers=2 abilities=0x4f lag=209
+TFBOTH lead-pace slot=8 pace=walk lag=239 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=6.3m dz=-1 from=-1(0x0) to=97(0x20000008) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=551 followers=2
+TFBOTH lead-back slot=8 lag=563 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.5m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=551 followers=2
+TFBOTH lead-back slot=8 lag=555 followers=2
+TFBOTH lead-back slot=8 lag=568 followers=2
+TFBOTH lead-back slot=8 lag=573 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.2m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=571 followers=2
+TFBOTH lead-back slot=8 lag=576 followers=2
+TFBOTH lead-back slot=8 lag=551 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.4m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=551 followers=2
+TFBOTH lead-back slot=8 lag=555 followers=2
+TFBOTH lead-back slot=8 lag=573 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.3m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=562 followers=2
+TFBOTH lead-back slot=8 lag=562 followers=2
+TFBOTH lead-back slot=8 lag=555 followers=2
+TFBOTH lead-back slot=8 lag=570 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.0m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=564 followers=2
+TFBOTH lead-back slot=8 lag=554 followers=2
+TFBOTH lead-back slot=8 lag=576 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.3m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=575 followers=2
+TFBOTH lead-back slot=8 lag=551 followers=2
+TFBOTH lead-back slot=8 lag=574 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.6m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=570 followers=2
+TFBOTH lead-back slot=8 lag=557 followers=2
+TFBOTH lead-back slot=8 lag=575 followers=2
+TFBOTH lead-back slot=8 lag=570 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.1m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFBOTH lead-back slot=8 lag=560 followers=2
+TFBOTH lead-back slot=8 lag=553 followers=2
+TFBOTH lead-back slot=8 lag=573 followers=2
+TFHOSTAGE wait ent=250 leader=8 why=no-route dist=14.3m dz=-1 from=-1(0x0) to=110(0x0) search=-1 busy=0
+TFHOSTAGE end-text why=hostages-not-rescued
+TFHOSTAGE end why=hostages-not-rescued winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=6 winner=rebel reason=hostages-not-rescued target=- events=death-rebel=3@H0,death-sf=3@H0,death-sf=1@H1 rounds=6
+TFROUND end winner=rebel why=hostages-not-rescued round=6 score=4-2 t=180.0
+TFBOTH lead-back slot=8 lag=554 followers=2
+TFHOSTAGE round=7 hostages=4 removed=4 created=4
+TFROUND start round=7 players=11 rebels=6 alive=11 t=875.7
+TFROUND live round=7 clock=180 t=876.7
+TFBOTH guard slot=3 group=0 hostages-in-group=2
+TFBOTH guard slot=5 group=0 hostages-in-group=2
+TFBOTH guard slot=7 group=0 hostages-in-group=2
+TFBOTH guard slot=9 group=1 hostages-in-group=2
+TFBOT split map=cs_office round=7 team=rebel kind=hostages mode=stack alloc=H0:3,H1:1 guards=4 hunters=1 groups=2 hostages=4 exp=H0:loss=2.1,d=6.9,resc=0.0;H1:loss=-0.3,d=1.4,resc=0.0 rounds=6
+TFBOTH task slot=4 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=242 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=241 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=242 target=7
+TFBOTH holdfire slot=4 hostage=242 target=7
+TFBOTH task slot=6 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE flee ent=243 trait=coward fight=(2045 -314 -117) candidates=5
+TFHOSTAGE flee ent=247 trait=coward fight=(2045 -314 -117) candidates=8
+TFBOTH holdfire slot=6 hostage=243 target=9
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFNAV stuck from=121 to=92 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFHOSTAGE blocked ent=243 by=9 action=slide for=0.0s link=250->251 route=0->0
+TFHOSTAGE blocked ent=247 by=243 action=slide for=0.0s link=-1->246 route=0->0
+TFBOTH holdfire slot=6 hostage=243 target=9
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH task slot=10 task=goto ent=243 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE blocked ent=243 by=9 action=slide for=1.2s link=250->251 route=0->0
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFHOSTAGE blocked ent=247 by=243 action=slide for=1.2s link=-1->246 route=0->0
+TFHOSTAGE blocked ent=243 by=9 action=reroute for=2.3s link=250->251 route=560->562
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFHOSTAGE blocked ent=247 by=243 action=wait for=2.3s link=-1->246 route=0->0
+TFBOTH holdfire slot=10 hostage=243 target=9
+TFHOSTAGE blocked ent=243 by=247 action=slide for=0.0s link=245->244 route=0->0
+TFHOSTAGE blocked ent=247 by=243 action=wait for=3.5s link=-1->246 route=0->0
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfire slot=10 hostage=243 target=9
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFHOSTAGE blocked ent=243 by=247 action=slide for=1.2s link=245->244 route=0->0
+TFHOSTAGE blocked ent=247 by=243 action=wait for=4.7s link=-1->246 route=0->0
+TFHOSTAGE blocked ent=243 by=247 action=slide for=2.4s link=245->244 route=0->0
+TFBOTH holdfire slot=10 hostage=247 target=9
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFHOSTAGE cowering ent=243 at=(1767 -66 -160) after=11.3s
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFHOSTAGE cowering ent=247 at=(1848 -28 -160) after=12.1s
+TFBOTH holdfrag slot=2 radius=315 hostages=4
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFHOSTAGE flee ent=241 trait=coward fight=(1540 759 -115) candidates=10
+TFHOSTAGE flee ent=242 trait=coward fight=(1540 759 -115) candidates=8
+TFBOTH holdfire slot=2 hostage=242 target=7
+TFHOSTAGE link ent=241 style=crouch from=92 to=93
+TFHOSTAGE link ent=242 style=crouch from=92 to=93
+TFBOTH holdfire slot=2 hostage=241 target=7
+TFBOTH holdfrag slot=4 radius=315 hostages=4
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFHOSTAGE cowering ent=242 at=(1635 813 -144) after=3.8s
+TFHOSTAGE blocked ent=241 by=242 action=slide for=0.0s link=92->93 route=0->0
+TFBOTH holdfire slot=8 hostage=241 target=7
+TFBOTH holdfire slot=4 hostage=241 target=3
+TFBOTH holdfrag slot=8 radius=315 hostages=4
+TFHOSTAGE link ent=241 style=crouch from=92 to=93
+TFHOSTAGE cowering ent=241 at=(1615 795 -160) after=8.3s
+TFHOSTAGE end why=sf-eliminated winner=rebel hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOT exp-update map=cs_office round=7 winner=rebel reason=sf-eliminated target=- events=death-rebel=2@H0,death-sf=2@H0,death-sf=2@H1 rounds=7
+TFROUND end winner=rebel why=sf-eliminated round=7 score=5-2 t=65.3
+TFNAV source=waypoints map=de_chateau_cz pwf=valid cache=not-read
+TFNAV load map=de_chateau_cz nodes=382 links=1712 jump=18 crouch=35 ladder=0 lift=0 water=14 noFloor=3 ignored=0 drop=90 author="official waypoint file"
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=2.2
+TFBOT exp-init map=de_chateau_cz kind=site targets=2
+TFBOT split-attack map=de_chateau_cz round=1 plan=B second=- second-count=0 factors=A:1.50,B:1.50 roll=0.77/0.34
+TFBOT split map=de_chateau_cz round=1 team=rebel kind=site mode=stack alloc=A:0,B:4 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00 rounds=0
+TFBOT split map=de_chateau_cz round=1 team=sf kind=site mode=split alloc=A:2,B:1 rushers=1 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00;B:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.00 rounds=0
+TFBOT no-progress slot=2 kind=hunt goal=221 remaining=2674 best=2674 counted=8.0 links=101->100 pos=(1470 1032 0)
+TFNAV no-progress from=101 to=100 at=(1446 1059 0)->(1445 980 33) bots=2 source=waypoints reports=1
+TFNAV stuck from=101 to=100 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=6 kind=hunt goal=221 remaining=2677 best=2677 counted=8.0 links=101->100 pos=(1410 1032 0)
+TFNAV no-progress from=101 to=100 at=(1446 1059 0)->(1445 980 33) bots=2,6 source=waypoints blocked
+TFNAV stuck from=159 to=161 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=27 to=29 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=4 kind=guard goal=121 remaining=365 best=365 counted=8.0 links=119->120 pos=(2021 1304 175)
+TFNAV no-progress from=119 to=120 at=(2020 1380 266)->(2024 1265 312) bots=4 source=waypoints reports=1
+TFNAV stuck from=281 to=45 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=4 kind=guard goal=121 remaining=329 best=329 counted=8.0 links=119->120 pos=(2035 1305 214)
+TFNAV no-progress from=119 to=120 at=(2020 1380 266)->(2024 1265 312) bots=4 source=waypoints reports=1
+TFNAV stuck from=281 to=33 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=278 to=40 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=124 to=116 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=122 to=106 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=11 kind=guard goal=283 remaining=79 best=79 counted=8.0 links=281->283 pos=(-176 251 7)
+TFNAV no-progress from=281 to=283 at=(-187 239 11)->(-254 257 0) bots=11 source=waypoints reports=1
+TFNAV stuck from=278 to=46 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=278 to=260 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=7 kind=guard goal=336 remaining=4533 best=4533 counted=8.0 links=278->259 pos=(432 292 7)
+TFNAV no-progress from=278 to=259 at=(443 229 11)->(572 310 0) bots=7 source=waypoints reports=1
+TFNAV stuck from=117 to=118 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=281 to=178 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFKILLMARK none killer=7 victim=3 why=teamkill
+TFBOT exp-update map=de_chateau_cz round=1 winner=rebel reason=target-bombed target=B events=death-rebel=2@B,death-sf=3@B,plant@B,explode@B rounds=1
+TFROUND end winner=rebel why=target-bombed round=1 score=1-0 t=118.7
+TFROUND start round=2 players=11 rebels=6 alive=11 t=123.9
+TFROUND live round=2 clock=180 t=125.0
+TFBOT split-attack map=de_chateau_cz round=2 plan=B second=- second-count=0 factors=A:1.00,B:2.62 roll=0.47/0.66
+TFBOT split map=de_chateau_cz round=2 team=rebel kind=site mode=stack alloc=A:0,B:5 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.50;B:loss=-3.8,d=2.0,pl=1.0,df=0.0,ex=1.0,np=0.0,pr=0.00 rounds=1
+TFBOT split map=de_chateau_cz round=2 team=sf kind=site mode=stack alloc=A:1,B:3 rushers=1 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.50;B:loss=5.0,d=3.0,pl=1.0,df=0.0,ex=1.0,np=0.0,pr=0.00 rounds=1
+TFNAV stuck from=281 to=283 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=278 to=259 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFKILLMARK none killer=11 victim=5 why=teamkill
+TFKILLMARK none killer=11 victim=7 why=teamkill
+TFBOT exp-update map=de_chateau_cz round=2 winner=rebel reason=target-bombed target=B events=death-rebel=4@B,death-sf=3@B,plant@B,explode@B rounds=2
+TFROUND end winner=rebel why=target-bombed round=2 score=2-0 t=104.1
+TFROUND start round=3 players=11 rebels=6 alive=11 t=232.1
+TFROUND live round=3 clock=180 t=233.1
+TFBOT split-attack map=de_chateau_cz round=3 plan=B second=- second-count=0 factors=A:0.75,B:3.00 roll=0.77/0.91
+TFBOT split map=de_chateau_cz round=3 team=rebel kind=site mode=stack alloc=A:0,B:5 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.75;B:loss=-5.7,d=5.6,pl=1.8,df=0.0,ex=1.8,np=0.0,pr=0.00 rounds=2
+TFBOT split map=de_chateau_cz round=3 team=sf kind=site mode=stack alloc=A:1,B:3 rushers=1 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.75;B:loss=8.5,d=5.4,pl=1.8,df=0.0,ex=1.8,np=0.0,pr=0.00 rounds=2
+TFNAV stuck from=278 to=41 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=37 to=38 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=6 kind=guard goal=334 remaining=3685 best=3685 counted=8.0 links=100->253 pos=(1464 1000 31)
+TFNAV no-progress from=100 to=253 at=(1445 980 33)->(1559 1127 0) bots=6 source=waypoints reports=1
+TFNAV stuck from=279 to=37 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=37 to=280 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=278 to=259 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFBOT no-progress slot=11 kind=guard goal=284 remaining=125 best=125 counted=8.0 links=36->282 pos=(-176 -143 23)
+TFNAV no-progress from=36 to=282 at=(-115 -103 -40)->(-205 -154 18) bots=11 source=waypoints reports=1
+TFKILLMARK none killer=3 victim=5 why=teamkill
+TFKILLMARK none killer=3 victim=11 why=teamkill
+TFBOT exp-update map=de_chateau_cz round=3 winner=rebel reason=target-bombed target=B events=death-rebel=3@B,death-sf=1@B,plant@B,explode@B rounds=3
+TFROUND end winner=rebel why=target-bombed round=3 score=3-0 t=81.1
+TFROUND start round=4 players=11 rebels=6 alive=11 t=317.3
+TFROUND live round=4 clock=180 t=318.4
+TFBOT split-attack map=de_chateau_cz round=4 plan=B second=- second-count=0 factors=A:0.62,B:3.00 roll=0.55/0.03
+TFBOT split map=de_chateau_cz round=4 team=rebel kind=site mode=stack alloc=A:0,B:5 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.88;B:loss=-7.4,d=7.5,pl=2.4,df=0.0,ex=2.4,np=0.0,pr=0.00 rounds=3
+TFBOT split map=de_chateau_cz round=4 team=sf kind=site mode=stack alloc=A:1,B:3 rushers=1 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.88;B:loss=10.6,d=5.3,pl=2.4,df=0.0,ex=2.4,np=0.0,pr=0.00 rounds=3
+TFNAV stuck from=240 to=246 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=36 to=282 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT no-progress slot=6 kind=guard goal=357 remaining=4430 best=4430 counted=8.0 links=100->253 pos=(1464 1000 31)
+TFNAV no-progress from=100 to=253 at=(1445 980 33)->(1559 1127 0) bots=6 source=waypoints blocked
+TFBOT no-progress slot=7 kind=guard goal=283 remaining=80 best=80 counted=8.0 links=34->281,281->283 pos=(-176 270 6)
+TFNAV no-progress from=34 to=281 at=(-126 159 -40)->(-187 239 11) bots=7 source=waypoints reports=1
+TFNAV no-progress from=281 to=283 at=(-187 239 11)->(-254 257 0) bots=7,11 source=waypoints blocked
+TFNAV stuck from=335 to=47 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOT exp-update map=de_chateau_cz round=4 winner=rebel reason=target-bombed target=- events=death-rebel=3@B,death-sf=2@B rounds=4
+TFROUND end winner=rebel why=target-bombed round=4 score=4-0 t=81.4
+TFROUND start round=5 players=11 rebels=6 alive=11 t=403.0
+TFROUND live round=5 clock=180 t=404.0
+TFBOT split-attack map=de_chateau_cz round=5 plan=B second=- second-count=0 factors=A:0.56,B:2.96 roll=0.41/0.82
+TFBOT split map=de_chateau_cz round=5 team=rebel kind=site mode=stack alloc=A:0,B:5 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.94;B:loss=-4.9,d=9.0,pl=2.0,df=0.0,ex=2.0,np=0.0,pr=0.00 rounds=4
+TFBOT split map=de_chateau_cz round=5 team=sf kind=site mode=stack alloc=A:1,B:3 rushers=1 exp=A:loss=0.0,d=0.0,pl=0.0,df=0.0,ex=0.0,np=0.0,pr=0.94;B:loss=8.7,d=6.3,pl=2.0,df=0.0,ex=2.0,np=0.0,pr=0.00 rounds=4

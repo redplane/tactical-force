@@ -1,0 +1,51 @@
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TFNAV load map=cs_office nodes=357 links=1309 jump=54 crouch=56 ladder=2 lift=0 water=0 noFloor=15 ignored=0 drop=120 author="official waypoint file"
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=540 t=2.0
+TFBOT exp-init map=cs_office kind=hostages targets=2
+TFBOTH task slot=8 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=8 task=goto ent=247 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=10 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=257 followers=0 hostages=4 alive=4 rescued=0
+TFNAV stuck from=80 to=318 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTHTEST stage=holdfire hostage=256 sf=2 rebel=3 dir=0 holds-before=0 hostage-health=100 ok
+TFBOTHTEST summary pass=1 fail=0
+TFBOTH task slot=2 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=257 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH hostage-hurt ent=257 attacker=3 kind=bullet dmg=32.0 hp=100->68 inflictor=player
+TFBOTH hostage-hurt ent=256 attacker=3 kind=bullet dmg=32.0 hp=100->68 inflictor=player
+TFBOTH hostage-hurt ent=256 attacker=3 kind=bullet dmg=32.0 hp=68->36 inflictor=player
+TFBOTH holdfire slot=2 hostage=256 target=3
+TFBOTH hostage-hurt ent=257 attacker=3 kind=bullet dmg=40.0 hp=68->28 inflictor=player
+TFBOTH hostage-hurt ent=256 attacker=3 kind=bullet dmg=32.0 hp=36->4 inflictor=player
+TFBOTH holdfire slot=2 hostage=256 target=3
+TFKILLMARK none killer=3 victim=257 why=hostage
+TFHOSTAGE killed ent=257 attacker=3 team=rebel alive=3 rescued=0 dead=1
+TFBOTH hostage-hurt ent=257 attacker=3 kind=bullet dmg=32.0 hp=28->50 inflictor=player
+TFBOTH task slot=4 task=goto ent=256 followers=0 hostages=3 alive=3 rescued=0
+TFNAV stuck from=206 to=207 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTHTEST stage=holdfire-rebel-check rebel-passes=96 (shots a Rebel took with the hostage in the line) sf-holds=84 hostage-alive=1 health=4 (was 100) FAIL
+TFBOTHTEST summary pass=1 fail=1
+TFNAV stuck from=206 to=207 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFNAV stuck from=206 to=207 abilities=walk|run|crouch|jump|swim|ladder|drop failures=3 blocked
+TFNAV stuck from=190 to=203 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH task slot=10 task=goto ent=255 followers=0 hostages=3 alive=3 rescued=0
+TFNAV stuck from=82 to=286 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFBOTH unreachable slot=8 ent=247 (no progress for 25 s, 2412 u away, follower=1, way left 3647)
+TFBOTH task slot=8 task=goto ent=256 followers=0 hostages=3 alive=3 rescued=0
+TFBOTH task slot=4 task=goto ent=247 followers=0 hostages=3 alive=3 rescued=0
+TFBOTHTEST stage=holdfire hostage=256 sf=4 rebel=3 dir=0 holds-before=84 hostage-health=4 ok
+TFBOTHTEST summary pass=2 fail=1
+TFBOTH holdfire slot=4 hostage=256 target=3
+TFBOTH task slot=4 task=goto ent=256 followers=0 hostages=3 alive=3 rescued=0
+TFBOTH task slot=8 task=goto ent=247 followers=0 hostages=3 alive=3 rescued=0
+TFBOTH holdfire slot=4 hostage=256 target=3
+TFBOTH holdfire slot=4 hostage=256 target=3
+TFBOTH holdfire slot=4 hostage=256 target=3
+TFBOTH holdfire slot=4 hostage=256 target=3

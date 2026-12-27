@@ -1,0 +1,16 @@
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_office setting=""
+===H48-STATUS 
+TFVIPTEST multiplayer status: ok mode=hostage-rescue (no VIP round, no VIP)
+===H48-SPAWN 
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT hostage-ban player=1 slot=flash weapon=weapon_flashbang
+TFVIPTEST multiplayer banspawn: ok holds=weapon_glock18,weapon_knife active=weapon_glock18 wrong=none
+===H48-PICKUP 
+TFLOADOUT hostage-ban refused player=1 weapon=weapon_ak47 via=pickup
+TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_ak47 kind=weapon banned=1 taken=0 slot-freed=0
+TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_m4a1 kind=weapon banned=1 taken=0 slot-freed=0
+TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_m61 kind=weapon banned=1 taken=0 slot-freed=0
+TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_mp5navy kind=weapon banned=0 taken=1 slot-freed=0
+TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_m3 kind=weapon banned=0 taken=1 slot-freed=1
+TFVIPTEST multiplayer banpickup: ok player=1 weapon=weapon_ak47 kind=armoury banned=1 taken=0 slot-freed=1
