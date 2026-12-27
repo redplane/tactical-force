@@ -1,0 +1,44 @@
+P15cm.7b: Special Force bots fetch hostages early; skip the flank on a planted bomb when it is too slow (Should)
+
+DECIDED BY THE HUMAN 2026-12-27 after the P15cm.7 evidence (0 rescue wins in natural 5 v 5 play on cs_office and cs_italy at 5:00, before and
+after P15cm.7; bomb retakes did not improve): the human said "Do it, I only care about the final result", the two changes below are the agreed fix.
+Decisions: ../proposal.md section 8, H46 and H47. Features: ../features.md (F15cm.7). Depends on: P15cm.7 (fork tf-base-401).
+Single-player / multiplayer: multiplayer (bots).
+
+USER STORY
+As a player with bots, I want the Special Force bots to reach and call the hostages before the big firefights at the hostage rooms decide the round,
+and I want them not to waste a planted bomb's 45 seconds on a flank that cannot arrive in time.
+
+CHANGE 1 (H46): Special Force bots fetch hostages early
+- At the start of a hostage round the Special Force bots head for the hostages straight away, so they reach and call hostages before the big fights
+  near the hostage rooms.
+- The P15cm.7 flank / distract plan is kept for the case where the Rebels already hold the room.
+- Not changed: DecideHostage (the pure task decision), the trait chances, the coward flee rule, the hostage follow behaviour, H37 (Rebels fire through
+  hostages, Special Force holds fire).
+
+CHANGE 2 (H47): skip the flank on a planted bomb when it is too slow
+- When Special Force retakes a planted bomb it uses the flank plan only when the flankers can still arrive and defuse in time; otherwise everyone goes
+  straight in.
+- Not changed: the P15o defuser rules and DefuseFeasible.
+
+CHANGE 3 (H48): Rebels carry only close-range weapons in a hostage round (added 2026-12-27)
+- In a hostage rescue round only (Mode::HostageRescue: cs_ maps in Default and Ghost, or tf_mode hostage) a Rebel may carry only: secondary weapons,
+  shotguns, sub machine guns, the knife and the ballistic shield. No other primary (rifles, sniper rifles, machine guns, ...) and no grenade of any kind.
+- A Rebel whose loadout holds a banned item spawns with the rest of his loadout, without the banned item (no swap), as the as_ VIP ban. Picking up a
+  banned weapon (ground, weaponbox, armoury) is refused. give and the test commands stay as they are. Humans and bots alike, single-player and multiplayer.
+- One pure rule by weapon class (so a new weapon falls into it automatically), pinned by a self-test over every registry weapon. Rebel bots never choose,
+  take or want a banned weapon.
+- Special Force and every other mode are unchanged.
+
+ACCEPTANCE CRITERIA
+- Given a hostage round that has just gone live, then the Special Force bots set off at once (no start spread), no flank / distract plan is made, and a
+  bot that sees an enemy farther than 800 u (and was not hit in the last second) keeps walking to its hostage.
+- Given the early fetch window (45 s) has ended, or a Special Force bot has seen a Rebel within 12 m of a hostage group, then the early fetch is over for
+  the round and the P15cm.7 planner makes its plan for the bots that are not leading hostages.
+- Given a planted bomb, then the flank plan is made only when flank travel x 1.3 + the hold bot's walk + 5 s + the defuse time + 1 s is less than the bomb
+  time left; otherwise a skip line (`flank-too-slow`) is logged and every bot goes straight to the P15o defuse.
+
+ALWAYS
+- Self-tests of both pure rules (test build); the existing bot, bomb, hostage, nav, mode, npc, ghost, zombie, killmark and create-server self-tests stay green.
+- Evidence (test build): natural 5 v 5 bot play at the 5:00 default on cs_office and cs_italy before / after (completed rounds, rescue wins, eliminations,
+  clock run-outs, hostages rescued) and the bomb retake on de_ maps (rounds, planted, defused).
