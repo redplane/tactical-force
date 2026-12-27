@@ -1,0 +1,27 @@
+TFBOT exp-update map=de_aztec round=1 winner=rebel reason=sf-eliminated target=- events=death-sf=1@A rounds=1
+TFROUND end winner=rebel why=sf-eliminated round=1 score=1-0 t=124.8
+TFBOT exp-update map=de_aztec round=2 winner=sf reason=rebels-eliminated target=A events=death-rebel=3@A,death-sf=2@A,attackedNoPlant@A rounds=2
+TFROUND end winner=sf why=rebels-eliminated round=2 score=1-1 t=77.7
+TFBOT exp-update map=de_aztec round=3 winner=rebel reason=sf-eliminated target=- events=death-sf=1@B rounds=3
+TFROUND end winner=rebel why=sf-eliminated round=3 score=2-1 t=99.1
+TFBOT exp-update map=de_aztec round=4 winner=sf reason=rebels-eliminated target=A events=death-rebel=3@B,attackedNoPlant@A rounds=4
+TFROUND end winner=sf why=rebels-eliminated round=4 score=2-2 t=56.0
+TFBOT exp-update map=de_aztec round=5 winner=rebel reason=sf-eliminated target=- events=death-rebel=2@A,death-sf=3@A rounds=5
+TFROUND end winner=rebel why=sf-eliminated round=5 score=3-2 t=74.5
+TFBOT exp-update map=de_aztec round=6 winner=sf reason=rebels-eliminated target=B events=death-rebel=2@A,death-sf=1@A,attackedNoPlant@B rounds=6
+TFROUND end winner=sf why=rebels-eliminated round=6 score=3-3 t=114.7
+TFBOT exp-update map=de_aztec round=7 winner=sf reason=rebels-eliminated target=B events=death-rebel=2@A,death-sf=2@A,attackedNoPlant@B rounds=7
+TFROUND end winner=sf why=rebels-eliminated round=7 score=3-4 t=71.1
+TFBOTFLANK plan objective=bomb kind=flank bots=4 flankers=1 main=2245 second=2347 distinct=1
+TFBOTFLANK role slot=2 role=flank
+TFBOTFLANK role slot=4 role=distract
+TFBOTFLANK role slot=6 role=distract
+TFBOTFLANK role slot=8 role=distract
+TFBOTFLANK route hops=4 hold=yes hold-dist=548
+TFBOTFLANK push why=enemy-at-objective age=14.0 alive=1 nearest=664
+TFBOT exp-update map=de_aztec round=8 winner=rebel reason=target-bombed target=B events=death-rebel=4@B,death-sf=5@B,plant@B,explode@B rounds=8
+TFROUND end winner=rebel why=target-bombed round=8 score=4-4 t=99.8
+TFBOTFLANK end why=not-live age=45.1
+TFBOTFLANK skip objective=bomb why=no-start-node
+TFBOT exp-update map=de_aztec round=9 winner=sf reason=bomb-defused target=B events=death-rebel=2@A,death-rebel=1@B,death-sf=3@A,plant@B,defuse@B rounds=9
+TFROUND end winner=sf why=bomb-defused round=9 score=4-5 t=113.5

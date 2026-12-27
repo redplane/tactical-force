@@ -1,0 +1,5 @@
+Real build (dist\x64\tactical-force\bin\BUILD_KIND.txt = game), 2026-12-27, tf/p15cm7-bot-flank-distract:
+1. scripts\smoke-map.bat cs_office 45  ->  "smoke-map: build kind=game" / "logcheck: engine log OK (0 warnings)"
+2. listen server with 8 bots on cs_office, 85 s (st_smoke.cfg, TF_EXPECT_KIND=game, TF_INSTANCE, TF_LOADOUT_DIR scratch, TF_NO_MOUSE=1):
+   logcheck.py engine smoke-real-mp-engine.log --map cs_office --quiet  ->  "logcheck: engine log OK (0 warnings)"
+   Host_Error / Sys_Error lines in the log: 0 (the real game's engine.log is quiet: no TF lines, errors and the crash stack only)
