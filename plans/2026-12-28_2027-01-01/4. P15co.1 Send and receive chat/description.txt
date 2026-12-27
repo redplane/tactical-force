@@ -1,0 +1,58 @@
+Feature: F4 (P15co.1) Send and receive chat — Must
+Phase: P15co (in-game text chat)
+Depends on: none
+Source: plans/2026-12-28_2027-01-01/goal.md (section P15co, approved by the human 2026-12-27) and features.md
+
+Shared terms and rules (every P15co task):
+- **Multiplayer only.** In single-player Enter (or the Chat key) does nothing, no chat line is ever drawn, and nothing else changes (a smoke check
+  in every task). Bots exist only in multiplayer.
+- **Channels:** Everyone (every player on both teams and spectators) and Teammates (the sender's team only; the line starts with (TEAM)). In Free
+  For All and the classic mode there are no teams: Teammates is greyed out and everything goes to everyone. A spectator or a player with no team
+  reads and sends Everyone only. Dead players chat exactly like living ones (same channels, same readers, no tag).
+- **The server chooses the receivers**: an enemy's game is never sent a team line or a team-only note (anti-wallhack principle).
+- **Colours:** the sender's name in his real team's HUD colour (`tf_tdm_rules::HudColour`: Rebel 255 110 90, Special Force 110 165 255; the same
+  colours as the score and the kill feed in every game play, Ghost and Zombie included); Free For All and classic: HUD yellow for everyone;
+  server notes grey-green italics. Every bot line carries a **BOT** tag.
+- **Builds:** the chat, mute, notes and bot chat are in the real game; commands that make a bot speak, fill the history or fake a player exist
+  only in the test build. Evidence runs: test build (`TF_EXPECT_KIND=test`), `scripts\run.bat` at 1600x900, `TF_LOADOUT_DIR` set to a scratch
+  folder, multiplayer with bots; every PR also gets a real-build smoke run (quiet `engine.log`, no Host_Error). The engine is never edited.
+- Text strings and the look of the box are final only when the human approves screenshots (compare with the mock-up,
+  https://claude.ai/artifact/AiKNXBjwT4K4sm9ydMkxf9; local source `.tools/chat-design/project/`).
+
+User story: As a multiplayer player, I want to press Enter, choose Everyone or Teammates, type and send a line that the right players read in my team's colour, so that I can talk to the others without leaving the game.
+
+Acceptance criteria
+- Given a multiplayer game, when the player presses Enter (the default key of the Chat action), then the chat box opens on the channel he used last on this server (Everyone the first time), with the cursor in the text field.
+- Given Options > Controls, then it has a rebindable "Chat" row (default Enter); after rebinding, the new key opens the chat and Enter does nothing more for the chat. Enter no longer fires (`+attack` is no longer on Enter in the mod's defaults and is removed from Enter in an existing config); the `y` / `u` chat binds (`messagemode`, `messagemode2`) are removed and those keys no longer open any chat.
+- Given the box is open, when he presses Tab or clicks the "To:" button, then the channel switches Everyone / Teammates; in Free For All, classic, or as a spectator / player with no team, Teammates is greyed out and cannot be chosen.
+- Given the box is open, when he presses Enter, then the text is sent and the box closes; an empty or blank text just closes; Esc closes without sending. At most 127 characters can be typed (a counter shows n/127). Only Latin text (English letters, digits, punctuation) is accepted in this phase.
+- Given the box is open, then his keys type text only: he stops moving and shooting, the mouse cursor is free for the box's buttons, and the round goes on; when the box closes, control returns to the game (no key stuck down, no shot fired by the Enter that sent the line).
+- Given a line is sent to Everyone, then every connected player receives it; given a line is sent to Teammates, then only the sender's teammates receive it, starting with (TEAM); the server never sends it to an enemy (checked from the server log of receivers).
+- Given the box is closed, then the last 6 received lines float bottom-left above the health HUD and each fades out 12 s after it arrived.
+- Given a line arrives from another player (not his own), then a quiet tick (`misc/talk.wav`) plays.
+- Given a player sends more than 10 messages within 5 s, then the extra ones are refused and only he sees a short grey-green note ("You are sending messages too fast (at most 10 in 5 s). Wait a moment."); the old one-message-per-second limit is gone.
+- Given a bot line (made by a test-build command in this task), then it shows the BOT tag after the name.
+- Given a dedicated host types the new server command `tf_say <text>`, then it shows to everyone as a grey-green server note in the chat; the engine's own `say` keeps its stock console-only print (changed 2026-12-27: the engine owns `say` on a dedicated server and cannot be overridden without editing the engine).
+- The server writes one log line per chat line (sender, channel, number of receivers) in both builds.
+
+Edge cases
+- A line of exactly 127 characters is sent whole; pasting a longer text is cut at 127.
+- Text made only of spaces is not sent; leading / trailing spaces are trimmed.
+- Characters outside the accepted set are dropped (never shown as garbage, never crash).
+- A player who changes team mid-match: his next team line goes to his new team.
+- The box open while the player dies, a round restarts, the kill cam plays or the end-of-match vote opens: the box stays usable or closes cleanly, the text is never sent by accident, no key stays stuck.
+- Opening the chat with the console or the Esc menu open does nothing.
+- A player alone on the server can send to Everyone (he reads his own line).
+
+Out of scope: The open-box history and filter (P15co.2), mute (P15co.3), join / leave / loadout notes (P15co.4), bot chat logic (P15co.5, P15co.6); private messages; voice; Vietnamese input (later phase).
+
+Evidence (always)
+- Self-tests for the rules of this task (test build), passing.
+- A multiplayer run with bots (test build, TF_LOADOUT_DIR scratch, scripts\run.bat 1600x900) with screenshots of each visible behaviour and the
+  server log lines that prove who received what; for team lines, a second client or a log showing the enemy was not sent the line.
+- Single-player smoke: the Chat key does nothing, nothing else changes.
+- Real-build smoke run (quiet engine.log, no Host_Error).
+
+Change note (2026-12-27): the dedicated-server console criterion was reworded from the engine's `say` to the new server
+command `tf_say <text>`; on a dedicated server the engine's SV_ConSay_f owns `say`, cannot be overridden and only prints to consoles, and the
+engine is never edited (decided by the main session under the never-edit-the-engine rule; the human delegated intermediate approvals).
