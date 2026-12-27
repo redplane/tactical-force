@@ -1,0 +1,46 @@
+Feature: F8 (P15co.5) Bot chat: the host setting, rationing, reactions and zombie taunts — Must
+Phase: P15co (in-game text chat)
+Depends on: 4 (P15co.1)
+Source: plans/2026-12-28_2027-01-01/goal.md (section P15co, approved by the human 2026-12-27) and features.md
+
+Shared terms and rules (every P15co task):
+- **Multiplayer only.** In single-player Enter (or the Chat key) does nothing, no chat line is ever drawn, and nothing else changes (a smoke check
+  in every task). Bots exist only in multiplayer.
+- **Channels:** Everyone (every player on both teams and spectators) and Teammates (the sender's team only; the line starts with (TEAM)). In Free
+  For All and the classic mode there are no teams: Teammates is greyed out and everything goes to everyone. A spectator or a player with no team
+  reads and sends Everyone only. Dead players chat exactly like living ones (same channels, same readers, no tag).
+- **The server chooses the receivers**: an enemy's game is never sent a team line or a team-only note (anti-wallhack principle).
+- **Colours:** the sender's name in his real team's HUD colour (`tf_tdm_rules::HudColour`: Rebel 255 110 90, Special Force 110 165 255; the same
+  colours as the score and the kill feed in every game play, Ghost and Zombie included); Free For All and classic: HUD yellow for everyone;
+  server notes grey-green italics. Every bot line carries a **BOT** tag.
+- **Builds:** the chat, mute, notes and bot chat are in the real game; commands that make a bot speak, fill the history or fake a player exist
+  only in the test build. Evidence runs: test build (`TF_EXPECT_KIND=test`), `scripts\run.bat` at 1600x900, `TF_LOADOUT_DIR` set to a scratch
+  folder, multiplayer with bots; every PR also gets a real-build smoke run (quiet `engine.log`, no Host_Error). The engine is never edited.
+- Text strings and the look of the box are final only when the human approves screenshots (compare with the mock-up,
+  https://claude.ai/artifact/AiKNXBjwT4K4sm9ydMkxf9; local source `.tools/chat-design/project/`).
+
+User story: As a player on a server with bots, I want the bots to react and joke now and then in the chat, never flooding it, and as a host I want to turn that down or off, so that a bot match feels alive.
+
+Acceptance criteria
+- Given the host setting "Bot chat" (On / Team plans only / Off, default On) as a Create Server row saved like the others and as a server setting for a dedicated server, then On allows plans and reactions, Team plans only allows only team plan lines (P15co.6), Off silences every bot line. There is no client setting.
+- Given On, then bots say reactions to Everyone, each with the BOT tag: a kill or a lucky kill, being killed, round won / lost, "gg" at the end of a match, a greeting when it joins, a joke now and then while waiting, a weather remark when the map's plan has rain, snow or night.
+- Given an event that could make a bot react, then it speaks only with a chance of about 1 in 4, at most 2 reactions per minute for the whole server, and never in its first 5 s after spawn.
+- Given a Zombie match, then zombie-side bots say only a few short zombie-flavoured taunts to Everyone (no tactical plan lines, no human-style reactions); human-side bots react as usual.
+- Given the lines, then they are our own English lines in a data file of the mod (several per event, picked at random, the same line not twice in a row by the same bot); SyPB's chat (https://github.com/CCNHsK-Dev/SyPB) is the reference for when and how bots chat, not for its text. The full list is approved by the human before it ships.
+- Bots never answer what humans type in this phase.
+- The rates are tuned on a 10-bot match; the tuned numbers and a chat log of a whole match are shown to the human.
+
+Edge cases
+- The data file missing or broken: bots stay silent, the game runs, one log line says why.
+- A setting changed during a match applies from the next line.
+- 32 players with many bots: the server-wide limit still holds.
+- A muted bot's reactions are hidden for the muter (P15co.3).
+
+Out of scope: Team plan lines (P15co.6); replies to humans; voice lines; translations.
+
+Evidence (always)
+- Self-tests for the rules of this task (test build), passing.
+- A multiplayer run with bots (test build, TF_LOADOUT_DIR scratch, scripts\run.bat 1600x900) with screenshots of each visible behaviour and the
+  server log lines that prove who received what; for team lines, a second client or a log showing the enemy was not sent the line.
+- Single-player smoke: the Chat key does nothing, nothing else changes.
+- Real-build smoke run (quiet engine.log, no Host_Error).
