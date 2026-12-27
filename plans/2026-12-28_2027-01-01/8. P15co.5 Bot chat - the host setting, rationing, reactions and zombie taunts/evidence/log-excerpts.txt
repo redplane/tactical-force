@@ -1,0 +1,183 @@
+== self-tests (test build, after merging master): tf_bot_chat_selftest and tf_create_server_selftest ==
+TFBOTCHATTEST tf_bot_chat_selftest: passed=103 failed=0
+tf_create_server_selftest: 156 passed, 0 failed
+
+== every group through the gates (tf_dev_bot_chat say <slot> <event> force; chance 1): the line, then the TFCHAT receivers line (bot=1) ==
+TFBOTCHAT state setting=on file=ok window=0/2 chance=1.00 queued=0 sent=skipped=setting:0 spawn-quiet:0 chance:0 server-window:0 no-lines:0 disconnected:0 side:0 dropped:0 
+TFBOTCHAT dev say slot=2 event=greeting force=1 queued=1
+TFBOTCHAT dev say slot=3 event=kill force=1 queued=1
+TFBOTCHAT dev say slot=4 event=lucky-kill force=1 queued=1
+TFBOTCHAT line bot=3 kind=reaction event=kill channel=all text="That one was clean." t=11.0
+TFCHAT say from=3 chatid=3512595067 bot=1 channel=all team=sf to=1 slots=1 len=19 why=bot text="That one was clean."
+TFBOTCHAT dev say slot=2 event=killed force=1 queued=1
+TFBOTCHAT dev say slot=3 event=round-won force=1 queued=1
+TFBOTCHAT line bot=2 kind=reaction event=greeting channel=all text="Hey there, ready to play." t=11.7
+TFCHAT say from=2 chatid=2305744463 bot=1 channel=all team=rebel to=1 slots=1 len=25 why=bot text="Hey there, ready to play."
+TFBOTCHAT dev say slot=4 event=round-lost force=1 queued=1
+TFBOTCHAT line bot=4 kind=reaction event=lucky-kill channel=all text="I meant to do that. Honest." t=12.5
+TFCHAT say from=4 chatid=2235152558 bot=1 channel=all team=rebel to=1 slots=1 len=27 why=bot text="I meant to do that. Honest."
+TFBOTCHAT dev say slot=2 event=match-end force=1 queued=1
+TFBOTCHAT dev say slot=3 event=waiting force=1 queued=1
+TFBOTCHAT line bot=4 kind=reaction event=round-lost channel=all text="Next round, then." t=13.3
+TFCHAT say from=4 chatid=2235152558 bot=1 channel=all team=rebel to=1 slots=1 len=17 why=bot text="Next round, then."
+TFBOTCHAT line bot=2 kind=reaction event=killed channel=all text="Ouch." t=13.3
+TFCHAT say from=2 chatid=2305744463 bot=1 channel=all team=rebel to=1 slots=1 len=5 why=bot text="Ouch."
+TFBOTCHAT dev say slot=4 event=weather-rain force=1 queued=1
+TFBOTCHAT line bot=3 kind=reaction event=round-won channel=all text="We take this one. Keep it up." t=14.4
+TFCHAT say from=3 chatid=3512595067 bot=1 channel=all team=sf to=1 slots=1 len=29 why=bot text="We take this one. Keep it up."
+TFBOTCHAT line bot=3 kind=reaction event=waiting channel=all text="If I had a coin for every missed shot, I could buy a better gun." t=14.4
+TFCHAT say from=3 chatid=3512595067 bot=1 channel=all team=sf to=1 slots=1 len=64 why=bot text="If I had a coin for every missed shot, I could buy a better gun."
+TFBOTCHAT line bot=3 kind=reaction event=greeting channel=all text="Hello everyone." t=14.5
+TFCHAT say from=3 chatid=3512595067 bot=1 channel=all team=sf to=1 slots=1 len=15 why=bot text="Hello everyone."
+TFBOTCHAT line bot=2 kind=reaction event=match-end channel=all text="gg everyone" t=14.6
+TFCHAT say from=2 chatid=2305744463 bot=1 channel=all team=rebel to=1 slots=1 len=11 why=bot text="gg everyone"
+TFBOTCHAT dev say slot=2 event=weather-snow force=1 queued=1
+TFBOTCHAT dev say slot=3 event=weather-night force=1 queued=1
+TFBOTCHAT line bot=2 kind=reaction event=weather-snow channel=all text="Nice snow. Too bad I cannot build a snowman." t=15.8
+TFCHAT say from=2 chatid=2305744463 bot=1 channel=all team=rebel to=1 slots=1 len=44 why=bot text="Nice snow. Too bad I cannot build a snowman."
+TFBOTCHAT line bot=3 kind=reaction event=weather-night channel=all text="Night mission. Stay close." t=16.2
+TFCHAT say from=3 chatid=3512595067 bot=1 channel=all team=sf to=1 slots=1 len=26 why=bot text="Night mission. Stay close."
+TFBOTCHAT line bot=4 kind=reaction event=weather-rain channel=all text="At least the rain keeps things cool." t=16.3
+TFCHAT say from=4 chatid=2235152558 bot=1 channel=all team=rebel to=1 slots=1 len=36 why=bot text="At least the rain keeps things cool."
+TFBOTCHAT dev say slot=4 event=weather-storm force=1 queued=1
+TFBOTCHAT skip bot=2 event=zombie-taunt why=side
+TFBOTCHAT dev say slot=2 event=zombie-taunt force=1 queued=0
+TFBOTCHAT skip bot=4 event=greeting why=server-window
+TFBOTCHAT skip bot=3 event=flank why=setting
+TFBOTCHAT dev say slot=3 event=flank force=1 queued=0
+TFBOTCHAT state setting=on file=ok window=2/2 chance=1.00 queued=2 sent=kill:1 lucky-kill:1 killed:1 round-won:1 round-lost:1 match-end:1 greeting:2 waiting:1 weather-rain:1 weather-snow:1 weather-night:1 skipped=setting:1 spawn-quiet:0 chance:0 server-window:
+TFBOTCHAT line bot=2 kind=reaction event=greeting channel=all text="Good luck, have fun." t=18.7
+TFCHAT say from=2 chatid=2305744463 bot=1 channel=all team=rebel to=1 slots=1 len=20 why=bot text="Good luck, have fun."
+
+== Zombie match, 10 bots: zombie-side bots say only taunts, human-side bots greet; zombie-side greeting / killed / round events are skip why=side ==
+TFZOMBIE zombify player=3 class=zombie-classic health=8000 why=first
+TFZOMBIE zombify player=10 class=zombie-classic health=8000 why=first
+TFBOTCHAT line bot=4 kind=reaction event=greeting channel=all text="Good luck, have fun." t=74.9
+TFBOTCHAT line bot=7 kind=reaction event=greeting channel=all text="Hi all." t=74.9
+TFBOTCHAT skip bot=10 event=greeting why=side
+TFBOTCHAT skip bot=3 event=greeting why=side
+TFBOTCHAT skip bot=3 event=weather-rain why=side
+TFBOTCHAT skip bot=10 event=weather-rain why=side
+TFZOMBIE zombify player=8 class=zombie-classic health=2500 why=infect
+TFZOMBIE zombify player=9 class=zombie-classic health=2500 why=infect
+TFZOMBIE zombify player=7 class=zombie-classic health=2500 why=infect
+TFBOTCHAT line bot=3 kind=reaction event=zombie-taunt channel=all text="Come closer, human." t=135.2
+TFBOTCHAT line bot=7 kind=reaction event=zombie-taunt channel=all text="You cannot run forever." t=140.6
+TFBOTCHAT skip bot=9 event=round-lost why=side
+TFBOTCHAT skip bot=8 event=round-lost why=side
+TFBOTCHAT skip bot=3 event=round-lost why=side
+TFBOTCHAT skip bot=7 event=round-lost why=side
+TFBOTCHAT skip bot=10 event=round-lost why=side
+TFZOMBIE zombify player=1 class=zombie-classic health=8000 why=first
+TFZOMBIE zombify player=7 class=zombie-classic health=8000 why=first
+TFBOTCHAT line bot=7 kind=reaction event=zombie-taunt channel=all text="Grraaah!" t=214.4
+TFZOMBIE zombify player=10 class=zombie-classic health=2500 why=infect
+TFBOTCHAT line bot=7 kind=reaction event=zombie-taunt channel=all text="Fresh meat!" t=227.5
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=infect
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=infect
+TFBOTCHAT state setting=on file=ok window=2/2 chance=1.00 queued=0 sent=greeting:2 zombie-taunt:4 skipped=setting:0 spawn-quiet:0 chance:0 server-window:29 no-lines:0 disconnected:0 side:9 dropped:0 
+
+== Weather: a forced rain plan, every bot is offered weather-rain exactly once per map (all refused here by the full window at chance 1) ==
+TFWEATHER map=de_dust2_cz family=open time=original sky=tf_overcast1 precip=none fog=dense storm=0 seed=38995 why=random
+TFWEATHER map=de_dust2_cz family=open time=dusk sky=tf_overcast1 precip=rain fog=dense storm=0 seed=60213 why=forced
+TFBOTCHAT skip bot=4 event=weather-rain why=server-window
+TFBOTCHAT skip bot=3 event=weather-rain why=server-window
+TFBOTCHAT skip bot=7 event=weather-rain why=server-window
+TFBOTCHAT skip bot=2 event=weather-rain why=server-window
+TFBOTCHAT skip bot=5 event=weather-rain why=server-window
+TFBOTCHAT skip bot=6 event=weather-rain why=server-window
+TFBOTCHAT state setting=on file=ok window=2/2 chance=1.00 queued=0 sent=greeting:2 waiting:2 skipped=setting:0 spawn-quiet:0 chance:0 server-window:26 no-lines:0 disconnected:0 side:0 dropped:0 
+
+== Host setting: plans -> off -> on in the middle of the match -> junk word (LOUD = on, logged once) ==
+TFBOTCHAT setting=on
+TFBOTCHAT setting=plans
+===SETTING plans 
+TFBOTCHAT skip bot=2 event=waiting why=setting
+TFBOTCHAT skip bot=3 event=waiting why=setting
+TFBOTCHAT skip bot=4 event=waiting why=setting
+TFBOTCHAT skip bot=5 event=waiting why=setting
+TFBOTCHAT state setting=plans file=ok window=0/2 chance=1.00 queued=0 sent=skipped=setting:4 spawn-quiet:0 chance:0 server-window:0 no-lines:0 disconnected:0 side:0 dropped:0 
+TFCHAT script t=41.2 cmd=echo ===SETTING off
+===SETTING off 
+TFBOTCHAT skip bot=2 event=greeting why=setting
+TFBOTCHAT dev say slot=2 event=greeting force=1 queued=0
+TFBOTCHAT skip bot=2 event=waiting why=setting
+TFBOTCHAT skip bot=3 event=waiting why=setting
+TFBOTCHAT skip bot=4 event=waiting why=setting
+TFBOTCHAT skip bot=5 event=waiting why=setting
+TFBOTCHAT state setting=off file=ok window=0/2 chance=1.00 queued=0 sent=skipped=setting:9 spawn-quiet:0 chance:0 server-window:0 no-lines:0 disconnected:0 side:0 dropped:0 
+TFCHAT script t=61.1 cmd=echo ===SETTING on mid-match
+===SETTING on mid-match 
+TFBOTCHAT dev say slot=3 event=kill force=1 queued=1
+TFBOTCHAT line bot=3 kind=reaction event=kill channel=all text="That one was clean." t=128.3
+TFBOTCHAT line bot=2 kind=reaction event=waiting channel=all text="If I had a coin for every missed shot, I could buy a better gun." t=144.1
+TFBOTCHAT line bot=3 kind=reaction event=waiting channel=all text="I am not lost. I am taking the scenic route." t=144.4
+TFBOTCHAT state setting=on file=ok window=2/2 chance=1.00 queued=0 sent=kill:1 waiting:2 skipped=setting:9 spawn-quiet:0 chance:0 server-window:2 no-lines:0 disconnected:0 side:0 dropped:0 
+TFCHAT script t=81.0 cmd=echo ===SETTING junk
+===SETTING junk 
+TFBOTCHAT setting unknown="LOUD" -> on
+TFBOTCHAT dev say slot=3 event=killed force=1 queued=1
+TFBOTCHAT line bot=3 kind=reaction event=killed channel=all text="Not my round." t=149.2
+TFBOTCHAT state setting=on file=ok window=2/2 chance=1.00 queued=0 sent=kill:1 killed:1 waiting:2 skipped=setting:9 spawn-quiet:0 chance:0 server-window:6 no-lines:0 disconnected:0 side:0 dropped:0 
+
+== Data file missing / broken / empty: the bots stay silent, the game runs, one log line says why ==
+-- missing:
+TFBOTCHAT file missing why="missing" (the bots stay silent)
+TFBOTCHAT setting=on
+TFBOTCHAT skip bot=2 event=kill why=no-lines
+TFBOTCHAT dev say slot=2 event=kill force=1 queued=0
+TFBOTCHAT skip bot=3 event=greeting why=no-lines
+TFBOTCHAT dev say slot=3 event=greeting force=1 queued=0
+TFBOTCHAT state setting=on file=none why=missing window=0/2 chance=1.00 queued=0 sent=skipped=setting:0 spawn-quiet:0 chance:0 server-window:0 no-lines:2 disconnected:0 side:0 dropped:0 
+-- broken:
+TFBOTCHAT file broken why="broken" (the bots stay silent)
+TFBOTCHAT setting=on
+TFBOTCHAT skip bot=2 event=kill why=no-lines
+TFBOTCHAT dev say slot=2 event=kill force=1 queued=0
+TFBOTCHAT skip bot=3 event=greeting why=no-lines
+TFBOTCHAT dev say slot=3 event=greeting force=1 queued=0
+TFBOTCHAT state setting=on file=none why=broken window=0/2 chance=1.00 queued=0 sent=skipped=setting:0 spawn-quiet:0 chance:0 server-window:0 no-lines:2 disconnected:0 side:0 dropped:0 
+-- no lines (valid file, empty group):
+TFBOTCHAT file ok groups=0 lines=0 dropped=0
+TFBOTCHAT setting=on
+TFBOTCHAT skip bot=2 event=kill why=no-lines
+TFBOTCHAT dev say slot=2 event=kill force=1 queued=0
+TFBOTCHAT skip bot=3 event=greeting why=no-lines
+TFBOTCHAT dev say slot=3 event=greeting force=1 queued=0
+TFBOTCHAT state setting=on file=ok window=0/2 chance=1.00 queued=0 sent=skipped=setting:0 spawn-quiet:0 chance:0 server-window:0 no-lines:2 disconnected:0 side:0 dropped:0 
+
+== Create Server: the Bot chat row (TFCREATESTATE botchat= / botchatrow=), the start, the server cvar, the menu again ==
+================================================================================
+================================================================================
+===A Create server: the Bot chat row , default On 
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=de_dust2_cz maps=43 rows=round roundtime=2:30 target=9 kills=- time=- bots=fill botkick=on botdiffrow=11 botdiff=Normal botchat=on botchatrow=12 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=
+===B a click on Team plans only 
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=de_dust2_cz maps=43 rows=round roundtime=2:30 target=9 kills=- time=- bots=fill botkick=on botdiffrow=11 botdiff=Normal botchat=plans botchatrow=12 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegr
+===C a click on Off , then start the server 
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=de_dust2_cz maps=43 rows=round roundtime=2:30 target=9 kills=- time=- bots=fill botkick=on botdiffrow=11 botdiff=Normal botchat=off botchatrow=12 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey
+TFCREATE start team=auto map=de_dust2_cz play="Default" mode=default target=9 roundtime=2:30 kills=- time=- bots=fill botkick=on botdiff=normal spectate=team weather=random weathertime=random botchat=off players=8 cap=32 room="Tactical Force" password=empty
+===D server started from the row 
+"tf_bot_chat" is "off"
+TFBOTCHAT state setting=off file=ok window=0/2 chance=0.25 queued=0 sent=skipped=setting:12 spawn-quiet:0 chance:0 server-window:0 no-lines:0 disconnected:0 side:0 dropped:0 
+===E the menu again: the saved value is back 
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=de_dust2_cz maps=43 rows=round roundtime=2:30 target=9 kills=- time=- bots=fill botkick=on botdiffrow=11 botdiff=Normal botchat=off botchatrow=12 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=de_dust2_cz maps=43 rows=round roundtime=2:30 target=9 kills=- time=- bots=fill botkick=on botdiffrow=11 botdiff=Normal botchat=on botchatrow=12 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=
+================================================================================
+================================================================================
+
+== Single-player: Chat key refused, bots refused, no bot chat state ==
+TFBOTCHAT file ok groups=13 lines=90 dropped=0
+TFBOTCHAT setting=on
+===SP 
+TFBOTCHAT state setting=on file=ok window=0/2 chance=0.25 queued=0 sent=skipped=setting:0 spawn-quiet:0 chance:0 server-window:0 no-lines:0 disconnected:0 side:0 dropped:0 
+TFCHAT script armed steps=6
+TFCHAT script t=1.2 cmd=tf_chat
+TFCHAT client open refused why=singleplayer
+TFCHAT script t=2.0 cmd=tf_dev_chat state
+TFCHATSTATE alpha=0.00 history=0 floating=0 channel=all open=0 teams=0 own=0 session=0 chatid=0 slot=0 speed=0
+TFCHAT script t=3.2 cmd=tf_bot_add t normal
+TFBOT add refused why=singleplayer
+TFCHAT script t=4.2 cmd=tf_dev_bot_chat state
+
+== Real build smoke (quiet engine.log): scripts\maps\logcheck.py engine --quiet ==
+logcheck: engine log OK (0 warnings); no Host_Error / Sys_Error; the 24 "Could not load model" lines are dev-asset models (c4, awp, famas p_ models, 556nato shells) not imported on this machine, the same with or without this change

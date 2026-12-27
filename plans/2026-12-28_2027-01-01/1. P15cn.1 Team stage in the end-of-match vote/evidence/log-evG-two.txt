@@ -1,0 +1,32 @@
+TFMAPVOTETEST on_connect armed after=30.0
+TFMAPVOTETEST summary passed=0 failed=0
+TFMAPVOTETEST on_connect player=4 at=15.1
+Falcon was kicked
+TFVOTE begin humans=2 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Default resultEnd=49.2
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie seconds=10
+TFVOTE vote player=4 stage=play option=1
+TFVOTE vote player=1 stage=play option=1
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Default counts=2,0,0,0,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,cs_italy,cs_office_cz,de_piranesi_cz,de_storm,de_torn_cz seconds=12 current=shown
+TFVOTE vote player=4 stage=map option=1
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=2,0,0,0,0,0 why=votes
+TFVOTE stage=team map=de_dust2_cz play=Default mode=bomb-defuse options=Rebel,Special Force,Random seconds=10
+TFVOTE vote player=4 stage=team option=2 order=1
+TFVOTE vote player=1 stage=team option=1 order=2
+TFVOTE vote player=1 stage=team option=3 order=3
+TFVOTE close stage=team why=all-voted
+TFVOTE team player=1 userid=1 pick=random order=3
+TFVOTE team player=4 userid=4 pick=sf order=1
+TFVOTE result stage=team counts=0,1,1
+TFVOTE stage=weather map=de_dust2_cz play=Default times=random,original,dawn,dusk,night kinds=random,clear,rain,fog,storm seconds=10
+TFVOTE vote player=4 stage=weather option=1
+TFVOTE vote player=4 stage=weather option=6
+TFVOTE vote player=1 stage=weather option=1
+TFVOTE vote player=1 stage=weather option=6
+TFMAPVOTETEST status running=1 stage=weather options=Random,Original,Dawn,Dusk,Night,Random,Clear,Rain,Fog,Thunderstorm play=Default map=de_dust2_cz weather="" team=1 picks=1:random#3,4:sf#1
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE close stage=weather why=all-voted
+TFVOTE stage=show options=de_dust2_cz seconds=3
