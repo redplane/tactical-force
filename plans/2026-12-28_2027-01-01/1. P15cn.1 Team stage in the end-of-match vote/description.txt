@@ -1,0 +1,38 @@
+Feature: F1 (P15cn.1) The Team stage of the end-of-match vote — Must
+Phase: P15cn (vote for your team at the end of the match, with auto-balance)
+Depends on: none
+Source: plans/2026-12-28_2027-01-01/goal.md (approved by the human 2026-12-28) and features.md
+
+Vote order after this phase: result -> Game play -> Map -> Team (only for a winning game play with teams: Default, Team Deathmatch, Ghost)
+-> Weather (unless the host's weather is Off) -> the winning choices shown -> level change.
+Multiplayer only; single-player is unaffected. Bots never vote and never get a message, but count for balance.
+
+User story: As a human player at the end of a multiplayer match, I want to vote for the team I will play on in the next match, so that I do
+not have to go back to the menu or take whatever team I am given.
+
+Acceptance criteria
+- Given the game play that won stage 1 is Default, Team Deathmatch or Ghost, when the Map stage closes, then a "Team" stage opens before the
+  Weather stage (or before the winning choices when the Weather stage is skipped).
+- Given the winning game play is Free For All, classic or Zombie, when the Map stage closes, then no Team stage runs and the vote goes on to
+  Weather (or to the winning choices) exactly as today.
+- Given the Team stage is open, then it shows three tiles, Rebel, Special Force and Random, each with its live vote count; for Ghost the first
+  two read "Ghosts (Rebel)" and "Special Force"; there is no Spectator tile.
+- Given the Team stage is open, when 10 s pass, then it closes; when every connected human has voted, then it closes 1 s later and the later
+  stages move up by the same time (as the other stages do).
+- Given a human picks a tile and then another, then only his last pick counts and the time of his last pick is kept (used by F2's "voted last").
+- Given a human picks Random, then he is treated as if he had not voted.
+- Given the vote reaches the winning-choices screen after a Team stage, then each human sees "your team: <team>" (the team decided for him by
+  F2, including a move) beside the next map and weather; a human who reached it with no Team stage sees no team line.
+- Given bots are in the match, then bots never vote and are not counted when deciding that "every human has voted".
+- The server logs the stage opening and closing and each human's final pick, so an evidence run can check them.
+
+Edge cases
+- No human connected: the stage closes at once (or is skipped) like the other stages with no voters.
+- A human disconnects during the stage: his pick is dropped; the early close counts only connected humans.
+- A human connects during the vote: he can vote in the Team stage if it is still open.
+- A Ghost / Team Deathmatch / Default vote whose Weather stage is skipped (host weather Off): Team still runs, then the winning choices.
+
+Out of scope: changing team during a match; Spectator; a team vote in Free For All, classic or Zombie; single-player.
+
+Evidence: multiplayer with bots (test build, TF_LOADOUT_DIR set to a scratch folder), covering Default, Team Deathmatch, Ghost, and a
+Free For All / Zombie win (no Team stage); single-player checked unchanged; a real-build smoke run for the PR.

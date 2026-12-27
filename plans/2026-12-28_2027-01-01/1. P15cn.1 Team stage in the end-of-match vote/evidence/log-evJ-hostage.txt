@@ -1,0 +1,26 @@
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Default resultEnd=11.7
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie seconds=10
+TFVOTE vote player=1 stage=play option=1
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Default counts=1,0,0,0,0 why=votes
+TFVOTE stage=map options=cs_italy_cz,cs_747,cs_italy,de_chateau,de_piranesi,de_piranesi_cz seconds=12 current=shown
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=cs_italy_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=team map=cs_italy_cz play=Default mode=hostage-rescue options=Rebel,Special Force,Random seconds=10
+TFVOTE refuse player=2 why=bot
+TFVOTE refuse player=3 why=bot
+TFMAPVOTETEST bots: ok bots tried=2 option=1 accepted=0
+TFVOTE vote player=1 stage=team option=2 order=1
+TFVOTE vote player=1 stage=team option=1 order=2
+TFVOTE close stage=team why=all-voted
+TFVOTE team player=1 userid=1 pick=rebel order=2
+TFVOTE result stage=team counts=1,0,0
+TFVOTE stage=weather map=cs_italy_cz play=Default times=random,original,dawn,dusk,night kinds=random,clear,rain,snow,fog,storm seconds=10
+TFVOTE vote player=1 stage=weather option=1
+TFVOTE vote player=1 stage=weather option=6
+TFMAPVOTETEST your_team="Rebel"
+TFMAPVOTETEST summary passed=1 failed=0
+TFVOTE close stage=weather why=all-voted
+TFVOTE stage=show options=cs_italy_cz seconds=3
