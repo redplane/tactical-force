@@ -1,0 +1,73 @@
+== run A: host Rebel + bot joins/leaves + second client Ten (Special Force, an ENEMY of the host): who was told what
+TFCHAT note audience=all subject=1 to=1 slots=1 text="Player joined the Rebels."
+TFCHAT note audience=all subject=2 to=1 slots=1 text="Papa joined the Rebels."
+TFCHAT note audience=all subject=3 to=2 slots=1,3 text="Player (1) joined Special Force."
+TFCHAT note audience=all subject=2 to=2 slots=1,3 text="Papa left the game."
+TFCHAT note audience=all subject=2 to=2 slots=1,3 text="Romeo joined Special Force."
+TFLOADOUT change player=3 verdict=allowed dist=5.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFCHAT note audience=one subject=3 to=1 slots=3 text="You now use Loadout 2: AK-47, Glock 18, M61, Knife"
+TFCHAT note audience=team subject=3 to=0 slots= text="Ten changed loadout: AK-47, Glock 18"
+TFLOADOUT change player=3 verdict=allowed dist=5.0 weapon-used=0 mode=bomb-defuse sp=0 applied=0 same=1
+TFLOADOUT change player=3 verdict=allowed dist=5.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFCHAT note audience=one subject=3 to=1 slots=3 text="You now use Loadout 1: AK-47, Knife"
+TFCHAT note audience=team subject=3 to=0 slots= text="Ten changed loadout: AK-47"
+TFLOADOUT change player=3 verdict=allowed dist=5.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFCHAT note audience=one subject=3 to=1 slots=3 text="You now use Loadout 2: AK-47, Glock 18, M61, Knife"
+TFCHAT note audience=team subject=3 to=0 slots= text="Ten changed loadout: AK-47, Glock 18"
+TFLOADOUT change player=3 verdict=allowed dist=5.0 weapon-used=0 mode=bomb-defuse sp=0 applied=0 same=1
+TFCHAT note audience=all subject=3 to=2 slots=1,3 text="Ten left the game."
+TFCHAT leave-skip slot=2 why=level-change
+
+== run A host history: the muted player's join note is flagged muted=1 (hidden) after /mute ten; the box shows 7 lines
+TFCHATLINE 1 [23:43] kind=note muted=0 chatid=1 team=0 bot=0 from=1 teamid=0 name="" text="Player joined the Rebels."
+TFCHATLINE 2 [23:44] kind=note muted=0 chatid=3697136221 team=0 bot=0 from=2 teamid=0 name="" text="Papa joined the Rebels."
+TFCHATLINE 3 [23:44] kind=note muted=1 chatid=3 team=0 bot=0 from=3 teamid=0 name="" text="Player (1) joined Special Force."
+TFCHATLINE 4 [23:45] kind=note muted=0 chatid=3697136221 team=0 bot=0 from=2 teamid=0 name="" text="Papa left the game."
+TFCHATLINE 5 [23:45] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Player (1) changed name to Ten"
+TFCHATLINE 6 [23:45] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Papa changed name to Romeo"
+TFCHATLINE 7 [23:45] kind=note muted=0 chatid=3077433249 team=0 bot=0 from=2 teamid=0 name="" text="Romeo joined Special Force."
+TFCHATLINE 8 [23:46] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="You muted Ten. Their messages are hidden."
+TFCHATMENUHISTORY count=7 rows=7 visible=11 offset=0 atBottom=1 first="Player joined the Rebels." last="You muted Ten. Their messages are hidden."
+
+== run B: two bots on Special Force so the second client lands on the host's team (Rebel): teammates are told, the refused change only himself
+TFCHAT note audience=all subject=1 to=1 slots=1 text="Player joined the Rebels."
+TFCHAT note audience=all subject=3 to=1 slots=1 text="Yankee left the game."
+TFCHAT note audience=all subject=4 to=2 slots=1,4 text="Player (1) joined the Rebels."
+TFLOADOUT change player=4 verdict=allowed dist=13.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFCHAT note audience=one subject=4 to=1 slots=4 text="You now use Loadout 2: AK-47, Glock 18, M61, Knife"
+TFCHAT note audience=team subject=4 to=1 slots=1 text="Ten changed loadout: AK-47, Glock 18"
+TFLOADOUT change player=4 verdict=allowed dist=13.0 weapon-used=0 mode=bomb-defuse sp=0 applied=0 same=1
+TFLOADOUT change player=4 verdict=not-playing dist=2977.3 weapon-used=0 mode=bomb-defuse sp=0 applied=0 same=0
+TFCHAT note audience=one subject=4 to=1 slots=4 text="Loadout 1 will be used at your next spawn"
+TFLOADOUT change player=1 verdict=allowed dist=29.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFCHAT note audience=one subject=1 to=1 slots=1 text="You now use Loadout 1: AK-47, Glock 18, M61, Knife"
+TFCHAT note audience=team subject=1 to=1 slots=4 text="Player changed loadout: AK-47, Glock 18"
+TFLOADOUT change player=4 verdict=allowed dist=29.0 weapon-used=0 mode=bomb-defuse sp=0 applied=1 same=0
+TFCHAT note audience=one subject=4 to=1 slots=4 text="You now use Loadout 2: AK-47, Glock 18, M61, Knife"
+TFCHAT note audience=team subject=4 to=1 slots=1 text="Ten changed loadout: AK-47, Glock 18"
+TFLOADOUT change player=4 verdict=not-playing dist=100.3 weapon-used=0 mode=bomb-defuse sp=0 applied=0 same=1
+TFCHAT note audience=one subject=4 to=1 slots=4 text="Loadout 3 will be used at your next spawn"
+TFLOADOUT change player=1 verdict=not-playing dist=29.0 weapon-used=0 mode=bomb-defuse sp=0 applied=0 same=1
+TFCHAT note audience=one subject=1 to=1 slots=1 text="Loadout 3 will be used at your next spawn"
+TFCHAT note audience=all subject=4 to=2 slots=1,4 text="Ten left the game."
+TFCHAT note audience=all subject=3 to=1 slots=1 text="Bravo joined the Rebels."
+
+== run B second client history
+TFCHATLINE 1 [23:49] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Player (1) changed name to Ten"
+TFCHATLINE 2 [23:50] kind=note muted=0 chatid=4 team=0 bot=0 from=4 teamid=0 name="" text="You now use Loadout 2: AK-47, Glock 18, M61, Knife"
+TFCHATLINE 3 [23:50] kind=note muted=0 chatid=4 team=0 bot=0 from=4 teamid=0 name="" text="Loadout 1 will be used at your next spawn"
+TFCHATLINE 4 [23:51] kind=note muted=0 chatid=1 team=0 bot=0 from=1 teamid=0 name="" text="Player changed loadout: AK-47, Glock 18"
+TFCHATLINE 5 [23:51] kind=note muted=0 chatid=4 team=0 bot=0 from=4 teamid=0 name="" text="You now use Loadout 2: AK-47, Glock 18, M61, Knife"
+TFCHATLINE 6 [23:51] kind=note muted=0 chatid=4 team=0 bot=0 from=4 teamid=0 name="" text="Loadout 3 will be used at your next spawn"
+
+== self-test
+TFCHATTEST tf_chat_selftest: passed=182 failed=0
+
+== run C: changelevel with the host and two bots: nobody is announced again (host carried, bots re-populated), no leave notes for the level change
+TFCHAT join-skip slot=1 why=carried
+TFCHAT join-skip slot=2 why=repopulate
+TFCHAT join-skip slot=3 why=repopulate
+TFCHAT leave-skip slot=2 why=level-change
+TFCHAT leave-skip slot=3 why=level-change
+TFCHAT note audience=all subject=1 to=1 slots=1 text="Player joined the Rebels."
+TFCHAT note audience=all subject=3 to=1 slots=1 text="Charlie joined Special Force."
