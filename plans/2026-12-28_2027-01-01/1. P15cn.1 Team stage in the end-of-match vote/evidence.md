@@ -39,3 +39,7 @@ Notes
 
 ## Real build
 Real build of the final state (`tf-base-403`, `BUILD_KIND` game): `scripts\smoke-map.bat de_dust2_cz 40` (single-player) `logcheck: engine log OK (0 warnings)`; a 4-player listen server with 2 bots (`+maxplayers 4 +tf_bot_quota 2`, `TF_EXPECT_KIND=game`) on `de_dust2_cz` and on `cs_italy_cz`, run to `quit`: `logcheck ... --quiet` OK, no Host_Error / Sys_Error. (The real build has no `tf_test_mapvote`, so the vote itself is evidenced in the test build above; the vote code is the same in both builds.)
+
+## Wording approval
+
+Approved by the human on 2026-12-28 ("Approve wording") from the screenshots C1, K2 and N1: the Team-stage title "Vote: your team", the context line, the tile sub-lines ("Placed on the smaller team"; Ghost "Invisible, hunted" / "Hunts the ghosts"), the "Your team: <label>" line and the moved-player message "Teams were uneven: you were moved to <label>" (engine centre text, y 0.30, colour 255 180 60, 5 s, plus one chat note). They are final.
