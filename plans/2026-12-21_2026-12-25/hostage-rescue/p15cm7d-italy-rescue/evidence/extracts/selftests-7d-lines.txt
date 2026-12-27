@@ -1,0 +1,58 @@
+PASS P15cm.7d ApproachNodeOk: near the zone with a clear walk is a candidate (also at the reach itself and right under it)
+PASS P15cm.7d ApproachNodeOk: farther than 10 m is not
+PASS P15cm.7d ApproachNodeOk: a wall in the way (no clear walk) is not, however near
+PASS P15cm.7d ApproachNodeOk: at most 64 u of height difference, up or down (another floor is not)
+PASS P15cm.7d ApproachNodeOk: a negative distance is no distance
+PASS P15cm.7d: the reach is 10 m, inside the 512 u of the nearest-node probe the followers use to find a node near the leader
+PASS P15cm.7d ApproachSpot: 0.45 of the half width from the middle, on the side away from the approach node
+PASS P15cm.7d ApproachSpot: no direction (the node is on the middle): the middle itself
+PASS P15cm.7d ApproachSpot: a big zone: at most 72 u from the middle
+PASS P15cm.7d ApproachSpot: no half width: the middle
+PASS P15cm.7d ApproachSpot: in a 128 u box the leader's spot and the follower 1.5 m behind him are inside, for 16 directions of the approach
+PASS P15cm.7d NarrowLink: a flat, wide, plain walk link is not narrow
+PASS P15cm.7d NarrowLink: a jump link is
+PASS P15cm.7d NarrowLink: a boost jump link is
+PASS P15cm.7d NarrowLink: a crouch-jump link is
+PASS P15cm.7d NarrowLink: a drop link is
+PASS P15cm.7d NarrowLink: a crouch link is
+PASS P15cm.7d NarrowLink: a step of 18 u up is (a hop)
+PASS P15cm.7d NarrowLink: a step of 18 u down is (a ledge)
+PASS P15cm.7d NarrowLink: a smaller step is not
+PASS P15cm.7d NarrowLink: a clear width below 76 u (a door) is
+PASS P15cm.7d NarrowLink: 76 u is wide enough for two
+PASS P15cm.7d NarrowLink: a width that was not measured counts as wide (only the link's own kind decides)
+PASS P15cm.7d LinkTurns: the first to ask holds the ticket
+PASS P15cm.7d LinkTurns: the holder asking again keeps it
+PASS P15cm.7d LinkTurns: the next two wait, both queued
+PASS P15cm.7d LinkTurns: another link has its own ticket (11 holds 3 -> 4 while he waits for 1 -> 2)
+PASS P15cm.7d LinkTurns: a released ticket is free at once
+PASS P15cm.7d LinkTurns: the holder across gives it back
+PASS P15cm.7d LinkTurns: the queue is first come first served (12 does not jump 11)
+PASS P15cm.7d LinkTurns: when the holder is across, the one waiting goes
+PASS P15cm.7d LinkTurns: inside the grace the holder still holds it
+PASS P15cm.7d LinkTurns: a holder that is not heard from for 0.75 s (dead, stuck, no longer following) loses it
+PASS P15cm.7d LinkTurns: a holder that holds it for 6 s (stuck on the link) loses it
+PASS P15cm.7d LinkTurns: waited 8 s: it goes
+PASS P15cm.7d LinkTurns: a waiter that stopped asking does not keep the others back
+PASS P15cm.7d LinkTurns: no entity (0 or less): no rule, no ticket
+PASS P15cm.7d LinkTurns: every slot busy: the new link gets no rule (go) rather than a wrong wait
+PASS P15cm.7d LinkTurns: a lapsed slot is reused for the new link
+PASS P15cm.7d LinkTurns: the queue is full and the link is held: wait
+PASS P15cm.7d LinkTurns: the queue is full and the link is free: go
+PASS P15cm.7d LinkTurns: an unknown link has no holder and no queue
+PASS P15cm.7d TurnName: go, wait, nothing for a bad value
+PASS P15cm.7d SpectateTextTop 1600x900: both lines end above the hostage frames
+PASS P15cm.7d SpectateTextTop 1600x900: never lower than the usual place, and the usual place when no counts are shown
+PASS P15cm.7d SpectateTextTop 1600x900: on the screen
+PASS P15cm.7d SpectateTextTop 1920x1080: both lines end above the hostage frames
+PASS P15cm.7d SpectateTextTop 1920x1080: never lower than the usual place, and the usual place when no counts are shown
+PASS P15cm.7d SpectateTextTop 1920x1080: on the screen
+PASS P15cm.7d SpectateTextTop 1024x768: both lines end above the hostage frames
+PASS P15cm.7d SpectateTextTop 1024x768: never lower than the usual place, and the usual place when no counts are shown
+PASS P15cm.7d SpectateTextTop 1024x768: on the screen
+PASS P15cm.7d SpectateTextTop 1280x720: both lines end above the hostage frames
+PASS P15cm.7d SpectateTextTop 1280x720: never lower than the usual place, and the usual place when no counts are shown
+PASS P15cm.7d SpectateTextTop 1280x720: on the screen
+PASS P15cm.7d SpectateTextTop 640x360: both lines end above the hostage frames
+PASS P15cm.7d SpectateTextTop 640x360: never lower than the usual place, and the usual place when no counts are shown
+PASS P15cm.7d SpectateTextTop 640x360: on the screen

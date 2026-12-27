@@ -1,0 +1,43 @@
+# P15cm.7d: make cs_italy rescuable by bots: implementation plan
+
+- **Task:** `p15cm7d-italy-rescue` (F15cm.7, after P15cm.7c, hl PR #464, fork `tf-base-410`). **Authority:** the human, 2026-12-28 ("Do it, I only care about the final result"), decision **H51** (`../proposal.md` section 8, added in this task). No approval gate: plan, implement, test, merge.
+- **Branches:** fork `redplane/PrimeXT` `tf/p15cm7d-italy-rescue` from `tf-base-410` (the latest tag when the work started: `git ls-remote --tags` showed 408, 409, 410), tag after the merge: `tf-base-413` (411 and 412 were taken meanwhile; fork PR #415, merge commit `bd62ac6a`); `hl` `features/p15cm7d-italy-rescue` bumps the `game/primext` gitlink and carries this folder and `proposal.md`. origin/main was merged into the hl branch first.
+- **Environment:** own worktree, fork and engine cloned standalone inside it, own `dist\x64`, `.tools\SDL2_VC` and `.tools\vcpkg-cache` copied from the main checkout, `TF_LOADOUT_DIR` a scratch folder, `TF_NO_MOUSE=1`, test build for rounds and self-tests, real build for the smoke runs.
+
+## What was measured first (the installed `cs_italy.pwf`; `evidence.md` section 1)
+
+`tf_dev_hostage_review` (test build, new) prints the graph as a hostage walks it, every zone and the route of every hostage to the rescue spot, link by link; `review probe` lists the links whose straight hull probe fails; `review nodes <z0> <z1>` lists nodes and links. On `cs_italy`: 429 nodes, 4 hostages (two in the street at z 0, two in an upstairs room at z 128), one rescue zone, a 128 u `info_hostage_rescue` box at (-688, -2000, -200) with **no waypoint inside** (12 nodes lie within 400 u of its middle, all with a clear straight walk to it). The 7c code looked for a node inside a zone, found none and searched to `NodeNearPoint` of the zone's middle (300 u, no check of reachability or component). The upstairs room's door node (381) carries the mapper's `kNodeNoHostage` flag; the room's strict exit is a one-way spur ending in drop links over a terrace parapet (237 -> 14, 385 -> 26). The 7c natural-play logs and the staged runs (five Special Force bots, no Rebel fights) of the unchanged build showed three failures: the hostages launched from the parapet top, "close to the target" after the hop, flew a frame and landed on the parapet again; a hostage standing within 16 u of a wall had no reachable node at all (`from=-1`); two leaders flipped between two approach nodes of the same zone.
+
+## Changes (fork `game/primext`)
+
+1. **The rescue spot of a zone with no waypoint inside (approach node).** `tf_hostage_rules::ApproachNodeOk`, `ApproachSpot`, `kApproachReach` (10 m), `kApproachRise` (64 u); `tf_hostage_server::MarkZoneGoals` takes a `stage` (deep, inside, **approach**, inside-any) instead of `bool deep`; `tf_bot_hostage_run.cpp`: the leader plans to the nearest approach node by route (`FindPathToAny`, the leader's hostage component), walks to it, then straight to the spot in the box on the side away from the approach (the followers arrive behind him, inside the box); arrival is tested at the height of a hostage's origin (`RescuePoint`, feet + 36: the box is 3D); the chosen spot is sticky (a slack of 150 cost units, never on the last stretch); a last stretch that does not bring him into the box within 8 s bans the node for 30 s (`TFBOTH lead ... by=approach`, `lead-approach`, `lead-approach-fail`).
+2. **The failing links, fixed in code.** (a) `tf_npc_move::ExecuteStyle`: a hostage's drop is launched only at a ledge (`LedgeAhead`); while the floor goes on it walks straight on, hops a step of 18 to 46 u, and at a wall or a body it slides along it instead of launching into it; a hostage that stands on a crate or a ledge right over the drop's node (within 24 u across, more than 36 u above it) steps off toward the first direction with a free hull and a ledge ahead (found in the last staged runs: one hostage landed on a crate over node 14 every half second for a whole round); (b) `tf_nav_world` `HullReach::Direct`: an agent narrower than 28 u (the hostage) is probed with its own hull (`TRACE_MONSTER_HULL`), so a hostage against a wall still finds its nodes; (c) the hostage link view (`HostageLinkCostImpl::Allowed`) also closes a link the hostages reported stuck (the components and the goal marking see it) and a plain walk link (no jump, no drop) that two bots found impassable (cs_italy 363 -> 21: bots and hostages failed it again and again); (d) **`ReviewStranding`**: the mapper's `kNodeNoHostage` flags stay respected (H23), but when a hostage of the map has no rescue spot in the graph it walks (the flag sits on the door of cs_italy's upstairs hostage room; a closed link can also strand a room in the middle of a round) the flags are advice for the rest of the map (at the round reset and every 3 s; `TFHOSTAGE stranded`, `NoHostageRelaxed`).
+3. **The crowd rule.** `tf_hostage_rules::NarrowLink` (jump, drop, crouch, a step of 18 u or more, a clear width under 76 u measured once per link with world traces: `tf_hostage_server::LinkNarrow`), `LinkTurns` (a ticket table per link: one holder, a queue of up to 6, a lapse after 0.75 s of silence, a hold of at most 6 s, a wait of at most 8 s, a full table means no rule), `kQueueBack` 72 u; `CNpcHostage::WaitForTurn` (a following hostage asks when its follower starts a narrow link near its start; a waiting one stands 72 u before the start, in the order it came; `TFHOSTAGE turn wait` / `turn go`). Shared hostage code: single-player and multiplayer.
+4. **The spectator text and the hostage counts never overlap.** `hud_panels::SpectateTextTop` (the text goes above the counts' frames while they are shown), used by `CHudSpectate::Draw`.
+
+| File | Change |
+|---|---|
+| `game_shared/tf_hostage_rules.{h,cpp}` | `ApproachNodeOk`, `ApproachSpot`, `NarrowLink`, `LinkTurns`, `TurnName`, constants |
+| `server/tf_hostage_server.{h,cpp}` | `MarkZoneGoals( stage )`, `RescuePoint`, `LinkNarrow`, `Turns`, `ReviewStranding`, `NoHostageRelaxed`, the link view (learned blocks, bot-closed plain links, the relaxed flag) |
+| `server/bot/tf_bot_hostage_run.cpp`, `server/bot/tf_bot.h` | the approach stage and the last stretch, the sticky spot, the arrival test at the hostage's height |
+| `server/npc/npc_hostage.{h,cpp}` | `WaitForTurn`, `EndTurn`, the relaxed flag in `BuildRoute` |
+| `server/npc/tf_npc_move.cpp` | the drop: `LedgeAhead`, `HullBlockedAhead`, slide at a wall |
+| `server/nav/tf_nav_world.cpp` | the reach probe of a narrow body |
+| `client/hud_panels.{h,cpp}`, `client/hud_spectate.cpp` | `SpectateTextTop` |
+| `client/tf_hostage_selftest.cpp` | `TestApproachNode`, `TestNarrowLink`, `TestLinkTurns`, `TestSpectateTextTop` |
+| `server/tf_hostage_test.cpp` | test build only: `tf_dev_hostage_review` (the evidence command) |
+| `TACTICAL_FORCE.md` | H51 |
+
+`hl`: gitlink bump, this folder, `proposal.md` (H51). No FGD, weapon, loadout, data file, database, environment variable or `tf_version.h` change. The `.pwf` is never edited.
+
+## Test cases
+
+`tf_hostage_selftest` (client DLL, test build): `TestApproachNode` (reach, rise, clear walk, negative distance, the spot in a 128 u box with 16 approach directions, no direction, a big zone, no half width), `TestNarrowLink` (every kind, the 18 u and 76 u edges, not measured), `TestLinkTurns` (first come, queue order, release, other link independent, grace, 6 s hold, 8 s wait, a waiter that left, bad entity, a full table, a full queue, unknown link, names), `TestSpectateTextTop` (five resolutions). **The execution code (the approach walk, the drop walk, the probe hull, the stranding review, the hostage wait) is not a pure rule: it is judged by natural play, staged runs and the debug lines.** Existing tests touched: none. Every existing self-test is run unchanged: `tf_bot`, `tf_bomb`, `tf_hostage`, `tf_nav`, `tf_navmesh` (`TestNavSourcePriority`), `tf_mode`, `tf_npc`, `tf_ghost`, `tf_zombie`, `tf_killmark`, `tf_create_server`.
+
+## Evidence
+
+Natural play as P15cm.7c (listen server, 10 bots, the host a Rebel killed every 12 s, the 5:00 default, `evidence/run_rounds.sh`, several instances in parallel): before = the `tf-base-410` build, after = this branch; at least 20 completed rounds on `cs_italy` and 15 on `cs_office` and `cs_747` per build; `evidence/tables7d.py` columns; a staged run (five Special Force bots, the host the only Rebel, god / notarget / noclip, so the clock ends the round: `evidence/st_staged.cfg`) that shows what the escort can do unopposed; the review output; screenshots (looked at); self-tests; the real-build smoke run (`scripts\smoke-map.bat`, logcheck) and a single-player smoke run on a cs_ map.
+
+## Deviations
+
+Recorded in `evidence.md` and the PR.
