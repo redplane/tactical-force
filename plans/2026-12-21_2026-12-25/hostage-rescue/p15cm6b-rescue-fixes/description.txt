@@ -1,0 +1,15 @@
+P15cm.6b: natural rescue fixes (follow-up of P15cm.6, hl PR #454, fork tf-base-399)
+
+Authority: the human pre-approved the hostage rescue work ("Do it, I only care about the final result"). A bug fix inside the approved design needs no approval.
+
+Problem. In natural play (10 bots, 5 v 5, no staging) 0 of 12 rounds on cs_office and cs_italy ended in a rescue (P15cm.6 evidence.md). Rescues happened only in staged runs.
+Causes named by the task:
+1. Follow deadlock (H43). Two waiting hostages block each other and both wait for ever ("TFHOSTAGE blocked ... action=wait for=20s"); a hostage with no route waits at any distance ("TFHOSTAGE wait ... why=no-route").
+   Wanted: a tie-break (the lower-priority one yields), never two hostages waiting for each other; a hostage stuck with no route falls back to something sensible (toward the leader, or the leader bot comes back). H43's intent stays (slide past, detour at most 2x, else wait).
+2. cs_office pit at waypoint node 334: bots cannot leave it. Fix it through the bot stuck / link-ledger mechanism or by marking links; the .pwf (third party) is not edited. A general fix that also handles other maps' pits is preferred.
+3. Anything else in the follow / lead chain that wastes the round (leaders losing followers, re-collect loops, an escort route far longer than needed). Fix what is clearly a bug.
+Not changed: the approved rules (trait chances, cowards flee in a gunfight within 10 m, the 2 m rule, hold-fire), and the round time (the human is asked separately whether hostage maps get a longer clock than tf_create_server::kDefaultRoundSeconds = 150 s). For measurement only, rounds are also run with mp_roundtime 3 and 5.
+
+Goal. In natural play (no staging, 5 v 5 bots, a real round clock) Special Force bots rescue hostages and win some rounds by rescue on cs_office and cs_italy. The rescue rates are reported honestly at 150 s, 3 min and 5 min; if it is still 0 at 150 s, the report says why.
+
+Evidence: round statistics (natural play) before and after at 150 s, 3 min, 5 min on both maps, at least 8 rounds per setting; screenshots of a bot escort reaching a zone; real-build smoke run.
