@@ -1,0 +1,37 @@
+TFNAV source=waypoints map=cs_italy pwf=valid cache=not-read
+TFNAV load map=cs_italy nodes=429 links=1617 jump=63 crouch=74 ladder=0 lift=0 water=0 noFloor=12 ignored=0 drop=186 author="[GM]SyPB"
+TFHOSTAGE zones func=0 info=1 fallback=0 map=cs_italy
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFROUND live round=1 clock=540 t=2.0
+TFBOT exp-init map=cs_italy kind=hostages targets=1
+TFBOTH task slot=4 task=goto ent=75 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=75 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=6 task=goto ent=75 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=4 task=goto ent=74 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH task slot=2 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE call ent=74 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=74 leader=2 trait=brave takeover=0
+TFHOSTAGE blocked ent=74 by=76 action=slide for=0.0s link=12->13 route=0->0
+TFHOSTAGE blocked ent=74 by=76 action=wait for=1.5s link=12->13 route=1853->0
+TFNAV stuck from=363 to=21 abilities=walk|run|crouch|jump|drop failures=1
+TFHOSTAGE link ent=74 style=crouch from=24 to=22
+TFHOSTAGE unfollow ent=74 leader=2 why=test
+TFHOSTAGE call ent=74 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=74 leader=2 trait=brave takeover=0
+TFHOSTAGE blocked ent=74 by=76 action=slide for=0.0s link=12->13 route=0->0
+TFHOSTAGE blocked ent=74 by=76 action=slide for=1.5s link=12->13 route=0->0
+TFHOSTAGE wait ent=74 leader=2 why=no-route dist=6.9m dz=63 from=-1(0x0) to=45(0x20000088) search=-1 busy=0
+TFHOSTAGE wait ent=74 leader=2 why=no-route dist=6.9m dz=63 from=-1(0x0) to=45(0x20000088) search=-1 busy=0
+TFHOSTAGE wait ent=74 leader=2 why=no-route dist=6.9m dz=63 from=-1(0x0) to=45(0x20000088) search=-1 busy=0
+TFHOSTAGE wait ent=74 leader=2 why=no-route dist=6.9m dz=63 from=-1(0x0) to=45(0x20000088) search=-1 busy=0
+TFHOSTAGE unfollow ent=74 leader=2 why=test
+TFHOSTAGE call ent=74 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=74 leader=2 trait=brave takeover=0
+TFHOSTAGE blocked ent=74 by=75 action=slide for=0.0s link=12->13 route=0->0
+TFHOSTAGE blocked ent=74 by=76 action=wait for=1.7s link=12->13 route=1053->0
+TFHOSTAGE unfollow ent=74 leader=2 why=test
+TFHOSTAGE call ent=74 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=74 leader=2 trait=brave takeover=0
+TFHOSTAGE blocked ent=74 by=76 action=slide for=0.0s link=12->13 route=0->0
+TFHOSTAGE blocked ent=74 by=76 action=slide for=1.3s link=12->13 route=0->0
