@@ -46,3 +46,7 @@ Not run as a live case (no way to start it with the test tools): none of the acc
 The fork branch was merged with master (P15co.2, P15co.3, P15co.5 chat, escort fix; no conflict) before the PR; the test build was rebuilt, `tf_team_vote_selftest` (61) and `tf_map_vote_selftest` (169) pass again, and run N1
 (Team Deathmatch, host moved, second human kept) was repeated with the same result (`log-N1-tdm.txt` and `log-N7-selftests-mp.txt` are the post-merge logs; the screenshots are from the first N1 run). P15co.4 (the join, leave and loadout notes)
 is not in master yet; the line uses the P15co.1 note path `tf_chat_server::Note( Audience::One( slot ), text )`, which P15co.4 builds on.
+
+## Wording approval
+
+Approved by the human on 2026-12-28 ("Approve wording") from the screenshots C1, K2 and N1: the Team-stage title "Vote: your team", the context line, the tile sub-lines ("Placed on the smaller team"; Ghost "Invisible, hunted" / "Hunts the ghosts"), the "Your team: <label>" line and the moved-player message "Teams were uneven: you were moved to <label>" (engine centre text, y 0.30, colour 255 180 60, 5 s, plus one chat note). They are final.
