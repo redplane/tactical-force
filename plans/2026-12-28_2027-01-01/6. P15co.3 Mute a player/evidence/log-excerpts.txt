@@ -1,0 +1,128 @@
+== listen host (Rebel) + second client c6 (Special Force, renamed Zed then Zedd) + a bot: roster, mute of a bot through the panel, the players panel rows
+TFCHATROSTER slot=2 chatid=4002724313 bot=1 team=1 relation=1 muted=0 name="Golf"
+TFCHATROSTER slot=1 chatid=1 bot=0 team=1 relation=3 muted=0 name="Player"
+TFCHATROSTER slot=3 chatid=2948135393 bot=1 team=2 relation=2 muted=0 name="Charlie"
+TFCHATROSTERSUM players=3 muted=0 ownslot=1 ownchatid=1
+TFCHATMENUPLAYERS muted=0 rows=Player[you,rel=3,team=1]|Charlie[bot,rel=2,team=2]|Zedd[rel=2,team=2]
+TFCHATMENU mute ok: mute Charlie
+TFCHAT client mute op=mute chatid=2948135393 result=ok
+TFCHATMENUPLAYERS muted=1 rows=Player[you,rel=3,team=1]|Charlie[bot,muted,rel=2,team=2]|Zedd[rel=2,team=2]
+TFCHATROSTER slot=1 chatid=1 bot=0 team=1 relation=3 muted=0 name="Player"
+TFCHATROSTER slot=3 chatid=2948135393 bot=1 team=2 relation=2 muted=1 name="Charlie"
+TFCHATROSTER slot=4 chatid=4 bot=0 team=2 relation=2 muted=0 name="Zedd"
+TFCHATROSTERSUM players=3 muted=1 ownslot=1 ownchatid=1
+TFCHATMENUPLAYERS muted=1 rows=Player[you,rel=3,team=1]|Charlie[bot,muted,rel=2,team=2]|Zedd[rel=2,team=2]
+TFCHAT client mute op=mute chatid=0 result=not-found
+TFCHAT client mute op=mute chatid=1 result=self
+TFCHAT client mute op=mute chatid=4 result=ok
+TFCHATROSTER slot=1 chatid=1 bot=0 team=1 relation=3 muted=0 name="Player"
+TFCHATROSTER slot=3 chatid=2948135393 bot=1 team=2 relation=2 muted=1 name="Charlie"
+TFCHATROSTER slot=4 chatid=4 bot=0 team=2 relation=2 muted=1 name="Zedd"
+TFCHATROSTERSUM players=3 muted=2 ownslot=1 ownchatid=1
+TFCHAT client mute op=unmute chatid=4 result=ok
+
+== the server still sent every line to the muter (slots=1,4 includes the host, slot 1): TFCHAT say lines of the muted bot and of the muted human
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 1"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 2"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 3"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 4"
+TFCHAT say from=3 chatid=2948135393 bot=1 channel=all team=sf to=2 slots=1,4 len=25 why=bot text="bot three before the mute"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 5"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=24 why=test text="bot four before the mute"
+TFCHAT say from=3 chatid=2948135393 bot=1 channel=all team=sf to=2 slots=1,4 len=24 why=bot text="bot three AFTER the mute"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 6"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 7"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 8"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=10 why=client text="zed line 9"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=11 why=client text="zed line 10"
+TFCHAT say from=4 chatid=4 bot=0 channel=all team=sf to=2 slots=1,4 len=11 why=client text="zed line 11"
+
+== click a name in the history: the bar
+TFCHAT script t=141.8 cmd=tf_dev_chat_menu clickname 0
+TFCHATMENU clickname ok: TFCHATMENUBAR open=1 name="Zed" relation="enemy" action=Mute chatid=4
+
+== slash commands (nothing is sent to the server: no TFCHAT say for them): not found, usage, self, unknown, then /mute zed (matches Zedd), /unmute ZED
+TFCHAT client mute op=mute chatid=2948135393 result=ok
+TFCHAT client mute op=mute chatid=0 result=not-found
+TFCHAT client slash cmd=usage
+TFCHAT client mute op=mute chatid=1 result=self
+TFCHAT client slash cmd=unknown word=kick
+TFCHAT client mute op=mute chatid=4 result=ok
+TFCHAT client mute op=unmute chatid=4 result=ok
+
+== history shown after the mute and after the unmute (the muted human's lines hidden, then back)
+TFCHATMENUHISTORY count=10 rows=10 visible=11 offset=0 atBottom=1 first="- Golf has left the game" last="You muted Charlie. Their messages are hidden."
+TFCHATMENUHISTORY count=15 rows=15 visible=11 offset=0 atBottom=1 first="Zed: zed line 3" last="Unknown command: /kick"
+TFCHATMENUHISTORY count=9 rows=9 visible=11 offset=0 atBottom=1 first="- Golf has left the game" last="You muted Zedd. Their messages are hidden."
+TFCHATMENUHISTORY count=22 rows=22 visible=11 offset=0 atBottom=1 first="No player named nobodyhere." last="Zedd is no longer muted."
+
+== client view of the muter: muted=1 flags on the lines of the muted sender (host mutes the second client by id 4; the lines stay in the history, flagged)
+TFCHATLINE 3 [22:45] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Player (1) changed name to Nine"
+TFCHATLINE 6 [22:46] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 1"
+TFCHATLINE 8 [22:46] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 2"
+TFCHATLINE 9 [22:46] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="You muted Nine. Their messages are hidden."
+TFCHATLINE 10 [22:46] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 3"
+TFCHATLINE 12 [22:46] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 4"
+TFCHATLINE 14 [22:47] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 5"
+TFCHATLINE 16 [22:47] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 6"
+TFCHATLINE 18 [22:47] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 7"
+TFCHATLINE 3 [22:45] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Player (1) changed name to Nine"
+TFCHATLINE 6 [22:46] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 1"
+TFCHATLINE 8 [22:46] kind=line muted=1 chatid=4 team=0 bot=0 from=4 teamid=2 name="Nine" text="nine line 2"
+
+== a muted player is not told: the second client c9 log has no note about it (only the muter's client prints 'You muted')
+1
+
+== the muter reconnects (c9 mutes the host id 1, disconnects, connects again): mutes gone, new identity, history empty
+TFCHAT client identity new session=25044707 chatid=2 slot=2
+TFCHAT client mute op=mute chatid=1 result=ok
+TFCHATROSTERSUM players=3 muted=1 ownslot=2 ownchatid=2
+TFCHATROSTERSUM players=3 muted=1 ownslot=2 ownchatid=2
+TFCHAT client identity new session=25044707 chatid=4 slot=2
+TFCHATROSTERSUM players=3 muted=0 ownslot=2 ownchatid=4
+TFCHATROSTERSUM players=3 muted=0 ownslot=2 ownchatid=4
+
+== the muted human leaves and joins again: a new chat id (2 -> 4), so a mute of the old id does not apply to him (self-test: a reconnected player is shown, his old lines stay hidden)
+TFCHATLINE 1 [22:54] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Player (1) changed name to Nine"
+TFCHATLINE 2 [22:54] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 1"
+TFCHATLINE 3 [22:54] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 2"
+TFCHATLINE 4 [22:54] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 3"
+TFCHATLINE 5 [22:55] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 4"
+TFCHATLINE 6 [22:55] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 5"
+TFCHATLINE 7 [22:55] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 6"
+TFCHATLINE 8 [22:55] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 7"
+TFCHATLINE 9 [22:55] kind=line muted=0 chatid=2 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine line 8"
+TFCHATLINE 10 [22:56] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="- Nine has left the game"
+TFCHATLINE 11 [22:57] kind=line muted=0 chatid=4 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine after reconnect 1"
+TFCHATLINE 12 [22:57] kind=line muted=0 chatid=4 team=0 bot=0 from=2 teamid=2 name="Nine" text="nine after reconnect 2"
+TFCHATLINE 15 [22:58] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="- Nine has left the game"
+TFCHATLINE 1 [22:54] kind=note muted=0 chatid=0 team=0 bot=0 from=0 teamid=0 name="" text="* Player (1) changed name to Nine"
+
+== server roster messages (who is told what when)
+TFCHAT roster op=put slot=1 chatid=1 bot=0 to=0
+TFCHAT roster op=full to=1 chatid=1 players=1
+TFCHAT roster op=put slot=2 chatid=4002724313 bot=1 to=1
+TFCHAT roster op=put slot=3 chatid=2948135393 bot=1 to=1
+TFCHAT roster op=remove slot=2 chatid=4002724313 bot=1 to=1
+TFCHAT roster op=put slot=4 chatid=4 bot=0 to=1
+TFCHAT roster op=full to=4 chatid=4 players=3
+TFCHAT roster op=remove slot=4 chatid=4 bot=0 to=1
+TFCHAT roster op=put slot=2 chatid=2939525685 bot=1 to=1
+TFCHAT roster op=remove slot=2 chatid=2939525685 bot=1 to=1
+TFCHAT roster op=remove slot=3 chatid=2948135393 bot=1 to=1
+
+== no tick sound for a muted sender: the bot (from=3) ticks (tick=1) before the mute and not (tick=0) after; the human (from=4) ticks until /mute zed, then tick=0 (floating lines: the muted lines never float, the self-test TestHiddenByMute)
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=3 channel=all bot=1 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=3 channel=all bot=1 tick=0
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=1
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=0
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=0
+TFCHAT client recv kind=line from=4 channel=all bot=0 tick=0
