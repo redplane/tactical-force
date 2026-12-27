@@ -1,0 +1,28 @@
+P15cm.7c: revert the early fetch (H46); fix the escort so Special Force bots finish rescues (Should)
+
+DECIDED BY THE HUMAN 2026-12-27 after the P15cm.7b evidence (0 rescue wins in 154 natural rounds; the early fetch lowered the hostages the bots rescued from 7 in 38
+rounds to 2 in 54): the human said "Do it, I only care about the final result". Decisions: ../proposal.md section 8, H49 and H50. Depends on: P15cm.7b (fork tf-base-402).
+Single-player / multiplayer: multiplayer (bots).
+
+USER STORY
+As a player with bots, I want the Special Force bots to bring the hostages to a rescue zone, not only to reach and call them.
+
+CHANGE 1 (H49): revert the early fetch (H46)
+- The flank / distract plan is made at the start of the round again (the P15cm.7 behaviour; the test-build tf_dev_bot_early_fetch 0 path was the reference).
+- The H46 code is removed, including the test-build cvar tf_dev_bot_early_fetch. The 800 u run-past of a leader (P15cm.7, escort tuning) stays; the same run-past for a bot that is
+  only walking to a hostage (H46) goes.
+- Kept as they are: H47 (bomb flank skip) and H48 (Rebel weapon limit).
+
+CHANGE 2 (H50): fix the escort
+- Measure first (per round, from the logs): escorts of 8000 u or more, hostages stuck with "no-route", leaders turning back for lagging followers.
+- Then fix what the numbers point to: hostage routes that strand a hostage (a dead end for the hostage's abilities), how often and how far a leader turns back
+  (continue when followers are close enough, wait in place when that works), the rescue point (the nearest reachable zone / point of the zone by route length, not by
+  straight line), anything else the measurements show.
+- Not changed: DecideHostage and the win rules; the trait chances, the coward flee rule and the follow rolls; H37 (Rebels fire through hostages, Special Force holds fire); H48; waypoints always win.
+
+ACCEPTANCE CRITERIA
+- Given a hostage round, then the bots plan the flank / distract at the round start as in P15cm.7; no early-fetch log line, no tf_dev_bot_early_fetch cvar.
+- Given a leader with a follower that lags beyond 14 m, then he first stands still for up to 6 s; he turns back at most 2 times per escort, never for a straggler farther than 30 m or one he has
+  no hostage route to; otherwise he goes on with the others.
+- Given a rescue zone, then the leader walks to the nearest node by route length that is deep inside a zone and that a hostage can both reach and leave, and waits there for the followers.
+- Natural play (5 v 5 bots, 5:00 clock, cs_office, cs_italy and one more cs_ map with waypoints): the table before and after is in evidence.md.

@@ -1,0 +1,74 @@
+== two humans on opposite teams (host Rebel, c3 Special Force) + bots: who was sent what (server log, TFCHAT say / note)
+TFCHAT say from=4 chatid=4 bot=0 channel=team team=sf to=1 slots=4 len=20 why=client text="sf team line from c1"
+TFCHAT say from=3 chatid=3697136221 bot=1 channel=team team=sf to=1 slots=4 len=38 why=bot text="ENEMY team plan never seen by the host"
+TFCHAT say from=3 chatid=3697136221 bot=1 channel=all team=sf to=2 slots=1,4 len=25 why=bot text="bot three taunts everyone"
+TFCHAT say from=1 chatid=1 bot=0 channel=team team=rebel to=1 slots=1 len=24 why=client text="team hello from the host"
+TFCHAT note audience=all to=2 slots=1,4 text="A server note in grey-green"
+
+== host: the history list the open box shows (All, then Team only, then All again)
+TFCHATMENUHISTORY count=4 rows=4 visible=11 offset=0 atBottom=1 first="- Harbor has left the game" last="A server note in grey-green"
+TFCHATMENUHISTORY count=1 rows=1 visible=11 offset=0 atBottom=1 first="(TEAM) Player: team hello from the host" last="(TEAM) Player: team hello from the host"
+TFCHATMENUHISTORY count=4 rows=4 visible=11 offset=0 atBottom=1 first="- Harbor has left the game" last="A server note in grey-green"
+
+== host: the client history (TFCHATLINE: no line of the enemy team)
+TFCHATLINE 1 [21:13] kind=note team=0 bot=0 from=0 teamid=0 name="" text="- Harbor has left the game"
+TFCHATLINE 2 [21:14] kind=line team=0 bot=1 from=3 teamid=2 name="Papa" text="bot three taunts everyone"
+TFCHATLINE 3 [21:14] kind=line team=1 bot=0 from=1 teamid=1 name="Player" text="team hello from the host"
+TFCHATLINE 4 [21:14] kind=note team=0 bot=0 from=0 teamid=0 name="" text="A server note in grey-green"
+
+== enemy client c3 (Special Force): its history has no Rebel team line
+TFCHATLINE 1 [21:14] kind=line team=1 bot=0 from=4 teamid=2 name="Player (1)" text="sf team line from c1"
+TFCHATLINE 1 [21:14] kind=line team=1 bot=0 from=4 teamid=2 name="Player (1)" text="sf team line from c1"
+TFCHATLINE 2 [21:14] kind=line team=1 bot=1 from=3 teamid=2 name="Papa" text="ENEMY team plan never seen by the host"
+TFCHATLINE 3 [21:14] kind=line team=0 bot=1 from=3 teamid=2 name="Papa" text="bot three taunts everyone"
+TFCHATLINE 4 [21:14] kind=note team=0 bot=0 from=0 teamid=0 name="" text="A server note in grey-green"
+TFCHATMENUHISTORY count=4 rows=4 visible=11 offset=0 atBottom=1 first="(TEAM) Player (1): sf team line from c1" last="A server note in grey-green"
+TFCHATMENUHISTORY count=2 rows=2 visible=11 offset=0 atBottom=1 first="(TEAM) Player (1): sf team line from c1" last="(TEAM) Papa BOT: ENEMY team plan never seen by the host"
+TFCHATLINE 1 [21:14] kind=line team=1 bot=0 from=4 teamid=2 name="Player (1)" text="sf team line from c1"
+TFCHATLINE 2 [21:14] kind=line team=1 bot=1 from=3 teamid=2 name="Papa" text="ENEMY team plan never seen by the host"
+TFCHATLINE 3 [21:14] kind=line team=0 bot=1 from=3 teamid=2 name="Papa" text="bot three taunts everyone"
+TFCHATLINE 4 [21:14] kind=note team=0 bot=0 from=0 teamid=0 name="" text="A server note in grey-green"
+
+== fill 120 lines: 100 kept, the oldest dropped; scroll up 10 rows; 3 lines arrive (same first row, offset 10 -> 15); back to the bottom: 2 lines follow; wheel 2 notches up (6 rows), 1 down (3); a 120-char line
+TFCHATFILL added=120 history=100
+TFCHATMENUHISTORY count=100 rows=116 visible=11 offset=0 atBottom=1 first="long long long long long long" last="(TEAM) Alpha: Test line 120"
+TFCHATMENUHISTORY count=100 rows=116 visible=11 offset=10 atBottom=0 first="Cobalt BOT: Test line 102" last="long long long long long long"
+TFCHATFILL added=3 history=100
+TFCHATMENUHISTORY count=100 rows=116 visible=11 offset=15 atBottom=0 first="Cobalt BOT: Test line 102" last="long long long long long long"
+TFCHATFILL added=2 history=100
+TFCHATMENUHISTORY count=100 rows=116 visible=11 offset=0 atBottom=1 first="Bravo: Test line 117" last="(TEAM) Bravo: Test line 125"
+TFCHATMENUHISTORY count=100 rows=116 visible=11 offset=6 atBottom=0 first="Delta BOT: Test line 111" last="Bravo: Test line 121 long long long long long long long long long long long "
+TFCHATMENUHISTORY count=100 rows=116 visible=11 offset=3 atBottom=0 first="Cobalt BOT: Test line 114" last="Cobalt BOT: Test line 122"
+TFCHATMENUHISTORY count=100 rows=117 visible=11 offset=0 atBottom=1 first="Test note 119: a server note in grey-green" last="running far away from here to test the wrap of a very long line"
+(drop lines: 28 x TFCHAT client history drop seq=<n>, seq 1..25 for 125 lines added)
+
+== Team only before a map change, then changelevel (listen host, chat id 1 kept): history empty, filter kept
+TFCHAT client identity new session=763575166 chatid=1 slot=1
+TFCHAT client filter=team
+TFCHATSTATE alpha=0.00 history=0 floating=0 channel=all filter=team open=0 teams=1 own=1 session=763575166 chatid=1 slot=1 speed=0
+TFCHATSTATE alpha=0.00 history=0 floating=0 channel=all filter=team open=0 teams=1 own=1 session=763575166 chatid=1 slot=1 speed=0
+TFCHATMENUHISTORY count=0 rows=0 visible=11 offset=0 atBottom=1 first="" last=""
+
+== Free For All: Team only shows an empty list with the hint (history holds 2 lines: count 0 under Team only, 2 under All)
+TFCHATMENUHISTORY count=0 rows=0 visible=11 offset=0 atBottom=1 first="" last=""
+TFCHATMENUHISTORY count=2 rows=2 visible=11 offset=0 atBottom=1 first="Victor BOT: ffa bot line" last="an ffa server note"
+
+== reconnect (the second client c9 disconnects and connects again): new identity (chat id 2 -> 4), history empty, filter back to All (it was Team only before)
+TFCHAT client identity new session=25044707 chatid=2 slot=2
+TFCHATSTATE alpha=1.00 history=1 floating=1 channel=all filter=team open=0 teams=1 own=2 session=25044707 chatid=2 slot=2 speed=0
+TFCHATSTATE alpha=1.00 history=7 floating=2 channel=all filter=team open=0 teams=1 own=2 session=25044707 chatid=2 slot=2 speed=0
+TFCHAT client identity new session=25044707 chatid=4 slot=2
+TFCHATSTATE alpha=0.00 history=0 floating=0 channel=all filter=all open=0 teams=1 own=2 session=25044707 chatid=4 slot=2 speed=0
+TFCHATSTATE alpha=1.00 history=2 floating=1 channel=all filter=all open=0 teams=1 own=2 session=25044707 chatid=4 slot=2 speed=0
+
+== single-player smoke: the Chat key does nothing, nothing is drawn
+TFCHAT client open refused why=singleplayer
+TFCHATSTATE alpha=0.00 history=0 floating=0 channel=all filter=all open=0 teams=0 own=0 session=0 chatid=0 slot=0 speed=0
+TFCHAT client open refused why=singleplayer
+TFCHATSTATE alpha=0.00 history=0 floating=0 channel=all filter=all open=0 teams=0 own=0 session=0 chatid=0 slot=0 speed=0
+
+== self-test (test build after merging master tf-base-406)
+TFCHATTEST tf_chat_selftest: passed=101 failed=0
+
+== real build smoke (kind game): say and say_team sent once; logcheck engine --quiet: engine log OK (0 warnings), no Host_Error
+logcheck: engine log OK (0 warnings)

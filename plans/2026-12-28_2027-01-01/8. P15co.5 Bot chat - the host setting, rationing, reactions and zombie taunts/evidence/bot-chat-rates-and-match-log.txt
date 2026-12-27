@@ -1,0 +1,57 @@
+Bot chat rates, 10 bots + the listen host (test build, de_dust2_cz, Default game play, tf_rounds_target 5, round time 2:30, sys_timescale 4; t = game seconds since the map loaded)
+
+Numbers under test (the human's, unchanged): chance 0.25, 2 reactions per 60 s for the whole server, 5 s spawn quiet, typing delay 1 to 3 s. Added while tuning: of the 2 places at most 1 goes to a frequent event (kill, killed, waiting joke, zombie taunt).
+
+== Final run (match2): the whole 5-round match on de_dust2_cz, then the next map (summary) ==
+segment 2: 15 lines, last t=732 s, max in any 60 s window = 2, per event: {'greeting': 2, 'waiting': 3, 'round-lost': 3, 'killed': 4, 'round-won': 2, 'match-end': 1}
+   skips: {'chance': 153, 'server-window': 31, 'spawn-quiet': 2}
+segment 3: 5 lines, last t=157 s, max in any 60 s window = 2, per event: {'greeting': 2, 'kill': 1, 'waiting': 1, 'round-won': 1}
+   skips: {'chance': 34, 'server-window': 9}
+total 20
+
+== Chat log of that run (every said line, game time, bot slot, event) ==
+
+seg2 t=   14.9 bot= 8 greeting       Hey there, ready to play.
+seg2 t=   18.0 bot= 4 greeting       Hello everyone.
+seg2 t=   97.4 bot= 7 waiting        Fun fact: crouching does not make you invisible.
+seg2 t=  157.2 bot= 4 round-lost     They got us. Let us regroup.
+seg2 t=  159.9 bot= 6 waiting        Waiting is the hardest part of the job.
+seg2 t=  227.5 bot=10 killed         Nice shot, Alpha.
+seg2 t=  291.6 bot= 3 round-lost     Ouch, that round hurt.
+seg2 t=  292.9 bot=10 round-won      That is how it is done.
+seg2 t=  379.6 bot= 3 killed         Where did Echo come from?
+seg2 t=  423.7 bot= 6 round-won      Good round, team.
+seg2 t=  458.4 bot= 5 killed         Okay Echo, that one is yours.
+seg2 t=  527.3 bot= 2 waiting        I told my aim to relax. It did not listen.
+seg2 t=  621.4 bot=10 killed         Well played.
+seg2 t=  726.2 bot=10 round-lost     Next round, then.
+seg2 t=  731.5 bot= 5 match-end      That was fun, gg.
+seg3 t=   13.8 bot= 9 greeting       Evening, all.
+seg3 t=   13.9 bot=10 greeting       Hi! Let us have a good one.
+seg3 t=   92.5 bot= 2 kill           Got Foxtrot.
+seg3 t=  153.0 bot= 3 waiting        Anyone else hear footsteps, or is it just me?
+seg3 t=  157.2 bot= 8 round-won      Clean win.
+
+
+== Earlier run before the one-frequent-place rule (match, 4 maps, 3 to 4 rounds each): summary ==
+segment 2: 8 lines, last t=277 s, max in any 60 s window = 2, per event: {'greeting': 2, 'kill': 4, 'killed': 1, 'waiting': 1}
+   skips: {'chance': 91, 'server-window': 24, 'spawn-quiet': 1}
+segment 3: 5 lines, last t=202 s, max in any 60 s window = 2, per event: {'greeting': 2, 'round-lost': 1, 'killed': 1, 'round-won': 1}
+   skips: {'chance': 55, 'server-window': 8}
+segment 4: 4 lines, last t=203 s, max in any 60 s window = 2, per event: {'greeting': 2, 'round-lost': 1, 'round-won': 1}
+   skips: {'chance': 36, 'server-window': 10}
+segment 5: 2 lines, last t=12 s, max in any 60 s window = 2, per event: {'greeting': 2}
+   skips: {'chance': 16, 'server-window': 2}
+total 19
+
+
+== Zombie match, chance 1 (zombie taunts only) ==
+segment 2: 6 lines, last t=228 s, max in any 60 s window = 2, per event: {'greeting': 2, 'zombie-taunt': 4}
+   skips: {'server-window': 29, 'side': 9}
+total 6
+seg2 t=   74.9 bot= 4 greeting       Good luck, have fun.
+seg2 t=   74.9 bot= 7 greeting       Hi all.
+seg2 t=  135.2 bot= 3 zombie-taunt   Come closer, human.
+seg2 t=  140.6 bot= 7 zombie-taunt   You cannot run forever.
+seg2 t=  214.4 bot= 7 zombie-taunt   Grraaah!
+seg2 t=  227.5 bot= 7 zombie-taunt   Fresh meat!

@@ -1,0 +1,46 @@
+Feature: F6 (P15co.3) Mute a player — Must
+Phase: P15co (in-game text chat)
+Depends on: 5 (P15co.2)
+Source: plans/2026-12-28_2027-01-01/goal.md (section P15co, approved by the human 2026-12-27) and features.md
+
+Shared terms and rules (every P15co task):
+- **Multiplayer only.** In single-player Enter (or the Chat key) does nothing, no chat line is ever drawn, and nothing else changes (a smoke check
+  in every task). Bots exist only in multiplayer.
+- **Channels:** Everyone (every player on both teams and spectators) and Teammates (the sender's team only; the line starts with (TEAM)). In Free
+  For All and the classic mode there are no teams: Teammates is greyed out and everything goes to everyone. A spectator or a player with no team
+  reads and sends Everyone only. Dead players chat exactly like living ones (same channels, same readers, no tag).
+- **The server chooses the receivers**: an enemy's game is never sent a team line or a team-only note (anti-wallhack principle).
+- **Colours:** the sender's name in his real team's HUD colour (`tf_tdm_rules::HudColour`: Rebel 255 110 90, Special Force 110 165 255; the same
+  colours as the score and the kill feed in every game play, Ghost and Zombie included); Free For All and classic: HUD yellow for everyone;
+  server notes grey-green italics. Every bot line carries a **BOT** tag.
+- **Builds:** the chat, mute, notes and bot chat are in the real game; commands that make a bot speak, fill the history or fake a player exist
+  only in the test build. Evidence runs: test build (`TF_EXPECT_KIND=test`), `scripts\run.bat` at 1600x900, `TF_LOADOUT_DIR` set to a scratch
+  folder, multiplayer with bots; every PR also gets a real-build smoke run (quiet `engine.log`, no Host_Error). The engine is never edited.
+- Text strings and the look of the box are final only when the human approves screenshots (compare with the mock-up,
+  https://claude.ai/artifact/AiKNXBjwT4K4sm9ydMkxf9; local source `.tools/chat-design/project/`).
+
+User story: As a multiplayer player, I want to mute another player, bots included, so that I no longer see his messages, without him knowing.
+
+Acceptance criteria
+- Given the box is open, when he presses "Players and mute", then a list of every other connected player shows (name in team colour, BOT tag for bots, "(you)" for himself without a button) with Mute / Muted beside each, and the count of muted players.
+- Given he clicks a sender's name in the history, then a bar shows the name, "teammate" / "enemy" / "player" (and "bot"), and Mute (or Unmute) / Cancel.
+- Given he types `/mute <name>` or `/unmute <name>` and presses Enter, then that player is muted / unmuted and nothing is sent to anyone; the name match ignores letter case.
+- Given a player is muted, then all his lines already in the history and every new line he sends are hidden for the muter only (floating lines too, no tick sound); unmuting shows the kept lines again.
+- Given a mute or unmute, then only the muter sees a grey-green confirmation ("You muted Ox. Their messages are hidden." / "Ox is no longer muted."); the muted player is never told and nothing else changes for him.
+- Given the muted player changes his name, then he stays muted; given he leaves and joins again, then he is a new player and is not muted (his old lines stay hidden). Given the muter leaves the server, then all his mutes are gone (not saved).
+- Bots can be muted like humans.
+
+Edge cases
+- `/mute` with a name that matches nobody: a grey-green note "No player named X." and nothing else happens; a name matching several players: a note asking for a longer name; `/mute` with no name: a short usage note.
+- `/mute` of himself is refused with a note; any other unknown `/command` gives a note "Unknown command" and is not sent as chat.
+- Muting everyone, then a new player joins: the new player is not muted.
+- A muted player's server notes (P15co.4) are hidden too.
+
+Out of scope: Muting voice; saving mutes; a server-wide mute or kick by the host.
+
+Evidence (always)
+- Self-tests for the rules of this task (test build), passing.
+- A multiplayer run with bots (test build, TF_LOADOUT_DIR scratch, scripts\run.bat 1600x900) with screenshots of each visible behaviour and the
+  server log lines that prove who received what; for team lines, a second client or a log showing the enemy was not sent the line.
+- Single-player smoke: the Chat key does nothing, nothing else changes.
+- Real-build smoke run (quiet engine.log, no Host_Error).
