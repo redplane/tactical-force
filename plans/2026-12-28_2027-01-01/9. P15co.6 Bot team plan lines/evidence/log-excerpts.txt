@@ -1,0 +1,122 @@
+== self-tests (test build) ==
+TFBOTCHATTEST tf_bot_chat_selftest: passed=159 failed=0
+tf_bot_selftest: 1943 passed, 0 failed
+tf_nav_selftest: 338 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+tf_create_server_selftest: 156 passed, 0 failed
+TFCHATTEST tf_chat_selftest: passed=149 failed=0
+
+== landmarks of the round (tf_dev_bot_chat landmarks, de_dust2_cz): bombsite A / B, our / their spawn per bot team ==
+TFBOTCHAT landmarks bot=2 team=1 at=(-598 -691 164) nearest="at our spawn" list=at bombsite A(-1536 2680 48) at bombsite B(1152 2464 144) at our spawn(-726 -797 178) at their spawn(296 2273 -86) 
+TFBOTCHAT landmarks bot=3 team=1 at=(-690 -897 164) nearest="at our spawn" list=at bombsite A(-1536 2680 48) at bombsite B(1152 2464 144) at our spawn(-726 -797 178) at their spawn(296 2273 -86) 
+TFBOTCHAT landmarks bot=4 team=1 at=(-597 -897 164) nearest="at our spawn" list=at bombsite A(-1536 2680 48) at bombsite B(1152 2464 144) at our spawn(-726 -797 178) at their spawn(296 2273 -86) 
+
+== the gates, unforced: 3 spotted lines (2 bots; the 3rd refused bot-gap), then flank, retreat, and backup refused team-window; the enemy-team bot slot 7: to=0 slots= (the enemy was not sent it) ==
+TFBOTCHAT line bot=2 kind=plan event=spotted channel=team team=rebel detail="count=3 place=at bombsite B site=B why=dev" text="Stay sharp, enemy at bombsite B, 3 of them." t=15.8
+TFCHAT say from=2 chatid=2215612816 bot=1 channel=team team=rebel to=1 slots=1 len=43 why=bot text="Stay sharp, enemy at bombsite B, 3 of them."
+TFBOTCHAT dev plan slot=2 event=spotted sent=1
+TFBOTCHAT line bot=3 kind=plan event=spotted channel=team team=rebel detail="count=1 place=near me site=B why=dev" text="Enemy spotted near me, just 1." t=16.8
+TFCHAT say from=3 chatid=2517887430 bot=1 channel=team team=rebel to=1 slots=1 len=30 why=bot text="Enemy spotted near me, just 1."
+TFBOTCHAT dev plan slot=3 event=spotted sent=1
+TFBOTCHAT skip bot=2 event=spotted why=bot-gap
+TFBOTCHAT dev plan slot=2 event=spotted sent=0
+TFBOTCHAT line bot=4 kind=plan event=flank channel=team team=rebel detail="place=near me site=B why=dev" text="Trying a flank. Hold their attention." t=18.3
+TFCHAT say from=4 chatid=3697136221 bot=1 channel=team team=rebel to=1 slots=1 len=37 why=bot text="Trying a flank. Hold their attention."
+TFBOTCHAT dev plan slot=4 event=flank sent=1
+TFBOTCHAT line bot=5 kind=plan event=retreat channel=team team=rebel detail="place=near me site=B why=dev" text="I'm outmatched. Falling back." t=18.8
+TFCHAT say from=5 chatid=2646410796 bot=1 channel=team team=rebel to=1 slots=1 len=29 why=bot text="I'm outmatched. Falling back."
+TFBOTCHAT dev plan slot=5 event=retreat sent=1
+TFBOTCHAT skip bot=6 event=backup why=team-window
+TFBOTCHAT dev plan slot=6 event=backup sent=0
+TFBOTCHAT line bot=2 kind=plan event=flank channel=team team=rebel detail="place=near me site=B why=dev" text="I'm taking another route to get at them." t=21.8
+TFCHAT say from=2 chatid=2215612816 bot=1 channel=team team=rebel to=1 slots=1 len=40 why=bot text="I'm taking another route to get at them."
+TFBOTCHAT dev plan slot=2 event=flank sent=1
+TFBOTCHAT line bot=3 kind=plan event=retreat channel=team team=rebel detail="place=near me site=B why=dev" text="I'm pulling back." t=22.8
+TFCHAT say from=3 chatid=2517887430 bot=1 channel=team team=rebel to=1 slots=1 len=17 why=bot text="I'm pulling back."
+TFBOTCHAT dev plan slot=3 event=retreat sent=1
+TFBOTCHAT line bot=4 kind=plan event=retreat-blind channel=team team=rebel detail="place=near me site=B why=dev" text="I'm blind. Cover me while I fall back." t=23.8
+TFCHAT say from=4 chatid=3697136221 bot=1 channel=team team=rebel to=1 slots=1 len=38 why=bot text="I'm blind. Cover me while I fall back."
+TFBOTCHAT dev plan slot=4 event=retreat-blind sent=1
+TFBOTCHAT line bot=8 kind=plan event=spotted channel=team team=sf detail="count=2 place=near me why=spotted" text="I see them near me: 2 of them." t=24.4
+TFCHAT say from=8 chatid=3145558948 bot=1 channel=team team=sf to=0 slots= len=30 why=bot text="I see them near me: 2 of them."
+TFBOTCHAT line bot=6 kind=plan event=spotted channel=team team=rebel detail="count=1 place=near me why=spotted" text="Contact near me, just 1." t=24.5
+TFCHAT say from=6 chatid=4120084723 bot=1 channel=team team=rebel to=1 slots=1 len=24 why=bot text="Contact near me, just 1."
+TFBOTCHAT line bot=5 kind=plan event=reload channel=team team=rebel detail="place=near me site=B why=dev" text="Reloading! Cover me." t=24.8
+TFCHAT say from=5 chatid=2646410796 bot=1 channel=team team=rebel to=1 slots=1 len=20 why=bot text="Reloading! Cover me."
+TFBOTCHAT dev plan slot=5 event=reload sent=1
+TFBOTCHAT skip bot=2 event=spotted why=bot-gap
+TFBOTCHAT skip bot=5 event=spotted why=bot-gap
+TFBOTCHAT skip bot=4 event=spotted why=bot-gap
+TFBOTCHAT line bot=6 kind=plan event=backup channel=team team=rebel detail="count=3 place=at our spawn site=B why=dev" text="I need backup!" t=25.8
+TFCHAT say from=6 chatid=4120084723 bot=1 channel=team team=rebel to=1 slots=1 len=14 why=bot text="I need backup!"
+TFBOTCHAT dev plan slot=6 event=backup sent=1
+TFBOTCHAT skip bot=8 event=backup why=bot-gap
+TFBOTCHAT line bot=2 kind=plan event=planting channel=team team=rebel detail="place=near me site=B why=dev" text="Planting the bomb. Cover me." t=27.8
+TFCHAT say from=2 chatid=2215612816 bot=1 channel=team team=rebel to=1 slots=1 len=28 why=bot text="Planting the bomb. Cover me."
+TFBOTCHAT dev plan slot=2 event=planting sent=1
+TFBOTCHAT line bot=3 kind=plan event=planted channel=team team=rebel detail="place=near me site=B why=dev" text="It's planted. Watch the site." t=28.8
+TFCHAT say from=3 chatid=2517887430 bot=1 channel=team team=rebel to=1 slots=1 len=29 why=bot text="It's planted. Watch the site."
+TFBOTCHAT dev plan slot=3 event=planted sent=1
+TFBOTCHAT line bot=4 kind=plan event=defusing channel=team team=rebel detail="place=near me site=B why=dev" text="Trying to defuse. Watch my back." t=29.8
+TFCHAT say from=4 chatid=3697136221 bot=1 channel=team team=rebel to=1 slots=1 len=32 why=bot text="Trying to defuse. Watch my back."
+TFBOTCHAT dev plan slot=4 event=defusing sent=1
+TFBOTCHAT line bot=5 kind=plan event=bomb-pickup channel=team team=rebel detail="place=near me site=B why=dev" text="I've got the bomb." t=30.8
+TFCHAT say from=5 chatid=2646410796 bot=1 channel=team team=rebel to=1 slots=1 len=18 why=bot text="I've got the bomb."
+TFBOTCHAT dev plan slot=5 event=bomb-pickup sent=1
+TFBOTCHAT line bot=6 kind=plan event=follow-vip channel=team team=rebel detail="place=near me site=B why=dev" text="Escorting the VIP. Stay close." t=31.8
+TFCHAT say from=6 chatid=4120084723 bot=1 channel=team team=rebel to=1 slots=1 len=30 why=bot text="Escorting the VIP. Stay close."
+TFBOTCHAT dev plan slot=6 event=follow-vip sent=1
+TFBOTCHAT line bot=2 kind=plan event=high-ground channel=team team=rebel detail="place=near me site=B why=dev" text="Going up to hold the high ground." t=32.8
+TFCHAT say from=2 chatid=2215612816 bot=1 channel=team team=rebel to=1 slots=1 len=33 why=bot text="Going up to hold the high ground."
+TFBOTCHAT dev plan slot=2 event=high-ground sent=1
+TFBOTCHAT line bot=7 kind=plan event=spotted channel=team team=sf detail="count=3 place=at bombsite B site=B why=dev" text="Heads up, enemy at bombsite B, 3 of them." t=34.8
+TFCHAT say from=7 chatid=3570270569 bot=1 channel=team team=sf to=0 slots= len=41 why=bot text="Heads up, enemy at bombsite B, 3 of them."
+TFBOTCHAT dev plan slot=7 event=spotted sent=1
+
+== Free For All: no plan line (skip why=no-team), also from the dev command ==
+TFBOTCHAT skip bot=6 event=spotted why=no-team
+TFBOTCHAT skip bot=2 event=spotted why=no-team
+TFBOTCHAT skip bot=5 event=spotted why=no-team
+TFBOTCHAT skip bot=4 event=spotted why=no-team
+TFBOTCHAT skip bot=7 event=spotted why=no-team
+TFBOTCHAT skip bot=3 event=spotted why=no-team
+TFBOTCHAT skip bot=2 event=spotted why=no-team
+TFBOTCHAT skip bot=6 event=spotted why=no-team
+
+== Zombie match: zombie-side bots say no plan line (skip why=zombie); human side: spotted and high-ground lines ==
+TFBOT shield-skip why=zombie
+TFBOTCHAT skip bot=3 event=spotted why=zombie
+TFBOT throw-roll slot=11 why=zombie target=3 will=0.75 won=0
+TFBOT throw-roll slot=11 why=zombie target=6 will=0.75 won=1
+TFBOTZ plan bot=4 spot=56 pass=best T80=20.3 p=0.67 avail=33.0 route=1545 score=10.5
+TFBOTZ plan bot=11 spot=56 pass=best T80=23.9 p=0.67 avail=33.0 route=1742 score=10.5
+TFBOTZ group id=4 bots=9,4,11 spot=56 score=10.5 source=high path=1742 height=67 eta=18s pos=1668,387,64 yaw=135 drop=218 ways=2.0
+TFBOTCHAT line bot=4 kind=plan event=high-ground channel=team team=sf detail="why=high-spot" text="Falling back to high ground." t=136.0
+TFBOTCHAT line bot=11 kind=plan event=high-ground channel=team team=sf detail="why=high-spot" text="Heading for high ground." t=136.0
+TFBOTZ group id=4 bots=10,7 spot=453 score=10.8 source=waypoint-camp path=1453 height=62 eta=14s pos=1040,3047,192 yaw=270
+
+== VIP round (as_oilrig): follow-vip from the escorts next to their mission decision ==
+TFBOT mission slot=3 role=escort goal=vip-route vip=5
+TFBOTCHAT line bot=3 kind=plan event=follow-vip channel=team team=sf detail="why=escort-vip" text="Following the VIP. Let's keep him safe." t=156.2
+TFBOT mission slot=7 role=escort goal=vip-route vip=5
+TFBOTCHAT line bot=7 kind=plan event=follow-vip channel=team team=sf detail="why=escort-vip" text="I'm sticking with the VIP." t=156.2
+TFBOT mission slot=9 role=escort goal=vip-route vip=5
+TFBOTCHAT line bot=9 kind=plan event=follow-vip channel=team team=sf detail="why=escort-vip" text="Escorting the VIP. Stay close." t=156.2
+
+== Settings: plans (plan lines yes), off (none), on again ==
+TFCHAT script t=5.0 cmd=echo ===SETTING plans
+===SETTING plans 
+TFBOTCHAT line bot=2 kind=plan event=flank channel=team team=rebel detail="place=near me site=B why=dev" text="Trying a flank. Hold their attention." t=14.0
+TFBOTCHAT dev plan slot=2 event=flank sent=1
+TFCHAT script t=9.0 cmd=echo ===SETTING off
+===SETTING off 
+TFBOTCHAT dev plan slot=4 event=flank sent=0
+TFCHAT script t=12.0 cmd=echo ===SETTING on
+===SETTING on 
+TFBOTCHAT line bot=2 kind=plan event=retreat channel=team team=rebel detail="place=near me site=B why=dev" text="Too hot here, falling back." t=21.0
+TFBOTCHAT dev plan slot=2 event=retreat sent=1
+TFBOTCHAT state setting=on file=ok window=0/2 chance=0.25 queued=0 sent=skipped=setting:4 spawn-quiet:0 chance:1 server-window:0 no-lines:0 disconnected:0 side:0 dropped:0 
+
+== Single-player: Chat key refused, bots refused, nothing else ==
+TFCHAT client open refused why=singleplayer
+TFBOT add refused why=singleplayer

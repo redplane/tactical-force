@@ -1,0 +1,343 @@
+Natural plan lines of the evidence runs (a 5-round 10-bot match on de_dust2_cz, a VIP round on as_oilrig, a Zombie match): each line next to the bot's own decision line in the log (the TFBOT / TFBOTZ line of the same bot just before it) and the receivers of the chat line (to= / slots=: humans only; 'to=0' = the host is on the other team and was not sent it).
+
+natural plan lines: 113  per event: {'retreat-blind': 2, 'spotted': 95, 'reload': 7, 'backup': 3, 'planting': 1, 'follow-vip': 3, 'high-ground': 2}
+
+retreat-blind t=17.0   bot=2  team=rebel | decision: TFBOT blind-threat slot=2 ent=0 last-seen-age=117.01 last-seen-ent=0 point=(-1380 -265 356)
+           | line: "Flashed! I'm pulling back."  [to=1 slots=1]  detail=why=blind
+
+retreat-blind t=17.2   bot=8  team=rebel | decision: TFBOT blind-threat slot=8 ent=0 last-seen-age=117.18 last-seen-ent=0 point=(-1380 -265 356)
+           | line: "Can't see a thing, falling back!"  [to=1 slots=1]  detail=why=blind
+
+spotted    t=37.8   bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=37.8   bot=2  team=rebel | decision: TFBOT spotted slot=2 count=1 place="at bombsite A"
+           | line: "I see them at bombsite A: just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=62.6   bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="near me"
+           | line: "Contact near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=63.2   bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="near me"
+           | line: "Enemy spotted near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=63.4   bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at bombsite A"
+           | line: "Heads up, enemy at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=67.0   bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="at bombsite A"
+           | line: "Stay sharp, enemy at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+reload     t=91.0   bot=10 team=rebel | decision: TFBOT ammo low slot=10 weapon=weapon_xm1014 clip=1 action=cover
+           | line: "Reloading, give me a second."  [to=1 slots=1]  detail=why=cover
+
+spotted    t=106.6  bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=114.4  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=2 place="at their spawn"
+           | line: "Contact at their spawn, 2 of them."  [to=1 slots=1]  detail=count=2 place=at their spawn why=spotted
+
+spotted    t=129.9  bot=4  team=rebel | decision: TFBOT spotted slot=4 count=2 place="at their spawn"
+           | line: "Enemy spotted at their spawn, 2 of them."  [to=1 slots=1]  detail=count=2 place=at their spawn why=spotted
+
+spotted    t=138.8  bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at their spawn"
+           | line: "Heads up, enemy at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=156.0  bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="at their spawn"
+           | line: "Stay sharp, enemy at their spawn, just 1."  [to=0 slots=]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=195.9  bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="near me"
+           | line: "Contact near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=196.0  bot=4  team=rebel | decision: TFBOT spotted slot=4 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=196.9  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="near me"
+           | line: "Enemy spotted near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=199.9  bot=6  team=rebel | decision: TFBOT spotted slot=6 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=223.9  bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at bombsite B"
+           | line: "Contact at bombsite B, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite B why=spotted
+
+spotted    t=223.9  bot=11 team=sf    | decision: TFBOT spotted slot=11 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+backup     t=246.8  bot=11 team=sf    | decision: TFBOT backup slot=11 enemies=2 health=45 place="at bombsite B"
+           | line: "Help! 2 of them at bombsite B, and I'm hurt."  [to=0 slots=]  detail=count=2 place=at bombsite B why=backup
+
+planting   t=265.9  bot=8  team=rebel | decision: TFBOT plant start slot=8 site=B
+           | line: "Planting the bomb. Cover me."  [to=1 slots=1]  detail=site=B why=plant-start
+
+spotted    t=304.0  bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at their spawn"
+           | line: "Enemy spotted at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=304.9  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="at our spawn"
+           | line: "Heads up, enemy at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=305.2  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="at our spawn"
+           | line: "Contact at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=314.0  bot=4  team=rebel | decision: TFBOT spotted slot=4 count=1 place="at their spawn"
+           | line: "Stay sharp, enemy at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=347.7  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=347.7  bot=2  team=rebel | decision: TFBOT spotted slot=2 count=1 place="at their spawn"
+           | line: "Enemy spotted at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=357.5  bot=4  team=rebel | decision: TFBOT spotted slot=4 count=1 place="near me"
+           | line: "Contact near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=376.9  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="near me"
+           | line: "Heads up, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=383.3  bot=6  team=rebel | decision: TFBOT spotted slot=6 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=419.2  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="at bombsite A"
+           | line: "Enemy spotted at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=421.6  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at bombsite A"
+           | line: "Contact at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=449.3  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="at bombsite A"
+           | line: "Stay sharp, enemy at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=449.3  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at their spawn"
+           | line: "Heads up, enemy at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=449.6  bot=11 team=sf    | decision: TFBOT spotted slot=11 count=1 place="at bombsite A"
+           | line: "Enemy spotted at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=455.9  bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="at bombsite A"
+           | line: "Contact at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+reload     t=469.9  bot=10 team=rebel | decision: TFBOT ammo low slot=10 weapon=weapon_ump45 clip=5 action=cover
+           | line: "I'm reloading, watch my back."  [to=1 slots=1]  detail=why=cover
+
+spotted    t=511.5  bot=2  team=rebel | decision: TFBOT spotted slot=2 count=2 place="at bombsite B"
+           | line: "I see them at bombsite B: 2 of them."  [to=1 slots=1]  detail=count=2 place=at bombsite B why=spotted
+
+spotted    t=514.0  bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="at our spawn"
+           | line: "Stay sharp, enemy at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=514.0  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="at our spawn"
+           | line: "Heads up, enemy at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=520.2  bot=11 team=sf    | decision: TFBOT spotted slot=11 count=1 place="at our spawn"
+           | line: "Contact at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=528.9  bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="at bombsite B"
+           | line: "Enemy spotted at bombsite B, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite B why=spotted
+
+spotted    t=540.1  bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at their spawn"
+           | line: "Stay sharp, enemy at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=541.1  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at their spawn"
+           | line: "I see them at their spawn: just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=549.1  bot=6  team=rebel | decision: TFBOT spotted slot=6 count=2 place="at their spawn"
+           | line: "Contact at their spawn, 2 of them."  [to=1 slots=1]  detail=count=2 place=at their spawn why=spotted
+
+backup     t=576.4  bot=11 team=sf    | decision: TFBOT backup slot=11 enemies=3 health=12 place="at our spawn"
+           | line: "I need backup!"  [to=0 slots=]  detail=count=3 place=at our spawn why=backup
+
+reload     t=587.6  bot=10 team=rebel | decision: TFBOT ammo low slot=10 weapon=weapon_aug clip=6 action=cover
+           | line: "Reloading, cover me."  [to=1 slots=1]  detail=why=cover
+
+spotted    t=590.5  bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="at our spawn"
+           | line: "Heads up, enemy at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+backup     t=609.0  bot=11 team=sf    | decision: TFBOT backup slot=11 enemies=2 health=12 place="at our spawn"
+           | line: "I'm hurt and outnumbered. Need backup!"  [to=0 slots=]  detail=count=2 place=at our spawn why=backup
+
+reload     t=609.7  bot=4  team=rebel | decision: TFBOT ammo low slot=4 weapon=weapon_xm1014 clip=1 action=cover
+           | line: "Reloading! Cover me."  [to=1 slots=1]  detail=why=cover
+
+spotted    t=626.9  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="at their spawn"
+           | line: "Stay sharp, enemy at their spawn, just 1."  [to=0 slots=]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=697.9  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="at bombsite A"
+           | line: "I see them at bombsite A: just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=698.0  bot=4  team=rebel | decision: TFBOT spotted slot=4 count=1 place="at bombsite A"
+           | line: "Enemy spotted at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=726.1  bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at their spawn"
+           | line: "Contact at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=726.4  bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="at bombsite A"
+           | line: "Stay sharp, enemy at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=733.8  bot=11 team=sf    | decision: TFBOT spotted slot=11 count=1 place="at bombsite A"
+           | line: "Heads up, enemy at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=735.3  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="at bombsite A"
+           | line: "I see them at bombsite A: just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=748.7  bot=6  team=rebel | decision: TFBOT spotted slot=6 count=3 place="at their spawn"
+           | line: "Enemy spotted at their spawn, 3 of them."  [to=1 slots=1]  detail=count=3 place=at their spawn why=spotted
+
+spotted    t=794.8  bot=2  team=rebel | decision: TFBOT spotted slot=2 count=1 place="at bombsite A"
+           | line: "Contact at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=795.0  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="near me"
+           | line: "Heads up, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=797.9  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=814.6  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at bombsite A"
+           | line: "Enemy spotted at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=814.7  bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=819.6  bot=6  team=rebel | decision: TFBOT spotted slot=6 count=1 place="at bombsite A"
+           | line: "Heads up, enemy at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=849.8  bot=4  team=rebel | decision: TFBOT spotted slot=4 count=1 place="at bombsite A"
+           | line: "Stay sharp, enemy at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=851.7  bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="near me"
+           | line: "Enemy spotted near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=859.3  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=907.8  bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="at our spawn"
+           | line: "Heads up, enemy at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=951.0  bot=3  team=sf    | decision: TFBOT spotted slot=3 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=951.1  bot=2  team=rebel | decision: TFBOT spotted slot=2 count=1 place="at bombsite A"
+           | line: "Enemy spotted at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=967.7  bot=6  team=rebel | decision: TFBOT spotted slot=6 count=1 place="at bombsite A"
+           | line: "Contact at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+reload     t=971.7  bot=3  team=sf    | decision: TFBOT ammo low slot=3 weapon=weapon_xm1014 clip=1 action=cover
+           | line: "Reloading, give me a second."  [to=0 slots=]  detail=why=cover
+
+spotted    t=979.0  bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at bombsite A"
+           | line: "I see them at bombsite A: just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=979.0  bot=9  team=sf    | decision: TFBOT spotted slot=9 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=980.3  bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at bombsite A"
+           | line: "Heads up, enemy at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=986.1  bot=5  team=sf    | decision: TFBOT spotted slot=5 count=1 place="near me"
+           | line: "Contact near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+reload     t=1020.7 bot=7  team=sf    | decision: TFBOT ammo low slot=7 weapon=weapon_m3 clip=1 action=cover
+           | line: "I'm reloading, watch my back."  [to=0 slots=]  detail=why=cover
+
+spotted    t=1071.5 bot=11 team=sf    | decision: TFBOT spotted slot=11 count=1 place="at bombsite A"
+           | line: "Enemy spotted at bombsite A, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=1071.5 bot=10 team=rebel | decision: TFBOT spotted slot=10 count=1 place="at bombsite A"
+           | line: "Stay sharp, enemy at bombsite A, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite A why=spotted
+
+spotted    t=51.0   bot=6  team=sf    | decision: TFBOT spotted slot=6 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=52.3   bot=3  team=rebel | decision: TFBOT spotted slot=3 count=1 place="near me"
+           | line: "Enemy spotted near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=59.1   bot=5  team=rebel | decision: TFBOT spotted slot=5 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=59.6   bot=9  team=rebel | decision: TFBOT spotted slot=9 count=1 place="at bombsite B"
+           | line: "Heads up, enemy at bombsite B, just 1."  [to=1 slots=1]  detail=count=1 place=at bombsite B why=spotted
+
+spotted    t=59.6   bot=10 team=sf    | decision: TFBOT spotted slot=10 count=1 place="at bombsite B"
+           | line: "Contact at bombsite B, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite B why=spotted
+
+spotted    t=90.2   bot=8  team=sf    | decision: TFBOT spotted slot=8 count=1 place="at their spawn"
+           | line: "Enemy spotted at their spawn, just 1."  [to=0 slots=]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=107.7  bot=4  team=sf    | decision: TFBOT spotted slot=4 count=1 place="at bombsite B"
+           | line: "Stay sharp, enemy at bombsite B, just 1."  [to=0 slots=]  detail=count=1 place=at bombsite B why=spotted
+
+spotted    t=107.7  bot=9  team=rebel | decision: TFBOT spotted slot=9 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=124.3  bot=2  team=sf    | decision: TFBOT spotted slot=2 count=1 place="near me"
+           | line: "Heads up, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=124.4  bot=5  team=rebel | decision: TFBOT spotted slot=5 count=1 place="near me"
+           | line: "Contact near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=124.4  bot=7  team=rebel | decision: TFBOT spotted slot=7 count=1 place="near me"
+           | line: "Stay sharp, enemy near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=127.3  bot=11 team=rebel | decision: TFBOT spotted slot=11 count=1 place="near me"
+           | line: "I see them near me: just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=150.5  bot=6  team=sf    | decision: TFBOT spotted slot=6 count=1 place="near me"
+           | line: "Heads up, enemy near me, just 1."  [to=0 slots=]  detail=count=1 place=near me why=spotted
+
+spotted    t=53.0   bot=8  team=rebel | decision: TFBOT spotted slot=8 count=1 place="at their spawn"
+           | line: "Stay sharp, enemy at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=54.2   bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="at our spawn"
+           | line: "Contact at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=59.5   bot=6  team=rebel | decision: TFBOT spotted slot=6 count=1 place="at their spawn"
+           | line: "Enemy spotted at their spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=81.8   bot=4  team=rebel | decision: TFBOT spotted slot=4 count=1 place="at their spawn"
+           | line: "I see them at their spawn: just 1."  [to=1 slots=1]  detail=count=1 place=at their spawn why=spotted
+
+spotted    t=82.5   bot=7  team=sf    | decision: TFBOT spotted slot=7 count=1 place="at our spawn"
+           | line: "Stay sharp, enemy at our spawn, just 1."  [to=0 slots=]  detail=count=1 place=at our spawn why=spotted
+
+follow-vip t=156.2  bot=3  team=sf    | decision: TFBOT mission slot=3 role=escort goal=vip-route vip=5
+           | line: "Following the VIP. Let's keep him safe."  [to=0 slots=]  detail=why=escort-vip
+
+follow-vip t=156.2  bot=7  team=sf    | decision: TFBOT mission slot=7 role=escort goal=vip-route vip=5
+           | line: "I'm sticking with the VIP."  [to=0 slots=]  detail=why=escort-vip
+
+follow-vip t=156.2  bot=9  team=sf    | decision: TFBOT mission slot=9 role=escort goal=vip-route vip=5
+           | line: "Escorting the VIP. Stay close."  [to=0 slots=]  detail=why=escort-vip
+
+spotted    t=21.1   bot=5  team=sf    | decision: TFBOTZ role bot=5 trait=aggressive role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+           | line: "Contact near me, just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=21.1   bot=6  team=sf    | decision: TFBOTZ role bot=6 trait=neutral role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+           | line: "Enemies at our spawn, just 1. Stay sharp!"  [to=1 slots=1]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=25.2   bot=4  team=sf    | decision: (the decision line is the hook itself: see detail)
+           | line: "Heads up, enemy at our spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at our spawn why=spotted
+
+spotted    t=28.7   bot=3  team=sf    | decision: TFBOT throw-skip slot=3 why=zombie target=11 frag-landing=0 flash-landing=0 dist=420
+           | line: "I see them near me: just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=123.7  bot=9  team=sf    | decision: (the decision line is the hook itself: see detail)
+           | line: "Contact near me, 2 of them."  [to=0 slots=]  detail=count=2 place=near me why=spotted
+
+high-ground t=136.0  bot=4  team=sf    | decision: TFBOTZ plan bot=4 spot=56 pass=best T80=20.3 p=0.67 avail=33.0 route=1545 score=10.5
+           | line: "Falling back to high ground."  [to=1 slots=1]  detail=why=high-spot
+
+high-ground t=136.0  bot=11 team=sf    | decision: TFBOTZ plan bot=11 spot=56 pass=best T80=23.9 p=0.67 avail=33.0 route=1742 score=10.5
+           | line: "Heading for high ground."  [to=1 slots=1]  detail=why=high-spot
+
+spotted    t=157.7  bot=10 team=sf    | decision: TFBOT task slot=10 task=throw goal=-1
+           | line: "Enemy spotted at our spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at our spawn why=spotted
+
+reload     t=266.7  bot=10 team=sf    | decision: TFBOT ammo low slot=10 weapon=weapon_ar10 clip=3 action=cover
+           | line: "Reloading, give me a second."  [to=1 slots=1]  detail=why=cover
+
+spotted    t=280.0  bot=11 team=sf    | decision: (the decision line is the hook itself: see detail)
+           | line: "Enemies near me, just 1. Stay sharp!"  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=280.1  bot=9  team=sf    | decision: (the decision line is the hook itself: see detail)
+           | line: "I see them near me: just 1."  [to=1 slots=1]  detail=count=1 place=near me why=spotted
+
+spotted    t=317.7  bot=10 team=sf    | decision: TFBOT throw slot=10 kind=frag result=aborted why=timeout
+           | line: "Heads up, enemy at our spawn, just 1."  [to=1 slots=1]  detail=count=1 place=at our spawn why=spotted
+
