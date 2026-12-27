@@ -1,0 +1,96 @@
+== two humans on opposite teams (h1 host Rebel, c1 client Special Force) + bots: server TFCHAT lines ==
+TFCHAT say from=1 chatid=1 bot=0 channel=team team=rebel to=1 slots=1 len=24 why=client text="team hello from the host"
+TFCHAT say from=3 chatid=3375897154 bot=1 channel=team team=sf to=1 slots=4 len=19 why=bot text="bot three team line"
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=2 slots=1,4 len=28 why=client text="everyone hello from the host"
+TFCHAT say from=3 chatid=3375897154 bot=1 channel=all team=sf to=2 slots=1,4 len=16 why=bot text="bot three to all"
+TFCHAT say from=4 chatid=4 bot=0 channel=team team=sf to=1 slots=4 len=20 why=client text="sf team line from c2"
+TFCHAT say from=4 chatid=4 bot=0 channel=team team=rebel to=2 slots=1,4 len=23 why=client text="rebel team line from c2"
+
+== client c1 (the Special Force human) received ==
+TFCHATLINE 1 [20:17] kind=line team=1 bot=1 from=3 teamid=2 name="Cobalt" text="bot three team line"
+TFCHATLINE 2 [20:17] kind=line team=0 bot=0 from=1 teamid=1 name="Player" text="everyone hello from the host"
+TFCHATLINE 3 [20:17] kind=line team=0 bot=1 from=3 teamid=2 name="Cobalt" text="bot three to all"
+TFCHATLINE 4 [20:17] kind=line team=1 bot=0 from=4 teamid=2 name="Player (1)" text="sf team line from c2"
+TFCHATLINE 5 [20:18] kind=line team=1 bot=0 from=4 teamid=1 name="Player (1)" text="rebel team line from c2"
+
+== host (Rebel) received (no SF-only line) ==
+TFCHATLINE 2 [20:17] kind=line team=1 bot=0 from=1 teamid=1 name="Player" text="team hello from the host"
+TFCHATLINE 3 [20:17] kind=line team=0 bot=0 from=1 teamid=1 name="Player" text="everyone hello from the host"
+TFCHATLINE 4 [20:17] kind=line team=0 bot=1 from=3 teamid=2 name="Cobalt" text="bot three to all"
+TFCHATLINE 5 [20:18] kind=line team=1 bot=0 from=4 teamid=1 name="Player (1)" text="rebel team line from c2"
+
+== Free For All: no-team, flood 12 lines ==
+TFKEYS migrate enter=chat y=unbound u=unbound
+"ENTER" = "tf_chat"
+"y" = ""
+"u" = ""
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=9 why=client text="hello ffa"
+TFCHAT say from=2 chatid=2520567787 bot=1 channel=all team=none to=1 slots=1 len=12 why=bot text="ffa bot line"
+TFCHAT refuse from=1 why=no-team
+TFCHAT note audience=one to=1 slots=1 text="You have no team: your message was not sent. Use Everyone."
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f1"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f2"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f3"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f4"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f5"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f6"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f7"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f8"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=2 why=client text="f9"
+TFCHAT say from=1 chatid=2 bot=0 channel=all team=none to=1 slots=1 len=3 why=client text="f10"
+TFCHAT refuse from=1 why=flood
+TFCHAT note audience=one to=1 slots=1 text="You are sending messages too fast (at most 10 in 5 s). Wait a moment."
+TFCHAT refuse from=1 why=flood
+
+== text rules (127 cap, non-Latin dropped, blanks, quotes) ==
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=1 slots=1 len=127 why=client text="0123456789012345678901234567890123456789012345678901234567890123456789abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefg"
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=1 slots=1 len=10 why=client text="HelloWorld"
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=1 slots=1 len=7 why=client text="'quiet'"
+
+== box open while dying / round restart / kill cam, vote ==
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFCHATMENU open channel=all teamAllowed=1
+TFCHATMENU close why=sent
+TFCHATMENU send sent
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=1 slots=1 len=17 why=client text="typed while alive"
+TFCHATMENU open channel=all teamAllowed=1
+TFCHATMENU close why=sent
+TFCHATMENU send sent
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=1 slots=1 len=28 why=client text="typed across a round restart"
+TFROUND start round=2 players=3 rebels=2 alive=3 t=24.8
+TFCHATMENU open channel=all teamAllowed=1
+TFCHATMENU close why=sent
+TFCHATMENU send sent
+TFCHAT say from=1 chatid=1 bot=0 channel=all team=rebel to=1 slots=1 len=25 why=client text="typed during the kill cam"
+TFCHATMENU open channel=all teamAllowed=1
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Default resultEnd=36.6
+
+== vote opens while the box is open ==
+TFCHATMENU open channel=all teamAllowed=1
+TFCHATMENU close why=client
+TFVOTEMENU open stage=play options=5
+TFVOTEMENU open stage=map options=6
+TFVOTEMENU open stage=weather options=10
+TFVOTEMENU open stage=show options=1
+
+== single-player ==
+TFKEYS migrate enter=chat y=unbound u=unbound
+TFCHAT script armed steps=9
+TFCHAT script t=1.0 cmd=tf_chat
+TFCHAT client open refused why=singleplayer
+TFCHAT script t=1.5 cmd=tf_dev_chat state
+TFCHATSTATE history=0 floating=0 channel=all open=0 teams=0 own=0 session=0 chatid=0 slot=0 speed=0
+TFCHAT script t=2.0 cmd=tf_dev_chat_menu open
+TFCHATMENUSTATE visible=0 channel=all teamAllowed=0 text="" count=0
+TFCHAT client open refused why=singleplayer
+TFCHAT script t=2.5 cmd=tf_dev_chat_menu state
+TFCHATMENUSTATE visible=0 channel=all teamAllowed=0 text="" count=0
+TFCHAT script t=3.0 cmd=say hello from single player
+TFCHAT script t=3.5 cmd=tf_say host note in sp
+TFCHAT script t=4.0 cmd=tf_dev_chat state
+TFCHATSTATE history=0 floating=0 channel=all open=0 teams=0 own=0 session=0 chatid=0 slot=0 speed=0
+TFCHAT script t=5.0 cmd=screenshot
+TFCHAT script t=6.0 cmd=quit
+
+== selftest ==
+TFCHATTEST tf_chat_selftest: passed=60 failed=0
