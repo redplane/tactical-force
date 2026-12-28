@@ -1,0 +1,19 @@
+P15cp.2: Zombie bots rush and swarm without pauses (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass yet). The product owner may rewrite it.
+Feature: the human's feedback of 2026-12-28 after playing Zombie mode (P15ci), item 2, verbatim:
+  "When I played zombie mode, so many times zombies had delay then they approach and infected human. I want zombies to be more aggressive,
+  they will use their number to overwhelm human."
+Changes: P15ci.6 (Z31 the surprise stalk and the swarm gather, Z32 flee / heal, D6.7 the priority), the generic hit reaction (P15bb.2) and the
+knife approach (P15as.4) for zombie bots only.
+Depends on: P15cp.1.
+Single-player / multiplayer: multiplayer only (bots and the Zombie match exist only in multiplayer).
+
+ACCEPTANCE CRITERIA
+- A zombie bot never stands or walks still on purpose while a reachable human lives: no gather wait, no silent stalk walk, no crouched wait,
+  no stop-and-turn after a hit, no seek-cover.
+- In the Swarm phase every zombie bot rushes the team's target group at once, from wherever it is; a zombie bot passing a reachable human it
+  sees within 10 m attacks him instead of running past.
+- A zombie bot that sees its target closes in at once (the reaction time delays only the swing).
+- A zombie bot flees below 30 % of its start health only in the Surprise phase and only when no other living zombie is within 15 m
+  (Q2.1 = b, approved by the human 2026-12-28); otherwise it fights on.
