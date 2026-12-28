@@ -1,0 +1,15 @@
+P15cp.4: Stronger knockback on zombies (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass yet). The product owner may rewrite it.
+Feature: the human's feedback of 2026-12-28 after playing Zombie mode (P15ci), item 4, verbatim:
+  "Also, I want the weapons to have more knockback power to zombie."
+Changes: the human-approved P15ci.8 Zombie exception of the knockback rule (CLAUDE.md "Hit knockback in real units", 2026-12-25: 3.0 m/s
+bullets / melee at 40 damage, 4.0 m/s explosion at 100 damage, one shove per 1.0 s, 0.15 s stagger).
+Depends on: none (fork tf-base-416). The human chose option A on 2026-12-28 ("1. A"): 4.5 m/s at 30 damage for bullets and melee,
+6.0 m/s at 100 damage for explosions, one shove per 0.75 s, 0.25 s stagger (minimum share 0.25 and the 1/5 stagger factor unchanged).
+Single-player / multiplayer: multiplayer only (a Zombie match is multiplayer only).
+
+ACCEPTANCE CRITERIA
+- A human's bullet, knife or explosion on a living zombie of a Live round shoves him with option A (4.5 m/s at 30 damage, 6.0 m/s at 100 damage
+  for an explosion, 0.75 s interval, 0.25 s stagger); concussion still never shoves; the shove is still horizontal and away from the attacker.
+- Every other hit keeps the P15cd.3 rule. CLAUDE.md, the agent wiring blocks and TACTICAL_FORCE.md show the new numbers.
