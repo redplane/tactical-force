@@ -14,6 +14,8 @@ rem   TF_SCOPE_ADDON_DIR the high resolution scopes pack, its 1main\sprites fold
 rem   CS_ROOT           a Counter-Strike install (its cstrike folder is read). Default: C:\Games\Counter-Strike Half-Life Edition
 rem   TF_CZ_ROOT        a Condition Zero install (its cstrike folder holds maps\as_oilrig.bsp, tswad.wad, gfx\env\blue*.tga, models\orange.mdl, models\orangeT.mdl and models\player\vip\vip.mdl; P15ba.1). Default: C:\Games\Counter-Strike Condition Zero
 rem   HL_ROOT           the Half-Life install (its valve\models is read for the ammo model; falls back to %CS_ROOT%\valve\models). Default: D:\Games
+rem   TF_HOSTAGE_EP1_DIR the folder of the Half-Life 2 EP1 hostage models (hostageA.mdl, hostageC.mdl; P15cq.2; read as data only). Default: %USERPROFILE%\Downloads\hostages_ep1_ca\hostages
+rem   TF_HOSTAGE_CSO_DIR the folder of the CSO hostage models (hostageA.mdl mechanic, hostageB.mdl salesman; P15cq.2; read as data only). Default: %USERPROFILE%\Downloads\cso_hostages_cz\models
 rem   TF_HOSTAGE_SOUND_DIR the CS RED cstrike\sound\hostage folder (holds the hwavect, hseenbyct, hseenbyt, hpain, hdie, hflash, hgrenade, huse, hunuse, hrescued, hseezone, hretreat sub-folders of .wav files; the .ztmp twins are never copied; P15cm.2; read as data only). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\hostage
 rem   TF_FIREMODE_SOUND_DIR the folder holding Hecate_boltup.wav (the switch_fire_mode click, P12o). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 rem   TF_FAMAS_ADDON_DIR the FAMAS G2 download folder (holds v_famas.mdl, p_famas.mdl and the sound subfolder). Default: %USERPROFILE%\Downloads\famasrel
@@ -102,6 +104,8 @@ if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counte
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
 if "%TF_FIREMODE_SOUND_DIR%"=="" set TF_FIREMODE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound
 if "%TF_HOSTAGE_SOUND_DIR%"=="" set TF_HOSTAGE_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\hostage
+if "%TF_HOSTAGE_EP1_DIR%"=="" set TF_HOSTAGE_EP1_DIR=%USERPROFILE%\Downloads\hostages_ep1_ca\hostages
+if "%TF_HOSTAGE_CSO_DIR%"=="" set TF_HOSTAGE_CSO_DIR=%USERPROFILE%\Downloads\cso_hostages_cz\models
 if "%TF_PLAYER_MODEL_SAS_DIR%"=="" set TF_PLAYER_MODEL_SAS_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\sas
 if "%TF_PLAYER_MODEL_DIR%"=="" set TF_PLAYER_MODEL_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
 if "%TF_TFM_TGA_DIR%"=="" set "TF_TFM_TGA_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\TFM_TGA"
@@ -1382,16 +1386,11 @@ call :skinsound "hk-usp\sound\weapons\usp_sliderelease.wav" "sound\weapons\usp_s
 call :skinsound "hk-usp\sound\weapons\usp_clipout.wav" "sound\weapons\usp_clipout.wav"
 call :skinsound "hk-usp\sound\weapons\usp_clipin.wav" "sound\weapons\usp_clipin.wav"
 
-rem 2026-12-26 (P15cm.1): the Condition Zero hostage models (hostage.mdl and hostage01..08.mdl from %TF_CZ_ROOT%\cstrike\models, 9 plain rows): P15cm.2: the model is models\npc\hostage\hostage.mdl and hostage01..08.mdl are its nine sequence groups (IDSQ files the engine loads from the same folder: the wave and the cowering are in them), so they sit next to it
-call :row "%Z%\models\hostage.mdl" "models\npc\hostage\hostage.mdl" de4b65c44ce12615bdee14719e887c85ac3070b3a736ca0b6572b7583f457816
-call :row "%Z%\models\hostage01.mdl" "models\npc\hostage\hostage01.mdl" 48409e478108a7b96224fe4b0f0fb139fe48d497985a430d7bfcb55aedbdfbbb
-call :row "%Z%\models\hostage02.mdl" "models\npc\hostage\hostage02.mdl" c67bba28ae91ff8588fb1b8aa12755557b45b440961e667ebcd93b4cac138a5c
-call :row "%Z%\models\hostage03.mdl" "models\npc\hostage\hostage03.mdl" c1d73e3b72cdb3c1048cc4566b10379f1b7f1cc52503cf9b5f56bb82f68d0143
-call :row "%Z%\models\hostage04.mdl" "models\npc\hostage\hostage04.mdl" 96396ffc2559c871d81ffab4110917d741a93591f76a4c31bca6aaf3f4c98c59
-call :row "%Z%\models\hostage05.mdl" "models\npc\hostage\hostage05.mdl" 9fb8fa3890e8e9dc64dfc2dfeb16a006dcdcb3896f9b7d45203bbf40c6f7d9d3
-call :row "%Z%\models\hostage06.mdl" "models\npc\hostage\hostage06.mdl" 9186a47c9e2f2251a0f42815e6b1941d403fe3a1e6074ccdd93d6ecbac625f66
-call :row "%Z%\models\hostage07.mdl" "models\npc\hostage\hostage07.mdl" 0edad9f26cb28df727285cfea9e50a23f9422a61b03dd0214fc371bcf9cbbe3c
-call :row "%Z%\models\hostage08.mdl" "models\npc\hostage\hostage08.mdl" e70d68975c17170a20671faf40b6d706736bd5e342b3dcf4c08ed84dd7a2f747
+rem 2026-12-28 (P15cq.2, H66): the four hostage models of models\npc\hostage: the EP1 workers hostageA / hostageC (coward_a, coward_c, from %TF_HOSTAGE_EP1_DIR%) and the CSO mechanic / salesman hostageA / hostageB (calm_a, calm_b, from %TF_HOSTAGE_CSO_DIR%); read as data only, never committed. All sequences sit in group 0 (the EP1 hostageA01 / hostageC01 stubs are not needed); the Condition Zero hostage rows of P15cm.1 are gone
+call :row "%TF_HOSTAGE_EP1_DIR%\hostageA.mdl" "models\npc\hostage\coward_a.mdl" f760c29301e051c771d13f0299cf03ce17ae054777e84292d984b5eef0e44533
+call :row "%TF_HOSTAGE_EP1_DIR%\hostageC.mdl" "models\npc\hostage\coward_c.mdl" 3c3ef45af243258668b019ac8280208a12a568b37393e78b759c9177af0ff34f
+call :row "%TF_HOSTAGE_CSO_DIR%\hostageA.mdl" "models\npc\hostage\calm_a.mdl" b7e303aa8fa64ad77ed3f16a6217f9095d871c6b10224ada13681c4f402b3f84
+call :row "%TF_HOSTAGE_CSO_DIR%\hostageB.mdl" "models\npc\hostage\calm_b.mdl" 371e769e7f3932d46fe674504dbfabad46d75bc95c472fa448ac14a31b5bf62d
 
 rem 2026-12-26 (P15cm.2): the Counter-Strike hostage voices: every <group>\*.wav of %TF_HOSTAGE_SOUND_DIR% (the CS RED cstrike\sound\hostage folder, no .ztmp twins), 69 rows, the same relative paths under sound\hostage\; a missing file is silence in the game
 set "HS=%TF_HOSTAGE_SOUND_DIR%"
