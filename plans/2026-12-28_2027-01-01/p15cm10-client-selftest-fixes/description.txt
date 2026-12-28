@@ -1,0 +1,10 @@
+P15cm.10 Fix two failing client self-tests
+
+The hostage acceptance run (P15cm.8, evidence.md section 7) found two client self-test suites failing on the
+latest test build, neither touching hostage code:
+- tf_hud_texture_selftest: 17 passed / 2 failed ("P15ca.19 after the HUD redraw path every HUD handle names its
+  own texture"; also fails on de_dust2).
+- tf_player_anim_selftest: 190 / 1 failed ("P13j2 player m4a1: standing idle, the nearest gap to the torso").
+
+Find the cause of each (code bug, stale test after an intended change, or a changed dev asset), fix it without
+weakening the test, and show both suites at 0 failed with every other tf_*_selftest unchanged.
