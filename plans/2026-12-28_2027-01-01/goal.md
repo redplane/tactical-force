@@ -325,3 +325,16 @@ which makes a server full of bots feel alive, without ever flooding the chat or 
 ### Approval
 
 - [x] The human approves this goal (all questions answered), 2026-12-27.
+
+## P15cq: hostage rescue, second pass (the human's feedback of 2026-12-28)
+
+- **Status:** APPROVED by the human 2026-12-28 with changes (decisions H54-H80 in `hostage-rescue-p15cq/proposal.md` section 8). Nothing is
+  pending (H78 and H79 resolved by the human the same day). Drafted by the architect in place of the product owner.
+- **Goal:** the Rebels defend the hostages instead of going out to attack: every Rebel bot guards from within 15 m and hunters split off only
+  to stop a rescue (they may shoot the rescuer or the hostage he leads, never a hostage under Rebel control or a Lost one); the Rebels get the frag grenade back and may pick up any weapon (their bots take a stronger one they can reach); the
+  Special Force lose the frag for the hostages' safety; a Rebel can lead a hostage home. Killing a hostage is punished in the next round by
+  who did it and whether a Special Force member was leading it (replacing H34), and a Rebel who kills the last hostage while it is being led
+  out wins the round. The Special Force bots attack by different routes. Hostages get per-characteristic models with crouch animations,
+  react by characteristic when their leader dies and when they see a rescue zone, show on the minimap of the team that controls them and
+  appear in the kill cam.
+- **Detail:** `hostage-rescue-p15cq/proposal.md`; one task folder per feature (tasks 15 to 25), each with its `architecture-design.md`.

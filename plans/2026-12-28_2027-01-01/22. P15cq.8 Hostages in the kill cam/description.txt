@@ -1,0 +1,14 @@
+P15cq.8: Hostages in the kill cam (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass). APPROVED by the human 2026-12-28 with changes:
+decisions H54-H80 in hostage-rescue-p15cq/proposal.md section 8 (they win over anything older).
+Single-player / multiplayer: multiplayer only (hostage rescue is multiplayer only, H3).
+Feature: the human's item 5.
+Depends on: P15cq.2.
+
+ACCEPTANCE CRITERIA
+- A personal and a final kill cam show every hostage of the replay window the killer could see, where it was, posed and animated as it was
+  (model, sequence, frame, angles), including one that died or was rescued during the window.
+- No live hostage leaks into a replay (the P15ca.18.3 rule: only the past is shown).
+- The wire stays within the kill cam's chunk budget; tf_killcam_selftest covers the new track encode / decode.
+- Screenshots of a replay with hostages in view (cs_office).
