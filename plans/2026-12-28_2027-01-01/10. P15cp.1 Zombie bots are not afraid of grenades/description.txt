@@ -1,0 +1,17 @@
+P15cp.1: Zombie bots are not afraid of grenades (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass yet, as for P15ci.5d). The product owner may rewrite it.
+Feature: the human's feedback of 2026-12-28 after playing Zombie mode (P15ci), item 1, verbatim:
+  "The zombies are too coward. They ran away when grenades were thrown, I don't want that. Zombies are not afraid of grenades unless the damage
+  of grenades can kill them."
+Changes: P15ci.6 D6.6a (a zombie bot stepped out of every live frag's radius).
+Depends on: none (fork tf-base-416).
+Single-player / multiplayer: multiplayer only (bots and the Zombie match exist only in multiplayer).
+
+ACCEPTANCE CRITERIA
+- Given a live frag near a zombie bot, when the damage the frag(s) can do at its position is less than its health, then it keeps doing what it
+  was doing (no step-out, no turn away).
+- Given the expected damage of the live frags at its position would kill it, then it steps out of the blast as today (not in its last stand,
+  not within 2 m of its rush target).
+- Given a flashbang (concussion), then a zombie bot never moves away from it: not for its damage and not when it is blinded (no Retreat).
+- Given a zombie bot hurt by a grenade's blast, then it does not stop to turn toward the thrower and does not seek cover.
