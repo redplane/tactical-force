@@ -1,0 +1,18 @@
+TFBOTZTEST stage=frag grenade=28 thrower=1 2.0 m from bot 3, radius 8.0 m, fuse 4 s ok
+TFBOTZ grenade bot=3 grenades=1 nearest=28 dist=2.4m radius=8.0m fuse-left=3.9s expected=123 health=2500 action=stay-not-lethal
+TFBOTZ grenade bot=4 grenades=1 nearest=28 dist=2.0m radius=8.0m fuse-left=3.9s expected=131 health=120 action=step-out
+TFBOTZ grenade bot=6 grenades=1 nearest=28 dist=2.0m radius=8.0m fuse-left=3.9s expected=131 health=2500 action=stay-not-lethal
+TFBOTZTEST stage=fragstay bot=3 dist=2.1m radius=8.0m action=1 dodges=0 (base 0) health=2500/2500 ok
+TFBOTZTEST stage=frag grenade=29 thrower=1 2.0 m from bot 4, radius 8.0 m, fuse 4 s ok
+TFBOTZ grenade bot=6 grenades=1 nearest=29 dist=2.0m radius=8.0m fuse-left=4.0s expected=131 health=2383 action=stay-not-lethal
+TFBOTZ grenade bot=3 grenades=1 nearest=29 dist=2.4m radius=8.0m fuse-left=3.9s expected=124 health=2500 action=stay-not-lethal
+TFBOTZ grenade bot=4 grenades=1 nearest=29 dist=2.9m radius=8.0m fuse-left=3.9s expected=115 health=120 action=stay-not-lethal
+TFBOTZ grenade bot=4 grenades=1 nearest=29 dist=2.0m radius=8.0m fuse-left=3.2s expected=130 health=120 action=step-out
+TFBOTZ grenade bot=4 grenades=1 nearest=29 dist=3.3m radius=8.0m fuse-left=2.6s expected=108 health=120 action=stay-not-lethal
+TFBOTZ grenade bot=4 grenades=1 nearest=29 dist=2.3m radius=8.0m fuse-left=1.9s expected=125 health=120 action=step-out
+TFBOTZ grenade bot=4 grenades=1 nearest=29 dist=3.2m radius=8.0m fuse-left=1.4s expected=109 health=120 action=stay-not-lethal
+TFBOTZTEST stage=fragsurvive bot=4 burst=1 dodges=3 (base 1) health=120/120 ok
+TFBOTZTEST stage=blind bot=6 flashbang burst 2 m ahead, state=rush ok
+TFBOTZ blind bot=6 action=press-on
+TFBOTZTEST stage=blindstay bot=6 retreating=0 state=rush health=2488/2500 ok
+TFBOTZTEST stage=blindstay bot=6 retreating=0 state=rush health=2488/2500 ok
