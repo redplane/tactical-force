@@ -1,0 +1,9 @@
+P15cq.2a Hostage corpse on a ledge
+
+P15cq.2 left a gap: in the test-build stage `tf_test_hostage death-floor`, on cs_office, the ledge spot (1304 1118 -175) leaves the dead hostage with 14 u of clearance above the floor after it settles (three roles / models fail there; the other ledge spot (2480 -400 -175) passes). The project rule "NPC death -> the body lies on the ground" is non-negotiable: a dead human NPC rests on the floor under it, never hanging.
+
+Wanted:
+1. Find the root cause.
+2. Fix it in the shared human-NPC base so every human NPC type inherits it.
+3. The death-floor stage passes at every spot (standing, ducked, stairs, air, both ledges); side screenshots looked at; existing NPC death self-tests pass.
+4. The `doorway` hostage stage fails before and after P15cq.2: fix it if small and clear, else document the cause.
