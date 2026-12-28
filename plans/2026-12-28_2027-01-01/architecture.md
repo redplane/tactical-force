@@ -1,0 +1,201 @@
+# Sprint 2026-12-28 to 2027-01-01: architecture (architect)
+
+The stack is the decided one (PrimeXT fork on stock Xash3D FWGS, x64, SP + MP; see the "Project wiring" block). No stack decision is
+needed. No database: no entity model or ER diagram. Each phase has a section; the P15co (chat) section is added by its own design pass.
+
+## P15cn: vote for your team at the end of the match, with auto-balance
+
+Author: architect agent, 2026-12-27. Sources: `goal.md` (approved 2026-12-28, 14 of 14), `features.md` F1 to F3, task folders 1 to 3.
+Designs: `1. P15cn.1 .../architecture-design.md`, `2. P15cn.2 .../architecture-design.md`, `3. P15cn.3 .../architecture-design.md`.
+
+### 1. Findings (verified in the code at `tf-base-392`)
+
+- **The vote** (`game_shared/tf_map_vote.{h,cpp}`, pure; `server/tf_map_vote_server.{h,cpp}`; `client/tf_map_vote_client.cpp`; `menu/tf_vote_menu.cpp`):
+  `enum class Stage { None, Result, Play, Map, Show, Finished, Weather = 6 }` with `Order()` for chronology (never `<` / `>`), `Timeline { begin,
+  playEnd, mapEnd, weatherEnd, showEnd }`, `MakeTimeline( now, hold[, weatherStage] )`, `CloseStage`, `EarlyClose`, the `TFVote` message
+  (`Encode` / `Decode`, 192 bytes, `KnownStage` = 0..6), the cvar bridge `tf_vote_state` / `tf_vote_options`. The server walks the stages in
+  `Frame()` (`NextStage`), enters each with `EnterPlay` / `EnterMap` / `EnterWeather` / `EnterShow`, sends **per player** (`SendTo`, so a
+  per-player context is possible), refuses bot votes (`TryVote`: `why=bot`), drops a leaver's vote (`OnDisconnect`), and returns an `Outcome`
+  that `CHalfLifeMultiplay::Think` passes to `ChangeLevel( map, tfMode, weatherVote )`; the weather result reaches the next map through the
+  one-shot cvar `tf_weather_vote`, read and cleared in `tf_weather_server::BeginMap` (called by `InstallGameRules`).
+- **Teams** (`server/gamerules/tf_team_mode.cpp`): `CTeamModeBase::AssignTeam` (called first in `CBasePlayer::Spawn` while the player is
+  `Unassigned`) reads the hidden user-info key `_tfteam` (`tf_team_choice`) and gives that team with no balance check, else
+  `tf_teams::AutoAssign( rebels, sf )` (smaller team, tie Rebel) over `CountTeams`. Bots go through `RequestTeam( pl, arg, "bot" )` from
+  `tf_bot_manager::Add` with `tf_bot_join_team` (`any` / `rebel` / `sf`, `tf_bot::ParseTeamArg`). Default (bomb, VIP, elimination), Team
+  Deathmatch and Ghost (an overlay on the Default mission modes; Rebel = ghost) all use `CTeamModeBase::AssignTeam`; Zombie and FFA override it.
+- **Level change:** the server DLL stays loaded; a human keeps his client slot (entity index) and his **user id** across `changelevel`
+  (engine `SV_New_f` calls `ClientConnect` again for the same `client_t`; `userid` is set only on a new connection). **Every bot is dropped**
+  and the bot quota re-adds bots about 2 s after the level start (`tf_bot_manager::LevelStart`, `g_expectedBack`, `tf_bot::kReturnWindow` 60 s).
+- **Centre text and chat today:** `UTIL_HudMessage` (`hudtextparms_t`, any hold time) and `ClientPrint( HUD_PRINTTALK )` -> `CHudSayText`.
+  The P15co chat (tasks 4 to 9) is not in yet; P15co.4 rewires server notes, including this phase's moved line.
+
+### 2. Approach
+
+```
+Frame():  Result -> Play -> Map -> Team (10 s; only when the next map will have teams) -> Weather (unless host Off) -> Show (per-player "Your team: X") -> Finished
+                                    |  close: tf_team_vote::Decide( humans' picks + order, bots, tf_bot_join_team, seed )  (P15cn.2)
+Outcome.teamPlan --> tf_team_vote_server::Commit( plan )  (static in the server DLL, survives changelevel)
+InstallGameRules --> tf_team_vote_server::BeginMap( res, multiplayer ): plan active only for the voted map, multiplayer, a team mode; else dropped
+CTeamModeBase::AssignTeam --> PlannedTeam( slot + userid ) first; CountTeams adds the planned humans not arrived yet (60 s) so early bots stay fair
+first time alive + HUD ready --> moved human: centre text 5 s + chat line, once (P15cn.3)
+```
+
+### 3. Module map (fork `redplane/PrimeXT`)
+
+| Module | Kind | Owner task | Role |
+|---|---|---|---|
+| `game_shared/tf_map_vote.{h,cpp}` | pure, changed | P15cn.1 | `Stage::Team = 7`, `Timeline::teamEnd`, `SkipStage`, `IsVoteStage` / `IsScreenStage`, Team context, "your team" suffix |
+| `game_shared/tf_team_vote.{h,cpp}` | pure, new | P15cn.1 (stage rules, labels), P15cn.2 (`Decide`, reservation), P15cn.3 (`MovedText`, `ShouldNotify`) | every rule of this phase, engine-free; compiled into server, client (self-test) and menu |
+| `server/tf_map_vote_server.{h,cpp}` | changed | P15cn.1, P15cn.2 | the Team stage, picks with order, decision at close, `Outcome::teamPlan` |
+| `server/tf_team_vote_server.{h,cpp}` | new | P15cn.2, P15cn.3 | the plan across the level change, apply, reservation, notify |
+| `server/gamerules/tf_team_mode.cpp`, `gamerules.cpp`, `multiplay_gamerules.cpp`, `client.cpp` | changed | P15cn.2, P15cn.3 | hooks |
+| `client/tf_map_vote_client.cpp`, `menu/tf_vote_menu.cpp` | changed | P15cn.1 | the screen |
+| `client/tf_team_vote_selftest.cpp` | new (test build) | P15cn.1 to 3 | `tf_team_vote_selftest` |
+
+### 4. Cross-cutting
+
+- **Logging (both builds):** `TFVOTE stage=team ...`, `TFVOTE vote ... stage=team`, `TFVOTE team player=<i> pick=<rebel|sf|random|none> order=<n>`,
+  `TFVOTE close stage=team why=<time|all-voted>`; `TFTEAMVOTE decide|place|commit|plan|apply|reserve|notify ...`; `TFTEAM assign ... why=vote|vote-random|vote-moved`.
+- **Test build only:** `tf_team_vote_selftest` (client), new cases in `tf_map_vote_selftest`, `tf_test_mapvote` additions, `tf_test_teamvote` (server).
+- **SP:** no vote, so no plan; `BeginMap` drops any pending plan in single-player (`why=singleplayer`). Bots never vote and never get a message.
+- **Config:** no new cvar, no environment variable. The plan is process memory, not a cvar (several players, slot + user id keys).
+- **Compatibility:** a client older than this build refuses the unknown stage byte 7 (`TFVOTE client bad message`) and simply shows no
+  Team screen; its player is placed as a non-voter. `tf_version.h` is not changed (agents never change it unasked).
+
+### 5. Task order and status
+
+| Order | Task | Depends on | Status |
+|---|---|---|---|
+| 1 | P15cn.1 Team stage | none | **BLOCKED - awaiting human confirmation** of two existing self-test assertions (stage byte 7 becomes known) and one existing dev-test walk |
+| 2 | P15cn.2 Placement and auto-balance | 1 | ready (after 1) |
+| 3 | P15cn.3 Moved-player message | 2 | ready (after 2) |
+
+## P15co: in-game text chat (Everyone / Teammates, history, mute, bots that talk)
+
+Author: architect agent, 2026-12-27. Sources: `goal.md` section P15co (approved 2026-12-27, 13 of 13), `features.md` F4 to F9, task folders 4 to 9.
+Designs: `4. P15co.1 .../architecture-design.md` to `9. P15co.6 .../architecture-design.md`. The human pre-approved the designs of this feature
+("I care about final result"); the points the requirement did not settle are listed in section 6 below and in each design's "Choices" table.
+
+### 1. Findings (verified in the code at `tf-base-392` and the engine submodule)
+
+- **Stock chat:** `Host_Say` (`server/client.cpp`) answers the client commands `say` / `say_team`, one message per `CHAT_INTERVAL` 1.0 s
+  (`player.h`, `m_flNextChatTime`), receivers chosen with `PlayerRelationship == GR_TEAMMATE`, sent as `SayText` (byte sender, string
+  "\x02name: text"); the client draws it with `CHudSayText` (`client/saytext.cpp`, 5 lines, `hud_saytext_time` 5 s, `misc/talk.wav` at full
+  volume). `HUD_PRINTTALK` text (`ClientPrint`, `TextMsg`) lands in the same element (`client/text_message.cpp`). Today `HUD_PRINTTALK` carries
+  only the loadout notices (`tf_loadout_server.cpp`) and the as_ ban notice (`tf_vip_server.cpp`); `ClientDisconnect` sends "- X has left the
+  game" and the name change "* X changed name to Y" as `SayText`; `CHalfLifeMultiplay::InitHUD` prints "X has joined the game" as `HUD_PRINTNOTIFY`.
+- **Engine `say` on a dedicated server** is the engine's own `SV_ConSay_f` (registered only on a dedicated host, not overridable): it
+  `svc_print`s "<hostname>: text" to every client console. Neither DLL sees it, and the engine may not be edited (see section 6, Q-A).
+- **Keys:** in `key_menu` the engine sends key-up events to the menu only (`in_keys.c` `Key_Event`), so a `+forward` held when a menu opens
+  stays down; the client must release its buttons itself when it opens the chat. Options > Controls (mainui `menus/Controls.cpp`) lists
+  `gfx/shell/kb_act.lst` and resets to `gfx/shell/kb_def.lst`; the mod ships neither, so Half-Life's `valve/gfx/shell/*.lst` are used
+  (ENTER `+attack`, y `messagemode`, u `messagemode2`). `config.cfg` is executed after both DLLs are loaded, and mainui's frame hook
+  (`ModHooks::SetFrameCallback`, `UI_UpdateMenu`) runs every frame whether a menu is shown or not.
+- **Menu / client bridge:** the menu DLL cannot read user messages; every TF in-game screen (vote, loadout) reads client cvars the client DLL
+  writes and answers with console commands (`tf_map_vote_client.cpp`). A cvar holds a string of any length unless it is flagged
+  `FCVAR_PRINTABLEONLY` / `FCVAR_NOEXTRAWHITESPACE` (`cvar.c`). A screen shown with `ui_renderworld 1` keeps the game and the HUD drawn behind
+  it (`CTFVoteMenu::Show`).
+- **Identities:** a human keeps his engine user id through a level change and gets a new one on every new connection; every bot is dropped
+  at a level change (`SV_InactivateClients`, before `ServerDeactivate`) and the quota re-adds new bots about 2 s later (`tf_bot_manager`).
+- **Colours:** `tf_tdm_rules::HudColour` / `HudColourForTeamName` (Rebel / Zombie 255 110 90, Special Force / Human 110 165 255); a player
+  on no team is drawn in `TF_NoTeamColor()` (`client/death.cpp`), the player's HUD colour (default soft white 235 235 235 since the HUD
+  recolour), by the kill feed and the scoreboard.
+- **Bots:** no chat in the port. SyPB (`CCNHsK-Dev/SyPB` @4c364fb, `SyPB_BOT/source/chatlib.cpp`, `basecode.cpp`, `control.cpp`) chats from
+  a file of lines per event (`g_chatFactory[CHAT_KILL|DEAD|HELLO|PLANTBOMB|...]`), a per-bot talkativeness (`chatDelay` 3.8 to 10 s,
+  `chatProbability`), a per-bot 10 s and a server-wide 5 s gap (`m_lastChatTime`, `g_lastChatTime`), a list of recently used lines it does not
+  repeat, a 20 % greeting on join, and a message queue processed in the bot's think. The real decisions the plan lines follow exist:
+  `BeginRetreat( why )` (`tf_bot_retreat.cpp`), the shield flank (`FlankStep`, `m_flankUntil`), `DecideAmmo` (`tf_bot_ammo.cpp`), the task
+  stack (`TaskId::PlantBomb`, `DefuseBomb`), the mission roles (`Role::Fetch`, `Escort` with `m_vipActive`), the Zombie human groups
+  (`TFBOTZ group-join`, `upgrade-go`), perception (`tf_bot_perception`).
+
+### 2. Approach
+
+```
+ Enter (bind "tf_chat")             client DLL: tf_chat_client                       menu DLL: menu_tfchat_ingame (CTFChatMenu)
+   MP only, in game  ------------>  release every +button, write tf_chat_state /  --> reads the cvars, text field (127, Latin only),
+                                    tf_chat_history / tf_chat_roster, open menu       Tab / "To:", Enter, Esc, history, filter, players, mute
+                                    <-- tf_chat_send <ch> (text in cvar tf_chat_input), tf_chat_closed <ch>, tf_chat_filter, tf_chat_mute <id>
+   "/mute name" handled here (P15co.3); otherwise  pfnServerCmd( say | say_team "text" )
+                                                         |
+ server DLL: tf_chat_server::Say  -- sanitize, flood gate 10 / 5 s, receivers (tf_chat::Receives, team at send time) --> TFChat to each receiver
+            tf_chat_server::Note  -- server notes (flood, joins, leaves, loadout, moved player, tf_say)                --> TFChat (kind Note)
+            tf_bot_chat_server    -- bot reactions (P15co.5) and team plan lines (P15co.6) through the same Say path
+ client: TFChat --> history ring (100, P15co.2), floating lines (6, 12 s, CHudChat), tick misc/talk.wav, mute filter (P15co.3)
+```
+
+Single-player never takes this path: `tf_chat` does nothing, the server keeps the stock `Host_Say` / `SayText`, and `CHudSayText` keeps
+drawing `HUD_PRINTTALK` exactly as today.
+
+### 3. Module map (fork `redplane/PrimeXT`; `game_shared` modules are pure, engine-free and checked by `tf_chat_selftest`)
+
+| Module | Kind | Task | Role |
+|---|---|---|---|
+| `game_shared/tf_chat.{h,cpp}` | new | P15co.1 | constants, `Channel`, `LineKind`, `Sanitize`, `TeamChannelAllowed`, `Receives`, `FloodGate`, the `TFChat` / `TFChatRoster` wire, `FloatAlpha`, chat ids |
+| `game_shared/tf_chat_bridge.{h,cpp}` | new | P15co.1 (state), P15co.2 (history), P15co.3 (roster) | the client-to-menu cvar texts, encode / decode |
+| `game_shared/tf_chat_history.{h,cpp}` | new | P15co.1 (ring, floating), P15co.2 (filter, view, scroll) | the per-map line store and its views |
+| `game_shared/tf_chat_mute.{h,cpp}` | new | P15co.3 | mute set, slash commands, name resolve, confirmation texts |
+| `game_shared/tf_chat_notes.{h,cpp}` | new | P15co.4 | join / leave / loadout texts and who gets them |
+| `game_shared/bot/tf_bot_chat.{h,cpp}` | new | P15co.5, P15co.6 | setting, events, gates, the line file, picking and filling lines, landmarks, backup rule |
+| `server/tf_chat_server.{h,cpp}` | new | P15co.1, P15co.3 (roster), P15co.4 | say / note / roster / `tf_say` / logs / `tf_test_chat` |
+| `server/bot/tf_bot_chat_server.{h,cpp}` | new | P15co.5, P15co.6 | file load, event hooks, queue, gates, logs, `tf_dev_bot_chat` |
+| `client/tf_chat_client.{h,cpp}`, `client/hud_chat.cpp` | new | P15co.1 to P15co.3 | messages, commands, the cvar bridge, the floating lines |
+| `client/tf_chat_selftest.cpp` | new (test build) | every task | `tf_chat_selftest` |
+| `menu/tf_chat_menu.{h,cpp}` | new | P15co.1 to P15co.3 | the chat box screen |
+| `menu/tf_menu_hooks.cpp`, `menu/tf_create_server_menu.cpp`, `game_shared/tf_create_server.{h,cpp}` | changed | P15co.1 (keys), P15co.5 (Bot chat row) | |
+| hl `content/tactical-force/gfx/shell/kb_act.lst`, `kb_def.lst` | new | P15co.1 | the Chat row, Enter = `tf_chat`, no `messagemode` rows |
+| hl `content/tactical-force/data/bots/chat.json` | new | P15co.5, P15co.6 | our English bot lines (human-approved) |
+
+### 4. Network messages, cvars, commands
+
+| Name | Kind | Task | Contract |
+|---|---|---|---|
+| `TFChat` | user message, variable (<= 170 bytes) | P15co.1 | byte kind (0 player line, 1 note), byte flags (bit0 team channel, bit1 bot), byte sender slot (0 = none), long chat id (sender or note subject, 0 = none), byte team (0 none, 1 Rebel, 2 Special Force), string name (<= 31), string text (<= 150) |
+| `TFChatRoster` | user message, variable | P15co.1 (session, self), P15co.3 (entries) | byte op (0 full, 1 put, 2 remove), [full: long session, byte your slot, long your chat id], then entries: byte slot, long chat id, byte flags (bit0 bot) |
+| `tf_bot_chat` | server cvar, `FCVAR_SERVER` | P15co.5 | `on` (default) / `plans` / `off`; read at every bot line |
+| `ui_tf_cs_bot_chat` | menu cvar, archived | P15co.5 | the Create Server row, saved like the others |
+| `ui_tf_keys_rev` | menu cvar, archived | P15co.1 | 1 once the one-time key change ran |
+| `tf_chat_state`, `tf_chat_history`, `tf_chat_roster`, `tf_chat_input`, `tf_chat_open` | client cvars, not archived | P15co.1 to P15co.3 | the bridge (section 2) |
+| `tf_chat`, `tf_chat_send`, `tf_chat_closed`, `tf_chat_filter`, `tf_chat_mute`, `tf_chat_unmute` | client commands | P15co.1 to P15co.3 | |
+| `menu_tfchat_ingame`, `menu_tfchat_close` | menu commands | P15co.1 | |
+| `say`, `say_team` | client-to-server commands (kept) | P15co.1 | multiplayer: `tf_chat_server::Say` |
+| `tf_say <text>` | server console command | P15co.1 | a grey-green server note to everyone (Q-A) |
+| `tf_test_chat`, `tf_dev_chat`, `tf_dev_chat_menu`, `tf_dev_bot_chat`, `tf_chat_selftest`, `tf_dev_bot_chat_chance` | test build only | all | |
+
+### 5. Cross-cutting
+
+- **Logging (both builds, `ALERT( at_console )` / client `Con_DPrintf`):** `TFCHAT say|refuse|note|roster|tfsay`, `TFCHAT client recv|send|mute`,
+  `TFCHATMENU open|close|send`, `TFKEYS migrate`, `TFBOTCHAT line|file` (and `TFBOTCHAT skip` at `at_aiconsole`).
+- **Security / trust:** the server never trusts the client's text: it sanitises again (Latin 32..126, trim, 127), chooses the receivers itself
+  and refuses a team line from a player with no team; the menu passes the text through a cvar (never through a parsed command line), the
+  client sends it with `pfnServerCmd` (one command, no `;` split), a typed `"` becomes `'`.
+- **SP / MP:** every server path checks `g_pGameRules->IsMultiplayer()`; the client checks `GetMaxClients() > 1`. Bots are multiplayer only.
+- **Config:** no environment variable. The only real-game settings are `tf_bot_chat` and its Create Server row.
+- **Compatibility:** an older client ignores the two new messages (it shows no chat); `tf_version.h` is not changed.
+- **Docs:** each task adds its part to `TACTICAL_FORCE.md` ("In-game chat (P15co)"); P15co.6 (the last) adds one Conventions sentence to hl
+  `CLAUDE.md` and the three agent wiring blocks (kept identical).
+
+### 6. Points the requirement did not settle (decided here; the human may overrule)
+
+| # | Point | Decision |
+|---|---|---|
+| Q-A | **Dedicated server `say`** (F4 AC) cannot become a chat note without an engine edit: the engine's own `SV_ConSay_f` owns `say` on a dedicated host and prints to the client consoles only. | The server DLL adds `tf_say <text>` (dedicated console, listen host console, rcon) which sends the grey-green note "<hostname>: <text>" to everyone. The engine `say` keeps its console-only print. **Requirement-level question for the human:** accept `tf_say` in place of `say` for this AC. |
+| Q-B | "HUD yellow" for players with no team vs "the same colours as the kill feed" | The kill feed's no-team colour, `TF_NoTeamColor()` (the player's HUD colour, default soft white since the HUD recolour), so chat, score and kill feed agree. |
+| Q-C | Italic notes | The open box draws notes in italics if the menu font can (else upright); the floating HUD lines use the engine console font, which has no italics: grey-green upright. Judged on screenshots. |
+| Q-D | Bots are re-created at every map change | A bot's chat id comes from its name (bit 31 set), so a muted bot stays muted on the next map; a re-populating bot after a map change makes no join note; a bot's leave note only when the bot manager removed it. |
+| Q-E | Box open when the vote screen opens | The chat box closes (text dropped, nothing sent) before the vote screen shows; death, a round restart and the kill cam keep it open. |
+| Q-F | "Lucky kill", "needs backup", "flanking", "near" | Lucky kill: the bot had at most 20 health or was flashed. Backup: it sees at least 2 enemies, more than the teammates within 1500 u, and has at most 50 % health. Flank: the shield flank (FlankStep) and the push after its flash; the split attack is not announced. Landmark: within 20 m (787 u) of the spotted enemies' centre. |
+| Q-G | Timing of bot lines | Plan lines are sent at once (the decision moment); reactions after a 1 to 3 s typing delay (SyPB's queue). |
+| Q-H | The channel "used last" | The channel selected when the box last closed (Enter or Esc), per server connection. |
+
+### 7. Task order and status
+
+| Order | Task | Depends on | Status |
+|---|---|---|---|
+| 4 | P15co.1 Send and receive chat | none | ready (Q-A to be confirmed by the human; the rest of the task does not wait) |
+| 5 | P15co.2 Chat history | 4 | ready (after 4) |
+| 6 | P15co.3 Mute a player | 5 | ready (after 5) |
+| 7 | P15co.4 Server notes | 6 | ready (after 6) |
+| 8 | P15co.5 Bot chat: setting, rationing, reactions, taunts | 4 | ready (after 4; parallel with 5 to 7) |
+| 9 | P15co.6 Bot team plan lines | 8 | ready (after 8) |
+
+No existing test changes in any P15co task (each design lists why).
