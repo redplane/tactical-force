@@ -1,0 +1,18 @@
+P15cq.3: Hostage control: a Rebel leads a hostage home, and who controls a hostage (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass). APPROVED by the human 2026-12-28 with changes:
+decisions H54-H80 in hostage-rescue-p15cq/proposal.md section 8 (they win over anything older).
+Single-player / multiplayer: multiplayer only (hostage rescue is multiplayer only, H3).
+Feature: the human's item 9 (the Rebel's Use; 'whoever last used the hostage and leads it'). Replaces H19. Decisions: H57, H75, H76, H77.
+Depends on: P15cq.2 (animations).
+
+ACCEPTANCE CRITERIA
+- Every hostage has one control state (Held, Going home, Led by a Rebel, Led by Special Force, Lost, Escaping alone, Rescued, Dead), one pure
+  rule set in game_shared, logged on every change (TFHOSTAGE control=...).
+- A Rebel who presses Use within 2 m of a hostage that no living Special Force member leads makes it follow him, every trait, no roll; from
+  2 to 15 m his Use only scares it.
+- A Rebel-led or going-home hostage within 3 m of its hold spot (its round-start spot) is Held again; the Rebel's second Use stops it and it
+  walks home by itself; a Rebel-led hostage is never rescued by a zone.
+- A Special Force call takes a Held, Going-home, Lost or Rebel-led hostage with the normal call rules; a Rebel cannot take a hostage a living
+  Special Force member leads. The death of a Special Force leader makes his hostages Lost (P15cq.5 adds what they then do).
+- Humans and bots use the same rule (bots: P15cq.9).

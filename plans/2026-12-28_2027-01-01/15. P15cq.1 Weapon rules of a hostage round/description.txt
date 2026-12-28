@@ -1,0 +1,19 @@
+P15cq.1: Weapon rules of a hostage round: Rebels frag only, Special Force no frag, Rebels pick up anything, Rebel bots take a stronger weapon (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass). APPROVED by the human 2026-12-28 with changes:
+decisions H54-H80 in hostage-rescue-p15cq/proposal.md section 8 (they win over anything older).
+Single-player / multiplayer: multiplayer only (hostage rescue is multiplayer only, H3).
+Feature: the human's item 1 and his answer to Q1. Changes H48. Decisions: H54, H55, H56, H80.
+Depends on: none.
+
+ACCEPTANCE CRITERIA
+- Rebel loadout in a hostage round: secondaries, shotguns, sub machine guns, melee, the shield and the frag grenade (the count of his loadout);
+  the flashbang, rifles, marksman rifles, sniper rifles and machine guns are cleared at spawn (TFLOADOUT hostage-ban lines as today).
+- Special Force loadout in a hostage round: the frag grenade is cleared at spawn; the flashbang stays.
+- A Rebel picks up any weapon (ground item, weaponbox, armoury), also one banned from his loadout; a Special Force player cannot pick up a frag
+  grenade (refused with a log line); everything else as today.
+- The loadout ban applies at every spawn: a weapon picked up this round does not come back next round.
+- Rebel bots in a hostage round go for a stronger weapon they see and can reach (a route of at most 15 m), whatever tf_bot_pickup_weapons
+  says, also while guarding, never with an enemy known; Special Force bots never take a frag; their grenade pools follow the loadout rule.
+- A Ghost Rebel keeps the Ghost weapon rule (P15cf.6); every other mode is unchanged; humans and bots alike.
+- tf_hostage_ban stays one pure allow-list; TestHostageBan pins the loadout and pick-up verdicts for every registry weapon on both teams.
