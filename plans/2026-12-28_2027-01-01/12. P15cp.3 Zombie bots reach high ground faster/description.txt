@@ -1,0 +1,18 @@
+P15cp.3: Zombie bots reach high ground faster and more often (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass yet). The product owner may rewrite it.
+Feature: the human's feedback of 2026-12-28 after playing Zombie mode (P15ci), item 3, verbatim:
+  "In cs_italy_cz, when human was in a high ground, like balcony, zombie took too much time to climb up the balcony, I want them to reach high
+  ground more frequently."
+Changes: zombie-reach-high-ground (P15cj), italy-balcony-waypoints, P15ci.5d (the climb learning) for zombie bots only.
+Depends on: P15cp.2 (the pauses it removes are part of the slow climb), P15cp.4 (the shove strength the measurement runs with).
+Single-player / multiplayer: multiplayer only.
+
+ACCEPTANCE CRITERIA (reference case: cs_italy_cz west balcony, the patched waypoint file pinned in scripts/assets/cz-maps.tsv)
+- With a human bot on the balcony deck that shoots (godded, so the trial does not end), 4 zombie bots from the street reach him in at least
+  9 of 10 trials per deck spot, and the median time to reach is at most 60 % of the time measured before this task (same build, legacy switch).
+- A zombie bot that fails a climb under fire tries the same route again within a few seconds; its failures under fire never close the route
+  for the other bots or for the rest of the round.
+- de_dust2_cz high spots: no slower than before (8 of 8 reached).
+- A zombie (bot or human player) in the air on a climb or standing on a narrow climb ledge is not shoved by a hit (it still takes the damage)
+  (Q3.1 = b, approved by the human 2026-12-28).
