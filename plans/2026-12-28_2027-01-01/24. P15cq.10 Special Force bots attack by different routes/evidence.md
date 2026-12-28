@@ -40,7 +40,8 @@ Only the rounds played on the named map count (the match ends after 13 rounds an
 
 ## Real build
 
-See the PR (smoke run on the merged tree).
+`scriptsuild-game.bat x64` on the merged tree (`game/primext` = `tf-base-432`, fork master `513fa792`): `GAME x64 OK`; `smoke-map.bat cs_office 60`: `logcheck: engine log OK (0 warnings)`; a 5 v 5 bot round on cs_italy for
+  200 s at `sys_timescale 3` in the real build (quiet log, `TF_EXPECT_KIND=game`): no Host_Error, Sys_Error or crash, `logcheck engine --quiet` OK.
 
 ## Gaps
 
