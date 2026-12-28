@@ -1,0 +1,301 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl\.claude\worktrees\agent-aa779871bdd6cf62b\.tools\instance\bk-i\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig -port 27097 +map cs_italy +maxplayers 12 +exec st_backaway.cfg 
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=3,ak47,hkusp,knife,m61,,,1,
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_italy setting=""
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=19 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=39 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=40 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=41 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFNAV source=waypoints map=cs_italy pwf=valid cache=not-read
+TFNAV breakables links=5 entities=2
+TFNAV load map=cs_italy nodes=429 links=1617 jump=63 crouch=74 ladder=0 lift=0 water=0 noFloor=12 ignored=0 drop=186 author="[GM]SyPB"
+TFHOSTAGE zones func=0 info=1 fallback=0 map=cs_italy
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranding map=cs_italy hostages=4 stranded=0 no-hostage-flags=respected
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT map-rule map=cs_italy rule=full source=name
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFROUND target=13
+TFHOSTAGE spawn ent=75 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=76 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=77 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=79 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=1
+TFMODE client mode=7
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=1 clock=300 t=2.0
+TFROUND client phase=2 left=300 round=1 winner=0 wins=0-0 limit=13
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFROUND late-join player=2 into=1.0 spawn=1
+TFROUND late-join player=3 into=1.0 spawn=1
+TFROUND late-join player=4 into=1.0 spawn=1
+TFROUND late-join player=5 into=1.0 spawn=1
+TFROUND late-join player=6 into=1.0 spawn=1
+TFROUND late-join player=7 into=1.0 spawn=1
+TFROUND late-join player=8 into=1.0 spawn=1
+TFROUND late-join player=9 into=1.0 spawn=1
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=2
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=3
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=5
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=6
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=7
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=8
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=9
+TFBOTFLANK plan objective=hostages kind=waves bots=4 flankers=0 main=5807 second=7892 distinct=0
+TFBOTFLANK role slot=6 role=wave1
+TFBOTFLANK role slot=2 role=wave1
+TFBOTFLANK role slot=4 role=wave2
+TFBOTFLANK role slot=8 role=wave2
+TFBOTH candidates slot=2 pick=76 (ent:straight/path) 75:4465/9225,76:4330/0,77:4385/0,79:4363/0
+TFBOTH task slot=2 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=76 (ent:straight/path) 75:4453/9397,76:4323/0,77:4373/0,79:4353/0
+TFBOTH task slot=4 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=8 pick=76 (ent:straight/path) 75:4433/9236,76:4301/0,77:4353/0,79:4332/0
+TFBOTH task slot=8 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=6 pick=76 (ent:straight/path) 75:4155/9135,76:4025/0,77:4075/0,79:4055/0
+TFBOTH task slot=6 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=2 pick=75 (ent:straight/path) 75:3928/9003,76:3795/9580,77:3848/9003,79:3828/9580
+TFBOTH task slot=2 task=goto ent=75 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=77 (ent:straight/path) 75:4059/9135,76:3928/9712,77:3979/9135,79:3959/9712
+TFBOTH task slot=4 task=goto ent=77 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=8 pick=79 (ent:straight/path) 75:3977/9033,76:3846/9664,77:3897/9033,79:3877/9664
+TFBOTH task slot=8 task=goto ent=79 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE end why= winner=draw hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFROUND end winner=draw why=dev round=1 score=0-0 t=19.1
+TFROUND client phase=3 left=4 round=1 winner=3 wins=0-0 limit=13
+TFLOADOUT client state verdict=not-playing event=0 tag=6616
+TFBOTFLANK end why=not-live age=18.1
+TFNAV stuck from=160 to=394 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=160 to=394 abilities=walk|run|crouch|jump|swim|ladder|drop failures=2 blocked
+TFHOSTAGE spawn ent=86 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=103 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=150 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=202 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE round=2 hostages=4 removed=4 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=1 armouries=0 bodies=4
+TFLOADOUT equip player=1 why=round round=2 stripped=0 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_hkusp,weapon_knife,weapon_m61x1 armor=none armour=0 active=weapon_ak47 mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=2 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=2 players=9 rebels=4 alive=9 t=25.1
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=2 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=2 clock=300 t=26.1
+TFROUND client phase=2 left=300 round=2 winner=0 wins=0-0 limit=13
+TFBOTFLANK plan objective=hostages kind=waves bots=4 flankers=0 main=5549 second=7591 distinct=0
+TFBOTFLANK role slot=4 role=wave1
+TFBOTFLANK role slot=2 role=wave1
+TFBOTFLANK role slot=8 role=wave2
+TFBOTFLANK role slot=6 role=wave2
+TFBOTH candidates slot=6 pick=103 (ent:straight/path) 86:4578/9268,103:4437/0,150:4498/0,202:4473/0
+TFBOTH task slot=6 task=goto ent=103 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=2 pick=103 (ent:straight/path) 86:4198/9132,103:4066/0,150:4118/0,202:4098/0
+TFBOTH task slot=2 task=goto ent=103 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=8 pick=103 (ent:straight/path) 86:4360/9303,103:4231/0,150:4279/0,202:4260/0
+TFBOTH task slot=8 task=goto ent=103 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=103 (ent:straight/path) 86:4054/9084,103:3923/0,150:3974/0,202:3954/0
+TFBOTH task slot=4 task=goto ent=103 followers=0 hostages=4 alive=4 rescued=0
+===S09 hostage memory: an SF killer is refused , the hostage backs away 
+TFHOSTAGE camera: the hostages ignore the host
+TFHOSTAGE say ent=86 voice=hdie file=hostage/hdie/hdeath2.wav
+TFHOSTAGE memory killer=Hotel sf=1 following=0 followingDeaths=0 killers=1 frag=-1
+TFHOSTAGE killed ent=86 attacker=2 team=sf alive=3 rescued=0 dead=1
+TFHOSTAGE sent counts alive=3 rescued=0 dead=1 to=0
+TFHOSTAGE sent killed killer=2
+TFHOSTAGE damage ent=86 kind=bullet attacker=2 dmg=1000.0 hp=100->50
+TFBOTH hostage-hurt ent=86 attacker=2 kind=bullet dmg=1000.0 hp=100->50 inflictor=player
+TFHOSTAGETEST multiplayer mem-sfkill: ok killer=Hotel team=sf remembered-before=0 killers 0->1 frags 0->-1 followingDeaths 0->0
+TFHOSTAGE client counts alive=3 rescued=0 dead=1
+TFHOSTAGE client killed killer=2
+TFHOSTAGE memroll: every round-start refusal roll and the penalty roll is 0.00 until tf_dev_hostage_memroll off
+TFHOSTAGE end why= winner=draw hostages=4 alive=3 rescued=0 dead=1 killer=2
+TFROUND end winner=draw why=dev round=2 score=0-0 t=10.5
+TFROUND client phase=3 left=4 round=2 winner=3 wins=0-0 limit=13
+TFBOTFLANK end why=not-live age=10.4
+TFHOSTAGE spawn ent=19 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=73 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=74 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=75 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE round=3 hostages=4 removed=4 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT equip player=1 why=round round=3 stripped=4 kept-c4=0 map-equip=0 given=weapon_ak47,weapon_hkusp,weapon_knife,weapon_m61x1 armor=none armour=0 active=weapon_ak47 mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE refuse ent=19 killer=Hotel roll=0.00 trait=brave
+TFHOSTAGE refuse ent=73 killer=Hotel roll=0.00 trait=brave
+TFHOSTAGE refuse ent=74 killer=Hotel roll=0.00 trait=coward
+TFHOSTAGE refuse ent=75 killer=Hotel roll=0.00 trait=neutral
+TFHOSTAGE round-rolls round=3 hostages=4 killers=1 refusals=4 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=3 players=9 rebels=4 alive=9 t=40.6
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=3 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=3 clock=300 t=41.6
+TFROUND client phase=2 left=300 round=3 winner=0 wins=0-0 limit=13
+TFBOTFLANK plan objective=hostages kind=waves bots=4 flankers=0 main=5807 second=7892 distinct=0
+TFBOTFLANK role slot=6 role=wave1
+TFBOTFLANK role slot=2 role=wave1
+TFBOTFLANK role slot=4 role=wave2
+TFBOTFLANK role slot=8 role=wave2
+TFHOSTAGE cam on: hostage 3 dist=230 yaw=50 height=90
+TFHOSTAGE call ent=19 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE say ent=19 voice=hunuse file=hostage/hunuse/dontleaveme.wav
+TFHOSTAGE call ent=73 caller=2 team=sf trait=brave dist=1.8m los=1 via=use roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE say ent=73 voice=hunuse file=hostage/hunuse/yeahillstay.wav
+TFHOSTAGE call ent=74 caller=2 team=sf trait=coward dist=1.8m los=1 via=use roll=0.00 chance=0 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE say ent=74 voice=hunuse file=hostage/hunuse/notleaveme.wav
+TFHOSTAGE call ent=75 caller=2 team=sf trait=neutral dist=1.8m los=1 via=use roll=0.00 chance=50 locked=0 fight=0 cowering=0 following=0 refuses=1 deaths=0 result=refused
+TFHOSTAGE say ent=75 voice=hunuse file=hostage/hunuse/illstayhere.wav
+TFHOSTAGETEST multiplayer mem-call: ok caller=Hotel at 1.7 m, roll 0.00: 4 of 4 hostages refused him [ent19:refused ent73:refused ent74:refused ent75:refused]
+TFHOSTAGE backaway ent=19 from=2 dist=4.5m to=(858 2428 0) dir=3 others=1
+TFHOSTAGE backaway ent=73 from=2 dist=3.9m to=(732 2399 128) dir=2 others=1
+TFHOSTAGE backaway ent=74 from=2 dist=4.2m to=(918 2311 0) dir=0 short others=2
+TFHOSTAGE backaway ent=75 from=2 dist=1.9m to=(861 2438 128) dir=4 others=2
+TFLOADOUT client state verdict=too-far event=0 tag=6616
+TFHOSTAGE aim ent=75 scared=1
+TFHOSTAGE state ent=75 idle->scared trait=neutral
+TFHOSTAGE cam on: hostage 0 dist=260 yaw=40 height=100
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hseenbyct/theyregonna.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=3.0m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE backaway ent=19 from=2 dist=3.1m to=(983 2425 0) dir=0 short others=2
+TFHOSTAGE aim ent=75 scared=0
+TFHOSTAGE state ent=75 scared->idle trait=neutral
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=3.3m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGETEST multiplayer mem-backaway: FAIL the refused SF bot stood 3.0 m away: the hostage moved 1.6 m, now 3.1 m from him (3 m wanted)
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE backaway-settled ent=74 from=2 tries=3: it stays where it is
+===S09b all hostages near the refused player: the crowd case , 45 s 
+TFHOSTAGETEST multiplayer mem-crowd: 4 refusing hostages put in a ring around the first, Hotel stands 2 m from it
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=2.0m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE backaway ent=19 from=2 dist=2.2m to=(607 2428 0) dir=4 others=3
+TFHOSTAGE say ent=73 voice=hwavect file=hostage/hseenbyct/getmeoutta1.wav
+TFHOSTAGE sees ent=73 player=2 team=sf dist=1.9m
+TFHOSTAGE state ent=73 idle->yielding trait=brave
+TFHOSTAGE backaway ent=73 from=2 dist=1.5m to=(706 2476 37) dir=4 others=4
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hwavect/helpme1.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=3.2m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE backaway ent=74 from=2 dist=3.0m to=(546 2357 37) dir=0 short others=5
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hwavect/helpme2.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=3.7m
+TFHOSTAGE state ent=75 idle->yielding trait=neutral
+TFHOSTAGE backaway ent=75 from=2 dist=3.5m to=(554 2177 37) dir=1 others=6
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGE state ent=73 yielding->idle trait=brave
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE state ent=75 yielding->idle trait=neutral
+TFHOSTAGE backaway-settled ent=74 from=2 tries=3: it stays where it is
+TFHOSTAGE backaway-settled ent=73 from=2 tries=3: it stays where it is
+TFHOSTAGE backaway-settled ent=75 from=2 tries=3: it stays where it is
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=5.2m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE say ent=73 voice=hwavect file=hostage/hseenbyct/areyousave.wav
+TFHOSTAGE sees ent=73 player=2 team=sf dist=1.9m
+TFHOSTAGE state ent=73 idle->yielding trait=brave
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hseenbyct/rescueme2.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=4.6m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=3.7m
+TFHOSTAGE state ent=75 idle->yielding trait=neutral
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGE state ent=73 yielding->idle trait=brave
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE state ent=75 yielding->idle trait=neutral
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hseenbyct/imahostage.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=5.2m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE say ent=73 voice=hwavect file=hostage/hseenbyct/rescueme2.wav
+TFHOSTAGE sees ent=73 player=2 team=sf dist=1.9m
+TFHOSTAGE state ent=73 idle->yielding trait=brave
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hseenbyct/areyousave.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=4.6m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hwavect/overhere1.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=3.7m
+TFHOSTAGE state ent=75 idle->yielding trait=neutral
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGE state ent=73 yielding->idle trait=brave
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE state ent=75 yielding->idle trait=neutral
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hwavect/helpme1.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=5.2m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE say ent=73 voice=hwavect file=hostage/hseenbyct/imahostage.wav
+TFHOSTAGE sees ent=73 player=2 team=sf dist=1.9m
+TFHOSTAGE state ent=73 idle->yielding trait=brave
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=4.6m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hseenbyct/getmeoutta1.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=3.7m
+TFHOSTAGE state ent=75 idle->yielding trait=neutral
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGE state ent=73 yielding->idle trait=brave
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE state ent=75 yielding->idle trait=neutral
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hwavect/helpme1.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=5.2m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE say ent=73 voice=hwavect file=hostage/hseenbyct/getmeoutta2.wav
+TFHOSTAGE sees ent=73 player=2 team=sf dist=1.9m
+TFHOSTAGE state ent=73 idle->yielding trait=brave
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hwavect/helpme1.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=4.6m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=3.7m
+TFHOSTAGE state ent=75 idle->yielding trait=neutral
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGE state ent=73 yielding->idle trait=brave
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE state ent=75 yielding->idle trait=neutral
+TFHOSTAGETEST multiplayer mem-crowd: ok 4 hostages refuse him: 3 walked, 9 walks in all (at most 3 each), 3 gave up, 0 walking now, closest pair 2.3 m apart (was 1.3 m; bodies touch below 0.5 m)
+TFHOSTAGE say ent=19 voice=hwavect file=hostage/hwavect/hey1.wav
+TFHOSTAGE sees ent=19 player=2 team=sf dist=5.2m
+TFHOSTAGE state ent=19 idle->yielding trait=brave
+TFHOSTAGE say ent=73 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=73 player=2 team=sf dist=1.9m
+TFHOSTAGE state ent=73 idle->yielding trait=brave
+TFHOSTAGE say ent=74 voice=hwavect file=hostage/hseenbyct/theyregonna.wav
+TFHOSTAGE sees ent=74 player=2 team=sf dist=4.6m
+TFHOSTAGE state ent=74 idle->yielding trait=coward
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hwavect/overhere1.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=3.7m
+TFHOSTAGE state ent=75 idle->yielding trait=neutral
+TFHOSTAGE state ent=19 yielding->idle trait=brave
+TFHOSTAGE state ent=73 yielding->idle trait=brave
+TFHOSTAGE state ent=74 yielding->idle trait=coward
+TFHOSTAGE state ent=75 yielding->idle trait=neutral
+===DONE 
+================================================================================
+Stopped with reason "command" at Dec28 2026 [13:05.15]
+================================================================================

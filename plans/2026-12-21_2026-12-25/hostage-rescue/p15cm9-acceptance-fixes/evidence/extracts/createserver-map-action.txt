@@ -1,0 +1,102 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl\.claude\worktrees\agent-aa779871bdd6cf62b\.tools\instance\cr1\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig -port 27103 +map cs_office +maxplayers 12 +exec st_create.cfg 
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=3,ak47,hkusp,knife,m61,,,1,
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_office setting=""
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=67 origin=(1784 734 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=68 origin=(1744 802 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=69 origin=(2064 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=70 origin=(2000 -384 -124) model=models/hostage.mdl trait=neutral
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TFNAV breakables links=3 entities=1
+TFNAV load map=cs_office nodes=357 links=1309 jump=54 crouch=56 ladder=2 lift=0 water=0 noFloor=15 ignored=0 drop=120 author="official waypoint file"
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranding map=cs_office hostages=4 stranded=0 no-hostage-flags=respected
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT map-rule map=cs_office rule=full source=name
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFROUND target=13
+TFHOSTAGE spawn ent=255 origin=(1784 734 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=256 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=257 origin=(2064 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=258 origin=(2000 -384 -124) model=models/hostage.mdl trait=brave
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=1
+TFMODE client mode=7
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFHOSTAGE say ent=255 voice=hseenbyt file=hostage/hseenbyt/donthurtme1.wav
+TFHOSTAGE sees ent=255 player=1 team=rebel dist=22.8m
+TFHOSTAGE state ent=255 idle->scared trait=brave
+TFHOSTAGE say ent=256 voice=hseenbyt file=hostage/hseenbyt/dontkill.wav
+TFHOSTAGE sees ent=256 player=1 team=rebel dist=23.4m
+TFHOSTAGE state ent=256 idle->scared trait=coward
+TFROUND live round=1 clock=300 t=2.0
+TFROUND client phase=2 left=300 round=1 winner=0 wins=0-0 limit=13
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFHOSTAGE state ent=255 scared->idle trait=brave
+TFHOSTAGE state ent=256 scared->idle trait=coward
+TFCREATE mapfacts map=as_oilrig read=1 rebel=21 sf=15 vip=1 filepoints=0
+TFCREATE players offered=15 cap=30 wanted=8 shown=8
+TFCREATE open ok
+TFHOSTAGE say ent=255 voice=hseenbyt file=hostage/hseenbyt/surrender.wav
+TFHOSTAGE sees ent=255 player=1 team=rebel dist=22.8m
+TFHOSTAGE state ent=255 idle->scared trait=brave
+TFHOSTAGE say ent=256 voice=hseenbyt file=hostage/hseenbyt/whyareyou.wav
+TFHOSTAGE sees ent=256 player=1 team=rebel dist=23.4m
+TFHOSTAGE state ent=256 idle->scared trait=coward
+===C1 Default on a cs_ map 
+TFCREATE players offered=15 cap=30 wanted=8 shown=8
+TFCREATE play ok
+TFCREATE mapfacts map=cs_office read=1 rebel=10 sf=10 vip=0 filepoints=20
+TFCREATE players offered=10 cap=20 wanted=8 shown=8
+TFCREATE map ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=cs_office maps=43 rows=round roundtime=5:00 target=9 kills=- time=- bots=off botkick=hidden botdiffrow=10 botdiff=grey botchat=on botchatrow=11 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=0 open=none openCount=0 cap=20
+TFHOSTAGE state ent=255 scared->idle trait=brave
+TFHOSTAGE state ent=256 scared->idle trait=coward
+===C2 Default on a de_ map keeps its time 
+TFCREATE mapfacts map=de_dust2 read=1 rebel=20 sf=20 vip=0 filepoints=40
+TFCREATE players offered=16 cap=32 wanted=8 shown=8
+TFCREATE map ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=de_dust2 maps=43 rows=round roundtime=2:30 target=9 kills=- time=- bots=off botkick=hidden botdiffrow=10 botdiff=grey botchat=on botchatrow=11 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=0 open=none openCount=0 cap=32
+===C3 Ghost on a cs_ map 
+TFCREATE players offered=16 cap=32 wanted=8 shown=8
+TFCREATE play ok
+TFCREATE mapfacts map=cs_italy read=1 rebel=10 sf=10 vip=0 filepoints=20
+TFCREATE players offered=10 cap=20 wanted=8 shown=8
+TFCREATE map ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Ghost" mode=ghost map=cs_italy maps=43 rows=round roundtime=5:00 target=9 kills=- time=- bots=off botkick=hidden botdiffrow=10 botdiff=grey botchat=on botchatrow=11 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=0 open=none openCount=0 cap=20
+===C4 back to Default on a cs_ map , then a typed time wins 
+TFCREATE players offered=10 cap=20 wanted=8 shown=8
+TFCREATE play ok
+TFCREATE players offered=10 cap=20 wanted=8 shown=8
+TFCREATE map ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=cs_italy maps=43 rows=round roundtime=5:00 target=9 kills=- time=- bots=off botkick=hidden botdiffrow=10 botdiff=grey botchat=on botchatrow=11 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=0 open=none openCount=0 cap=20
+TFCREATE roundtime ok
+TFCREATE state ok TFCREATESTATE room="Tactical Force" play="Default" mode=default map=cs_italy maps=43 rows=round roundtime=3:00 target=9 kills=- time=- bots=off botkick=hidden botdiffrow=10 botdiff=grey botchat=on botchatrow=11 spectate=team players=8 password=empty team=auto weather=random weathertime=random weathertimegrey=0 open=none openCount=0 cap=20
+TFCREATE roundtime ok
+TFCREATE players offered=10 cap=20 wanted=8 shown=8
+TFCREATE map ok
+===DONE 
+================================================================================
+Stopped with reason "command" at Dec28 2026 [13:06.03]
+================================================================================

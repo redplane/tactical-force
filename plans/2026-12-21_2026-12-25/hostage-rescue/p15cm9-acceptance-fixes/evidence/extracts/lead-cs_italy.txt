@@ -1,0 +1,185 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl\.claude\worktrees\agent-aa779871bdd6cf62b\.tools\instance\lead-i\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig -port 27142 +map cs_italy +maxplayers 12 +exec st_lead.cfg 
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=3,ak47,hkusp,knife,m61,,,1,
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_italy setting=""
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=19 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=39 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=40 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=41 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=brave
+TFNAV source=waypoints map=cs_italy pwf=valid cache=not-read
+TFNAV breakables links=5 entities=2
+TFNAV load map=cs_italy nodes=429 links=1617 jump=63 crouch=74 ladder=0 lift=0 water=0 noFloor=12 ignored=0 drop=186 author="[GM]SyPB"
+TFHOSTAGE zones func=0 info=1 fallback=0 map=cs_italy
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranding map=cs_italy hostages=4 stranded=0 no-hostage-flags=respected
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT map-rule map=cs_italy rule=full source=name
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFROUND target=13
+TFHOSTAGE spawn ent=75 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=76 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=77 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=79 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=1
+TFMODE client mode=7
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=1 clock=540 t=2.0
+TFROUND client phase=2 left=540 round=1 winner=0 wins=0-0 limit=13
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFROUND late-join player=2 into=1.0 spawn=1
+TFROUND late-join player=3 into=1.0 spawn=1
+TFROUND late-join player=4 into=1.0 spawn=1
+TFROUND late-join player=5 into=1.0 spawn=1
+TFROUND late-join player=6 into=1.0 spawn=1
+TFROUND late-join player=7 into=1.0 spawn=1
+TFBOTFLANK plan objective=hostages kind=waves bots=3 flankers=0 main=5807 second=7892 distinct=0
+TFBOTFLANK role slot=6 role=wave1
+TFBOTFLANK role slot=2 role=wave1
+TFBOTFLANK role slot=4 role=wave2
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=2
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=3
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=5
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=6
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=7
+TFBOTH candidates slot=2 pick=76 (ent:straight/path) 75:4457/9219,76:4325/0,77:4377/0,79:4357/0
+TFBOTH task slot=2 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=6 pick=76 (ent:straight/path) 75:4190/9118,76:4061/0,77:4110/0,79:4090/0
+TFBOTH task slot=6 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=76 (ent:straight/path) 75:4254/9118,76:4123/0,77:4174/0,79:4154/0
+TFBOTH task slot=4 task=goto ent=76 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=2 pick=75 (ent:straight/path) 75:3986/8986,76:3855/9637,77:3906/8986,79:3886/9637
+TFBOTH task slot=2 task=goto ent=75 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=6 pick=77 (ent:straight/path) 75:3848/8986,76:3716/9637,77:3768/8676,79:3748/9533
+TFBOTH task slot=6 task=goto ent=77 followers=0 hostages=4 alive=4 rescued=0
+TFHOSTAGE camera: the hostages ignore the host
+TFNAV stuck from=160 to=394 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+TFNAV stuck from=393 to=392 abilities=walk|run|crouch|jump|swim|ladder|drop failures=1
+===S nav-source 
+TFHOSTAGETEST multiplayer nav-source: ok source=waypoints nodes=429 links=1617 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/999/238/9/0/0/169/0 refused=0/120/11/38/0/0/17/16 refused-by-rule: boost=0 crouch-jump=16 long-jump=38 high-drop=0; nodes: crouch=74 ladder=0 no-hostage=33
+===S lead: a Special Force leader leads a hostage to the zone on this map ' s navigation source 
+TFHOSTAGE say ent=75 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=75 player=2 team=sf dist=1.7m
+TFHOSTAGE state ent=75 idle->yielding trait=brave
+TFHOSTAGE say ent=77 voice=hwavect file=hostage/hwavect/overhere2.wav
+TFHOSTAGE sees ent=77 player=2 team=sf dist=2.7m
+TFHOSTAGE state ent=77 idle->yielding trait=neutral
+TFHOSTAGE call ent=75 caller=2 team=sf trait=brave dist=1.8m los=1 via=crosshair roll=0.00 chance=80 locked=0 fight=0 cowering=0 following=0 refuses=0 deaths=0 result=follow
+TFHOSTAGE follow ent=75 leader=2 trait=brave takeover=0
+TFHOSTAGE say ent=75 voice=huse file=hostage/huse/youlead.wav
+TFHOSTAGETEST multiplayer lead: the leader walks 35 waypoints from node 408 to the zone node 61 (stage 2, then off the graph to the zone point)
+TFHOSTAGE state ent=75 yielding->following trait=brave
+TFHOSTAGE follow-step ent=75 dist=3.3m move=stand->walk path=1
+TFHOSTAGE follow-step ent=75 dist=6.5m move=walk->run path=1
+TFHOSTAGE follow-step ent=75 dist=4.5m move=run->walk path=1
+TFHOSTAGE state ent=77 yielding->idle trait=neutral
+TFHOSTAGE follow-step ent=75 dist=6.3m move=walk->run path=1
+TFHOSTAGETEST multiplayer lead: ... 5 s: waypoint 10 of 35, hostage at (643 2230 0) state=following move=run, leader at (691 1752 34), 12.2 m apart, leader 99.5 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 10 s: waypoint 16 of 35, hostage at (751 1786 0) state=following move=run, leader at (763 693 -100), 27.9 m apart, leader 75.5 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 15 s: waypoint 24 of 35, hostage at (766 1120 -80) state=following move=run, leader at (222 -279 -116), 38.1 m apart, leader 47.3 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 20 s: waypoint 31 of 35, hostage at (750 561 -144) state=following move=run, leader at (-456 -1011 -170), 50.3 m apart, leader 23.9 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 25 s: waypoint 35 of 35, hostage at (693 412 -152) state=following move=run, leader at (-701 -2025 -204), 71.3 m apart, leader 0.0 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 30 s: waypoint 35 of 35, hostage at (263 -76 -160) state=following move=run, leader at (-701 -2025 -204), 55.3 m apart, leader 0.0 m from the zone
+TFHOSTAGE blocked ent=75 by=6 action=slide for=0.0s link=123->390 route=0->0
+TFHOSTAGETEST multiplayer lead: ... 35 s: waypoint 35 of 35, hostage at (29 -449 -152) state=following move=run, leader at (-701 -2025 -204), 44.1 m apart, leader 0.0 m from the zone
+TFHOSTAGE blocked ent=75 by=6 action=slide for=1.2s link=123->390 route=0->0
+TFHOSTAGE blocked ent=75 by=6 action=reroute for=2.4s link=123->390 route=1993->2053
+TFHOSTAGE blocked ent=75 by=6 action=slide for=0.0s link=124->123 route=0->0
+TFHOSTAGE blocked ent=75 by=6 action=slide for=1.2s link=124->123 route=0->0
+TFHOSTAGETEST multiplayer lead: ... 40 s: waypoint 35 of 35, hostage at (29 -449 -152) state=following move=run, leader at (-701 -2025 -204), 44.1 m apart, leader 0.0 m from the zone
+TFHOSTAGE yield ent=75 for=6 why=body to=(123 -465 -152) following=1
+TFHOSTAGETEST multiplayer lead: ... 45 s: waypoint 35 of 35, hostage at (13 -476 -152) state=following move=run, leader at (-701 -2025 -204), 43.4 m apart, leader 0.0 m from the zone
+TFHOSTAGE aim ent=75 scared=1
+TFHOSTAGE aim ent=75 scared=0
+TFHOSTAGETEST multiplayer lead: ... 50 s: waypoint 35 of 35, hostage at (-420 -900 -189) state=following move=run, leader at (-701 -2025 -204), 29.5 m apart, leader 0.0 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 55 s: waypoint 35 of 35, hostage at (-602 -1611 -240) state=following move=run, leader at (-701 -2025 -204), 10.9 m apart, leader 0.0 m from the zone
+TFHOSTAGE say ent=75 voice=hseezone file=hostage/hseezone/keepgoing.wav
+TFHOSTAGE near-zone ent=75
+TFHOSTAGE follow-step ent=75 dist=4.9m move=run->walk path=1
+TFHOSTAGE say ent=75 voice=hrescued file=hostage/hrescued/finallysafe.wav
+TFHOSTAGE rescue ent=75 leader=2 trait=brave frag=1
+TFHOSTAGE rescued ent=75 leader=2 alive=3 rescued=1 dead=0
+TFBOTH rescued slot=2 ent=75 alive=3 rescued=1 dead=0
+TFHOSTAGE sent counts alive=3 rescued=1 dead=0 to=0
+TFHOSTAGE client counts alive=3 rescued=1 dead=0
+TFHOSTAGETEST multiplayer lead: ok rescued=1 after 58.2 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+TFHOSTAGETEST multiplayer lead: the other 3 hostage(s) are sent to the zone to end the round
+TFHOSTAGE state ent=76 idle->following trait=neutral
+TFHOSTAGE say ent=76 voice=hseezone file=hostage/hseezone/almostouttahere.wav
+TFHOSTAGE near-zone ent=76
+TFHOSTAGE say ent=76 voice=hrescued file=hostage/hrescued/finally.wav
+TFHOSTAGE rescue ent=76 leader=2 trait=neutral frag=1
+TFHOSTAGE rescued ent=76 leader=2 alive=2 rescued=2 dead=0
+TFBOTH rescued slot=2 ent=76 alive=2 rescued=2 dead=0
+TFHOSTAGE sent counts alive=2 rescued=2 dead=0 to=0
+TFHOSTAGE state ent=77 idle->following trait=neutral
+TFHOSTAGE say ent=77 voice=hseezone file=hostage/hseezone/keepgoing.wav
+TFHOSTAGE near-zone ent=77
+TFHOSTAGE say ent=77 voice=hrescued file=hostage/hrescued/thankyou.wav
+TFHOSTAGE rescue ent=77 leader=2 trait=neutral frag=1
+TFHOSTAGE rescued ent=77 leader=2 alive=1 rescued=3 dead=0
+TFBOTH rescued slot=2 ent=77 alive=1 rescued=3 dead=0
+TFHOSTAGE sent counts alive=1 rescued=3 dead=0 to=0
+TFHOSTAGE state ent=79 idle->following trait=coward
+TFHOSTAGE say ent=79 voice=hseezone file=hostage/hseezone/almostouttahere.wav
+TFHOSTAGE near-zone ent=79
+TFHOSTAGE say ent=79 voice=hrescued file=hostage/hrescued/wemadeit2.wav
+TFHOSTAGE rescue ent=79 leader=2 trait=coward frag=1
+TFHOSTAGE rescued ent=79 leader=2 alive=0 rescued=4 dead=0
+TFBOTH rescued slot=2 ent=79 alive=0 rescued=4 dead=0
+TFHOSTAGE sent counts alive=0 rescued=4 dead=0 to=0
+TFHOSTAGE end-text why=hostages-rescued
+TFHOSTAGE end why=hostages-rescued winner=sf hostages=4 alive=0 rescued=4 dead=0 killer=0
+TFROUND end winner=sf why=hostages-rescued round=1 score=0-1 t=83.4
+TFHOSTAGE client counts alive=2 rescued=2 dead=0
+TFHOSTAGE client counts alive=1 rescued=3 dead=0
+TFHOSTAGE client counts alive=0 rescued=4 dead=0
+TFROUND client phase=3 left=4 round=1 winner=2 wins=0-1 limit=13
+TFHOSTAGETEST multiplayer lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+TFBOTFLANK end why=not-live age=82.7
+TFHOSTAGE spawn ent=19 origin=(976 2432 32) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=39 origin=(832 2336 160) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=40 origin=(960 2352 32) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=41 origin=(920 2336 160) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE round=2 hostages=4 removed=0 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=2 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=2 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=2 players=7 rebels=4 alive=7 t=89.4
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=2 winner=0 wins=0-1 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=2 clock=540 t=90.4
+TFROUND client phase=2 left=540 round=2 winner=0 wins=0-1 limit=13
+TFBOTFLANK plan objective=hostages kind=waves bots=3 flankers=0 main=5549 second=7591 distinct=0
+TFBOTFLANK role slot=6 role=wave1
+TFBOTFLANK role slot=4 role=wave1
+TFBOTFLANK role slot=2 role=wave2
+===DONE 
+================================================================================
+Stopped with reason "command" at Dec28 2026 [13:52.03]
+================================================================================

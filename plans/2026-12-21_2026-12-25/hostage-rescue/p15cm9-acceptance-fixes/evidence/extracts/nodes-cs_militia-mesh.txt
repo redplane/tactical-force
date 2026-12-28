@@ -1,0 +1,128 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl\.claude\worktrees\agent-aa779871bdd6cf62b\.tools\instance\rc2\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig -port 27068 +tf_dev_navmesh_ignore_pwf 1 +map cs_militia +maxplayers 12 +exec st_nodes.cfg 
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=3,ak47,hkusp,knife,m61,,,1,
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_militia setting=""
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=41 origin=(434 792 -157) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=42 origin=(482 862 -157) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=90 origin=(948 344 -157) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=92 origin=(981 258 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFNAV source=mesh-cache map=cs_militia pwf=ignored cache=valid
+TFNAV breakables links=0 entities=0
+TFNAV mesh loaded map=cs_militia areas=661 nodes=1481 links=3707 jump=92 cjump=99 drop=283 ladder=2 crouch=28 water=4 spots=458 samples=0 truncated=0 coarsened=0 portals=141 anchors=377 anchorsSkipped=0 portalsSkipped=0 nodesSkipped=0 spotNodes=298 spotNodesSkipped=0 camp=298 sniper=87 droppedLinks=20 seconds=0.013 worstStepMs=0.00 cache=(null)
+TFHOSTAGE zones func=0 info=1 fallback=0 map=cs_militia
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranded hostage record=0 (3 of 4): the kNodeNoHostage flags are only advice on this map
+TFHOSTAGE stranding map=cs_militia hostages=4 stranded=3 no-hostage-flags=relaxed
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT map-rule map=cs_militia rule=full source=name
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFROUND target=13
+TFHOSTAGE spawn ent=129 origin=(434 792 -157) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE spawn ent=130 origin=(482 862 -157) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE spawn ent=131 origin=(948 344 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=132 origin=(981 258 -157) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFHOSTAGE stranding map=cs_militia hostages=4 stranded=3 no-hostage-flags=relaxed
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=1
+TFMODE client mode=7
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=1 clock=300 t=2.0
+TFROUND client phase=2 left=300 round=1 winner=0 wins=0-0 limit=13
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFROUND late-join player=2 into=1.0 spawn=1
+TFROUND late-join player=3 into=1.0 spawn=1
+TFROUND late-join player=4 into=1.0 spawn=1
+TFROUND late-join player=5 into=1.0 spawn=1
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=2
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=3
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=5
+TFBOTFLANK plan objective=hostages kind=waves bots=2 flankers=0 main=6275 second=8738 distinct=0
+TFBOTFLANK role slot=4 role=wave1
+TFBOTFLANK role slot=2 role=wave2
+TFBOTH candidates slot=2 pick=130 (ent:straight/path) 129:3152/9392,130:3223/0,131:2753/0,132:2675/0
+TFBOTH task slot=2 task=goto ent=130 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=130 (ent:straight/path) 129:3240/9582,130:3313/0,131:2862/0,132:2786/0
+TFBOTH task slot=4 task=goto ent=130 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=2 pick=129 (ent:straight/path) 129:3391/9107,130:3458/9325,131:2950/10796,132:2867/10857
+TFBOTH task slot=2 task=goto ent=129 followers=0 hostages=4 alive=4 rescued=0
+TFNAV node 878 floor=(80 728 -160) flags=0x0 radius=16 links=1
+TFNAV node 878 link 0 -> 471 floor=(80 656 -118) flags=0x5 derived=0x0 hull-frac=0.72 hit=world
+TFNAV node 471 floor=(80 656 -118) flags=0x0 radius=16 links=4
+TFNAV node 471 link 0 -> 871 floor=(80 656 -118) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 471 link 1 -> 1127 floor=(68 656 -118) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 471 link 2 -> 1129 floor=(92 656 -118) flags=0x0 derived=0x0 hull-frac=0.50 hit=world
+TFNAV node 471 link 3 -> 1415 floor=(80 656 -118) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 879 floor=(176 728 -160) flags=0x0 radius=16 links=1
+TFNAV node 879 link 0 -> 473 floor=(188 656 -118) flags=0x5 derived=0x0 hull-frac=0.72 hit=world
+TFNAV node 473 floor=(188 656 -118) flags=0x0 radius=16 links=3
+TFNAV node 473 link 0 -> 873 floor=(200 656 -118) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 473 link 1 -> 874 floor=(176 656 -118) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 473 link 2 -> 1130 floor=(164 656 -118) flags=0x0 derived=0x0 hull-frac=0.58 hit=world
+TFNAV node 927 floor=(344 920 -160) flags=0x0 radius=16 links=1
+TFNAV node 927 link 0 -> 523 floor=(440 968 -128) flags=0x1 derived=0x0 hull-frac=0.71 hit=world
+TFNAV node 523 floor=(440 968 -128) flags=0x0 radius=36 links=8
+TFNAV node 523 link 0 -> 532 floor=(380 956 -160) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 523 link 1 -> 533 floor=(512 980 -128) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 523 link 2 -> 928 floor=(464 920 -160) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 523 link 3 -> 929 floor=(416 920 -160) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 523 link 4 -> 930 floor=(416 992 -160) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 523 link 5 -> 931 floor=(416 1016 -160) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 523 link 6 -> 932 floor=(464 968 -128) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 523 link 7 -> 1432 floor=(460 1012 -128) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 610 floor=(272 1340 32) flags=0x0 radius=24 links=8
+TFNAV node 610 link 0 -> 591 floor=(164 1292 32) flags=0x0 derived=0x1 hull-frac=1.00 hit=clear
+TFNAV node 610 link 1 -> 593 floor=(200 1268 -16) flags=0x0 derived=0x1 hull-frac=0.04 hit=world
+TFNAV node 610 link 2 -> 594 floor=(296 1268 -16) flags=0x0 derived=0x1 hull-frac=0.04 hit=world
+TFNAV node 610 link 3 -> 1026 floor=(272 1352 32) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 610 link 4 -> 1027 floor=(224 1352 32) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 610 link 5 -> 1028 floor=(200 1352 32) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 610 link 6 -> 1029 floor=(320 1328 32) flags=0x0 derived=0x1 hull-frac=1.00 hit=clear
+TFNAV node 610 link 7 -> 1031 floor=(296 1352 32) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 1027 floor=(224 1352 32) flags=0x0 radius=16 links=1
+TFNAV node 1027 link 0 -> 569 floor=(236 1304 -160) flags=0x0 derived=0x1 hull-frac=0.01 hit=world
+TFNAV node 832 floor=(-88 776 -16) flags=0x0 radius=16 links=1
+TFNAV node 832 link 0 -> 503 floor=(-52 896 15) flags=0x1 derived=0x0 hull-frac=0.47 hit=world
+TFNAV node 503 floor=(-52 896 15) flags=0x0 radius=48 links=8
+TFNAV node 503 link 0 -> 426 floor=(-88 644 -16) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 503 link 1 -> 476 floor=(-40 752 -16) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 503 link 2 -> 509 floor=(20 884 21) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 503 link 3 -> 535 floor=(-28 992 -16) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 503 link 4 -> 891 floor=(-16 848 -16) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 503 link 5 -> 892 floor=(-64 848 -16) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 503 link 6 -> 893 floor=(-64 848 -16) flags=0x0 derived=0x1 hull-frac=0.06 hit=world
+TFNAV node 503 link 7 -> 894 floor=(-64 920 15) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 564 floor=(272 1268 -160) flags=0x0 radius=16 links=6
+TFNAV node 564 link 0 -> 569 floor=(236 1304 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 564 link 1 -> 571 floor=(296 1172 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 564 link 2 -> 604 floor=(320 1304 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 564 link 3 -> 1156 floor=(272 1076 -160) flags=0x0 derived=0x0 hull-frac=0.80 hit=func_door_rotating
+TFNAV node 564 link 4 -> 1158 floor=(284 1412 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 564 link 5 -> 1451 floor=(272 1444 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 1156 floor=(272 1076 -160) flags=0x0 radius=16 links=2
+TFNAV node 1156 link 0 -> 564 floor=(272 1268 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 1156 link 1 -> 544 floor=(272 1028 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+===DONE 
+================================================================================
+Stopped with reason "command" at Dec28 2026 [12:02.52]
+================================================================================
