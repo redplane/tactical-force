@@ -44,3 +44,7 @@ None.
 - Evidence (`evidence/`): `log-excerpts.txt`, `decision-vs-line-table.txt` (each natural plan line next to the bot's own decision line and its receivers), `plan-line-rates.txt`, screenshots 01 to 09. 113 natural plan lines in a 5-round 10-bot match, a VIP round and a Zombie match: no bot said two lines within 20 s, no team more than 4 in 60 s; the other team's bots show `to=0` (the host was not sent them); Free For All and the zombie side: `skip why=no-team` / `why=zombie`; `plans` allows, `off` silences, a switch to `on` applies at once.
 - Not covered by a natural line in the runs: `planted`, `defusing`, `bomb-pickup`, `flank` (the bots rarely reach them in short runs); those groups are shown through `tf_dev_bot_chat plan ... force` (evidence 01 to 04) and each hook sits on the decision's own log line (`TFBOT plant done`, `TFBOT defuse start`, `TFBOT flank`) or, for the pickup, the C4 edge.
 - Added to the decision code: two decision log lines, `TFBOT spotted slot= count= place=` and `TFBOT backup slot= enemies= health= place=`, so the plan line has its decision next to it.
+
+## Human decision (2026-12-28)
+
+The human approved the 52 plan lines of `chat.json` exactly as they are, no edits (human 2026-12-28). Fork PR merged and tagged, hl PR merged after the self-tests were re-run on the merged tree (master had moved to `tf-base-414`).
