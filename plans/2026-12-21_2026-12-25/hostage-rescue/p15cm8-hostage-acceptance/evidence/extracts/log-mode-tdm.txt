@@ -1,0 +1,29 @@
+================================================================================
+================================================================================
+TFGAMERULES rules=multiplay deathmatch=1 mode=team-deathmatch source=setting map=cs_office setting="tdm"
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+TF map filter: removed hostage class hostage_entity at (1784 734 -124) mode=team-deathmatch
+TF map filter: removed hostage class hostage_entity at (1744 802 -124) mode=team-deathmatch
+TF map filter: removed hostage class hostage_entity at (2064 -384 -124) mode=team-deathmatch
+TF map filter: removed hostage class hostage_entity at (2000 -384 -124) mode=team-deathmatch
+TF map filter: removed hostage class func_hostage_rescue at (0 0 0) mode=team-deathmatch
+TF map filter: removed hostage class func_hostage_rescue at (0 0 0) mode=team-deathmatch
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=team-deathmatch func_bomb_target=0 info_bomb_target=0 weapon_c4=0
+TFTEAM join player=1 team=rebel reason=auto
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFCHAT note audience=all subject=1 to=1 slots=1 text="Player joined the Rebels."
+TFMODE client mode=2
+TFTEAM join player=2 team=sf reason=bot
+TFTEAM join player=3 team=rebel reason=bot
+TFTEAM join player=4 team=sf reason=bot
+TFTEAM join player=5 team=rebel reason=bot
+===M1 hostage entities on this map in this mode 
+TFHOSTAGETEST multiplayer status: FAIL not a hostage rescue round (mode=team-deathmatch)
+TFHOSTAGE info: no living hostage
+===DONE 
+================================================================================
+================================================================================

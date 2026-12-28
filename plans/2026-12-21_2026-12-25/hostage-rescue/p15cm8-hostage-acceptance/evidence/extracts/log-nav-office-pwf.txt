@@ -1,0 +1,56 @@
+================================================================================
+================================================================================
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_office setting=""
+TF map filter: not precaching item_antidote
+TF map filter: not precaching item_security
+TF map filter: not precaching item_longjump
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=67 origin=(1784 734 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=68 origin=(1744 802 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=69 origin=(2064 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=70 origin=(2000 -384 -124) model=models/hostage.mdl trait=neutral
+TFNAV source=waypoints map=cs_office pwf=valid cache=not-read
+TF map filter: removed 0 Half-Life entities (0 weapons, 0 ammo, 0 HEV items, 0 NPCs, 0 items, 0 grenades, 0 voice)
+TF map filter: removed bomb sites mode=hostage-rescue func_bomb_target=0 info_bomb_target=0 weapon_c4=0
+TFHOSTAGE zones func=2 info=0 fallback=0 map=cs_office
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranding map=cs_office hostages=4 stranded=0 no-hostage-flags=respected
+TFTEAM join player=1 team=rebel reason=auto
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFHOSTAGE spawn ent=255 origin=(1784 734 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=256 origin=(1744 802 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=257 origin=(2064 -384 -124) model=models/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=258 origin=(2000 -384 -124) model=models/hostage.mdl trait=coward
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFCHAT note audience=all subject=1 to=1 slots=1 text="Player joined the Rebels."
+TFMODE client mode=7
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFTEAM join player=2 team=sf reason=bot
+TFTEAM join player=3 team=rebel reason=bot
+TFTEAM join player=4 team=sf reason=bot
+TFTEAM join player=5 team=rebel reason=bot
+TFBOTFLANK plan objective=hostages kind=flank bots=2 flankers=1 main=5104 second=4632 distinct=1
+TFBOTFLANK role slot=2 role=distract
+TFBOTFLANK role slot=4 role=flank
+TFBOTFLANK route hops=9 hold=yes hold-dist=585
+TFBOTH candidates slot=2 pick=256 (ent:straight/path) 255:3608/6355,256:3618/0,257:3329/0,258:3268/0
+TFBOTH task slot=2 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=256 (ent:straight/path) 255:3795/6703,256:3811/0,257:3419/0,258:3361/0
+TFBOTH task slot=4 task=goto ent=256 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=2 pick=255 (ent:straight/path) 255:3313/6044,256:3314/6044,257:3178/7413,258:3115/7413
+TFBOTH task slot=2 task=goto ent=255 followers=0 hostages=4 alive=4 rescued=0
+===S nav-source 
+TFHOSTAGETEST multiplayer nav-source: ok source=waypoints nodes=357 links=1309 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/851/225/3/0/0/108/0 refused=0/47/11/39/1/0/12/12 refused-by-rule: boost=0 crouch-jump=12 long-jump=38 high-drop=0; nodes: crouch=56 ladder=2 no-hostage=28
+===DONE 
+================================================================================
+================================================================================
