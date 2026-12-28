@@ -1,0 +1,55 @@
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOTHTEST stage=guard groups=2 rebels=5 guards=5 (rule 5: every Rebel bot) arrived-within-15m=5 farthest=571 alloc=H0:3,H1:2 ok
+TFBOTHTEST stage=holdfire hostage=275 sf=2 rebel=3 dir=0 holds-before=0 hostage-health=100 ok
+TFBOTHTEST stage=holdfire-rebel-check mode=held rebel-holds=25 rebel-passes=0 hostage-alive=1 health=100 (was 100) ok
+TFBOTHTEST stage=status sf-bots=1 rebel-bots=3 hostages=4 alive=4 rescued=0 dead=0 bot-rescues=0 holds=25 ok
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOTHTEST stage=holdfire hostage=275 sf=2 rebel=3 dir=0 holds-before=0 hostage-health=100 ok
+TFBOTH hunt slot=3 leader=2 start why=rescue hostages=1 dist=418 hunters=1/1
+TFBOTH hunt slot=3 leader=2 role=hunt-rescue
+TFBOTHTEST stage=holdfire-rebel-check rebel-passes=31 (shots a Rebel took with the hostage in the line) sf-holds-meanwhile=29 (other Special Force bots; the plain holdfire stage pins the SF hold) hostage-alive=1 health=7
+TFBOTH hunt slot=3 leader=2 pick=leader why=leader
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOTHTEST stage=hunt-setup rebel=3 sf=2 hostage=273 dir=158 last=0 control=led-sf ok
+TFBOTH hunt slot=5 leader=2 start why=rescue hostages=1 dist=60 hunters=1/1
+TFBOTH hunt slot=5 leader=2 role=hunt-rescue
+TFBOTH hunt slot=6 leader=2 start why=rescue hostages=1 dist=1544 hunters=1/1
+TFBOTH hunt slot=6 leader=2 role=hunt-rescue
+TFBOTH hunt slot=6 chase leader=2 dist=1548
+TFBOTHTEST stage=hunt-check rebels=2 hunters=1 (cap 1) guards=1 hostage-alive=1 alive=4 rescued=0 ok
+TFBOTH hunt slot=6 chase leader=2 dist=1244
+TFBOTH hunt slot=6 chase leader=2 dist=993
+TFBOTHTEST stage=hunt-end the rescue is over (the hostage has no leader); the hunters return to guarding at the next team tick ok
+TFBOTH hunt slot=6 leader=2 end why=rescue-over
+TFBOTHTEST stage=hunt-check rebels=1 hunters=0 (cap 1) guards=1 hostage-alive=1 alive=4 rescued=0 FAIL
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOTHTEST stage=hunt-setup rebel=3 sf=2 hostage=212 dir=158 last=1 control=led-sf ok
+TFBOTH hunt slot=5 leader=2 start why=rescue hostages=1 dist=124 hunters=1/1
+TFBOTH hunt slot=5 leader=2 role=hunt-rescue
+TFBOTH hunt slot=5 leader=2 pick=hostage why=last-wins
+TFBOTH hunt slot=5 shoots hostage=212 dist=93
+TFHOSTAGE end why=last-hostage-killed winner=rebel hostages=4 alive=0 rescued=0 dead=4 killer=5
+TFBOTHTEST stage=status sf-bots=1 rebel-bots=3 hostages=4 alive=0 rescued=0 dead=4 bot-rescues=0 holds=0 ok
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+TFBOTHTEST stage=stray-setup needs a Rebel bot, a Special Force bot and a hostage FAIL
+TFBOTHTEST stage=stray-check hostage=0 control=gone following=0 bots-on-the-trip=3 FAIL
+TFBOTHTEST stage=stray-check hostage=0 control=gone following=0 bots-on-the-trip=3 FAIL
+TFBOTHTEST stage=stray-check hostage=0 control=gone following=0 bots-on-the-trip=3 FAIL
+TFBOTHTEST stage=stray-check hostage=0 control=gone following=0 bots-on-the-trip=3 FAIL
+TFBOTH hunt slot=4 leader=2 start why=rescue hostages=2 dist=1503 hunters=1/1
+TFBOTH hunt slot=4 leader=2 role=hunt-rescue
+TFBOTH hunt slot=4 chase leader=2 dist=1500
+TFBOTH hunt slot=4 chase leader=2 dist=868
+TFHOSTAGE end why=rebels-eliminated winner=sf hostages=4 alive=4 rescued=0 dead=0 killer=0
+tf_bot_selftest: 2059 passed, 0 failed
