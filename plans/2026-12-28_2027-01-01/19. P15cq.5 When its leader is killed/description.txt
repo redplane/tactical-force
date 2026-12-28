@@ -1,0 +1,17 @@
+P15cq.5: When its leader is killed: coward, neutral and brave hostages (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass). APPROVED by the human 2026-12-28 with changes:
+decisions H54-H80 in hostage-rescue-p15cq/proposal.md section 8 (they win over anything older).
+Single-player / multiplayer: multiplayer only (hostage rescue is multiplayer only, H3).
+Feature: the human's item 8. Replaces H23's 'stops and stays when the leader dies'. Decisions: H70, H71, H72, H76.
+Depends on: P15cq.2, P15cq.3.
+
+ACCEPTANCE CRITERIA
+- When the Special Force member leading a hostage dies, the hostage becomes Lost.
+- A Lost coward runs to a random reachable spot 8 to 20 m away (up to 3 runs), then cowers; when a living Rebel is within 5 m or in its sight
+  within 10 m it goes home (Going home).
+- A Lost brave hostage takes cover within 15 m of where its leader died (out of sight of the fight) and waits; it goes home only when a Rebel
+  aims a gun at it (the H11 aim rule, Rebels only) or presses Use on it.
+- A Lost neutral hostage takes cover like the brave one and goes home when a Rebel sees it within 10 m or presses Use on it.
+- A Special Force member can call a Lost hostage again with the normal call rules.
+- Pure rules in game_shared with self-tests; a tf_test_hostage stage per trait shows each case in the log.

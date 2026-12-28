@@ -1,0 +1,18 @@
+P15cq.2: New hostage models per characteristic, with their crouch and scared animations (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass). APPROVED by the human 2026-12-28 with changes:
+decisions H54-H80 in hostage-rescue-p15cq/proposal.md section 8 (they win over anything older).
+Single-player / multiplayer: multiplayer only (hostage rescue is multiplayer only, H3).
+Feature: the human's item 6. Replaces H5 / H6 and H4's look; reverses H23's 'no crouch with the leader'. Decisions: H66, H67, H69, H80.
+Depends on: none.
+
+ACCEPTANCE CRITERIA
+- A coward hostage shows one of the EP1 models (hostageA, hostageC); a brave or neutral hostage one of the CSO models (hostageA mechanic,
+  hostageB salesman), picked at random at every round start through tf_hostage_rules::ModelFor (still the one mapping function).
+- The models reach a dev install only through scripts\import-dev-assets.bat rows (SHA-256 checked, under models/npc/hostage/); the CZ
+  hostage rows are removed; nothing is committed. The CSO hostageC/D copies and the EP1 *01.mdl stubs are not imported.
+- Every hostage state plays its sequence by name (proposal section 4): crouch idle / walk on crouch links and while the leader crouches,
+  cower into / loop / exit, sneak, afraid walk and run, wave, yes, no, flinches and deaths by hit group or crouched.
+- Every death ends with the body on the floor (NPC death rule; side screenshots standing and crouched, on stairs and a ledge).
+- The mapper's model / skin / body keys are ignored for hostages; a cs_ monster_scientist becomes a hostage with its trait's model.
+- A self-test fails when an installed hostage model misses a role; the characteristic is never sent on the wire.

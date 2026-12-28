@@ -274,3 +274,24 @@ chat once both F7 and P15cn.3 are in (whichever lands second wires it).
 ### Open questions (P15co)
 
 None (all resolved in `goal.md`).
+
+## P15cq: hostage rescue, second pass (APPROVED by the human 2026-12-28, with changes)
+
+Drafted by the architect (2026-12-28); decisions H54-H80 in `hostage-rescue-p15cq/proposal.md` section 8. One task folder per feature,
+acceptance criteria in each `description.txt`:
+
+| # | Id | Feature | Depends on | Priority |
+|---|---|---|---|---|
+| 15 | P15cq.1 | Weapon rules of a hostage round: Rebels frag only, Special Force no frag, Rebels pick up anything, Rebel bots take a stronger weapon | - | Must |
+| 16 | P15cq.2 | New hostage models per characteristic, with their crouch and scared animations | - | Must |
+| 17 | P15cq.3 | Hostage control: a Rebel leads a hostage home, and who controls a hostage | 16 | Must |
+| 18 | P15cq.4 | Killing a hostage: next-round punishments and the last-hostage round result | 17 | Must |
+| 19 | P15cq.5 | When its leader is killed: coward, neutral and brave hostages | 16, 17 | Must |
+| 20 | P15cq.6 | Hostages run to a rescue zone they see, and take cover in a fight near it | 19 | Should |
+| 21 | P15cq.7 | Hostages on the minimap of the team that controls them | 17 | Must |
+| 22 | P15cq.8 | Hostages in the kill cam | 16 | Must |
+| 23 | P15cq.9 | Rebel bots defend the hostages, hunters chase a rescue, guards take strays home | 15, 17, 18, 19 | Must |
+| 24 | P15cq.10 | Special Force bots attack by different routes | 23 | Must |
+| 25 | P15cq.11 | Acceptance and documents | all | Must |
+
+Nothing open: H78 (the hunters may shoot the Special Force leader or the hostage he leads) and H79 (guards lead strays home) resolved by the human 2026-12-28.

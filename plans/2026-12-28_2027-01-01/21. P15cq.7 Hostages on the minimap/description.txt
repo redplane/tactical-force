@@ -1,0 +1,15 @@
+P15cq.7: Hostages on the minimap of the team that controls them (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass). APPROVED by the human 2026-12-28 with changes:
+decisions H54-H80 in hostage-rescue-p15cq/proposal.md section 8 (they win over anything older).
+Single-player / multiplayer: multiplayer only (hostage rescue is multiplayer only, H3).
+Feature: the human's item 9 (minimap). Reverses P15cm.5's 'no hostage on the minimap'. Decision: H75.
+Depends on: P15cq.3.
+
+ACCEPTANCE CRITERIA
+- Held, Going home or Led by a Rebel: the hostage shows on the Rebels' minimap only.
+- Led by Special Force: on the Special Force minimap only (gone from the Rebels').
+- Lost or Escaping alone: on nobody's minimap; rescued or dead: removed.
+- The position is sent only to the clients of the team allowed to see it (the entry is never in another team's radar message; anti-wallhack);
+  bots of that team may use it.
+- A distinct hostage marker on the minimap (shape and colour approved on a screenshot); TFRADARHOSTAGE log lines show each change.
