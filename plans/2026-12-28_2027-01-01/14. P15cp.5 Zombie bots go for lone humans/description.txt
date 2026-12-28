@@ -1,0 +1,17 @@
+P15cp.5: Zombie bots go for a lone human they see, first of all one with only a secondary weapon (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2026-12-28; no product-owner pass yet). The product owner may rewrite it.
+Feature: the human's addition of 2026-12-28 to the Zombie feedback, verbatim:
+  "In addition, if human goes alone and zombie sees that, that will be a high value target, especially the human with only secondary weapon"
+Changes: P15cp.2 (the zombie plan: the engage rule D2.2, the swarm target, the Surprise target).
+Depends on: P15cp.2.
+Single-player / multiplayer: multiplayer only (bots and the Zombie match exist only in multiplayer).
+
+ACCEPTANCE CRITERIA
+- Given a zombie bot really sees (its own sight, not the server's position list) a reachable human with no other living human within 10 m,
+  then it goes for him ahead of its swarm or surprise target and ahead of a non-lone human it sees within 10 m.
+- Given that lone human shows no primary weapon (none in hand, none on his back), then he comes before a lone human who shows one, and is
+  chased from farther away (40 m instead of 25 m).
+- What the zombie knows of his weapons is only what is visible: the weapon in his hand and the primary drawn on his back.
+- A zombie that is about to hit its current target (within 3 m) does not switch.
+- A lone human stops being a high-value target when a mate comes within 6 m or the zombie has not seen him for 2 s.
