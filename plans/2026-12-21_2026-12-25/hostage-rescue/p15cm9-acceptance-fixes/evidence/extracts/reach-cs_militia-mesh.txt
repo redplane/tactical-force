@@ -1,0 +1,359 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl\.claude\worktrees\agent-aa779871bdd6cf62b\.tools\instance\rc1\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig -port 27067 +tf_dev_navmesh_ignore_pwf 1 +map cs_militia +maxplayers 12 +exec st_reach.cfg 
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=3,ak47,hkusp,knife,m61,,,1,
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_militia setting=""
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=41 origin=(434 792 -157) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=42 origin=(482 862 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=90 origin=(948 344 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=92 origin=(981 258 -157) model=models/npc/hostage/hostage.mdl trait=coward
+TFNAV source=mesh-cache map=cs_militia pwf=ignored cache=valid
+TFNAV breakables links=0 entities=0
+TFNAV mesh loaded map=cs_militia areas=661 nodes=1481 links=3707 jump=92 cjump=99 drop=283 ladder=2 crouch=28 water=4 spots=458 samples=0 truncated=0 coarsened=0 portals=141 anchors=377 anchorsSkipped=0 portalsSkipped=0 nodesSkipped=0 spotNodes=298 spotNodesSkipped=0 camp=298 sniper=87 droppedLinks=20 seconds=0.012 worstStepMs=0.00 cache=(null)
+TFHOSTAGE zones func=0 info=1 fallback=0 map=cs_militia
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranded hostage record=0 (3 of 4): the kNodeNoHostage flags are only advice on this map
+TFHOSTAGE stranding map=cs_militia hostages=4 stranded=3 no-hostage-flags=relaxed
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT map-rule map=cs_militia rule=full source=name
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFROUND target=13
+TFHOSTAGE spawn ent=129 origin=(434 792 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=130 origin=(482 862 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=131 origin=(948 344 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=132 origin=(981 258 -157) model=models/npc/hostage/hostage.mdl trait=coward
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFHOSTAGE stranding map=cs_militia hostages=4 stranded=3 no-hostage-flags=relaxed
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=1
+TFMODE client mode=7
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=1 clock=300 t=2.0
+TFROUND client phase=2 left=300 round=1 winner=0 wins=0-0 limit=13
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFROUND late-join player=2 into=1.0 spawn=1
+TFROUND late-join player=3 into=1.0 spawn=1
+TFROUND late-join player=4 into=1.0 spawn=1
+TFROUND late-join player=5 into=1.0 spawn=1
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=2
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=3
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=5
+TFBOTFLANK plan objective=hostages kind=waves bots=2 flankers=0 main=6678 second=9160 distinct=0
+TFBOTFLANK role slot=4 role=wave1
+TFBOTFLANK role slot=2 role=wave2
+TFBOTH candidates slot=2 pick=130 (ent:straight/path) 129:3377/9107,130:3445/0,131:2954/0,132:2873/0
+TFBOTH task slot=2 task=goto ent=130 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=130 (ent:straight/path) 129:3243/9582,130:3315/0,131:2856/0,132:2779/0
+TFBOTH task slot=4 task=goto ent=130 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=2 pick=129 (ent:straight/path) 129:3507/8685,130:3568/8903,131:3008/10375,132:2922/10435
+TFBOTH task slot=2 task=goto ent=129 followers=0 hostages=4 alive=4 rescued=0
+===S reach 
+TFNAV reach sf-spawn at=(392 -2368 -159) reachable-node=47 comp=25 near-node=47 comp=25
+TFNAV reach sf-spawn at=(172 -2272 -159) reachable-node=61 comp=25 near-node=61 comp=25
+TFNAV reach sf-spawn at=(-372 -2244 -159) reachable-node=60 comp=25 near-node=60 comp=25
+TFNAV reach sf-spawn at=(72 -2504 -159) reachable-node=18 comp=25 near-node=18 comp=25
+TFNAV reach sf-spawn at=(-124 -2364 -159) reachable-node=35 comp=25 near-node=35 comp=25
+TFNAV reach sf-spawn at=(428 -2596 -159) reachable-node=33 comp=25 near-node=33 comp=25
+TFNAV reach sf-spawn at=(-455 -2047 -159) reachable-node=1225 comp=25 near-node=1225 comp=25
+TFNAV reach sf-spawn at=(-134 -2138 -159) reachable-node=81 comp=25 near-node=81 comp=25
+TFNAV reach sf-spawn at=(116 -2736 -159) reachable-node=6 comp=25 near-node=6 comp=25
+TFNAV reach sf-spawn at=(-344 -2456 -159) reachable-node=29 comp=25 near-node=29 comp=25
+TFNAV reach rebel-spawn at=(52 892 -15) reachable-node=900 comp=25 near-node=900 comp=25
+TFNAV reach rebel-spawn at=(-88 756 -15) reachable-node=832 comp=25 near-node=832 comp=25
+TFNAV reach rebel-spawn at=(-64 576 -15) reachable-node=410 comp=25 near-node=410 comp=25
+TFNAV reach rebel-spawn at=(148 520 -15) reachable-node=440 comp=25 near-node=440 comp=25
+TFNAV reach rebel-spawn at=(122 731 -15) reachable-node=485 comp=25 near-node=485 comp=25
+TFNAV reach rebel-spawn at=(-78 1023 -15) reachable-node=953 comp=25 near-node=953 comp=25
+TFNAV reach rebel-spawn at=(396 556 -15) reachable-node=419 comp=25 near-node=419 comp=25
+TFNAV reach rebel-spawn at=(254 1028 -15) reachable-node=1427 comp=25 near-node=1427 comp=25
+TFNAV reach rebel-spawn at=(82 1052 -15) reachable-node=975 comp=25 near-node=975 comp=25
+TFNAV reach rebel-spawn at=(316 866 -15) reachable-node=1420 comp=25 near-node=1420 comp=25
+TFNAV reach hostage at=(434 792 -160) reachable-node=884 comp=25 near-node=884 comp=25
+TFNAV reach hostage at=(482 862 -160) reachable-node=902 comp=25 near-node=902 comp=25
+TFNAV reach hostage at=(948 344 -160) reachable-node=788 comp=25 near-node=788 comp=25
+TFNAV reach hostage at=(981 258 -160) reachable-node=1089 comp=25 near-node=1089 comp=25
+TFNAV reach door ent=133 solid=4 movetype=7 spawnflags=0x0 abs=(170 157 -162)-(238 167 -49) y-trace frac=0.39 hit=func_door_rotating
+TFNAV reach door ent=134 solid=4 movetype=7 spawnflags=0x0 abs=(-90 419 -18)-(-22 429 95) y-trace frac=0.39 hit=func_door_rotating
+TFNAV reach door ent=135 solid=4 movetype=7 spawnflags=0x0 abs=(352 744 -18)-(364 812 95) y-trace frac=1.00 hit=none/world
+TFNAV reach door ent=142 solid=4 movetype=7 spawnflags=0x0 abs=(1202 327 -162)-(1276 347 -56) y-trace frac=0.39 hit=func_door_rotating
+TFNAV reach door ent=143 solid=4 movetype=7 spawnflags=0x0 abs=(598 654 -162)-(610 722 -44) y-trace frac=0.23 hit=func_door_rotating
+TFNAV reach door ent=144 solid=4 movetype=7 spawnflags=0x0 abs=(234 1090 -162)-(302 1100 -49) y-trace frac=0.39 hit=func_door_rotating
+TFNAV reach door ent=145 solid=4 movetype=7 spawnflags=0x0 abs=(234 1090 -18)-(302 1100 95) y-trace frac=0.39 hit=func_door_rotating
+TFNAV reach door ent=147 solid=4 movetype=7 spawnflags=0x0 abs=(-270 292 -162)-(-210 304 -50) y-trace frac=0.39 hit=func_door_rotating
+TFNAV reach route to=(434 792 -160) step=0 node=47 floor=(440 -2344 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=1 node=41 floor=(464 -2428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=2 node=33 floor=(476 -2560 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=3 node=30 floor=(512 -2572 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=4 node=27 floor=(536 -2584 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=5 node=25 floor=(632 -2608 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=6 node=4 floor=(764 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=7 node=1 floor=(860 -2620 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=8 node=12 floor=(944 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=9 node=8 floor=(1112 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=10 node=13 floor=(1280 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=11 node=9 floor=(1364 -2632 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=12 node=14 floor=(1424 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=13 node=21 floor=(1448 -2548 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=14 node=26 floor=(1472 -2524 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=15 node=28 floor=(1496 -2512 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=16 node=31 floor=(1520 -2452 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=17 node=71 floor=(1520 -2068 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=18 node=112 floor=(1520 -1684 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=19 node=131 floor=(1472 -1564 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=20 node=125 floor=(1412 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=21 node=121 floor=(1364 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=22 node=117 floor=(1316 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=23 node=114 floor=(1268 -1660 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=24 node=116 floor=(1232 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=25 node=120 floor=(1208 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=26 node=124 floor=(1184 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=27 node=130 floor=(1160 -1576 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=28 node=141 floor=(1124 -1552 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=29 node=145 floor=(1076 -1504 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=30 node=147 floor=(1016 -1468 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=31 node=144 floor=(944 -1492 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=32 node=188 floor=(884 -1180 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=33 node=201 floor=(848 -1132 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=34 node=1064 floor=(836 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=35 node=210 floor=(812 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=36 node=215 floor=(704 -1060 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=37 node=220 floor=(692 -1000 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=38 node=228 floor=(584 -796 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=39 node=270 floor=(584 -412 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=40 node=279 floor=(440 -316 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=41 node=283 floor=(296 -292 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=42 node=289 floor=(188 -88 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=43 node=319 floor=(200 92 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=44 node=1081 floor=(200 140 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=45 node=338 floor=(200 212 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=46 node=342 floor=(92 236 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=47 node=349 floor=(-16 404 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=48 node=354 floor=(-40 428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=49 node=462 floor=(-16 728 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=50 node=1124 floor=(-4 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=51 node=488 floor=(32 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=52 node=478 floor=(140 824 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=53 node=489 floor=(332 824 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(434 792 -160) step=54 node=884 floor=(416 848 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=0 node=47 floor=(440 -2344 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=1 node=41 floor=(464 -2428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=2 node=33 floor=(476 -2560 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=3 node=30 floor=(512 -2572 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=4 node=27 floor=(536 -2584 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=5 node=25 floor=(632 -2608 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=6 node=4 floor=(764 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=7 node=1 floor=(860 -2620 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=8 node=12 floor=(944 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=9 node=8 floor=(1112 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=10 node=13 floor=(1280 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=11 node=9 floor=(1364 -2632 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=12 node=14 floor=(1424 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=13 node=21 floor=(1448 -2548 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=14 node=26 floor=(1472 -2524 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=15 node=28 floor=(1496 -2512 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=16 node=31 floor=(1520 -2452 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=17 node=71 floor=(1520 -2068 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=18 node=112 floor=(1520 -1684 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=19 node=131 floor=(1472 -1564 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=20 node=125 floor=(1412 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=21 node=121 floor=(1364 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=22 node=117 floor=(1316 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=23 node=114 floor=(1268 -1660 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=24 node=116 floor=(1232 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=25 node=120 floor=(1208 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=26 node=124 floor=(1184 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=27 node=130 floor=(1160 -1576 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=28 node=141 floor=(1124 -1552 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=29 node=145 floor=(1076 -1504 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=30 node=147 floor=(1016 -1468 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=31 node=144 floor=(944 -1492 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=32 node=188 floor=(884 -1180 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=33 node=201 floor=(848 -1132 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=34 node=1064 floor=(836 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=35 node=210 floor=(812 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=36 node=215 floor=(704 -1060 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=37 node=220 floor=(692 -1000 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=38 node=228 floor=(584 -796 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=39 node=270 floor=(584 -412 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=40 node=279 floor=(440 -316 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=41 node=283 floor=(296 -292 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=42 node=289 floor=(188 -88 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=43 node=319 floor=(200 92 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=44 node=1081 floor=(200 140 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=45 node=338 floor=(200 212 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=46 node=342 floor=(92 236 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=47 node=349 floor=(-16 404 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=48 node=354 floor=(-40 428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=49 node=462 floor=(-16 728 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=50 node=1124 floor=(-4 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=51 node=488 floor=(32 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=52 node=478 floor=(140 824 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=53 node=489 floor=(332 824 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=54 node=507 floor=(512 872 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(482 862 -160) step=55 node=902 floor=(488 848 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=0 node=47 floor=(440 -2344 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=1 node=41 floor=(464 -2428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=2 node=33 floor=(476 -2560 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=3 node=30 floor=(512 -2572 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=4 node=27 floor=(536 -2584 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=5 node=25 floor=(632 -2608 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=6 node=4 floor=(764 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=7 node=1 floor=(860 -2620 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=8 node=12 floor=(944 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=9 node=8 floor=(1112 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=10 node=13 floor=(1280 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=11 node=9 floor=(1364 -2632 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=12 node=14 floor=(1424 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=13 node=21 floor=(1448 -2548 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=14 node=26 floor=(1472 -2524 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=15 node=28 floor=(1496 -2512 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=16 node=31 floor=(1520 -2452 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=17 node=71 floor=(1520 -2068 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=18 node=112 floor=(1520 -1684 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=19 node=131 floor=(1472 -1564 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=20 node=125 floor=(1412 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=21 node=121 floor=(1364 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=22 node=117 floor=(1316 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=23 node=114 floor=(1268 -1660 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=24 node=116 floor=(1232 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=25 node=120 floor=(1208 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=26 node=124 floor=(1184 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=27 node=130 floor=(1160 -1576 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=28 node=141 floor=(1124 -1552 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=29 node=145 floor=(1076 -1504 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=30 node=147 floor=(1016 -1468 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=31 node=144 floor=(944 -1492 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=32 node=188 floor=(884 -1180 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=33 node=201 floor=(848 -1132 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=34 node=1064 floor=(836 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=35 node=210 floor=(812 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=36 node=215 floor=(704 -1060 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=37 node=220 floor=(692 -1000 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=38 node=228 floor=(584 -796 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=39 node=270 floor=(584 -412 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=40 node=279 floor=(440 -316 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=41 node=283 floor=(296 -292 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=42 node=289 floor=(188 -88 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=43 node=319 floor=(200 92 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=44 node=1081 floor=(200 140 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=45 node=338 floor=(200 212 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=46 node=342 floor=(92 236 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=47 node=349 floor=(-16 404 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=48 node=354 floor=(-40 428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=49 node=462 floor=(-16 728 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=50 node=1124 floor=(-4 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=51 node=488 floor=(32 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=52 node=478 floor=(140 824 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=53 node=465 floor=(392 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=54 node=1125 floor=(572 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=55 node=479 floor=(596 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=56 node=1126 floor=(620 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=57 node=466 floor=(764 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=58 node=458 floor=(944 656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=59 node=363 floor=(980 416 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(948 344 -160) step=60 node=788 floor=(992 296 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=0 node=47 floor=(440 -2344 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=1 node=41 floor=(464 -2428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=2 node=33 floor=(476 -2560 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=3 node=30 floor=(512 -2572 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=4 node=27 floor=(536 -2584 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=5 node=25 floor=(632 -2608 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=6 node=4 floor=(764 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=7 node=1 floor=(860 -2620 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=8 node=12 floor=(944 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=9 node=8 floor=(1112 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=10 node=13 floor=(1280 -2656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=11 node=9 floor=(1364 -2632 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=12 node=14 floor=(1424 -2596 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=13 node=21 floor=(1448 -2548 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=14 node=26 floor=(1472 -2524 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=15 node=28 floor=(1496 -2512 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=16 node=31 floor=(1520 -2452 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=17 node=71 floor=(1520 -2068 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=18 node=112 floor=(1520 -1684 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=19 node=131 floor=(1472 -1564 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=20 node=125 floor=(1412 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=21 node=121 floor=(1364 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=22 node=117 floor=(1316 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=23 node=114 floor=(1268 -1660 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=24 node=116 floor=(1232 -1636 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=25 node=120 floor=(1208 -1612 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=26 node=124 floor=(1184 -1588 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=27 node=130 floor=(1160 -1576 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=28 node=141 floor=(1124 -1552 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=29 node=145 floor=(1076 -1504 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=30 node=147 floor=(1016 -1468 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=31 node=144 floor=(944 -1492 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=32 node=188 floor=(884 -1180 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=33 node=201 floor=(848 -1132 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=34 node=1064 floor=(836 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=35 node=210 floor=(812 -1072 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=36 node=215 floor=(704 -1060 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=37 node=220 floor=(692 -1000 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=38 node=228 floor=(584 -796 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=39 node=270 floor=(584 -412 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=40 node=279 floor=(440 -316 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=41 node=283 floor=(296 -292 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=42 node=289 floor=(188 -88 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=43 node=319 floor=(200 92 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=44 node=1081 floor=(200 140 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=45 node=338 floor=(200 212 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=46 node=342 floor=(92 236 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=47 node=349 floor=(-16 404 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=48 node=354 floor=(-40 428 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=49 node=462 floor=(-16 728 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=50 node=1124 floor=(-4 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=51 node=488 floor=(32 800 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=52 node=478 floor=(140 824 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=53 node=465 floor=(392 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=54 node=1125 floor=(572 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=55 node=479 floor=(596 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=56 node=1126 floor=(620 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=57 node=466 floor=(764 680 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=58 node=458 floor=(944 656 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=59 node=363 floor=(980 416 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach route to=(981 258 -160) step=60 node=1089 floor=(980 260 -160) linkflags=0x0 nodeflags=0x0
+TFNAV reach pair 351(comp 0) (-208 248 -160) <-> 785(comp 3) (-184 272 -160) flat+dz=34 hull-hit=clear frac=1.00
+TFNAV reach shut-for-hostage at=(434 792 -160) link 884(416 848 -160) -> 523(440 968 -128) flags=0x1 derived=0x0 dz=32
+TFNAV reach hostage-way-home at=(434 792 -160) player-route=Found links-a-hostage-may-not-take=1
+TFNAV reach shut-for-hostage at=(482 862 -160) link 902(488 848 -160) -> 526(512 920 -138) flags=0x5 derived=0x0 dz=22
+TFNAV reach hostage-way-home at=(482 862 -160) player-route=Found links-a-hostage-may-not-take=1
+TFNAV reach shut-for-hostage at=(948 344 -160) link 788(992 296 -160) -> 374(920 392 -160) flags=0x5 derived=0x0 dz=0
+TFNAV reach hostage-way-home at=(948 344 -160) player-route=Found links-a-hostage-may-not-take=1
+TFNAV reach hostage-way-home at=(981 258 -160) player-route=Found links-a-hostage-may-not-take=0
+TFNAV reach summary: sf-spawn to hostage paths found=40 no-path=0
+===S nodes 
+TFNAV node 1126 floor=(620 680 -160) flags=0x0 radius=16 links=2
+TFNAV node 1126 link 0 -> 479 floor=(596 680 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 1126 link 1 -> 466 floor=(764 680 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 466 floor=(764 680 -160) flags=0x0 radius=60 links=4
+TFNAV node 466 link 0 -> 458 floor=(944 656 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 466 link 1 -> 1126 floor=(620 680 -160) flags=0x0 derived=0x0 hull-frac=0.97 hit=func_door_rotating
+TFNAV node 466 link 2 -> 1411 floor=(636 680 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 466 link 3 -> 1412 floor=(892 680 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 479 floor=(596 680 -160) flags=0x0 radius=16 links=2
+TFNAV node 479 link 0 -> 1125 floor=(572 680 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+TFNAV node 479 link 1 -> 1126 floor=(620 680 -160) flags=0x0 derived=0x0 hull-frac=1.00 hit=clear
+===DONE 
+================================================================================
+Stopped with reason "command" at Dec28 2026 [12:01.59]
+================================================================================

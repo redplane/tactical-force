@@ -1,0 +1,87 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl\.claude\worktrees\agent-aa779871bdd6cf62b\.tools\instance\nt3\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig -port 27141 +tf_dev_navmesh_ignore_pwf 1 +map cs_militia +maxplayers 12 +exec st_navtest.cfg 
+TFLOADOUT profile melee-filled=2
+TFLOADOUT client wire=3,ak47,hkusp,knife,m61,,,1,
+TFHOSTAGE memory clear killers=0 followingDeaths=0 penaltyPending=0
+TFGAMERULES rules=multiplay deathmatch=1 mode=hostage-rescue source=prefix map=cs_militia setting=""
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=41 origin=(434 792 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=42 origin=(482 862 -157) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=90 origin=(948 344 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE voices installed=69 of 69
+TFHOSTAGE spawn ent=92 origin=(981 258 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFNAV source=mesh-cache map=cs_militia pwf=ignored cache=valid
+TFNAV breakables links=0 entities=0
+TFNAV mesh loaded map=cs_militia areas=661 nodes=1481 links=4084 jump=92 cjump=99 drop=283 ladder=2 crouch=28 water=4 spots=458 samples=0 truncated=0 coarsened=0 portals=141 anchors=377 anchorsSkipped=0 portalsSkipped=0 nodesSkipped=0 spotNodes=298 spotNodesSkipped=0 camp=298 sniper=87 droppedLinks=20 seconds=0.014 worstStepMs=0.00 cache=(null)
+TFHOSTAGE zones func=0 info=1 fallback=0 map=cs_militia
+TFHOSTAGE map hostages=4
+TFHOSTAGE stranding map=cs_militia hostages=4 stranded=0 no-hostage-flags=respected
+TFLOADOUT recv player=1 src=spawn primary=weapon_ak47 secondary=weapon_hkusp melee=weapon_knife explosive=weapon_m61 flash=- counts=1,0 len=27 rejected=0 malformed=none
+TFLOADOUT map-rule map=cs_militia rule=full source=name
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFROUND target=13
+TFHOSTAGE spawn ent=129 origin=(434 792 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=130 origin=(482 862 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=131 origin=(948 344 -157) model=models/npc/hostage/hostage.mdl trait=neutral
+TFHOSTAGE spawn ent=132 origin=(981 258 -157) model=models/npc/hostage/hostage.mdl trait=brave
+TFHOSTAGE round=1 hostages=4 removed=4 created=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=0
+TFROUND restart removed bombs=4 boxes=0 armouries=0 bodies=4
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFLOADOUT hostage-ban player=1 slot=explosive weapon=weapon_m61
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_hkusp,weapon_knife armor=none armour=0 active=weapon_hkusp mode=hostage-rescue sp=0 map-rule=full ghost=0
+TFHOSTAGE round-rolls round=1 hostages=4 killers=0 refusals=0 followingDeaths=0 obey(neutral)=50 obey(brave)=80
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=1
+TFMODE client mode=7
+TFHOSTAGE client counts alive=4 rescued=0 dead=0
+TFROUND client phase=1 left=1 round=1 winner=0 wins=0-0 limit=13
+TFLOADOUT client state verdict=allowed event=0 tag=6616
+TFROUND live round=1 clock=300 t=2.0
+TFROUND client phase=2 left=300 round=1 winner=0 wins=0-0 limit=13
+TFBOTFLANK skip objective=hostages why=one-bot bots=0
+TFROUND late-join player=2 into=1.0 spawn=1
+TFROUND late-join player=3 into=1.0 spawn=1
+TFROUND late-join player=4 into=1.0 spawn=1
+TFROUND late-join player=5 into=1.0 spawn=1
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=2
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=3
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=4
+TFHOSTAGE sent counts alive=4 rescued=0 dead=0 to=5
+TFBOTFLANK plan objective=hostages kind=waves bots=2 flankers=0 main=6789 second=7260 distinct=0
+TFBOTFLANK role slot=4 role=wave1
+TFBOTFLANK role slot=2 role=wave2
+TFBOTH candidates slot=2 pick=130 (ent:straight/path) 129:3156/9849,130:3227/0,131:2763/0,132:2686/0
+TFBOTH task slot=2 task=goto ent=130 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH candidates slot=4 pick=130 (ent:straight/path) 129:3240/10039,130:3311/0,131:2851/0,132:2774/0
+TFBOTH task slot=4 task=goto ent=130 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH goto slot=2 ent=130 flat=3220 direct=0 follower=0
+TFBOTH candidates slot=2 pick=129 (ent:straight/path) 129:3147/9849,130:3217/10033,131:2749/12378,132:2671/12447
+TFBOTH task slot=2 task=goto ent=129 followers=0 hostages=4 alive=4 rescued=0
+TFBOTH goto slot=2 ent=129 flat=3390 direct=0 follower=1
+TFBOTH goto slot=2 ent=129 flat=3501 direct=0 follower=1
+TFBOTH goto slot=2 ent=129 flat=3520 direct=0 follower=1
+TFBOTH goto slot=2 ent=129 flat=3184 direct=0 follower=1
+===S navmesh live tests 
+TFTEST navmesh p15cm9-doors pass doors-hit=8 walk-through-passed=8 locked-kept-solid=0 solid-restored=8 walk-through-doors-on-map=8
+TFTEST navmesh r1-source pass source=mesh-cache pwfValid=1 ignored=1 meshAllowed=1
+TFTEST navmesh spawn-area pass 20 of 20 spawns have an area
+TFTEST navmesh spawn-connected pass 20 of 20 spawns in the largest part
+TFTEST navmesh zone-goals pass 0 zones, 0 without a goal node
+TFTEST navmesh cache-roundtrip pass cache=valid areas=661
+TFTEST navmesh node-limit pass nodes=1481 links=4084 graph=1481 wanted=1481 skipped nodes=0 take-offs=0 portals=0
+TFTEST navmesh camp-near-sites pass 0 goal nodes, fewest camp/sniper nodes within 1024 u of one: 0, spot nodes=298 (skipped 0) camp=298 sniper=87
+TFTEST navmesh spot-ranges pass 458 spots in the mesh, 0 inconsistencies
+TFTEST navmesh passed 9 failed 0
+TFBOTH goto slot=2 ent=129 flat=2805 direct=0 follower=1
+===DONE 
+================================================================================
+Stopped with reason "command" at Dec28 2026 [13:50.20]
+================================================================================

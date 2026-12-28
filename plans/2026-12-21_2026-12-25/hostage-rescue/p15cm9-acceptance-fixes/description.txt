@@ -1,0 +1,21 @@
+P15cm.9: Hostage rescue acceptance fixes (Must)
+
+DRAFTED BY THE DEVELOPER (2026-12-28) from the P15cm.8 acceptance findings (../p15cm8-hostage-acceptance/evidence.md sections 3, 4, 7, 9) and the human's
+instruction "Fix the issues" / "I only care about the final result" (no approval gate). Decisions: ../proposal.md section 8 (H1 to H53) stay as they are.
+Depends on: P15cm.8.
+
+USER STORY
+As the human, I want the navigation and hostage problems the acceptance found fixed, so that bots can reach and call hostages on a navigation mesh, the server does not
+stall, refusing hostages do not crowd a yard, and the acceptance driver covers every map.
+
+ACCEPTANCE CRITERIA
+1. cs_militia on the navigation mesh (waypoint file ignored): Special Force bots find a route to the hostages and call them (the mesh generator or its link rules are fixed
+   in general, not for one map); other mesh maps get no worse; waypoints still win (TestNavSourcePriority).
+2. The cs_militia stall (two natural runs with the .pwf froze in round 1 at 100 % CPU) is reproduced and its hot loop found; fixed when it is game code, reported when it is the engine.
+3. Refusing hostages that back away from the same Special Force player spread over distinct spots, give up after a bounded number of tries and log once; the H30 to H32 memory rules are unchanged.
+4. Test driver (test build only): tf_dev_createserver map <name> applies the per-mode round-time default as the real widget does; the tf_test_hostage lead stage works on a map whose rescue zone has no node inside.
+5. The coward flee on cs_office (44 u): judged correct cover choice or fixed if it is a bug; the coward flee rule is unchanged.
+
+ALWAYS
+- DecideHostage, the win rules, the trait chances, the follow rolls, H37, H45, H48 and H50 to H53 are not changed.
+- Every hostage, bot and navigation self-test stays green (tf_bot, tf_bomb, tf_hostage, tf_nav, tf_navmesh, tf_mode, tf_npc, tf_ghost, tf_zombie, tf_killmark, tf_create_server).
