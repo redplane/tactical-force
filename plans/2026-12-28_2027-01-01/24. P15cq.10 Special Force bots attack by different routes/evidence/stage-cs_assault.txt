@@ -1,0 +1,16 @@
+TFNAV source=waypoints map=cs_assault pwf=valid cache=not-read
+TFBOTFLANK plan id=1 objective=hostages kind=routes bots=5 routes=3 found=3 rejected=0 len=4697/6030/6559 shared=0.00/0.00 deal=2/2/1
+TFBOTFLANK role slot=2 route=2 pos=(637 160 43)
+TFBOTFLANK role slot=3 route=1 pos=(-573 352 43)
+TFBOTFLANK role slot=4 route=1 pos=(-579 129 43)
+TFBOTFLANK role slot=5 route=2 pos=(-317 354 43)
+TFBOTFLANK role slot=6 route=3 pos=(-835 353 43)
+TFBOTFLANK route 1 hops=10 hold-hop=7 hold-dist=613 bots=2
+TFBOTFLANK route 2 hops=12 hold-hop=9 hold-dist=484 bots=2
+TFBOTFLANK route 3 hops=13 hold-hop=10 hold-dist=507 bots=1
+TFBOTFLANKTEST stage=check kind=routes routes=3 counts=2/2/1 sf-alive=5 ok
+TFBOTFLANKTEST summary pass=1 fail=0
+TFBOTFLANKTEST stage=top bots=5 at=(278 1914 2666) ok
+TFBOTFLANKTEST summary pass=2 fail=0
+TFBOTFLANKTEST stage=status active=1 kind=routes objective=1 pushed=0 routes=3 sf-alive=5 roles=2:route2 3:route1 4:route1 5:route2 6:route3  ok
+TFBOTFLANKTEST summary pass=3 fail=0
