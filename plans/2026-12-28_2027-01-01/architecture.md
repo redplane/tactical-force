@@ -199,3 +199,62 @@ drawing `HUD_PRINTTALK` exactly as today.
 | 9 | P15co.6 Bot team plan lines | 8 | ready (after 8) |
 
 No existing test changes in any P15co task (each design lists why).
+
+## P15cp: Zombie bots are braver, faster and harder to hold off (the human's Zombie feedback, 2026-12-28)
+
+Author: architect agent, 2026-12-28. Source: the human's four items of 2026-12-28 and his addition about lone humans (quoted in each task's
+`description.txt`, drafted by the architect; no product-owner pass yet). Code read at fork `tf-base-416`. Designs: tasks 10 to 14.
+**Decisions approved by the human 2026-12-28** ("1. A", "About the rest, I approve"): Q4.1 = option A, Q2.1 = (b), Q3.1 = (b), the P15ci.6 rule
+replacements and the listed existing test changes.
+
+### 1. Findings (root causes in the code)
+
+- **Grenade fear** (item 1): `ZombieDodgeFrag` steps out of every live frag's radius whatever the health (2500 HP vs 150 max frag damage);
+  a flashbang blind starts the generic `Retreat` task; a blast hit from an unseen thrower starts `AnswerHit` (stand and turn) then `SeekCover`.
+- **Hesitation** (item 2): the Swarm phase walks every zombie to a hidden gather point and waits for 3 zombies or 10 s; the Surprise stalk walks
+  (68.75 u/s, half crouched) within 20 m straight line of any human; crouched 5 s waits when a plan fails; the hit reaction stops and turns;
+  the knife approach waits for the reaction time; the flee / heal takes a zombie out for about 15 s at 30 % health.
+- **High ground** (item 3): the stalk walk covers the whole balcony route (the human above is within 20 m straight line); a failed climb avoids
+  the only route for 30 s, 60 s or the whole round; zombie failures under fire are fed to the per-map climb learning and can close the link for
+  180 s; the shove pushes zombies off the 4 u moulding or out of a jump.
+- **Knockback** (item 4): a running bot re-accelerates at once, so the old shove cost a zombie about 19 % of his run under one shooter.
+- **Lone humans** (addition): no rule looks at what a zombie sees of a human's company or weapons; `PickIsolatedHuman` uses server positions
+  only in the Surprise phase, and the Swarm phase ignores a lone human outside the target group unless he is within 10 m.
+
+### 2. Module map (fork; pure rules in `game_shared`, checked by the client self-tests)
+
+| module | P15cp change |
+|---|---|
+| `game_shared/bot/tf_bot_zombie` | `FragExpectedDamage`, `ZombieFragLethal` (cp.1); `ZombiePlanFor`, `ZombieMayFlee`, Gather removed (cp.2); `KitFromVisible`, `HumanAlone`, `PickHighValue` (cp.5) |
+| `game_shared/bot/tf_bot_combat` | `MeleeFireInput::approachUnaimed` (cp.2) |
+| `game_shared/bot/tf_bot_climb` | `ZombieLinkAvoidS`, `ZombieReportsLink`, `TryCounts` (cp.3) |
+| `game_shared/tf_knockback` | the zombie constants, option A (cp.4); `InAirOnClimb`, `OnNarrowLedge`, `ShoveAllowedClimbing` (cp.3) |
+| `server/bot/tf_bot_zombie_ai_run.cpp`, `tf_bot_zombie_team.cpp` | the zombie plan, swarm without gather, high-value targets |
+| `server/bot/tf_bot_perception.cpp` | the visible kit of a seen player (cp.5) |
+| `server/bot/tf_bot_react_run.cpp`, `tf_bot_retreat.cpp`, `tf_bot_brain.cpp` | zombie-bot gates: no hit reaction, no blind retreat, no low-health cover, approach before the reaction |
+| `server/bot/tf_bot_climb_run.cpp`, `tf_bot.cpp`, `tf_bot_reroute_run.cpp` | zombie climb retry and report gates |
+| `server/tf_zombie_server.cpp` | the climb-aware shove (cp.3; every zombie, bot or human player) |
+| `server/bot/tf_bot_zombie_test.cpp`, `tf_bot_zreach_test.cpp`, `server/tf_zombie_test.cpp` | stages (test build) |
+
+### 3. Cross-cutting
+
+Multiplayer only (bots and the Zombie match). Waypoints always win (nothing added to a graph; `TestNavSourcePriority` kept). A bot judges
+"sees" by its own perception; server positions only where the bot exemption (P13q) already allows them; nothing new is sent to clients.
+Test build for evidence (`TF_EXPECT_KIND=test`, `TF_LOADOUT_DIR` scratch, `TF_NO_MOUSE=1`, own dist), a real-build smoke per PR. No database,
+no API, no environment variable, no new real-game cvar, `tf_version.h` untouched, no weapon. CLAUDE.md and the three agent wiring blocks change
+with P15cp.4 (new numbers) and P15cp.3 (the climb clause); the drafts are in those designs and are applied by the developer.
+
+### 4. Open questions
+
+None. P15cp.5's distances (alone 10 m / kept to 6 m, 40 m Light, 25 m Armed, keep the target within 3 m) are the architect's choices and can
+be changed by the human at the design confirmation.
+
+### 5. Task order and status
+
+| # | Task | Depends on | Status |
+|---|---|---|---|
+| 10 | P15cp.1 Zombie bots are not afraid of grenades | - | ready |
+| 13 | P15cp.4 Stronger knockback on zombies | - | ready (approved by the human 2026-12-28; option A) |
+| 11 | P15cp.2 Zombie bots rush and swarm without pauses | 10 | ready (approved by the human 2026-12-28) |
+| 12 | P15cp.3 Zombie bots reach high ground faster | 11, 13 | ready after 11 and 13 (approved by the human 2026-12-28; Q3.1 = b) |
+| 14 | P15cp.5 Zombie bots go for lone humans | 11 | ready after 11 (new 2026-12-28; design to confirm) |
