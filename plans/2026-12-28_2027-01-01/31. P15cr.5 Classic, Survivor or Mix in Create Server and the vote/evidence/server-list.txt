@@ -1,0 +1,46 @@
+================================================================================
+================================================================================
+CASE cli 
+TFJOIN open ok
+TFJOIN add checking 127.0.0.1:27015
+TFJOIN add ok checking
+TFJOIN add ok 127.0.0.1:27015
+TFJOIN filter ok
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=1 shown=1 pending=0 removed=0 note=none open=none team=auto
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Zombie (Survivor)" map=unknown version=1.0.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+===C2 filter Zombie 
+TFJOIN filter ok
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=1 shown=1 pending=0 removed=0 note=none open=none team=auto
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Zombie (Survivor)" map=unknown version=1.0.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+===C3 filter Ghost 
+TFJOIN filter ok
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=1 shown=0 pending=0 removed=0 note=none open=none team=grey
+TFJOIN filter ok
+===C4 after the type change 
+TFJOIN refresh ok
+TFJOIN add checking 127.0.0.1:27015
+TFJOIN add ok checking
+TFJOIN add ok 127.0.0.1:27015
+TFJOIN filter ok
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=1 shown=1 pending=0 removed=0 note=none open=none team=auto
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Zombie (Mix)" map=unknown version=1.0.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+================================================================================
+================================================================================
+================================================================================
+================================================================================
+CASE srv 
+"sv_tf_zombie_type" is ""
+TFZOMBIE type=survivor why=host match=on
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=8ca5c019abcd5ff5
+===S1 survivor server up 
+"sv_tf_zombie_type" is "survivor"
+===S2 change the type to mix , reload the map 
+TFZOMBIE type=mix why=host match=on
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=8ca5c019abcd5ff5
+"sv_tf_zombie_type" is "mix"
+================================================================================
+================================================================================
