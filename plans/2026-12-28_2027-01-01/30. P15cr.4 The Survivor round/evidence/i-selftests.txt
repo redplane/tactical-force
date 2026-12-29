@@ -1,0 +1,19 @@
+CASE i-selftests 
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=survivor why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=survivor type=survivor
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFZOMBIE countdown start round=1 seconds=20
+TFMISSION client result=0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown text "Survivors are chosen in 20" bitmap 216x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 19" bitmap 214x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 18" bitmap 214x20 (engine size x1.25 x hud scale 1.00)
+tf_zombie_selftest: 286 passed, 0 failed
+tf_survivor_selftest: 70 passed, 0 failed
+TFZOMBIE countdown text "Survivors are chosen in 17" bitmap 214x20 (engine size x1.25 x hud scale 1.00)

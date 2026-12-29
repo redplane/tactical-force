@@ -1,0 +1,84 @@
+CASE c-zombies-eliminated 
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=survivor why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=survivor type=survivor
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFZOMBIE countdown start round=1 seconds=5
+TFMISSION client result=0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown text "Survivors are chosen in 5" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE countdown text "Survivors are chosen in 4" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE look player=4 look=sf reason=bot
+TFZOMBIE look player=5 look=rebel reason=bot
+TFZOMBIE look player=6 look=sf reason=bot
+TFZOMBIE look player=7 look=rebel reason=bot
+TFZOMBIE look player=8 look=sf reason=bot
+TFZOMBIE look player=9 look=rebel reason=bot
+TFZOMBIE countdown text "Survivors are chosen in 3" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFROUND late-join player=2 into=2.0 spawn=1
+TFROUND late-join player=3 into=2.0 spawn=1
+TFROUND late-join player=4 into=2.0 spawn=1
+TFROUND late-join player=5 into=2.0 spawn=1
+TFROUND late-join player=6 into=2.0 spawn=1
+TFROUND late-join player=7 into=2.0 spawn=1
+TFROUND late-join player=8 into=2.0 spawn=1
+TFROUND late-join player=9 into=2.0 spawn=1
+TFZOMBIE countdown text "Survivors are chosen in 2" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 1" bitmap 205x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE speedkey player=8 value=1
+TFZOMBIE speedkey player=9 value=1
+TFZOMBIE survivor-select living=9 count=2 survivors=7,5 zombies=7
+TFZOMBIE survivor-key player=5 value=1
+TFZOMBIE survivor-key player=7 value=1
+TFZOMBIE countdown text "You are a ZOMBIE" bitmap 146x20 (engine size x1.25 x hud scale 1.00)
+TFSURVIVORTEST ok god: at least one survivor made unhurtable
+tf_test_survivor: 1 passed, 0 failed
+TFZOMBIE speedkey player=8 value=1s
+TFZOMBIE skill player=8 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=2 value=1s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=3 value=1s
+TFZOMBIE skill player=3 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=4 value=1s
+TFZOMBIE skill player=4 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=9 value=1s
+TFZOMBIE skill player=9 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE speedkey player=2 value=0
+TFZOMBIE speedkey player=3 value=0
+TFZOMBIE speedkey player=4 value=0
+TFZOMBIE speedkey player=6 value=0
+TFZOMBIE speedkey player=8 value=0
+TFZOMBIE speedkey player=9 value=0
+TFZOMBIE round-end winner=human why=zombies-eliminated kind=survivor
+TFZOMBIE win sound=zombie/win_human.wav
+TFROUND end winner=sf why=zombies-eliminated round=1 score=0-1 t=7.0
+TFMISSION round=1 winner=human image=human_win sent=1
+TFSURVIVORTEST ok kill: somebody was killed
+TFSURVIVORTEST kill zombies killed=7
+tf_test_survivor: 1 passed, 0 failed
+TFZOMBIE skill end player=2 why=gone
+TFZOMBIE skill end player=3 why=gone
+TFZOMBIE skill end player=4 why=gone
+TFZOMBIE skill end player=6 why=gone
+TFZOMBIE skill end player=8 why=gone
+TFZOMBIE skill end player=9 why=gone
+TFZOMBIE survivor-key player=5 value=0
+TFZOMBIE survivor-key player=7 value=0
+TFROUND client phase=3 left=5 round=1 winner=2 wins=0-1 limit=9
+TFMISSION client result=4
