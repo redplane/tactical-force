@@ -1,0 +1,68 @@
+TFNEMESISTEST gravity jump zombie=1 human=2 sv_gravity=800
+TFNEMESISTEST ok gravity: the run started (read the TFNEMESISTEST lines that follow)
+TFNEMESISTEST gravity normal apex zombie=45.0 human=45.0 air=0.67s sv_gravity=800
+TFZOMBIE gravity player=1 factor=0.80 why=sprint
+TFNEMESISTEST ok gravity: the sprint started
+TFZOMBIE gravity-pred factor=0.80
+TFNEMESISTEST gravity sprint apex zombie=56.2 human=45.0 air=0.83s sv_gravity=800
+TFNEMESISTEST gravity ratio zombie=1.250 human=1.000 want=1.25 key=2s
+TFNEMESISTEST ok gravity: the nemesis's jump during the sprint is 1.25 x as high
+TFNEMESISTEST ok gravity: the human's jump is unchanged while a zombie sprints beside him
+TFNEMESISTEST ok gravity: without the sprint the nemesis and the human jump equally high
+TFZOMBIE gravity player=1 factor=1.00 why=test
+TFZOMBIE gravity-pred factor=1.00
+TFNEMESISTEST gravity jump zombie=1 human=2 sv_gravity=600
+TFNEMESISTEST ok gravity: the run started (read the TFNEMESISTEST lines that follow)
+TFNEMESISTEST gravity normal apex zombie=60.0 human=60.0 air=0.90s sv_gravity=600
+TFZOMBIE gravity player=1 factor=0.80 why=sprint
+TFNEMESISTEST ok gravity: the sprint started
+TFZOMBIE gravity-pred factor=0.80
+TFNEMESISTEST gravity sprint apex zombie=75.0 human=60.0 air=1.12s sv_gravity=600
+TFNEMESISTEST gravity ratio zombie=1.250 human=1.000 want=1.25 key=2s
+TFNEMESISTEST ok gravity: the nemesis's jump during the sprint is 1.25 x as high
+TFNEMESISTEST ok gravity: the human's jump is unchanged while a zombie sprints beside him
+TFNEMESISTEST ok gravity: without the sprint the nemesis and the human jump equally high
+TFZOMBIE gravity player=1 factor=1.00 why=test
+TFZOMBIE gravity-pred factor=1.00
+TFNEMESISTEST gravity classic zombie=2 human=3 sv_gravity=800
+TFNEMESISTEST ok gravity: the run started (read the TFNEMESISTEST lines that follow)
+TFNEMESISTEST gravity normal apex zombie=45.0 human=45.0 air=0.68s sv_gravity=800
+TFNEMESISTEST ok gravity: the sprint started
+TFNEMESISTEST gravity sprint apex zombie=45.0 human=45.0 air=0.68s sv_gravity=800
+TFNEMESISTEST gravity ratio zombie=1.000 human=1.000 want=1.00 key=1s
+TFNEMESISTEST ok gravity: a sprinting Classic zombie jumps as high as without it
+TFNEMESISTEST ok gravity: the human's jump is unchanged while a zombie sprints beside him
+TFNEMESISTEST ok gravity: without the sprint the nemesis and the human jump equally high
+TFNEMESISTEST gravity air zombie=1 human=3 sv_gravity=800
+TFNEMESISTEST ok gravity: the run started (read the TFNEMESISTEST lines that follow)
+TFZOMBIE gravity player=1 factor=0.80 why=sprint
+TFNEMESISTEST ok gravity-air: the sprint starts in mid-air
+TFNEMESISTEST gravity air start t=0.250 vz=68.3 z=42.1
+TFZOMBIE gravity-pred factor=0.80
+TFZOMBIE gravity player=1 factor=1.00 why=test
+TFNEMESISTEST gravity air end t=0.617 vz=-165.9 z=24.2
+TFZOMBIE gravity-pred factor=1.00
+TFNEMESISTEST gravity air maxstep=15.2 (1.04 frames of gravity)
+TFNEMESISTEST ok gravity-air: the vertical speed is continuous at both switches (no jolt, no hop)
+TFNEMESISTEST gravity round zombie=1 human=3 sv_gravity=800
+TFNEMESISTEST ok gravity: the run started (read the TFNEMESISTEST lines that follow)
+TFZOMBIE gravity player=1 factor=0.80 why=sprint
+TFNEMESISTEST ok gravity-end: the sprint started
+TFZOMBIE gravity-pred factor=0.80
+TFNEMESISTEST ok gravity-end: during the sprint the key is 2s
+TFZOMBIE round-end winner=zombie why=humans-killed kind=nemesis
+TFZOMBIE gravity player=1 factor=1.00 why=round-end
+TFZOMBIE gravity-pred factor=1.00
+TFNEMESISTEST gravity-end round key=2 alive=1 skill=0
+TFNEMESISTEST ok gravity-end: the round end stopped the sprint, key 2 (normal gravity)
+TFNEMESISTEST gravity death zombie=1 human=2 sv_gravity=800
+TFNEMESISTEST ok gravity: the run started (read the TFNEMESISTEST lines that follow)
+TFZOMBIE gravity player=1 factor=0.80 why=sprint
+TFNEMESISTEST ok gravity-end: the sprint started
+TFZOMBIE gravity-pred factor=0.80
+TFNEMESISTEST ok gravity-end: during the sprint the key is 2s
+TFZOMBIE gravity player=1 factor=1.00 why=death
+TFZOMBIE gravity-pred factor=1.00
+TFZOMBIE round-end winner=human why=zombies-eliminated kind=nemesis
+TFNEMESISTEST gravity-end death key=0 alive=0 skill=0
+TFNEMESISTEST ok gravity-end: a nemesis killed during the sprint has key 0 (normal gravity for his body)
