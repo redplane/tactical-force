@@ -1,0 +1,11 @@
+# P15cs.2 evidence (test build, worktree D:\big-projects\hl-p15cs2, own dist, TF_EXPECT_KIND=test, TF_LOADOUT_DIR scratch, TF_NO_MOUSE=1, de_dust2_cz, 5 bots, Nemesis match, host = nemesis)
+Fork branch `tf/p15cs2-nemesis-gravity`. `a-gravity-stages.txt` = filtered lines of the stage run, `c-selftests.txt` = self-tests.
+- Jump (`tf_test_nemesis gravity jump`): apex 45.0 u normal, 56.2 u during the sprint, ratio 1.250; the human jumping beside him 45.0 / 45.0 (1.000); key `2s`. Air time 0.67 s -> 0.83 s.
+- Host gravity (`gravity jump 600`): apex 60.0 -> 75.0, ratio 1.250 against the new gravity.
+- Classic zombie sprinting (`gravity classic`, key `1s`): apex 45.0 / 45.0, ratio 1.000 (unchanged). Survivor and ghost rows use the same key rule (only `2s` gives 0.8; selftest).
+- Switch in mid-air (`gravity air`): sprint starts at 0.25 s (vz 68 u/s) and ends at 0.60 s (vz -166); largest in-air vertical speed step 1.04 frames of gravity at 800, 1.05 and 1.27 at `fakelag 150` (no jolt, no hop). Logs `TFZOMBIE gravity player=1 factor=0.80 why=sprint` / `factor=1.00 why=test`, client `gravity-pred`.
+- End of the sprint: death -> `TFZOMBIE gravity ... factor=1.00 why=death`, key `0`; round end (every human killed) -> `why=round-end`, key `2`, skill off; the next round starts with key 2 (normal gravity).
+- Self-tests: tf_nemesis_selftest 91/0 (4 new), tf_zombie_selftest 286/0, tf_survivor_selftest 70/0. Stages: every `tf_test_nemesis gravity` check ok, 0 failed.
+- Client prediction: the client logs `TFZOMBIE gravity-pred factor=` when its prediction takes the new key; with `fakelag 150` it follows the server by the ping (see `D:\big-projects\hl-evidence\p15cs2\b-fakelag150-air-switch.png`: server line first, client lines after). NOT measured numerically: the engine prints `cl_showerror` only on screen (Con_NPrintf) and no on-screen error was seen in the sampled screenshots; the design bound is 160 u/s^2 x ~0.15 s, a few units, same mechanism as the existing 275 u/s speed key.
+- Not run: ladder / water jump during the sprint (code untouched: ladder and water code do not use the three gravity steps), first-person spectator clip, single-player (Zombie is multiplayer only).
+- Real build (`build-game.bat x64`): GAME OK, 40 s Nemesis match, `logcheck engine --quiet`: engine log OK (0 warnings).
