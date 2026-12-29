@@ -1,0 +1,33 @@
+TFRADARNEMESIS client=1 tracked=7 ids=2,3,4,5,6,7,8
+TFRADARBUDGET receivers=1 messages=5 entries=40 bytes=365 max-message-bytes=73 tracked=21 think-ms=0.087 players=9
+TFRADARBUDGET receivers=1 messages=5 entries=40 bytes=365 max-message-bytes=73 tracked=35 think-ms=0.074 players=9
+TFRADARBUDGET receivers=1 messages=5 entries=40 bytes=365 max-message-bytes=73 tracked=35 think-ms=0.083 players=9
+TFNEMESISTEST pick nemesis=1 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST pick nemesis=9 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST pick living=9 nemeses=2 humans=7 want-nemeses=2
+tf_test_nemesis: 24 passed, 0 failed
+TFNEMESISTEST ok radar: the nemesis got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar receiver=1 humans=7 tracked=7 entries=8 age=0.02 blocked-by-wall=7 farthest=82.7m max-position-error=0.0u humans=[2(83m wall),3(76m wall),4(36m wall),5(70m wall),6(67m wall),7(72m wall),8(27m wall)]
+TFNEMESISTEST ok radar: one live entry for every living human
+TFNEMESISTEST ok radar: every live entry is SPOTTED only (no LASTKNOWN, no TEAMMATE) at the human's real position
+TFNEMESISTEST ok radar: no live entry of anybody who is not a living human
+TFNEMESISTEST ok radar: the guard dropped nothing (no leak)
+tf_test_nemesis: 5 passed, 0 failed
+TFRADARBUDGET receivers=1 messages=5 entries=40 bytes=365 max-message-bytes=73 tracked=35 think-ms=0.088 players=9
+TFRADARBUDGET receivers=1 messages=5 entries=40 bytes=365 max-message-bytes=73 tracked=35 think-ms=0.097 players=9
+TFRADARBUDGET receivers=1 messages=5 entries=40 bytes=365 max-message-bytes=73 tracked=35 think-ms=0.100 players=9
+tf_test_radar_audit: PASS (10 checks, 0 failed)
+TFRADARNEMESIS client=1 tracked=0 ids=
+TFRADARBUDGET receivers=1 messages=5 entries=8 bytes=77 max-message-bytes=73 tracked=7 think-ms=0.091 players=9
+TFNEMESISTEST ok radar-dead: the dead player got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar-dead receiver=1 observer=0 entries=0 player-entries=0 tracked=0
+TFNEMESISTEST ok radar-dead: a dead or spectating player's message holds no player entry and no tracked entry
+TFNEMESISTEST ok radar-dead: the guard dropped nothing (no leak)
+tf_test_nemesis: 3 passed, 0 failed
+TFNEMESISTEST ok radar-human: the human got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar-human receiver=1 alive=0 entries=0 teammates=0 heard=0 live-enemy=0 nemesis-entries=0 living-nemeses=1 nearest-nemesis=26.6m
+TFNEMESISTEST ok radar-human: no entry holds a living nemesis
+TFNEMESISTEST ok radar-human: no live enemy entry (SPOTTED without LASTKNOWN)
+TFNEMESISTEST ok radar-human: the guard dropped nothing (no leak)
+tf_test_nemesis: 4 passed, 0 failed
+tf_test_radar_audit: PASS (9 checks, 0 failed)
