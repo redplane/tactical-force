@@ -1,0 +1,669 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=nemesis why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE round-kind round=1 kind=nemesis type=nemesis
+TFZOMBIE countdown start round=1 seconds=8
+TFMISSION client result=0
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE speedkey player=7 value=2
+TFZOMBIE zombify player=7 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=8 count=1 nemeses=7 humans=7
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFNEMESISTEST pick nemesis=7 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=8 nemeses=1 humans=7 want-nemeses=1
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 20 passed, 0 failed
+TFNEMESISTEST ok god: at least one human made unhurtable
+tf_test_nemesis: 1 passed, 0 failed
+TFZOMBIE speedkey player=7 value=2s
+TFZOMBIE skill player=7 class=zombie-classic result=started health=10000 cost=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=46.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=19.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=28.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE grenade victim=7 kind=flash dmg=9.3
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=33.0 push=88.6 before=0.0,-3.4,0.0 after=88.6,3.7,0.0 scale=0.50 stagger=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=33.0 push=88.6 before=-164.0,-32.9,0.0 after=89.8,-17.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=45.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=21.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=83.0,31.1,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=36.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=34.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=85.0,25.1,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=36.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=44.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=43.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=44.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=33.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=36.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.5,13.1,0.0 scale=0.50 stagger=0
+TFZOMBIE speedkey player=7 value=2
+TFZOMBIE skill end player=7 why=time
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.7,12.4,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.7 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.7 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.7 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.7 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.7 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=46.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.0 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.0 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.0 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.0 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.0 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=35.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=35.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=38.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.9 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE speedkey player=7 value=2s
+TFZOMBIE skill player=7 class=zombie-classic result=started health=8876 cost=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=38.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=38.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.7 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=40.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=35.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=46.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=38.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=38.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=46.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.3 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.3 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.3 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.3 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.3 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=48.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=22.9 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=22.9 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=22.9 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=22.9 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE speedkey player=7 value=2
+TFZOMBIE skill end player=7 why=time
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=23.4 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=7 attacker=2 kind=bullet dmg=19.0 push=56.1 before=0.0,0.0,0.0 after=54.9,11.6,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.9 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE round-end winner=human why=time-up kind=nemesis
+TFZOMBIE win sound=zombie/win_human.wav
+TFMISSION round=1 winner=human image=human_win sent=1
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMISSION client result=4
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=24.8 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.0 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=37.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=42.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=25.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=7
+TFMELEE slash p=7 w=knife result=flesh target=2 class=player dist=47.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE round-kind round=2 kind=nemesis type=nemesis
+TFZOMBIE speedkey player=7 value=0
+TFZOMBIE humanize player=7 reason=round
+TFZOMBIE countdown start round=2 seconds=8
+TFMISSION client result=0
+TFZOMBIE speedkey player=2 value=2
+TFZOMBIE zombify player=2 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=8 count=1 nemeses=2 humans=7
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFNEMESISTEST pick nemesis=2 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=8 nemeses=1 humans=7 want-nemeses=1
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 20 passed, 0 failed
+TFNEMESISTEST ok god: at least one human made unhurtable
+tf_test_nemesis: 1 passed, 0 failed
+TFZOMBIE speedkey player=2 value=2s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=10000 cost=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=24.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=28.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=27.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=20.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=20.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=27.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=27.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=35.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=35.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=40.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=34.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=36.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=36.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE speedkey player=2 value=2
+TFZOMBIE skill end player=2 why=time
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=21.5 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=43.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=21.5 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=21.5 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=21.5 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=43.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=46.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=46.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=46.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=42.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=43.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=23.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=23.1 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=25.8 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=34.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=22.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=42.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=22.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=22.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=22.6 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=45.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=37.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=45.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=45.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=45.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=35.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=43.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=43.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE speedkey player=2 value=2s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=8924 cost=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=36.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=43.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=24.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=44.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=24.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=24.2 hull=1 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-87.2,15.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=45.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=36.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=28.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=28.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=36.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.5 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=23.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE speedkey player=2 value=2
+TFZOMBIE skill end player=2 why=time
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=35.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=40.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=37.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=42.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=42.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=37.6 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=37.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=37.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=23.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=34.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=40.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=37.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE shove victim=2 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-84.3,14.9,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=42.4 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE round-end winner=human why=time-up kind=nemesis
+TFZOMBIE win sound=zombie/win_human.wav
+TFMISSION round=2 winner=human image=human_win sent=1
+TFMISSION client result=4
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=38.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.0 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=39.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=42.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=2
+TFMELEE slash p=2 w=knife result=flesh target=7 class=player dist=41.9 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=0 bot=1 attack2=0
+TFZOMBIE round-kind round=3 kind=nemesis type=nemesis
+TFZOMBIE speedkey player=2 value=0
+TFZOMBIE humanize player=2 reason=round
+TFZOMBIE countdown start round=3 seconds=8
+TFMISSION client result=0
+TFZOMBIE speedkey player=3 value=2
+TFZOMBIE zombify player=3 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=8 count=1 nemeses=3 humans=7
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFNEMESISTEST pick nemesis=3 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=8 nemeses=1 humans=7 want-nemeses=1
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 20 passed, 0 failed
+TFNEMESISTEST ok god: at least one human made unhurtable
+tf_test_nemesis: 1 passed, 0 failed
+TFZOMBIE speedkey player=3 value=2s
+TFZOMBIE skill player=3 class=zombie-classic result=started health=10000 cost=0
+TFZOMBIE shove victim=3 attacker=5 kind=bullet dmg=67.0 push=88.6 before=164.8,-224.8,0.0 after=31.3,-94.8,0.0 scale=0.50 stagger=0
+TFZOMBIE shove victim=3 attacker=5 kind=bullet dmg=66.0 push=88.6 before=218.7,-171.8,0.0 after=89.4,-37.0,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=47.8 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=9.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE damage blocked attacker=5 victim=1 side=Human
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=9.3 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE shove victim=3 attacker=5 kind=bullet dmg=66.0 push=88.6 before=0.0,0.0,0.0 after=63.1,-62.2,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE damage blocked attacker=5 victim=1 side=Human
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE damage blocked attacker=5 victim=1 side=Human
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=8.2 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE shove victim=3 attacker=5 kind=bullet dmg=66.0 push=88.6 before=0.0,0.0,0.0 after=62.9,-62.3,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.1 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE shove victim=3 attacker=5 kind=bullet dmg=66.0 push=88.6 before=0.0,0.0,0.0 after=62.8,-62.5,0.0 scale=0.50 stagger=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE damage blocked attacker=5 victim=1 side=Human
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=3
+TFMELEE slash p=3 w=knife result=flesh target=1 class=player dist=10.7 hull=0 dmg=0 hp=100->100 cycle=0.400 bot-bonus=1 bot=1 attack2=0

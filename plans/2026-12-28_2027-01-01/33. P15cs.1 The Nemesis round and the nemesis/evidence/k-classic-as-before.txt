@@ -1,0 +1,23 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFZOMBIE countdown start round=1 seconds=8
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=8000 why=first
+TFZOMBIE select living=8 count=1 picked=5
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=8000 cost=0
+TFMELEE slash w=knife seq=1 len=0.7632 src=model side=server p=5
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=5 victim=1 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_2.wav
+TFMELEE slash p=5 w=knife result=flesh target=1 class=player dist=25.1 hull=1 dmg=0 hp=100->2500 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFZOMBIE msg kind=0 maxHealth=2500 health=2500 phase=3
+TFNEMESISTEST classic kind=classic nemeses=0 keys2=0
+TFNEMESISTEST ok kind: the round kind is the match type's
+TFNEMESISTEST ok kind: nobody is a nemesis and nobody has tfzm 2
+tf_test_nemesis: 2 passed, 0 failed

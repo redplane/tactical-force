@@ -1,0 +1,29 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=nemesis why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE round-kind round=1 kind=nemesis type=nemesis
+TFZOMBIE countdown start round=1 seconds=8
+TFZOMBIE maxspeed raised from=270 to=275
+TFBOT add slot=2 name=Quebec team=Human difficulty=normal personality=normal why=quota
+TFBOT add slot=3 name=Bravo team=Human difficulty=normal personality=careful why=quota
+TFBOT add slot=4 name=India team=Human difficulty=normal personality=normal why=quota
+TFZOMBIE speedkey player=1 value=2
+TFZOMBIE zombify player=1 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=4 count=1 nemeses=1 humans=3
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFZOMBIE msg kind=2 maxHealth=10000 health=10000 phase=1
+TFNEMESISTEST pick nemesis=1 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=4 nemeses=1 humans=3 want-nemeses=1
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 12 passed, 0 failed
+TFBOT add slot=5 name=Falcon team=Human difficulty=normal personality=normal why=quota
+TFNEMESISTEST late player=5 alive=0 observer=0 nemesis=0
+TFNEMESISTEST ok late: a player who joined after the pick is not alive in the round (he spectates)
+TFNEMESISTEST ok late: he is no nemesis
+tf_test_nemesis: 2 passed, 0 failed
