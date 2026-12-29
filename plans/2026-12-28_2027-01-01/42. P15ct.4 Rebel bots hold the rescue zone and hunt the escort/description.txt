@@ -1,0 +1,47 @@
+P15ct.4: Rebel bots hold the rescue zone and hunt the escort (Must)
+
+Feature: F25 (P15ct.4) in features.md, section P15ct.
+Source: hostage-rescue-p15ct/goal.md, APPROVED by the human 2026-12-29 (Q7, Q8 / H87, H88: defaults); design hostage-rescue-p15ct/proposal.md
+D4 and D6 R5. Overrides H37, H64, H65, H78 (cap), H79 and the H63 hold-fire geometry (who is protected is unchanged).
+Depends on: 41. P15ct.3 Reversed spawns in a hostage round (Rebels start near the zone); 39. P15ct.1 Bots open fire as soon as they can (a holder
+walking back fires, R4).
+Single-player / multiplayer: Multiplayer only (bots and the hostage round exist only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a Special Force player in a hostage round, I want some Rebel bots to defend the rescue zone and the others to come and hunt my
+escort and the hostage I lead, so that rescuing a hostage is a fight on the whole way to the zone.
+
+Acceptance criteria
+- Given the routes of a hostage round, then up to 3 distinct routes are found from each hostage group to the nearest reachable rescue zone (the
+  P15cq.10 distinctness rules: the last 15 m share at most 25 %, each at most 2.5 x the shortest); the Rebel holders and hunters use them here and
+  the Special Force escort uses the same routes (P15ct.5).
+- Given a hostage round on a map with hostages, when the round goes live, then the n living non-ghost Rebel bots split once: ceil(n / 2) hold the
+  rescue zones (at least one per zone while bots last), the others hunt; a single bot holds; one log line `TFBOTH zone-split rebels=<n>
+  holders=<h> hunters=<k> zones=<z>`.
+- Given a holder, then it takes a post within 15 m of its zone from which it sees an entrance where an escort route reaches the zone (15 m before
+  it), holders spread over the zones by how many routes reach each; it fights from its post, chases a seen enemy at most 8 m beyond its area and
+  shoots while walking back (P15ct.1); it never leaves the zone to take a stray hostage home. Log `TFBOTH holdzone slot= zone= post=`.
+- Given a hunter before any hostage is led by Special Force, then it moves out along the escort routes to an ambush 15-30 m from the hostages (route
+  1 first, then route 2, ...) and fights Special Force wherever it sees them, with no leash. Log `TFBOTH ambush slot= route= at=`.
+- Given a hostage is being led by Special Force, then the hunters chase the leader and pick the leader or the hostage he leads by today's rule
+  (H78: the last living hostage with none rescued, or a hostage within 5 m of a zone while the leader cannot be shot, else the leader).
+- Given a Lost or Escaping-alone hostage, then only a hunter (with no enemy in sight) takes it home (within its area plus 20 m, Use at 2 m).
+- Given the hostage hold-fire rule (a Rebel bot never shoots through a hostage Special Force does not lead; a Special Force bot never shoots
+  through any hostage), then the bot tests the point it really aims at (head, chest or a shoulder, whichever is clear) with its real aim cone at
+  that distance, the area past the target only inside that cone, and side-steps after 0.3 s by up to 128 u; who is protected is unchanged.
+- Given Ghost on a cs_ map, then the ghost Rebel bots keep the Ghost behaviour (no holder / hunter split). Given a map with no hostage, then the
+  Rebel bots behave as today.
+- Given human Rebels, then nothing about them changes.
+- Test-build stages `tf_test_bot_hostage holdzone` and `hunt-ambush` show the split, the posts and the ambush; natural 5 v 5 Default rounds on
+  cs_office, cs_italy, cs_assault and cs_siege show holders at the zone and hunters meeting the escort on its way (logs and screenshots).
+- Self-tests: new `TestZoneHolderCount` (n 0..32, zones 1..4), `TestDealZones`, `TestHostageLineAimPoint` pass; the changed
+  `TestHostageLineOfFire` and the `tf_test_bot_hostage guard`, `leash-*`, `hunt-*` stages (approved with the answers) pass; every other bot
+  self-test keeps passing.
+
+Edge cases: more zones than Rebel bots (one holder per zone until bots run out, no hunters); no reachable zone from a hostage group (holders take
+posts at the zone anyway, hunters go to the hostages directly); a holder or hunter killed (the split is not re-made during the round); a bot
+joining mid-round (takes the role with fewer bots); every hostage rescued or dead (the round ends as today).
+
+Out of scope: Special Force bot behaviour (P15ct.5); the weapon rules of a hostage round (H54-H56 kept); human Rebels' behaviour; who a hostage
+obeys.
