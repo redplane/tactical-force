@@ -1,0 +1,38 @@
+TFZOMBIE type=classic why=host match=on
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND late-join player=2 into=2.0 spawn=1
+TFROUND late-join player=3 into=2.0 spawn=1
+TFROUND late-join player=4 into=2.0 spawn=1
+TFROUND late-join player=5 into=2.0 spawn=1
+ACC-E1 armed 
+ACC-E1 classic 
+TFZOMBIE infect attacker=1 victim=2 armour=100 kind=slash
+ACC-E1 done 
+TFZOMBIE nemesis-select living=3 count=1 nemeses=2 humans=2
+TFBOTZ nemesis-target bot=2 human=1 dist=68.5 why=nearest
+TFBOTZ nemesis-target bot=2 human=3 dist=60.9 why=nearest
+TFZOMBIE round-end winner=zombie why=humans-killed kind=nemesis
+TFROUND end winner=rebel why=humans-killed round=3 score=3-0 t=71.1
+TFROUND client phase=3 left=5 round=3 winner=1 wins=3-0 limit=9
+TFZOMBIE round-kind round=4 kind=nemesis type=nemesis
+TFROUND restart removed bombs=0 boxes=2 armouries=0 bodies=4
+TFROUND start round=4 players=3 rebels=0 alive=3 t=193.8
+TFROUND live round=4 clock=180 t=193.8
+TFROUND client phase=2 left=180 round=4 winner=0 wins=3-0 limit=9
+TFNEMESISTEST ok kind: the round kind is the match type's
+TFNEMESISTEST ok kind: nobody is a nemesis and nobody has tfzm 2
+tf_test_nemesis: 2 passed, 0 failed
+TFZOMBIETEST heal armed player=1 health=1100 max=2500 cap=1250 t=64.62
+tf_test_zombie: 0 passed, 0 failed
+TFZOMBIETEST heal check events=1 first=67.96 armed=64.62 health=1250 want=1250
+tf_test_zombie: 4 passed, 0 failed
+TFZOMBIETEST skill armed player=1 result=0 health=2500->2500 t=76.58
+tf_test_zombie: 6 passed, 0 failed
+tf_test_zombie: 2 passed, 0 failed
+TFZOMBIETEST infect how=armoured zombie=1 human=2 armour-before=100 after: zombie=1 health=2500 armour=0 frags 0->1 deaths 0->0
+tf_test_zombie: 8 passed, 0 failed

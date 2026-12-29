@@ -540,9 +540,9 @@ None (20 of 20 answered; N1-N12 are within the approved defaults and can be chan
 
 | # | Task | Depends on | Status |
 |---|---|---|---|
-| 33 | P15cs.1 The Nemesis round and the nemesis | - | ready |
-| 34 | P15cs.2 Lighter gravity while the nemesis sprints | 33 | ready after 33 |
-| 35 | P15cs.3 The nemesis sees every human on his minimap | 33 | ready after 33 |
-| 36 | P15cs.4 Bots in a Nemesis round | 33 (34, 35 once merged, does not wait) | ready after 33 |
-| 37 | P15cs.5 Nemesis in Create Server, the vote, the server list and Mix | 33 | ready after 33 |
-| 38 | P15cs.6 Acceptance and documents | 33-37 | ready after 33-37 |
+| 33 | P15cs.1 The Nemesis round and the nemesis | - | done |
+| 34 | P15cs.2 Lighter gravity while the nemesis sprints | 33 | done |
+| 35 | P15cs.3 The nemesis sees every human on his minimap | 33 | done |
+| 36 | P15cs.4 Bots in a Nemesis round | 33 (34, 35 once merged, does not wait) | done |
+| 37 | P15cs.5 Nemesis in Create Server, the vote, the server list and Mix | 33 | done |
+| 38 | P15cs.6 Acceptance and documents | 33-37 | done |

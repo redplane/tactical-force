@@ -1,0 +1,100 @@
+TFZOMBIE type=survivor why=host match=on
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=survivor type=survivor
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND late-join player=2 into=2.0 spawn=1
+TFROUND late-join player=3 into=2.0 spawn=1
+TFROUND late-join player=4 into=2.0 spawn=1
+TFROUND late-join player=5 into=2.0 spawn=1
+ACC-E2 armed 
+TFZOMBIE survivor-select living=5 count=1 survivors=2 zombies=4
+TFZOMBIE round-end winner=human why=time-up kind=nemesis
+TFROUND end winner=sf why=time-up round=1 score=0-1 t=180.0
+TFROUND client phase=3 left=5 round=1 winner=2 wins=0-1 limit=9
+TFZOMBIE round-kind round=2 kind=nemesis type=nemesis
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=2 players=3 rebels=0 alive=3 t=186.0
+TFROUND live round=2 clock=180 t=186.0
+TFROUND client phase=2 left=180 round=2 winner=0 wins=0-1 limit=9
+TFRADARNEMESIS client=1 tracked=0 ids=
+TFZOMBIE nemesis-select living=3 count=1 nemeses=2 humans=2
+TFBOTZ nemesis-target bot=2 human=1 dist=65.8 why=nearest
+ACC-E2 survivor 
+TFZOMBIE round-end winner=zombie why=survivors-killed kind=survivor
+TFROUND end winner=rebel why=survivors-killed round=1 score=1-0 t=67.9
+TFROUND client phase=3 left=5 round=1 winner=1 wins=1-0 limit=9
+TFZOMBIE type=survivor why=host match=on
+TFZOMBIE type=mix why=host match=on
+TFZOMBIE type=classic why=bad-host match=on
+TFZOMBIE type=survivor why=voted match=on
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE type=classic why=host match=off
+TFZOMBIE type=mix why=host match=on
+TFZOMBIE round-kind round=1000 kind=survivor type=mix
+TFZOMBIE round-kind round=1001 kind=classic type=mix
+TFZOMBIE round-kind round=1002 kind=classic type=mix
+TFZOMBIE round-kind round=1003 kind=classic type=mix
+TFZOMBIE round-kind round=1004 kind=survivor type=mix
+TFZOMBIE round-kind round=1005 kind=survivor type=mix
+TFZOMBIE round-kind round=1006 kind=survivor type=mix
+TFZOMBIE round-kind round=1007 kind=classic type=mix
+TFZOMBIE round-kind round=1008 kind=survivor type=mix
+TFZOMBIE round-kind round=1009 kind=survivor type=mix
+TFZOMBIE round-kind round=1010 kind=classic type=mix
+TFZOMBIE round-kind round=1011 kind=survivor type=mix
+TFZOMBIE round-kind round=1012 kind=survivor type=mix
+TFZOMBIE round-kind round=1013 kind=classic type=mix
+TFZOMBIE round-kind round=1014 kind=survivor type=mix
+TFZOMBIE round-kind round=1015 kind=survivor type=mix
+TFZOMBIE round-kind round=1016 kind=nemesis type=mix
+TFZOMBIE round-kind round=1017 kind=nemesis type=mix
+TFZOMBIE round-kind round=1018 kind=survivor type=mix
+TFZOMBIE round-kind round=1019 kind=nemesis type=mix
+TFZOMBIE round-kind round=1020 kind=survivor type=mix
+TFZOMBIE round-kind round=1021 kind=nemesis type=mix
+TFZOMBIE round-kind round=1022 kind=survivor type=mix
+TFZOMBIE round-kind round=1023 kind=survivor type=mix
+TFZOMBIE round-kind round=1024 kind=classic type=mix
+TFZOMBIE round-kind round=1025 kind=nemesis type=mix
+TFZOMBIE round-kind round=1026 kind=survivor type=mix
+TFZOMBIE round-kind round=1027 kind=classic type=mix
+TFZOMBIE round-kind round=1028 kind=classic type=mix
+TFZOMBIE round-kind round=1029 kind=classic type=mix
+TFZOMBIE round-kind round=1030 kind=classic type=mix
+TFZOMBIE round-kind round=1031 kind=nemesis type=mix
+TFZOMBIE round-kind round=1032 kind=classic type=mix
+TFZOMBIE round-kind round=1033 kind=survivor type=mix
+TFZOMBIE round-kind round=1034 kind=survivor type=mix
+TFZOMBIE round-kind round=1035 kind=nemesis type=mix
+TFZOMBIE round-kind round=1036 kind=classic type=mix
+TFZOMBIE round-kind round=1037 kind=nemesis type=mix
+TFZOMBIE round-kind round=1038 kind=classic type=mix
+TFZOMBIE round-kind round=1039 kind=nemesis type=mix
+TFZOMBIE type=survivor why=host match=on
+TFZOMBIE round-kind round=2 kind=survivor type=survivor
+TFROUND restart removed bombs=0 boxes=2 armouries=0 bodies=4
+TFROUND start round=2 players=5 rebels=0 alive=5 t=73.9
+TFROUND live round=2 clock=180 t=73.9
+TFROUND client phase=2 left=180 round=2 winner=0 wins=1-0 limit=9
+ACC-E2 done 
+TFNEMESISTEST ok kind: the round kind is the match type's
+TFNEMESISTEST ok kind: nobody is a nemesis and nobody has tfzm 2
+tf_test_nemesis: 2 passed, 0 failed
+tf_test_survivor: 1 passed, 0 failed
+TFSURVIVORTEST pick zombie=1 health=2500 max=2500 key=
+TFSURVIVORTEST pick survivor=2 health=99 armour=100 key=1
+TFSURVIVORTEST pick zombie=3 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=4 health=1743 max=2500 key=
+TFSURVIVORTEST pick zombie=5 health=2500 max=2500 key=
+TFSURVIVORTEST pick living=5 survivors=1 zombies=4 want-survivors=1
+tf_test_survivor: 13 passed, 0 failed
+TFSURVIVORTEST reserve gun=xm-1014 reserve 40->40 clip=7 (a reload would move 7)
+tf_test_survivor: 4 passed, 0 failed
+TFSURVIVORTEST hit zombie=1 survivor=2 health-lost=31.0 armour-lost=1.8 infected=0
+tf_test_survivor: 4 passed, 0 failed
+TFSURVIVORTEST death zombie=1 survivor=2 alive=0 zombie-now=0 team=2 frags 0->1 deaths 0->1
+tf_test_survivor: 6 passed, 0 failed
+tf_test_survivor: 9 passed, 0 failed
