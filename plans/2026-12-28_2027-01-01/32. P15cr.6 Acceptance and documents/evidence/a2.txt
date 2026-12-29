@@ -1,0 +1,226 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl-p15cr6-acceptance\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig +tf_dev_zombie_countdown 5 +tf_mode zombie +maxplayers 16 +map de_dust2_cz +exec case.cfg 
+CASE a2-classic 
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE spawn player=1 side=Human file point origin=(-1430 676 83)
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFZOMBIE spawn player=1 side=Human file point origin=(-86 2255 -76)
+TFZOMBIE countdown start round=1 seconds=5
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFBOTZ roundstat live-for=0.0 zombies=0 humans=1 living=1 serial=0
+TFZOMBIE countdown text "Zombies appear in 5" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFBOTZ groups serial=1 bots=0 groups=0 candidates=29 source=waypoint-camp countdown=5 searches=0 build-ms=2.0
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE countdown text "Zombies appear in 4" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE spawn player=2 side=Human file point origin=(-2014 612 83)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE spawn player=3 side=Human file point origin=(-858 -983 200)
+TFZOMBIE look player=4 look=sf reason=bot
+TFZOMBIE spawn player=4 side=Human file point origin=(1583 62 -129)
+TFZOMBIE look player=5 look=rebel reason=bot
+TFZOMBIE spawn player=5 side=Human file point origin=(352 -486 51)
+TFZOMBIE look player=6 look=sf reason=bot
+TFZOMBIE spawn player=6 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE look player=7 look=rebel reason=bot
+TFZOMBIE spawn player=7 side=Human file point origin=(1054 3035 243)
+TFZOMBIE look player=8 look=sf reason=bot
+TFZOMBIE spawn player=8 side=Human file point origin=(743 1185 51)
+TFZOMBIE countdown text "Zombies appear in 3" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE countdown text "Zombies appear in 2" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE countdown text "Zombies appear in 1" bitmap 159x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE speedkey player=7 value=1
+TFZOMBIE zombify player=7 class=zombie-classic health=8000 why=first
+TFZOMBIE select living=8 count=1 picked=7
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFBOTZ countdown-end serial=1 groups=0 with-spot=0 all-at-spot=0 members=0 members-at-spot=0 strict-at-place=0 no-spot=0 percent=0
+TFBOTZ role bot=8 trait=aggressive role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+TFBOTZ role bot=2 trait=neutral role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+TFBOTZ role bot=3 trait=neutral role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+TFBOTZ role bot=4 trait=neutral role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+TFBOTZ role bot=5 trait=defensive role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+TFBOTZ role bot=6 trait=neutral role=holder why=countdown-end group=-1 arrived=0 dist=0.0m
+TFBOTZ infected-bot bot=7 role=none
+TFBOTZ zombie-bot bot=7 class=zombie-classic health=8000/8000 role=none infected-rounds=0
+TFBOTZ target bot=7 human=1 mates=0 phase=surprise
+TFBOTZ state bot=7 roam->stalk why=isolated target=1 dist=38.4m health=8000/8000 phase=surprise swarm=0
+TFBOTZ stalk bot=7 target=1 dist=38.4m speed=132 crouch=0 seen-by-a-human=0
+TFBOTZ roundstat live-for=5.1 zombies=1 humans=7 living=8 serial=1
+TFBOTZ phase=surprise zombies=1 living=8 humans=7
+TFBOTZ stalk bot=7 target=1 dist=38.8m speed=250 crouch=0 seen-by-a-human=0
+TFBOTZ stalk bot=7 target=1 dist=38.6m speed=250 crouch=0 seen-by-a-human=0
+TFBOTZ stalk bot=7 target=1 dist=37.7m speed=295 crouch=0 seen-by-a-human=0
+TFBOTZ stalk bot=7 target=1 dist=31.7m speed=250 crouch=0 seen-by-a-human=0
+TFBOTZ stalk bot=7 target=1 dist=25.1m speed=250 crouch=0 seen-by-a-human=0
+TFBOTZ state bot=7 stalk->rush why=within-20m target=1 dist=19.4m health=8000/8000 phase=surprise swarm=0
+TFBOTZ stalk-end bot=7 next=rush frames=296 fastest-step=300.0 u/s (the run is 147.5) why=within-20m
+TFZOMBIE speedkey player=7 value=1s
+TFZOMBIE skill player=7 class=zombie-classic result=started health=8000 cost=0
+TFBOTZ skill bot=7 state=rush result=started health=8000/8000 target-dist=15.0m swarm=0
+TFBOTZ highvalue bot=7 human=1 kit=light nearest-mate=38.9 dist=10.5 over=isolated t=13.4 shadow=0
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=7 victim=1 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_2.wav
+TFBOTZ target bot=7 human=8 mates=0 phase=surprise
+TFBOTZ highvalue-end bot=7 human=1 why=infected after=1.3 t=14.7
+TFBOTZ roundstat live-for=13.8 zombies=2 humans=6 living=8 serial=1
+===low-health zombie bots: made zombies at 2500 then hurt to 150 (6 percent) 
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE zombify player=3 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=3 -> zombie
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=4 -> zombie
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=5 -> zombie
+TFBOTZ infected-bot bot=3 role=holder
+TFBOTZ zombie-bot bot=3 class=zombie-classic health=2500/2500 role=none infected-rounds=0
+TFBOTZ target bot=3 human=2 mates=0 phase=surprise
+TFBOTZ state bot=3 roam->stalk why=isolated target=2 dist=44.9m health=2500/2500 phase=surprise swarm=0
+TFBOTZ approach bot=3 goal=193 old=194 why=unwalkable-part target-z=32 node-z=32
+TFBOTZ stalk bot=3 target=2 dist=44.9m speed=45 crouch=0 seen-by-a-human=0
+TFBOTZ infected-bot bot=4 role=holder
+TFBOTZ zombie-bot bot=4 class=zombie-classic health=2500/2500 role=none infected-rounds=0
+TFBOTZ target bot=4 human=8 mates=0 phase=surprise
+TFBOTZ state bot=4 roam->stalk why=isolated target=8 dist=25.2m health=2500/2500 phase=surprise swarm=0
+TFBOTZ stalk bot=4 target=8 dist=25.2m speed=45 crouch=0 seen-by-a-human=0
+TFBOTZ infected-bot bot=5 role=holder
+TFBOTZ zombie-bot bot=5 class=zombie-classic health=2500/2500 role=none infected-rounds=0
+TFBOTZ target bot=5 human=8 mates=0 phase=surprise
+TFBOTZ state bot=5 roam->stalk why=isolated target=8 dist=41.9m health=2500/2500 phase=surprise swarm=0
+TFBOTZ stalk bot=5 target=8 dist=41.9m speed=45 crouch=0 seen-by-a-human=0
+TFBOTZ roundstat live-for=15.3 zombies=5 humans=3 living=8 serial=1
+TFBOTZ phase=swarm zombies=5 living=8 humans=3
+TFBOTZ swarm cycle=1 target-humans=3 group-pos=-1142,1419,57 zombies=5 humans=3
+TFBOTZ state bot=3 stalk->rush why=swarm target=2 dist=43.4m health=2500/2500 phase=swarm swarm=1
+TFZOMBIE speedkey player=3 value=1s
+TFZOMBIE skill player=3 class=zombie-classic result=started health=2500 cost=0
+TFBOTZ skill bot=3 state=rush result=started health=2500/2500 target-dist=43.4m swarm=1
+TFBOTZ state bot=4 stalk->rush why=swarm target=8 dist=24.2m health=2500/2500 phase=swarm swarm=1
+TFZOMBIE speedkey player=4 value=1s
+TFZOMBIE skill player=4 class=zombie-classic result=started health=2500 cost=0
+TFBOTZ skill bot=4 state=rush result=started health=2500/2500 target-dist=24.2m swarm=1
+TFBOTZ state bot=5 stalk->rush why=swarm target=8 dist=40.3m health=2500/2500 phase=swarm swarm=1
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2500 cost=0
+TFBOTZ skill bot=5 state=rush result=started health=2500/2500 target-dist=40.3m swarm=1
+TFDEV hurt 3 1000 -> health 1500
+TFDEV hurt 3 1000 -> health 500
+TFDEV hurt 3 350 -> health 150
+TFDEV hurt 4 1000 -> health 1500
+TFDEV hurt 4 1000 -> health 500
+TFDEV hurt 4 350 -> health 150
+TFDEV hurt 5 1000 -> health 1500
+TFDEV hurt 5 1000 -> health 500
+TFDEV hurt 5 350 -> health 150
+TFZOMBIE lowhp player=3 on health=150 max=2500
+TFZOMBIE lowhp player=4 on health=150 max=2500
+TFZOMBIE lowhp player=5 on health=150 max=2500
+TFBOTZ swarm-rush cycle=1 rushing=4 of-zombies=5 start-spread=4.32s
+TFBOTZ mode bot=8 weapon=rifle grouped=0 want=4 short=0 current=2 role=holder
+TFBOTZ highvalue bot=4 human=8 kit=armed nearest-mate=66.9 dist=18.4 over=swarm t=17.9 shadow=0
+TFBOTZ hit-react-skip bot=4 kind=bullet attacker=8
+TFZOMBIE shove victim=4 attacker=8 kind=bullet dmg=32.0 push=177.2 before=0.0,310.2,0.0 after=224.7,273.0,0.0
+TFZOMBIE stagger player=4 on
+TFZOMBIE stagger player=4 off
+TFBOTZ hit-react-skip bot=4 kind=bullet attacker=8
+TFZOMBIE shove victim=4 attacker=8 kind=bullet dmg=32.0 push=177.2 before=-252.9,107.9,0.0 after=163.9,147.7,0.0
+TFZOMBIE stagger player=4 on
+TFZOMBIE stagger player=4 off
+TFZOMBIE speedkey player=4 value=0
+TFZOMBIE skill end player=4 why=gone
+TFBOTZ roundstat live-for=19.4 zombies=4 humans=3 living=7 serial=1
+TFBOTZ highvalue bot=5 human=8 kit=armed nearest-mate=66.9 dist=15.0 over=swarm t=20.5 shadow=0
+TFZOMBIE speedkey player=7 value=1
+TFZOMBIE skill end player=7 why=time
+TFBOTZ mode bot=8 weapon=rifle grouped=0 want=4 short=0 current=4 role=holder
+TFBOTZ backaway bot=8 zombie=5 dist=7.2m role=holder steps=1
+TFBOTZ hit-react-skip bot=5 kind=bullet attacker=8
+TFZOMBIE shove victim=5 attacker=8 kind=bullet dmg=33.0 push=177.2 before=-23.3,274.3,0.0 after=-7.1,-177.5,0.0
+TFZOMBIE stagger player=5 on
+TFZOMBIE stagger player=5 off
+TFZOMBIE speedkey player=5 value=0
+TFZOMBIE skill end player=5 why=gone
+TFBOTZ roundstat live-for=22.9 zombies=3 humans=3 living=6 serial=1
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE skill end player=3 why=time
+===spectator in-eye of a sprinting zombie 
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=1 -> zombie
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=2 -> zombie
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE zombify player=6 class=zombie-classic health=2500 why=test
+tf_dev_zombie_make player=6 -> zombie
+TFBOTZ infected-bot bot=2 role=holder
+TFBOTZ zombie-bot bot=2 class=zombie-classic health=2500/2500 role=none infected-rounds=0
+TFBOTZ state bot=2 roam->rush why=swarm target=8 dist=67.2m health=2500/2500 phase=swarm swarm=1
+TFZOMBIE speedkey player=2 value=1s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=2500 cost=0
+TFBOTZ skill bot=2 state=rush result=started health=2500/2500 target-dist=67.2m swarm=1
+TFBOTZ infected-bot bot=6 role=holder
+TFBOTZ zombie-bot bot=6 class=zombie-classic health=2500/2500 role=none infected-rounds=0
+TFBOTZ state bot=6 roam->rush why=swarm target=8 dist=79.3m health=2500/2500 phase=swarm swarm=1
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=2500 cost=0
+TFBOTZ skill bot=6 state=rush result=started health=2500/2500 target-dist=79.3m swarm=1
+TFBOTZ roundstat live-for=25.5 zombies=5 humans=1 living=6 serial=1
+TFZOMBIE speedkey player=1 value=0
+TFSPECTATETEST setup: ok host killed
+TFBOTZ roundstat live-for=26.0 zombies=4 humans=1 living=5 serial=1
+TFBOTZ highvalue bot=7 human=8 kit=armed nearest-mate=25400052.0 dist=18.8 over=swarm t=27.2 shadow=0
+TFBOTZ mode bot=8 weapon=rifle grouped=0 want=4 short=0 current=4 role=holder
+TFSPECTATETEST check: FAIL the host spectates
+TFZOMBIE skill player=2 class=zombie-classic result=not-ready health=2500 cost=0
+tf_dev_zombie_skill player=2 result=1
+TFZOMBIE skill player=6 class=zombie-classic result=not-ready health=2500 cost=0
+tf_dev_zombie_skill player=6 result=1
+TFZOMBIE skill player=3 class=zombie-classic result=not-ready health=150 cost=0
+tf_dev_zombie_skill player=3 result=1
+tf_dev_zombie_skill player=4 result=3
+tf_dev_zombie_skill player=5 result=3
+TFZOMBIE skill player=7 class=zombie-classic result=not-ready health=8000 cost=0
+tf_dev_zombie_skill player=7 result=1
+tf_dev_zombie_skill player=8 result=3
+tf_dev_zombie_skill player=0 result=3
+TFBOTZ hit-react-skip bot=7 kind=bullet attacker=8
+TFZOMBIE shove victim=7 attacker=8 kind=bullet dmg=32.0 push=177.2 before=136.3,-116.7,0.0 after=184.6,-113.7,0.0
+TFZOMBIE stagger player=7 on
+TFZOMBIE stagger player=7 off
+TFSPECTATE start player=1 setting=team target=6 view=eye why=nearest name=Player fake=0
+TFZOMBIE sprintfx on
+TFZOMBIE shove victim=7 attacker=8 kind=bullet dmg=32.0 push=177.2 before=-248.7,-29.9,0.0 after=177.5,-23.8,0.0
+TFZOMBIE stagger player=7 on
+TFZOMBIE stagger player=7 off
+TFBOTZ backaway bot=8 zombie=7 dist=7.9m role=holder steps=61
+TFBOTZ hit-react-skip bot=7 kind=bullet attacker=8
+TFZOMBIE shove victim=7 attacker=8 kind=bullet dmg=29.0 push=171.3 before=-250.1,1.2,0.0 after=170.8,-14.5,0.0
+TFZOMBIE stagger player=7 on
+TFZOMBIE stagger player=7 off
+TFZOMBIE speedkey player=8 value=1
+TFZOMBIE zombify player=8 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=7 victim=8 armour=0 kind=slash
+TFBOTZ infected bot=8 rounds=1 trait=aggressive
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE round-end winner=zombie why=humans-infected kind=classic
+TFZOMBIE win sound=zombie/win_zombie.wav
+TFBOTZ infected-bot bot=8 role=holder
+TFBOTZ zombie-bot bot=8 class=zombie-classic health=2500/2500 role=none infected-rounds=1
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE skill end player=2 why=time
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE skill end player=6 why=time
+TFZOMBIE sprintfx off
+===end 
+================================================================================
+================================================================================

@@ -1,0 +1,62 @@
+================================================================================
+================================================================================
+Program args: D:\big-projects\hl-p15cr6-acceptance\dist\x64\xash3d.exe -rodir D:\Games -game tactical-force -dev 2 -log -console +con_notifytime 3 -windowed -width 1600 -height 900 +m_ignore 1 -nowriteconfig +tf_dev_zombie_countdown 3 +tf_dev_zombie_pick 1 +tf_mode zombie +maxplayers 16 +map de_dust
+CASE a1-sprint 
+TFZOMBIE select living=4 count=1 picked=1
+===heal-cap: armed at 1100 of 2500 , cap 1250 
+TFZOMBIETEST heal armed player=1 health=1100 max=2500 cap=1250 t=10.89
+tf_test_zombie: 0 passed, 0 failed
+TFZOMBIE heal player=1 +150 health=1250 cap=1250
+TFZOMBIETEST heal check events=1 first=14.22 armed=10.89 health=1250 want=1250
+TFZOMBIETEST ok heal: armed first
+TFZOMBIETEST ok the first heal came 3 s or more after he stood still and unhurt
+TFZOMBIETEST ok his health is the start plus 300 per heal, never above half of his start health (P15cr.1)
+TFZOMBIETEST ok heal: never above the cap
+tf_test_zombie: 4 passed, 0 failed
+TFZOMBIETEST heal check events=1 first=14.22 armed=10.89 health=1250 want=1250
+TFZOMBIETEST ok heal: armed first
+TFZOMBIETEST ok the first heal came 3 s or more after he stood still and unhurt
+TFZOMBIETEST ok his health is the start plus 300 per heal, never above half of his start health (P15cr.1)
+TFZOMBIETEST ok heal: never above the cap
+tf_test_zombie: 4 passed, 0 failed
+===sprint: free , own screen 
+TFZOMBIE skill player=1 class=zombie-classic result=started health=1250 cost=0
+tf_dev_zombie_skill player=1 result=0
+TFZOMBIE sprintfx on
+TFZOMBIE skill end player=1 why=time
+TFZOMBIE sprintfx off
+===after the 10 s 
+TFZOMBIE heal player=1 +250 health=1250 cap=1250
+TFZOMBIE heal player=1 +250 health=1250 cap=1250
+TFZOMBIETEST regen a first-heal=14.0 (hits at 1..11 every 2 s)
+TFZOMBIETEST ok regen: hurt every 2 s (a 0.4 hit leaves the shown health the same): no heal until 3 s after the last hit
+TFZOMBIE heal player=1 +250 health=1250 cap=1250
+TFZOMBIETEST regen c first-heal=5.0 (a swing at 2 s)
+TFZOMBIETEST ok regen: a swing (hit or miss) restarts the 3 s: the first heal at about 5 s
+TFZOMBIE heal player=1 +250 health=1250 cap=1250
+TFZOMBIE heal player=1 +250 health=1250 cap=1250
+TFZOMBIETEST regen d first-heal=5.4 (a move at 2 s)
+TFZOMBIETEST ok regen: a move restarts it (still 0.3 s after the move, then 3 s)
+TFZOMBIE heal player=1 +250 health=1250 cap=1250
+TFZOMBIETEST ok regen: still and unhurt: the first heal at about 3.3 s (as before P15ci.8)
+TFZOMBIE heal player=1 +150 health=1250 cap=1250
+TFZOMBIETEST regen g health=1250 heals=1 cap=1250
+TFZOMBIETEST ok regen: P15cr.1: from 1100 of 2500 one heal to 1250, then nothing for 13 s
+TFZOMBIETEST ok regen: P15cr.1: at 2000 of 2500 (above the cap) he never heals and is never lowered
+TFZOMBIETEST ok regen: a hit, a swing and the shove are on the clocks
+TFZOMBIETEST ok regen: Humanize clears the hurt, attack and shove clocks and the stagger
+TFZOMBIETEST ok regen: a new zombie starts with no pending block
+tf_test_zombie: 9 passed, 0 failed
+TFZOMBIETEST ok sprintfx: Ready: the flag is 0
+TFZOMBIE skill player=1 class=zombie-classic result=started health=1 cost=0
+TFZOMBIETEST ok sprintfx: the sprint starts at 1 HP for nothing and the flag is 1
+TFZOMBIETEST ok sprintfx: still 1 five seconds into the sprint
+TFZOMBIETEST ok sprintfx: 0 after the 10 s
+TFZOMBIE skill player=1 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIETEST ok sprintfx: the second sprint sets the flag again
+TFZOMBIE skill end player=1 why=humanize
+TFZOMBIETEST ok sprintfx: Humanize turns the flag off
+TFZOMBIETEST ok sprintfx: a new zombie life starts with the flag 0
+tf_test_zombie: 7 passed, 0 failed
+================================================================================
+================================================================================

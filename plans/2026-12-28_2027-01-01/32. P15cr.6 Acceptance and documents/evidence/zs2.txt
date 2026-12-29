@@ -1,0 +1,31 @@
+CASE zs2 
+===heal 
+tf_test_zombie: 0 passed, 0 failed
+tf_test_zombie: 4 passed, 0 failed
+===skill 
+TFZOMBIETEST skill armed player=1 result=0 health=2500->2500 t=25.88
+tf_test_zombie: 6 passed, 0 failed
+TFZOMBIETEST skill check player=1 since=1.67 maxspeed=275.00 key=1s active=1 ready=0 left=8.33 health=2500 top=275
+tf_test_zombie: 2 passed, 0 failed
+TFZOMBIETEST skill check player=1 since=11.67 maxspeed=250.00 key=1 active=0 ready=0 left=18.33 health=2500 top=250
+tf_test_zombie: 3 passed, 0 failed
+TFZOMBIETEST skill check player=1 since=36.66 maxspeed=250.00 key=1 active=0 ready=1 left=0.00 health=2500 top=250
+tf_test_zombie: 2 passed, 0 failed
+tf_test_zombie: 3 passed, 0 failed
+===regen sprintfx 
+TFZOMBIETEST FAIL regen: hurt every 2 s (a 0.4 hit leaves the shown health the same): no heal until 3 s after the last hit
+TFZOMBIETEST FAIL regen: a hit, a swing and the shove are on the clocks
+tf_test_zombie: 7 passed, 2 failed
+tf_test_zombie: 7 passed, 0 failed
+===round infect damage knock blink 
+tf_test_zombie: 8 passed, 0 failed
+tf_test_zombie: 12 passed, 0 failed
+TFZOMBIETEST FAIL knock: a standing zombie is shoved 177.2 +- 0.5 u/s straight away from the shooter
+TFZOMBIETEST FAIL knock: the stagger starts and the key tfzk is 1
+TFZOMBIETEST FAIL knock: his top speed is a fifth (50 u/s) while staggered
+TFZOMBIETEST FAIL knock: a zombie running 250 at the shooter ends 177.2 away (60 damage is capped at 30's value)
+TFZOMBIETEST FAIL knock: 5 damage gives a quarter of the push (44.3 u/s)
+TFZOMBIETEST FAIL knock: a frag of 100 damage shoves 236.2 u/s, never upward
+tf_test_zombie: 6 passed, 6 failed
+tf_test_zombie: 9 passed, 0 failed
+===end 

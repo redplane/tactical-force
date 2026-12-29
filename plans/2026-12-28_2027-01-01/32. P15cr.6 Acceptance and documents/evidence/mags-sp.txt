@@ -1,0 +1,121 @@
+================================================================================
+================================================================================
+CASE mags-sp 
+TFMAG spawn player=1 none
+tf_loadout_selftest: 419 passed, 0 failed
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUT mags-test stage=mags-spawn ak=60/60 glock=100/100 pass=1
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 guns=weapon_m4a1
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 guns=weapon_aug
+TFMAG spawn player=1 type=338mag reserve=20 limit=20 guns=weapon_awp
+TFMAG spawn player=1 type=556nato reserve=70 limit=70 guns=weapon_galil
+TFMAG spawn player=1 type=57mm reserve=150 limit=150 guns=weapon_p90
+TFMAG spawn player=1 type=46x30 reserve=90 limit=90 guns=weapon_mp7
+TFMAG spawn player=1 type=12gauge reserve=24 limit=24 guns=weapon_m3
+TFMAG spawn player=1 type=12gauge reserve=21 limit=21 guns=weapon_xm1014
+TFMAG spawn player=1 type=357mag reserve=30 limit=30 guns=weapon_coltpython
+TFMAG spawn player=1 type=50ae reserve=35 limit=35 guns=weapon_deagle
+TFMAG spawn player=1 type=12gauge reserve=15 limit=15 guns=weapon_serbu
+TFMAG spawn player=1 type=762nato reserve=20 limit=20 guns=weapon_scout
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUTTEST single-player mags-spawn: ok
+TFMAG spawn player=1 type=45acp reserve=135 limit=135 guns=weapon_ump45,weapon_hkusp
+TFMAG spawn player=1 type=9mm reserve=190 limit=190 guns=weapon_mp5navy,weapon_glock18
+TFMAG spawn player=1 type=12gauge reserve=39 limit=39 guns=weapon_m3,weapon_serbu
+TFLOADOUT mags-test stage=mags-shared pass=1
+TFLOADOUTTEST single-player mags-shared: ok
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFMAG cap player=1 type=762x39 have=60 limit=60
+TFLOADOUT mags-test stage=mags-limit reserve=60 limit=60 pass=1
+TFLOADOUTTEST single-player mags-limit: ok
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG raise player=1 weapon=weapon_p90 type=57mm limit=0->150
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG raise player=1 weapon=weapon_m4a1 type=556nato limit=0->60
+TFMAG raise player=1 weapon=weapon_galil type=556nato limit=60->130
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 guns=weapon_famasg2
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG cap player=1 type=556nato have=60 limit=60
+TFLOADOUT mags-test stage=mags-pickup pass=1
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 guns=weapon_famasg2
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFLOADOUTTEST single-player mags-pickup: ok
+TFMAG spawn player=1 none
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUT mags-test stage=mags-cleared pass=1
+TFLOADOUTTEST single-player mags-cleared: ok
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFMAG spawn player=1 type=45acp reserve=75 limit=75 guns=weapon_ump45
+TFLOADOUT mags-test stage=mags-penalty pass=1
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUTTEST single-player mags-penalty: ok
+TFMAG spawn player=1 type=50ae reserve=35 limit=35 guns=weapon_deagle
+TFLOADOUT mags-test stage=mags-vip pass=1
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUTTEST single-player mags-vip: ok
+TFMAG spawn player=1 type=57mm reserve=250 limit=250 guns=weapon_p90,weapon_fiveseven
+TFLOADOUT mags-test stage=mags-wide 57mm=250 pass=1
+TFLOADOUTTEST single-player mags-wide: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 guns=weapon_ak47
+TFMAG extra player=1 primary=1(weapon_ak47) secondary=0(weapon_hkusp)
+TFLOADOUT mags-test stage=mags-bought ak=90/90 usp=60/60 pass=1
+TFMAG spawn player=1 type=45acp reserve=204 limit=204 guns=weapon_mac10,weapon_hkusp
+TFMAG extra player=1 primary=1(weapon_mac10) secondary=2(weapon_hkusp)
+TFMAG spawn player=1 type=338mag reserve=20 limit=20 guns=weapon_awp
+TFMAG spawn player=1 type=50ae reserve=35 limit=35 guns=weapon_deagle
+TFMAG spawn player=1 type=12gauge reserve=24 limit=24 guns=weapon_serbu
+TFMAG extra player=1 primary=0(none) secondary=3(weapon_serbu)
+TFLOADOUT mags-test stage=mags-bought mac10-usp=204 pass=1
+TFLOADOUTTEST single-player mags-bought: ok
+TFMAG spawn player=1 type=45acp reserve=184 limit=184 guns=weapon_ump45,weapon_hkusp
+TFMAG extra player=1 primary=1(weapon_ump45) secondary=2(weapon_hkusp)
+TFLOADOUT mags-test stage=mags-bought-shared pool=184 pass=1
+TFLOADOUTTEST single-player mags-bought-shared: ok
+TFMAG spawn player=1 none
+TFMAG extra player=1 primary=1(none) secondary=0(none)
+TFMAG spawn player=1 type=338mag reserve=30 limit=30 guns=weapon_awp
+TFMAG extra player=1 primary=1(weapon_awp) secondary=0(none)
+TFLOADOUT mags-test stage=mags-bought-cleared pass=1
+TFLOADOUTTEST single-player mags-bought-cleared: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUT mags-test stage=mags-budget lines=3 pass=1
+TFLOADOUTTEST single-player mags-budget: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 guns=weapon_ak47
+TFMAG extra player=1 primary=1(weapon_ak47) secondary=0(weapon_hkusp)
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUT mags-test stage=mags-apply pass=1
+TFLOADOUTTEST single-player mags-apply: ok
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 guns=weapon_ak47
+TFMAG extra player=1 primary=1(weapon_ak47) secondary=0(weapon_glock18)
+TFLOADOUT mags-test stage=mags-bought-penalty pass=1
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUTTEST single-player mags-bought-penalty: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 guns=weapon_ak47
+TFLOADOUTTEST single-player mags-hud-ak: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 guns=weapon_ak47
+TFMAG extra player=1 primary=1(weapon_ak47) secondary=0(weapon_hkusp)
+TFLOADOUTTEST single-player mags-hud-bought: ok
+TFMAG spawn player=1 type=45acp reserve=204 limit=204 guns=weapon_mac10,weapon_hkusp
+TFMAG extra player=1 primary=1(weapon_mac10) secondary=2(weapon_hkusp)
+TFLOADOUTTEST single-player mags-hud-both: ok
+===end 
+================================================================================
+================================================================================

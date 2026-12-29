@@ -432,9 +432,9 @@ None (18 of 18 answered; A1-A10 are within the approved defaults and can be chan
 
 | # | Task | Depends on | Status |
 |---|---|---|---|
-| 27 | P15cr.1 Zombie healing up to half health and a free sprint | - | ready |
-| 28 | P15cr.2 Spare magazines at spawn and carry limits | - | ready |
-| 30 | P15cr.4 The Survivor round | - (27's rules apply once both are in) | ready |
-| 29 | P15cr.3 Buying extra magazines in the loadout | 28 | ready after 28 |
-| 31 | P15cr.5 Classic, Survivor or Mix in Create Server and the vote | 30 (may start on 30's branch) | ready after 30 |
-| 32 | P15cr.6 Acceptance and documents | 27-31 | ready after 27-31 |
+| 27 | P15cr.1 Zombie healing up to half health and a free sprint | - | done |
+| 28 | P15cr.2 Spare magazines at spawn and carry limits | - | done |
+| 30 | P15cr.4 The Survivor round | - (27's rules apply once both are in) | done |
+| 29 | P15cr.3 Buying extra magazines in the loadout | 28 | done |
+| 31 | P15cr.5 Classic, Survivor or Mix in Create Server and the vote | 30 (may start on 30's branch) | done |
+| 32 | P15cr.6 Acceptance and documents | 27-31 | done (acceptance run 2026-12-29, see 32/evidence.md) |
