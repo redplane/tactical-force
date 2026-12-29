@@ -1,0 +1,154 @@
+CASE b16-pick 
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=survivor why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=survivor type=survivor
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFZOMBIE countdown start round=1 seconds=12
+TFMISSION client result=0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown text "Survivors are chosen in 12" bitmap 214x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE countdown text "Survivors are chosen in 11" bitmap 211x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE look player=4 look=sf reason=bot
+TFZOMBIE look player=5 look=rebel reason=bot
+TFZOMBIE look player=6 look=sf reason=bot
+TFZOMBIE look player=7 look=rebel reason=bot
+TFZOMBIE look player=8 look=sf reason=bot
+TFZOMBIE look player=9 look=rebel reason=bot
+TFZOMBIE countdown text "Survivors are chosen in 10" bitmap 214x20 (engine size x1.25 x hud scale 1.00)
+TFROUND late-join player=2 into=2.0 spawn=1
+TFROUND late-join player=3 into=2.0 spawn=1
+TFROUND late-join player=4 into=2.0 spawn=1
+TFROUND late-join player=5 into=2.0 spawn=1
+TFROUND late-join player=6 into=2.0 spawn=1
+TFROUND late-join player=7 into=2.0 spawn=1
+TFROUND late-join player=8 into=2.0 spawn=1
+TFROUND late-join player=9 into=2.0 spawn=1
+TFZOMBIE look player=10 look=sf reason=bot
+TFZOMBIE look player=11 look=rebel reason=bot
+TFZOMBIE look player=12 look=sf reason=bot
+TFZOMBIE look player=13 look=rebel reason=bot
+TFZOMBIE look player=14 look=sf reason=bot
+TFZOMBIE look player=15 look=rebel reason=bot
+TFZOMBIE look player=16 look=sf reason=bot
+TFZOMBIE countdown text "Survivors are chosen in 9" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFROUND late-join player=10 into=3.0 spawn=1
+TFROUND late-join player=11 into=3.0 spawn=1
+TFROUND late-join player=12 into=3.0 spawn=1
+TFROUND late-join player=13 into=3.0 spawn=1
+TFROUND late-join player=14 into=3.0 spawn=1
+TFROUND late-join player=15 into=3.0 spawn=1
+TFROUND late-join player=16 into=3.0 spawn=1
+TFZOMBIE countdown text "Survivors are chosen in 8" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 7" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 6" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 5" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 4" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 3" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 2" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 1" bitmap 205x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE speedkey player=7 value=1
+TFZOMBIE speedkey player=8 value=1
+TFZOMBIE speedkey player=9 value=1
+TFZOMBIE speedkey player=10 value=1
+TFZOMBIE speedkey player=12 value=1
+TFZOMBIE speedkey player=13 value=1
+TFZOMBIE speedkey player=14 value=1
+TFZOMBIE speedkey player=16 value=1
+TFZOMBIE survivor-select living=16 count=3 survivors=15,11,4 zombies=13
+TFZOMBIE survivor-key player=4 value=1
+TFZOMBIE survivor-key player=11 value=1
+TFZOMBIE survivor-key player=15 value=1
+TFZOMBIE countdown text "You are a ZOMBIE" bitmap 146x20 (engine size x1.25 x hud scale 1.00)
+TFSURVIVORTEST pick zombie=1 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=2 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=3 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick survivor=4 health=100 armour=100 key=1
+TFSURVIVORTEST ok pick: a survivor has tfsv 1
+TFSURVIVORTEST ok pick: a survivor keeps 100 HP or less
+TFSURVIVORTEST pick zombie=5 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=6 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=7 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=8 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=9 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=10 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick survivor=11 health=100 armour=100 key=1
+TFSURVIVORTEST ok pick: a survivor has tfsv 1
+TFSURVIVORTEST ok pick: a survivor keeps 100 HP or less
+TFSURVIVORTEST pick zombie=12 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=13 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=14 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick survivor=15 health=100 armour=100 key=1
+TFSURVIVORTEST ok pick: a survivor has tfsv 1
+TFSURVIVORTEST ok pick: a survivor keeps 100 HP or less
+TFSURVIVORTEST pick zombie=16 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick living=16 survivors=3 zombies=13 want-survivors=3
+TFSURVIVORTEST ok pick: no more survivors than the rule allows
+TFSURVIVORTEST ok pick: every living player is a survivor or a zombie
+TFSURVIVORTEST ok pick: everybody else is a zombie
+tf_test_survivor: 35 passed, 0 failed
+TFZOMBIE speedkey player=13 value=1s
+TFZOMBIE skill player=13 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=9 value=1s
+TFZOMBIE skill player=9 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=14 value=1s
+TFZOMBIE skill player=14 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=16 value=1s
+TFZOMBIE skill player=16 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=3 value=1s
+TFZOMBIE skill player=3 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=8 value=1s
+TFZOMBIE skill player=8 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=2 value=1s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=7 value=1s
+TFZOMBIE skill player=7 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=10 value=1s
+TFZOMBIE skill player=10 class=zombie-classic result=started health=2000
+TFZOMBIE speedkey player=12 value=1s
+TFZOMBIE skill player=12 class=zombie-classic result=started health=2000
+TFZOMBIE shove victim=9 attacker=4 kind=bullet dmg=14.0 push=82.7 before=52.5,-299.2,0.0 after=-143.1,6.6,0.0
+TFZOMBIE stagger player=9 on
+TFZOMBIE stagger player=9 off

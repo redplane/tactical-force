@@ -1,0 +1,79 @@
+CASE f-classic 
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFZOMBIE countdown start round=1 seconds=5
+TFMISSION client result=0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown text "Zombies appear in 5" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Zombies appear in 4" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Zombies appear in 3" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE look player=4 look=sf reason=bot
+TFZOMBIE look player=5 look=rebel reason=bot
+TFZOMBIE look player=6 look=sf reason=bot
+TFZOMBIE look player=7 look=rebel reason=bot
+TFZOMBIE look player=8 look=sf reason=bot
+TFZOMBIE look player=9 look=rebel reason=bot
+TFROUND late-join player=2 into=2.0 spawn=1
+TFROUND late-join player=3 into=2.0 spawn=1
+TFROUND late-join player=4 into=2.0 spawn=1
+TFROUND late-join player=5 into=2.0 spawn=1
+TFROUND late-join player=6 into=2.0 spawn=1
+TFROUND late-join player=7 into=2.0 spawn=1
+TFROUND late-join player=8 into=2.0 spawn=1
+TFROUND late-join player=9 into=2.0 spawn=1
+TFZOMBIE countdown text "Zombies appear in 2" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Zombies appear in 1" bitmap 159x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE speedkey player=8 value=1
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE select living=9 count=2 picked=8,2
+TFZOMBIE speedkey player=8 value=1s
+TFZOMBIE skill player=8 class=zombie-classic result=started health=8000 cost=0
+TFZOMBIE shove victim=8 attacker=9 kind=bullet dmg=35.0 push=177.2 before=-102.7,305.5,0.0 after=-232.5,-113.4,0.0
+TFZOMBIE stagger player=8 on
+TFZOMBIE stagger player=8 off
+TFZOMBIE shove victim=8 attacker=9 kind=bullet dmg=35.0 push=177.2 before=178.9,252.1,0.0 after=128.2,-192.9,0.0
+TFZOMBIE stagger player=8 on
+TFZOMBIE stagger player=8 off
+TFZOMBIE speedkey player=9 value=1
+TFZOMBIE infect attacker=8 victim=9 armour=100 kind=slash
+TFZOMBIE shove victim=9 attacker=3 kind=bullet dmg=66.0 push=177.2 before=0.0,0.0,0.0 after=12.1,-176.8,0.0
+TFZOMBIE stagger player=9 on
+TFZOMBIE stagger player=9 off
+TFZOMBIE shove-skip player=9 why=air-climb
+TFZOMBIE shove-skip player=9 why=air-climb
+TFZOMBIE shove victim=9 attacker=3 kind=bullet dmg=66.0 push=177.2 before=-2.1,29.9,-401.7 after=12.1,-176.7,-401.7
+TFZOMBIE stagger player=9 on
+TFZOMBIE stagger player=9 off
+TFZOMBIE shove-skip player=9 why=air-climb
+TFZOMBIE shove-skip player=9 why=air-climb
+TFSURVIVORTEST classic kind=classic keys=0 survivors=0
+TFSURVIVORTEST ok classic: the round kind is Classic
+TFSURVIVORTEST ok classic: nobody has tfsv 1 and nobody is a survivor
+tf_test_survivor: 2 passed, 0 failed
+TFZOMBIETEST round live=1 phase=2 left=0 humans=6 zombies=3 living-humans=6 living-zombies=3 time=13.47
+TFZOMBIETEST round total=9 want-first-zombies=2 zombies=3
+TFZOMBIETEST ok selected: at least one zombie, no countdown
+TFZOMBIETEST ok selected: the zombies number at least the first-zombie count (infections add more)
+TFZOMBIETEST round zombie=2 health=8000 max=8000
+TFZOMBIETEST ok a zombie's start health is between the class health and the first-zombie cap
+TFZOMBIETEST round zombie=8 health=7650 max=8000
+TFZOMBIETEST ok a zombie's start health is between the class health and the first-zombie cap
+TFZOMBIETEST round zombie=9 health=2038 max=2500
+TFZOMBIETEST ok a zombie's start health is between the class health and the first-zombie cap
+TFZOMBIE shove victim=8 attacker=3 kind=bullet dmg=66.0 push=177.2 before=-109.8,261.3,0.0 after=-113.2,-176.3,0.0
+TFZOMBIE stagger player=8 on
+TFZOMBIE stagger player=8 off
+TFZOMBIE shove victim=8 attacker=3 kind=bullet dmg=67.0 push=177.2 before=-127.1,244.5,0.0 after=-173.5,-158.3,0.0
+TFZOMBIE stagger player=8 on
+TFZOMBIE stagger player=8 off
+tf_zombie_selftest: 286 passed, 0 failed
+tf_survivor_selftest: 70 passed, 0 failed

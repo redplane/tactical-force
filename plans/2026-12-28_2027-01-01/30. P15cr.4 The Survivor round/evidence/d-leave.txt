@@ -1,0 +1,37 @@
+CASE d-leave 
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=survivor why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFROUND target=9
+TFZOMBIE round-kind round=1 kind=survivor type=survivor
+TFROUND restart removed bombs=0 boxes=0 armouries=0 bodies=4
+TFROUND start round=1 players=1 rebels=0 alive=1 t=1.0
+TFROUND live round=1 clock=180 t=1.0
+TFZOMBIE countdown start round=1 seconds=5
+TFMISSION client result=0
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFROUND client phase=2 left=180 round=1 winner=0 wins=0-0 limit=9
+TFZOMBIE countdown text "Survivors are chosen in 5" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE countdown text "Survivors are chosen in 4" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE countdown text "Survivors are chosen in 3" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFROUND late-join player=2 into=2.1 spawn=1
+TFZOMBIE countdown text "Survivors are chosen in 2" bitmap 208x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown text "Survivors are chosen in 1" bitmap 205x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE survivor-select living=2 count=1 survivors=2 zombies=1
+TFZOMBIE survivor-key player=2 value=1
+TFZOMBIE countdown text "You are a ZOMBIE" bitmap 146x20 (engine size x1.25 x hud scale 1.00)
+TFSURVIVORTEST FAIL late: needs the index of the player who joined after the pick
+tf_test_survivor: 0 passed, 1 failed
+TFSURVIVORTEST leave survivor=2 name=Victor
+TFSURVIVORTEST ok leave: a survivor bot was kicked
+tf_test_survivor: 1 passed, 0 failed
+TFZOMBIE round-end winner=zombie why=survivors-killed kind=survivor
+TFZOMBIE win sound=zombie/win_zombie.wav
+TFROUND end winner=rebel why=survivors-killed round=1 score=1-0 t=7.9
+TFMISSION round=1 winner=zombie image=zombie_win sent=2
+TFROUND client phase=3 left=5 round=1 winner=1 wins=1-0 limit=9
+TFMISSION client result=3
+TFZOMBIE look player=2 look=sf reason=bot
