@@ -329,3 +329,112 @@ Author: architect agent, 2026-12-28. Source: `proposal.md` (this folder), decisi
 
 All eleven tasks (and P15cq.2a, the corpse on a ledge) are merged; the acceptance is `25. P15cq.11 Acceptance and documents/evidence.md`.
 
+
+## P15cr: Zombie Survivor, zombie healing and the free sprint, spare and bought magazines
+
+Author: architect agent, 2026-12-29. Source: `zombie-survivor-p15cr/goal.md` (APPROVED by the human 2026-12-29, 18 of 18; Q13 changed: an extra
+magazine costs rifle 3, marksman 3, sniper 4) and `features.md` F10-F15. The human's standing authorisation ("Go ahead and I only care about the
+final result") covers this design, its decisions and the existing self-tests it changes (each design lists them). Code read at fork
+`tf-base-433` (`d911bbe9`). Per-task designs: tasks 27 to 32.
+
+### 1. Stack, data, API, configuration
+
+- Stack unchanged (PrimeXT fork on stock Xash3D FWGS, x64). Everything Zombie is multiplayer only; the magazine rule is single-player and
+  multiplayer (one code path: `tf_loadout_server::Equip`, called by both rules classes).
+- **Database:** none. **HTTP API:** none. **Environment variables:** none new. `tf_version.h` untouched.
+- **New real-game server cvars (task 30):** `tf_zombie_type` (`classic` | `survivor` | `mix`, default `classic`, `FCVAR_SERVER`) and the
+  internal one-shot `tf_zombie_type_vote` (`""`, set only by the end-of-match vote, read and cleared at the next map load). **New menu cvar
+  (task 31):** `ui_tf_cs_zombie_type` (archived). **New published key (task 31):** `sv_tf_zombie_type` (the server list; optional, an older
+  menu ignores it).
+- **Network changes:** `TFZombie` state message gains two trailing bytes (task 30: round kind, type flags); clientdata `vuser2.y` carries "the
+  viewed player's sprint is running" (task 27); the physics info key `tfsv` marks a living survivor (task 30); `AmmoX` carries a short instead
+  of a byte (task 28: a reserve can pass 254); the loadout wire gains version 4 with two extra-magazine fields (task 29, written only when a
+  count is not 0); the `TFVote` Play stage may carry a second row (task 31, packed like the Weather stage's two rows).
+- **Profile file:** `loadouts.json` gains optional `primaryMags` / `secondaryMags` per loadout (task 29); a file without them loads with 0;
+  `kFormat` stays 1.
+
+### 2. Module map (fork `redplane/PrimeXT`; `game_shared` is pure and checked by the client self-tests)
+
+| Module | P15cr change | Task |
+|---|---|---|
+| `game_shared/tf_zombie_rules.*` | `kHealCapPercent` 50, `HealCap`, `HealStep` capped at half the start health | 27 |
+| `game_shared/tf_zombie_class.*` | the Classic sprint costs 0 HP; `SkillTry` refuses on health only for a row with a cost | 27 |
+| `game_shared/tf_sprint_fx.*` (new) | the screen effect's ramp (15 degrees, 0.3 s in, 0.5 s out) and the streak geometry | 27 |
+| `client/tf_sprint_fx_client.*` (new), `client/hud_update.cpp`, `client/hud_redraw.cpp`, `client/entity.cpp` | the wider view and the streaks, from clientdata `vuser2.y` | 27 |
+| `server/client.cpp`, `server/tf_spectate.cpp` | `vuser2.y` = the (watched) zombie's sprint is running | 27 |
+| `server/tf_zombie_server.cpp` | no payment for the skill; the heal log shows the cap (27); survivors, the round kind, `SelectSurvivors`, `SurvivorFrame` (30) | 27, 30 |
+| `game_shared/bot/tf_bot_zombie.*` | `SkillUseFor` ignores health when the skill is free; the heal resume at the cap (50 %) | 27 |
+| `game_shared/weapons/tf_magazines.*` (new) | the magazine kind of every gun, spare magazines at spawn (28), the extra-magazine cost and the slot text (29) | 28, 29 |
+| `server/tf_magazines_server.*` (new), `server/player.*`, `server/gamerules/gamerules.cpp`, `server/entities/armoury_entity.cpp`, `server/tf_loadout_server.cpp` | per-player ammo limits, the spare reserve at spawn, the pick-up raise | 28, 29 |
+| `server/user_messages.cpp`, `server/player.cpp`, `client/ammo.cpp` | `AmmoX` short | 28 |
+| `game_shared/tf_loadout_choice.*`, `tf_loadout_profile.*`, `menu/tf_loadout_menu.*`, `client/tf_loadout_client.cpp` | `Loadout::extraMags`, wire v4, the cost, the profile keys, the two Equipment rows | 29 |
+| `game_shared/tf_zombie_type.*` (new) | Classic / Survivor / Mix, the round kind, words and labels (menu, client, server) | 30 (used by 31) |
+| `server/tf_zombie_type_server.*` (new) | `tf_zombie_type`, `tf_zombie_type_vote`, the type of the map, the kind of each round (Mix 50 / 50) | 30 |
+| `game_shared/tf_survivor_rules.*` (new), `game_shared/tf_round_rules.*` | the Survivor pick, damage, win (`Why::SurvivorsKilled`), unlimited reserve, the texts | 30 |
+| `server/gamerules/tf_zombie_mode.cpp`, `multiplay_gamerules.cpp` (kill icon), `game_shared/weapons/tf_gun_weapon.cpp` | the Survivor round; the reserve never goes down for a survivor | 30 |
+| `client/tf_zombie_hud.*`, `client/scoreboard.cpp`, `client/hud_panels_draw.cpp` | countdown and pick texts, the Mix announcement, the side label, the unlimited reserve mark | 30 |
+| `game_shared/tf_create_server.*`, `menu/tf_create_server_menu.cpp` | the Zombie type row | 31 |
+| `game_shared/tf_map_vote.*`, `server/tf_map_vote_server.*`, `menu/tf_vote_menu.cpp`, `multiplay_gamerules.cpp` (`ChangeLevel`) | the kind row under the Zombie tile, its tally, the one-shot handoff | 31 |
+| `game_shared/tf_handshake.*`, `server/tf_handshake_server.cpp`, `menu/tf_join_server_menu.cpp`, `game_shared/tf_server_list.cpp` | `sv_tf_zombie_type`, "Zombie (Survivor)" in the list | 31 |
+
+### 3. Cross-cutting
+
+- **Parallel lanes (the human: "Make sure to work on different worktrees"):** 27 | 28 -> 29 | 30 -> 31, then 32. Each task has its own hl
+  worktree, its own fork branch `tf/p15cr<n>-<slug>` from the latest `tf-base-N` at its start, its own `dist` (never `dist\x64` of the human,
+  never the human's checkout).
+- **Shared files and merge order** (details in each design):
+  - **27 and 30** both edit `server/tf_zombie_server.cpp` (27: `TryUseSkill` and the heal lines of `Frame`; 30: `OnMeleeHit`, `SendState`,
+    one call at the end of `Frame`, new functions in a `// ---- P15cr.4 ----` block at the end of the namespace), the client and server
+    `CMakeLists.txt` (each adds its own lines) and `TACTICAL_FORCE.md` (each its own subsection). Every other file of 27 is 27's only; 30 puts
+    its pure rules and tests in new files (`tf_survivor_rules`, `tf_survivor_selftest.cpp`, `tf_survivor_test.cpp`) so it does not touch
+    `tf_zombie_rules`, `tf_zombie_class`, `tf_zombie_selftest.cpp` or `tf_zombie_test.cpp`. **Rule:** whichever merges second rebases onto the
+    new `tf-base-N` and keeps both changes (the edits are additive; never reformat or reorder the other task's lines); its evidence is re-run
+    on the rebased build (Survivor zombies show the half-health cap and the free sprint once 27 is in).
+  - **30 and 31** share `game_shared/tf_zombie_type.*` and the cvars of section 1: **30 creates them** (with all three values and the Mix
+    roll); 31 only reads `tf_zombie_type::*` and writes `tf_zombie_type_vote` (in `ChangeLevel`). 31 may start before 30 merges: its fork
+    branch starts from 30's branch head (`tf/p15cr4-survivor`) and is rebased onto the `tf-base-N` that contains 30; **31 merges after 30**.
+    `server/gamerules/multiplay_gamerules.cpp` is touched by 30 (`DeathNotice`, one line) and 31 (`ChangeLevel`): different functions.
+  - **28 and 29** share `server/tf_magazines_server.*`, `game_shared/weapons/tf_magazines.*` and `server/tf_loadout_server.cpp`: 29 starts from
+    28's merged tag (or 28's branch head) and merges after 28.
+  - **28/29 and 30** both touch the reserve: 28/29 in `tf_loadout_server` / `tf_magazines_server` / `CBasePlayer::GiveAmmo`, 30 in
+    `CBasePlayerGun::SetReserveAmmo` and `tf_zombie_server`. No shared file.
+- **Single-player / multiplayer:** Zombie tasks (27, 30, 31) are multiplayer only and show a single-player check (nothing changed). The
+  magazine tasks (28, 29) show SP and MP with the same loadout, including two weapons on one ammo type.
+- **Bots:** keep today's reserve and limits (28); never buy magazines (29); never vote (31). Survivor bots get the unlimited reserve (30).
+- **Logs (both builds):** `TFZOMBIE heal ... cap=`, `TFZOMBIE skill ... cost=0` (27); `TFMAG spawn`, `TFMAG raise`, `TFMAG cap` (28, 29);
+  `TFZOMBIE type=`, `TFZOMBIE round-kind`, `TFZOMBIE survivor-select`, `TFZOMBIE round-end ... kind=` (30); `TFVOTE zombie-type` (31). Client:
+  `TFZOMBIE sprintfx on|off` (27, `Con_DPrintf`).
+- **Test build:** every new self-test and `tf_test_*` / `tf_dev_*` command is `#ifdef TF_DEV_TESTS`. Evidence uses the test build
+  (`TF_EXPECT_KIND=test`, `TF_LOADOUT_DIR` scratch, `TF_NO_MOUSE=1`); one real-build smoke run per PR.
+- **Existing self-tests that change** are listed in each design; they change because the approved rules change (Q7, Q8, Q12-Q17), and are
+  covered by the human's standing authorisation of 2026-12-29.
+
+### 4. Decisions taken by the architect (within the approved defaults)
+
+| # | Decision |
+|---|---|
+| A1 | The heal cap is `startHealth * 50 / 100` (integer): 2500 -> 1250, 5000 -> 2500, 8000 -> 4000. |
+| A2 | The sprint flag reaches the client through clientdata `vuser2.y` (1 while the zombie in view sprints), so the zombie and his first-person spectator get the same effect with no new message. The widening is added to the world FOV only (`cdata->fov`), never to `m_iFOV`, so mouse sensitivity and zoom are untouched. |
+| A3 | The zombie bot's heal now ends at the cap (`kHealResumePercent` 80 -> 50): at 80 % a capped zombie would wait forever. |
+| A4 | A human's ammo limit is per player and per ammo type (`CBasePlayer::m_tfAmmoLimit`), set at every Equip; bots keep -1 (the ammo type's carry limit). Every `GiveAmmo` and `CanHaveAmmo` uses `tf_magazines_server::CapFor`. |
+| A5 | A gun picked up raises the limit only when its ammo type is not one his loadout gave, once per weapon class per life (description of task 28 wins over the looser goal wording). |
+| A6 | Wire v4 is written only when an extra-magazine count is not 0, so every existing v3 wire and test keeps its text. |
+| A7 | The Survivor side keeps the team name "Human" on the wire (chat notes, `FromDisplayName`, bots unchanged); only the scoreboard row label reads "Survivor" in a Survivor round. |
+| A8 | The Mix roll per round and the "Classic round / Survivor round" text are implemented in task 30 (they live in the files 30 owns: `tf_zombie_type_server`, `tf_zombie_hud`); task 31 owns the menus, the vote, the list and the Mix evidence. |
+| A9 | A Zombie vote won with no Zombie voter (current play kept, nobody voted) hands over no type: the next map uses the host's `tf_zombie_type`. |
+| A10 | The survivor's "unlimited" reserve: `SetReserveAmmo` never lowers it (physics key `tfsv`, the same rule in the client prediction), and the server keeps every carried gun's type at least one full load. |
+
+### 5. Open questions
+
+None (18 of 18 answered; A1-A10 are within the approved defaults and can be changed by the human).
+
+### 6. Task order and status
+
+| # | Task | Depends on | Status |
+|---|---|---|---|
+| 27 | P15cr.1 Zombie healing up to half health and a free sprint | - | ready |
+| 28 | P15cr.2 Spare magazines at spawn and carry limits | - | ready |
+| 30 | P15cr.4 The Survivor round | - (27's rules apply once both are in) | ready |
+| 29 | P15cr.3 Buying extra magazines in the loadout | 28 | ready after 28 |
+| 31 | P15cr.5 Classic, Survivor or Mix in Create Server and the vote | 30 (may start on 30's branch) | ready after 30 |
+| 32 | P15cr.6 Acceptance and documents | 27-31 | ready after 27-31 |
