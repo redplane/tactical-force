@@ -1,0 +1,39 @@
+P15ct.2: Armour penetration per weapon and the hit box check (Must)
+
+Feature: F23 (P15ct.2) in features.md, section P15ct.
+Source: hostage-rescue-p15ct/goal.md, APPROVED by the human 2026-12-29 (Q12 / H92: "I want the penetration like counter strike"; the TF-only guns:
+"Take the nearest"); design hostage-rescue-p15ct/proposal.md section 2 (K1) and D7 (K1, R7). Reverses P15bv.3 Q-PEN.
+Depends on: none (can run in parallel with 39)
+Single-player / multiplayer: both, identically (armour is one shared rule; SP/MP parity).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player, I want body armour to stop as much of a bullet as it does in Counter-Strike, weapon by weapon, so that an armoured enemy
+dies from a believable number of hits instead of being nearly impossible to kill.
+
+Acceptance criteria
+- Given an armoured player (Kevlar, or Kevlar + Helmet for the head) hit by a bullet on an armoured hit group, then the share of the damage that
+  reaches his health is the Counter-Strike share for that weapon (0.5 x the weapon's Counter-Strike armour ratio, as in Counter-Strike 1.6, never
+  more than the whole damage) and the armour wears as in Counter-Strike; today's flat 1.0 penetration (half to health for every weapon) is gone.
+- Given every gun of the weapon registry, then it has an armour-penetration row whose value is copied from the Counter-Strike 1.6 sources for a
+  Counter-Strike weapon; each TF-only gun (AR-10, Dragunov, MP7, Serbu Super-Shorty, Colt Python, Beretta M9) takes the ratio of its nearest
+  Counter-Strike twin by kind and calibre, the twin named per gun in the task's design and in the evidence (for example the Dragunov takes the
+  G3SG1's).
+- Given a new self-test `TestArmourPenetrationTable`, then it pins every row and fails when a gun of the registry has none (so every new gun must
+  add one); the `TestArmour*` cases that assumed 1.0 are changed to the Counter-Strike values (approved with Q12) and every other armour case
+  keeps passing.
+- Given 100 HP + 100 Kevlar, chest hits at 20 m, then the hits to kill per weapon match the Counter-Strike count for the same damage (for example
+  AK-47 4, M4A1 5, P90 8 per the proposal's section 2), shown in a table in the evidence for every gun class (rifle, SMG, pistol, shotgun,
+  marksman, sniper) in single-player and multiplayer.
+- Given the other damage kinds, then they are unchanged: explosion 2 % absorbed, concussion none, melee 10 %; an unarmoured hit, the hit-group
+  multipliers, the range falloff, the shield and the bots' armour chances are unchanged.
+- Given the test-build overlay `tf_dev_hitboxes <player#>`, then it draws the server's hit boxes of that player over the client's model; screenshots
+  of a human player and a bot standing, running, crouched and crouch-walking, from the front and the side, show whether they line up. If they do
+  not line up, the evidence says where, and the human is told so that a fix task can follow (the fix is not part of this task).
+
+Edge cases: the hit that uses up the last armour points (the rest goes to health as in Counter-Strike); a shotgun shot (each pellet is one hit); a
+head hit without a helmet (no armour on the head); a ratio that would give more than the whole damage to health (capped); a dev weapon or a tool
+with no bullet (no row needed, the test lists what it skips); hostage NPCs (no armour) and zombies (no armour) unchanged.
+
+Out of scope: giving bots less armour (the alternative of Q12, not chosen); the sustained-accuracy rule (Q13 kept); fixing misplaced hit boxes;
+grenade, C4 and knife damage.
