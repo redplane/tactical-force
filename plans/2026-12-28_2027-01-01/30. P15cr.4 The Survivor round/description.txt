@@ -1,0 +1,38 @@
+P15cr.4: The Survivor round (Must)
+
+Feature: F13 (P15cr.4) in features.md, section P15cr.
+Source: zombie-survivor-p15cr/goal.md, APPROVED by the human 2026-12-29 (all 18 defaults; Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). Human: "Go ahead and I only care about the final result" (standing authorisation: this division is approved).
+Depends on: none (the healing and skill rules of task 27 apply to its zombies once both are merged; it does not wait for 27).
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree (human: "Make sure to work on different worktrees"); never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player of a Zombie match, I want rounds where a few unstoppable survivors with endless ammunition hold out against
+everybody else as zombies, so that Zombie has a second, different kind of round.
+
+Acceptance criteria
+- Given the host's zombie type is Survivor, when the 20 s countdown ends with at least 2 living players, then the survivor count is 1 for 2-8
+  living players, 2 for 9-15, 3 for 16-29, 4 from 30, picked at random preferring players who were not survivors in the previous round;
+  every other living player becomes a zombie in place with 2500 health (no first-zombie bonus).
+- Given fewer than 2 living players, then "Waiting for players" shows as in Classic.
+- Given the countdown of a Survivor round, then the centre text reads "Survivors are chosen in N"; at the pick each player sees "You are a
+  SURVIVOR" or "You are a ZOMBIE" for 3 s; the scoreboard names the sides Survivor and Zombie.
+- Given a zombie hits a survivor, then the survivor is damaged like a knife hit (slash 35, stab up to 80; armour takes 10 %), never infected;
+  a killed survivor stays dead (spectates) and does not become a zombie; the kill feed uses the zombie hand icon and the zombie gets the frag.
+- Given a killed zombie, then he waits for the next round (no respawn).
+- Given a survivor, then he keeps his loadout (the shield removed, as in every Zombie round), has 100 HP and his loadout's armour; the reserve of
+  every gun he carries (also picked up) never goes down (reloads take their time, the HUD shows the reserve as unlimited); grenades are not
+  unlimited; bought magazines make no difference.
+- Given every survivor dead (or disconnected), then the Zombies win; every zombie dead -> the Survivors win; the clock (3:00 unless the host
+  set a time) runs out with a survivor alive -> the Survivors win; the Classic win sounds and pictures are used.
+- Given a player joins after the pick, then he spectates until the next round; before the pick he spawns as a human candidate.
+- Given zombies of a Survivor round, then the healing cap, the free sprint, the knockback, the blink and the speeds are those of Classic.
+- Given bots, then survivor bots play the human side's tactics with the unlimited reserve and zombie bots hunt the survivors.
+- Given Classic (the host's zombie type Classic), then the round is exactly as today.
+- Logs (`TFZOMBIE` lines for the type, the pick, the wins) and test-build stages let an evidence run check every item.
+
+Edge cases: the last survivor disconnecting ends the round at once; a survivor killed by the world counts as dead; 2 players gives 1 vs 1;
+the previous round's survivors fill in only when too few others remain.
+
+Out of scope: Mix and choosing the type in menus (F14); new models or weapons for survivors.

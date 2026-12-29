@@ -1,0 +1,30 @@
+P15cr.3: Buying extra magazines in the loadout (Must)
+
+Feature: F12 (P15cr.3) in features.md, section P15cr.
+Source: zombie-survivor-p15cr/goal.md, APPROVED by the human 2026-12-29 (all 18 defaults; Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). Human: "Go ahead and I only care about the final result" (standing authorisation: this division is approved).
+Depends on: 28 (P15cr.2: the spare counts per weapon kind and the carry limits).
+Single-player / multiplayer: Single-player AND multiplayer (SP/MP parity); evidence covers both, including a loadout with both slots holding extra magazines.
+Worktree: built in its own git worktree (human: "Make sure to work on different worktrees"); never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a human player, I want to spend loadout points on extra magazines for my primary and secondary weapon, so that I can trade
+weapons or armour for more ammunition.
+
+Acceptance criteria
+- Given the loadout screen, then the Equipment tab shows two rows, Primary magazines and Secondary magazines, each with +/- buttons
+  like the grenade count, starting at +0.
+- Given a weapon in the slot, then each extra magazine costs: pistol 1, SMG 2 (TMP included), rifle 3, marksman rifle 3, sniper rifle 4,
+  Primary shotgun 2, Serbu 1; the cost counts against the same 10-point budget as weapons, grenades and armour; + is refused when the points
+  are not enough (no other limit).
+- Given no weapon in the slot, then its magazine row is greyed at +0.
+- Given the player changes or removes the weapon in a slot, then that slot's extra magazines go back to 0.
+- Given the slot's row, then it shows the weapon with its spare total (for example "AK-47 - 2 + 1 spare magazines").
+- Given a saved profile, then the counts are saved and load again; an older profile loads with +0; a profile over budget is refused as today.
+- Given a human spawns (or changes loadout near his spawn), then his spare magazines are the free count of F11 plus the bought ones, and his
+  carry limit rises with them.
+- Given a weapon of the slot is cleared at spawn (a hostage-round or VIP ban, fy_ / aim_), then its bought magazines give nothing.
+- Given single-player and multiplayer, then both behave the same.
+- A self-test pins every magazine cost (as `TestLoadoutCosts` pins the weapon costs).
+
+Out of scope: a bigger budget; bot loadouts; magazines for grenades, the knife or the shield.

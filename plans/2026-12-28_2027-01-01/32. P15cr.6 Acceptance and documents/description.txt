@@ -1,0 +1,17 @@
+P15cr.6: Acceptance and documents (Must)
+
+Feature: F15 (P15cr.6) in features.md, section P15cr.
+Source: zombie-survivor-p15cr/goal.md, APPROVED by the human 2026-12-29 (all 18 defaults; Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). Human: "Go ahead and I only care about the final result" (standing authorisation: this division is approved).
+Depends on: 27, 28, 29, 30, 31.
+Single-player / multiplayer: Single-player and multiplayer (the magazine rule); Zombie parts multiplayer only.
+Worktree: built in its own git worktree (human: "Make sure to work on different worktrees"); never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+
+Acceptance criteria
+- Every item of F10-F14 shown together with bots: Classic, Survivor and Mix matches (MP), the vote and Create Server, and the magazine rule in
+  single-player and multiplayer (test build); a real-build smoke run clean.
+- CLAUDE.md, the agent wiring blocks and `TACTICAL_FORCE.md` updated: the Zombie sections (type, Survivor, heal cap, free sprint) and a new
+  rule "New weapon -> its magazine kind" (spare count and extra-magazine cost) next to the loadout catalogue rule.

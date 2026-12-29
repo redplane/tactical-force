@@ -295,3 +295,171 @@ acceptance criteria in each `description.txt`:
 | 25 | P15cq.11 | Acceptance and documents | all | Must |
 
 Nothing open: H78 (the hunters may shoot the Special Force leader or the hostage he leads) and H79 (guards lead strays home) resolved by the human 2026-12-28.
+
+## P15cr: Zombie Survivor, zombie healing and the free sprint, spare and bought magazines (APPROVED by the human 2026-12-29)
+
+Source: `zombie-survivor-p15cr/goal.md` (18 of 18 questions resolved; every default approved, Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). The human: "Go ahead and I only care about the final result": this division is approved under that authorisation.
+Everything Zombie is multiplayer only (as today). The magazine rule is a gameplay rule outside Zombie, so it is built and shown in
+**single-player and multiplayer** (SP/MP parity). Every task is built in its own worktree; evidence uses the test build, every PR also gets a
+real-build smoke run; agent runs set `TF_LOADOUT_DIR` to a scratch folder.
+
+### F10 (P15cr.1) Zombie healing up to half health and a free sprint with a screen effect — Must
+
+**User story:** As a zombie player, I want my sprint to cost nothing and to feel fast on my screen, and as a human player I want a wounded zombie
+to recover only part of his health, so that zombies cannot sit out damage and the sprint is a clear, free burst.
+
+**Acceptance criteria**
+- Given a living zombie of a Live Zombie round (Classic or Survivor) whose health is below half of his start health, when he is still, has not
+  attacked and has not been hurt for 3 s, then he regains 300 HP every 3 s, never above half of his start health (start 2500: from 1100 he
+  stops at 1250; a first zombie with 5000 stops at 2500).
+- Given a zombie at or above half of his start health, then he never heals.
+- Given the red low-health blink (below 20 % of the start health), then it is unchanged.
+- Given a living zombie with any health (also 1 HP), when he presses the skill key with the skill ready, then the sprint starts (275 u/s, 10 s,
+  20 s cooldown after it ends) and his health does not change; "NOT ENOUGH HEALTH" never shows; the press does not block his healing.
+- Given the sprint starts, then on his own screen the view widens by 15 degrees over 0.3 s and light speed streaks show at the screen edges;
+  when it ends (time out, death, round end, turning human) the view narrows back over 0.5 s and the streaks fade: the screen is exactly as before.
+- Given a spectator watching that zombie in first person, then he sees the same effect; every other player sees nothing new (the sprint sound
+  stays).
+- Given a zombie bot, then it sprints whenever the sprint helps it, whatever its health.
+- Given any other game play or single-player, then nothing changes.
+
+**Edge cases:** the sprint effect never stacks with a scope or other FOV change left behind (a zombie has none; the view returns to the player's
+own FOV setting); a round that ends during the sprint leaves no wide view on the next round; the heal cap uses the start health of the current
+zombie life (a new infection starts again at 2500).
+
+**Out of scope:** new skills, the sprint's speed, duration or cooldown.
+
+### F11 (P15cr.2) Spare magazines at spawn and per-ammo carry limits — Must
+
+**User story:** As a human player, I want to start with a small, fixed number of spare magazines for my weapons, so that ammunition is limited
+and worth planning.
+
+**Acceptance criteria**
+- Given a human spawns with a loaded gun, then his reserve of its ammo type is the gun's **spare magazines x its magazine size**: rifle 2
+  (AK-47, FAMAS G2, Galil, M4A1, SG 552), marksman rifle 2 (AUG A3), sniper rifle 2 (AWP, Scout, AR-10, Dragunov), SMG 3 (MAC-10, MP5, MP7,
+  P90, UMP-45, TMP), pistol 5 (HK USP, Colt Python with a magazine of 6, Glock 18, Desert Eagle, Five Seven, Beretta M9, P228), Primary
+  shotgun 3 full tubes (M3 24, XM1014 21 shells), Serbu 5 full tubes (15 shells). The gun itself is loaded as today (the spare count does not
+  include the magazine in the gun).
+- Given two carried weapons share an ammo type (USP and UMP-45: .45 ACP), then the reserve is the sum of what each brings (5 x 12 + 3 x 25 =
+  135) and both use it.
+- Given a human's reserve, then his carry limit of that ammo type is what his loadout gave at spawn: an ammo box or a dropped gun of that type
+  refills only up to it.
+- Given a human picks up a gun whose ammo type his loadout did not give, then his limit for that type rises by that gun's default spare
+  magazines (a picked-up AK-47: at most 60 rounds more).
+- Given grenades, the knife, the shield or the C4, then nothing changes.
+- Given a bot, then it keeps today's full reserve and today's limits in every game play.
+- Given a human in any game play (Default, Team Deathmatch, Free For All, Ghost, Classic Zombie, a hostage round, the VIP's kit) and in
+  single-player, then the same amounts apply; on fy_ / aim_ maps only the melee weapon is given (unchanged).
+- Given a new weapon is added later, then it must have its kind's spare count (a self-test fails for a gun with no entry).
+
+**Edge cases:** a loadout whose weapon is cleared at spawn (hostage-round bans, fy_ / aim_) brings no reserve; the test-build `give` and
+`tf_test_give` keep working for evidence; a weapon dropped and picked up again does not add more limit than its first time.
+
+**Out of scope:** buying extra magazines (F12), survivors' unlimited reserve (F13).
+
+### F12 (P15cr.3) Buying extra magazines in the loadout — Must
+
+**User story:** As a human player, I want to spend loadout points on extra magazines for my primary and secondary weapon, so that I can trade
+weapons or armour for more ammunition.
+
+**Acceptance criteria**
+- Given the loadout screen, then the Equipment tab shows two rows, **Primary magazines** and **Secondary magazines**, each with +/- buttons
+  like the grenade count, starting at +0.
+- Given a weapon in the slot, then each extra magazine costs: pistol 1, SMG 2 (TMP included), rifle 3, marksman rifle 3, sniper rifle 4,
+  Primary shotgun 2, Serbu 1; the cost counts against the same 10-point budget as weapons, grenades and armour; + is refused when the points
+  are not enough (no other limit).
+- Given no weapon in the slot, then its magazine row is greyed at +0.
+- Given the player changes or removes the weapon in a slot, then that slot's extra magazines go back to 0.
+- Given the slot's row, then it shows the weapon with its spare total (for example "AK-47 - 2 + 1 spare magazines").
+- Given a saved profile, then the counts are saved and load again; an older profile loads with +0; a profile over budget is refused as today.
+- Given a human spawns (or changes loadout near his spawn), then his spare magazines are the free count of F11 plus the bought ones, and his
+  carry limit rises with them.
+- Given a weapon of the slot is cleared at spawn (a hostage-round or VIP ban, fy_ / aim_), then its bought magazines give nothing.
+- Given single-player and multiplayer, then both behave the same.
+- A self-test pins every magazine cost (as `TestLoadoutCosts` pins the weapon costs).
+
+**Out of scope:** a bigger budget; bot loadouts; magazines for grenades, the knife or the shield.
+
+### F13 (P15cr.4) The Survivor round — Must
+
+**User story:** As a player of a Zombie match, I want rounds where a few unstoppable survivors with endless ammunition hold out against
+everybody else as zombies, so that Zombie has a second, different kind of round.
+
+**Acceptance criteria**
+- Given the host's zombie type is Survivor, when the 20 s countdown ends with at least 2 living players, then the survivor count is 1 for 2-8
+  living players, 2 for 9-15, 3 for 16-29, 4 from 30, picked at random preferring players who were not survivors in the previous round;
+  every other living player becomes a zombie in place with 2500 health (no first-zombie bonus).
+- Given fewer than 2 living players, then "Waiting for players" shows as in Classic.
+- Given the countdown of a Survivor round, then the centre text reads "Survivors are chosen in N"; at the pick each player sees "You are a
+  SURVIVOR" or "You are a ZOMBIE" for 3 s; the scoreboard names the sides Survivor and Zombie.
+- Given a zombie hits a survivor, then the survivor is damaged like a knife hit (slash 35, stab up to 80; armour takes 10 %), never infected;
+  a killed survivor stays dead (spectates) and does not become a zombie; the kill feed uses the zombie hand icon and the zombie gets the frag.
+- Given a killed zombie, then he waits for the next round (no respawn).
+- Given a survivor, then he keeps his loadout (the shield removed, as in every Zombie round), has 100 HP and his loadout's armour; the reserve of
+  every gun he carries (also picked up) never goes down (reloads take their time, the HUD shows the reserve as unlimited); grenades are not
+  unlimited; bought magazines make no difference.
+- Given every survivor dead (or disconnected), then the Zombies win; every zombie dead -> the Survivors win; the clock (3:00 unless the host
+  set a time) runs out with a survivor alive -> the Survivors win; the Classic win sounds and pictures are used.
+- Given a player joins after the pick, then he spectates until the next round; before the pick he spawns as a human candidate.
+- Given zombies of a Survivor round, then the healing cap, the free sprint, the knockback, the blink and the speeds are those of Classic.
+- Given bots, then survivor bots play the human side's tactics with the unlimited reserve and zombie bots hunt the survivors.
+- Given Classic (the host's zombie type Classic), then the round is exactly as today.
+- Logs (`TFZOMBIE` lines for the type, the pick, the wins) and test-build stages let an evidence run check every item.
+
+**Edge cases:** the last survivor disconnecting ends the round at once; a survivor killed by the world counts as dead; 2 players gives 1 vs 1;
+the previous round's survivors fill in only when too few others remain.
+
+**Out of scope:** Mix and choosing the type in menus (F14); new models or weapons for survivors.
+
+### F14 (P15cr.5) Classic, Survivor or Mix: Create Server, the vote and the server list — Must
+
+**User story:** As a host and as a voter, I want to choose Classic, Survivor or Mix for a Zombie match, so that we play the kind of zombie
+rounds we like.
+
+**Acceptance criteria**
+- Given Create Server with Zombie as the game play, then a row "Zombie type: Classic / Survivor / Mix" shows (hidden for other game plays),
+  Classic by default, remembered like the other rows, and used for every map reached without a vote; a dedicated server sets it in its config.
+- Given Mix, when each round starts, then the server picks Classic or Survivor 50 / 50, independently each round, and announces it to every
+  player during the countdown ("Classic round" / "Survivor round").
+- Given the end-of-match vote's Game play stage, when a voter clicks Zombie, then a second row of tiles Classic, Survivor, Mix shows under it
+  (same stage, same 10 s); Zombie wins on its total votes as today; if it wins, the kind with the most votes among the Zombie voters wins (tie
+  at random; a Zombie voter with no kind counts for Mix); a Zombie voter counts as voted for the early close only after picking a kind; the
+  result reads "Zombie (Survivor)" and so on; the voted kind applies to the voted map only (the map after it uses the host's setting).
+- Given the server list, then a Zombie server shows "Zombie (Classic)", "Zombie (Survivor)" or "Zombie (Mix)".
+- Given bots, then they never vote. Single-player is unaffected.
+
+**Edge cases:** a Zombie vote when no zombie map is installed (Zombie is not offered, as today); an older client in the list still sees
+"Zombie".
+
+**Out of scope:** per-round voting; any other game play.
+
+### F15 (P15cr.6) Acceptance and documents — Must
+
+**User story:** As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+
+**Acceptance criteria**
+- Every item of F10-F14 shown together with bots: Classic, Survivor and Mix matches (MP), the vote and Create Server, and the magazine rule in
+  single-player and multiplayer (test build); a real-build smoke run clean.
+- CLAUDE.md, the agent wiring blocks and `TACTICAL_FORCE.md` updated: the Zombie sections (type, Survivor, heal cap, free sprint) and a new
+  rule "New weapon -> its magazine kind" (spare count and extra-magazine cost) next to the loadout catalogue rule.
+
+### Priority and order (P15cr)
+
+| Task | Feature | Title | Depends on | MoSCoW |
+|---|---|---|---|---|
+| 27 | F10 (P15cr.1) | Zombie healing up to half health and a free sprint with a screen effect | none | Must |
+| 28 | F11 (P15cr.2) | Spare magazines at spawn and per-ammo carry limits | none | Must |
+| 29 | F12 (P15cr.3) | Buying extra magazines in the loadout | 28 | Must |
+| 30 | F13 (P15cr.4) | The Survivor round | none (uses 27's rules once merged; 28 not needed) | Must |
+| 31 | F14 (P15cr.5) | Classic, Survivor or Mix: Create Server, the vote and the server list | 30 | Must |
+| 32 | F15 (P15cr.6) | Acceptance and documents | 27-31 | Must |
+
+Parallel lanes (separate worktrees): **27**, **28 -> 29** and **30 -> 31** can run at the same time. 30 does not wait for 27: its zombies use
+whatever healing and skill rules are in the fork when it merges (the shared rule applies to both kinds). 31 needs the zombie-type host setting
+that 30 adds; its menu and vote parts may start once the architecture names that setting. 29 needs 28's per-weapon spare counts and carry
+limits. Merge conflicts in the shared Zombie files (27 and 30) are resolved by whichever lands second.
+
+### Open questions (P15cr)
+
+None: all 18 resolved by the human 2026-12-29.
