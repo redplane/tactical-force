@@ -1,0 +1,29 @@
+P15cr.5: Classic, Survivor or Mix in Create Server and the vote (Must)
+
+Feature: F14 (P15cr.5) in features.md, section P15cr.
+Source: zombie-survivor-p15cr/goal.md, APPROVED by the human 2026-12-29 (all 18 defaults; Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). Human: "Go ahead and I only care about the final result" (standing authorisation: this division is approved).
+Depends on: 30 (P15cr.4: the zombie-type host setting and the Survivor round); the menu and vote parts may start once the architecture names the setting.
+Single-player / multiplayer: Multiplayer only (Create Server, the vote and the Zombie match); single-player unaffected.
+Worktree: built in its own git worktree (human: "Make sure to work on different worktrees"); never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a host and as a voter, I want to choose Classic, Survivor or Mix for a Zombie match, so that we play the kind of zombie
+rounds we like.
+
+Acceptance criteria
+- Given Create Server with Zombie as the game play, then a row "Zombie type: Classic / Survivor / Mix" shows (hidden for other game plays),
+  Classic by default, remembered like the other rows, and used for every map reached without a vote; a dedicated server sets it in its config.
+- Given Mix, when each round starts, then the server picks Classic or Survivor 50 / 50, independently each round, and announces it to every
+  player during the countdown ("Classic round" / "Survivor round").
+- Given the end-of-match vote's Game play stage, when a voter clicks Zombie, then a second row of tiles Classic, Survivor, Mix shows under it
+  (same stage, same 10 s); Zombie wins on its total votes as today; if it wins, the kind with the most votes among the Zombie voters wins (tie
+  at random; a Zombie voter with no kind counts for Mix); a Zombie voter counts as voted for the early close only after picking a kind; the
+  result reads "Zombie (Survivor)" and so on; the voted kind applies to the voted map only (the map after it uses the host's setting).
+- Given the server list, then a Zombie server shows "Zombie (Classic)", "Zombie (Survivor)" or "Zombie (Mix)".
+- Given bots, then they never vote. Single-player is unaffected.
+
+Edge cases: a Zombie vote when no zombie map is installed (Zombie is not offered, as today); an older client in the list still sees
+"Zombie".
+
+Out of scope: per-round voting; any other game play.

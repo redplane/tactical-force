@@ -1,0 +1,33 @@
+P15cr.1: Zombie healing up to half health and a free sprint (Must)
+
+Feature: F10 (P15cr.1) in features.md, section P15cr.
+Source: zombie-survivor-p15cr/goal.md, APPROVED by the human 2026-12-29 (all 18 defaults; Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). Human: "Go ahead and I only care about the final result" (standing authorisation: this division is approved).
+Depends on: none.
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer); single-player and the other game plays are unchanged, shown by a check.
+Worktree: built in its own git worktree (human: "Make sure to work on different worktrees"); never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a zombie player, I want my sprint to cost nothing and to feel fast on my screen, and as a human player I want a wounded zombie
+to recover only part of his health, so that zombies cannot sit out damage and the sprint is a clear, free burst.
+
+Acceptance criteria
+- Given a living zombie of a Live Zombie round (Classic or Survivor) whose health is below half of his start health, when he is still, has not
+  attacked and has not been hurt for 3 s, then he regains 300 HP every 3 s, never above half of his start health (start 2500: from 1100 he
+  stops at 1250; a first zombie with 5000 stops at 2500).
+- Given a zombie at or above half of his start health, then he never heals.
+- Given the red low-health blink (below 20 % of the start health), then it is unchanged.
+- Given a living zombie with any health (also 1 HP), when he presses the skill key with the skill ready, then the sprint starts (275 u/s, 10 s,
+  20 s cooldown after it ends) and his health does not change; "NOT ENOUGH HEALTH" never shows; the press does not block his healing.
+- Given the sprint starts, then on his own screen the view widens by 15 degrees over 0.3 s and light speed streaks show at the screen edges;
+  when it ends (time out, death, round end, turning human) the view narrows back over 0.5 s and the streaks fade: the screen is exactly as before.
+- Given a spectator watching that zombie in first person, then he sees the same effect; every other player sees nothing new (the sprint sound
+  stays).
+- Given a zombie bot, then it sprints whenever the sprint helps it, whatever its health.
+- Given any other game play or single-player, then nothing changes.
+
+Edge cases: the sprint effect never stacks with a scope or other FOV change left behind (a zombie has none; the view returns to the player's
+own FOV setting); a round that ends during the sprint leaves no wide view on the next round; the heal cap uses the start health of the current
+zombie life (a new infection starts again at 2500).
+
+Out of scope: new skills, the sprint's speed, duration or cooldown.

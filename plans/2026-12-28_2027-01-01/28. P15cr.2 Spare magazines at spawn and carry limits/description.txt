@@ -1,0 +1,35 @@
+P15cr.2: Spare magazines at spawn and carry limits (Must)
+
+Feature: F11 (P15cr.2) in features.md, section P15cr.
+Source: zombie-survivor-p15cr/goal.md, APPROVED by the human 2026-12-29 (all 18 defaults; Q13 changed: extra magazine costs rifle 3,
+marksman 3, sniper 4). Human: "Go ahead and I only care about the final result" (standing authorisation: this division is approved).
+Depends on: none.
+Single-player / multiplayer: Single-player AND multiplayer (a gameplay rule outside Zombie: SP/MP parity); acceptance, self-tests and evidence cover both, including a loadout with two weapons that share one ammo type.
+Worktree: built in its own git worktree (human: "Make sure to work on different worktrees"); never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a human player, I want to start with a small, fixed number of spare magazines for my weapons, so that ammunition is limited
+and worth planning.
+
+Acceptance criteria
+- Given a human spawns with a loaded gun, then his reserve of its ammo type is the gun's spare magazines x its magazine size: rifle 2
+  (AK-47, FAMAS G2, Galil, M4A1, SG 552), marksman rifle 2 (AUG A3), sniper rifle 2 (AWP, Scout, AR-10, Dragunov), SMG 3 (MAC-10, MP5, MP7,
+  P90, UMP-45, TMP), pistol 5 (HK USP, Colt Python with a magazine of 6, Glock 18, Desert Eagle, Five Seven, Beretta M9, P228), Primary
+  shotgun 3 full tubes (M3 24, XM1014 21 shells), Serbu 5 full tubes (15 shells). The gun itself is loaded as today (the spare count does not
+  include the magazine in the gun).
+- Given two carried weapons share an ammo type (USP and UMP-45: .45 ACP), then the reserve is the sum of what each brings (5 x 12 + 3 x 25 =
+  135) and both use it.
+- Given a human's reserve, then his carry limit of that ammo type is what his loadout gave at spawn: an ammo box or a dropped gun of that type
+  refills only up to it.
+- Given a human picks up a gun whose ammo type his loadout did not give, then his limit for that type rises by that gun's default spare
+  magazines (a picked-up AK-47: at most 60 rounds more).
+- Given grenades, the knife, the shield or the C4, then nothing changes.
+- Given a bot, then it keeps today's full reserve and today's limits in every game play.
+- Given a human in any game play (Default, Team Deathmatch, Free For All, Ghost, Classic Zombie, a hostage round, the VIP's kit) and in
+  single-player, then the same amounts apply; on fy_ / aim_ maps only the melee weapon is given (unchanged).
+- Given a new weapon is added later, then it must have its kind's spare count (a self-test fails for a gun with no entry).
+
+Edge cases: a loadout whose weapon is cleared at spawn (hostage-round bans, fy_ / aim_) brings no reserve; the test-build `give` and
+`tf_test_give` keep working for evidence; a weapon dropped and picked up again does not add more limit than its first time.
+
+Out of scope: buying extra magazines (F12), survivors' unlimited reserve (F13).
