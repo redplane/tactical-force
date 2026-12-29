@@ -1,0 +1,46 @@
+P15ct.1: Bots open fire as soon as they can (Must)
+
+Feature: F22 (P15ct.1) in features.md, section P15ct.
+Source: hostage-rescue-p15ct/goal.md, APPROVED by the human 2026-12-29 (Q10 / H90: every game play); design hostage-rescue-p15ct/proposal.md
+section 1 (causes C1-C4) and D6 (R1-R4, R6).
+Depends on: none
+Single-player / multiplayer: Multiplayer only (bots exist only in multiplayer); every game play with bots, not only hostage rounds.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player against or with bots, I want a bot that sees an enemy to shoot as soon as its difficulty allows, so that bots never stand
+and look at each other before opening fire.
+
+Acceptance criteria
+- Given a bot with a rifle that has a target it can aim at, when its wanted fire mode (Burst / Semi / Full-Auto by distance band) differs from the
+  weapon's mode, then it fires in the mode the weapon has and never holds the trigger to switch; it switches the mode only after no enemy has
+  been seen for 1 s (between contacts, and right after the round-start give).
+- Given a bot firing full-auto bursts while moving (closing in, side-stepping, following, walking back to a post, escorting), then the pause after
+  each burst is at most easy 1.0 s, normal 0.6 s, hard 0.35 s, expert 0.2 s; standing still it keeps today's rule (wait for the accuracy to
+  recover, at most 1 s).
+- Given the shared sight-trace budget, then once per second in which any trace was refused a log line
+  `TFBOT trace-budget used=<n> denied=<n> bots=<n>` is printed (real and test build); a refused trace is not a failed sight (the bot keeps what
+  it last knew of that enemy for one more think instead of forgetting it and restarting its reaction delay); each bot's current target gets its
+  trace first every think; the budget is shared fairly between the living bots (not first come, first served); the default budget is 2000 per
+  second, and with 20 bots the bot sight code costs at most 0.2 ms more per frame than before (measured and written in the evidence).
+- Given a Rebel guard (P15cq.9) walking back to its post because its target is beyond the leash, when it sees an enemy within its weapon's useful
+  range, then it shoots at it (by the normal shot rules) while walking back; only the chase beyond the leash is refused.
+- Given a hard or expert bot that first sees an enemy within 30 degrees of where it looks, then it turns to it at its answer-a-hit turn rate
+  (hard 720, expert 900 deg/s); easy and normal bots turn as today. The difficulty's reaction delays (0.50 / 0.35 / 0.22 / 0.12 s) are unchanged.
+- Given the test-build stage `tf_test_botreact <bot#> <target#> rifle|smg|pistol <m> [moving]`, then it logs one
+  `TFBOTREACT first-seen= first-shot= difficulty= weapon= dist= why-held=<none|mode|burst|budget|hostage|leash>` line per contact; an expert bot's
+  first shot comes within its reaction + turn + 0.1 s (about 0.25-0.4 s) of the sighting at 8, 15 and 30 m with a rifle, an SMG and a pistol,
+  standing and moving, with `why-held` none (never mode, burst or budget).
+- Given natural 5 v 5 bot rounds (hostage rounds on cs_office and cs_italy, and one non-hostage team game play, e.g. Team Deathmatch on a de_ map),
+  then the evidence shows the `why-held` counts and the time from first sighting to first shot per difficulty before and after the change, and
+  the mode, burst and budget holds are gone.
+- Self-tests: new `TestModeSwitchNoHold`, `TestBurstPauseMoving`, `TestFirstSightTurn` and a trace-budget sharing test pass; the changed
+  `TestWantedMode`, `tf_test_bottactics ... check mode` and the `TestBotCombat` burst cases (approved by the human with Q10) pass; every other bot
+  self-test keeps passing.
+
+Edge cases: a bot whose target dies or leaves sight in the middle of a mode switch; a bot that reloads or deploys while it has a target; the band
+crossing (8 m) during a fight no longer causes a hold; zombie bots (knife only) are unaffected; with no bot alive nothing is logged; a single bot
+with a full budget share; the teammate-in-line rule and the hostage hold-fire rule still hold fire (that geometry is changed in P15ct.4, not here).
+
+Out of scope: the hostage line-of-fire geometry (R5, P15ct.4); the difficulty table; bot accuracy and aim error; crouching to fire (K4); shield
+bots (K5); the C6 leader who runs past a distant enemy (by design, unchanged).
