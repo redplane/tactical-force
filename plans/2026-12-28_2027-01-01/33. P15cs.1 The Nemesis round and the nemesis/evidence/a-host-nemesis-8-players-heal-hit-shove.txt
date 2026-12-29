@@ -1,0 +1,84 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=nemesis why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE round-kind round=1 kind=nemesis type=nemesis
+TFZOMBIE countdown start round=1 seconds=12
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE speedkey player=1 value=2
+TFZOMBIE zombify player=1 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=8 count=1 nemeses=1 humans=7
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE msg kind=2 maxHealth=10000 health=10000 phase=1
+TFNEMESISTEST pick nemesis=1 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=8 nemeses=1 humans=7 want-nemeses=1
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 20 passed, 0 failed
+TFNEMESISTEST wire nemesis=1 health=10000 max=10000 kind=nemesis
+TFNEMESISTEST ok wire: the TFZombie state went to every living nemesis (read the client's TFZOMBIE msg line)
+tf_test_nemesis: 1 passed, 0 failed
+TFNEMESISTEST heal setup nemesis=1 health=7300 max=10000
+TFNEMESISTEST ok heal setup: the nemesis is hurt, frozen (still) and his heal clock restarted
+tf_test_nemesis: 1 passed, 0 failed
+TFZOMBIE heal player=1 +200 health=7500 cap=7500
+TFNEMESISTEST heal check nemesis=1 health=7500 heals=1 first-at=18.55 expected=7500
+TFNEMESISTEST ok heal check: the health is the expected value (never above 7500 by healing)
+tf_test_nemesis: 1 passed, 0 failed
+TFNEMESISTEST heal setup nemesis=1 health=7500 max=10000
+TFNEMESISTEST ok heal setup: the nemesis is hurt, frozen (still) and his heal clock restarted
+tf_test_nemesis: 1 passed, 0 failed
+TFNEMESISTEST heal check nemesis=1 health=7500 heals=0 first-at=-1.00 expected=7500
+TFNEMESISTEST ok heal check: the health is the expected value (never above 7500 by healing)
+tf_test_nemesis: 1 passed, 0 failed
+TFNEMESISTEST heal setup nemesis=1 health=1900 max=10000
+TFNEMESISTEST ok heal setup: the nemesis is hurt, frozen (still) and his heal clock restarted
+tf_test_nemesis: 1 passed, 0 failed
+TFZOMBIE lowhp player=1 on health=1900 max=10000
+TFZOMBIE heal player=1 +300 health=2200 cap=7500
+TFZOMBIE lowhp player=1 off health=2200 max=10000
+TFZOMBIE heal player=1 +300 health=2500 cap=7500
+TFZOMBIE heal player=1 +300 health=2800 cap=7500
+TFZOMBIE heal player=1 +300 health=3100 cap=7500
+TFZOMBIE heal player=1 +300 health=3400 cap=7500
+TFZOMBIE heal player=1 +300 health=3700 cap=7500
+TFZOMBIE heal player=1 +300 health=4000 cap=7500
+TFZOMBIE heal player=1 +300 health=4300 cap=7500
+TFZOMBIE heal player=1 +300 health=4600 cap=7500
+TFZOMBIE heal player=1 +300 health=4900 cap=7500
+TFZOMBIE heal player=1 +300 health=5200 cap=7500
+TFZOMBIE heal player=1 +300 health=5500 cap=7500
+TFZOMBIE heal player=1 +300 health=5800 cap=7500
+TFNEMESISTEST heal check nemesis=1 health=5800 heals=13 first-at=60.22 expected=-1
+tf_test_nemesis: 0 passed, 0 failed
+TFNEMESISTEST ok hit: the nemesis holds the knife (his hand)
+TFNEMESISTEST hit hand slash=70 stab-max=160 (knife 35 / 80)
+TFNEMESISTEST ok hit: the hand's slash is 70 and its stab up to 160 (double the knife)
+TFMELEE slash p=1 w=knife result=flesh target=2 class=player dist=23.5 hull=0 dmg=63 hp=100->37 cycle=0.400 bot-bonus=0 bot=0 attack2=0
+TFNEMESISTEST hit nemesis=1 human=2 health-lost=63.0 armour-lost=3.5 infected=0 alive=1
+TFNEMESISTEST ok hit: the human is still a human (never infected)
+TFNEMESISTEST ok hit: a slash does 70 damage, armour takes 10 % of melee: about 63 health lost
+TFNEMESISTEST ok hit: the armour absorbed part of it
+TFMELEE stab p=1 w=knife result=flesh target=2 dist=23.5 reach=48.0 elapsed=1.500 progress=1.000 dmg=144 hp=100->-44 bot=0
+TFNEMESISTEST hit stab hit=1 health=-44.0 alive=0
+TFNEMESISTEST ok hit: a full stab kills the human (Kevlar + Helmet)
+TFNEMESISTEST ok hit: the killed human is no zombie and no nemesis
+tf_test_nemesis: 7 passed, 0 failed
+TFZOMBIE shove victim=1 attacker=3 kind=bullet dmg=30.0 push=88.6 before=0.0,0.0,0.0 after=-51.9,71.8,0.0 scale=0.50 stagger=0
+TFNEMESISTEST shove bullet nemesis=1 shoved=1 speed=88.6 stagger-key= staggered=0
+TFNEMESISTEST ok shove: the human's hit shoves the nemesis
+TFNEMESISTEST ok shove: a bullet of 30 pushes 88.6 u/s (half of 177.2)
+TFNEMESISTEST ok shove: a nemesis is never staggered (tfzk is not 1)
+tf_test_nemesis: 3 passed, 0 failed
+TFZOMBIE shove victim=1 attacker=3 kind=bullet dmg=33.0 push=88.6 before=0.0,0.0,0.0 after=-51.9,71.8,0.0 scale=0.50 stagger=0
+TFZOMBIE shove victim=1 attacker=3 kind=explosion dmg=100.0 push=118.1 before=0.0,0.0,0.0 after=-71.8,93.8,0.0 scale=0.50 stagger=0
+TFNEMESISTEST shove blast nemesis=1 shoved=1 speed=118.1 stagger-key= staggered=0
+TFNEMESISTEST ok shove: the human's hit shoves the nemesis
+TFNEMESISTEST ok shove: an explosion of 100 pushes 118.1 u/s (half of 236.2)
+TFNEMESISTEST ok shove: a nemesis is never staggered (tfzk is not 1)
+tf_test_nemesis: 3 passed, 0 failed
+TFZOMBIE shove victim=1 attacker=3 kind=bullet dmg=33.0 push=88.6 before=-3.8,5.0,1.6 after=-53.9,70.3,1.6 scale=0.50 stagger=0

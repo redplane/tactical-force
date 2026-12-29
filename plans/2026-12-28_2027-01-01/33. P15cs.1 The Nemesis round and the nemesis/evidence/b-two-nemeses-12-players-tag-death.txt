@@ -1,0 +1,51 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=nemesis why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE round-kind round=1 kind=nemesis type=nemesis
+TFZOMBIE countdown start round=1 seconds=8
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE speedkey player=1 value=2
+TFZOMBIE zombify player=1 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE speedkey player=9 value=2
+TFZOMBIE zombify player=9 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=11 count=2 nemeses=1,9 humans=9
+TFZOMBIE appear sound=zombie/appear_5.wav
+TFZOMBIE msg kind=2 maxHealth=10000 health=10000 phase=1
+TFNEMESISTEST pick nemesis=1 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick nemesis=9 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=11 nemeses=2 humans=9 want-nemeses=2
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 28 passed, 0 failed
+TFNEMESISTEST stand a=1 b=9
+TFNEMESISTEST ok stand: the second nemesis stands in front of the first
+tf_test_nemesis: 1 passed, 0 failed
+TFZOMBIE shove victim=1 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-25.4,81.8,0.0 scale=0.50 stagger=0
+TFNEMESISTEST ok death: a nemesis's kill icon is the zombie hand
+TFNEMESISTEST ok death: the killed human is dead
+TFNEMESISTEST ok death: he stays on the Human side (never a zombie or a nemesis)
+TFNEMESISTEST death human=3 alive=0 zombie=0 team=2
+tf_test_nemesis: 3 passed, 0 failed
+TFZOMBIE shove victim=1 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-25.4,81.8,0.0 scale=0.50 stagger=0
+TFZOMBIE shove victim=1 attacker=7 kind=bullet dmg=29.0 push=85.6 before=0.0,0.0,0.0 after=-25.4,81.8,0.0 scale=0.50 stagger=0
+TFZOMBIE shove-skip player=1 why=ledge
+TFZOMBIE shove-skip player=1 why=ledge
+TFNEMESISTEST ok death: a nemesis's kill icon is the zombie hand
+TFNEMESISTEST ok death: the killed human is dead
+TFNEMESISTEST ok death: he stays on the Human side (never a zombie or a nemesis)
+TFNEMESISTEST death human=4 alive=0 zombie=0 team=2
+TFZOMBIE shove-skip player=1 why=ledge
+TFZOMBIE speedkey player=1 value=0
+TFNEMESISTEST ok death: a human who kills a nemesis gets +1 frag
+TFNEMESISTEST death nemesis=1 alive=0 frags 0->1
+tf_test_nemesis: 4 passed, 0 failed
+TFZOMBIE msg kind=2 maxHealth=-1 health=-1 phase=3

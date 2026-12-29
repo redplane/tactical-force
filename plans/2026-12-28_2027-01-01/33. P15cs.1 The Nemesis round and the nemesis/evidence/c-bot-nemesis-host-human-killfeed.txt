@@ -1,0 +1,27 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=nemesis why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE round-kind round=1 kind=nemesis type=nemesis
+TFZOMBIE countdown start round=1 seconds=8
+TFZOMBIE maxspeed raised from=270 to=275
+TFZOMBIE speedkey player=2 value=2
+TFZOMBIE zombify player=2 class=zombie-classic health=10000 why=nemesis
+TFZOMBIE nemesis-select living=8 count=1 nemeses=2 humans=7
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFNEMESISTEST pick nemesis=2 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST ok pick: a nemesis starts with 10000 HP whatever the player count
+TFNEMESISTEST ok pick: a nemesis has no armour
+TFNEMESISTEST ok pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST ok pick: a nemesis is on the Zombie side
+TFNEMESISTEST pick living=8 nemeses=1 humans=7 want-nemeses=1
+TFNEMESISTEST ok pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+TFNEMESISTEST ok pick: every living player is a nemesis or a human (no ordinary zombie)
+tf_test_nemesis: 20 passed, 0 failed
+TFNEMESISTEST ok death: a nemesis's kill icon is the zombie hand
+TFNEMESISTEST ok death: the killed human is dead
+TFNEMESISTEST ok death: he stays on the Human side (never a zombie or a nemesis)
+TFNEMESISTEST death human=1 alive=0 zombie=0 team=2
+tf_test_nemesis: 3 passed, 0 failed
+TFZOMBIE shove victim=2 attacker=6 kind=bullet dmg=11.0 push=32.5 before=62.8,-250.8,0.0 after=77.2,28.6,0.0 scale=0.50 stagger=0
+TFZOMBIE shove victim=2 attacker=6 kind=bullet dmg=28.0 push=82.7 before=-28.4,-248.6,0.0 after=-5.8,83.3,0.0 scale=0.50 stagger=0
