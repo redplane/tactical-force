@@ -1,0 +1,69 @@
+tf_bot_selftest: 2196 passed, 0 failed
+PASS mode switch: with the target in sight the bot never holds fire and never presses
+PASS mode switch: no enemy for 0.5 s: no press yet
+PASS mode switch: no enemy for 1.0 s: the first press, the fire is never held
+PASS mode switch: the next press waits kModeSwitchRetry
+PASS mode switch: pressed again after 0.6 s
+PASS mode switch: a target in sight abandons the switch, no press
+PASS mode switch: the wanted mode reached ends it with Ok
+PASS mode switch: already in the wanted mode with no switch active: nothing
+PASS mode switch: under 1.5 s no give-up
+PASS mode switch: 1.5 s without success gives up
+PASS mode switch: no press during the 3 s cooldown
+PASS mode switch: pressing is allowed again after the cooldown
+PASS mode switch: a deploy or reload block restarts the give-up clock
+PASS mode switch: an unsupported wanted mode does nothing
+PASS mode switch: wanted 0 does nothing
+PASS mode switch: a weapon change ends the switch
+PASS mode switch: after a weapon change a fresh switch starts for the new weapon
+PASS burst pause: moving 1.0 / 0.6 / 0.35 / 0.2 s by difficulty
+PASS burst pause: standing still 1.0 s for every difficulty
+PASS burst pause: an invalid difficulty gives normal
+PASS burst pause: waited 0.19 of 0.2: still waiting
+PASS burst pause: waited 0.2: fires
+PASS burst pause: the default max pause keeps the 1 s rule
+PASS burst pause: the default max pause ends at 1 s
+PASS trace budget: 2000 for 20 bots is 100 each
+PASS trace budget: 0 bots counts as 1
+PASS trace budget: the share is at least 3
+PASS trace budget: a bot over its share is refused (100 granted, 50 denied)
+PASS trace budget: another bot still gets its traces
+PASS trace budget: a priority trace is granted over the share
+PASS trace budget: denials and use counted (priority is used, not denied)
+PASS trace budget: the window holds inside 1 s
+PASS trace budget: no closed window inside 1 s
+PASS trace budget: a new window after 1 s resets the counts and the shares
+PASS trace budget: the closed window with denials is reported with its numbers
+PASS trace budget: reported once
+PASS trace budget: a closed window without a denial is not reported
+PASS trace budget: a time that went backwards starts a new window
+PASS trace budget: the old first-come rule grants the whole budget to one bot
+PASS keep: a fresh Seen entry is kept once
+PASS keep: the time is refreshed, the position and firstSeen are not
+PASS keep: a second keep in a row is refused
+PASS keep: a Note resets it
+PASS keep: the firstSeen survives (the reaction delay does not run again)
+PASS keep: a stale entry is not kept
+PASS keep: a non-Seen or unknown entry is not kept
+PASS keep: CanAimAt after a keep uses the original firstSeen
+PASS keep: the reaction delay still counts from the first sighting
+PASS first sight turn: hard 2.0, expert 1.67 inside 30 degrees and 1 s
+PASS first sight turn: 30 degrees counts, 30.1 does not
+PASS first sight turn: after 1 s the scale is 1
+PASS first sight turn: after the first shot the scale is 1
+PASS first sight turn: easy and normal turn as today
+PASS first sight turn: NaN input gives 1
+PASS hold log: nothing held gives none
+PASS hold log: reaction and turn are never dominant
+PASS hold log: the reason held longest wins
+PASS hold log: a None note changes nothing
+PASS hold log: the first shot is recorded once
+PASS hold log: Begin clears the contact
+PASS hold log: names none reaction turn mode burst
+PASS hold log: names budget hostage teammate leash other
+PASS hold log: names zoom tap release frozen
+PASS hold log: names nogun and an unknown value is other
+PASS keep route: a route that is not distinct from a kept one is dropped
+PASS keep route: 2.5 x the main length is the edge (2.51 x is not)
+PASS keep route: a route as short as the main one (or shorter) is kept when distinct
+PASS keep route: the constants (3 routes, 25 % shared, 2.5 x)

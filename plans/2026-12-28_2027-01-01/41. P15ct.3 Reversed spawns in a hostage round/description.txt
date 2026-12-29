@@ -1,0 +1,75 @@
+P15ct.3: Reversed spawns in a hostage round (Must)
+
+Feature: F24 (P15ct.3) in features.md, section P15ct.
+Source: hostage-rescue-p15ct/goal.md, APPROVED by the human 2026-12-29 (Q1-Q6, Q14, Q15 / H81-H86, H94, H95: defaults); design
+hostage-rescue-p15ct/proposal.md section 3 and D1-D3. Overrides the hostage-round team spawns (P15c, H1-H3) and rewords H29.
+Depends on: none (can run in parallel with 39 and 40)
+Single-player / multiplayer: Multiplayer only (the hostage round is multiplayer only, H3; single-player removes the hostages and is unchanged).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player of a hostage round, I want Special Force to start beside the hostages and the Rebels at random places near the rescue
+zone, so that Special Force must escort the hostages to the zone through the Rebels.
+
+Acceptance criteria
+- Given a hostage round (Default or Ghost on a cs_ map, or `tf_mode hostage` on any map) on a map with at least one hostage, then every Special
+  Force player (human and bot) spawns at the map's Rebel spawn points (`info_player_deathmatch`, beside the hostages) and every Rebel (human and
+  bot; the ghosts in Ghost) spawns at a Rebel point near a rescue zone.
+- Given a map with no hostage, or any other game play (Team Deathmatch, Free For All, Zombie, classic, bomb defuse, VIP), then the spawns are
+  exactly as today.
+- Given the Rebel points of a map, then they are built once per map load from these sources in order (8 usable points is the "too few"
+  threshold): (1) our hostage spawn file `maps/<map>.hostage-spawns.cfg` (the CSDM line format, team column 1 = Rebel), used as is when it is
+  valid; (2) the CSDM spawn file's points within 25 m (flat, at most 3 m up or down) of a rescue zone; (3) when sources 1 + 2 give fewer than 8,
+  points generated at map load (navigation nodes from the navigation source the map uses, waypoints always win, and random floor samples near
+  the zone, each checked: a standing player fits, a floor under it, not on a ledge, not in water, slime, lava or sky, not in a hurt trigger,
+  reachable, at least 96 u apart), filling up to 12, then saved to `maps/<map>.hostage-spawns.cfg` in the game folder (marked generated, with
+  every point the build used); (4) the map's `info_player_start` points, only when the generator cannot reach 8. A point is never inside a rescue
+  zone and never within 2 m of a hostage.
+- Given a generated spawn file, then it is regenerated and overwritten when it no longer matches (the map file changed or was replaced, the
+  rescue zones changed, the file format version changed, the map had no navigation when it was generated and now has, or fewer than 8 of its
+  points are still usable); otherwise it is used as is.
+- Given a hand-recorded spawn file (recorded with the tool, or with no generated mark), then it is never overwritten or regenerated; when it has
+  fewer than 8 usable points the round completes it in memory with the same points on every load, and the file on disk is unchanged.
+- Given the second load of a map whose spawn file was generated on the first load, then the round reads the generated file, uses the same points
+  and does not generate again.
+- Given a generation, then it takes under 50 ms on the slowest map in the evidence, and logs one `TFHOSTAGE spawngen` line (both builds) with
+  the counts, the time, the seed, where it was saved (or `saved=no` and why) and why it ran; a game folder that cannot be written still plays
+  with the same points on every load.
+- Given a Rebel spawns, then he gets a random free point (none taken within 64 u), so Rebels start in different places each round; when every
+  point is taken he gets the least crowded one; nobody is ever spawned inside another player.
+- Given a map whose rescue zone is the fallback (no zone entity), then the fallback zone stays 4 m round the map's `info_player_start` points
+  (now the Rebels' side), never round the new Special Force spawn (H29 reworded).
+- Given team colours, models, names, the round time (5:00), the win rules and the weapon rules of a hostage round, then they are unchanged.
+- Given bot chat that names "our spawn" / "their spawn" and the intermission join spots, then they follow the swapped spawns.
+- Given the test-build commands `tf_dev_hostage_spawn_add`, `_list` and `_save`, then the host can record his position and view as Rebel points and
+  save them to `maps/<map>.hostage-spawns.cfg` (marked hand-recorded); a file is committed under `content/tactical-force/maps/` (our own
+  coordinates, no Valve content) only where the generated points look poor in screenshots (check cs_siege at least), and at least one map shows
+  the file source in the evidence (normally a generated file on its second load).
+- Given each map load, then one line `TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=<zone-file|zone-csdm|zone-gen|ct-spawn>
+  file-kind=<hand|generated|none> points=<n> map=<m>` is logged (real and test build), and with developer 2 one `TFHOSTAGE spawn player= team= source= dist-zone=` line per spawn.
+- Given the test-build stage `tf_test_hostage spawns`, then on cs_office, cs_italy, cs_assault, cs_siege and cs_militia_cz it shows every Rebel
+  within 25 m of a zone and every Special Force player at an `info_player_deathmatch` point, over several rounds, with screenshots of both starts.
+- Given the test-build stage `tf_test_hostage spawngen` on cs_siege, cs_italy, cs_militia_cz and one map whose navigation comes from its waypoint
+  file, then it shows: no file -> generated and saved (at least 8 points, marked generated); a second load -> no generation, the same points;
+  a changed map mark -> regenerated; a hand file of 3 points -> unchanged on disk and the round still has at least 8 points.
+- Self-tests: new `TestHostageSpawnSources` (every source branch, the radius, the inside-zone and near-hostage exclusions), new
+  `TestHostageSpawnGenerate` (the file mark, when a generated file is still valid, the sample ring, the selection with its spacing, the 12
+  target and a stable seed, the build order with a hand file) and `TestSpawnClassFor` (hostage mode with and without hostages, Ghost, every other mode unchanged) pass; `TestNavSourcePriority` and every other
+  existing test keep passing, and the evidence shows a map whose navigation points come from its waypoint file.
+
+Edge cases: a zone on another floor (the 3 m vertical limit); cs_siege, whose CT spawn is 90 m from the zone (sources 1-3 must supply the points);
+cs_militia_cz and cs_office_cz with no CSDM file; more Rebels than points; a point blocked by a hostage or a body; a team switch or a late joiner
+in a hostage round (uses the swapped spawns); a map with hostages but no navigation and no file (the generator uses floor samples only, without the reachability check, and regenerates
+once the map has navigation; the CT spawn points only when it cannot reach 8); a game folder that cannot be written (the points stay the same on
+every load, `saved=no`).
+
+Out of scope: the bots' behaviour after the spawn (P15ct.4, P15ct.5); new spawn points for Special Force; changes to the CSDM files themselves; the game never writes into the repository
+(`content/tactical-force/maps/`): a generated file reaches it only when a developer copies and commits it.
+
+Change note (2026-12-29, product owner): new human requirement, verbatim: "if the spawn point are very few near hostage rescue zone (to spawn
+Rebel), during the map load, calculate and generate randomly, then update the spawn point for future use" (decision H113 in
+hostage-rescue-p15ct/goal.md; design ADDENDUM A of architecture-design.md). Source (3) is now points generated at map load and saved to the spawn
+file (marked generated, regenerated when the map changes; a hand-recorded file is never overwritten), filling to 12 with 8 as the too-few
+threshold; log value `zone-nav` -> `zone-gen` plus `file-kind=`; files are committed only where the generated points look poor in screenshots
+(check cs_siege at least) instead of for every cs_ map with fewer than 8 points; new criteria: the second load reads the generated file and does
+not generate again, a generation takes under 50 ms, the `spawngen` stage and `TestHostageSpawnGenerate`.

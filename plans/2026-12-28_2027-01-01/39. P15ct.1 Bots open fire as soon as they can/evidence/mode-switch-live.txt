@@ -1,0 +1,24 @@
+MODE-A m4a1 15 m , born Full-Auto , Medium wants Semi 
+TFBOTTACTICSTEST stage=setup bot=2 target=3 weapon=weapon_m4a1 dist=15.0m air=0 hostile=1 ok
+TFBOTTACTICSTEST status kind=rifle band=medium mode=auto want=semi zoomWant=-1 move=hold dist=15.0m fires=90 zoomed=0 hip=90 semi=0 auto=90 burst=0 hops=0 rush=0 cover=0 stuck=0 presses=0 switches=0 gaveUp=0
+TFBOTTACTICSTEST stage=nohold mode=auto band=medium fired=90 presses=0 dist=15.0m ok
+TFBOTTACTICSTEST stage=hide target 3 hidden for 2.0 s ok
+TFSOUND firemode mode=semi ent=2
+TFBOT firemode slot=2 from=auto to=semi presses=1 result=ok
+TFBOTTACTICSTEST status kind=rifle band=medium mode=semi want=semi zoomWant=-1 move=hold dist=8.6m fires=262 zoomed=0 hip=262 semi=259 auto=3 burst=0 hops=0 rush=0 cover=0 stuck=0 presses=1 switches=1 gaveUp=0
+TFBOTTACTICSTEST stage=mode expect=semi mode=semi band=medium fired=259 presses=1 switches=1 dist=8.6m ok
+MODE-B famas-g2 15 m , born Full-Auto , Medium wants Burst 
+TFBOTTACTICSTEST stage=setup bot=2 target=3 weapon=weapon_famasg2 dist=15.0m air=0 hostile=1 ok
+TFBOTTACTICSTEST stage=nohold mode=auto band=medium fired=82 presses=0 dist=15.0m ok
+TFBOTTACTICSTEST stage=hide target 3 hidden for 2.0 s ok
+TFSOUND firemode mode=burst ent=2
+TFBOT firemode slot=2 from=auto to=burst presses=1 result=ok
+TFBOTTACTICSTEST status kind=rifle band=medium mode=burst want=burst zoomWant=-1 move=hold dist=8.5m fires=289 zoomed=0 hip=289 semi=0 auto=0 burst=289 hops=0 rush=0 cover=0 stuck=0 presses=1 switches=1 gaveUp=0
+TFBOTTACTICSTEST stage=mode expect=burst mode=burst band=medium fired=289 presses=1 switches=1 dist=8.5m ok
+MODE-C band crossing during a fight m4a1 12 m to 5 m 
+TFBOTTACTICSTEST stage=setup bot=2 target=3 weapon=weapon_m4a1 dist=12.0m air=0 hostile=1 ok
+TFBOTTACTICSTEST stage=nohold mode=auto band=medium fired=87 presses=0 dist=12.0m ok
+TFBOTTACTICSTEST stage=place dist=5.0m ok
+TFBOTTACTICSTEST status kind=rifle band=close mode=auto want=auto zoomWant=-1 move=hold dist=5.0m fires=126 zoomed=0 hip=126 semi=0 auto=126 burst=0 hops=0 rush=0 cover=0 stuck=0 presses=0 switches=0 gaveUp=0
+TFBOTTACTICSTEST stage=nohold mode=auto band=close fired=126 presses=0 dist=5.0m ok
+MODE-DONE 
