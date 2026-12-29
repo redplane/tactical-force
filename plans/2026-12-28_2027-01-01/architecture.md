@@ -438,3 +438,111 @@ None (18 of 18 answered; A1-A10 are within the approved defaults and can be chan
 | 29 | P15cr.3 Buying extra magazines in the loadout | 28 | done |
 | 31 | P15cr.5 Classic, Survivor or Mix in Create Server and the vote | 30 (may start on 30's branch) | done |
 | 32 | P15cr.6 Acceptance and documents | 27-31 | done (acceptance run 2026-12-29, see 32/evidence.md) |
+
+## P15cs: Zombie Nemesis, a third kind of Zombie round
+
+Author: architect agent, 2026-12-29. Source: `zombie-nemesis-p15cs/goal.md` (APPROVED by the human 2026-12-29, 20 of 20; Q11 changed: gravity
+0.8 x only while the nemesis's sprint runs; Q16 changed: humans keep the normal spare and bought magazines, no unlimited reserve) and
+`features.md` F16-F21. The human's standing authorisation ("Do it, I only care about the final result") covers this design, its decisions and the
+existing self-tests it changes (each design lists them). Code read at fork `tf-base-440` (`9c6a8a25`). Per-task designs: tasks 33 to 38.
+
+### 1. Stack, data, API, configuration
+
+- Stack unchanged (PrimeXT fork on stock Xash3D FWGS, x64). **No engine edit.** Everything is multiplayer only (a Zombie match exists only in
+  multiplayer); single-player is checked unchanged.
+- **Database:** none. **HTTP API:** none. **Environment variables:** none new. **`tf_version.h` untouched.**
+- **Cvars:** no new real-game cvar. `tf_zombie_type` gains the value `nemesis` (task 33); `tf_zombie_type_vote` and `sv_tf_zombie_type` carry it
+  too (tasks 33 and 37). Test build only: `tf_dev_nemesis_pick` (task 33), `tf_dev_nemesis_cmd` (task 33).
+- **Network changes (all within the existing messages; an older client degrades, never breaks):**
+  - `TFZombie` state message: the existing round-kind byte may now be **2 = Nemesis** (task 33; an older client reads it as Classic).
+  - Physics key **`tfzm`** gains the values **`2`** (a living nemesis) and **`2s`** (a living nemesis whose sprint runs) (task 33); the shared
+    player movement reads `2s` as "gravity 0.8 x" on the server and in the client prediction (task 34). No new key, no `pev->gravity`.
+  - `TFRadar`: a living nemesis's message gains one entry per living human, flag `SPOTTED` without `LASTKNOWN` (the live red enemy marker the
+    client already draws, task 35). No other client's message changes.
+  - `game_dir/delta.lst` (mod content, not the engine): clientdata `health` **14 -> 15 signed bits** (max 16383) so 10000 HP reaches the client
+    (task 33). The engine sends the server's delta tables to every client (`svc_deltatable`), so client and server always agree.
+  - The vote's Play stage carries 4 kind options (Classic, Survivor, Nemesis, Mix) instead of 3 (tasks 33 and 37); the options are labels sent
+    by the server, so a vote index always means the server's kind.
+
+### 2. Module map (fork `redplane/PrimeXT`; `game_shared` is pure and checked by the client self-tests)
+
+| Module | P15cs change | Task |
+|---|---|---|
+| `game_shared/tf_zombie_type.*` | `ZombieType` Classic, Survivor, **Nemesis**, Mix (Mix moves 2 -> 3); `RoundKind::Nemesis` (2); words, labels, announce | 33 (Mix thirds: 37) |
+| `game_shared/tf_zombie_class.*` | `ClassId::Nemesis` row; `Def` gains `heal.capPercent`, `handDamageScale`, `shoveScale`, `staggers`, `skillGravity`; `GravityFactorFromPhysKey` | 33 (gravity reader used by 34) |
+| `game_shared/tf_zombie_rules.*` | `kMaxWireHealth` 16383; `HealCap( start, percent )`; `HealStep` caps at `row.capPercent` | 33 |
+| `game_shared/tf_nemesis_rules.*` (new) | count, pick, damage and win rules, texts, the tag name | 33 |
+| `game_shared/tf_survivor_rules.*` | the round-kind dispatchers (`InfectsOnHit`, `SidesMayHurt`, `CentreText`, `PickText`, `SideLabel`, `MixLine` colour) route Nemesis to `tf_nemesis_rules` | 33 |
+| `game_shared/tf_round_rules.*` | `Why::HumansKilled` ("humans-killed", appended last) | 33 |
+| `game_shared/tf_knockback.*` | `ShoveIn::strength` (1) and `ShoveIn::stagger` (true), default member values | 33 |
+| `game_dir/delta.lst`, `client/hud_panels*.{h,cpp}`, `client/tf_zombie_hud.cpp` | 15-bit health; 5 health cells while the local max health is above 9999 | 33 |
+| `server/tf_zombie_server.*`, `server/gamerules/tf_zombie_mode.cpp` | `SelectNemeses`, `IsNemesis`, `HandDef` damage scale, `Shove` scale / stagger, Nemesis pick / win / texts | 33 |
+| `client/tf_zombie_hud.*`, `client/scoreboard.cpp`, `client/tf_name_tags_client.cpp` | Nemesis countdown and pick texts, "Nemesis" row, "Nemesis <name>" tag | 33 |
+| `game_shared/playermove.cpp` | `PM_TfGravityScale()` in `PM_AddCorrectGravity`, `PM_FixupGravityVelocity`, `PM_AddGravity` | 34 |
+| `server/tf_zombie_server.cpp` (`SyncClassKey`, `EndNemesisSprints`), `tf_zombie_mode.cpp` (`OnRoundEnded`) | gravity log, sprint ends at the round end | 34 |
+| `game_shared/tf_radar_rules.*`, `server/tf_radar.cpp` | `TracksLivingHumans`, the tracked entries, `TFRADARNEMESIS` | 35 |
+| `game_shared/bot/tf_bot_zombie.*`, `server/bot/tf_bot_zombie_ai_run.cpp`, `server/bot/tf_bot_zombie_test.cpp` | the nemesis bot plan (nearest reachable human, sprint when ready, heal to 75 %) | 36 |
+| `game_shared/tf_map_vote.*`, `menu/tf_vote_menu.cpp`, `menu/tf_create_server_menu.cpp`, `game_shared/tf_handshake.*`, `server/tf_map_vote_server.cpp`, `server/tf_zombie_type_server.cpp` | Mix thirds, the 4-kind row and hint, tolerant parse, list label | 37 (the enum itself: 33) |
+
+### 3. Cross-cutting
+
+- **Lanes (the human: separate worktrees):** 33 first (it defines every shared contract: the enum, the class row fields, the wire, the
+  helper names). After 33 is merged and tagged, **34, 35, 36 and 37 run in parallel**, each in its own hl worktree, its own fork branch
+  `tf/p15cs<n>-<slug>` from the `tf-base-N` that contains 33, its own `dist` (never the human's checkout or `dist\x64`). 38 last.
+- **Shared files and merge order:**
+  - `server/tf_zombie_server.cpp`: 33 (the Nemesis functions in a `// ---- P15cs.1 ----` block at the end of the namespace, edits in
+    `HandDef`, `Shove`, `OnMeleeHit`, `SendState`, `Frame`'s heal log), 34 (`SyncClassKey`'s log and a new `EndNemesisSprints` in a
+    `// ---- P15cs.2 ----` block). 35 and 36 do not edit it (they call `IsNemesis`). 36 calls `SkillReady` / `TryUseSkill` as today.
+  - `server/gamerules/tf_zombie_mode.cpp`: 33 (pick branch, `DecideRound`, `FPlayerCanTakeDamage` through the dispatcher, previous nemeses),
+    34 (one line in `OnRoundEnded`). Different functions.
+  - `game_shared/tf_zombie_type.*`: 33 creates the 4-value enum and `RoundKind::Nemesis`; 37 changes only `RoundKindFor( Mix, roll )`.
+  - `game_shared/tf_map_vote.h`: 33 sets `kZombieKinds = (int)tf_zombie_type::ZombieType::Count` (4) so the vote is never inconsistent
+    after 33; 37 owns everything else in the vote and the menus.
+  - `client/CMakeLists.txt`, `server/CMakeLists.txt`, root `CMakeLists.txt` (menu sources), `TACTICAL_FORCE.md`: additive edits only.
+  - **Rule:** whichever of 34-37 merges later rebases onto the new `tf-base-N`, keeps both changes (never reformat or reorder the other task's
+    lines) and re-runs its self-tests and its evidence on the rebased build.
+- **Single-player:** every task shows that single-player is unchanged (no Zombie mode, gravity rule inert because no key is ever `2s`).
+- **Bots:** nemesis bots and human bots (36); bots never vote (37); bots are exempt from the radar rule and already know positions (35 sends
+  nothing to bots, as today).
+- **Logs (both builds):** `TFZOMBIE type=nemesis`, `TFZOMBIE round-kind ... kind=nemesis`, `TFZOMBIE nemesis-select ...`,
+  `TFZOMBIE zombify ... class=nemesis health=10000 why=nemesis`, `TFZOMBIE heal ... cap=7500`, `TFZOMBIE shove ... scale=0.50 stagger=0`,
+  `TFZOMBIE round-end ... kind=nemesis` (33); `TFZOMBIE gravity player=<n> factor=<0.80|1.00> why=<sprint|end|death|round-end|gone>` (34);
+  `TFRADARNEMESIS client=<c> tracked=<n> ids=<...>` on change (35); `TFBOTZ nemesis-target`, `TFBOTZ skill ... nemesis=1` (36);
+  `TFVOTE zombie-type ... counts=<c,s,n,m>` (33 format, 37 behaviour). Client: `TFZOMBIE gravity-pred` (34, test build `Con_DPrintf`).
+- **Test build:** every new self-test and `tf_test_*` / `tf_dev_*` command is `#ifdef TF_DEV_TESTS`. Evidence uses the test build
+  (`TF_EXPECT_KIND=test`, `TF_LOADOUT_DIR` scratch, `TF_NO_MOUSE=1`); one real-build smoke run per PR (`scripts\smoke-map.bat` with
+  `tf_mode zombie`, `tf_zombie_type nemesis`).
+- **Anti-wallhack:** the nemesis minimap (35) is the only, human-named exception, for the radar position of a living human sent to a living
+  nemesis only; the model culling (P13q) is unchanged and checked in 35's evidence.
+
+### 4. Decisions taken by the architect (within the approved defaults)
+
+| # | Decision |
+|---|---|
+| N1 | The nemesis is a **zombie class row** (`tf_zombie_class::ClassId::Nemesis`, name "Nemesis", the Classic's code, model, hand and sounds): health 10000, no first-zombie bonus, heal 300 HP / 3 s after 3 s quiet up to **75 %** (`heal.capPercent`), run 250 / walk 68.75 / crouch +10 %, the free sprint (275 u/s, 10 s, 20 s), `skillGravity` 0.8, `handDamageScale` 2.0, `shoveScale` 0.5, `staggers` false, physics key `2` / `2s`. The Classic row gains the same fields with neutral values (50 %, 1.0, 1.0, true, 1.0). The goal's "a new class is one row plus its skill handler" holds: no per-class `if` outside the row. |
+| N2 | `ZombieType` becomes **Classic 0, Survivor 1, Nemesis 2, Mix 3** (the order of every menu and of the vote row). Every saved or published value is a word (`ui_tf_cs_zombie_type`, `tf_zombie_type`, `tf_zombie_type_vote`, `sv_tf_zombie_type`), so the renumbering never reaches a file or another build; the vote's kind options are labels sent by the server. `RoundKind` gains **Nemesis = 2** (appended). |
+| N3 | **10000 HP on the wire:** clientdata `health` goes to 15 signed bits in `game_dir/delta.lst` (max 16383; mod content, shipped by `build-game.bat`), `tf_zombie_rules::kMaxWireHealth` 16383. The HUD health field shows 5 digit cells only while the local player's max health is above 9999 (a nemesis), 4 otherwise, so no human's HUD moves. |
+| N4 | **Mix thirds** (task 37): `RoundKindFor( Mix, roll )`: roll < 1/3 Classic, < 2/3 Survivor, else Nemesis; NaN Classic. Task 33 keeps Mix at Classic / Survivor 50 / 50 until 37 merges. |
+| N5 | **Gravity through the physics key, never `pev->gravity`:** the shared player movement multiplies its gravity by `tf_zombie_class::GravityFactorFromPhysKey( tfzm )` (0.8 for `2s`, 1 for anything else) in the three gravity steps, so the server and the client prediction compute the same fall from the same key, a mid-air switch only changes the acceleration, ladders and water (no gravity step) are untouched, fall damage follows the landing speed, and a dead body (key `0`) falls normally. The sprint key changes at the same moment as the 275 u/s speed does today. |
+| N6 | The round end ends a running sprint of every class whose `skillGravity` is not 1 (the nemesis only): Classic and Survivor zombies keep today's behaviour exactly. |
+| N7 | **Nemesis minimap:** a living nemesis receiver gets one `SPOTTED` entry (no `LASTKNOWN`) per living human, at the radar rate (`tf_radar_hz`, 5 Hz, the teammate rate), whatever the distance; flashed or not (like teammate markers: the white-out covers the screen as today). The client already draws a `SPOTTED` player entry as a live red marker, so no client change. Nothing to a dead nemesis, a spectator, a human or a bot. |
+| N8 | **Name tag:** a nemesis's overhead tag (seen only by a fellow nemesis, the tag rule is teammates-only) reads "Nemesis <name>"; the scoreboard's Zombie row reads "Nemesis" in a Nemesis round; the team name on the wire stays "Zombie" (chat notes, bots unchanged), like P15cr's A7. |
+| N9 | **Win:** a new `Why::HumansKilled` ("humans-killed", appended last); every nemesis dead -> Human / `ZombiesEliminated`; clock -> Human / `TimeUp`. Classic sounds and pictures. |
+| N10 | **Nemesis bots:** the zombie bot code with a nemesis plan row: a high-value lone human it sees (P15cp.5) first, else the **nearest reachable** living human (route length), always Rush / Roam toward him (no stalk on a hidden route), sprint whenever the skill is ready and it has a target, flee at 30 % (3000) only under the existing Surprise / pack rule and heal until 75 % (7500). |
+| N11 | The nemesis count and pick reuse `FirstZombieCount` / `PickFirstZombies` with the previous round's nemeses as `previous`. |
+| N12 | Every human of a Nemesis round keeps the normal magazine rule (P15cr.2 / P15cr.3): no `tfsv`, no reserve floor (`SurvivorFrame` stays Survivor-only). |
+
+### 5. Open questions
+
+None (20 of 20 answered; N1-N12 are within the approved defaults and can be changed by the human).
+
+### 6. Task order and status
+
+| # | Task | Depends on | Status |
+|---|---|---|---|
+| 33 | P15cs.1 The Nemesis round and the nemesis | - | ready |
+| 34 | P15cs.2 Lighter gravity while the nemesis sprints | 33 | ready after 33 |
+| 35 | P15cs.3 The nemesis sees every human on his minimap | 33 | ready after 33 |
+| 36 | P15cs.4 Bots in a Nemesis round | 33 (34, 35 once merged, does not wait) | ready after 33 |
+| 37 | P15cs.5 Nemesis in Create Server, the vote, the server list and Mix | 33 | ready after 33 |
+| 38 | P15cs.6 Acceptance and documents | 33-37 | ready after 33-37 |
