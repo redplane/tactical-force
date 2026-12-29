@@ -1,0 +1,66 @@
+================================================================================
+================================================================================
+CASE v-vote 
+TFZOMBIE type=classic why=host match=on
+"tf_zombie_type" is "classic"
+===1 end the match (frozen Play stage) 
+TFMAPVOTETEST freeze
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=weather skipped why=off
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Zombie resultEnd=14.9
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Mix seconds=10
+TFVOTE client open screen
+TFMAPVOTETEST status running=1 stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Mix play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTEMENU open stage=play options=8
+===2 a kind pick before Zombie is picked is refused 
+TFVOTE refuse player=1 why=no-zombie
+TFMAPVOTETEST vote: FAIL the host votes
+TFMAPVOTETEST summary passed=0 failed=1
+TFVOTE refuse player=2 why=bot
+TFVOTE refuse player=3 why=bot
+TFVOTE refuse player=4 why=bot
+TFMAPVOTETEST bots: ok bots tried=3 option=5 accepted=0
+===3 click Zombie: the kind row shows , no kind yet: the stage stays open 
+TFVOTE vote player=1 stage=play option=5
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=2 failed=1
+TFMAPVOTETEST status running=1 stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Mix play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=2 failed=1
+TFMAPVOTETEST release
+TFMAPVOTETEST summary passed=2 failed=1
+===4 click Survivor: closes 1 s later 
+TFVOTE vote player=1 stage=play option=7
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=3 failed=1
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Zombie counts=0,0,0,0,1 why=votes
+TFVOTE zombie-type type=survivor counts=0,1,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,cs_militia_cz,de_airstrip,de_chateau,de_prodigy_cz,de_storm seconds=12 current=shown
+TFVOTE client open screen
+TFMAPVOTETEST play: ok expected=Zombie got=Zombie why=votes
+TFMAPVOTETEST summary passed=4 failed=1
+TFMAPVOTETEST zombie: ok expected=survivor got=survivor why=votes counts=0,1,0
+TFMAPVOTETEST summary passed=5 failed=1
+TFVOTE vote player=1 stage=map option=1
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=6 failed=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=team skipped why=no-teams mode=zombie
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE client open screen
+TFVOTE finished map=de_dust2_cz play=Zombie weather=""
+TFVOTE zombie tf_zombie_type_vote="survivor"
+CHANGE LEVEL: de_dust2_cz
+TFZOMBIE type=survivor why=voted match=on
+===5 the voted map 
+"tf_zombie_type" is "classic"
+TFMAPVOTETEST status running=0 stage=none options= play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=6 failed=1
+===6 the map after it: host setting 
+TFZOMBIE type=classic why=host match=on
+"tf_zombie_type" is "classic"
+================================================================================
+================================================================================
