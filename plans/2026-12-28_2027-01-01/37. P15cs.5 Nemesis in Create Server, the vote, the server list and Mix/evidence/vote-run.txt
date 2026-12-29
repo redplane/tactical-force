@@ -1,0 +1,51 @@
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFVOTE stage=weather skipped why=off
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Zombie resultEnd=42.3
+TFMAPVOTETEST summary passed=0 failed=0
+TFMAPVOTETEST freeze
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix seconds=10
+TFVOTEMENU open stage=play options=9
+TFVOTE vote player=1 stage=play option=5
+TFVOTE vote player=1 stage=play option=8
+TFMAPVOTETEST status running=1 stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=0 failed=0
+TFMAPVOTETEST release
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Zombie counts=0,0,0,0,1 why=votes
+TFVOTE zombie-type type=nemesis counts=0,0,1,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,cs_747,cs_estate,cs_militia_cz,de_cbble,de_stadium_cz seconds=12 current=shown
+TFVOTEMENU open stage=map options=6
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=team skipped why=no-teams mode=zombie
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTEMENU open stage=show options=1
+TFVOTE refuse player=1 why=closed
+TFVOTE finished map=de_dust2_cz play=Zombie weather=""
+TFVOTE zombie tf_zombie_type_vote="nemesis"
+TFZOMBIE type=nemesis why=voted match=on
+TFZOMBIE round-kind round=1 kind=nemesis type=nemesis
+TFVOTE refuse player=1 why=closed
+TFVOTE stage=weather skipped why=off
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Zombie resultEnd=78.5
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix seconds=10
+TFVOTEMENU open stage=play options=9
+TFVOTE close stage=play why=time
+TFVOTE result stage=play winner=Zombie counts=0,0,0,0,0 why=none-current
+TFVOTE zombie-type type=none counts=0,0,0,0 why=none
+TFVOTE stage=map options=de_dust2_cz,cs_office_cz,de_airstrip,de_airstrip_cz,de_crossfire,de_torn seconds=12 current=shown
+TFVOTEMENU open stage=map options=6
+TFVOTE close stage=map why=time
+TFVOTE result stage=map winner=cs_office_cz counts=0,0,0,0,0,0 why=none-random
+TFVOTE stage=team skipped why=no-teams mode=zombie
+TFVOTE stage=show options=cs_office_cz seconds=3
+TFVOTEMENU open stage=show options=1
+TFVOTE finished map=cs_office_cz play=Zombie weather=""
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFZOMBIE round-kind round=2 kind=classic type=classic
