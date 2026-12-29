@@ -1,0 +1,38 @@
+TFRADARNEMESIS client=1 tracked=26 ids=2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,30
+TFRADARBUDGET receivers=1 messages=5 entries=145 bytes=1310 max-message-bytes=262 tracked=78 think-ms=0.192 players=30
+TFRADARBUDGET receivers=1 messages=5 entries=145 bytes=1310 max-message-bytes=262 tracked=130 think-ms=0.175 players=30
+TFRADARNEMESIS client=1 tracked=25 ids=2,3,4,5,6,9,10,12,13,14,15,16,17,18,19,20,21,23,24,25,26,27,28,29,30
+TFRADARBUDGET receivers=1 messages=5 entries=144 bytes=1301 max-message-bytes=262 tracked=129 think-ms=0.195 players=30
+TFNEMESISTEST pick nemesis=1 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST pick nemesis=7 health=10000 max=10000 armour=0 key=2s team=1
+TFNEMESISTEST FAIL pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST pick nemesis=8 health=9841 max=10000 armour=0 key=2s team=1
+TFNEMESISTEST FAIL pick: a nemesis has the physics key tfzm 2
+TFNEMESISTEST pick nemesis=22 health=9713 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST pick living=29 nemeses=4 humans=25 want-nemeses=3
+TFNEMESISTEST FAIL pick: the nemesis count is the rule's (1 for 2-8, 2 for 9-15, 3 for 16-29, 4 from 30)
+tf_test_nemesis: 65 passed, 3 failed
+TFNEMESISTEST ok radar: the nemesis got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar receiver=1 humans=25 tracked=25 entries=28 age=0.13 blocked-by-wall=25 farthest=112.5m max-position-error=0.0u humans=[2(98m wall),3(50m wall),4(57m wall),5(70m wall),6(91m wall),9(25m wall),10(75m wall),12(78m wall),13(51m wall),14(54m wall),15(93m wall),16(113m wall),17(72m w]
+TFNEMESISTEST ok radar: one live entry for every living human
+TFNEMESISTEST ok radar: every live entry is SPOTTED only (no LASTKNOWN, no TEAMMATE) at the human's real position
+TFNEMESISTEST ok radar: no live entry of anybody who is not a living human
+TFNEMESISTEST ok radar: the guard dropped nothing (no leak)
+tf_test_nemesis: 5 passed, 0 failed
+TFRADARBUDGET receivers=1 messages=5 entries=140 bytes=1265 max-message-bytes=253 tracked=125 think-ms=0.156 players=30
+TFRADARBUDGET receivers=1 messages=5 entries=140 bytes=1265 max-message-bytes=253 tracked=125 think-ms=0.121 players=30
+TFRADARBUDGET receivers=1 messages=5 entries=140 bytes=1265 max-message-bytes=253 tracked=125 think-ms=0.177 players=30
+TFRADARBUDGET receivers=1 messages=5 entries=140 bytes=1265 max-message-bytes=253 tracked=125 think-ms=0.137 players=30
+TFRADARNEMESIS client=1 tracked=24 ids=2,3,4,5,6,9,10,12,13,14,15,16,17,19,20,21,23,24,25,26,27,28,29,30
+TFRADARNEMESIS client=1 tracked=23 ids=2,3,4,5,6,9,10,12,13,14,15,16,17,19,20,21,23,25,26,27,28,29,30
+TFRADARBUDGET receivers=1 messages=5 entries=136 bytes=1229 max-message-bytes=253 tracked=121 think-ms=0.203 players=30
+TFNEMESISTEST ok radar: the nemesis got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar receiver=1 humans=23 tracked=23 entries=26 age=0.15 blocked-by-wall=23 farthest=112.5m max-position-error=0.0u humans=[2(98m wall),3(50m wall),4(57m wall),5(70m wall),6(91m wall),9(25m wall),10(76m wall),12(78m wall),13(51m wall),14(54m wall),15(93m wall),16(113m wall),17(74m w]
+TFNEMESISTEST ok radar: one live entry for every living human
+TFNEMESISTEST ok radar: every live entry is SPOTTED only (no LASTKNOWN, no TEAMMATE) at the human's real position
+TFNEMESISTEST ok radar: no live entry of anybody who is not a living human
+TFNEMESISTEST ok radar: the guard dropped nothing (no leak)
+tf_test_nemesis: 5 passed, 0 failed
+tf_test_radar_audit: PASS (10 checks, 0 failed)
+TFRADARBUDGET receivers=1 messages=4 entries=104 bytes=940 max-message-bytes=235 tracked=92 think-ms=0.115 players=30
+TFRADARBUDGET receivers=1 messages=5 entries=130 bytes=1175 max-message-bytes=235 tracked=115 think-ms=0.161 players=30

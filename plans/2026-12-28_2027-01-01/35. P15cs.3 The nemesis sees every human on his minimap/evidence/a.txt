@@ -1,0 +1,105 @@
+TFRADARNEMESIS client=1 tracked=5 ids=2,3,4,5,6
+TFRADARBUDGET receivers=1 messages=5 entries=25 bytes=230 max-message-bytes=46 tracked=15 think-ms=0.069 players=6
+TFRADARBUDGET receivers=1 messages=5 entries=25 bytes=230 max-message-bytes=46 tracked=25 think-ms=0.080 players=6
+TFRADARBUDGET receivers=1 messages=5 entries=25 bytes=230 max-message-bytes=46 tracked=25 think-ms=0.100 players=6
+TFNEMESISTEST pick nemesis=1 health=10000 max=10000 armour=0 key=2 team=1
+TFNEMESISTEST pick living=6 nemeses=1 humans=5 want-nemeses=1
+tf_test_nemesis: 16 passed, 0 failed
+TFNEMESISTEST ok radar: the nemesis got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar receiver=1 humans=5 tracked=5 entries=5 age=0.08 blocked-by-wall=5 farthest=65.0m max-position-error=0.0u humans=[2(48m wall),3(39m wall),4(65m wall),5(30m wall),6(48m wall)]
+TFNEMESISTEST ok radar: one live entry for every living human
+TFNEMESISTEST ok radar: every live entry is SPOTTED only (no LASTKNOWN, no TEAMMATE) at the human's real position
+TFNEMESISTEST ok radar: no live entry of anybody who is not a living human
+TFNEMESISTEST ok radar: the guard dropped nothing (no leak)
+tf_test_nemesis: 5 passed, 0 failed
+tf_test_radar_audit: PASS (10 checks, 0 failed)
+TFRADARNEMESIS probe-leak client=2 target=1 path=teammate flags=1
+TFRADARNEMESIS probe-leak client=2 target=1 path=tracked flags=2
+TFRADARNEMESIS probe-leak client=2 target=1 path=heard flags=66
+TFNEMESISTEST radar-guard receiver=2 alive=1 nemesis=1 entries-holding-him=0 dropped=3
+TFNEMESISTEST ok radar-guard: no entry of the nemesis is written for a client who is not a living nemesis
+TFNEMESISTEST ok radar-guard: the teammate, heard and tracked entries were each dropped by the guard and logged
+TFRADARNEMESIS probe-leak client=3 target=1 path=teammate flags=1
+TFRADARNEMESIS probe-leak client=3 target=1 path=tracked flags=2
+TFRADARNEMESIS probe-leak client=3 target=1 path=heard flags=66
+TFNEMESISTEST radar-guard receiver=3 alive=1 nemesis=1 entries-holding-him=0 dropped=3
+TFNEMESISTEST ok radar-guard: no entry of the nemesis is written for a client who is not a living nemesis
+TFNEMESISTEST ok radar-guard: the teammate, heard and tracked entries were each dropped by the guard and logged
+TFRADARNEMESIS probe-leak client=4 target=1 path=teammate flags=1
+TFRADARNEMESIS probe-leak client=4 target=1 path=tracked flags=2
+TFRADARNEMESIS probe-leak client=4 target=1 path=heard flags=66
+TFNEMESISTEST radar-guard receiver=4 alive=1 nemesis=1 entries-holding-him=0 dropped=3
+TFNEMESISTEST ok radar-guard: no entry of the nemesis is written for a client who is not a living nemesis
+TFNEMESISTEST ok radar-guard: the teammate, heard and tracked entries were each dropped by the guard and logged
+TFRADARNEMESIS probe-leak client=5 target=1 path=teammate flags=1
+TFRADARNEMESIS probe-leak client=5 target=1 path=tracked flags=2
+TFRADARNEMESIS probe-leak client=5 target=1 path=heard flags=66
+TFNEMESISTEST radar-guard receiver=5 alive=1 nemesis=1 entries-holding-him=0 dropped=3
+TFNEMESISTEST ok radar-guard: no entry of the nemesis is written for a client who is not a living nemesis
+TFNEMESISTEST ok radar-guard: the teammate, heard and tracked entries were each dropped by the guard and logged
+TFRADARNEMESIS probe-leak client=6 target=1 path=teammate flags=1
+TFRADARNEMESIS probe-leak client=6 target=1 path=tracked flags=2
+TFRADARNEMESIS probe-leak client=6 target=1 path=heard flags=66
+TFNEMESISTEST radar-guard receiver=6 alive=1 nemesis=1 entries-holding-him=0 dropped=3
+TFNEMESISTEST ok radar-guard: no entry of the nemesis is written for a client who is not a living nemesis
+TFNEMESISTEST ok radar-guard: the teammate, heard and tracked entries were each dropped by the guard and logged
+TFNEMESISTEST ok radar-guard: needs a client who is not a living nemesis
+TFNEMESISTEST ok radar-guard: the real leak counter stays 0
+tf_test_nemesis: 12 passed, 0 failed
+TFRADARBUDGET receivers=1 messages=5 entries=25 bytes=230 max-message-bytes=46 tracked=25 think-ms=0.081 players=6
+TFRADARBUDGET receivers=1 messages=5 entries=25 bytes=230 max-message-bytes=46 tracked=25 think-ms=0.081 players=6
+TFRADARNEMESIS client=1 tracked=4 ids=2,3,5,6
+TFRADARBUDGET receivers=1 messages=5 entries=21 bytes=194 max-message-bytes=46 tracked=21 think-ms=0.135 players=6
+TFNEMESISTEST ok radar: the nemesis got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar receiver=1 humans=4 tracked=4 entries=4 age=0.02 blocked-by-wall=4 farthest=48.5m max-position-error=0.0u humans=[2(48m wall),3(39m wall),5(30m wall),6(48m wall)]
+TFNEMESISTEST ok radar: one live entry for every living human
+TFNEMESISTEST ok radar: every live entry is SPOTTED only (no LASTKNOWN, no TEAMMATE) at the human's real position
+TFNEMESISTEST ok radar: no live entry of anybody who is not a living human
+TFNEMESISTEST ok radar: the guard dropped nothing (no leak)
+tf_test_nemesis: 5 passed, 0 failed
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.085 players=6
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.079 players=6
+TFNEMESISTEST radar-gun nemesis=1 fires weapon_hkusp for 4 s
+TFNEMESISTEST ok radar-gun: the run started (read the TFNEMESISTEST lines that follow)
+tf_test_nemesis: 1 passed, 0 failed
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.083 players=6
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.067 players=6
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.084 players=6
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARNEMESIS shot shooter=1 heard-by-humans=0
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.085 players=6
+TFNEMESISTEST radar-gun nemesis=1 weapon=hk-usp radar-shots=12 heard-records-of-non-nemeses=0 entries-holding-him-in-human-messages=0
+TFNEMESISTEST ok radar-gun: the nemesis really fired (the radar shot rule ran)
+TFNEMESISTEST ok radar-gun: no non-nemesis has a heard-shooter record of the firing nemesis
+TFNEMESISTEST ok radar-gun: no human client's message holds the firing nemesis
+TFNEMESISTEST ok radar-gun: the guard dropped nothing (no leak)
+tf_test_nemesis: radar-gun 5 passed, 0 failed
+TFRADARBUDGET receivers=1 messages=5 entries=20 bytes=185 max-message-bytes=37 tracked=20 think-ms=0.077 players=6
+TFNEMESISTEST ok radar: the nemesis got a TFRadar message within the last 0.6 s
+TFNEMESISTEST radar receiver=1 humans=4 tracked=4 entries=4 age=0.08 blocked-by-wall=4 farthest=48.5m max-position-error=0.0u humans=[2(48m wall),3(39m wall),5(30m wall),6(48m wall)]
+TFNEMESISTEST ok radar: one live entry for every living human
+TFNEMESISTEST ok radar: every live entry is SPOTTED only (no LASTKNOWN, no TEAMMATE) at the human's real position
+TFNEMESISTEST ok radar: no live entry of anybody who is not a living human
+TFNEMESISTEST ok radar: the guard dropped nothing (no leak)
+tf_test_nemesis: 5 passed, 0 failed
+tf_test_radar_audit: PASS (10 checks, 0 failed)
+TFNEMESISTEST ok kill: somebody was killed
+TFNEMESISTEST kill humans killed=4
+tf_test_nemesis: 1 passed, 0 failed
+TFRADARNEMESIS client=1 tracked=0 ids=
+TFNEMESISTEST radar-classic receivers=1 kind=nemesis tracked-entries=0
+TFNEMESISTEST ok radar-classic: no live tracked entry in any message of a round that is not a Nemesis round
+TFNEMESISTEST ok radar-classic: the guard dropped nothing (no leak)
+tf_test_nemesis: 2 passed, 0 failed
+tf_minimap_selftest: 225 passed, 0 failed
+tf_nemesis_selftest: 91 passed, 0 failed
