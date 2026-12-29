@@ -463,3 +463,169 @@ limits. Merge conflicts in the shared Zombie files (27 and 30) are resolved by w
 ### Open questions (P15cr)
 
 None: all 18 resolved by the human 2026-12-29.
+
+## P15cs: Zombie Nemesis, a third kind of Zombie round (APPROVED by the human 2026-12-29, with changes)
+
+Source: `zombie-nemesis-p15cs/goal.md` (20 of 20 questions resolved). The human: "Q16. No unlimited spare ammo. About the gravity, only change
+to 0.8 when nemesis uses skill, otherwise, it will be normal. About the rest, I approve". So: Q16 takes the alternative (humans keep the normal
+spare magazines, bought magazines and carry limits of P15cr.2 / P15cr.3); Q11 is changed (gravity 0.8 x the server gravity only while the
+nemesis's sprint runs); every other default is approved. Everything is **multiplayer only** (the Zombie match exists only in multiplayer). Every
+task is built in its own worktree; evidence uses the test build, every PR also gets a real-build smoke run; agent runs set `TF_LOADOUT_DIR` to a
+scratch folder. Words: a **Nemesis round** is a round of kind Nemesis; a **nemesis** is a player picked as the super zombie; the other side are
+**humans**.
+
+### F16 (P15cs.1) The Nemesis round and the nemesis — Must
+
+**User story:** As a player of a Zombie match, I want rounds where a few very strong nemeses hunt and kill the humans instead of infecting them,
+so that Zombie has a "boss" round that plays differently from Classic and Survivor.
+
+**Acceptance criteria**
+- Given the host's zombie type is Nemesis (the host setting accepts `nemesis`), when the 20 s countdown ends with at least 2 living players,
+  then the nemesis count is 1 for 2-8 living players, 2 for 9-15, 3 for 16-29, 4 from 30, picked at random preferring players who were not
+  nemesis in the previous round; every other living player stays human (no ordinary zombie exists in a Nemesis round).
+- Given fewer than 2 living players, then "Waiting for players" shows as in Classic.
+- Given the countdown of a Nemesis round, then the centre text reads "Nemesis appears in N"; at the pick a nemesis sees "You are the NEMESIS"
+  and every human "The Nemesis has appeared" for 3 s; the scoreboard names the sides Human and Nemesis; a nemesis's name tag reads Nemesis.
+- Given a nemesis, then he has **10000 HP** whatever the number of players or nemeses, no armour; the Classic zombie's player model, hand and
+  sounds; run 250 u/s, walk 68.75 u/s, crouch 54 u/s (walk and crouch silent); the free sprint skill (275 u/s, 10 s, 20 s cooldown, the
+  P15cr.1 screen effect).
+- Given a wounded nemesis who is still, has not attacked and has not been hurt for 3 s, then he regains 300 HP every 3 s up to **7500** (75 % of
+  his start health) and never above; above 7500 he never heals; below 2000 (20 %) he blinks red for humans.
+- Given a nemesis hits a human, then the human is **never infected**; the hand does double knife damage (slash 70, stab up to 160; armour takes
+  10 % of melee), so two slashes or one full stab kill a 100 HP human; the kill feed shows the zombie hand icon and the nemesis gets the frag.
+- Given a human's bullet, knife or explosion hits a living nemesis, then he is shoved at **half** the zombie shove (2.25 m/s bullet and melee at
+  30 damage, 3.0 m/s explosion at 100, linear below, never below a quarter, at most once per 0.75 s, none during a climb) and is **never
+  staggered**; a flashbang affects him like a Classic zombie.
+- Given the humans, then each keeps his own loadout (the shield removed, as in every Zombie round) with the normal spare magazines, bought
+  magazines and carry limits (P15cr.2, P15cr.3): no unlimited reserve.
+- Given a killed human, then he stays dead (spectates) until the next round; he never comes back as a zombie or a nemesis. A killed nemesis
+  also waits for the next round.
+- Given every human dead (or disconnected), then the Nemesis side wins (`humans-killed`); every nemesis dead (or disconnected) -> the Humans win;
+  the clock (3:00 unless the host set a time) runs out with a human alive -> the Humans win; the Classic win sounds and pictures are used.
+- Given a player joins after the pick, then he spectates until the next round; before the pick he spawns as a human candidate.
+- Given a human kills a nemesis, then he gets the frag of a zombie kill.
+- Given the host's zombie type Classic or Survivor, then those rounds are exactly as today.
+- `TFZOMBIE` log lines (the type, the round kind, the pick, the health, the heal steps, the wins) and test-build stages let an evidence run check
+  every item.
+
+**Edge cases:** 2 players gives 1 nemesis against 1 human; the previous round's nemeses are picked again only when too few others remain; the last
+nemesis disconnecting ends the round at once (Humans win), no new nemesis is picked; a human killed by the world (a fall) counts as dead; a
+nemesis at exactly 7500 does not heal; a heal step that would pass 7500 stops at 7500; several nemeses never hurt each other (the teammate rule).
+
+**Out of scope:** the gravity (F17), the minimap (F18), bots (F19), choosing Nemesis in menus, the vote and Mix (F20); a distinct nemesis model
+or sounds (later, when the human provides them); nemesis-only weapons.
+
+### F17 (P15cs.2) Lighter gravity while the nemesis sprints — Must
+
+**User story:** As a nemesis, I want my sprint to also make me lighter, so that the burst lets me leap further and reach humans.
+
+**Acceptance criteria**
+- Given a living nemesis whose sprint is not running, then he falls with the normal server gravity (jumps and falls exactly like any player).
+- Given a nemesis starts his sprint, then for its 10 s he falls with **0.8 x the server gravity** (a standing jump reaches about 25 % higher);
+  when the sprint ends he falls with the normal gravity again.
+- Given the switch happens in mid-air (the sprint starts or ends during a jump or a fall), then his current velocity is kept and only the gravity
+  changes from that moment (no jolt, no hop).
+- Given he dies, the round ends or he disconnects during the sprint, then the sprint ends and normal gravity is restored at once; his body falls
+  with normal gravity; the next round starts with normal gravity.
+- Given his own client, then his movement is predicted with the same gravity as the server (no jitter or rubber-banding at the switch, also at
+  high ping).
+- Given fall damage, then it is computed as today from his landing speed.
+- Given every other player (humans, Classic and Survivor zombies, ghosts) and every other game play, then gravity is unchanged.
+- A `TFZOMBIE` log line at each switch and a test-build stage show the jump height with and without the sprint.
+
+**Edge cases:** the sprint started on a ladder or in water (gravity there behaves as today; the factor applies when he leaves it while the sprint
+runs); the server gravity changed by the host during the round (0.8 x the current value); a spectator watching him in first person sees the same
+movement.
+
+**Out of scope:** gravity for any other player or zombie type; a change of the sprint's speed, duration or cooldown.
+
+### F18 (P15cs.3) The nemesis sees every human on his minimap — Must
+
+**User story:** As a nemesis, I want to see where every living human is on my minimap, so that I can hunt them anywhere on the map.
+
+**Acceptance criteria**
+- Given a living nemesis, then his minimap shows every living human as a red marker at the human's real position, updated continuously (as often
+  as teammate markers), whatever the distance or the walls.
+- Given a human dies, disconnects or the round ends, then his marker disappears.
+- Given the human's model behind a wall, then it is still never sent to the nemesis (the anti-wallhack model culling stays); only the radar
+  position is sent. This is a human-named exception to the anti-wallhack radar rule, for a living nemesis only.
+- Given a human, a dead nemesis, a spectator, a player of a Classic or Survivor round, or any other game play, then the minimap is exactly as
+  today (humans see a nemesis only by the normal heard-shooter rule).
+- Given the messages, then no client other than a living nemesis ever receives the humans' live positions (checked in an evidence log of what
+  each client is sent: a `TFRADAR...` line).
+- Given the flashbang, then a flashed nemesis's minimap behaves as a flashed player's minimap does today.
+
+**Edge cases:** 30+ players (up to 4 nemeses, many humans: the update stays within the network budget); a human on another floor (shown as on the
+minimap's existing floor rules).
+
+**Out of scope:** showing the nemesis to the humans; positions of items or hostages.
+
+### F19 (P15cs.4) Bots in a Nemesis round — Must
+
+**User story:** As a player with bots, I want nemesis bots that hunt the humans and human bots that fight a nemesis, so that a Nemesis round plays
+well with bots on both sides.
+
+**Acceptance criteria**
+- Given a nemesis bot, then it uses the zombie bot tactics (rush, climb to high ground, go for lone humans), knows every living human's position
+  (like the nemesis minimap), goes for the nearest reachable human, sprints whenever the skill is ready (with the sprint's lighter gravity once
+  F17 is in), and heals under the nemesis rule (up to 7500).
+- Given human bots, then they play the human-side tactics of a Zombie match (stay together, retreat, focus fire on the nemesis) with the normal
+  spare magazines a bot gets (bots keep their full reserve, as everywhere).
+- Given bot chat, then a nemesis bot uses the existing zombie taunts (no new lines) and human bots chat as in a Zombie match, under the host's
+  `tf_bot_chat` setting.
+- Given a 5 v 1 and a 10 v 2 bot match, then both sides win rounds at times in the evidence runs (no side that can never win).
+
+**Edge cases:** a nemesis bot whose nearest human is unreachable (it picks the next reachable one); a nemesis bot with no living human left (the
+round is already over).
+
+**Out of scope:** new bot chat lines; tuning of other zombie bot tactics.
+
+### F20 (P15cs.5) Nemesis in Create Server, the vote, the server list and Mix — Must
+
+**User story:** As a host and as a voter, I want to choose Nemesis as a Zombie type, and Mix to include it, so that we can play Nemesis rounds.
+
+**Acceptance criteria**
+- Given Create Server with Zombie as the game play, then the "Zombie type" row offers **Classic / Survivor / Nemesis / Mix** (Classic by
+  default), remembered like the other rows and used for every map reached without a vote; a dedicated server sets `nemesis` in its config.
+- Given Mix, when each round starts, then the server picks Classic, Survivor or Nemesis **one third each**, independently every round, and
+  announces it during the countdown ("Classic round" / "Survivor round" / "Nemesis round").
+- Given the end-of-match vote's Game play stage, when a voter clicks Zombie, then the kind row shows Classic, Survivor, Nemesis, Mix; the
+  winning kind follows the P15cr.5 rules (a tie at random, a Zombie voter with no kind counts for Mix); the result reads "Zombie (Nemesis)";
+  the voted kind applies to the voted map only.
+- Given the server list, then a Zombie server with the Nemesis type shows "Zombie (Nemesis)".
+- Given bots, then they never vote. Single-player is unaffected.
+
+**Edge cases:** a saved Create Server choice from before this change loads as before; an older client in the list sees "Zombie"; the tiles fit
+the vote screen at 1600x900 and smaller windows.
+
+**Out of scope:** per-round voting; weights other than equal thirds.
+
+### F21 (P15cs.6) Acceptance and documents — Must
+
+**User story:** As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+
+**Acceptance criteria**
+- Every item of F16-F20 shown together with bots and at least one human client: Nemesis matches of several sizes (1 and 2 nemeses), a Mix match
+  that rolls all three kinds, Create Server and the vote (test build); Classic and Survivor rounds unchanged; a real-build smoke run clean.
+- CLAUDE.md, the agent wiring blocks and `TACTICAL_FORCE.md` updated: the Zombie types bullet (Nemesis, Mix thirds), the nemesis rules (10000 HP,
+  heal to 75 %, double knife hand, half shove and no stagger, gravity 0.8 only during the sprint, the minimap exception to the anti-wallhack
+  radar rule).
+
+### Priority and order (P15cs)
+
+| Task | Feature | Title | Depends on | MoSCoW |
+|---|---|---|---|---|
+| 33 | F16 (P15cs.1) | The Nemesis round and the nemesis | none | Must |
+| 34 | F17 (P15cs.2) | Lighter gravity while the nemesis sprints | 33 | Must |
+| 35 | F18 (P15cs.3) | The nemesis sees every human on his minimap | 33 | Must |
+| 36 | F19 (P15cs.4) | Bots in a Nemesis round | 33 (uses 34 and 35 once merged) | Must |
+| 37 | F20 (P15cs.5) | Nemesis in Create Server, the vote, the server list and Mix | 33 | Must |
+| 38 | F21 (P15cs.6) | Acceptance and documents | 33-37 | Must |
+
+Parallel lanes (separate worktrees): after 33 merges, **34**, **35**, **36** and **37** can run at the same time. 36 does not wait for 34 or 35:
+the bots use the sprint gravity and their own knowledge of human positions whatever is merged (bots are exempt from the radar rule); conflicts in
+the shared Zombie files are resolved by whichever lands second.
+
+### Open questions (P15cs)
+
+None: all 20 resolved by the human 2026-12-29.

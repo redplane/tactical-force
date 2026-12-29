@@ -1,0 +1,27 @@
+P15cs.5: Nemesis in Create Server, the vote, the server list and Mix (Must)
+
+Feature: F20 (P15cs.5) in features.md, section P15cs.
+Source: zombie-nemesis-p15cs/goal.md, APPROVED by the human 2026-12-29 ("Q16. No unlimited spare ammo. About the gravity, only change to 0.8
+when nemesis uses skill, otherwise, it will be normal. About the rest, I approve").
+Depends on: 33. P15cs.1 The Nemesis round and the nemesis
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a host and as a voter, I want to choose Nemesis as a Zombie type, and Mix to include it, so that we can play Nemesis rounds.
+
+Acceptance criteria
+- Given Create Server with Zombie as the game play, then the "Zombie type" row offers Classic / Survivor / Nemesis / Mix (Classic by
+  default), remembered like the other rows and used for every map reached without a vote; a dedicated server sets `nemesis` in its config.
+- Given Mix, when each round starts, then the server picks Classic, Survivor or Nemesis one third each, independently every round, and
+  announces it during the countdown ("Classic round" / "Survivor round" / "Nemesis round").
+- Given the end-of-match vote's Game play stage, when a voter clicks Zombie, then the kind row shows Classic, Survivor, Nemesis, Mix; the
+  winning kind follows the P15cr.5 rules (a tie at random, a Zombie voter with no kind counts for Mix); the result reads "Zombie (Nemesis)";
+  the voted kind applies to the voted map only.
+- Given the server list, then a Zombie server with the Nemesis type shows "Zombie (Nemesis)".
+- Given bots, then they never vote. Single-player is unaffected.
+
+Edge cases: a saved Create Server choice from before this change loads as before; an older client in the list sees "Zombie"; the tiles fit
+the vote screen at 1600x900 and smaller windows.
+
+Out of scope: per-round voting; weights other than equal thirds.

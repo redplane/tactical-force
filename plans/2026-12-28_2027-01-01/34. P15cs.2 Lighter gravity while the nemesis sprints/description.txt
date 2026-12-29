@@ -1,0 +1,31 @@
+P15cs.2: Lighter gravity while the nemesis sprints (Must)
+
+Feature: F17 (P15cs.2) in features.md, section P15cs.
+Source: zombie-nemesis-p15cs/goal.md, APPROVED by the human 2026-12-29 ("Q16. No unlimited spare ammo. About the gravity, only change to 0.8
+when nemesis uses skill, otherwise, it will be normal. About the rest, I approve").
+Depends on: 33. P15cs.1 The Nemesis round and the nemesis
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a nemesis, I want my sprint to also make me lighter, so that the burst lets me leap further and reach humans.
+
+Acceptance criteria
+- Given a living nemesis whose sprint is not running, then he falls with the normal server gravity (jumps and falls exactly like any player).
+- Given a nemesis starts his sprint, then for its 10 s he falls with 0.8 x the server gravity (a standing jump reaches about 25 % higher);
+  when the sprint ends he falls with the normal gravity again.
+- Given the switch happens in mid-air (the sprint starts or ends during a jump or a fall), then his current velocity is kept and only the gravity
+  changes from that moment (no jolt, no hop).
+- Given he dies, the round ends or he disconnects during the sprint, then the sprint ends and normal gravity is restored at once; his body falls
+  with normal gravity; the next round starts with normal gravity.
+- Given his own client, then his movement is predicted with the same gravity as the server (no jitter or rubber-banding at the switch, also at
+  high ping).
+- Given fall damage, then it is computed as today from his landing speed.
+- Given every other player (humans, Classic and Survivor zombies, ghosts) and every other game play, then gravity is unchanged.
+- A `TFZOMBIE` log line at each switch and a test-build stage show the jump height with and without the sprint.
+
+Edge cases: the sprint started on a ladder or in water (gravity there behaves as today; the factor applies when he leaves it while the sprint
+runs); the server gravity changed by the host during the round (0.8 x the current value); a spectator watching him in first person sees the same
+movement.
+
+Out of scope: gravity for any other player or zombie type; a change of the sprint's speed, duration or cooldown.

@@ -1,0 +1,27 @@
+P15cs.4: Bots in a Nemesis round (Must)
+
+Feature: F19 (P15cs.4) in features.md, section P15cs.
+Source: zombie-nemesis-p15cs/goal.md, APPROVED by the human 2026-12-29 ("Q16. No unlimited spare ammo. About the gravity, only change to 0.8
+when nemesis uses skill, otherwise, it will be normal. About the rest, I approve").
+Depends on: 33. P15cs.1 The Nemesis round and the nemesis (uses 34 and 35 once merged; does not wait for them)
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player with bots, I want nemesis bots that hunt the humans and human bots that fight a nemesis, so that a Nemesis round plays
+well with bots on both sides.
+
+Acceptance criteria
+- Given a nemesis bot, then it uses the zombie bot tactics (rush, climb to high ground, go for lone humans), knows every living human's position
+  (like the nemesis minimap), goes for the nearest reachable human, sprints whenever the skill is ready (with the sprint's lighter gravity once
+  F17 is in), and heals under the nemesis rule (up to 7500).
+- Given human bots, then they play the human-side tactics of a Zombie match (stay together, retreat, focus fire on the nemesis) with the normal
+  spare magazines a bot gets (bots keep their full reserve, as everywhere).
+- Given bot chat, then a nemesis bot uses the existing zombie taunts (no new lines) and human bots chat as in a Zombie match, under the host's
+  `tf_bot_chat` setting.
+- Given a 5 v 1 and a 10 v 2 bot match, then both sides win rounds at times in the evidence runs (no side that can never win).
+
+Edge cases: a nemesis bot whose nearest human is unreachable (it picks the next reachable one); a nemesis bot with no living human left (the
+round is already over).
+
+Out of scope: new bot chat lines; tuning of other zombie bot tactics.

@@ -1,0 +1,28 @@
+P15cs.3: The nemesis sees every human on his minimap (Must)
+
+Feature: F18 (P15cs.3) in features.md, section P15cs.
+Source: zombie-nemesis-p15cs/goal.md, APPROVED by the human 2026-12-29 ("Q16. No unlimited spare ammo. About the gravity, only change to 0.8
+when nemesis uses skill, otherwise, it will be normal. About the rest, I approve").
+Depends on: 33. P15cs.1 The Nemesis round and the nemesis
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a nemesis, I want to see where every living human is on my minimap, so that I can hunt them anywhere on the map.
+
+Acceptance criteria
+- Given a living nemesis, then his minimap shows every living human as a red marker at the human's real position, updated continuously (as often
+  as teammate markers), whatever the distance or the walls.
+- Given a human dies, disconnects or the round ends, then his marker disappears.
+- Given the human's model behind a wall, then it is still never sent to the nemesis (the anti-wallhack model culling stays); only the radar
+  position is sent. This is a human-named exception to the anti-wallhack radar rule, for a living nemesis only.
+- Given a human, a dead nemesis, a spectator, a player of a Classic or Survivor round, or any other game play, then the minimap is exactly as
+  today (humans see a nemesis only by the normal heard-shooter rule).
+- Given the messages, then no client other than a living nemesis ever receives the humans' live positions (checked in an evidence log of what
+  each client is sent: a `TFRADAR...` line).
+- Given the flashbang, then a flashed nemesis's minimap behaves as a flashed player's minimap does today.
+
+Edge cases: 30+ players (up to 4 nemeses, many humans: the update stays within the network budget); a human on another floor (shown as on the
+minimap's existing floor rules).
+
+Out of scope: showing the nemesis to the humans; positions of items or hostages.

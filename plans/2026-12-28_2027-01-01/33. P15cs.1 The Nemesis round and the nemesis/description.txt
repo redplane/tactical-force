@@ -1,0 +1,48 @@
+P15cs.1: The Nemesis round and the nemesis (Must)
+
+Feature: F16 (P15cs.1) in features.md, section P15cs.
+Source: zombie-nemesis-p15cs/goal.md, APPROVED by the human 2026-12-29 ("Q16. No unlimited spare ammo. About the gravity, only change to 0.8
+when nemesis uses skill, otherwise, it will be normal. About the rest, I approve").
+Depends on: none
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player of a Zombie match, I want rounds where a few very strong nemeses hunt and kill the humans instead of infecting them,
+so that Zombie has a "boss" round that plays differently from Classic and Survivor.
+
+Acceptance criteria
+- Given the host's zombie type is Nemesis (the host setting accepts `nemesis`), when the 20 s countdown ends with at least 2 living players,
+  then the nemesis count is 1 for 2-8 living players, 2 for 9-15, 3 for 16-29, 4 from 30, picked at random preferring players who were not
+  nemesis in the previous round; every other living player stays human (no ordinary zombie exists in a Nemesis round).
+- Given fewer than 2 living players, then "Waiting for players" shows as in Classic.
+- Given the countdown of a Nemesis round, then the centre text reads "Nemesis appears in N"; at the pick a nemesis sees "You are the NEMESIS"
+  and every human "The Nemesis has appeared" for 3 s; the scoreboard names the sides Human and Nemesis; a nemesis's name tag reads Nemesis.
+- Given a nemesis, then he has 10000 HP whatever the number of players or nemeses, no armour; the Classic zombie's player model, hand and
+  sounds; run 250 u/s, walk 68.75 u/s, crouch 54 u/s (walk and crouch silent); the free sprint skill (275 u/s, 10 s, 20 s cooldown, the
+  P15cr.1 screen effect).
+- Given a wounded nemesis who is still, has not attacked and has not been hurt for 3 s, then he regains 300 HP every 3 s up to 7500 (75 % of
+  his start health) and never above; above 7500 he never heals; below 2000 (20 %) he blinks red for humans.
+- Given a nemesis hits a human, then the human is never infected; the hand does double knife damage (slash 70, stab up to 160; armour takes
+  10 % of melee), so two slashes or one full stab kill a 100 HP human; the kill feed shows the zombie hand icon and the nemesis gets the frag.
+- Given a human's bullet, knife or explosion hits a living nemesis, then he is shoved at half the zombie shove (2.25 m/s bullet and melee at
+  30 damage, 3.0 m/s explosion at 100, linear below, never below a quarter, at most once per 0.75 s, none during a climb) and is never
+  staggered; a flashbang affects him like a Classic zombie.
+- Given the humans, then each keeps his own loadout (the shield removed, as in every Zombie round) with the normal spare magazines, bought
+  magazines and carry limits (P15cr.2, P15cr.3): no unlimited reserve.
+- Given a killed human, then he stays dead (spectates) until the next round; he never comes back as a zombie or a nemesis. A killed nemesis
+  also waits for the next round.
+- Given every human dead (or disconnected), then the Nemesis side wins (`humans-killed`); every nemesis dead (or disconnected) -> the Humans win;
+  the clock (3:00 unless the host set a time) runs out with a human alive -> the Humans win; the Classic win sounds and pictures are used.
+- Given a player joins after the pick, then he spectates until the next round; before the pick he spawns as a human candidate.
+- Given a human kills a nemesis, then he gets the frag of a zombie kill.
+- Given the host's zombie type Classic or Survivor, then those rounds are exactly as today.
+- `TFZOMBIE` log lines (the type, the round kind, the pick, the health, the heal steps, the wins) and test-build stages let an evidence run check
+  every item.
+
+Edge cases: 2 players gives 1 nemesis against 1 human; the previous round's nemeses are picked again only when too few others remain; the last
+nemesis disconnecting ends the round at once (Humans win), no new nemesis is picked; a human killed by the world (a fall) counts as dead; a
+nemesis at exactly 7500 does not heal; a heal step that would pass 7500 stops at 7500; several nemeses never hurt each other (the teammate rule).
+
+Out of scope: the gravity (F17), the minimap (F18), bots (F19), choosing Nemesis in menus, the vote and Mix (F20); a distinct nemesis model
+or sounds (later, when the human provides them); nemesis-only weapons.

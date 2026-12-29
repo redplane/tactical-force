@@ -1,0 +1,18 @@
+P15cs.6: Acceptance and documents (Must)
+
+Feature: F21 (P15cs.6) in features.md, section P15cs.
+Source: zombie-nemesis-p15cs/goal.md, APPROVED by the human 2026-12-29 ("Q16. No unlimited spare ammo. About the gravity, only change to 0.8
+when nemesis uses skill, otherwise, it will be normal. About the rest, I approve").
+Depends on: 33-37
+Single-player / multiplayer: Multiplayer only (the Zombie match exists only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+
+Acceptance criteria
+- Every item of F16-F20 shown together with bots and at least one human client: Nemesis matches of several sizes (1 and 2 nemeses), a Mix match
+  that rolls all three kinds, Create Server and the vote (test build); Classic and Survivor rounds unchanged; a real-build smoke run clean.
+- CLAUDE.md, the agent wiring blocks and `TACTICAL_FORCE.md` updated: the Zombie types bullet (Nemesis, Mix thirds), the nemesis rules (10000 HP,
+  heal to 75 %, double knife hand, half shove and no stagger, gravity 0.8 only during the sprint, the minimap exception to the anti-wallhack
+  radar rule).
