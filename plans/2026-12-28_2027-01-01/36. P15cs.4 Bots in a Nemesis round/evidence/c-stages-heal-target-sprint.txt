@@ -1,0 +1,165 @@
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFZOMBIE nemesis-select living=6 count=1 nemeses=2 humans=5
+TFBOTZ state bot=2 roam->rush why=nearest target=6 dist=36.0m health=10000/10000 phase=surprise swarm=0
+TFBOTZ nemesis-target bot=2 human=6 dist=36.0 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=10000/10000 target-dist=36.0m swarm=0 nemesis=1
+TFBOTZTEST stage=hurt bot=2 health=2500/10000 (25%) ok
+TFBOTZ state bot=2 rush->flee why=health target=6 dist=30.7m health=2500/10000 phase=surprise swarm=0
+TFBOTZ flee bot=2 health=2500/10000 spot=223 path=15.5m human-dist=30.7m sprint-ready=0
+TFBOTZ heal bot=2 health=2500/10000 spot=223 human-dist=28.8m
+TFBOTZ state bot=2 flee->heal why=arrived target=6 dist=28.8m health=2500/10000 phase=surprise swarm=0
+TFZOMBIE heal player=2 +300 health=2800 cap=7500
+TFZOMBIE heal player=2 +300 health=3100 cap=7500
+TFZOMBIE heal player=2 +300 health=3400 cap=7500
+TFZOMBIE heal player=2 +300 health=3700 cap=7500
+TFBOTCHAT line bot=7 kind=reaction event=weather-night channel=all text="It's dark out here. Keep your eyes open." t=23.4
+TFZOMBIE heal player=2 +300 health=4000 cap=7500
+TFZOMBIE heal player=2 +300 health=4300 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=4300/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=4600 cap=7500
+TFZOMBIE heal player=2 +300 health=4900 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=4900/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=5200 cap=7500
+TFZOMBIE heal player=2 +300 health=5500 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=5500/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=5800 cap=7500
+TFZOMBIE heal player=2 +300 health=6100 cap=7500
+TFZOMBIE heal player=2 +300 health=6400 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=6400/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=6700 cap=7500
+TFZOMBIE heal player=2 +300 health=7000 cap=7500
+TFZOMBIE heal player=2 +300 health=7300 cap=7500
+TFZOMBIE heal player=2 +200 health=7500 cap=7500
+TFBOTZ resume bot=2 health=7500/10000 human-dist=27.6m healed-for=51.9s why=healed
+TFBOTZ state bot=2 heal->roam why=healed target=6 dist=27.6m health=7500/10000 phase=surprise swarm=0
+TFBOTZ state bot=2 roam->rush why=nearest target=6 dist=27.6m health=7500/10000 phase=surprise swarm=0
+TFBOTZ skill bot=2 state=rush result=started health=7500/10000 target-dist=27.6m swarm=0 nemesis=1
+TFBOTCHAT line bot=6 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Contact near me, just 1." t=67.1
+TFBOTZ nemesis-target bot=2 human=3 dist=43.2 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=7275/10000 target-dist=13.3m swarm=0 nemesis=1
+TFBOTCHAT line bot=3 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Enemy spotted near me, just 1." t=92.3
+TFBOTZ nemesis-target bot=2 human=7 dist=26.5 why=nearest
+TFBOTCHAT line bot=2 kind=reaction event=zombie-taunt channel=all text="Braaains..." t=98.0
+TFBOTCHAT line bot=5 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="I see them near me: just 1." t=102.1
+TFBOTZ nemesis-target bot=2 human=5 dist=19.8 why=nearest
+TFBOTZ nemesis-target bot=2 human=7 dist=30.0 why=nearest
+TFBOTCHAT line bot=7 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Heads up, enemy near me, just 1." t=113.4
+TFBOTZ nemesis-target bot=2 human=4 dist=28.2 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=6907/10000 target-dist=33.4m swarm=0 nemesis=1
+TFZOMBIE round-end winner=zombie why=humans-killed kind=nemesis
+TFBOTCHAT line bot=6 kind=reaction event=round-lost channel=all text="Reset and go again." t=131.6
+TFBOTCHAT line bot=2 kind=plan event=high-ground channel=team team=sf detail="why=high-spot" text="Going up to hold the high ground." t=134.4
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFZOMBIE nemesis-select living=6 count=1 nemeses=2 humans=5
+TFBOTZTEST stage=nemesis-target bot=2 target=0 target-dist=25400052.0m nearest-reachable=51.0m nearest-any=51.0m unreachable-nearer-skipped=0 state=roam why= FAIL
+TFBOTZTEST stage=nemesis-sprint bot=2 sprints=0 lived=6s cycle=30s cycles-lived=0 FAIL
+TFBOTZ state bot=2 roam->rush why=nearest target=7 dist=50.3m health=10000/10000 phase=surprise swarm=0
+TFBOTZ nemesis-target bot=2 human=7 dist=50.3 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=10000/10000 target-dist=50.3m swarm=0 nemesis=1
+TFBOTZTEST stage=hurt bot=2 health=2500/10000 (25%) ok
+TFBOTZ state bot=2 rush->flee why=health target=7 dist=46.2m health=2500/10000 phase=surprise swarm=0
+TFBOTZ flee bot=2 health=2500/10000 spot=170 path=16.5m human-dist=45.7m sprint-ready=0
+TFBOTZ heal bot=2 health=2500/10000 spot=170 human-dist=48.3m
+TFBOTZ state bot=2 flee->heal why=arrived target=7 dist=48.3m health=2500/10000 phase=surprise swarm=0
+TFBOTCHAT line bot=3 kind=reaction event=greeting channel=all text="Hello everyone." t=11.8
+TFZOMBIE heal player=2 +300 health=2800 cap=7500
+TFBOTCHAT line bot=4 kind=reaction event=greeting channel=all text="Good luck, have fun." t=13.5
+TFBOTZTEST stage=nemesis-heal bot=2 health=2800/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=3100 cap=7500
+TFZOMBIE heal player=2 +300 health=3400 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=3400/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=3700 cap=7500
+TFZOMBIE heal player=2 +300 health=4000 cap=7500
+TFZOMBIE heal player=2 +300 health=4300 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=4300/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=4600 cap=7500
+TFZOMBIE heal player=2 +300 health=4900 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=4900/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=5200 cap=7500
+TFZOMBIE heal player=2 +300 health=5500 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=5500/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=5800 cap=7500
+TFZOMBIE heal player=2 +300 health=6100 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=6100/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=6400 cap=7500
+TFZOMBIE heal player=2 +300 health=6700 cap=7500
+TFZOMBIE heal player=2 +300 health=7000 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=7000/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=7300 cap=7500
+TFZOMBIE heal player=2 +200 health=7500 cap=7500
+TFBOTZ resume bot=2 health=7500/10000 human-dist=49.2m healed-for=51.8s why=healed
+TFBOTZ state bot=2 heal->roam why=healed target=7 dist=49.2m health=7500/10000 phase=surprise swarm=0
+TFBOTZ state bot=2 roam->rush why=nearest target=7 dist=49.2m health=7500/10000 phase=surprise swarm=0
+TFBOTZ skill bot=2 state=rush result=started health=7500/10000 target-dist=49.2m swarm=0 nemesis=1
+TFBOTZTEST stage=nemesis-heal bot=2 health=7500/10000 cap=7500 flees=1 heals=1 resumes=1 state=rush ok
+TFBOTZ nemesis-target bot=2 human=3 dist=24.5 why=nearest
+TFBOTCHAT line bot=3 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Heads up, enemy near me, just 1." t=64.9
+TFBOTZ nemesis-target bot=2 human=7 dist=12.9 why=nearest
+TFBOTZTEST stage=nemesis-heal bot=2 health=7004/10000 cap=7500 flees=1 heals=1 resumes=1 state=rush ok
+TFBOTCHAT line bot=7 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Enemy spotted near me, just 1." t=70.1
+TFBOTZ nemesis-target bot=2 human=6 dist=53.7 why=nearest
+TFBOTCHAT line bot=6 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Contact near me, just 1." t=82.0
+TFBOTZ nemesis-target bot=2 human=4 dist=55.7 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=6654/10000 target-dist=54.8m swarm=0 nemesis=1
+TFBOTCHAT line bot=4 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="I see them near me: just 1." t=103.3
+TFBOTZ nemesis-target bot=2 human=5 dist=34.1 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=6082/10000 target-dist=5.8m swarm=0 nemesis=1
+TFZOMBIE round-end winner=zombie why=humans-killed kind=nemesis
+TFBOTCHAT line bot=2 kind=reaction event=zombie-taunt channel=all text="Come closer, human." t=125.3
+TFBOTCHAT line bot=4 kind=reaction event=round-lost channel=all text="Reset and go again." t=125.5
+TFZOMBIE nemesis-select living=6 count=1 nemeses=2 humans=5
+TFBOTZTEST stage=nemesis-target bot=2 target=0 target-dist=25400052.0m nearest-reachable=27.2m nearest-any=27.2m unreachable-nearer-skipped=0 state=roam why= FAIL
+TFBOTZTEST stage=nemesis-sprint bot=2 sprints=0 lived=133s cycle=30s cycles-lived=4 FAIL
+TFBOTZ state bot=2 roam->rush why=nearest target=7 dist=27.2m health=10000/10000 phase=surprise swarm=0
+TFBOTZ nemesis-target bot=2 human=7 dist=27.2 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=10000/10000 target-dist=27.2m swarm=0 nemesis=1
+TFBOTZTEST stage=hurt bot=2 health=2500/10000 (25%) ok
+TFBOTZ state bot=2 rush->flee why=health target=7 dist=27.1m health=2500/10000 phase=surprise swarm=0
+TFBOTZ flee bot=2 health=2500/10000 spot=403 path=18.9m human-dist=27.1m sprint-ready=0
+TFBOTZTEST stage=nemesis-heal bot=2 health=2500/10000 cap=7500 flees=1 heals=0 resumes=0 state=flee FAIL
+TFBOTZ flee bot=2 spot=403 unreachable best=85
+TFBOTZ flee bot=2 health=2500/10000 spot=269 path=19.6m human-dist=17.6m sprint-ready=0
+TFBOTZ heal bot=2 health=2500/10000 spot=269 human-dist=17.5m
+TFBOTZ state bot=2 flee->heal why=arrived target=7 dist=17.5m health=2500/10000 phase=surprise swarm=0
+TFBOTZTEST stage=nemesis-heal bot=2 health=2500/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=2800 cap=7500
+TFBOTZTEST stage=nemesis-heal bot=2 health=2800/10000 cap=7500 flees=1 heals=1 resumes=0 state=heal FAIL
+TFZOMBIE heal player=2 +300 health=3100 cap=7500
+TFZOMBIE heal player=2 +300 health=3400 cap=7500
+TFNAV source=waypoints map=de_dust2_cz pwf=valid cache=not-read
+TFZOMBIE nemesis-select living=6 count=1 nemeses=2 humans=5
+TFBOTZ state bot=2 roam->rush why=nearest target=7 dist=33.5m health=10000/10000 phase=surprise swarm=0
+TFBOTZ nemesis-target bot=2 human=7 dist=33.5 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=10000/10000 target-dist=33.5m swarm=0 nemesis=1
+TFBOTZ nemesis-target bot=2 human=5 dist=31.7 why=nearest
+TFBOTZ nemesis-target bot=2 human=7 dist=23.0 why=nearest
+TFBOTZTEST stage=nemesis-target bot=2 target=7 target-dist=18.7m nearest-reachable=18.6m nearest-any=18.6m unreachable-nearer-skipped=0 state=rush why=nearest ok
+TFBOTZTEST stage=nemesis-sprint bot=2 sprints=1 lived=7s cycle=30s cycles-lived=0 ok
+TFBOTCHAT line bot=7 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Enemy spotted near me, just 1." t=14.1
+TFBOTCHAT line bot=6 kind=reaction event=weather-rain channel=all text="Nice weather for a firefight." t=16.7
+TFBOTZ nemesis-target bot=2 human=5 dist=28.7 why=nearest
+TFBOTCHAT line bot=7 kind=reaction event=killed channel=all text="I never saw you, Oscar." t=21.4
+TFBOTCHAT line bot=5 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="I see them near me: just 1." t=25.2
+TFBOTCHAT line bot=6 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Contact near me, just 1." t=25.3
+TFBOTZ nemesis-target bot=2 human=6 dist=35.5 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=9395/10000 target-dist=14.3m swarm=0 nemesis=1
+TFBOTZTEST stage=nemesis-target bot=2 target=6 target-dist=14.2m nearest-reachable=14.2m nearest-any=14.2m unreachable-nearer-skipped=0 state=rush why=nearest ok
+TFBOTZTEST stage=nemesis-sprint bot=2 sprints=2 lived=39s cycle=30s cycles-lived=1 ok
+TFBOTCHAT line bot=6 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Stay sharp, enemy near me, just 1." t=52.2
+TFBOTZ nemesis-target bot=2 human=3 dist=39.5 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=9395/10000 target-dist=20.5m swarm=0 nemesis=1
+TFBOTZ nemesis-target bot=2 human=4 dist=37.7 why=nearest
+TFBOTCHAT line bot=4 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Heads up, enemy near me, just 1." t=75.4
+TFZOMBIE round-end winner=zombie why=humans-killed kind=nemesis
+TFBOTCHAT line bot=5 kind=reaction event=round-lost channel=all text="Tough round." t=80.9
+TFZOMBIE nemesis-select living=6 count=1 nemeses=2 humans=5
+TFBOTZ state bot=2 roam->rush why=nearest target=5 dist=35.2m health=10000/10000 phase=surprise swarm=0
+TFBOTZ nemesis-target bot=2 human=5 dist=35.2 why=nearest
+TFBOTZ skill bot=2 state=rush result=started health=10000/10000 target-dist=35.2m swarm=0 nemesis=1
+TFBOTZ nemesis-target bot=2 human=4 dist=31.8 why=nearest
+TFBOTZ nemesis-target bot=2 human=3 dist=57.8 why=nearest
+TFBOTZTEST stage=nemesis-target bot=2 target=3 target-dist=57.9m nearest-reachable=57.9m nearest-any=57.9m unreachable-nearer-skipped=0 state=rush why=nearest ok
+TFBOTZTEST stage=nemesis-sprint bot=2 sprints=1 lived=7s cycle=30s cycles-lived=0 ok
+TFBOTCHAT line bot=3 kind=plan event=spotted channel=team team=sf detail="count=1 place=near me why=spotted" text="Enemy spotted near me, just 1." t=107.0
+TFBOTZ nemesis-target bot=2 human=5 dist=57.9 why=nearest
+TFBOTCHAT line bot=3 kind=reaction event=killed channel=all text="Revenge is coming, Oscar." t=109.4
