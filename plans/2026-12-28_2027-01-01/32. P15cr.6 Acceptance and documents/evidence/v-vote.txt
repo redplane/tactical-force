@@ -1,0 +1,99 @@
+================================================================================
+================================================================================
+CASE v-vote 
+TFZOMBIE type=classic why=host match=on
+"tf_zombie_type" is "classic"
+===1 end the match (frozen Play stage) 
+TFMAPVOTETEST freeze
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=weather skipped why=off
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=44 current=Zombie resultEnd=14.9
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Mix seconds=10
+TFVOTE client stage=play options=8 strings=1 seconds=10.0 myVote=0 winner=0
+TFVOTE client open screen
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFMAPVOTETEST status running=1 stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Mix play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTEMENU open stage=play options=8
+TFVOTEMENUSTATE visible=1 stage=play seq=12 title="Vote: next game play" context="What do we play next?" myVote=0 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,0 votes]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the 
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=14 title="Vote: next game play" context="What do we play next?" myVote=0 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,0 votes]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the 
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=0 winner=0
+===2 a kind pick before Zombie is picked is refused 
+TFVOTE refuse player=1 why=no-zombie
+TFMAPVOTETEST vote: FAIL the host votes
+TFMAPVOTETEST summary passed=0 failed=1
+TFVOTE refuse player=2 why=bot
+TFVOTE refuse player=3 why=bot
+TFVOTE refuse player=4 why=bot
+TFMAPVOTETEST bots: ok bots tried=3 option=5 accepted=0
+===3 click Zombie: the kind row shows , no kind yet: the stage stays open 
+TFVOTE vote player=1 stage=play option=5
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=2 failed=1
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=5 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=5 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=17 title="Vote: next game play" context="What do we play next?" myVote=5 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,0 votes]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the 
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=5 winner=0
+TFVOTE client stage=play options=8 strings=0 seconds=10.0 myVote=5 winner=0
+TFMAPVOTETEST status running=1 stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Mix play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=2 failed=1
+TFMAPVOTETEST release
+TFMAPVOTETEST summary passed=2 failed=1
+===4 click Survivor: closes 1 s later 
+TFVOTE vote player=1 stage=play option=7
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=3 failed=1
+TFVOTE client stage=play options=8 strings=0 seconds=1.0 myVote=37 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=20 title="Vote: next game play" context="What do we play next?" myVote=37 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,0 votes]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Zombie counts=0,0,0,0,1 why=votes
+TFVOTE zombie-type type=survivor counts=0,1,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,cs_backalley,de_cbble,de_piranesi,de_torn,de_torn_cz seconds=12 current=shown
+TFVOTE client stage=map options=6 strings=1 seconds=12.0 myVote=0 winner=0
+TFVOTE client open screen
+TFVOTE client stage=map options=6 strings=0 seconds=11.0 myVote=0 winner=0
+TFVOTE client stage=map options=6 strings=0 seconds=10.0 myVote=0 winner=0
+TFVOTE client stage=map options=6 strings=0 seconds=9.0 myVote=0 winner=0
+TFMAPVOTETEST play: ok expected=Zombie got=Zombie why=votes
+TFMAPVOTETEST summary passed=4 failed=1
+TFMAPVOTETEST zombie: ok expected=survivor got=survivor why=votes counts=0,1,0
+TFMAPVOTETEST summary passed=5 failed=1
+TFVOTEMENUSTATE visible=1 stage=map seq=24 title="Vote: next map" context="Zombie (Survivor)" myVote=0 winner=0 tiles=de_dust2_cz[Zombie (Survivor),0 votes]|cs_backalley[Zombie (Survivor),0 votes]|de_cbble[Zombie (Survivor),0 votes]|de_piranesi[Zombie (Survivor),0 votes]|de_torn[Zombie (Survivor),0 
+TFVOTE client stage=map options=6 strings=0 seconds=8.0 myVote=0 winner=0
+TFVOTE vote player=1 stage=map option=1
+TFMAPVOTETEST vote: ok the host votes
+TFMAPVOTETEST summary passed=6 failed=1
+TFVOTE client stage=map options=6 strings=0 seconds=1.0 myVote=1 winner=0
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=team skipped why=no-teams mode=zombie
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE client stage=show options=1 strings=1 seconds=3.0 myVote=0 winner=1
+TFVOTE client open screen
+TFVOTEMENUSTATE visible=1 stage=show seq=27 title="Next: de_dust2_cz" context="Zombie (Survivor)" myVote=0 winner=1 tiles=de_dust2_cz[Zombie (Survivor),] hint="Click a tile to vote; you can change it until the time is up. Esc hides this screen."
+TFVOTE client stage=show options=1 strings=0 seconds=2.0 myVote=0 winner=1
+TFVOTE client stage=show options=1 strings=0 seconds=1.0 myVote=0 winner=1
+TFVOTE finished map=de_dust2_cz play=Zombie weather=""
+TFVOTE zombie tf_zombie_type_vote="survivor"
+TFZOMBIE type=survivor why=voted match=on
+===5 the voted map 
+"tf_zombie_type" is "classic"
+TFMAPVOTETEST status running=0 stage=none options= play= map= weather="" team=0 picks= zombieType=none
+TFMAPVOTETEST summary passed=6 failed=1
+===6 the map after it: host setting 
+TFZOMBIE type=classic why=host match=on
+"tf_zombie_type" is "classic"
+================================================================================
+================================================================================

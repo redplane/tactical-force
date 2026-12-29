@@ -1,0 +1,65 @@
+================================================================================
+================================================================================
+CASE b-survivor 
+TFZOMBIE round-kind round=1 kind=survivor type=survivor
+TFROUND live round=1 clock=60 t=1.0
+TFSURVIVORTEST pick survivor=1 health=100 armour=0 key=1
+TFSURVIVORTEST pick zombie=2 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=3 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=4 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=5 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=6 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=7 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=8 health=2500 max=2500 key=
+TFSURVIVORTEST pick living=8 survivors=1 zombies=7 want-survivors=1
+tf_test_survivor: 19 passed, 0 failed
+tf_test_survivor: 1 passed, 0 failed
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=60 max=180 reload=1
+TFSURVIVORTEST reserve gun=ak-47 reserve 60->60 clip=30 (a reload would move 30)
+tf_test_survivor: 4 passed, 0 failed
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=60 max=180 reload=1
+TFGRENTEST multiplayer: report m61=1 state=idle phase=-0.001 active=weapon_m61 live=0 frags=0 health=100 pose=0
+TFGRENTEST multiplayer: throw (Fire held until 12.17)
+TFGRENTEST multiplayer: report m61=0 state=none phase=0.000 active=weapon_ak47 live=1 frags=0 health=100 pose=0
+TFGRENTEST multiplayer: live grenade ent=22 fuse-left=0.72 pos=(1292 444 -121) bounces=7
+TFGUNPROPS w=ak-47 clip=30 mag=30 full=31 reserve=60 max=180 reload=1
+TFZOMBIE round-end winner=human why=zombies-eliminated kind=survivor
+TFROUND end winner=sf why=zombies-eliminated round=1 score=0-1 t=16.4
+TFSURVIVORTEST kill zombies killed=7
+tf_test_survivor: 1 passed, 0 failed
+TFZOMBIE round-kind round=2 kind=survivor type=survivor
+TFROUND live round=2 clock=60 t=22.4
+TFSURVIVORTEST pick survivor=1 health=100 armour=0 key=1
+TFSURVIVORTEST pick zombie=2 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=3 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=4 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=5 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=6 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=7 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=8 health=2500 max=2500 key=
+TFSURVIVORTEST pick living=8 survivors=1 zombies=7 want-survivors=1
+tf_test_survivor: 19 passed, 0 failed
+TFZOMBIE round-end winner=zombie why=survivors-killed kind=survivor
+TFROUND end winner=rebel why=survivors-killed round=2 score=1-1 t=5.0
+TFSURVIVORTEST kill survivors killed=1
+tf_test_survivor: 1 passed, 0 failed
+TFZOMBIE round-kind round=3 kind=survivor type=survivor
+TFROUND live round=3 clock=60 t=32.4
+TFSURVIVORTEST pick survivor=1 health=100 armour=0 key=1
+TFSURVIVORTEST pick zombie=2 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=3 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=4 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=5 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=6 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=7 health=2500 max=2500 key=
+TFSURVIVORTEST pick zombie=8 health=2500 max=2500 key=
+TFSURVIVORTEST pick living=8 survivors=1 zombies=7 want-survivors=1
+tf_test_survivor: 19 passed, 0 failed
+tf_test_survivor: 1 passed, 0 failed
+TFZOMBIE round-end winner=human why=time-up kind=survivor
+TFROUND end winner=sf why=time-up round=3 score=1-2 t=60.0
+TFZOMBIE round-kind round=4 kind=survivor type=survivor
+TFROUND live round=4 clock=60 t=97.4
+===end 
+================================================================================
+================================================================================

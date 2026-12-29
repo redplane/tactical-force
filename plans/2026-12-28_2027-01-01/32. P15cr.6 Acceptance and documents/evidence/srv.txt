@@ -1,0 +1,16 @@
+================================================================================
+================================================================================
+CASE srv 
+"sv_tf_zombie_type" is ""
+TFZOMBIE type=survivor why=host match=on
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=b4ffb602124437fb
+TFHANDSHAKE accept name="Player" version=1.0.0
+===S1 survivor server up 
+"sv_tf_zombie_type" is "survivor"
+===S2 change the type to mix , reload the map 
+TFZOMBIE type=mix why=host match=on
+TFHANDSHAKE publish version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team rounds" id=b4ffb602124437fb
+TFHANDSHAKE accept name="Player" version=1.0.0
+"sv_tf_zombie_type" is "mix"
+================================================================================
+================================================================================

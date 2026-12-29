@@ -1,0 +1,47 @@
+CASE b2-survivor-hit 
+TFSURVIVORTEST pick zombie=1 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick survivor=2 health=100 armour=100 key=1
+TFSURVIVORTEST ok pick: a survivor has tfsv 1
+TFSURVIVORTEST ok pick: a survivor keeps 100 HP or less
+TFSURVIVORTEST pick zombie=3 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=4 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=5 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=6 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=7 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick zombie=8 health=2500 max=2500 key=
+TFSURVIVORTEST ok pick: a zombie starts with the class health 2500 (no first-zombie bonus)
+TFSURVIVORTEST ok pick: a zombie has no tfsv 1
+TFSURVIVORTEST pick living=8 survivors=1 zombies=7 want-survivors=1
+TFSURVIVORTEST ok pick: no more survivors than the rule allows
+TFSURVIVORTEST ok pick: every living player is a survivor or a zombie
+TFSURVIVORTEST ok pick: everybody else is a zombie
+tf_test_survivor: 19 passed, 0 failed
+TFSURVIVORTEST ok hit: the zombie holds the knife (his hand)
+TFSURVIVORTEST hit zombie=1 survivor=2 health-lost=31.0 armour-lost=1.8 infected=0
+TFSURVIVORTEST ok hit: the survivor is still a survivor (never infected)
+TFSURVIVORTEST ok hit: a slash does the knife's damage (35, armour takes 10 %: about 31.5 health lost)
+TFSURVIVORTEST ok hit: the armour absorbed part of it
+tf_test_survivor: 4 passed, 0 failed
+TFSURVIVORTEST ok death: the zombie's kill icon is the hand
+TFSURVIVORTEST ok death: a survivor's kill keeps the weapon's own name
+TFSURVIVORTEST death zombie=1 survivor=2 alive=0 zombie-now=0 team=2 frags 0->1 deaths 0->1
+TFSURVIVORTEST ok death: the survivor is dead
+TFSURVIVORTEST ok death: he stays on the Human side (no zombie)
+TFSURVIVORTEST ok death: he has a death
+TFSURVIVORTEST ok death: the zombie has +1 frag
+tf_test_survivor: 6 passed, 0 failed
+TFZOMBIE round-end winner=zombie why=survivors-killed kind=survivor
+TFROUND end winner=rebel why=survivors-killed round=1 score=1-0 t=5.5
+===end 
