@@ -1,0 +1,109 @@
+P15ct.8: Hostages run to the rescue zone when it is safe (Must)
+
+Feature: F29 (P15ct.8) in features.md, section P15ct.
+Request (human 2026-12-29, verbatim, follow-up answer 4): "I dont see hostages run to the rescue zone when it is safe, I want them to be more
+active". With it: "I only care about the final result. Do it" (run P15ct to the end on the architect's defaults).
+Source: hostage-rescue-p15ct/goal.md, decisions H105-H109 (architect defaults under the human's "I only care about the final result"); design
+46. P15ct.8 Hostages run to the rescue zone when it is safe/architecture-design.md. Overrides H73 (the 20 m / 10 m line-of-sight reach, "not
+cowering") and extends H74's reactions on the way (a Rebel in sight, a watched route or a held zone also count); H74's "rescued on arrival with
+no leader and no frag" and the P15cq.4 punishment of a Rebel who kills it are kept.
+Depends on: 41. P15ct.3 Reversed spawns in a hostage round (the Rebels start near the zone, which is what makes "safe" matter); 45. P15ct.7
+Hostages follow their rescuer strictly (same hostage code; its hand-over H104 decides when a hostage becomes Lost).
+Needed by: 43. P15ct.5 Special Force bots escort the hostages to the zone (its escorts cover a hostage that runs alone, H112); 44. P15ct.6
+Acceptance and documents (runs this task's checks). Task 42's zone holders are what usually make a zone unsafe; its natural-round evidence is
+best taken after task 42 is merged when available. Recommended order: 39, 40, 41, 45, 46, 42, 43, 44.
+Single-player / multiplayer: Multiplayer only (the hostage round is multiplayer only, H3; the named H3 exception, not a new one). Default and
+Ghost game plays on cs_ maps and `tf_mode hostage`.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a Special Force player in a hostage round, I want a hostage that nobody leads to run to the rescue zone by itself when the way
+there is safe, and to hide when it is not, so that hostages take part in their own rescue instead of standing still.
+
+Decisions (H105-H109, recorded in hostage-rescue-p15ct/goal.md)
+- H105 Reach by route, not by sight: a hostage runs when its hostage route (its own links, H41-H44) to a rescue zone is at most 80 m (brave),
+  50 m (neutral) or 30 m (coward) long; it does not need to see the zone.
+- H106 Who may run: a hostage that follows nobody and is Held or Lost (also a cowering one: a coward in hiding comes out when it is safe), not
+  blinded, not stopped by its Special Force rescuer (that one waits where he left it). A hostage a Rebel sent home keeps walking home and may run
+  once it is Held there. Not while a living Special Force member it sees is within 20 m (it waits for his call; the yield wave H8 shows it).
+- H107 Safe = all of: (a) quiet: no shot, impact or blast within 15 m of the hostage in the last 3 s (brave), 5 s (neutral), 8 s (coward);
+  (b) no Rebel near: no living Rebel it has seen (the H9 sight rule: line of sight, 25 m, a ghost is never seen) in that same window and none
+  within 8 m of it (ghosts included); (c) a free way: no living Rebel (ghosts included) within 10 m of any point of its route with a line of
+  sight to that point; (d) a free zone: no living Rebel within 12 m of the zone with a line of sight to it. (c) and (d) use what the server
+  knows; it is a rule for the hostage's courage and is never sent to a client.
+- H108 On the way: the run is checked every 0.5 s; a gunfight within 15 m of the hostage or of the zone, a Rebel it sees within 15 m, or (c) /
+  (d) failing for the rest of the route: a brave or neutral hostage takes cover and runs on when (a)-(d) hold again; a coward scatters (H74) and
+  then waits for its quiet window. A Rebel's Use within 2 m still leads it (H76); a Special Force call still takes it (it then follows strictly,
+  H96). It is rescued on arrival with no leader and no frag (H74); a Rebel who kills it on the way is punished (P15cq.4: it is not being
+  rescued).
+- H109 Never at the round start: no run in the first 10 s of the Live phase (Special Force start beside the hostages after the swap, H81, and
+  call them first).
+
+Acceptance criteria
+- AC1 (H105) Given a hostage of each trait that nobody leads, standing out of sight of every zone at a route length of its reach minus 5 m from
+  a zone, with every other player out of sight, then it starts a run within its quiet window + 2 s (one `TFHOSTAGE zone-run ... start` line,
+  the log shows it did not see the zone at the start) and is rescued alone with no frag for anyone (stage `saferun-<coward|neutral|brave>`).
+  Placed at its reach plus 5 m, it does not run in 15 s (`hold why=far`).
+- AC2 (H107 d) Given a Rebel bot within 12 m of the zone in sight of it, then the hostage does not run in 15 s (`hold why=zone`); when that
+  Rebel is moved away, the run starts within the quiet window + 2 s (stage `saferun-unsafe`, part 1).
+- AC3 (H108) Given a run under way, when a Rebel bot appears beside the route in the hostage's sight, then a brave or neutral hostage takes cover
+  (`cover` line) and a coward scatters (`scatter` line), and the run goes on after the Rebel leaves and the quiet window passes (stage
+  `saferun-unsafe`, part 2). A gunfight within 15 m of the hostage or the zone has the same effect.
+- AC4 (H106) Given a Special Force bot within 15 m in the hostage's sight, then it does not run (`hold why=sf-near`) (stage `saferun-unsafe`,
+  part 3). Given a hostage that follows anybody, is Going home, Led by a Rebel, blinded, or was stopped by its Special Force rescuer, then it
+  never starts a run.
+- AC5 (H109) Given the first 10 s of the Live phase, then no hostage starts a run (`hold why=round-start`) (stage `saferun-unsafe`, part 4).
+- AC6 (H106) Given a coward that hid after a gunfight, when 8 s pass with no fight within 15 m and no Rebel seen or within 8 m, then it leaves
+  its cover and runs (stage `saferun-cower`).
+- AC7 (H107, edges; self-tests) `TestRunReach`: the reach and the quiet window per trait and for an out-of-range trait (50 m, 5 s).
+  `TestSafe`: each of the checks failing alone is not safe and `UnsafeWhy` names the first failing one in the order fight, rebel-seen,
+  rebel-near, route, zone; the window exactly met is safe; a Rebel at 8 m is not safe, at 8.01 m it is. `TestMayRun`: Held, Lost and cowering
+  Held or Lost may run when the rest passes; Going home, Led by a Rebel, Led by Special Force (following or stopped), Escaping alone, Rescued
+  and Dead may not; following, blinded, a Special Force member seen near, 9.9 s of Live, no route, the route 0.01 m over the reach -> no run;
+  exactly at the reach -> run. `TestRunReaction`: every combination of its inputs for each trait. `TestZoneRunReaction`, `TestLostPlan`,
+  `TestGoesHome` and `TestHostageControl` unchanged and passing.
+- AC8 Logs: a hostage that may not run logs at most once per 10 s `TFHOSTAGE zone-run ent= trait= hold why=<fight|rebel-seen|rebel-near|route|
+  zone|sf-near|far|no-route|round-start> len=`; a start logs `start (from <state>) len= safe-for=`; the round's hostage summary counts the runs
+  started, rescued alone and ended unsafe (real and test build).
+- AC9 Performance: route searches for the zone run are limited (at most one per hostage every 2 s and at most 2 per server frame for all
+  hostages); a full 5 v 5 round shows no frame-time spike from it (stated in the evidence).
+- AC10 Given every other part of the hostage round, then it is unchanged: the control transitions, calls and rolls, refusals and memory, the
+  strict follow and the hand-over (task 45), the Lost plan by trait, the Rebel lead home, rescues and frags, punishments, the minimap (a hostage
+  escaping alone stays on nobody's minimap), the kill cam and the bots' hold-fire rule. Every existing `tf_test_hostage` stage keeps passing
+  except the one listed under "Changed tests".
+- AC11 Evidence: the new stages and the changed `zonerun-*` stages pass on cs_office and cs_italy (and `saferun-<trait>` on cs_assault and
+  cs_siege, or `--` with the reason where the map has no such spot); natural Default 5 v 5 bot rounds with task 41 merged (task 42 when
+  available), at least 5 rounds each on cs_office and cs_italy: per map the runs started, rescued alone, ended unsafe and the `hold why=`
+  counts, before (without this task) and after; small screenshots of a hostage running alone and of one hiding when a Rebel appears;
+  `tf_hostage_selftest` passes; `TestNavSourcePriority` passes (the route uses the source `tf_nav_source::Choose` picks: waypoints win);
+  clean x64 real and test builds; a real-build smoke run on cs_office (quiet engine.log, no Host_Error).
+- AC12 Real game: no setting changes the zone run; no wire message changes; the trait and the safety facts are never sent to a client (H14).
+
+Changed tests (APPROVED as a direct consequence of the human's answer 4, 2026-12-29, recorded by the coordinator; flagged in the final report so
+the human can veto)
+- `client/tf_hostage_selftest.cpp` `TestSeesZone`: removed together with the line-of-sight reach it pins (H73, replaced by H105); replaced by
+  `TestRunReach` and `TestMayRun`.
+- `tf_test_hostage zonerun-<coward|neutral|brave> [fight]`: its out-of-range step (no run in sight of the zone at 25 m / 15 m) now places the
+  hostage beyond the new route reach (reach + 5 m), or reports `--` when the map has no such spot; the in-range step and the `fight` variant keep
+  their checks.
+
+Edge cases
+- Several zones: the shortest reachable route within the reach is used; no zone within reach -> `hold why=far`; no hostage route at all ->
+  `hold why=no-route`.
+- A ghost Rebel (Ghost game play): never seen by the hostage (H9), but a ghost within 8 m, watching the route or holding the zone still makes it
+  unsafe (the server knows).
+- A Rebel who stands within 12 m of the zone but has no line of sight to it does not make the zone unsafe; one with line of sight does.
+- A hostage Escaping alone that a Special Force member calls follows him strictly (H96); a Rebel who presses Use on it within 2 m leads it
+  home (H76).
+- A run that makes no progress for 25 s, or loses its route, ends as today (the hostage stays Held or Lost and may start again when safe).
+- A hostage stopped by its rescuer (second Use) waits where he left it and does not run.
+- Many hostages at once: the per-frame search budget delays some starts by a frame or more; no hostage is starved (each gets a search at least
+  every few seconds).
+- A map with no rescue zone entity: the zone is the 4 m area round `info_player_start` (H29 as reworded by P15ct.3); the same rules apply.
+
+Out of scope
+- Hostage traits, call rolls, refusals, the memory, the strict follow and the hand-over (task 45), punishments, the win rules and the round time.
+- The Special Force bots' cover of a running hostage (task 43, H112) and the Rebel bots' holders and hunters (task 42).
+- Single-player (no hostages there, H3); any wire, HUD or minimap change; any engine change.
+- CLAUDE.md and the agent wiring blocks: updated by task 44 (P15ct.6) with the rest of P15ct.

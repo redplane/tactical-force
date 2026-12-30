@@ -1,0 +1,45 @@
+TFHOSTAGE round=1 hostages=4 removed=4 created=4 handovers-last-round=0 zone-runs-last-round=0 alone=0 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=1 frame-max=0us call-max=0us avg-call=0.0us calls=0
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2297 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGE round=2 hostages=4 removed=4 created=4 handovers-last-round=0 zone-runs-last-round=0 alone=0 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=2 frame-max=244us call-max=122us avg-call=1.4us calls=840
+TFHOSTAGE zone-run ent=240 trait=coward zone=0 len=7 start (from held) goal=(-1157 -1306 -336) inside=1 safe-for=999.0 sees-zone=1
+TFHOSTAGE rescue ent=240 leader=0 trait=coward frag=0 why=zone-run
+TFHOSTAGE zone-run ent=240 trait=coward zone=0 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer zonerun-coward: ok flags=0x13 (need 0x13): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1)
+TFHOSTAGE round=3 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=3 frame-max=154us call-max=153us avg-call=1.4us calls=2007
+TFHOSTAGE zone-run ent=26 trait=neutral zone=1 len=19 start (from held) goal=(-165 -1950 -336) inside=1 safe-for=999.0 sees-zone=1
+TFHOSTAGE rescue ent=26 leader=0 trait=neutral frag=0 why=zone-run
+TFHOSTAGE zone-run ent=26 trait=neutral zone=1 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer zonerun-neutral: ok flags=0x13 (need 0x13): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1)
+TFHOSTAGE round=4 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=4 frame-max=250us call-max=249us avg-call=2.4us calls=2151
+TFHOSTAGE zone-run ent=26 trait=brave zone=1 len=19 start (from held) goal=(-165 -1950 -336) inside=1 safe-for=999.0 sees-zone=1
+TFHOSTAGE rescue ent=26 leader=0 trait=brave frag=0 why=zone-run
+TFHOSTAGE zone-run ent=26 trait=brave zone=1 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer zonerun-brave: ok flags=0x13 (need 0x13): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1)
+TFHOSTAGE round=5 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=5 frame-max=251us call-max=250us avg-call=1.9us calls=2141
+TFHOSTAGE zone-run ent=26 trait=coward zone=1 len=19 start (from held) goal=(-165 -1950 -336) inside=1 safe-for=999.0 sees-zone=1
+TFHOSTAGE zone-run ent=26 trait=coward zone=1 scatter fight=(27 -1909 -279) near=self
+TFHOSTAGE rescue ent=26 leader=0 trait=coward frag=0 why=zone-run
+TFHOSTAGE zone-run ent=26 trait=coward zone=1 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer zonerun-coward: ok flags=0x3f (need 0x3f): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: it scattered and ran into the zone: rescued there (the run going on and the lean statistics are not observable)
+TFHOSTAGE round=6 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=1
+TFHOSTAGE zone-run-cost round=6 frame-max=548us call-max=535us avg-call=7.2us calls=3078
+TFHOSTAGE zone-run ent=18 trait=neutral zone=1 len=19 start (from held) goal=(-165 -1950 -336) inside=1 safe-for=999.0 sees-zone=1
+TFHOSTAGE zone-run ent=18 trait=neutral zone=1 cover fight=(41 -1907 -279) near=self candidates=12
+TFHOSTAGE rescue ent=18 leader=0 trait=neutral frag=0 why=zone-run
+TFHOSTAGE zone-run ent=18 trait=neutral zone=1 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer zonerun-neutral: ok flags=0x1f (need 0x1f): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: cover (brave, neutral) or scatter (coward), then the run went on
+TFHOSTAGE round=7 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=1
+TFHOSTAGE zone-run-cost round=7 frame-max=244us call-max=243us avg-call=1.9us calls=3114
+TFHOSTAGE zone-run ent=18 trait=brave zone=1 len=19 start (from held) goal=(-165 -1950 -336) inside=1 safe-for=999.0 sees-zone=1
+TFHOSTAGE zone-run ent=18 trait=brave zone=1 cover fight=(41 -1907 -279) near=self candidates=12
+TFHOSTAGE rescue ent=18 leader=0 trait=brave frag=0 why=zone-run
+TFHOSTAGE zone-run ent=18 trait=brave zone=1 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer zonerun-brave: ok flags=0x1f (need 0x1f): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: cover (brave, neutral) or scatter (coward), then the run went on
