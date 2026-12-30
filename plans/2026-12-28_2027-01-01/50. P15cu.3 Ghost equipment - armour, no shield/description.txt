@@ -1,0 +1,45 @@
+P15cu.3: Ghost equipment - armour, no shield (Must)
+
+Feature: F33 (P15cu.3) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): "Also, in ghost game play, I dont want ghosts to be able to use shield anymore, but they can equip kevlar
+or kevlar and helmet."
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q7 (ghosts: no shield), Q8 and Q9 "Correct" (defaults). Overrides P15cf.6
+(ghost shield; Armor slot cleared for ghosts) and the shield part of P15cj.1 (70 % of ghost bots carry the shield, the Back / Front approach
+styles).
+Depends on: none. Shares the Ghost loadout filters with 51 (51 after this one) and the loadout code with 54 (merge one at a time).
+Needed by: 51, 53, 56.
+Single-player / multiplayer: multiplayer only (the Ghost match exists only in multiplayer; single-player resolves `ghost` to classic).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a ghost, I want to wear Kevlar or Kevlar + Helmet instead of carrying a shield, so that I survive a little longer but have to
+sneak instead of hiding behind a shield.
+
+Acceptance criteria
+- AC1 (no shield, human) Given a Ghost match on a de_ and a cs_ map and a human Rebel whose profile holds the ballistic shield, when he spawns,
+  then he has no shield (Primary cleared, no points back, no message), keeps his knife, flashbangs and (de_) the C4; log line of the filter.
+- AC2 (no shield, pick-up) Given a shield on the ground, in a weapon box or an armoury item in a Ghost match, when a living ghost (human or bot)
+  touches or uses it, then he does not get it; no command (including the test-build give) gives a ghost a shield in a Ghost match.
+- AC3 (no shield, bots) Given ghost bots at a round start, then none carries a shield (the 70 % draw, the shield kit and the shield approach
+  styles are gone: no `bot-shield` / shield `style=` log); the flashbang part of P15cj.1 and the concussion immunity are unchanged (a ghost is
+  still not flashed).
+- AC4 (armour, human) Given a human Rebel whose loadout holds Kevlar (2 points) or Kevlar + Helmet (3 points), when he spawns in a Ghost match on
+  de_, cs_ and as_ maps, then he has that armour (armour value and helmet as for any player); with no armour in the loadout he has none.
+- AC5 (armour, bots) Given ghost bots, then they get armour by the ordinary bot rule (hard and expert always, easy and normal 70 % per spawn,
+  Kevlar or Kevlar + Helmet rolled); the log shows the kind per bot; over 20 spawns of normal bots the share with armour is within 50-90 %.
+- AC6 (armour works) Given an armoured ghost, then bullets, the knife (90 % through), blasts (98 % through) and concussion (immune) hurt him by the
+  same armour model as any player; his run (250 u/s), crouch, walk, opacity, shadow and footstep rules are exactly as without armour
+  (measured speed and the ghost view log before / after).
+- AC7 (unchanged) The Special Force side, other game plays and single-player are unchanged by this task; the Ghost and loadout self-tests are
+  updated only where they pinned the shield for ghosts or the cleared Armor slot (listed in the PR as direct consequences of Q7 / Q8), and every
+  other existing test passes.
+
+Edge cases
+- An as_ Ghost map: no shield anyway (VIP ban), armour allowed.
+- A ghost whose loadout is only a shield and armour: he spawns with the knife, his flashbangs (if any) and the armour.
+- A bot added mid-round: armour by the bot rule, no shield.
+- The shield's lighting fix (P15cg.6) stays; it now only matters for Special Force (task 51).
+
+Out of scope
+- The knife damage (task 52), Special Force weapons and their shield (task 51), ghost bot behaviour (task 53).
