@@ -1,0 +1,23 @@
+TFHOSTAGETEST strict-follower-put ent=290 beside the first hostage (ok)
+TFHOSTAGETEST strict-start after 2.5 s: the file is in its places
+TFHOSTAGETEST strict-leader-push #1: the leader walks on into the zone (1 of 3 rescued)
+TFHOSTAGETEST strict-leader-push #2: the leader walks on into the zone (1 of 3 rescued)
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=1.00 m max=4.76 m longest-stand-behind=2.9 s stalls=2 | f0(p95=1.00 max=1.66 standmax=0.0 stalls=0) f1(p95=1.00 max=4.76 standmax=2.8 stalls=2) f2(p95=0.75 max=2.14 standmax=2.9 stalls=0) | leader-snaps=0 stops-ok=0/0 order-violations=0 crouched-samples=0 rescued=3/3 secs=49
+TFHOSTAGETEST strict-follower-put ent=26 beside the first hostage (ok)
+TFHOSTAGETEST strict-start after 2.5 s: the file is in its places
+TFHOSTAGETEST strict-leader-snap #1 to waypoint 3 at (3843 -241 68): the leader was held for 2 s at (3841 -288 104), link style run, ahead free at 40 u
+TFHOSTAGETEST strict-leader-push #1: the leader walks on into the zone (2 of 3 rescued)
+TFHOSTAGETEST strict-leader-push #2: the leader walks on into the zone (2 of 3 rescued)
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=mixed n=3 rescued=3: worst p95=1.50 m max=4.94 m longest-stand-behind=2.5 s stalls=3 | f0(p95=1.50 max=2.63 standmax=0.4 stalls=0) f1(p95=1.00 max=2.45 standmax=0.0 stalls=1) f2(p95=1.50 max=4.94 standmax=2.5 stalls=2) | leader-snaps=1 stops-ok=2/2 order-violations=0 crouched-samples=2049 rescued=3/3 secs=74
+TFHOSTAGETEST strict-start after 2.5 s: the file is in its places
+TFHOSTAGETEST strict-leader-push #1: the leader walks on into the zone (0 of 2 rescued)
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=crouch n=2 rescued=2: worst p95=2.50 m max=8.07 m longest-stand-behind=1.4 s stalls=9 | f0(p95=2.25 max=6.65 standmax=1.4 stalls=2) f1(p95=2.50 max=8.07 standmax=1.1 stalls=7) | leader-snaps=0 stops-ok=0/0 order-violations=0 crouched-samples=12910 rescued=2/2 secs=127
+TFHOSTAGETEST strict-follower-put ent=121 beside the first hostage (ok)
+TFHOSTAGETEST strict-follower-put ent=122 beside the first hostage (ok)
+TFHOSTAGETEST strict-start after 2.5 s: the file is in its places
+TFHOSTAGETEST strict-leader-snap #1 to waypoint 3 at (3843 -241 68): the leader was held for 2 s at (3856 -288 84), link style run, ahead free at 40 u
+TFHOSTAGETEST strict-leader-push #1: the leader walks on into the zone (0 of 4 rescued)
+TFHOSTAGETEST strict-leader-push #2: the leader walks on into the zone (1 of 4 rescued)
+TFHOSTAGETEST strict-leader-push #3: the leader walks on into the zone (2 of 4 rescued)
+TFHOSTAGETEST strict-leader-push #4: the leader walks on into the zone (2 of 4 rescued)
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=walk n=4 rescued=2: worst p95=2.00 m max=8.05 m longest-stand-behind=2.6 s stalls=7 | f0(p95=1.00 max=2.74 standmax=0.2 stalls=1) f1(p95=2.00 max=8.05 standmax=2.1 stalls=4) f2(p95=1.00 max=5.20 standmax=2.6 stalls=2) f3(p95=0.00 max=0.00 standmax=0.0 stalls=0) | leader-snaps=1 stops-ok=0/0 order-violations=0 crouched-samples=0 rescued=2/4 secs=113
