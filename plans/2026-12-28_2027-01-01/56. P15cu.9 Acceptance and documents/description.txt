@@ -1,0 +1,27 @@
+P15cu.9: Acceptance and documents (Must)
+
+Feature: F39 (P15cu.9) in features.md, section P15cu.
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED by the human 2026-12-30 ("7b. Agree, in addition, when the knife hits the shield, the hit
+shield sound must be emitted. For the rest, defaults are ok").
+Depends on: 48-55.
+Single-player / multiplayer: both (ammo packs and the knife-on-shield sound in both; the rest multiplayer only).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run. Clips for the human
+(scripts\record-clip.ps1 or scripts\make-clip.py), never committed.
+
+User story: As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+
+Acceptance criteria
+- AC1 Every item of F31-F38 shown together with bots and at least one human client: a hostage round on a cs_ map (Default and Ghost) with the
+  HP bar live and in the kill cam for both teams; Ghost matches on a de_, a cs_ (with and without hostages) and an as_ map (ghost armour, no
+  ghost shield, Special Force with the shield and without snipers, the back attack, the ghost bots' sneak, flank and mission behaviour); the
+  loadout menu with ammo packs in single-player and multiplayer; other game plays unchanged; a real-build smoke run clean.
+- AC2 Documents updated: CLAUDE.md and every agent's "Project wiring - hl" block (kept in sync): the magazine rule (P15cr.3 buying replaced by
+  ammo packs by calibre, the 12 pack sizes, packs never lost, and "every new gun's ammo type has a pack row"), the Ghost rules (no ghost shield,
+  ghost armour, x 1.5 from behind, Special Force shield allowed and the sniper / marksman ban), the knife-on-shield sound, the hostage HP bar
+  (H115-H120) in the hostage bullet; `game/primext/TACTICAL_FORCE.md` sections for each part; the superseded statements (P15cf.6, P15cg.4,
+  P15cg.7, P15cj.1 shield part, P15cr.3) marked as replaced.
+- AC3 The final report lists every changed existing test (with the decision that changed it) and the evidence folder per task.
+
+Out of scope
+- New behaviour beyond F31-F38.
