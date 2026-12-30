@@ -1,0 +1,337 @@
+### R_evB_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-fight                 no clear spot for the leader
+  ok   strict-takeover              first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second mem
+  ok   strict-handover              trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost
+  ok   strict-handover              trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 contro
+  ok   strict-handover              trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf
+  ok   strict-handover              trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control
+  FAIL strict-stuck                 no clear spot for the leader
+### R_evB_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-fight                 no clear spot for the leader
+  ok   strict-takeover              first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second mem
+  ok   strict-handover              trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost
+  ok   strict-handover              trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 contro
+  ok   strict-handover              trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf
+  ok   strict-handover              trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control
+  FAIL strict-stuck                 no clear spot for the leader
+### R_evJ_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-jump                  no clear spot for the leader
+  ok   strict-handover              trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-
+  ok   strict-handover              trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 contr
+### R_evJ_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-jump                  no clear spot for the leader
+  ok   strict-handover              trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-
+  ok   strict-handover              trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 contr
+### R_evR1_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   call-brave                   crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  ok   call-neutral                 crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  ok   call-coward                  crosshair=1 | 10 m roll 0.99: yield following=0 | 10 m roll 0.00: yield following=0 | 1.7 m roll 0.99: follow following=1
+  ok   stop                         followed=1, second Use: stop, then following=0 state=yielding move=stand
+  ok   lock                         t=0 roll 0.99: roll-failed (lock 5.0 s); t=4.0 roll 0.00: locked following=0; t=5.1 roll 0.00: follow following=1
+  ok   rebel-use                    a Rebel's Use: scared, state=scared following=0
+  ok   takeover                     first leader=1, second member (1.7 m) while it follows the first: taken (still the first's, no lock: 1), the first's second Use: stop, then the second
+### R_evR1_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL call-brave                   crosshair=0 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  ok   call-neutral                 crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  FAIL call-coward                  crosshair=0 | 10 m roll 0.99: yield following=0 | 10 m roll 0.00: yield following=0 | 1.7 m roll 0.99: follow following=1
+  ok   stop                         followed=1, second Use: stop, then following=0 state=yielding move=stand
+  ok   lock                         t=0 roll 0.99: roll-failed (lock 5.0 s); t=4.0 roll 0.00: locked following=0; t=5.1 roll 0.00: follow following=1
+  ok   rebel-use                    a Rebel's Use: scared, state=scared following=0
+  ok   takeover                     first leader=1, second member (1.7 m) while it follows the first: taken (still the first's, no lock: 1), the first's second Use: stop, then the second
+### R_evR2_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL gunfight-coward              after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=0 moved=0 u hidden=0; Use at 1.7 m: follow, then following=1 cowering=0
+  ok   gunfight-neutral             following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: gunfight; 5 s later: state=following paused=0
+  ok   leader-dead                  followed=1, the leader died: following=0 control=lost lost-plan=1 move=walk state=yielding moved=28 u in 0.6 s
+  ok   leader-duck                  the leader ducked: the hostage ducked=1 (sequence 18, role 1); the leader stood: the hostage ducked=0 leaderDuck=0
+  ok   doorway                      followed=1, the leader walked into it: it moved 25 u, 25 u of it to the side (a 32 u step-aside); leader speed (-120 -0) at (931 2391) hostage at (901
+  ok   cull                         behind a wall (host at (800 2236 37), 5.9 m): following hostage decision=culled; in the open (6 m): sent; a hostage that follows nobody: class 0, neve
+  ok   real-shot                    3 real bullets 8 m away: 6 marks logged (3 shots + their impacts), the coward: state=cowering cowering=1 hasCover=0
+### R_evR2_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   gunfight-coward              after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=1 moved=44 u hidden=1; Use at 1.7 m: follow, then following=1 cowering=0
+  ok   gunfight-neutral             following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: gunfight; 5 s later: state=following paused=0
+  ok   leader-dead                  followed=1, the leader died: following=0 control=lost lost-plan=1 move=walk state=yielding moved=27 u in 0.6 s
+  ok   leader-duck                  the leader ducked: the hostage ducked=1 (sequence 18, role 1); the leader stood: the hostage ducked=0 leaderDuck=0
+  ok   doorway                      followed=1, the leader walked into it: it moved 25 u, 25 u of it to the side (a 32 u step-aside); leader speed (-120 -0) at (1758 697) hostage at (172
+  ok   cull                         behind a wall (host at (1605 932 -139), 6.0 m): following hostage decision=culled; in the open (6 m): sent; a hostage that follows nobody: class 0, ne
+  ok   real-shot                    3 real bullets 8 m away: 6 marks logged (3 shots + their impacts), the coward: state=cowering cowering=1 hasCover=1
+### R_evR3_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL lost-coward                  the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+  ok   lost-neutral                 checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, 
+  ok   lost-brave                   checks=0x1ff: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one,
+  FAIL blocked                      the hostage died or is gone
+  ok   blocked-hostage              a standing hostage in the narrowest spot (80 u wide) at (938 2115 0): the hostage reached its leader (2.9 m) after 19.9 s, 3 block events, 1 yields (b
+  ok   link-refused                 refused by crouch-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 3.4 m from its leader, airborne=0, stil
+  ok   nav-source                   source=waypoints nodes=429 links=1617 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/999/238/9/0/0/169/0 refused=0/120/11/38/0/0/1
+### R_evR3_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   lost-coward                  checks=0x7f: led, lost, plan started, 3 runs then cower, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (
+  ok   lost-neutral                 checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, 
+  FAIL lost-brave                   the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+  ok   blocked                      blocker at (1210 459 -160) (free width 80 u): the hostage reached its leader (2.8 m) after 19.1 s, 5 block events, after the blocker left
+  FAIL blocked-hostage              the hostage died or is gone
+  ok   link-refused                 refused by long-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 5.9 m from its leader, airborne=0, still 
+  ok   nav-source                   source=waypoints nodes=357 links=1309 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/851/225/3/0/0/108/0 refused=0/47/11/39/1/0/12
+### R_evR4_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   link-jump                    link 423 -> 294, leader goal node 286: the hostage arrived 3.0 m from its leader after 1.4 s; ducked=0 airborne=1 (route nodes 4)
+  ok   link-drop                    link 339 -> 241, leader goal node 374: the hostage arrived 2.8 m from its leader after 1.7 s; ducked=0 airborne=1 (route nodes 3)
+  ok   link-crouch                  link 183 -> 187, leader goal node 187: the hostage arrived 2.9 m from its leader after 4.5 s; ducked=1 airborne=0 (route nodes 5)
+  FAIL lead                         rescued=0 after 150.0 s, the leader's frags 0 -> 0, rescued-count=0 alive=4
+### R_evR4_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL link-jump                    the hostage died or is gone
+  ok   link-drop                    link 255 -> 75, leader goal node 76: the hostage arrived 2.9 m from its leader after 1.8 s; ducked=0 airborne=1 (route nodes 3)
+  ok   link-crouch                  link 64 -> 63, leader goal node 63: the hostage arrived 2.7 m from its leader after 5.6 s; ducked=1 airborne=0 (route nodes 7)
+  ok   lead                         rescued=1 after 86.4 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+### R_evS1_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   saferun-brave                flags=0x7 (need 0x7): far: route 102.1 m > reach 80 m: no run in 15 s, hold why=far | near: route 73.9 m: run started after 0.3 s (limit 5 s), sees th
+  ok   saferun-neutral              flags=0x7 (need 0x7): far: route 78.9 m > reach 50 m: no run in 15 s, hold why=far | near: route 43.4 m: run started after 0.3 s (limit 7 s), sees the
+  ok   saferun-coward               flags=0x7 (need 0x7): far: route 43.4 m > reach 30 m: no run in 15 s, hold why=far | near: route 23.4 m: run started after 0.3 s (limit 10 s), sees th
+### R_evS1_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   saferun-brave                flags=0x7 (need 0x7): far: route 99.4 m > reach 80 m: no run in 15 s, hold why=far | near: route 73.2 m: run started after 0.3 s (limit 5 s), sees the
+  ok   saferun-neutral              flags=0x7 (need 0x7): far: route 61.5 m > reach 50 m: no run in 15 s, hold why=far | near: route 47.0 m: run started after 0.3 s (limit 7 s), sees the
+  ok   saferun-coward               flags=0x7 (need 0x7): far: route 37.8 m > reach 30 m: no run in 15 s, hold why=far | near: route 25.5 m: run started after 0.3 s (limit 10 s), sees th
+### R_evS2_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   saferun-unsafe               flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, ho
+  ok   saferun-unsafe               flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, ho
+  ok   saferun-unsafe               flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, ho
+  ok   saferun-cower                flags=0xf (need 0xf): cowered after the fight, the run began 9.6 s after the last shot (quiet window 8 s: between 8 and 22 s), no longer cowering: 1 |
+### R_evS2_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   saferun-unsafe               flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, ho
+  ok   saferun-unsafe               flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, ho
+  ok   saferun-unsafe               flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, ho
+  ok   saferun-cower                flags=0xf (need 0xf): cowered after the fight, the run began 9.3 s after the last shot (quiet window 8 s: between 8 and 22 s), no longer cowering: 1 |
+### R_evZ_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   zonerun-coward               flags=0x13 (need 0x13): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 
+  ok   zonerun-neutral              flags=0x13 (need 0x13): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues
+  ok   zonerun-brave                flags=0x13 (need 0x13): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0
+  ok   zonerun-coward               flags=0x3f (need 0x3f): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 
+  ok   zonerun-neutral              flags=0x1f (need 0x1f): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues
+  ok   zonerun-brave                flags=0x1f (need 0x1f): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0
+### R_evZ_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   zonerun-coward               flags=0x13 (need 0x13): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 
+  ok   zonerun-neutral              flags=0x13 (need 0x13): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues
+  ok   zonerun-brave                flags=0x13 (need 0x13): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0
+  ok   zonerun-coward               flags=0x3f (need 0x3f): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 
+  ok   zonerun-neutral              flags=0x1f (need 0x1f): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues
+  ok   zonerun-brave                flags=0x1f (need 0x1f): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0
+### R9_evB_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-fight                 no clear spot for the leader
+  ok   strict-takeover              first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second mem
+  ok   strict-handover              trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost
+  ok   strict-handover              trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 contro
+  ok   strict-handover              trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf
+  ok   strict-handover              trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control
+  FAIL strict-stuck                 no clear spot for the leader
+### R9_evB_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-fight                 no clear spot for the leader
+  ok   strict-takeover              first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second mem
+  ok   strict-handover              trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost
+  ok   strict-handover              trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 contro
+  ok   strict-handover              trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf
+  ok   strict-handover              trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control
+  FAIL strict-stuck                 no clear spot for the leader
+### R9_evJ_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-jump                  no clear spot for the leader
+  ok   strict-handover              trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-
+  ok   strict-handover              trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 contr
+### R9_evJ_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-jump                  no clear spot for the leader
+  ok   strict-handover              trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-
+  ok   strict-handover              trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 contr
+### R9_evR4_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   link-jump                    link 423 -> 294, leader goal node 286: the hostage arrived 2.8 m from its leader after 1.5 s; ducked=0 airborne=1 (route nodes 4)
+  ok   link-drop                    link 339 -> 241, leader goal node 374: the hostage arrived 2.8 m from its leader after 1.7 s; ducked=0 airborne=1 (route nodes 3)
+  ok   link-crouch                  link 183 -> 187, leader goal node 187: the hostage arrived 2.9 m from its leader after 4.5 s; ducked=1 airborne=0 (route nodes 5)
+  ok   lead                         rescued=1 after 61.0 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+### R9_evR4_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL link-jump                    the hostage died or is gone
+  ok   link-drop                    link 255 -> 75, leader goal node 76: the hostage arrived 2.8 m from its leader after 1.6 s; ducked=0 airborne=1 (route nodes 3)
+  ok   link-crouch                  link 64 -> 63, leader goal node 63: the hostage arrived 2.6 m from its leader after 5.6 s; ducked=1 airborne=0 (route nodes 7)
+  ok   lead                         rescued=1 after 75.3 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+### R3o_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL lost-coward                  the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+  ok   lost-neutral                 checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, 
+  ok   lost-brave                   checks=0x1ff: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one,
+  FAIL blocked                      the hostage died or is gone
+  ok   blocked-hostage              a standing hostage in the narrowest spot (80 u wide) at (938 2115 0): the hostage reached its leader (2.9 m) after 19.9 s, 3 block events, 1 yields (b
+  ok   link-refused                 refused by crouch-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 3.4 m from its leader, airborne=0, stil
+  ok   nav-source                   source=waypoints nodes=429 links=1617 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/999/238/9/0/0/169/0 refused=0/120/11/38/0/0/1
+### R3o_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   lost-coward                  checks=0x7f: led, lost, plan started, 3 runs then cower, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (
+  ok   lost-neutral                 checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, 
+  FAIL lost-brave                   the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+  ok   blocked                      blocker at (1210 459 -160) (free width 80 u): the hostage reached its leader (2.8 m) after 19.2 s, 5 block events, after the blocker left
+  FAIL blocked-hostage              the hostage died or is gone
+  ok   link-refused                 refused by long-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 5.9 m from its leader, airborne=0, still 
+  ok   nav-source                   source=waypoints nodes=357 links=1309 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/851/225/3/0/0/108/0 refused=0/47/11/39/1/0/12
+### Ro_evBo_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-fight                 no clear spot for the leader
+  ok   strict-takeover              first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second mem
+  ok   strict-handover              trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost
+  ok   strict-handover              trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 contro
+  ok   strict-handover              trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf
+  ok   strict-handover              trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control
+  FAIL strict-stuck                 no clear spot for the leader
+### Ro_evBo_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-fight                 no clear spot for the leader
+  ok   strict-takeover              first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second mem
+  ok   strict-handover              trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost
+  ok   strict-handover              trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 contro
+  ok   strict-handover              trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf
+  ok   strict-handover              trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control
+  FAIL strict-stuck                 no clear spot for the leader
+### Ro_evJo_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-jump                  no clear spot for the leader
+  ok   strict-handover              trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-
+  ok   strict-handover              trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 contr
+### Ro_evJo_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL strict-jump                  no clear spot for the leader
+  ok   strict-handover              trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-
+  ok   strict-handover              trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 contr
+### Ro_evR4o_cs_italy.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  ok   link-jump                    link 423 -> 294, leader goal node 286: the hostage arrived 2.9 m from its leader after 1.6 s; ducked=0 airborne=1 (route nodes 4)
+  ok   link-drop                    link 339 -> 241, leader goal node 374: the hostage arrived 2.8 m from its leader after 1.7 s; ducked=0 airborne=1 (route nodes 3)
+  ok   link-crouch                  link 183 -> 187, leader goal node 187: the hostage arrived 2.9 m from its leader after 4.5 s; ducked=1 airborne=0 (route nodes 5)
+  ok   lead                         rescued=1 after 36.1 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+### Ro_evR4o_cs_office.log
+  selftest tf_hostage_selftest 645 passed 0 failed
+  selftest tf_bot_selftest 2371 passed 0 failed
+  selftest tf_nav_selftest 350 passed 0 failed
+  selftest tf_navmesh_selftest 233 passed 0 failed
+  FAIL link-jump                    the hostage died or is gone
+  ok   link-drop                    link 255 -> 75, leader goal node 76: the hostage arrived 2.8 m from its leader after 1.6 s; ducked=0 airborne=1 (route nodes 3)
+  ok   link-crouch                  link 64 -> 63, leader goal node 63: the hostage arrived 2.6 m from its leader after 5.6 s; ducked=1 airborne=0 (route nodes 7)
+  ok   lead                         rescued=1 after 86.1 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+### Lead_cs_italy.log
+  ok   lead                         rescued=1 after 36.3 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+### Lead_cs_office.log
+  ok   lead                         rescued=1 after 88.8 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+  ok   lead-round                   winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0

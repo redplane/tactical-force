@@ -1,0 +1,297 @@
+TFROUND start round=1 players=1 rebels=1 alive=1 t=1.0
+TFBOTFLANK plan id=1 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=0 route=0 pos=(3632 -256 81)
+TFBOTFLANK role slot=4 role=escort group=2 route=0 pos=(3520 144 81)
+TFBOTFLANK role slot=6 role=leader group=2 route=0 pos=(2992 80 81)
+TFBOTFLANK role slot=8 role=leader group=1 route=0 pos=(3840 64 81)
+TFBOTH refetch slot=2 ent=257 state=held dist=10
+TFHOSTAGE control ent=259 from=held to=led-sf event=sf-follow leader=6 team=2
+TFBOTH escort slot=4 leader=6 ahead=3.3 move=advance
+TFHOSTAGE control ent=257 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=2 leader=2 why=leads group=1 followers=1
+TFBOTH escort slot=8 leader=2 ahead=0.0 move=advance
+TFHOSTAGE control ent=258 from=held to=led-sf event=sf-follow leader=6 team=2
+TFHOSTAGE control ent=256 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=2 leader=2 why=leads group=0 followers=1
+TFBOTH escort slot=4 leader=6 ahead=0.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=0.1 move=advance
+TFROUND end winner=draw why=dev round=1 score=0-0 t=15.2
+TFBOTFLANK end why=not-live age=13.4
+TFROUND start round=2 players=9 rebels=5 alive=9 t=21.2
+TFBOTFLANK stats round=1 sf-bot-s=54 need-bot-s=34 rescue-bot-s=32 share=94.1 refetch=1 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=2 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=0 route=0 pos=(3530 25 68)
+TFBOTFLANK role slot=4 role=escort group=2 route=0 pos=(3189 394 68)
+TFBOTFLANK role slot=6 role=leader group=2 route=0 pos=(2906 272 68)
+TFBOTFLANK role slot=8 role=leader group=1 route=0 pos=(3368 289 68)
+TFHOSTAGE control ent=22 from=held to=led-sf event=sf-follow leader=2 team=2
+TFHOSTAGE control ent=122 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH death slot=9 team=rebel bot=1 role=hold-zone dist=11.5
+TFBOTH refetch slot=4 ent=224 state=held dist=5
+TFBOTH death slot=8 team=sf bot=1 role=rescue dist=13.9
+TFBOTH death slot=7 team=rebel bot=1 role=hunt-rescue dist=18.9
+TFBOTH death slot=3 team=rebel bot=1 role=hunt-rescue dist=11.3
+TFBOTH death slot=1 team=rebel bot=0 role=human dist=15.1
+TFBOTH death slot=5 team=rebel bot=1 role=hold-zone dist=25.9
+TFROUND end winner=sf why=rebels-eliminated round=2 score=0-1 t=52.0
+TFBOTFLANK end why=not-live age=51.4
+TFROUND start round=3 players=9 rebels=5 alive=9 t=80.2
+TFBOTFLANK stats round=2 sf-bot-s=180 need-bot-s=180 rescue-bot-s=176 share=97.5 refetch=1 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=3 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=2 route=0 pos=(3155 47 68)
+TFBOTFLANK role slot=4 role=leader group=1 route=0 pos=(3840 -332 68)
+TFBOTFLANK role slot=6 role=leader group=0 route=0 pos=(3700 -257 68)
+TFBOTFLANK role slot=8 role=escort group=2 route=0 pos=(3541 98 68)
+TFHOSTAGE control ent=201 from=held to=led-sf event=sf-follow leader=6 team=2
+TFHOSTAGE control ent=202 from=held to=led-sf event=sf-follow leader=6 team=2
+TFBOTH escort slot=4 leader=6 ahead=41.8 move=hold
+TFBOTH escort slot=4 leader=6 ahead=29.7 move=hold
+TFBOTH escort slot=4 leader=6 ahead=18.8 move=hold
+TFBOTH refetch slot=8 ent=226 state=held dist=10
+TFBOTH death slot=5 team=rebel bot=1 role=hold-zone dist=9.8
+TFBOTH escort slot=4 leader=6 ahead=9.7 move=advance
+TFHOSTAGE control ent=226 from=held to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=8 leader=8 why=leads group=2 followers=1
+TFHOSTAGE control ent=233 from=held to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=2 leader=8 ahead=0.0 move=advance
+TFBOTH escort slot=4 leader=6 ahead=0.0 move=advance
+TFBOTH escort slot=2 leader=8 ahead=0.0 move=advance
+TFBOTH escort slot=4 leader=6 ahead=0.0 move=advance
+TFBOTH escort slot=4 leader=6 ahead=0.0 move=advance
+TFBOTH death slot=6 team=sf bot=1 role=lead dist=21.6
+TFHOSTAGE control ent=201 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=202 from=led-sf to=lost event=leader-died leader=0 team=0
+TFBOTH refetch slot=4 ent=201 state=lost dist=19
+TFHOSTAGE control ent=202 from=going-home to=led-sf event=sf-follow leader=8 team=2
+TFBOTH death slot=7 team=rebel bot=1 role=hunt-rescue dist=16.0
+TFBOTH death slot=2 team=sf bot=1 role=rescue dist=3.3
+TFBOTH death slot=9 team=rebel bot=1 role=hunt-rescue dist=23.3
+TFBOTH escort slot=4 leader=0 why=no-followers group=1
+TFBOTFLANK regroup slot=4 role=escort from=1 to=0
+TFBOTH refetch slot=4 ent=201 state=going-home dist=11
+TFHOSTAGE control ent=201 from=going-home to=led-sf event=sf-follow leader=4 team=2
+TFBOTH escort slot=4 leader=4 why=leads group=0 followers=1
+TFBOTH death slot=3 team=rebel bot=1 role=hold-zone dist=30.4
+TFBOTH death slot=1 team=rebel bot=0 role=human dist=37.0
+TFROUND end winner=sf why=rebels-eliminated round=3 score=0-2 t=97.0
+TFBOTFLANK end why=not-live age=96.3
+TFROUND start round=4 players=9 rebels=5 alive=9 t=184.2
+TFBOTFLANK stats round=3 sf-bot-s=274 need-bot-s=182 rescue-bot-s=177 share=97.5 refetch=3 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=4 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=2 route=0 pos=(3046 93 68)
+TFBOTFLANK role slot=4 role=leader group=1 route=0 pos=(3777 65 68)
+TFBOTFLANK role slot=6 role=leader group=0 route=0 pos=(3506 -27 68)
+TFBOTFLANK role slot=8 role=escort group=2 route=0 pos=(3195 413 68)
+TFHOSTAGE control ent=221 from=held to=led-sf event=sf-follow leader=2 team=2
+TFHOSTAGE control ent=219 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=8 leader=2 ahead=57.8 move=hold
+TFBOTH escort slot=8 leader=2 ahead=0.9 move=advance
+TFHOSTAGE control ent=175 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH refetch slot=6 ent=202 state=held dist=16
+TFHOSTAGE control ent=202 from=held to=led-sf event=sf-follow leader=4 team=2
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH death slot=9 team=rebel bot=1 role=hunt-rescue dist=14.7
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH death slot=4 team=sf bot=1 role=lead dist=21.9
+TFHOSTAGE control ent=202 from=led-sf to=lost event=leader-died leader=0 team=0
+TFBOTH refetch slot=8 ent=202 state=lost dist=19
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=6 leader=2 ahead=44.0 move=hold
+TFBOTH refetch slot=8 ent=202 state=gave-up dist=0
+TFBOTH refetch slot=6 ent=202 state=lost dist=36
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFBOTH escort slot=8 leader=2 ahead=-37.0 move=advance
+TFROUND end winner=rebel why=hostages-not-rescued round=4 score=1-2 t=180.0
+TFBOTFLANK end why=not-live age=179.7
+TFROUND start round=5 players=9 rebels=5 alive=9 t=369.2
+TFBOTFLANK stats round=4 sf-bot-s=628 need-bot-s=508 rescue-bot-s=502 share=99.0 refetch=3 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=5 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=2 route=0 pos=(2894 273 68)
+TFBOTFLANK role slot=4 role=escort group=2 route=0 pos=(3371 316 68)
+TFBOTFLANK role slot=6 role=leader group=1 route=0 pos=(3154 18 68)
+TFBOTFLANK role slot=8 role=leader group=0 route=0 pos=(3840 -352 68)
+TFBOTH refetch slot=8 ent=109 state=held dist=8
+TFHOSTAGE control ent=110 from=held to=led-sf event=sf-follow leader=2 team=2
+TFHOSTAGE control ent=109 from=held to=led-sf event=sf-follow leader=8 team=2
+TFHOSTAGE control ent=111 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=8 leader=8 why=leads group=1 followers=1
+TFHOSTAGE control ent=108 from=held to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=8 leader=8 why=leads group=0 followers=1
+TFBOTH escort slot=6 leader=8 ahead=28.9 move=hold
+TFBOTH death slot=4 team=sf bot=1 role=rescue dist=13.8
+TFBOTH escort slot=6 leader=8 ahead=14.9 move=hold
+TFBOTH death slot=6 team=sf bot=1 role=rescue dist=12.6
+TFBOTH death slot=9 team=rebel bot=1 role=hunt-rescue dist=18.1
+TFBOTH death slot=5 team=rebel bot=1 role=hunt-rescue dist=21.1
+TFBOTH death slot=3 team=rebel bot=1 role=hold-zone dist=28.0
+TFBOTH death slot=7 team=rebel bot=1 role=hold-zone dist=35.6
+TFROUND end winner=rebel why=hostages-not-rescued round=5 score=2-2 t=180.0
+TFBOTFLANK end why=not-live age=179.1
+TFHOSTAGE control ent=109 from=led-sf to=rescued event=rescued leader=0 team=2
+TFHOSTAGE rescued ent=109 leader=8 alive=3 rescued=1 dead=0
+TFHOSTAGE control ent=108 from=led-sf to=rescued event=rescued leader=0 team=2
+TFHOSTAGE rescued ent=108 leader=8 alive=2 rescued=2 dead=0
+TFROUND start round=6 players=9 rebels=5 alive=9 t=554.3
+TFBOTFLANK stats round=5 sf-bot-s=402 need-bot-s=32 rescue-bot-s=27 share=84.4 refetch=1 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=6 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=0 route=0 pos=(3676 -261 68)
+TFBOTFLANK role slot=4 role=escort group=2 route=0 pos=(3521 132 68)
+TFBOTFLANK role slot=6 role=leader group=2 route=0 pos=(2998 107 68)
+TFBOTFLANK role slot=8 role=leader group=1 route=0 pos=(3785 66 68)
+TFBOTH refetch slot=2 ent=109 state=held dist=10
+TFBOTH refetch slot=4 ent=235 state=held dist=19
+TFBOTH refetch slot=8 ent=108 state=held dist=15
+TFBOTH death slot=3 team=rebel bot=1 role=hunt-rescue dist=20.2
+TFHOSTAGE control ent=108 from=held to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=8 leader=8 why=leads group=0 followers=1
+TFBOTH death slot=2 team=sf bot=1 role=rescue dist=18.1
+TFBOTH death slot=4 team=sf bot=1 role=rescue dist=21.0
+TFROUND end winner=rebel why=hostages-not-rescued round=6 score=3-2 t=180.0
+TFBOTFLANK end why=not-live age=179.5
+TFROUND start round=7 players=9 rebels=5 alive=9 t=739.3
+TFBOTFLANK stats round=6 sf-bot-s=508 need-bot-s=508 rescue-bot-s=502 share=98.9 refetch=3 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=7 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=0 route=0 pos=(3497 -26 68)
+TFBOTFLANK role slot=4 role=escort group=2 route=0 pos=(3195 407 68)
+TFBOTFLANK role slot=6 role=leader group=2 route=0 pos=(2942 273 68)
+TFBOTFLANK role slot=8 role=leader group=1 route=0 pos=(3367 301 68)
+TFBOTH refetch slot=2 ent=122 state=held dist=17
+TFHOSTAGE control ent=145 from=held to=led-sf event=sf-follow leader=6 team=2
+TFHOSTAGE control ent=123 from=held to=led-sf event=sf-follow leader=6 team=2
+TFBOTH refetch slot=8 ent=110 state=held dist=6
+TFBOTH death slot=3 team=rebel bot=1 role=hunt-rescue dist=11.9
+TFHOSTAGE control ent=110 from=held to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=8 leader=8 why=leads group=0 followers=1
+TFHOSTAGE control ent=122 from=held to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=4 leader=6 ahead=50.7 move=hold
+TFBOTH escort slot=4 leader=6 ahead=35.1 move=hold
+TFBOTH escort slot=4 leader=6 ahead=23.7 move=hold
+TFBOTH death slot=5 team=rebel bot=1 role=hunt-rescue dist=26.9
+TFBOTH escort slot=2 leader=8 ahead=29.6 move=hold
+TFBOTH escort slot=4 leader=6 ahead=10.6 move=advance
+TFBOTH escort slot=2 leader=8 ahead=16.6 move=hold
+TFBOTH escort slot=4 leader=6 ahead=0.0 move=advance
+TFBOTH escort slot=2 leader=8 ahead=0.3 move=advance
+TFBOTH escort slot=4 leader=6 ahead=0.0 move=advance
+TFBOTH death slot=6 team=sf bot=1 role=lead dist=27.8
+TFHOSTAGE control ent=123 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=145 from=led-sf to=lost event=leader-died leader=0 team=0
+TFBOTH refetch slot=4 ent=123 state=going-home dist=28
+TFBOTH death slot=1 team=rebel bot=0 role=human dist=16.7
+TFBOTH refetch slot=2 ent=145 state=going-home dist=7
+TFBOTH death slot=9 team=rebel bot=1 role=hold-zone dist=31.7
+TFHOSTAGE control ent=123 from=going-home to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=4 leader=8 ahead=0.0 move=advance
+TFBOTH death slot=8 team=sf bot=1 role=lead dist=24.7
+TFHOSTAGE control ent=110 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=122 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=123 from=led-sf to=lost event=leader-died leader=0 team=0
+TFBOTH refetch slot=4 ent=110 state=lost dist=26
+TFHOSTAGE control ent=145 from=going-home to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=2 leader=2 why=leads group=2 followers=1
+TFBOTH escort slot=4 leader=2 ahead=0.0 move=advance
+TFBOTH escort slot=4 leader=2 ahead=7.1 move=advance
+TFHOSTAGE control ent=123 from=lost to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=4 leader=2 ahead=0.0 move=advance
+TFBOTH escort slot=4 leader=2 ahead=0.0 move=advance
+TFHOSTAGE control ent=122 from=lost to=led-sf event=sf-follow leader=2 team=2
+TFHOSTAGE control ent=110 from=lost to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=4 leader=2 ahead=0.0 move=advance
+TFBOTH death slot=7 team=rebel bot=1 role=hold-zone dist=33.7
+TFROUND end winner=sf why=rebels-eliminated round=7 score=3-3 t=97.2
+TFBOTFLANK end why=not-live age=96.8
+TFROUND start round=8 players=9 rebels=5 alive=9 t=843.5
+TFBOTFLANK stats round=7 sf-bot-s=308 need-bot-s=194 rescue-bot-s=188 share=97.2 refetch=5 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=8 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=2 route=0 pos=(3152 61 68)
+TFBOTFLANK role slot=4 role=leader group=1 route=0 pos=(3840 -256 68)
+TFBOTFLANK role slot=6 role=leader group=0 route=0 pos=(3722 -254 68)
+TFBOTFLANK role slot=8 role=escort group=2 route=0 pos=(3491 103 68)
+TFHOSTAGE control ent=272 from=held to=led-sf event=sf-follow leader=4 team=2
+TFHOSTAGE control ent=271 from=held to=led-sf event=sf-follow leader=4 team=2
+TFBOTH escort slot=4 leader=4 why=leads group=0 followers=1
+TFBOTH escort slot=6 leader=4 ahead=0.3 move=advance
+TFBOTH escort slot=6 leader=4 ahead=31.3 move=hold
+TFBOTH death slot=9 team=rebel bot=1 role=hunt-rescue dist=14.6
+TFBOTH escort slot=6 leader=4 ahead=20.5 move=hold
+TFBOTH escort slot=6 leader=4 ahead=10.4 move=advance
+TFBOTH refetch slot=8 ent=275 state=held dist=20
+TFBOTH escort slot=6 leader=4 ahead=3.7 move=advance
+TFBOTH escort slot=6 leader=4 ahead=0.0 move=advance
+TFBOTH escort slot=6 leader=4 ahead=-57.2 move=advance
+TFHOSTAGE control ent=277 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH death slot=4 team=sf bot=1 role=lead dist=11.8
+TFHOSTAGE control ent=271 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=272 from=led-sf to=lost event=leader-died leader=0 team=0
+TFBOTH refetch slot=6 ent=272 state=going-home dist=10
+TFHOSTAGE control ent=275 from=held to=led-sf event=sf-follow leader=2 team=2
+TFBOTH escort slot=8 leader=2 ahead=17.1 move=hold
+TFBOTH escort slot=8 leader=2 ahead=1.0 move=advance
+TFHOSTAGE control ent=272 from=going-home to=led-sf event=sf-follow leader=6 team=2
+TFBOTH escort slot=6 leader=6 why=leads group=1 followers=1
+TFBOTH escort slot=8 leader=2 ahead=1.2 move=advance
+TFHOSTAGE control ent=271 from=going-home to=led-sf event=sf-follow leader=6 team=2
+TFBOTH escort slot=8 leader=2 ahead=3.7 move=advance
+TFBOTH escort slot=6 leader=6 why=leads group=0 followers=1
+TFBOTH escort slot=8 leader=2 ahead=2.5 move=advance
+TFBOTH death slot=6 team=sf bot=1 role=lead dist=5.4
+TFHOSTAGE control ent=272 from=led-sf to=led-sf event=sf-follow leader=8 team=2
+TFHOSTAGE control ent=271 from=led-sf to=led-sf event=sf-follow leader=8 team=2
+TFBOTH escort slot=8 leader=8 why=leads group=0 followers=1
+TFBOTH death slot=8 team=sf bot=1 role=lead dist=5.0
+TFHOSTAGE control ent=272 from=led-sf to=led-sf event=sf-follow leader=2 team=2
+TFHOSTAGE control ent=271 from=led-sf to=led-sf event=sf-follow leader=2 team=2
+TFBOTH death slot=2 team=sf bot=1 role=lead dist=5.9
+TFROUND end winner=rebel why=sf-eliminated round=8 score=4-3 t=65.4
+TFHOSTAGE control ent=271 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=272 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=275 from=led-sf to=lost event=leader-died leader=0 team=0
+TFHOSTAGE control ent=277 from=led-sf to=lost event=leader-died leader=0 team=0
+TFBOTFLANK end why=not-live age=65.0
+TFROUND start round=9 players=9 rebels=5 alive=9 t=915.9
+TFBOTFLANK stats round=8 sf-bot-s=201 need-bot-s=168 rescue-bot-s=162 share=96.4 refetch=2 cover=0 handovers=0 plan=escort
+TFBOTFLANK plan id=9 objective=zone routes=3 from=hostages groups=3 leaders=3 escorts=1 flankers=0 bots=4 zone=0 len=5480/6291/6672
+TFBOTFLANK role slot=2 role=leader group=2 route=0 pos=(3031 83 68)
+TFBOTFLANK role slot=4 role=leader group=1 route=0 pos=(3793 64 68)
+TFBOTFLANK role slot=6 role=leader group=0 route=0 pos=(3516 -27 68)
+TFBOTFLANK role slot=8 role=escort group=2 route=0 pos=(3200 412 68)

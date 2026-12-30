@@ -1,0 +1,7 @@
+TFBOTFLANKTEST stage=check objective=zone leaders/escorts/flankers=1/2/1 (rule for 4 bots in 1 groups: 1/2/1) routes=1 sf-alive=4 ok
+TFBOTHTEST stage=escort-roles bots=4 leaders=1 escorts=2 flankers=1 (rule for 1 groups: 1 / 2 / 1) routes=1 roles=2:flanker/g0/r1 4:escort/g0 6:leader/g0 8:escort/g0  ok
+TFBOTFLANKTEST stage=push no push in an escort plan (H89: nobody holds at a cover spot first) ok
+TFBOTHTEST stage=escort after 90 s: leader-with-followers=1 escort-6-12m-ahead=0 FAIL
+TFBOTHTEST stage=rescue-first-nohunt samples=476 bots-not-on-a-rescue-role=0 (every 0.5 s for 60 s) ok
+TFBOTHTEST stage=rescue-first-lead-fight no leader with followers walking in 90 s FAIL
+TFBOTHTEST stage=rescue-first-refetch no leader with followers in 90 s FAIL
