@@ -1,0 +1,33 @@
+TFBOTH ambush slot=2 route=1 at=384 group=0 by=route dist-to-hostages=3
+TFBOTH ambush slot=6 route=1 at=385 group=0 by=route dist-to-hostages=10
+TFBOTH ambush-repick slot=6 node=385 why=no-progress flat=515 bad=1
+TFBOTH ambush slot=6 route=1 at=26 group=0 by=route dist-to-hostages=16
+TFBOTH ambush-repick slot=2 node=384 why=no-progress flat=287 bad=1
+TFBOTH ambush slot=2 route=1 at=385 group=0 by=route dist-to-hostages=10
+TFBOTH ambush-arrived slot=6 route=1 at=26 dist=48 t=58.4
+TFBOTH ambush-repick slot=2 node=385 why=no-progress flat=474 bad=2
+TFBOTH ambush slot=2 route=1 at=33 group=0 by=route dist-to-hostages=16
+TFBOTH ambush-repick slot=2 node=33 why=no-progress flat=441 bad=3
+TFBOTH ambush slot=2 route=1 at=38 group=0 by=route dist-to-hostages=18
+TFBOTH ambush-arrived slot=2 route=1 at=38 dist=47 t=95.6
+TFBOTHTEST ambush-bot slot=2 phase=ambush group=0 route=1 ambush=1 arrived=1 t=95.6 left=0.8 m straight-from-hostages=18 m bad-nodes=3 chasing=0
+TFBOTHTEST ambush-bot slot=6 phase=ambush group=0 route=1 ambush=1 arrived=1 t=58.4 left=0.7 m straight-from-hostages=16 m bad-nodes=1 chasing=0
+TFBOTHTEST stage=hunt-ambush hunters=2 arrived-within-150s=2 slowest=95.6s | 2:R1/G0 arrived t=95.6s, 6:R1/G0 arrived t=58.4s ok
+TFBOTHTEST ambush-bot slot=2 phase=ambush group=0 route=1 ambush=1 arrived=1 t=95.6 left=0.8 m straight-from-hostages=18 m bad-nodes=3 chasing=0
+TFBOTHTEST ambush-bot slot=6 phase=ambush group=0 route=1 ambush=1 arrived=1 t=58.4 left=0.7 m straight-from-hostages=16 m bad-nodes=1 chasing=0
+TFBOTHTEST stage=hunt-ambush hunters=2 arrived-within-150s=2 slowest=95.6s | 2:R1/G0 arrived t=95.6s, 6:R1/G0 arrived t=58.4s ok
+TFBOTHTEST stage=stray-setup rebel=2 hostage=97 (brave) 11 m away on open floor behind the guard, the leader killed: control=led-sf ok
+TFBOTH stray slot=2 ent=97 fetch dist=442
+TFBOTH stray slot=2 ent=97 home why=held
+TFBOTH ambush-repick slot=2 node=38 why=no-progress flat=116 bad=4
+TFBOTH ambush slot=2 route=1 at=31 group=0 by=route dist-to-hostages=15
+TFBOTH ambush-arrived slot=2 route=1 at=31 dist=47 t=197.0
+TFBOTHTEST stage=stray-check hostage=97 control=going-home following=0 hunter-trip=1 trip-began-while-lost=1 hunter-m-from-it-when-no-longer-lost=9.0 led-by-hunter=0 holder-trip=0 (never a holder, H88) ok
+TFBOTH ambush slot=5 route=1 at=384 group=0 by=route dist-to-hostages=3
+TFBOTH ambush slot=3 route=1 at=385 group=0 by=route dist-to-hostages=10
+TFBOTHTEST stage=stray-check hostage=97 control=gone following=0 hunter-trip=1 trip-began-while-lost=1 hunter-m-from-it-when-no-longer-lost=9.0 led-by-hunter=0 holder-trip=0 (never a holder, H88) ok
+TFBOTH ambush-repick slot=3 node=385 why=no-progress flat=593 bad=1
+TFBOTH ambush slot=3 route=1 at=26 group=0 by=route dist-to-hostages=16
+TFBOTHTEST ambush-bot slot=3 phase=ambush group=0 route=1 ambush=1 arrived=0 t=-1.0 left=10.1 m straight-from-hostages=16 m bad-nodes=1 chasing=0
+TFBOTHTEST ambush-bot slot=5 phase=ambush group=0 route=1 ambush=1 arrived=0 t=-1.0 left=7.9 m straight-from-hostages=3 m bad-nodes=0 chasing=0
+TFBOTHTEST stage=hunt-ambush pending: 2 hunter(s) have not arrived yet and their round is younger than 150 s (asked again later) | 3:R1/G0 NOT-arrived 10m-left, 5:R1/G0 NOT-arrived 8m-left
