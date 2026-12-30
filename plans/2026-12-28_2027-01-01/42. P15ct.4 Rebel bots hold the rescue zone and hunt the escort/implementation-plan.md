@@ -29,3 +29,7 @@ Only the stages the description lists. `TestNavSourcePriority` and every other b
 
 - Until the team has made the split the Rebel bots stand where they spawned (the escort routes are searched first; roaming bots had left their zone by then).
 - The `leash-far` stage holds the holder still for 2.5 s: its own post task otherwise walks it back to 15 m before it has looked at the target, and the decision plus its shot (R4) would not be seen.
+
+## Follow-up P15ct.4b: hunters reach their ambush (human 2026-12-30)
+
+Branches `tf/p15ct4b-hunter-ambush` (PrimeXT, from tf-base-450) and `features/p15ct4b-hunter-ambush` (hl). Causes found with the isolated stage and the fixes are in `game/primext/TACTICAL_FORCE.md` "P15ct.4b". Changed files: `server/bot/tf_bot_hostage_run.cpp` (`ChooseAmbush`: hostage links first, component pre-test, spacing, repick; `HunterAmbushStep`: no-progress repick, `ambush-arrived` log), `tf_bot_escort_routes.{h,cpp}` (`AmbushPoint` skips bad nodes), `tf_bot_cover_run.cpp` (a hunter is no shield follower), `tf_bot.h`, `tf_bot_perception.cpp` (`tf_dev_hunt_blind`, test build), `tf_bot_hostage_test.cpp` (`hunt-ambush [s]`, `arm-god-sf`, stronger `stray-check` / `stray-setup`). No self-test changed; `tf_bot_selftest` 2238 passed, 0 failed. Evidence: `evidence/followup-*.txt`, `evidence/followup.md`.

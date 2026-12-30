@@ -1,0 +1,161 @@
+TFGHOST equip player=1 kept=weapon_knife,weapon_flashbang removed=weapon_ballisticshield armour=none
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife,weapon_flashbangx1 armor=none armour=0 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=1
+TFGHOST equip player=1 kept=weapon_knife,weapon_flashbang removed=weapon_ballisticshield armour=none
+TFLOADOUT equip player=1 why=round round=1 stripped=2 kept-c4=0 map-equip=0 given=weapon_knife,weapon_flashbangx1 armor=none armour=0 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=1
+TFBOT armor slot=2 difficulty=normal kind=none armour=0 why=spawn ghost=0
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=4 difficulty=normal kind=none armour=0 why=spawn ghost=0
+TFBOT armor slot=5 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=5 flash=1 armour=kevlar-helmet trait=defensive why=spawn
+TFBOT armor slot=6 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=0
+TFBOT armor slot=7 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=7 flash=1 armour=kevlar trait=neutral why=spawn
+EV-SELFTESTS 
+tf_ghost_selftest: 120 passed, 0 failed
+tf_bot_selftest: 2227 passed, 0 failed
+tf_loadout_selftest: 437 passed, 0 failed
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+TFGHOST equip player=1 kept=weapon_knife,weapon_flashbang removed=weapon_ballisticshield armour=none
+TFLOADOUT equip player=1 why=round round=2 stripped=2 kept-c4=0 map-equip=0 given=weapon_knife,weapon_flashbangx1 armor=none armour=0 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=1
+TFBOT armor slot=2 difficulty=normal kind=kevlar armour=100 why=round ghost=0
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=round ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=round
+TFBOT armor slot=4 difficulty=normal kind=kevlar-helmet armour=100 why=round ghost=0
+TFBOT armor slot=5 difficulty=normal kind=kevlar armour=100 why=round ghost=1
+TFGHOST bot-equip slot=5 flash=1 armour=kevlar trait=defensive why=round
+TFBOT armor slot=6 difficulty=normal kind=kevlar-helmet armour=100 why=round ghost=0
+TFBOT armor slot=7 difficulty=normal kind=kevlar-helmet armour=100 why=round ghost=1
+TFGHOST bot-equip slot=7 flash=1 armour=kevlar-helmet trait=neutral why=round
+TFROUND dev step round=2 live +10.0 host: echo EV-EQUIP t=21.4
+EV-EQUIP 
+TFGHOSTTEST equip player=1 kind=rebel-human guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=1 armour=0 items=weapon_knife,weapon_flashbang,weapon_c4
+TFGHOSTTEST equip-armour player=1 kind=rebel-human armour=none value=0
+tf_test_ghost equip: 5 passed, 0 failed
+TFGHOSTTEST equip player=1 kind=rebel-human guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=1 armour=0 items=weapon_knife,weapon_flashbang,weapon_c4
+TFGHOSTTEST equip-armour player=1 kind=rebel-human armour=none value=0
+TFGHOSTTEST equip player=2 kind=special-force-bot guns=2 frags=1 flash=1 flashAmmo=2 shield=0 knife=1 c4=0 armour=100 items=weapon_mp7,weapon_tmp,weapon_knife,weapon_flashbang,weapon_m61
+TFGHOSTTEST equip player=3 kind=rebel-bot guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=0 armour=100 items=weapon_knife,weapon_flashbang
+TFGHOSTTEST equip-armour player=3 kind=rebel-bot armour=kevlar value=100
+TFGHOSTTEST equip player=4 kind=special-force-bot guns=2 frags=1 flash=1 flashAmmo=2 shield=0 knife=1 c4=0 armour=100 items=weapon_ak47,weapon_tmp,weapon_knife,weapon_flashbang,weapon_m61
+TFGHOSTTEST equip player=5 kind=rebel-bot guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=0 armour=100 items=weapon_knife,weapon_flashbang
+TFGHOSTTEST equip-armour player=5 kind=rebel-bot armour=kevlar value=100
+TFGHOSTTEST equip player=6 kind=special-force-bot guns=2 frags=1 flash=1 flashAmmo=2 shield=0 knife=1 c4=0 armour=100 items=weapon_m3,weapon_hkusp,weapon_knife,weapon_flashbang,weapon_m61
+TFGHOSTTEST equip player=7 kind=rebel-bot guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=0 armour=100 items=weapon_knife,weapon_flashbang
+TFGHOSTTEST equip-armour player=7 kind=rebel-bot armour=kevlar-helmet value=100
+tf_test_ghost equip: 26 passed, 0 failed
+TFGHOSTTEST botshield map=de_dust2_cz rebel-bots=3 carriers=0
+tf_test_ghost botshield: 5 passed, 0 failed
+TFGHOSTTEST pickup player=1 ghostTeam=1
+TFGHOST pickup refused player=1 weapon=weapon_ak47
+tf_test_ghost pickup: 13 passed, 0 failed
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=kevlar armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=kevlar trait=neutral why=spawn
+TFBOT armor slot=3 difficulty=normal kind=none armour=0 why=spawn ghost=1
+TFGHOST bot-equip slot=3 flash=1 armour=none trait=neutral why=spawn
+TFGHOSTTEST armour bot=3 difficulty=normal spawns=40 armoured=29 (kevlar 14, helmet 15) share=0.73 shields=0
+tf_test_ghost armour: 3 passed, 0 failed
+tf_test_ghost speed: 18 passed, 0 failed
+tf_test_ghost view: 22 passed, 0 failed
+TFBOT armor slot=8 difficulty=normal kind=kevlar-helmet armour=100 why=spawn ghost=1
+TFGHOST bot-equip slot=8 flash=1 armour=kevlar-helmet trait=neutral why=spawn
+TFROUND dev step round=2 live +21.0 host: echo EV-ADD t=32.4
+EV-ADD 
+TFGHOSTTEST botshield map=de_dust2_cz rebel-bots=3 carriers=0
+tf_test_ghost botshield: 5 passed, 0 failed
+TFROUND dev step round=2 live +26.0 host: echo EV-GIVE t=37.4
+EV-GIVE 
+TFGIVE player=1 code=ballistic-shield slot=0 action=Give
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOSTTEST equip player=1 kind=rebel-human guns=0 frags=0 flash=1 flashAmmo=2 shield=0 knife=1 c4=1 armour=0 items=weapon_knife,weapon_flashbang,weapon_c4
+TFGHOSTTEST equip-armour player=1 kind=rebel-human armour=none value=0
+tf_test_ghost equip: 5 passed, 0 failed
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFROUND dev step round=2 live +30.0 host: echo EV-GIVE-done t=41.4
+EV-GIVE-done 
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFROUND dev step round=2 live +33.0 host: echo EV-DONE t=44.4
+EV-DONE 
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield
+TFGHOST pickup refused player=1 weapon=weapon_ballisticshield

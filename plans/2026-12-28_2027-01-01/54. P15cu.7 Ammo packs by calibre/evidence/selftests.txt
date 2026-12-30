@@ -1,0 +1,68 @@
+PASS P15aq wire: version 6 is malformed (P15bv.2: version 2 is the armour wire; P15bv.4: version 3 has the grenade counts; P15cr.3: version 4 has the extra magazines; P15cu.7: version 5 has the ammo packs)
+PASS P15bv.2 wire: version 6 and 0 are Version (P15cu.7: 5 is the pack wire)
+PASS P15bv.2 wire: WireFieldCount (P15cu.7: version 5 has 10 fields)
+PASS P15cu.7 pack table: exactly the 12 rows (.338 10, 7.62 NATO 10, 5.56 30, 7.62x39 30, 9 mm 30, .45 30, 4.6x30 30, 5.7x28 30, .357 SIG 26, .50 AE 14, .357 Mag 12, 12-gauge 8), 1 point each
+PASS P15cu.7 pack table: every row names a tf_ammo non-grenade type with the same display name, and tf_ammo has no other
+PASS P15cu.7 pack table: IndexOf of null, empty, a grenade, a wrong case and an unknown name is -1
+PASS P15cu.7 packs: every magazine row's ammo equals the weapon's pszAmmo1
+PASS P15cu.7 packs: every gun's ammo type has a pack row (a new gun adds its row)
+PASS P15cu.7 packs: every pack type is used by a gun; the knife, a grenade and null have no type
+PASS P15cu.7 packs: RoundsFor
+PASS P15cu.7 packs: PacksForRounds rounds up (24 -> 1, 30 -> 1, 31 -> 2), 0 for nothing, capped at 10
+PASS P15cu.7 packs: PacksCost is the sum, a negative entry counts 0
+PASS P15cu.7 packs: Compatible (M4A1 uses 5.56, M4A1 + Glock use 9 mm, M4A1 does not use 7.62x39, no gun uses nothing)
+PASS P15cu.7 packs: DisplayOrder lists the Primary's type, the Secondary's, then the rest in table order
+PASS P15cu.7 packs: DisplayOrder lists a shared type once (MP5 + Glock: 9 mm first) and null + null is the table order
+PASS P15cu.7 packs: GunRowText with pack rounds
+PASS P15cu.7 packs: GunRowText without pack rounds
+PASS P15cu.7 packs: GunRowText cuts a small buffer and terminates it; null name and null buffer are safe
+PASS P15cu.7 packs: given at every spawn: a normal one, a melee-only map, the VIP (human 2026-12-30: 1. Yes, 2. Yes)
+PASS P15cu.7 packs: EncodeToken 3 packs of 5.56
+PASS P15cu.7 packs: 10 packs is the character a
+PASS P15cu.7 packs: DecodeToken round trip
+PASS P15cu.7 packs: EncodeToken refuses 11
+PASS P15cu.7 packs: EncodeToken refuses a negative, a small buffer and null
+PASS P15cu.7 packs: DecodeToken refuses length 11 / 13, b, a sign and null (the counts are zeroed)
+PASS P15cu.7 packs: old extra magazines convert (AK-47 +1 -> 1 pack 7.62x39, USP +2 -> 1 pack .45, P90 +1 -> 2 packs 5.7x28, AWP +1 -> 1 pack .338)
+PASS P15cu.7 packs: a conversion is capped at 10 packs of a type; a knife, null, 0 or negative converts to nothing
+PASS P15cu.7 wire: a v3 wire parses with no packs
+PASS P15cu.7 wire: a v5 wire parses 3 packs of 5.56 (cost 4 + 2 + 3 = 9)
+PASS P15cu.7 wire: no pack is written as the v3 text of before
+PASS P15cu.7 wire: packs are written as v5
+PASS P15cu.7 wire: the v5 text round-trips
+PASS P15cu.7 wire: v5 has 10 fields, v4 still 11, the constants
+PASS P15cu.7 wire: a count above 10 and a small buffer have no wire form
+PASS P15cu.7 wire: a pack field that is not 12 characters of 0-9 / a is Malformed::Packs
+PASS P15cu.7 wire: a v5 wire with 9 fields is malformed
+PASS P15cu.7 wire: the longest v5 wire is 77 characters (limit 79)
+PASS P15cu.7 wire: a v4 wire 1 / 2 converts to 1 pack of 7.62x39 and 1 of .45 (cost 9, valid: it was 12, over budget, before)
+PASS P15cu.7 wire: a v4 count on a slot whose weapon was rejected is still refused
+PASS P15cu.7 wire: a v4 wire with 10 fields is malformed
+PASS P15cu.7 wire: a v4 count on a shield (no magazine row) is refused
+PASS P15cu.7 pack cost: M4A1 (4) + HK USP (2) + 4 packs = 10; the packs are no slot's
+PASS P15cu.7 pack cost: that loadout is valid
+PASS P15cu.7 pack cost: one more pack is refused with 'over 10 points'
+PASS P15cu.7 pack cost: the knife stays free
+PASS P15cu.7 pack cost: packs with no gun cost their points (10 packs of .338 = 10, valid)
+PASS P15cu.7 pack cost: 11 packs with no gun are over budget
+PASS P15cu.7 pack cost: a negative count costs nothing
+PASS P15cu.7 pack cost: a non-number is refused
+PASS P15cu.7 profile: a file without the key loads no packs
+PASS P15cu.7 profile: nothing is written until a pack is bought; the wire is the v3 text
+PASS P15cu.7 profile: + a 7.62x39 pack
+PASS P15cu.7 profile: + over the budget (AK-47 5 + USP 2 + 4 packs = 11) is refused
+PASS P15cu.7 profile: WireForSelected carries the packs (v5)
+PASS P15cu.7 profile: only the bought type is written, under ammoPacks
+PASS P15cu.7 profile: the packs round-trip through the file
+PASS P15cu.7 profile: - gives packs back; below 0 is OutOfRange
+PASS P15cu.7 profile: a bad type is NotPackType, a bad loadout index NoProfile
+PASS P15cu.7 profile: another gun in the slot keeps the packs (cost 2 + 2 + 2 packs)
+PASS P15cu.7 profile: Remove keeps the packs
+PASS P15cu.7 profile: PlaceWeapon keeps the packs
+PASS P15cu.7 profile: an old file (AK-47 primaryMags 1, HK USP secondaryMags 2) loads as 1 pack of 7.62x39 and 1 of .45 ACP (convertedMags 2, cost 9, valid)
+PASS P15cu.7 profile: the saved file has ammoPacks and no old key
+PASS P15cu.7 profile: the new form loads with nothing to convert
+PASS P15cu.7 profile: a hand-edited ammoPacks keeps the good entry and drops an unknown type, a negative, a non-number and 11 (rejectedPacks 4)
+PASS P15cu.7 profile: a hand-edited old count is capped at 10 packs and the profile is refused as over budget
+PASS P15cu.7 profile: LoadoutCost counts the packs, SlotCostOf does not
+tf_loadout_selftest: 437 passed, 0 failed
