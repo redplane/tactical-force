@@ -1,0 +1,137 @@
+TFMAG packs player=1 list=762x39:1(30),45acp:1(30) rounds=60
+TFMAG spawn player=1 type=45acp reserve=90 limit=90 bought=30 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 bought=30 guns=weapon_ak47
+TFMAG packs player=1 list=762x39:1(30),45acp:1(30) rounds=60
+TFMAG spawn player=1 type=45acp reserve=90 limit=90 bought=30 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 bought=30 guns=weapon_ak47
+TFMAG packs player=1 list=556nato:3(90) rounds=90
+TFMAG spawn player=1 type=556nato reserve=150 limit=150 bought=90 guns=weapon_m4a1
+TFLOADOUT packs-test stage=packs-spawn reserve=150 limit=150 pass=1
+TFMAG packs player=1 list=556nato:3(90) rounds=90
+TFMAG spawn player=1 type=556nato reserve=150 limit=150 bought=90 guns=weapon_m4a1
+TFLOADOUTTEST multiplayer packs-spawn: ok
+TFMAG packs player=1 list=9mm:2(60) rounds=60
+TFMAG spawn player=1 type=9mm reserve=250 limit=250 bought=60 guns=weapon_mp5navy,weapon_glock18
+TFLOADOUT packs-test stage=packs-shared pool=250 pass=1
+TFLOADOUTTEST multiplayer packs-shared: ok
+TFMAG packs player=1 list=762x39:2(60) rounds=60
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=60 guns=
+TFMAG raise player=1 weapon=weapon_ak47 type=762x39 limit=60->120
+TFLOADOUT packs-test stage=packs-nogun reserve=120 limit=120 pass=1
+TFMAG packs player=1 list=762x39:2(60) rounds=60
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=60 guns=
+TFLOADOUTTEST multiplayer packs-nogun: ok
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFMAG spawn player=1 type=338mag reserve=20 limit=20 bought=20 guns=
+TFMAG raise player=1 weapon=weapon_awp type=338mag limit=20->40
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFMAG spawn player=1 type=338mag reserve=40 limit=40 bought=20 guns=weapon_awp
+TFLOADOUT packs-test stage=packs-cleared-melee pass=1
+TFLOADOUTTEST multiplayer packs-cleared-melee: ok
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFMAG spawn player=1 type=338mag reserve=40 limit=40 bought=20 guns=weapon_awp
+TFLOADOUT packs-test stage=packs-cleared-ban SKIP the AWP was not banned for this player in this game (mode bomb-defuse)
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFMAG spawn player=1 type=338mag reserve=40 limit=40 bought=20 guns=weapon_awp
+TFLOADOUTTEST multiplayer packs-cleared-ban: ok
+TFMAG packs player=1 list=762x39:2(60) rounds=60
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=60 guns=
+TFLOADOUT packs-test stage=packs-death boxes=1 556=150 762x39=0 (was 60) pass=1
+TFMAG packs player=1 list=762x39:2(60) rounds=60
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=60 guns=
+TFLOADOUTTEST multiplayer packs-death: ok
+TFMAG packs player=1 list=762x39:1(30),45acp:1(30) rounds=60
+TFMAG spawn player=1 type=45acp reserve=90 limit=90 bought=30 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 bought=30 guns=weapon_ak47
+TFLOADOUT packs-test stage=packs-old-wire ak=90 usp=90 pass=1
+TFLOADOUTTEST multiplayer packs-old-wire: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUT packs-test stage=packs-budget lines=3 pass=1
+TFLOADOUTTEST multiplayer packs-budget: ok
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG packs player=1 list=556nato:2(60) rounds=60
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=120 limit=120 bought=60 guns=weapon_m4a1
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFLOADOUT packs-test stage=packs-apply pass=1
+TFLOADOUTTEST multiplayer packs-apply: ok
+TFMAG packs player=1 list=762x39:1(30) rounds=30
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 bought=30 guns=weapon_ak47
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUT packs-test stage=packs-penalty pass=1
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUTTEST multiplayer packs-penalty: ok
+TFMAG packs player=1 list=9mm:2(60) rounds=60
+TFMAG spawn player=1 type=9mm reserve=60 limit=60 bought=60 guns=
+TFMAG spawn player=1 type=50ae reserve=35 limit=35 bought=0 guns=weapon_deagle
+TFLOADOUT packs-test stage=packs-vip 9mm=60 pass=1
+TFMAG spawn player=1 none
+TFLOADOUTTEST multiplayer packs-vip: ok
+TFLOADOUT packs-test stage=packs-bots 45acp=100 pass=1
+TFLOADOUTTEST multiplayer packs-bots: ok
+TFLOADOUTTEST multiplayer mags-bot: ok
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_aug
+TFMAG spawn player=1 type=338mag reserve=20 limit=20 bought=0 guns=weapon_awp
+TFMAG spawn player=1 type=556nato reserve=70 limit=70 bought=0 guns=weapon_galil
+TFMAG spawn player=1 type=57mm reserve=150 limit=150 bought=0 guns=weapon_p90
+TFMAG spawn player=1 type=46x30 reserve=90 limit=90 bought=0 guns=weapon_mp7
+TFMAG spawn player=1 type=12gauge reserve=24 limit=24 bought=0 guns=weapon_m3
+TFMAG spawn player=1 type=12gauge reserve=21 limit=21 bought=0 guns=weapon_xm1014
+TFMAG spawn player=1 type=357mag reserve=30 limit=30 bought=0 guns=weapon_coltpython
+TFMAG spawn player=1 type=50ae reserve=35 limit=35 bought=0 guns=weapon_deagle
+TFMAG spawn player=1 type=12gauge reserve=15 limit=15 bought=0 guns=weapon_serbu
+TFMAG spawn player=1 type=762nato reserve=20 limit=20 bought=0 guns=weapon_scout
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUTTEST multiplayer mags-spawn: ok
+TFMAG spawn player=1 type=45acp reserve=135 limit=135 bought=0 guns=weapon_ump45,weapon_hkusp
+TFMAG spawn player=1 type=9mm reserve=190 limit=190 bought=0 guns=weapon_mp5navy,weapon_glock18
+TFMAG spawn player=1 type=12gauge reserve=39 limit=39 bought=0 guns=weapon_m3,weapon_serbu
+TFLOADOUTTEST multiplayer mags-shared: ok
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUTTEST multiplayer mags-limit: ok
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG raise player=1 weapon=weapon_p90 type=57mm limit=0->150
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG raise player=1 weapon=weapon_m4a1 type=556nato limit=0->60
+TFMAG raise player=1 weapon=weapon_galil type=556nato limit=60->130
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_famasg2
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=556nato reserve=60 limit=60 bought=0 guns=weapon_famasg2
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFLOADOUTTEST multiplayer mags-pickup: ok
+TFMAG spawn player=1 none
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUTTEST multiplayer mags-cleared: ok
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFMAG spawn player=1 type=45acp reserve=75 limit=75 bought=0 guns=weapon_ump45
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUTTEST multiplayer mags-penalty: ok
+TFMAG spawn player=1 type=50ae reserve=35 limit=35 bought=0 guns=weapon_deagle
+TFMAG spawn player=1 type=9mm reserve=100 limit=100 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=60 limit=60 bought=0 guns=weapon_ak47
+TFLOADOUTTEST multiplayer mags-vip: ok
+TFMAG spawn player=1 type=57mm reserve=250 limit=250 bought=0 guns=weapon_p90,weapon_fiveseven
+TFLOADOUTTEST multiplayer mags-wide: ok
+TFMAG packs player=1 list=556nato:4(120) rounds=120
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=180 limit=180 bought=120 guns=weapon_m4a1
+TFLOADOUTTEST multiplayer packs-hud-bought: ok
