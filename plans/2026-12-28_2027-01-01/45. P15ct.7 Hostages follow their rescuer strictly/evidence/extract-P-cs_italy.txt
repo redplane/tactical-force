@@ -1,0 +1,11 @@
+tf_hostage_selftest: 529 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2238 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST multiplayer strict-takeover: ok first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second member's call after the stop: follow (follows him: 1)
+TFHOSTAGETEST multiplayer strict-handover: ok trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.3 m away)
+TFHOSTAGETEST multiplayer strict-handover: ok trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control=lost lost-plan-started=1 plan=cover (7.5 m away)
+TFHOSTAGETEST multiplayer strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=3.25 m max=4.09 m longest-stand-behind=0.5 s stalls=3 | f0(p95=3.25 max=4.09 standmax=0.1 stalls=1) f1(p95=1.75 max=2.90 standmax=0.5 stalls=2) | fight 10 s: p95=0.87 m max=0.87 m longest-stand=0.0 s; traits=neutral,coward not-following=0 paused=0 cowered=0 fight-seen-samples=522 blind: stood=1 caught-up=1 lag-n
+TFHOSTAGETEST multiplayer takeover: ok first leader=1, second member (1.7 m) while it follows the first: taken (still the first's, no lock: 1), the first's second Use: stop, then the second member: follow, leader now 4 (the second member is 4)
+TFHOSTAGETEST multiplayer gunfight-neutral: ok following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: gunfight; 5 s later: state=following paused=0
+TFHOSTAGETEST multiplayer leader-dead: ok followed=1, the leader died: following=0 control=lost lost-plan=1 move=walk state=yielding moved=28 u in 0.6 s
