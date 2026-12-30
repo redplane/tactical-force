@@ -1,0 +1,45 @@
+P15cu.4: Special Force weapons in a Ghost match (Must)
+
+Feature: F34 (P15cu.4) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): "In ghost mode, special force should not use sniper or semi auto sniper, they will utilize rifle, shotgun,
+sub machine gun as primary weapon"; Q7 "Now, special force can carry shield"; Q13 "Yes, sniper rifles are bad choices in ghost gameplay".
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q7, Q7a (default: Special Force bots carry no shield), Q13, Q14, Q15
+"Correct". Overrides P15cg.4 (no shield for Special Force in a Ghost match).
+Depends on: 50 (same Ghost loadout filters).
+Needed by: 53, 56.
+Single-player / multiplayer: multiplayer only (the Ghost match).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a Special Force player in a Ghost match, I want to fight with rifles, shotguns, sub machine guns and the shield, and nobody on
+my team sniping, so that the ghosts are fought up close as the game play intends.
+
+Acceptance criteria
+- AC1 (banned at spawn) Given a Ghost match and a Special Force human whose Primary is the AWP, Scout, AR-10, Dragunov or AUG A3, when he spawns,
+  then the Primary is cleared (no points back) and he keeps his Secondary, grenades (no frag on a hostage map, H55), armour, knife and ammo packs
+  (task 54); every other Primary (AK-47, FAMAS G2, Galil, M4A1, SG 552, M3, XM1014, MAC-10, MP5, MP7, P90, UMP-45) is kept.
+- AC2 (the note) Given AC1, then he gets one chat note, to him only, at that spawn: "Sniper rifles are not allowed for Special Force in Ghost";
+  not again on later spawns of the same map; no other player sees it.
+- AC3 (no pick-up) Given one of the five banned guns on the ground, in a weapon box (a dead player's) or an armoury item, when a Special Force
+  player (human, bot, the VIP) touches or uses it, then he does not get it; no give path gives it to him in a Ghost match.
+- AC4 (bots) Given Special Force bots in a Ghost match, then none spawns with, chooses or walks to one of the five guns (bot weapon pools and
+  pick-up logs).
+- AC5 (shield for Special Force humans) Given a Ghost match on a de_ or cs_ map, then a Special Force human may hold the ballistic shield from his
+  loadout, pick one up or take one from an armoury, and it protects him as in every other game play; on an as_ map the VIP ban (P15ba.4) still
+  keeps it from everybody but the VIP.
+- AC6 (no shield for Special Force bots) Given Special Force bots in a Ghost match, then none carries or picks up a shield (the general bot
+  rule).
+- AC7 (scope) Ghosts unchanged (no guns); every other game play keeps every weapon it allowed before (a Default or Team Deathmatch match with an
+  AWP and a shield on the same map, unchanged); a hostage round in Ghost keeps the H54-H56 rules plus this ban.
+- AC8 (tests) Pure-rule self-tests for the Special Force ban (the five classes banned, the rest allowed, the shield allowed, Ghost match only)
+  and for the shield rule; the self-tests that pinned "no shield for Special Force in Ghost" are changed as a direct consequence of Q7 (listed in
+  the PR); every other existing test passes.
+
+Edge cases
+- A Special Force player who changes team to Rebel mid-match: the ghost rules apply at his next spawn.
+- A banned gun dropped by a Special Force player of a previous non-Ghost map: never picked up in the Ghost match.
+- A future sniper or marksman rifle is banned by its weapon class without code changes.
+
+Out of scope
+- Shield fighting for Special Force bots; any change to the shield itself; Rebel / ghost weapon rules (task 50).
