@@ -1,0 +1,150 @@
+P15ct.7: Hostages follow their rescuer strictly (Must)
+
+Feature: F28 (P15ct.7) in features.md, section P15ct.
+Request (human 2026-12-29, verbatim): "I saw that the hostages didnt follow the special force member well. So now, I want them to follow
+strictly to the one who rescued them." And: "I only care about the final result" (run P15ct to the end on the architect's defaults).
+Follow-up answers (human 2026-12-29, verbatim): "1. As long as the rescuer alive, hostage will follow him and ignore other rescuer 2. Hostage
+will follow rescuer, the coward ones just run randomly when rescuer dies and there is no other special force member nearby 3. Special force will
+prioritize rescueing hostage and take them to the rescue zone 4. I dont see hostages run to the rescue zone when it is safe, I want them to be
+more active". Answer 1 confirms H97 and the two changed test stages; answer 2 adds the hand-over H104; answer 3 is task 43 (H110-H112);
+answer 4 is task 46 (H105-H109).
+Source: hostage-rescue-p15ct/goal.md, decisions H96-H104 (architect defaults under the human's "I only care about the final result", H104 from
+answer 2); design
+45. P15ct.7 Hostages follow their rescuer strictly/architecture-design.md. Overrides, for a hostage that follows its Special Force rescuer only:
+H18 / H20 ("another Special Force member can take over"), H21 / H22 (gunfight pause and flight), H23's 1.5-3 m band, "walks up to 5 m, runs
+beyond" and "plan a route to the leader", H43's tie-break and H51's turn queue between followers of the same rescuer, P15cm.6b's 2.5 s grace
+before a hop; H70-H72 (Lost after the leader's death) now apply only when no other Special Force member qualifies for the hand-over (H104).
+Depends on: 41. P15ct.3 Reversed spawns in a hostage round (the escort starts beside the hostages, which is the situation to show).
+Needed by: 46. P15ct.8 Hostages run to the rescue zone when it is safe (same hostage code; the hand-over H104 decides when a hostage becomes
+Lost); 43. P15ct.5 Special Force bots escort the hostages to the zone (its leader pacing reads the follower lag defined here, and a hostage handed
+over by H104 needs no fetch); 44. P15ct.6 Acceptance and documents (runs this task's checks). Recommended order: 39, 40, 41, 45, 46, 42, 43, 44.
+Single-player / multiplayer: Multiplayer only (the hostage round is multiplayer only, H3: single-player removes the hostages; the named H3
+exception, not a new one). Human and bot leaders alike; Default and Ghost game plays on cs_ maps and `tf_mode hostage`.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a Special Force player leading hostages to the rescue zone, I want the hostages I called to stay right behind me, on the path I
+take and at my pace, until they are rescued, so that an escort is not lost to hostages that trail, stall, wander off or get taken by a teammate.
+
+Decisions (H96-H104, recorded in hostage-rescue-p15ct/goal.md)
+- H96 "The one who rescued it" is the Special Force member whose call made it follow, or the member it was handed over to (H104). Strict follow
+  lasts until it is rescued, he stops it (second Use), he dies, leaves or changes team (then the hand-over H104, else Lost, H70-H72).
+- H97 No take-over while it follows its rescuer: another Special Force member's call gets the result "taken" (head shake, no lock). After the
+  rescuer's stop any Special Force member may call it again as today. A Rebel still cannot take a Special Force-led hostage (H76).
+- H98 No gunfight reaction while it follows its rescuer (no neutral pause, no coward flight); it shows the scared follow pose. A hostage not
+  following, or led by a Rebel, keeps H21 / H22. The call rules are unchanged. A flashbang still blinds it and it stands while blinded.
+- H99 It walks his path (a trail of his own positions, with his crouch / air / ladder / water state); it may cut straight to a later point of the
+  trail when the straight walk is clear; it uses the hostage graph only where a hostage cannot walk the trail (a jump or drop beyond the H42
+  limits, a ladder, water, a crouch-jump, a teleport) and then rejoins the trail.
+- H100 The followers of one rescuer walk in single file on his trail, in the order they were called: the first 1.5 m behind him (along the
+  trail), each next one 1.1 m further back; they stop at their place when he stops and move off as soon as he moves.
+- H101 Pace: it matches his speed (walk, run, crouch-walk where and while he crouches; H69 kept) and when behind its place catches up at up to
+  1.15 x a man's run = 169.6 u/s (4.31 m/s) standing and 56.5 u/s crouched (derived from tf_speed, no CS number); the walk / run animation
+  follows the speed (tf_speed::kRunThreshold 75 u/s).
+- H102 Never stands stuck: less than 16 u of progress in 1 s while it should move -> it slides past the obstacle, after 1 more second it takes the
+  graph to a trail point 3 m further on, still stuck after 3 s in all -> the straight hop toward him; a bot rescuer's turn-back (H50) stays as the
+  last resort. No teleport, ever.
+- H103 Every led hostage moves this way (H99-H102 also for a hostage a Rebel leads home: one movement code); H97 and H98 apply only to a hostage
+  that follows its Special Force rescuer.
+- H104 (human answer 2) Hand-over when the rescuer dies: at his death (or leaving / team change) and for the next 2 s, a hostage that was
+  following him follows the nearest other living Special Force member (human or bot) within 10 m of the hostage with a line of sight from its
+  eyes to his body, at once, with no roll and whatever its trait (a coward too); a member it refuses (H32) is skipped; followers handed to the
+  same member join the end of his file in their old order. A hostage the rescuer had stopped is not handed over (it stays and is Lost as today).
+  Only when nobody qualifies does it become Lost and act by its trait: a coward makes its random runs (H70, "the coward ones just run randomly"),
+  a neutral or brave hostage takes cover near the death spot (H71, H72 kept). A Lost hostage is called again by the normal call (H15-H17).
+
+Acceptance criteria
+- AC1 (H96, H97) Given a hostage that a Special Force member called and that follows him, when another Special Force member (human or bot) presses
+  Use on it, then it shakes its head, the call is logged `TFHOSTAGE call ... result=taken`, no caller lock is set and it keeps following its
+  rescuer. Given the rescuer stops it (second Use), when another Special Force member calls it within 2 m, then it follows the new member.
+- AC2 (H96, H104) Given a following hostage, then it stops following its rescuer only when it is rescued, its rescuer stops it, or its rescuer
+  dies, leaves or changes team; on the rescuer's death, leaving or team change it is handed over (AC15) or, when nobody qualifies, becomes Lost
+  and acts by its trait (H70-H72); it never picks a new leader by itself in any other case.
+- AC3 (H99) Given a rescuer who walks around corners, through doors and crouches under an obstacle, then his followers take the same corners and
+  doors and crouch where he crouched (stage `strict-follow mixed`: they crouched on the crouch stretch); a follower leaves his path only where a
+  hostage cannot go (a jump or drop beyond its limits, a ladder, water) and then rejoins it (stage `strict-jump`: `mode=graph` time followed by
+  `trail` time in its `follow-stats`, never standing more than 3 s; the stage reports `--` with the reason on a map with no such spot).
+- AC4 (H100, H101) Given one to four followers and a rescuer moving at walk, run, crouch or a mix with stops (stage `strict-follow
+  [walk|run|crouch|mixed] [1-4]`, the leader moving by real player movement, no teleport), then for every follower: the 95th percentile of its
+  excess distance behind its place is at most 1.5 m and the maximum at most 4 m; it never stands still more than 1.0 s while its excess is above
+  1 m and it is not blinded; after each stop of the rescuer it is within its place + 0.5 m within 2 s; no follower passes another (the file
+  order holds); every follower is rescued.
+- AC5 (H101) Given a rescuer who runs, then his followers run; when he walks they walk; when he crouches they crouch-walk; a follower behind its
+  place moves at most 169.6 u/s standing and 56.5 u/s crouched (self-test `TestFollowSpeed`).
+- AC6 (H98) Given a neutral and a coward following a Special Force rescuer who walks, when five shots and impacts land 8 m away (stage
+  `strict-fight`), then both still follow him, neither pauses nor flees to cover, and both stay within the AC4 lag limits for the next 10 s.
+  Given a flashbang blinds a follower, then it stands for the blind time and then catches up.
+- AC7 (H102) Given a standing body put in the narrowest spot of a corridor on the trail just after the rescuer passed (stage `strict-stuck`),
+  then the follower's stall lasts less than 3 s before it moves on (one `TFHOSTAGE stuck ... step=<slide|graph-ahead|hop>` line per step) and
+  it reaches its place within 10 s; no hostage is ever teleported.
+- AC8 (H103) Given a hostage a Rebel leads home, then it moves by the same trail, file and pace rules; it keeps the H21 / H22 gunfight reactions
+  and can still be taken over by a Special Force call (H76).
+- AC9 Given every other part of the hostage round, then it is unchanged: calls and their rolls, refusals and the refusal memory, the coward's
+  2 m rule, the neutral's refusal of a call during a gunfight, the Rebel lead home, Lost after the leader's death, the zone run, rescues and
+  frags, punishments, the minimap and kill cam, and the bots' hold-fire rule. Every existing `tf_test_hostage` stage keeps passing unchanged
+  except the two listed under "Changed test stages".
+- AC10 Given a Special Force bot, then it never calls a hostage that follows another living Special Force member; a `taken` result is judged like
+  a refusal (no lock, it looks for another hostage); its lead pacing reads each follower's trail lag (a follower around a corner is not lagging);
+  `TestLeaderLagAction` and `TestLeaderWalk` keep passing.
+- AC11 Logs: at the end of every follow one `TFHOSTAGE follow-stats ent= leader= secs= lag-avg= lag-p95= lag-max= stand-behind= modes= stalls=
+  recover= why=` line (real and test build); the test build at debug level 2 adds a `TFHOSTAGE trail` line per second.
+- AC12 Self-tests: `tf_hostage_selftest` passes with the new `TestFollowTrail`, `TestFollowSlots`, `TestFollowMode`, `TestFollowSpeed`,
+  `TestFollowRecover`, `TestHandover` and the new `TestDecideCall` cases (`taken` for a call on a hostage following another member, `OutOfReach` out of reach,
+  `StopFollow` for the rescuer himself, `ScaredOnly` for a Rebel, the old rows for a stopped hostage); `TestReactToFight`, `TestFollowStep`,
+  `TestLinkTurns`, `YieldsTo`, `OnBlocked`, `NoRouteHop`, `BlocksLeader` unchanged and passing; `tf_bot_selftest` passes;
+  `TestNavSourcePriority` passes and one stage runs on a map with a `.pwf` (waypoints win: the graph fallback uses the waypoints).
+- AC13 Evidence: the new and changed stages (`strict-follow`, `strict-fight`, `strict-takeover`, `strict-handover`, `strict-stuck`,
+  `strict-jump`, `takeover`, `gunfight-neutral`) pass on cs_office, cs_italy, cs_assault and cs_siege; a before / after table per map (lag p95 /
+  max, seconds standing behind, stalls) from `strict-follow run 3` and `mixed 3` with the test-build cvar `tf_dev_hostage_strict` 0 (today's
+  follow) and 1; natural Default 5 v 5 bot rounds on cs_office and cs_italy (at least 3 rounds each with a Special Force bot leading hostages)
+  with their `follow-stats` and `handover` lines; small screenshots of a file of hostages behind a running and a crouching leader (side and behind views);
+  clean x64 real and test builds; a real-build smoke run on cs_office (quiet engine.log, no Host_Error).
+- AC15 (H104) Given a hostage of each trait (a coward too) following a Special Force rescuer with a second Special Force member 5 m away in its
+  sight, when the rescuer is killed, then within 0.5 s it follows the second member with no roll (one `TFHOSTAGE handover ent= from= to= dist=
+  trait=` line, control led by Special Force, no Lost line) and walks his trail by the AC4 rules (stage `strict-handover`, first part). Given
+  the second member 15 m away out of its sight instead, then it becomes Lost and acts by its trait: a coward makes random runs (`lost ...
+  plan=runs`), a neutral or brave takes cover near the death spot (stage `strict-handover`, second part). Edges (self-test `TestHandover`):
+  10.0 m qualifies, 10.01 m does not; a member without line of sight, dead, a Rebel, a member it refuses or the old leader is skipped; the
+  nearest qualifying member wins, ties go to the first; a member who arrives within 10 m in sight within 2 s of the death still gets it (the
+  Lost state is cancelled). The round's hostage summary counts the hand-overs.
+- AC14 Real game: no setting changes the strict follow; `tf_dev_hostage_strict` exists only in the test build. No wire message changes: the
+  trail, the file order, the `taken` result and the hand-over stay on the server, and the characteristic is still never sent to a client (H14).
+
+Changed test stages (APPROVED: the human's answer 1, 2026-12-29, confirms `takeover`; the coordinator recorded `gunfight-neutral` as
+approved with it)
+- `tf_test_hostage takeover`: today it passes when a second Special Force member's call takes over a following hostage (H18 / H20). With H97 it
+  expects `taken` and the hostage still following the first member, then the first member's stop, then the second member's call -> `follow`.
+- `tf_test_hostage gunfight-neutral`: today a neutral following a Special Force member pauses in a gunfight (H21). With H98 its leader becomes a
+  Rebel bot within 2 m (RebelLead), so it keeps pinning H21 for a hostage that is not a strict rescue; the Special Force case moves to the new
+  `strict-fight` stage.
+
+Edge cases
+- A rescuer who stands still or goes AFK keeps his hostages with him until he is killed or stops them (accepted by "strictly", named not asked).
+- A rescuer killed mid-escort: his followers are handed over to the nearest other Special Force member within 10 m in sight (H104), else they
+  become Lost (H70-H72) and any Special Force member may call them again.
+- Two candidates at the same distance: the first in the list wins; a candidate the hostage refuses (H32) is skipped, the next one may get it.
+- The blast that kills the rescuer also kills the nearest candidate: the dead candidate is skipped; nobody left -> Lost.
+- Ghost game play: a ghost Rebel is never a hand-over candidate (Special Force only).
+- More than 8 followers: each extra one takes the last place + 1.1 m per extra; there is no cap on followers (H20).
+- The rescuer teleports or respawns (a jump in his position beyond 96 u): the trail restarts; the follower goes by the straight walk or the graph
+  to him and then follows the new trail.
+- A follower called from up to 15 m away (H15): its first stretch is the straight walk or the graph to the start of his trail.
+- A follower ahead of its place (he turned back): it slows to 0.8 x his speed and lets the gap open; it never pushes past him.
+- Followers of the same rescuer never block each other with the tie-break or the narrow-link queue: the one behind holds until the one ahead
+  moves; the tie-break and the queue still apply to every other body and in the graph fallback.
+- A rescuer on a ladder, in water or jumping a gap a hostage cannot take: the follower uses the graph to the first walkable trail point after it;
+  no route at all -> today's wait and hop fallback.
+- A rescuer in a gunfight who is blinded by a flashbang: the followers keep following unless they are blinded themselves.
+- Ghost game play on a cs_ map: the same rules (Special Force leads; a ghost Rebel still cannot take a Special Force-led hostage).
+
+Out of scope
+- The Special Force bots' escort roles and route plan (task 43, P15ct.5) and the Rebel bots' holders and hunters (task 42, P15ct.4).
+- Hostage traits, call rolls, refusals, the memory, the zone run, punishments, the win rules and the round time.
+- Single-player (no hostages there, H3); any wire, HUD or minimap change; any engine change.
+- CLAUDE.md and the agent wiring blocks: updated by task 44 (P15ct.6) with the rest of P15ct.
+- The zone run of a hostage nobody leads (task 46, P15ct.8, H105-H109) and the Special Force bots' rescue-first rules (task 43, H110-H112).
+
+Change note (product owner, 2026-12-29): after the human's follow-up answers 1-4, the "PENDING" mark on the two changed test stages is removed
+(answer 1 confirms them), the hand-over H104 (answer 2) is added to the decisions with AC15, the new stage `strict-handover`, the self-test
+`TestHandover` and its edge cases, and the recommended order now includes task 46: 39, 40, 41, 45, 46, 42, 43, 44.

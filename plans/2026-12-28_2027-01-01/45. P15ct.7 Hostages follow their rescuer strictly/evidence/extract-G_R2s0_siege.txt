@@ -1,0 +1,11 @@
+tf_hostage_selftest: 529 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2227 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST multiplayer gunfight-coward: FAIL after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=0 moved=0 u hidden=1; Use at 1.7 m: follow, then following=1 cowering=0
+TFHOSTAGETEST multiplayer gunfight-neutral: FAIL following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: (no caller); 5 s later: state=following paused=0
+TFHOSTAGETEST multiplayer leader-dead: ok followed=1, the leader died: following=0 control=lost lost-plan=1 move=stand state=yielding moved=0 u in 0.6 s
+TFHOSTAGETEST multiplayer leader-duck: FAIL the leader ducked: the hostage ducked=0 (sequence 12, role 1); the leader stood: the hostage ducked=0 leaderDuck=0
+TFHOSTAGETEST multiplayer doorway: ok followed=1, the leader walked into it: it moved 39 u, 39 u of it to the side (a 32 u step-aside); leader speed (-120 -0) at (3606 -519) hostage at (3576 -519)
+TFHOSTAGETEST multiplayer cull: ok behind a wall (host at (3738 -361 69), 6.1 m): following hostage decision=culled; in the open (6 m): sent; a hostage that follows nobody: class 0, never decided = always sent
+TFHOSTAGETEST multiplayer real-shot: ok 3 real bullets 8 m away: 6 marks logged (3 shots + their impacts), the coward: state=cowering cowering=1 hasCover=0
