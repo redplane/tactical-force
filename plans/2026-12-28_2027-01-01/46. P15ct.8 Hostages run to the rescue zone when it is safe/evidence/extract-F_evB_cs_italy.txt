@@ -1,0 +1,11 @@
+tf_hostage_selftest: 605 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2227 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST multiplayer strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=3.25 m max=4.09 m longest-stand-behind=0.1 s stalls=1 | f0(p95=3.25 max=4.09 standmax=0.1 stalls=0) f1(p95=0.50 max=1.33 standmax=0.0 stalls=1) | fight 10 s: p95=0.87 m max=0.87 m longest-stand=0.0 s; traits=neutral,coward not-following=0 paused=0 cowered=0 fight-seen-samples=538 blind: stood=1 caught-up=1 lag-now=0.43 m (state-blinded=1 stood-still=1 moved=0 u)
+TFHOSTAGETEST multiplayer strict-takeover: ok first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second member's call after the stop: follow (follows him: 1)
+TFHOSTAGETEST multiplayer strict-handover: ok trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.3 m away)
+TFHOSTAGETEST multiplayer strict-handover: ok trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 control=led-sf lost-plan-started=0 plan=runs (1.4 m away)
+TFHOSTAGETEST multiplayer strict-handover: ok trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (1.9 m away)
+TFHOSTAGETEST multiplayer strict-handover: ok trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control=lost lost-plan-started=1 plan=cover (7.5 m away)
+TFHOSTAGETEST multiplayer strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=9.57 m max=9.57 m longest-stand-behind=0.3 s stalls=2 | f0(p95=9.57 max=9.57 standmax=0.3 stalls=2) | body on trail point 16 (a corridor 130 u wide), the follower put 1 m before it: longest stand 0.3 s, steps slide=2 graph-ahead=2 hop=1, in its place 5.5 s later: 1 (lag now 0.99 m), nobody teleported during the wait

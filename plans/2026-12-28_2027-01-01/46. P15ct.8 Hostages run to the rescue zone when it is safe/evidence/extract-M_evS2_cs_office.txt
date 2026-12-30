@@ -1,0 +1,35 @@
+TFHOSTAGE round=1 hostages=4 removed=4 created=4 handovers-last-round=0 zone-runs-last-round=0 alone=0 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=1 frame-max=0us call-max=0us avg-call=0.0us calls=0
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2297 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGE round=2 hostages=4 removed=4 created=4 handovers-last-round=0 zone-runs-last-round=0 alone=0 unsafe=0 hid=0
+TFHOSTAGE zone-run-cost round=2 frame-max=346us call-max=242us avg-call=1.6us calls=868
+TFHOSTAGE zone-run ent=18 trait=neutral zone=0 len=47 start (from held) goal=(-1267 -1239 -336) inside=1 safe-for=999.0 sees-zone=0
+TFHOSTAGE zone-run ent=18 trait=neutral zone=0 cover fight=(-581 321 -124) near=rebel candidates=24
+TFHOSTAGE zone-run ent=18 trait=neutral zone=0 end why=stuck
+TFHOSTAGE zone-run ent=18 trait=neutral zone=0 len=41 start (from held) goal=(-1157 -1306 -336) inside=1 safe-for=62.0 sees-zone=0
+TFHOSTAGE rescue ent=18 leader=0 trait=neutral frag=0 why=zone-run
+TFHOSTAGE zone-run ent=18 trait=neutral zone=0 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer saferun-unsafe: ok flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, hold why=sf-near | zone: a Rebel bot 11 m from the zone goal: no run in 12 s, hold why=zone | the Rebel moved away: the run started after 0.6 s (limit 7 s) | a Rebel in sight 8 m away on the way: phase 4 (2-4 = cover) | the run went on 5.2 s after the Rebel left |  | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
+TFHOSTAGE round=3 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=2 alone=1 unsafe=1 hid=1
+TFHOSTAGE zone-run-cost round=3 frame-max=2761us call-max=2670us avg-call=3.4us calls=5739
+TFHOSTAGE zone-run ent=18 trait=brave zone=1 len=73 start (from held) goal=(-165 -1950 -336) inside=1 safe-for=999.0 sees-zone=0
+TFHOSTAGE zone-run ent=18 trait=brave zone=1 cover fight=(942 128 -124) near=rebel candidates=24
+TFHOSTAGE rescue ent=18 leader=0 trait=brave frag=0 why=zone-run
+TFHOSTAGE zone-run ent=18 trait=brave zone=1 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer saferun-unsafe: ok flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, hold why=sf-near | zone: a Rebel bot 11 m from the zone goal: no run in 12 s, hold why=zone | the Rebel moved away: the run started after 1.2 s (limit 5 s) | a Rebel in sight 8 m away on the way: phase 4 (2-4 = cover) | the run went on 2.4 s after the Rebel left |  | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
+TFHOSTAGE round=4 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=1
+TFHOSTAGE zone-run-cost round=4 frame-max=966us call-max=966us avg-call=3.8us calls=4472
+TFHOSTAGE zone-run ent=18 trait=coward zone=0 len=25 start (from held) goal=(-1267 -1239 -336) inside=1 safe-for=999.0 sees-zone=0
+TFHOSTAGE zone-run ent=18 trait=coward zone=0 scatter fight=(-1071 -251 -300) near=rebel
+TFHOSTAGE rescue ent=18 leader=0 trait=coward frag=0 why=zone-run
+TFHOSTAGE zone-run ent=18 trait=coward zone=0 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer saferun-unsafe: ok flags=0x3f (need 0x3f): round-start: no run in the first 10 s, hold why=round-start | sf-near: a Special Force bot in sight at 10 m: no run in 9 s, hold why=sf-near | zone: a Rebel bot 11 m from the zone goal: no run in 12 s, hold why=zone | the Rebel moved away: the run started after 0.9 s (limit 10 s) | a Rebel in sight 8 m away on the way: phase 4 (5 = scatter, 4 = waiting after the scatter) | the run went on 8.2 s after the Rebel left |  | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
+TFHOSTAGE round=5 hostages=4 removed=3 created=4 handovers-last-round=0 zone-runs-last-round=1 alone=1 unsafe=0 hid=1
+TFHOSTAGE zone-run-cost round=5 frame-max=410us call-max=407us avg-call=1.5us calls=5137
+TFHOSTAGE zone-run ent=18 trait=coward zone=0 len=25 start (from held) goal=(-1267 -1239 -336) inside=1 safe-for=8.0 sees-zone=0
+TFHOSTAGE rescue ent=18 leader=0 trait=coward frag=0 why=zone-run
+TFHOSTAGE zone-run ent=18 trait=coward zone=0 rescued leader=0 why=zone-run
+TFHOSTAGETEST multiplayer saferun-cower: ok flags=0xf (need 0xf): cowered after the fight, the run began 8.7 s after the last shot (quiet window 8 s: between 8 and 22 s), no longer cowering: 1 | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
