@@ -1,0 +1,16 @@
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFMAG packs player=1 list=762x39:1(30),45acp:1(30) rounds=60
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_ak47
+TFMAG packs player=1 list=762x39:1(30),45acp:1(30) rounds=60
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_awp
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFLOADOUT packs-test stage=packs-cleared-ban mode=hostage-rescue pass=1
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_awp
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFLOADOUTTEST multiplayer packs-cleared-ban: ok
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_m4a1
+TFMAG packs player=1 list=556nato:3(90) rounds=90
+TFLOADOUT packs-test stage=packs-spawn reserve=150 limit=150 pass=0
+TFLOADOUT hostage-ban player=1 slot=primary weapon=weapon_m4a1
+TFMAG packs player=1 list=556nato:3(90) rounds=90
+TFLOADOUTTEST multiplayer packs-spawn: FAIL the M4A1 is not loaded
