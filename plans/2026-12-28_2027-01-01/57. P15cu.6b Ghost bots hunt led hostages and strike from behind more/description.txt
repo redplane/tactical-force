@@ -1,0 +1,33 @@
+P15cu.6b: Ghost bots hunt led hostages and strike from behind more (Must)
+
+Follow-up to task 53 (P15cu.6, merged as PrimeXT tf-base-459, hl #523). Human's original words (2026-12-30, Q11): ghosts "prefer attacking from behind,
+they prefer moving sneaky ... They will prioritize the mission like ... kill rescuing hostages or special forces in cs_ map."
+The human said "I only care about the final result": no approval gates for this task.
+
+Task 53 left two gaps:
+1. Ghost bots never target hostages. In a Ghost match on a cs_ map a ghost bot must also go for a hostage that Special Force leads (Led by Special Force = being
+   rescued), by the rules the Rebel bots already use: HunterPick (the hostage is hit when it is the last living hostage with none rescued, or when it is within 5 m of
+   a rescue zone while the leader cannot be reached; else the leader is the target) and RebelProtects / HoldsFireFor (a hostage Special Force does not lead is never
+   hurt). The ghost kills with the knife and sneaks to the hostage's back.
+2. Knife attacks from behind were 12-43 % against the 60 % target of task 53 (AC1). Raise the share of ghost knife hits from behind as far as reasonable, without
+   making the ghosts passive (they still play the mission and finish rounds), and make the ambush on a map with no mission kill somebody (task 53 logged 0 ambush
+   kills in bot rounds).
+
+Acceptance criteria
+- AC1 (hostage hunt) cs_ map, Ghost match: a ghost bot that has seen a hostage led by Special Force hunts it exactly when tf_bot::HunterPick says Hostage (the last
+  living hostage with none rescued: even when the leader is reachable; a hostage within 5 m of a zone while the leader cannot be reached) and otherwise targets the
+  leader (reason escort, as before). It sneaks to the hostage's back (walk, crouch when a player may see the way, run for the last 96 u or when the rescue is about to
+  finish), waits while two or more Special Force players watch the way (not when the hostage is within 5 m of a zone), and swings the knife. Log per choice
+  `TFBOT ghost-target ... why=hostage-hunt`, per swing `TFBOT ghost-hostage ... action=swing ... behind=<0|1>`.
+- AC2 (never a protected hostage) the knife swing is made only while the hostage's control is Led by Special Force at that frame; a Held, Going home, Led by a
+  Rebel, Lost or Escaping alone hostage is never struck by a ghost bot hunting (self-test: hostage `held` stage loses no health; pure rule MayStrikeHostage). A
+  protected hostage in the line of the swing holds the swing (HostageInLineOfFire). No ghost bot is punished for a hostage kill in the evidence rounds.
+- AC3 (from behind, more) the first knife hit of an engagement lands from the rear arc more often than before, measured with the same method as task 53 (5 v 5 mixed
+  bots, de_dust2, cs_italy, as_oilrig, de_inferno with tf_dev_ghost_nomission 1); before / after numbers are reported. The levers: a guessed-blind player (flashbang) is
+  struck from his back after the run round to it when the blindness lasts 1 s or more, and a player busy planting or defusing is struck from his back.
+- AC4 (ambush kills) a ghost bot that holds an ambush spot on a map with no mission intercepts a passer (it runs to where he will be) and strikes him from the side or
+  the back; the ambush spots also cover the routes from the Special Force spawn to the bomb sites. The evidence reports the ambush hits and kills in bot rounds.
+- AC5 (unchanged) Special Force bots, humans, every other game play and every other ghost behaviour are unchanged; every existing self-test passes except the known
+  pre-existing failures; a test-build cvar tf_dev_ghost_b 0 restores the previous code path (the baseline of the evidence); the real game has no switch.
+
+Out of scope: Special Force bot changes, ghost humans, new maps or waypoints, the P15cl.6 low-health push and the fight-back rule (they keep their behaviour).
