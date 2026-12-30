@@ -1,0 +1,51 @@
+P15cu.6: Ghost bots sneak and play the mission (Must)
+
+Feature: F36 (P15cu.6) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim, Q11): "They will prefer attacking from behind, they prefer moving sneaky, for now, what I saw was even
+there are several special force member, ghosts always ran straight to them, that will made them be killed. In cs_ map, I didnt see Ghost used
+flashbang to flank the position. They will prioritize the mission like killing VIP in as_ map, placing bomb in de_ map, kill rescueing hostages
+or special forces in cs_ map. For other maps which dont have missions, they focus on ambushing and killing special force members".
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q11, Q11a (default: the escort leader first), Q7a / Q7b (shield holders are
+humans; go for the uncovered side), Q12 "Yes". Changes parts of P15cf.10 (approach and targets) and removes the shield styles of P15cj.1.
+Depends on: 50 (no ghost shield, ghost armour), 51 (Special Force weapons and shield), 52 (the back attack x 1.5).
+Needed by: 56.
+Single-player / multiplayer: multiplayer only (bots and the Ghost match).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run. Clips of the behaviours for the human (scripts\record-clip.ps1 or scripts\make-clip.py).
+
+User story: As a player against or with ghost bots, I want them to sneak up from behind, avoid groups, flank with the flashbang and play the
+map's mission, so that they are dangerous and careful instead of running straight into the guns.
+
+Acceptance criteria (measured over bot rounds: 5 v 5, at least 10 rounds each on a de_ map, a cs_ map with hostages, an as_ map and a cs_ map
+without hostages, bots of every difficulty; the logs give the numbers)
+- AC1 (from behind) Of all ghost-bot knife attacks on Special Force players, at least 60 % land from the rear arc of task 52 (log per attack:
+  angle, behind yes / no); before this task's change the same runs give the baseline share (reported beside it).
+- AC2 (sneaky) A ghost bot closing on a target moves out of the target's view and at walk or crouch speed in the last 10 m unless the target
+  is blinded or busy (planting, defusing, leading a hostage, reloading); log per approach: speed, seen-by count.
+- AC3 (never charge a group) A ghost bot does not start an approach while two or more living Special Force players can see its way in (log
+  `wait` with the count); over the runs no approach starts against such a group, and the deaths of ghost bots while running straight at two or
+  more Special Force players fall against the baseline (reported).
+- AC4 (flashbang flank) Given a Special Force position held by one or more players, a ghost bot with a flashbang throws it to blind them and
+  goes in from the side or the back; at least one flank throw per three rounds on the cs_ maps and on the de_ map (log per throw: target,
+  then the entry angle of the follow-up attack).
+- AC5 (mission first) as_: the ghost bots' first target is the VIP while he is alive and known; de_: the carrier goes to plant and at least one
+  other ghost covers or ambushes near the site; cs_ with hostages: a Special Force player who leads hostages is the first target, a led hostage
+  is hit only under the hunter rule (`HunterPick`), a hostage nobody on Special Force leads is never hit; cs_ without hostages: ghost bots hold
+  ambush spots on Special Force routes and attack the passing player (log per target choice with its reason).
+- AC6 (shield holder) Against a Special Force human holding the shield in hand, the bot attacks from the back or the sides and never knifes the
+  front of the shield; against one with the shield on his back, it attacks from the front or the sides (log of the chosen side).
+- AC7 (still a fight) After a first hit that does not kill, the bot keeps attacking until the kill or breaks off and flees (the P15cf.10 rule)
+  when the target turns on it and it is below half health or a second Special Force player sees it; no ghost bot freezes in front of an
+  enemy (no ghost bot stands within 3 m of a living, facing Special Force player for more than 2 s without attacking or leaving).
+- AC8 (unchanged) Special Force bots, humans' rules and every other game play are unchanged; P15cl.4 (charge a blinded player) and P15cl.5
+  (group rush) still work; every existing bot self-test passes; changed tests are listed in the PR as direct consequences of Q11.
+
+Edge cases
+- A lone ghost bot left against many Special Force players: it waits hidden for a lone target or the mission moment instead of charging.
+- The clock running out on de_ with the bomb not planted: the carrier takes more risk (the P15cf.10 carrier rule stays).
+- No flashbang left: flank by route only.
+- A blinded or reloading target in a group: the P15cl.4 charge may still go in (it is not "running straight at an alert group").
+
+Out of scope
+- Special Force bot changes; ghost humans; new maps or waypoints.
