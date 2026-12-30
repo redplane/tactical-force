@@ -1,0 +1,6 @@
+TFGHOST match=off mode=hostage-rescue map=cs_office
+TFROUND dev step round=2 live +0.5 host: echo ST begin handover;tf_test_hostage hpbar-team sf;tf_test_hostage strict-handover brave near t=21.8
+TFHOSTAGETEST multiplayer hpbar-team: ok host 1 is now team 2
+TFHOSTHP send client=1 team=sf n=1 list=101:100 change=set
+TFHOSTAGE handover ent=101 from=2 to=4 dist=4.1m trait=brave why=leader-dead late=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.4 m away)

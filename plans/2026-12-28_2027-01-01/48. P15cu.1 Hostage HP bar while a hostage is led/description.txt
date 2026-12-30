@@ -1,0 +1,62 @@
+P15cu.1: Hostage HP bar while a hostage is led (Must)
+
+Feature: F31 (P15cu.1) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): "In addition, when a hostage is controlled (used) by any one, he and his team members can see hostage HP
+bar. The hp bar will be visible in kill cam as well." (the kill cam is task 49).
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q1-Q4 and Q6 = hostage decisions H115-H118 and H120, all "Correct"
+(defaults); Q12 "Yes" (ghosts on cs_ hostage maps follow every hostage rule).
+Depends on: none. Touches the hostage code that the open P15ct tasks 45 (strict follow, H104 hand-over) and 46 change: start after 45 and 46
+merge, or rebase on them; the hand-over criterion AC5 needs task 45.
+Needed by: 49 (the kill cam), 56 (acceptance).
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3; H120: nothing changes there).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a player whose team leads a hostage, I want to see its health above its head, so that the escort knows when to protect it and
+the guards know when theirs is in danger.
+
+Decisions
+- H115 "Controlled" = led by a living player: Led by a Rebel or Led by Special Force (also the strict follow and the H104 hand-over). Not Held,
+  Going home, Lost, Escaping alone, cowering, rescued or dead.
+- H116 The leader and every member of his team (alive, dead or spectating on that team) see the bar; a team-less spectator sees every led
+  hostage's bar; the other team never; bots receive nothing. The health is sent only to those clients.
+- H117 Above the hostage's head, the teammate tag look (P15ca.20): one health bar, 64 px, 1 px black outline, no armour bar, no name, filled
+  pale yellow (the hostage's minimap colour, dark empty part); drawn under the name-tag rules; nothing on the HUD panel.
+- H118 The bar goes at once when the hostage stops being led (stopped, rescued, killed, Lost, Escaping alone); a take-over by the other team
+  moves it to the new leader's team in the same moment.
+
+Acceptance criteria
+- AC1 (Rebel-led) Given a hostage round with two human clients on different teams plus bots, when a Rebel leads a hostage (Use within 2 m), then
+  every Rebel client shows its bar (screenshot) and the Special Force client shows none; the server message log shows the hostage's health sent
+  to the Rebel clients only (per client, with the hostage index and health percent).
+- AC2 (Special Force-led) Given the same, when a Special Force player calls a hostage, then every Special Force client shows the bar and no Rebel
+  client receives or shows it.
+- AC3 (health) Given a led hostage at 100 HP, when it is shot to 40 HP, then the bar shows 40 % within 0.2 s; a living hostage never shows an
+  empty bar (at least 1 %).
+- AC4 (not led) Given a hostage that is Held, Going home, Lost, Escaping alone or cowering, then no client shows a bar and no health for it is
+  sent; given a led hostage that is stopped by its leader's second Use, rescued or killed, then its bar is gone in the same frame on every client
+  (no bar on a body).
+- AC5 (take-over and hand-over) Given a Rebel-led hostage, when a Special Force player takes it over, then the Rebels' bar is gone and the
+  Special Force bar appears in the same frame; given the H104 hand-over (task 45 merged), then the bar stays for the new leader's team.
+- AC6 (who: dead and spectators) Given a dead Rebel spectating, then he sees the bar of a Rebel-led hostage; given a pure team-less spectator,
+  then he sees the bars of every led hostage; given a dead Special Force spectator watching a Rebel, then he sees no Rebel-led bar.
+- AC7 (anti-wallhack) Given a led hostage behind a wall from a teammate's view, then no bar is drawn for him (line-of-sight rule); given one 60 m
+  away, then none (52 m rule); in a sniper scope, during a flashbang white-out and with the HUD hidden, none. The characteristic (trait) is never
+  sent (health is the only value; every trait has 100 HP).
+- AC8 (ghost on cs_) Given a Ghost match on a cs_ hostage map, when a ghost leads a hostage home, then the Rebels see its bar and the Special
+  Force do not, and a ghost faded or invisible changes nothing in the hostage bar.
+- AC9 (logs and tests) A server log line per send (client, viewer team, hostages, change kind) and a client line on receipt (both builds); a
+  test-build stage drives AC1-AC6 and prints PASS / FAIL; a client self-test covers the message encode / decode and the draw rule; every
+  existing hostage and name-tag self-test and stage still passes.
+
+Edge cases
+- Several led hostages: one bar each, the farthest drawn first (as name tags).
+- A leader who disconnects or changes team: the hostage stops being led (or is handed over, H104) and the bar follows AC4 / AC5.
+- A map change or a new round: no bar is left over.
+- Name tags of teammates and hostage bars on screen together: both drawn, no flicker.
+- 0 led hostages: no message traffic beyond the one that clears the list.
+
+Out of scope
+- A bar for a hostage nobody leads; a HUD list of hostages' health; any change to the hostage's health, traits, control or win rules.
+- The kill cam (task 49).

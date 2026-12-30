@@ -1,0 +1,85 @@
+TFGHOST match=off mode=hostage-rescue map=cs_italy
+tf_hostage_selftest: 569 passed, 0 failed, 0 skipped
+tf_nametags_selftest: 119 passed, 0 failed
+TFHOSTAGETEST multiplayer hpbar-frame: ok rebel-lead: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (1,0,1), wanted (1,0,1)
+TFHOSTHP send client=1 team=rebel n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead: client 1 is Rebel, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTHP send client=1 team=sf n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead: client 1 is Special Force, hostage 215 control=led-rebel following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=none n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead: client 1 is no team, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok health-40: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (1,0,1), wanted (1,0,1)
+TFHOSTAGETEST multiplayer hpbar-step: ok health-40: client 1 is Rebel, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTHP send client=1 team=sf n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok health-40: client 1 is Special Force, hostage 215 control=led-rebel following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=none n=1 list=215:40 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok health-40: client 1 is no team, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok health-below-1: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (1,0,1), wanted (1,0,1)
+TFHOSTAGETEST multiplayer hpbar-step: ok health-below-1: client 1 is Rebel, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTHP send client=1 team=sf n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok health-below-1: client 1 is Special Force, hostage 215 control=led-rebel following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=none n=1 list=215:1 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok health-below-1: client 1 is no team, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok sf-takeover: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,1,1), wanted (0,1,1)
+TFHOSTHP send client=1 team=rebel n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-takeover: client 1 is Rebel, hostage 215 control=led-sf following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=sf n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-takeover: client 1 is Special Force, hostage 215 control=led-sf following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-takeover: client 1 is no team, hostage 215 control=led-sf following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok sf-stopped: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTHP send client=1 team=rebel n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-stopped: client 1 is Rebel, hostage 215 control=led-sf following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-stopped: client 1 is Special Force, hostage 215 control=led-sf following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-stopped: client 1 is no team, hostage 215 control=led-sf following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok sf-recall: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,1,1), wanted (0,1,1)
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-recall: client 1 is Rebel, hostage 215 control=led-sf following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=sf n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-recall: client 1 is Special Force, hostage 215 control=led-sf following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok sf-recall: client 1 is no team, hostage 215 control=led-sf following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok lost: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTHP send client=1 team=rebel n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok lost: client 1 is Rebel, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok lost: client 1 is Special Force, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok lost: client 1 is no team, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok going-home: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTAGETEST multiplayer hpbar-step: ok going-home: client 1 is Rebel, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok going-home: client 1 is Special Force, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok going-home: client 1 is no team, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok held: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTAGETEST multiplayer hpbar-step: ok held: client 1 is Rebel, hostage 215 control=held following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok held: client 1 is Special Force, hostage 215 control=held following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok held: client 1 is no team, hostage 215 control=held following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok rebel-lead-2: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (1,0,1), wanted (1,0,1)
+TFHOSTHP send client=1 team=rebel n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead-2: client 1 is Rebel, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTHP send client=1 team=sf n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead-2: client 1 is Special Force, hostage 215 control=led-rebel following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=none n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead-2: client 1 is no team, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok rebel-stopped: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTHP send client=1 team=rebel n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-stopped: client 1 is Rebel, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-stopped: client 1 is Special Force, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-stopped: client 1 is no team, hostage 215 control=going-home following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok escaping-alone: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTAGETEST multiplayer hpbar-step: ok escaping-alone: client 1 is Rebel, hostage 215 control=escaping following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok escaping-alone: client 1 is Special Force, hostage 215 control=escaping following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok escaping-alone: client 1 is no team, hostage 215 control=escaping following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok zone-run-ended: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTAGETEST multiplayer hpbar-step: ok zone-run-ended: client 1 is Rebel, hostage 215 control=held following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok zone-run-ended: client 1 is Special Force, hostage 215 control=held following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok zone-run-ended: client 1 is no team, hostage 215 control=held following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok rebel-lead-3: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (1,0,1), wanted (1,0,1)
+TFHOSTHP send client=1 team=rebel n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead-3: client 1 is Rebel, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTHP send client=1 team=sf n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead-3: client 1 is Special Force, hostage 215 control=led-rebel following=1: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTHP send client=1 team=none n=1 list=215:100 change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok rebel-lead-3: client 1 is no team, hostage 215 control=led-rebel following=1: 1 entry sent, this hostage SHOWN (wanted shown)
+TFHOSTAGETEST multiplayer hpbar-frame: ok killed: in the frame of the event the rule lists hold the hostage for (Rebel, Special Force, no team) = (0,0,0), wanted (0,0,0)
+TFHOSTHP send client=1 team=rebel n=0 list=- change=set
+TFHOSTAGETEST multiplayer hpbar-step: ok killed: client 1 is Rebel, hostage 215 control=dead following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok killed: client 1 is Special Force, hostage 215 control=dead following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok killed: client 1 is no team, hostage 215 control=dead following=0: 0 entries sent, this hostage not shown (wanted not shown)
+TFHOSTAGETEST multiplayer hpbar-step: ok bots: 0 TFHostHP messages sent to bots (must be 0)
+TFHOSTAGETEST multiplayer hpbar: ok 0 of 60 reads wrong (every control state, a Rebel, a Special Force and a no-team receiver, health, take-over and the kill)
