@@ -1,0 +1,27 @@
+PASS TestGhostBackArc: behind at 0, 30, 44 and 45 (inclusive) degrees, not at 46 or 90, every victim yaw, both sides
+PASS TestGhostBackArc: the measured angle is the angle off straight behind
+PASS TestGhostBackArc: straight behind a victim facing east is 0 degrees
+PASS TestGhostBackArc: in front is 180 degrees, not behind
+PASS TestGhostBackArc: the flat spot decides (height, pitch and crouch are not inputs)
+PASS TestGhostBackArc: an attacker on the victim's spot is 180, not behind
+PASS TestGhostBackArc: under 1 u flat distance is 180
+PASS TestGhostBackArc: NaN inputs are not behind
+PASS TestGhostBackArc: FromBehind is inclusive at 45, false for NaN
+PASS TestGhostBackArc: the constants are 45 degrees and x 1.5
+PASS TestGhostKnifeMultiplier: a living ghost's knife on a Special Force player from behind in a Ghost match is x 1.5
+PASS TestGhostKnifeMultiplier: not from behind: x 1
+PASS TestGhostKnifeMultiplier: outside a Ghost match: x 1
+PASS TestGhostKnifeMultiplier: a knife that is not a living ghost's (Special Force, zombie, nemesis): x 1
+PASS TestGhostKnifeMultiplier: a Rebel or unassigned victim: x 1
+PASS TestGhostKnifeMultiplier: a hostage (not a player): x 1
+PASS TestGhostKnifeDamageOrder: from the front a slash takes 31.5 and a full stab 72 through Kevlar, no one-hit kill
+PASS TestGhostKnifeDamageOrder: a slash from behind is 52.5, 47.25 through Kevlar (47 dealt)
+PASS TestGhostKnifeDamageOrder: a full stab from behind is 120, 108 through Kevlar: it kills a 100 HP man
+PASS TestGhostKnifeDamageOrder: without armour a full stab from behind does 120 (it kills)
+PASS TestGhostKnifeDamageOrder: a bot ghost against a human: x 1.2 then x 1.5 (63 and 144)
+PASS TestGhostKnifeDamageOrder: a full stab from behind into a back-carried shield (80): 120 -> 40 -> 36 through armour
+PASS TestGhostKnifeDamageOrder: a slash into a shield of 80 is stopped, as before
+tf_ghost_selftest: 139 passed, 0 failed
+tf_melee_selftest: 168 passed, 0 failed
+tf_shield_selftest: 79 passed, 0 failed
+tf_armour_selftest: 60 passed, 0 failed
