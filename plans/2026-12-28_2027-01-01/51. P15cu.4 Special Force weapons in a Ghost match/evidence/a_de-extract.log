@@ -1,0 +1,154 @@
+TFGHOST equip player=1 kept=weapon_knife,item_kevlar removed=weapon_awp,weapon_glock18 armour=kevlar
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=kevlar armour=100 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=1
+TFGHOST equip player=1 kept=weapon_knife,item_kevlar removed=weapon_awp,weapon_glock18 armour=kevlar
+TFLOADOUT equip player=1 why=round round=1 stripped=1 kept-c4=0 map-equip=0 given=weapon_knife armor=kevlar armour=100 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=1
+TFMODE client mode=1
+TFBOT loadout pool banned removed=5 why=ghost
+TFBOT loadout slot=2 class=smg p=59 roll=0.87 preferred=0 weapon=weapon_galil stripped=none why=spawn
+TFBOT loadout slot=4 class=sniper p=54 roll=0.49 preferred=0 weapon=weapon_m4a1 stripped=none why=spawn
+TFBOT loadout slot=6 class=rifleman p=70 roll=0.03 preferred=1 weapon=weapon_sg552 stripped=none why=spawn
+EV-SELFTESTS 
+tf_ghost_selftest: 157 passed, 0 failed
+tf_zombie_selftest: 286 passed, 0 failed
+tf_vip_selftest: 72 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2227 passed, 0 failed
+tf_loadout_selftest: 448 passed, 0 failed
+TFTEAM change player=1 from=rebel to=sf reason=command killed=1
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,item_kevlar removed=weapon_awp note=1
+TFLOADOUT equip player=1 why=round round=2 stripped=0 kept-c4=0 map-equip=0 given=weapon_glock18,weapon_knife armor=kevlar armour=100 active=weapon_glock18 mode=bomb-defuse sp=0 map-rule=full ghost=0
+TFBOT loadout pool banned removed=5 why=ghost
+TFBOT loadout slot=2 class=smg p=59 roll=0.62 preferred=0 weapon=weapon_galil stripped=weapon_galil why=round
+TFBOT loadout slot=4 class=sniper p=54 roll=0.97 preferred=0 weapon=weapon_famasg2 stripped=weapon_m4a1 why=round
+TFBOT loadout slot=6 class=rifleman p=70 roll=0.61 preferred=1 weapon=weapon_famasg2 stripped=weapon_sg552 why=round
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,item_kevlar removed=weapon_awp note=0
+TFLOADOUT equip player=1 why=round round=3 stripped=2 kept-c4=0 map-equip=0 given=weapon_glock18,weapon_knife armor=kevlar armour=100 active=weapon_glock18 mode=bomb-defuse sp=0 map-rule=full ghost=0
+TFBOT loadout pool banned removed=5 why=ghost
+TFBOT loadout slot=2 class=smg p=59 roll=0.06 preferred=1 weapon=weapon_mp5navy stripped=weapon_galil why=round
+TFBOT loadout slot=4 class=sniper p=54 roll=0.94 preferred=0 weapon=weapon_galil stripped=weapon_famasg2 why=round
+TFBOT loadout slot=6 class=rifleman p=70 roll=0.61 preferred=1 weapon=weapon_famasg2 stripped=weapon_famasg2 why=round
+TFROUND dev step round=3 live +9.0 host: echo EV-EQUIP t=29.5
+EV-EQUIP 
+TFGHOSTTEST ok no Special Force bot is a shield carrier in a Ghost match, but for the VIP's kit (eligible bots 0, VIP shields 0)
+TFGHOSTTEST equip player=1 kind=special-force-human guns=1 frags=0 flash=0 flashAmmo=0 shield=0 knife=1 c4=0 armour=100 items=weapon_glock18,weapon_knife
+TFGHOSTTEST ok special-force-human 1 keeps his normal loadout (guns=1 shield=0)
+TFGHOSTTEST ok special-force-human 1 carries no sniper or marksman rifle in a Ghost match (snipers=0)
+TFGHOSTTEST ok special-force-human 1 keeps his armour (100)
+TFGHOSTTEST equip player=2 kind=special-force-bot guns=2 frags=1 flash=1 flashAmmo=2 shield=0 knife=1 c4=0 armour=100 items=weapon_mp5navy,weapon_hkusp,weapon_knife,weapon_flashbang,weapon_m61
+TFGHOSTTEST ok special-force-bot 2 keeps his normal loadout (guns=2 shield=0)
+TFGHOSTTEST ok special-force-bot 2 carries no sniper or marksman rifle in a Ghost match (snipers=0)
+TFGHOSTTEST ok special-force-bot 2 carries no shield (the bot rule, Q7a; the VIP bot keeps his kit's shield; shield=0)
+TFGHOSTTEST equip player=3 kind=rebel-bot guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=0 armour=100 items=weapon_knife,weapon_flashbang
+TFGHOSTTEST ok rebel-bot 3 carries no gun, no explosive grenade, no tool
+TFGHOSTTEST ok rebel-bot 3 carries the knife
+TFGHOSTTEST ok rebel-bot 3 carries no shield, on any map (P15cu.3, shield=0)
+TFGHOSTTEST equip-armour player=3 kind=rebel-bot armour=kevlar-helmet value=100
+TFGHOSTTEST ok rebel-bot 3: the armour value and the armour kind agree (100, kind 2)
+TFGHOSTTEST ok rebel-bot 3 carries exactly 1 flashbang (flash=1)
+TFGHOSTTEST equip player=4 kind=special-force-bot guns=2 frags=1 flash=1 flashAmmo=2 shield=0 knife=1 c4=0 armour=100 items=weapon_galil,weapon_hkusp,weapon_knife,weapon_flashbang,weapon_m61
+TFGHOSTTEST ok special-force-bot 4 keeps his normal loadout (guns=2 shield=0)
+TFGHOSTTEST ok special-force-bot 4 carries no sniper or marksman rifle in a Ghost match (snipers=0)
+TFGHOSTTEST ok special-force-bot 4 carries no shield (the bot rule, Q7a; the VIP bot keeps his kit's shield; shield=0)
+TFGHOSTTEST equip player=5 kind=rebel-bot guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=1 armour=100 items=weapon_knife,weapon_flashbang,weapon_c4
+TFGHOSTTEST ok rebel-bot 5 carries no gun, no explosive grenade, no tool
+TFGHOSTTEST ok rebel-bot 5 carries the knife
+TFGHOSTTEST ok rebel-bot 5 carries no shield, on any map (P15cu.3, shield=0)
+TFGHOSTTEST equip-armour player=5 kind=rebel-bot armour=kevlar value=100
+TFGHOSTTEST ok rebel-bot 5: the armour value and the armour kind agree (100, kind 1)
+TFGHOSTTEST ok rebel-bot 5 carries exactly 1 flashbang (flash=1)
+TFGHOSTTEST equip player=6 kind=special-force-bot guns=2 frags=1 flash=1 flashAmmo=2 shield=0 knife=1 c4=0 armour=0 items=weapon_famasg2,weapon_hkusp,weapon_knife,weapon_flashbang,weapon_m61
+TFGHOSTTEST ok special-force-bot 6 keeps his normal loadout (guns=2 shield=0)
+TFGHOSTTEST ok special-force-bot 6 carries no sniper or marksman rifle in a Ghost match (snipers=0)
+TFGHOSTTEST ok special-force-bot 6 carries no shield (the bot rule, Q7a; the VIP bot keeps his kit's shield; shield=0)
+TFGHOSTTEST equip player=7 kind=rebel-bot guns=0 frags=0 flash=1 flashAmmo=1 shield=0 knife=1 c4=0 armour=100 items=weapon_knife,weapon_flashbang
+TFGHOSTTEST ok rebel-bot 7 carries no gun, no explosive grenade, no tool
+TFGHOSTTEST ok rebel-bot 7 carries the knife
+TFGHOSTTEST ok rebel-bot 7 carries no shield, on any map (P15cu.3, shield=0)
+TFGHOSTTEST equip-armour player=7 kind=rebel-bot armour=kevlar-helmet value=100
+TFGHOSTTEST ok rebel-bot 7: the armour value and the armour kind agree (100, kind 2)
+TFGHOSTTEST ok rebel-bot 7 carries exactly 1 flashbang (flash=1)
+tf_test_ghost equip: 28 passed, 0 failed
+TFGHOSTTEST ok sfbots: there are living Special Force bots (3)
+TFGHOSTTEST ok sfbots: no Special Force bot carries a sniper or marksman rifle, and the weapon rule refuses all five for each (violations 0)
+TFGHOSTTEST ok sfbots: no Special Force bot carries a shield (Q7a; 0)
+TFGHOSTTEST ok sfbots: no Special Force bot is a shield carrier but the VIP's kit (carriers 0 = VIP shields 0, eligible 0)
+tf_test_ghost sfbots: 4 passed, 0 failed
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_awp note=0
+TFGHOSTTEST ok sfsniper: a weapon_awp Primary is cleared; the pistol, flashbang x3, armour, knife and the ammo packs stay
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_scout note=0
+TFGHOSTTEST ok sfsniper: a weapon_scout Primary is cleared; the pistol, flashbang x3, armour, knife and the ammo packs stay
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_ar10 note=0
+TFGHOSTTEST ok sfsniper: a weapon_ar10 Primary is cleared; the pistol, flashbang x3, armour, knife and the ammo packs stay
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_dragunov note=0
+TFGHOSTTEST ok sfsniper: a weapon_dragunov Primary is cleared; the pistol, flashbang x3, armour, knife and the ammo packs stay
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_aug note=0
+TFGHOSTTEST ok sfsniper: a weapon_aug Primary is cleared; the pistol, flashbang x3, armour, knife and the ammo packs stay
+TFGHOSTTEST ok sfsniper: 5 of the 5 banned classes have a loadout row
+TFGHOSTTEST ok sfsniper: a weapon_ak47 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_famasg2 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_galil Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_m4a1 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_sg552 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_m3 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_xm1014 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_mac10 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_mp5navy Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_mp7 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_p90 Primary is kept
+TFGHOSTTEST ok sfsniper: a weapon_ump45 Primary is kept
+TFGHOSTTEST ok sfsniper: a shield Primary is kept
+TFGHOSTTEST ok sfsniper: before the first banned spawn no note was shown to player 1
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_awp note=1
+TFGHOSTTEST ok sfsniper: the first spawn with an AWP: note shown=1 (a human 1, a bot 0)
+TFGHOST equip player=1 team=sf kept=weapon_glock18,weapon_knife,weapon_flashbang,item_assaultsuit removed=weapon_awp note=0
+TFGHOSTTEST ok sfsniper: the second spawn clears the AWP again
+TFGHOSTTEST ok sfsniper: an AK-47 loadout is untouched; the note text is the decided wording
+TFGHOSTTEST ok sfsniper: the slot's disconnect clears the note flag
+tf_test_ghost sfsniper: 24 passed, 0 failed
+TFGHOSTTEST pickup player=1 ghostTeam=0
+TFGHOSTTEST pickup special-force bot=0 vipMap=0 vip=0 expectShield=1
+TFGHOSTTEST ok special force player 1 picks up a gun as before
+TFGHOSTTEST ok special force player 1 touching a dropped shield: kept=1 (wanted 1)
+TFGHOSTTEST ok special force player 1 touching an armoury shield: kept=1 (wanted 1)
+TFGHOSTTEST skip shield weaponbox (no other living Special Force player to drop one)
+TFGHOST pickup refused player=1 weapon=weapon_awp
+TFGHOSTTEST ok special force player 1 touching a dropped weapon_awp keeps nothing
+TFGHOSTTEST ok special force player 1 touching a weaponbox with a weapon_awp keeps nothing
+TFGHOSTTEST ok special force player 1: give / tf_test_give of a weapon_awp inside a DevGrantScope gives nothing
+TFGHOSTTEST ok special force player 1 touching a dropped weapon_aug keeps nothing
+TFGHOSTTEST ok special force player 1 touching a weaponbox with a weapon_aug keeps nothing
+TFGHOSTTEST ok special force player 1: give / tf_test_give of a weapon_aug inside a DevGrantScope gives nothing
+TFGHOSTTEST ok special force player 1 touching a dropped weapon_ar10 keeps nothing
+TFGHOSTTEST ok special force player 1 touching a weaponbox with a weapon_ar10 keeps nothing
+TFGHOSTTEST ok special force player 1: give / tf_test_give of a weapon_ar10 inside a DevGrantScope gives nothing
+TFGHOSTTEST ok special force player 1 touching a dropped weapon_dragunov keeps nothing
+TFGHOSTTEST ok special force player 1 touching a weaponbox with a weapon_dragunov keeps nothing
+TFGHOSTTEST ok special force player 1: give / tf_test_give of a weapon_dragunov inside a DevGrantScope gives nothing
+TFGHOSTTEST ok special force player 1 touching a dropped weapon_scout keeps nothing
+TFGHOSTTEST ok special force player 1 touching a weaponbox with a weapon_scout keeps nothing
+TFGHOSTTEST ok special force player 1: give / tf_test_give of a weapon_scout inside a DevGrantScope gives nothing
+TFGHOSTTEST ok the registry holds 5 sniper and marksman rows (5 today: AWP, Scout, AR-10, Dragunov, AUG A3); a sixth is banned by its class
+TFGHOSTTEST ok special force player 1 touching an armoury AWP keeps nothing
+tf_test_ghost pickup: 20 passed, 0 failed
+TFROUND dev step round=3 live +16.0 host: echo EV-GIVE t=36.5
+EV-GIVE 
+TFGHOST pickup refused player=1 weapon=weapon_awp
+TFGHOST pickup refused player=1 weapon=weapon_awp
+TFGHOSTTEST equip player=1 kind=special-force-human guns=1 frags=0 flash=0 flashAmmo=0 shield=0 knife=1 c4=0 armour=100 items=weapon_glock18,weapon_knife
+TFGHOSTTEST ok special-force-human 1 keeps his normal loadout (guns=1 shield=0)
+TFGHOSTTEST ok special-force-human 1 carries no sniper or marksman rifle in a Ghost match (snipers=0)
+TFGHOSTTEST ok special-force-human 1 keeps his armour (100)
+tf_test_ghost equip: 3 passed, 0 failed
+TFGHOST pickup refused player=1 weapon=weapon_awp
+TFROUND dev step round=3 live +20.0 host: echo EV-PACKS t=40.5
+EV-PACKS 
+TFGHOST pickup refused player=1 weapon=weapon_awp
+TFGHOST equip player=1 team=sf kept=weapon_knife removed=weapon_awp note=1
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=0
+TFLOADOUT packs-test stage=packs-cleared-ban mode=bomb-defuse pass=1
+TFGHOST equip player=1 team=sf kept=weapon_knife removed=weapon_awp note=0
+TFMAG packs player=1 list=338mag:2(20) rounds=20
+TFLOADOUT equip player=1 why=spawn stripped=1 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=bomb-defuse sp=0 map-rule=full ghost=0
+TFLOADOUTTEST multiplayer packs-cleared-ban: ok
+TFROUND dev step round=3 live +26.0 host: echo EV-DONE t=46.5
+EV-DONE 
