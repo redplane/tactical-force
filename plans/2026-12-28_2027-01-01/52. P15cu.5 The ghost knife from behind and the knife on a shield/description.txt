@@ -1,0 +1,52 @@
+P15cu.5: The ghost knife from behind and the knife on a shield (Must)
+
+Feature: F35 (P15cu.5) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): "They cannot one hit one kill like now, just take the knife damage as usual. So, ghosts must be more
+careful, try sneak attack as much as possible."; Q10 "The damage will be multiplied by 1.5 while attacking from behind"; Q7b "Agree, in addition,
+when the knife hits the shield, the hit shield sound must be emitted".
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q10, Q10a (default), Q7b. Overrides P15cg.7 (a ghost's knife kills at once).
+Depends on: none (can run in parallel with 50 and 54).
+Needed by: 53, 56.
+Single-player / multiplayer: the back attack is multiplayer only (the Ghost match); the knife-on-shield sound applies in single-player and
+multiplayer alike, in every game play.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a ghost, I want my knife to do its normal damage, and more from behind, so that a sneak attack pays off and a frontal charge does
+not; as any player, I want to hear my knife strike a shield.
+
+Rules (decided)
+- The one-hit kill is gone: a ghost's slash and stab do the plain knife damage (slash 35, stab up to 80 by charge, a bot against a human +20 %).
+- From behind: when the attacker's eye is in the victim's rear 90 degree arc (within 45 degrees of straight behind the victim's body facing,
+  measured flat, height ignored) at the moment the hit lands, the hit does x 1.5. Only a living ghost's knife on a Special Force player in a Ghost
+  match; every other knife (Special Force, other game plays, zombies, the nemesis) is unchanged.
+- Order: knife damage (and bot bonus) x 1.5 -> the shield reduction (P15az.6) -> the armour (90 % of melee through).
+- Every knife hit that a shield stops or reduces (held in hand or on the back) plays the shield-hit sound at the contact point, whoever holds the
+  knife (player, bot, a zombie's or nemesis's hand) and in every game play.
+
+Acceptance criteria
+- AC1 (no one-hit kill) Given a Ghost match and a Special Force player at 100 HP with Kevlar, when a human ghost slashes him from the front, then
+  he loses 31 or 32 HP (35 x 0.9) and lives; a full stab from the front takes 72 and he lives.
+- AC2 (from behind) Given the same victim, when the ghost hits from straight behind, then a slash takes 47 (52.5 x 0.9, rounded as the knife
+  rounds) and a full stab kills (120 x 0.9 = 108); without armour a full stab from behind does 120. A bot ghost against a human: x 1.2 x 1.5.
+- AC3 (the arc) Given the attacker at 30, 44, 46 and 90 degrees off straight behind (test stage with fixed positions), then the multiplier is
+  1.5, 1.5, 1 and 1; a victim looking up or down or crouched does not change the result (flat angle).
+- AC4 (scope) Given a Special Force knife on a ghost, a Rebel knife in a Default match, a zombie hand and a ghost knife on a hostage, then no
+  multiplier applies (damage as before); kill feed, kill cam, score and blood of a ghost knife kill are as for any knife kill.
+- AC5 (shield sound) Given a holder of the ballistic shield (single-player against a knife NPC or test give, and multiplayer), when a knife slash
+  or stab hits the shield in hand from the front, then the shield-hit sound plays at the contact point (and the spark) whether the shield stops
+  all of it or only part; when a stab from behind hits the shield on his back, the sound plays and the rest (120 - 80 = 40 before armour) reaches
+  him. A knife hit that misses the shield plays the normal flesh sound only.
+- AC6 (logs and tests) A log line per ghost knife hit with the angle, the multiplier and the damage (both builds); pure self-tests of the arc
+  rule and the damage order; the self-tests and stages that pinned the one-hit kill are changed as a direct consequence of Q10 (listed in the
+  PR); every other existing melee, shield and ghost test passes.
+
+Edge cases
+- Exactly 45 degrees: counts as behind (inclusive).
+- Victim and attacker at very different heights (stairs): the flat angle decides.
+- A stab wound up from behind and released after the victim turned: the angle at the moment the hit lands decides.
+- Friendly fire off: a ghost's knife on a Rebel does nothing, as today.
+
+Out of scope
+- Ghost bot behaviour (task 53); any change to the knife's reach, timing or animations; bullets on a shield (they already play the sound).
