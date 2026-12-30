@@ -4,6 +4,8 @@ Own worktree (`D:ig-projects\hl-p15ct7`), own `distd`, the test build (`TF_EXPE
 
 ## 0. Verdict, honestly
 
+**Section 9 (second pass, final tree) supersedes the numbers of sections 2 to 4 below; they stay as the record of the first pass.**
+
 - **What works, and is shown:** the strict follow itself (the trail, the single file, the pace, the hand-over, `taken`, no gunfight reaction, the stuck ladder, the ledge and step leaps). `tf_hostage_selftest` 529 passed, 0 failed; `tf_bot_selftest` 2132 / 0; `tf_nav_selftest` 350 / 0; `tf_navmesh_selftest` 233 / 0 (`TestNavSourcePriority`); `strict-takeover`, `strict-handover` (near, far, late, every trait) and `strict-fight` (no pause, no flight, the flash) pass on cs_office, cs_italy and cs_siege; in natural 5 v 5 rounds a Special Force bot led the hostages to the zone: on cs_office **three of four rounds were rescue wins with all four hostages rescued** (round summary `hostages-rescued`; before, `plans/.../p15cm6b` found 0 rescue wins in about 200 natural rounds).
 - **What does not meet the numbers of the description:** the stage limits of AC4 (95th percentile of the lag at most 1.5 m, maximum at most 4 m, never stood still more than 1.0 s while more than 1 m behind, every follower rescued) are met only on parts of the runs, not for every map and pace (section 2). The followers keep their place within about 1 m in the open (the lag averages 0.3 to 1 m in the escorts of section 5) but a hostage can fall far behind where the route has a ledge, a vault or a crate the leader jumps and the hostage cannot, in a closet or at a narrow doorway with three or four followers. cs_assault has such a vault 25 m into the route: the stage's leader is held there and put on the next waypoint (`leader snaps`), so its numbers are n/a (never in its place) in both builds.
 - **What is not the change:** the `before` column (`tf_dev_hostage_strict 0`, the follow of tf-base-448) is far worse on every map where it could be measured (the lag p95 is at the 16 m top of the histogram, the maximum 30 to 72 m: the hostages follow by the graph 100 % of the time, the stale-goal stop-go of the design's root cause).
@@ -141,3 +143,37 @@ Escorts end by elimination or by the clock more often than by a rescue (as P15cm
 ## 8. After the merge with tf-base-451 (the tasks 39, 47 and 49 merged first)
 
 Merged tree (PrimeXT master at tf-base-451 + this branch), test build, `evidence/extract-P-*.txt`: `tf_hostage_selftest: 529 passed, 0 failed`, `tf_bot_selftest: 2238 passed, 0 failed` (the count grew with the merged tasks), `tf_nav_selftest: 350 / 0`, `tf_navmesh_selftest: 233 / 0`. cs_italy: `strict-takeover`, `strict-handover` (near, far), `strict-fight`, `takeover`, `gunfight-neutral`, `leader-dead` all ok. cs_siege: `strict-takeover`, `strict-handover`, `leader-dead` ok; `strict-fight` FAIL in this run (a follower 16 m behind on the route, the run-to-run variance of section 2), `takeover` "no clear spot" (the stage's placement), `gunfight-neutral` FAIL in this run (ok on cs_office and cs_italy; a Rebel leads it, the strict follow is not involved).
+
+## 9. Second pass (2026-12-30, the coordinator's list: run pace, stuck ladder, jump, link-refused, assault)
+
+Test build after the merge with tf-base-456, final tree; every run: `tf_hostage_selftest` 529 / 0, `tf_bot_selftest` 2227 / 0, `tf_nav_selftest` 350 / 0, `tf_navmesh_selftest` 233 / 0 (`TestNavSourcePriority` inside; waypoints win, `nav-source` ok on cs_office and cs_italy). Real build `scriptsuild-game.bat x64`: `GAME x64 OK` (kind=game); `scripts\smoke-map.bat cs_office 60`: `logcheck: engine log OK (0 warnings)`; a 12-slot real run on cs_office with 9 bots for 4 minutes: no `Host_Error`, `Sys_Error` or crash in `engine.log`.
+
+**What was found and fixed** (the code is in `TACTICAL_FORCE.md` "P15ct.7b"):
+
+| Finding | Cause | Fix |
+|---|---|---|
+| The run pace lagged 16 to 30 m (office, siege, italy) | The stage called every hostage of the map (the third was 31 m away in another room) and the leader set out at once; the lag counted the walk of a far hostage | Test aid: followers not within 9 m, on the floor and in sight of the first hostage are put beside it (`strict-follower-put`), the leader stands until the file is in its places (`strict-start`). A real round calls only hostages within 15 m in sight |
+| A 4 to 5 m gap opened at every stair (siege run: p95 5 m) | The switch to the route walk costs about 1 s (search and first steps) | The first 0.6 s of every graph fallback it keeps walking the trail (siege run: p95 1.0 m, max 1.7 m) |
+| Hostages sat in `Graph` on stairs and ramps | The straight walk was refused on a rise of more than 18 u and on every step down (the hull comes to rest on the slope) | `kDirectRise` + 0.75 x the horizontal distance; a step down only fails on a solid start; a wall brushing the hull within 2.4 u is a corner it slides past |
+| A hostage that wiggled in front of a body was never "stuck" | The ladder counted 16 u of any movement | While he moves and it is behind its place the ladder needs 40 u in the second |
+| `link-refused` (cs_italy): 118 u straight to the leader | The ladder hopped it across the refused link after 3 s with no route | In `Graph` with no route the ladder does not run (it waits there as before); `link-refused` ok, moved 0 u (`evidence/extract-G_R3_italy.txt`) |
+| The leader of the stages stood in front of walls (cs_assault wp 7 to 8, cs_italy, cs_siege wp 3) | A held leader only jumped; a held crouched leader never | A held leader steers 50 degrees off the line to one side then the other; a crouched one stands up and jumps after 1 s; jumping in place no longer counts as moving; the snap line names the link style and what is ahead |
+| Rescue zone smaller than the file | The last follower stands 3.7 m behind the leader | After the route the leader walks on 2.4 m at a time (`strict-leader-push`) |
+
+**Follow table, final build** (`evidence/extract-H_*.txt`, one run per cell, lag p95 / max in m, `rescued`; limits p95 <= 1.5, max <= 4, stand <= 1.0, all rescued):
+
+| Map | run 3 | mixed 3 | crouch 2 | walk 4 |
+|---|---|---|---|---|
+| cs_office | 4.50 / 5.72, 3/3 | 1.75 / 4.31, 3/3 | 5.75 / 5.75, 2/2 | 1.50 / 4.18, 4/4 |
+| cs_italy | 5.25 / 6.97, 3/3 | 3.50 / 5.40, 3/3 | **1.25 / 3.57, 2/2 ok** | **1.00 / 3.69, 4/4 ok** |
+| cs_siege | 1.00 / 4.76, 3/3 (stand 2.9 s) | 1.50 / 4.94, 3/3 (stand 2.5 s) | 2.50 / 8.07, 2/2 | 2.00 / 8.05, 2/4 |
+| cs_assault | n/a, 0/3 | n/a, 0/3 | n/a, 0/2 | n/a / 21 m, 3/4 |
+
+The cells vary from run to run (the traits, the nearest hostages, where the leader is held): the same cell passed in other runs (cs_office run 1.00 / 1.88 and 1.50 / 3.29, mixed 1.50 / 2.51 and 1.25 / 2.37; cs_siege run 1.00 / 1.66 with stand 0.0 s; cs_italy crouch and walk above), so the table is one honest sample, not the best. **The limits of AC4 are not met on every map and pace.** What still breaks them, from the logs: the three hostages of cs_office start in a closet whose door takes one at a time (the file is not settled for 12 s, then the leader runs off: lag 4 to 7 m for the first seconds); a hostage that reaches a ledge or a stair the straight walk and the trail both refuse falls back to the route walk (about 0.6 s of lag); on cs_assault the test leader cannot pass the link between waypoints 7 and 8 (a wall stands on the straight line; he is put on the next waypoint after 2 s and the hostages follow by the route walk, which stops at the same wall).
+
+**The stage list on the final tree** (`evidence/extract-F_*.txt`, `extract-G_*.txt`):
+
+- New stages: `strict-takeover`, `strict-handover` (coward, neutral, brave; near, far, late): ok on cs_office, cs_italy, cs_siege. `strict-fight`: ok on cs_office (p95 5.25 in the first seconds, the fight itself 0.87), cs_italy, cs_siege. `strict-stuck`: ok on cs_office and cs_italy, FAIL once on cs_siege (lag 6.5 m after the body stage). `strict-jump`: ok on cs_italy and cs_siege; no result on cs_office in the round time; cs_assault n/a.
+- The two approved changes: `takeover` ok (office, italy), `gunfight-neutral` ok (office, italy).
+- Existing stages that fail in this environment, with the same result at `tf_dev_hostage_strict 0` (so not the strict follow): `gunfight-coward`, `gunfight-neutral` and `leader-duck` on cs_siege (`G_R2s0_siege`); `lost-coward` / `lost-neutral` on cs_italy at strict 0 and 1 in different runs; `blocked`, `blocked-hostage`, `lost-brave`, `link-jump` on cs_office / cs_italy ("the hostage died or is gone": rescued first or a new round started); `call-brave` / `call-coward` "crosshair=0" (a `func_wall` on the line before any call) on cs_office; `no clear spot` on cs_siege. `doorway` failed once on cs_office (moved 7 u) and passed in the next two runs at strict 0 and 1 (39 u, 25 u).
+- `link-refused` (crouch-jump, cs_italy): fails in the first pass, ok after the fix (moved 0 u, 64 thinks with no route).
