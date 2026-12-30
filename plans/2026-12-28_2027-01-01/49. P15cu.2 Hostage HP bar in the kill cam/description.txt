@@ -1,0 +1,41 @@
+P15cu.2: Hostage HP bar in the kill cam (Must)
+
+Feature: F32 (P15cu.2) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): "The hp bar will be visible in kill cam as well."
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q5 = hostage decision H119, "Correct" (default).
+Depends on: 48 (the bar, its look and its team rule).
+Needed by: 56.
+Single-player / multiplayer: multiplayer only (hostage rounds, H3).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a killed player, I want the replay to show the health of a hostage my team was leading, so that I see what happened to it.
+
+Decision
+- H119 In the personal and the final kill cam a replayed hostage (only those the killer could see, P15cq.8) shows the bar with its health at
+  that moment when, at that moment, it was led by a member of the WATCHER's team; the replay never shows the health of a hostage the watcher's
+  team did not lead.
+
+Acceptance criteria
+- AC1 (own team's hostage) Given a Special Force human escorting a hostage who is killed by a Rebel that could see the hostage, when his personal
+  kill cam plays, then the replayed hostage carries the bar with its recorded health, changing as it was hurt during the replay (screenshots at
+  two moments with different health).
+- AC2 (other team's hostage) Given a Rebel-led hostage visible to a Rebel killer, when the Special Force victim watches the replay, then no bar is
+  shown on that hostage, and the replay data sent to him holds no health for it (log).
+- AC3 (control changes during the replay) Given a hostage whose leader changes (taken over, stopped, Lost) during the replayed seconds, then the
+  bar is shown exactly in the stretches where it was led by the watcher's team.
+- AC4 (final kill cam) Given the final kill cam of a round, then every watcher sees the bar by his own team's rule (a Rebel watcher and a
+  Special Force watcher compared on the same replay: screenshots).
+- AC5 (unchanged) A hostage the killer could not see is not in the replay (P15cq.8); player puppets, name tags (none in the kill cam) and the
+  live hostages held back are unchanged; the replay's data size grows by at most one byte per hostage sample.
+- AC6 (logs and tests) Server and client kill cam log lines show the hostage health samples sent per watcher team; a self-test covers the
+  sample wire and the per-team rule; every existing kill cam self-test and `tf_test_killcam hostages` stage still passes.
+
+Edge cases
+- A hostage killed in the replay: the bar ends at the death, the body has none.
+- A watcher who changed team since the kill: the rule uses his team when the replay starts.
+- A team-less spectator watching the final kill cam: he sees every led hostage's bar (H116).
+
+Out of scope
+- Bars for players in the kill cam; any other kill cam change.
