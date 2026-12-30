@@ -1,0 +1,39 @@
+P15cu.8: Ammo packs in the Equipment tab (Must)
+
+Feature: F38 (P15cu.8) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): see task 54; Q19 "only display a small warning text in ammo box like: (No gun compatible) if both
+secondary and primary cannot use that ammo"; Q24 "Correct".
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q19, Q19a (default: all 12 types, the loadout's first), Q24.
+Depends on: 54 (the packs, costs and profile).
+Needed by: 56.
+Single-player / multiplayer: both (the same Loadouts menu).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; screenshots of the
+Equipment tab; the PR also gets a real-build smoke run.
+
+User story: As a player, I want a card per ammo type with "-" / "+" and a warning when no gun of mine uses it, so that I choose my ammunition
+easily and do not waste points by mistake.
+
+Acceptance criteria
+- AC1 (cards) Given the Equipment tab, then the two "Primary magazines" / "Secondary magazines" cards are gone and, after the armour cards, there
+  is one card for each of the 12 ammo types: "<type> - <n> rounds - 1 point", "-" / "+", "Packs: N"; the types used by the loadout's Primary
+  and Secondary come first, the rest in the ammo table's order; everything fits the 1600x900 window and the smallest supported window
+  (screenshots) without overlap.
+- AC2 (warning) Given a card whose type neither the Primary nor the Secondary uses, then it shows a small "(No gun compatible)" text, with or
+  without packs; changing the Primary from an M4A1 to an AK-47 moves the warning from the 7.62x39 card to the 5.56 card at once and keeps the
+  5.56 packs (no points back).
+- AC3 (buy) "+" adds a pack and updates the point total; "+" over the budget is refused with the reason on the status line; "-" at 0 does
+  nothing; the counts are saved in the profile and shown again after a restart.
+- AC4 (gun rows) The Primary / Secondary rows read "<gun> - <s> spare magazines + <r> rounds" (for example "M4A1 - 2 spare magazines + 60
+  rounds"), or "<gun> - <s> spare magazines" with no packs of its type.
+- AC5 (in a game) In a game (B key) the cards are read-only like the rest of the menu; pre-join they can be changed.
+- AC6 (tests) The test-build menu driver can press the new buttons (as `tf_dev_loadoutmenu mags` did) and a menu self-test covers the order and
+  the warning rule; the old magazine-card tests are changed as a direct consequence (listed in the PR).
+
+Edge cases
+- A loadout with only a knife or a shield: every card shows the warning; packs can still be bought.
+- Two guns of the same type: one card, no warning.
+- A profile converted from old extra magazines (task 54): the cards show the converted packs.
+
+Out of scope
+- Any other Loadouts screen change; in-game ammo display beyond task 54.
