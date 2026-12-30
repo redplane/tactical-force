@@ -1,0 +1,96 @@
+P15ct.9: Hit boxes follow the drawn player pose (Must)
+
+Feature: F30 (P15ct.9) in features.md, section P15ct.
+Request (human 2026-12-30, verbatim): "Ok, approve" - approving the follow-up of task 40 (P15ct.2): make the server's player hit boxes match
+the drawn model. The human's complaint behind it: "enemies are nearly impossible to kill". The human asked for defaults and no questions and
+only cares about the final result.
+Source: hostage-rescue-p15ct/goal.md, decision H114; design 47. P15ct.9 Hit boxes follow the drawn player pose/architecture-design.md (root
+cause from task 40's hit-box overlay: the engine poses a player with no gait layer, the wrong upper-body blend, no torso twist, at the wrong
+time, through a hull cache that ignores those inputs).
+Depends on: 40. P15ct.2 Armour penetration per weapon and the hit box check (merged; its overlay, measurements and the shield's pose).
+Independent of 39 (P15ct.1) and 41 (P15ct.3): can run in parallel with them (shared files only: the CMake lists and TACTICAL_FORCE.md).
+Needed by: 44. P15ct.6 Acceptance and documents (runs this task's checks).
+Single-player / multiplayer: both. Humans' shots in multiplayer use the pose the shooter's client drew when he fired (lag compensation of the
+whole pose); bots' shots, NPC shots and single-player use the current pose. The same pose rule in every case.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64. No engine file changes.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture; the PR also gets a
+real-build smoke run.
+
+User story: As a player, I want my shot to hit an enemy (human or bot) exactly where my screen showed him when I fired - his head, chest, arms
+and legs as drawn, running, crouched or crouch-walking - so that enemies are no longer "nearly impossible to kill" and a headshot on the drawn
+head counts as a headshot.
+
+Decision (H114, recorded in hostage-rescue-p15ct/goal.md)
+- H114 A player's hit boxes are posed by the game with the client's own pose rule (sequence, gait layer, the 9-way upper-body blend, the
+  torso twist, the cross-fades) at the time the shooter's client drew him; bots, NPC shots and single-player use the current pose; the
+  engine's hull cache is turned off at map start and replaced by the game's own; a zombie's back box is traced again (the CS shield box is
+  dropped only on models whose last box is that shield box); NPC hit boxes keep the engine pose. Overrides P15ct.2 R7 ("a fix is a separate
+  task for the human to decide") and P15az.6 ("gamestate 1 for every player").
+
+Acceptance criteria
+- AC1 (shot = drawn) Given a listen server with a second client as the shooter and the test-build shot log on both sides, when he fires at a
+  target, then comparing the hit-box centres drawn on his client with the boxes the server traced for the same command (`scripts\hitbox_gap.py`)
+  gives a 90th-percentile gap of at most 2 u for head, chest, stomach and pelvis boxes and at most 4 u for arm and leg boxes, in every cell of:
+  target standing, running, crouched, crouch-walking; target a human and a bot; shooter latency about 0 ms and about 100 ms (`fakelag 100`).
+  At least 30 paired samples per cell; median, p90 and max per cell in the evidence, beside the same table taken with the old engine pose
+  (`tf_dev_hitbox_pose engine`), which shows the old gaps. Stair samples are excluded and counted.
+- AC2 (one pose rule) Given every drawn remote player, then the game's shared pose differs from the client renderer's bones by less than
+  0.05 u (`tf_dev_hitbox_drawncheck`) for the terror, sas, vip and zombie models in every stance.
+- AC3 (headshots and limbs) Given a zero-spread test weapon and the crosshair on the drawn head (shooter's own view) of a running, a crouched and
+  a crouch-walking bot and of a running human, then at least 9 of 10 single shots per case register hit group 1, and shots on the drawn arms
+  and legs register groups 4-7; the CS shield box (group 8) is never reported; the `tf_dev_hitboxes_probe` summaries show no `miss` for any
+  box in line of sight. Overlay screenshots front and side (traced pose and old engine pose) of a running and a crouch-walking bot.
+- AC4 (limbs outside the player box) Given an arm, hand or head drawn outside the player's collision box (for example a crouched aim pose),
+  when a shot crosses only that drawn part, then it hits (stage `tf_test_hitbox scope`); triggers, item pick-ups and physics never see a
+  larger player box.
+- AC5 (ballistic shield) Given a shield holder running and crouching, held and on the back, then the shield still stops bullets where it is
+  drawn, posed and rewound together with his body; a shot at his exposed drawn leg hits the leg; every `tf_test_shield` stage and
+  `tf_test_bot_shield` pass.
+- AC6 (single-player and multiplayer) Given single-player, then an NPC's shots hit the player's drawn boxes (current pose; `TFHITBOX` lines and
+  an overlay screenshot in chase view). Given multiplayer, then bots' shots use the current pose and humans' shots the pose at the time their
+  client drew the target. NPC hit boxes (hostages, human NPCs) are unchanged in both.
+- AC7 (kill cam) Given a headshot on a running target, then the personal kill cam shows the killing shot on the drawn body (screenshot).
+- AC8 (CPU) Given 32 players (31 bots + the host) fighting on de_dust2 for 3 minutes, then the hit-box code costs at most 0.5 ms per server
+  frame on average and at most 2 ms at the 99th percentile (`TFHITBOX cost`), and the server frame rate is within 5 % of the same run with
+  `tf_dev_hitbox_pose engine`.
+- AC9 (boxes per model) Given a map load, then one `TFHITBOX model=<key> boxes= last-group= skip-last=` line per player model shows terror,
+  sas and vip still drop their CS shield box and zombie does not, a shot at a zombie's back hits the back box, and `TFHITBOX setup` shows the
+  hook on, the engine hull cache 0 and `sv_clienttrace` 1 (both builds); stage `tf_test_hitbox setup` passes.
+- AC10 (tests) `tf_test_hitbox setup`, `memo`, `scope`, `context` and `far` pass; the new client self-tests pass (`TestHitboxLagTimes`,
+  `TestDrawnViewFrame`, `TestDrawnViewGait`, `TestDrawnViewBlends`, `TestDrawnViewCrossFade`, `TestDrawnViewRoot`, `TestDrawnViewNow`,
+  `TestHitboxSkipLastBox`, `TestSegmentMeetsCylinder`, `TestHitboxBoxClass`, `TestDrawnPoseLive`); `TestGaitMask` and
+  `TestNavSourcePriority` pass.
+- AC11 (existing tests unchanged) The re-run existing stages pass with their current expectations: `tf_test_botaim ray` (easy and expert,
+  standing and crouched) and `ghost`, `tf_test_shield`, `tf_test_bot_shield`, `tf_test_melee`, `tf_test_armour`, `tf_test_pitch`; before /
+  after hit shares in the evidence. The single allowed change: if `tf_test_botaim ray` leaves its +-5 points, only the bot aim calibration
+  table (`ModelAccuracy`) is re-measured with `tf_test_botaim` as P15bb.3 did, the per-difficulty hit shares (the test's expected values) stay,
+  and the new table is listed in the evidence. Any other existing test expectation that fails is a stop-and-report to the human, never an
+  edit.
+- AC12 (builds and documents) No file under engine/ changed; clean x64 real and test builds; a real-build smoke run (a single-player map and a
+  listen server with a second client, quiet engine.log, no Host_Error); `TACTICAL_FORCE.md` holds the section "Hit boxes follow the drawn pose
+  (P15ct.9)" with the overlay and CS shield box paragraphs updated; CLAUDE.md and the agent wiring blocks get the "Hit boxes = the drawn pose
+  (P15ct.9)" bullet.
+- AC13 (real game) No real-game setting changes the hit-box pose; no network message, delta field or tf_version.h change; the debug cvars,
+  commands and shot-log lines exist only in the test build.
+
+Edge cases
+- Target not sent to the shooter in the rewind window (held back by the anti-wallhack culling or out of PVS): he is posed at the current
+  state (the shooter could not see him).
+- Stair steps: the client smooths a remote player stepping a stair for about 0.1 s; the server does not follow it; such samples are excluded
+  from AC1 and counted in the evidence.
+- A sequence or gait change between received states: the cross-fade the client drew (0.2 s by default) is part of the pose; a teleport
+  (`EF_NOINTERP`) snaps.
+- Lag compensation off (sv_unlag 0, the client's cl_lc 0, single-player, a bot shooter): the current pose is used.
+- A shotgun pull of many pellets or several traces in one command: the target's pose is built once and reused.
+- A model with a CS shield box that is not its last box logs `shield-box-not-last` once (the engine cannot drop it); a model the shared pose
+  cannot handle logs `pose-unsupported` once and falls back to the engine pose.
+- Dead players, spectators, corpses, weapons, NPCs and hostages keep the engine pose.
+- A client that changes the archived `r_studio_compatible` sees a small torso-twist difference the server does not follow (default 1 assumed).
+
+Out of scope
+- Hit groups, damage, the headshot multiplier and the armour table (task 40): only where the boxes are changes.
+- NPC hit boxes (the same kind of gait gap exists for an NPC; a possible follow-up, not requested).
+- Reported to the human, not changed: `zombie.mdl` has no head hit group (every box is group 0), so zombies take no headshots. Gameplay
+  balance; a separate decision for the human.
+- Bot aim behaviour other than the conditional `ModelAccuracy` re-measure above.
+- Any engine change; any client renderer change other than the test-build note of drawn boxes.

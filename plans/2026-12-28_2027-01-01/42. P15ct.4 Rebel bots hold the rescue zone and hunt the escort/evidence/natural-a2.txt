@@ -1,0 +1,42 @@
+TFBOTH routes group=0 zone=4 routes=3 len=90/106/102 found=3 rejected=0 stage=3
+TFBOTH routes zone=0 routes-reaching=0 entrances=0 rep=0
+TFBOTH routes zone=1 routes-reaching=0 entrances=0 rep=4
+TFBOTH routes zone=2 routes-reaching=0 entrances=0 rep=4
+TFBOTH routes zone=3 routes-reaching=0 entrances=0 rep=4
+TFBOTH routes zone=4 routes-reaching=3 entrances=1 rep=4
+TFBOTH routes zone=5 routes-reaching=0 entrances=0 rep=0
+TFBOTH routes zone=6 routes-reaching=0 entrances=0 rep=4
+TFBOTH routes zone=7 routes-reaching=0 entrances=0 rep=4
+TFBOTH hunter slot=2 group=0 route=1 routes=3
+TFBOTH hunter slot=6 group=0 route=2 routes=3
+TFBOTH holder slot=3 zone=4 routes=3
+TFBOTH holder slot=4 zone=4 routes=3
+TFBOTH holder slot=5 zone=0 routes=0
+TFBOTH zone-split rebels=5 holders=3 hunters=2 zones=2
+TFBOTH ambush slot=2 route=1 at=398 group=0 by=route dist-to-hostages=25
+TFBOTH ambush slot=6 route=2 at=252 group=0 by=route dist-to-hostages=16
+TFBOTH holdzone slot=4 zone=4 post=326 fromCentre=10 entrance=0/1 sees=1
+TFBOTH holdzone slot=3 zone=4 post=9 fromCentre=13 entrance=0/1 sees=1
+TFBOTH holdzone slot=5 zone=0 post=6 fromCentre=0 entrance=-1/0 sees=0
+TFBOTH holdzone slot=3 zone=4 post=113 fromCentre=8 entrance=0/1 sees=1
+TFBOTH holdzone slot=4 zone=4 post=111 fromCentre=10 entrance=0/1 sees=1
+TFBOTH holdzone slot=5 zone=0 post=910 fromCentre=9 entrance=-1/0 sees=0
+TFBOTHTEST stage=holdzone zones=2 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=1 living-holders=3 within-15m-of-zone=3 on-post=3 farthest=9.5 m per-zone=Z0:1,Z4:2 holders=3@Z4:8m,4@Z4:9m,5@Z0:8m ok
+TFBOTH holdzone slot=3 zone=4 post=326 fromCentre=10 entrance=0/1 sees=1
+TFBOTH holdzone slot=5 zone=0 post=915 fromCentre=3 entrance=-1/0 sees=0
+TFBOTH holdzone slot=4 zone=4 post=111 fromCentre=10 entrance=0/1 sees=1
+TFBOTH holdzone slot=5 zone=0 post=992 fromCentre=14 entrance=-1/0 sees=0
+TFBOTHTEST stage=holdzone zones=2 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=1 living-holders=2 within-15m-of-zone=1 on-post=1 farthest=30.3 m per-zone=Z0:1,Z4:1 holders=4@Z4:30m,5@Z0:3m FAIL
+TFBOTH holdzone slot=4 zone=4 post=9 fromCentre=13 entrance=0/1 sees=1
+TFBOTH holdzone slot=5 zone=0 post=355 fromCentre=9 entrance=-1/0 sees=0
+TFBOTH holdzone slot=4 zone=4 post=113 fromCentre=8 entrance=0/1 sees=1
+TFBOTHTEST stage=holdzone zones=2 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=1 living-holders=2 within-15m-of-zone=2 on-post=1 farthest=10.6 m per-zone=Z0:1,Z4:1 holders=4@Z4:8m,5@Z0:11m ok
+TFBOTH holdzone slot=4 zone=4 post=9 fromCentre=13 entrance=0/1 sees=1
+TFBOTH holdzone slot=5 zone=0 post=43 fromCentre=12 entrance=-1/0 sees=0
+TFBOTH holdzone slot=5 zone=0 post=663 fromCentre=7 entrance=-1/0 sees=0
+TFBOTHTEST stage=holdzone zones=2 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=0 living-holders=1 within-15m-of-zone=1 on-post=0 farthest=6.2 m per-zone=Z0:1,Z4:0 holders=5@Z0:6m FAIL
+TFHOSTAGE rescued ent=121 leader=8 alive=3 rescued=1 dead=0
+TFHOSTAGE rescued ent=118 leader=8 alive=2 rescued=2 dead=0
+TFHOSTAGE rescued ent=120 leader=10 alive=1 rescued=3 dead=0
+TFBOTHTEST stage=holdzone zones=2 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=0 living-holders=1 within-15m-of-zone=1 on-post=0 farthest=6.9 m per-zone=Z0:1,Z4:0 holders=5@Z0:7m FAIL
+TFBOTHTEST stage=holdzone zones=2 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=0 living-holders=1 within-15m-of-zone=1 on-post=0 farthest=6.9 m per-zone=Z0:1,Z4:0 holders=5@Z0:7m FAIL
