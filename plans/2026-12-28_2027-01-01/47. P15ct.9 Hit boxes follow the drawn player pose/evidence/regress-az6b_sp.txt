@@ -1,0 +1,39 @@
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELDTEST single-player tele: ok   the holder is moved
+TFSHIELDTEST single-player status: ok   carry hand, reduction 80, centre (-809.9 -895.1 162.2) half (15.5 3.9 31.1), holder at (-832.0 -896.0 164.0) yaw 360
+TFSHIELDTEST shield-bone origin=(17.4 0.3 20.1) fwd=(-0.07 1.00 0.01) up=(-0.04 -0.01 1.00) relative to the holder
+TFSHIELDTEST pose seq=98(ref_aim_shielded) gait=1(idle1) frame=76.38 blend=128,128 ctrl=127,127,127,127 angles=(-0.0 360.0 0.0) lhand-origin=(20.0 -2.3 11.2) lhand-angles=(-0.3 -73.5 180.0) bones=33
+TFSHIELDTEST trace: from (-661 -889 150) frac=0.337 dist=169 startsolid=0 hit=player hitgroup=3 holder at (-832 -896 164) vel (0 0 0)
+TFSHIELDTEST single-player shot: ok   usp box from the front at 150 u: STOPPED by the hand shield at 146 u, falloff damage 31, reduction 80 -> expected 0, the holder lost 0
+TFSHIELDTEST trace: from (-661 -889 150) frac=0.337 dist=169 startsolid=0 hit=player hitgroup=3 holder at (-832 -896 164) vel (0 0 0)
+TFSHIELDTEST single-player shot: ok   awp box from the front at 150 u: STOPPED by the hand shield at 146 u, falloff damage 114, reduction 80 -> expected 34, the holder lost 34
+TFSHIELDTEST trace: from (-832 -1016 164) frac=0.255 dist=112 startsolid=0 hit=player hitgroup=3 holder at (-832 -896 164) vel (-3 -0 0)
+TFSHIELDTEST single-player shot: ok   awp body from the side at 120 u: NOT stopped (carry hand), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST trace: from (-952 -896 164) frac=0.254 dist=112 startsolid=1 hit=player hitgroup=3 holder at (-832 -896 164) vel (-3 10 1)
+TFSHIELDTEST single-player shot: ok   awp body from the behind at 120 u: NOT stopped (carry hand), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST single-player melee: ok   a 35 point slash at the box from the front: STOPPED (carry hand, reduction 80), the holder lost 0
+TFSHIELDTEST single-player melee: ok   a 35 point slash at the body from the behind: not stopped (carry hand, reduction 80), the holder lost 35
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the front at the box: STOPPED (carry hand, reduction 80, before 79 after 0), the holder lost 0
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the behind at the body: not stopped (carry hand, reduction 80, before 0 after 0), the holder lost 120
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_hkusp, back weapon id 43, health 1000
+TFSHIELDTEST single-player tele: ok   the holder is moved
+TFSHIELDTEST single-player status: ok   carry back, reduction 80, centre (-842.5 -896.0 167.5) half (15.5 3.9 31.1), holder at (-832.0 -896.0 164.0) yaw 360
+TFSHIELDTEST shield-bone origin=(0.3 0.1 23.2) fwd=(0.01 -1.00 -0.00) up=(0.32 0.00 0.95) relative to the holder
+TFSHIELDTEST pose seq=19(ref_aim_onehanded) gait=1(idle1) frame=160.55 blend=128,128 ctrl=127,127,127,127 angles=(-0.0 360.0 0.0) lhand-origin=(24.3 1.1 11.2) lhand-angles=(-22.3 -65.0 130.9) bones=33
+TFSHIELDTEST trace: from (-937 -896 199) frac=0.256 dist=102 startsolid=1 hit=player hitgroup=3 holder at (-832 -896 164) vel (0 0 0)
+TFSHIELDTEST single-player shot: ok   usp box from the behind at 100 u: STOPPED by the back shield at 96 u, falloff damage 32, reduction 80 -> expected 0, the holder lost 0
+TFSHIELDTEST trace: from (-937 -896 199) frac=0.256 dist=102 startsolid=1 hit=player hitgroup=3 holder at (-832 -896 164) vel (0 0 0)
+TFSHIELDTEST single-player shot: ok   awp box from the behind at 100 u: STOPPED by the back shield at 96 u, falloff damage 114, reduction 80 -> expected 34, the holder lost 34
+TFSHIELDTEST trace: from (-712 -896 164) frac=0.263 dist=116 startsolid=0 hit=player hitgroup=3 holder at (-832 -896 164) vel (3 0 -1)
+TFSHIELDTEST single-player shot: ok   awp body from the front at 120 u: NOT stopped (carry back), hit group 3 x1.25, the holder lost 142 (expected 142..142, the full hit)
+TFSHIELDTEST single-player melee: ok   a 35 point slash at the box from the behind: STOPPED (carry back, reduction 80), the holder lost 0
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the behind at the box: STOPPED (carry back, reduction 80, before 120 after 40), the holder lost 40
+TFSHIELDTEST single-player blast: ok   a 120 point blast 100 u from the front at the body: not stopped (carry back, reduction 80, before 0 after 0), the holder lost 91
+TFSHIELDTEST single-player dropped: ok   the dropped shield (on the ground, in a weapon box) protects nobody
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELDTEST single-player tele: ok   the holder is moved
+TFSHIELDTEST single-player status: ok   carry hand, reduction 80, centre (-809.5 -895.9 161.4) half (15.5 3.9 31.1), holder at (-832.0 -896.0 164.0) yaw 360
+TFSHIELDTEST shield-bone origin=(18.4 -0.2 19.5) fwd=(0.01 1.00 0.02) up=(-0.01 -0.02 1.00) relative to the holder
+TFSHIELDTEST pose seq=98(ref_aim_shielded) gait=1(idle1) frame=118.23 blend=128,128 ctrl=127,127,127,127 angles=(-0.0 360.0 0.0) lhand-origin=(20.6 -3.0 10.5) lhand-angles=(0.3 -77.6 178.5) bones=33
+TFSHIELDTEST single-player setup: ok   shield carried, active weapon_ballisticshield, back weapon id 0, health 1000
+TFSHIELDTEST single-player tele: ok   the holder is moved

@@ -1,0 +1,13 @@
+hitbox_gap stock engine pose, shooter about 100 ms (the host with fakelag 50): paired=282 stair-dropped=7 (not tabulated: walking 9, unpaired 10)
+target stance          class lat     samples    boxes   median      p90      max  result
+bot    crouch-walking  core  100ms        16       96    10.50    18.86    31.31  n<30
+bot    crouch-walking  limb  100ms        16      224    12.61    24.74    44.42  n<30
+bot    crouched        core  100ms        12       72     4.50     4.82     8.50  n<30
+bot    crouched        limb  100ms        12      168     6.36    16.18    18.77  n<30
+bot    running         core  100ms        12       72     6.50    27.49    47.64  n<30
+bot    running         limb  100ms        12      168    13.37    35.00    61.44  n<30
+bot    standing        core  100ms       106      636     1.93     5.80  3448.67  FAIL
+bot    standing        limb  100ms       106     1484     6.44    15.33  3450.55  FAIL
+human  standing        core  100ms       136      816     1.33     4.68     7.51  FAIL
+human  standing        limb  100ms       136     1904     6.24    12.54    37.91  FAIL
+clock error (the server's rebuilt client time minus the client's own time at the command), ms: n=282 mean 238.7 median 208.8 p10 65.7 p90 449.9

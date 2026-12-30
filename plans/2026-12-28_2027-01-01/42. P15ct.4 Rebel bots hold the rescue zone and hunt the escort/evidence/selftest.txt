@@ -1,0 +1,43 @@
+3083:tf_bot_selftest: 2238 passed, 0 failed
+PASS P15ct.4 H87: ZoneHolderCount = max( ceil( n / 2 ), min( zones, n )) for n 0..32 and 1..4 zones, 0 for no bot
+PASS P15ct.4 H87: holders are at least half (rounded up), never more than the bots, and a single bot holds
+PASS P15ct.4 H87: 2 bots 1 zone: 1 holder 1 hunter; 5 bots: 3 / 2; 3 bots 4 zones: 3 holders 0 hunters; 8 bots 2 zones: 4
+PASS P15ct.4 H87: no rescue zone: ceil( n / 2 ) with no per-zone minimum; no bot: 0
+PASS P15ct.4 DealZones: three holders over three zones: one each
+PASS P15ct.4 DealZones: five holders: one each, then the zone with the most routes per holder (3 routes: it takes the extra two)
+PASS P15ct.4 DealZones: fewer holders than zones: the zones with the most routes first
+PASS P15ct.4 DealZones: a tie goes to the lower zone index
+PASS P15ct.4 DealZones: a zone no route reaches still gets one holder while holders last
+PASS P15ct.4 DealZones: zones with no route share the extra holders
+PASS P15ct.4 DealZones: no table, no zone, no holder, no output: nothing dealt
+PASS P15ct.4 DealZones: the output is cleared first
+PASS P15ct.4 HunterRoute: route 1 first, then route 2 ..., wrapping; no route: 0
+PASS P15ct.4: a hunter chases while it has a leader, else it ambushes
+PASS P15ct.4: the zone holder is a hostage role named hold-zone (the others keep their names)
+PASS P15ct.4 AmbushIndex: a 60 m route: the point nearest 22.5 m (20 or 25 m)
+PASS P15ct.4 AmbushIndex: a cover point at 15 m is preferred over a plain point nearer 22.5 m
+PASS P15ct.4 AmbushIndex: the cover point at 30 m is inside, the one at 35 m is ignored
+PASS P15ct.4 AmbushIndex: a cover point at 35 m only: ignored
+PASS P15ct.4 AmbushIndex: no cover flags (null): the point nearest 22.5 m (24 m)
+PASS P15ct.4 AmbushIndex: a route under 15 m: its last point
+PASS P15ct.4 AmbushIndex: one point is its own ambush; an empty or null route: -1
+PASS P15ct.4 AmbushIndex: nothing inside the 15-30 m band: the point nearest 22.5 m (1500 u = 38 m is nearer than 0 and 76 m)
+PASS P15ct.4 aim point: a hostage under the lines: the first point is clear
+PASS P15ct.4 aim point: a hostage 5 u beside the axis (16 u radius covers the head, chest and both shoulder lines at 500 u): every point is held
+PASS P15ct.4 aim point: a hostage 20 u beside the line with a zero cone: the head point is clear
+PASS P15ct.4 aim point: a low hostage under every line: the first point (head) is chosen
+PASS P15ct.4 aim point: the chest line is held by the hostage, the head line is clear: the head (index 1) is chosen and the hostage is reported for the first point
+PASS P15ct.4 aim point: every point blocked: -1, and the blocking hostage index
+PASS P15ct.4 aim point: a hostage 22 u to the side: the first point is clear
+PASS P15ct.4 aim point: the preferred right shoulder is held, the head line clear: the second point
+PASS P15ct.4 aim point: the order given is the order tried (right shoulder held, left shoulder clear: index 1)
+PASS P15ct.4 aim point: a hostage 80 u past the target on the axis blocks the shot (a miss would hit it, inside the cone)
+PASS P15ct.4 aim point: the hostage 80 u past the target but 60 u to the side is outside the 1 degree cone (16 u + 19 u at 1100 u): not held
+PASS P15ct.4 aim point: 30 u to the side (16 + 19 = 35 u at that distance): inside the cone: held
+PASS P15ct.4 aim point: the same hostage with a zero cone (a perfect aim): not held
+PASS P15ct.4 aim point: no hostage: the first point; no point, no muzzle: -1
+PASS P15ct.4 aim margin: no distance or no cone: 0
+PASS P15ct.4 aim margin: a NaN cone or distance counts as 0
+PASS P15ct.4 aim margin: grows with the distance and with the cone
+PASS P15ct.4 aim margin: distance x tan( cone ), at most twice kHostageAimMarginMax
+PASS P15ct.4 R5: the side step comes after 0.3 s and goes up to 128 u

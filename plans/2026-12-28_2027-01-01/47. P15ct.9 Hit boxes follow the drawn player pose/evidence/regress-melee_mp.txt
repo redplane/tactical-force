@@ -1,0 +1,85 @@
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer target: ok   client #2 (Tango) at dist 40 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=24.0 hull=1 cycle=0.40
+TFMELEETEST multiplayer target: ok   client #2 (Tango) at dist 40 offset 20, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=24.0 hull=1 cycle=0.40
+TFMELEETEST multiplayer target: ok   client #2 (Tango) at dist 120 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=miss (want miss) damage=0 (want 0) hp 0->0 dist=0.0 hull=0 cycle=0.35
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #24 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=14.1 hull=0 cycle=0.40
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #2 result=flesh (want flesh) damage=35 (want 35) hp 65->30 dist=40.9 hull=0 cycle=0.40
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #25 at dist 40 offset 20, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=flesh (want flesh) damage=35 (want 35) hp 100->65 dist=24.0 hull=1 cycle=0.40
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #24 at dist 120 offset 0, health 100
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=miss (want miss) damage=0 (want 0) hp 0->0 dist=0.0 hull=0 cycle=0.35
+TFMELEETEST multiplayer target: ok   breakable tf_crate_strong at dist 40, health 5000
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=wall (want wall) damage=35 (want 35) hp 5000->4965 dist=58.4 hull=1 cycle=0.40
+TFMELEETEST multiplayer target: ok   the world 30 u ahead (wall at -594 128, yaw 90)
+TFMELEETEST multiplayer slash: ok   attack pressed for one command
+TFMELEETEST multiplayer expect: ok   slash #1 result=wall (want wall) damage=0 (want 0) hp 0->0 dist=46.0 hull=0 cycle=0.40
+TFMELEETEST multiplayer hold: ok   attack held
+TFMELEETEST multiplayer holdreport: ok   5 slashes since the hold started, gaps/cycle: 0.400/0.40 0.417/0.40 0.400/0.40 0.410/0.40 
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #24 at dist 120 offset 0, health 100
+TFMELEETEST multiplayer hold: ok   attack held
+TFMELEETEST multiplayer holdreport: FAIL 6 slashes since the hold started, gaps/cycle: 0.349/0.35 0.367/0.35 0.343/0.35 0.356/0.35 0.350/0.35 
+TFMELEETEST multiplayer target: ok   the world 30 u ahead (wall at -640 82, yaw 180)
+TFMELEETEST multiplayer switchstart: ok   the knife slashes (attack for one command)
+TFMELEETEST multiplayer switchrequest: ok   0.33 s into the slash: deferred=1 pending=weapon_ak47 busy=0.848, attack held for 3 s
+TFMELEETEST multiplayer switchmid: ok   0.83 s into the slash: active=weapon_knife, deferred=1, slashes since the request 0
+TFMELEETEST multiplayer switchreport: ok   3.36 s after the slash: active=weapon_ak47, pending=none, slashes since the request 0 (held attack, none allowed)
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer drop: ok   G with the knife in hand: new boxes 0, knife carried 1 and in hand 1, gun carried 1 (before 1)
+TFMELEETEST multiplayer give: ok   give knife twice: melee items 1, the second knife replaced the first (same object 0), boxes 0, hud slot 3
+TFMELEETEST multiplayer give-dev: ok   give dev-melee over the knife: melee items 1, knife carried 0 (replaced, not thrown), boxes 0
+TFMELEETEST multiplayer give-knife-back: ok   give knife over the droppable dev melee: melee items 1, dev melee carried 0, a box holds it 1 (a droppable weapon is thrown)
+TFMELEETEST multiplayer equip: ok   game_player_equip weapon_knife 1: carries the knife 1, melee items 1, active weapon_knife
+TFMELEETEST multiplayer setup: ok   carries weapon_devmelee=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_devmelee
+TFMELEETEST multiplayer drop: ok   G dropped the droppable melee weapon: new boxes 1, a box holds it 1, still carried 0, now holding weapon_ak47
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   air: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #24 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   ladder: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   water: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #24 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   duck: result=flesh, target hp 100->65
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #18 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   kill: target health set to 30, slash it (slashes before 0)
+TFMELEETEST multiplayer edge: ok   killreport: target health 50 deadflag 1 takedamage 1
+TFMELEETEST multiplayer edge: ok   corpse: NPC killed (deadflag 1, health -9950), slash it now (slashes before 1)
+TFMELEETEST multiplayer edge: ok   slashreport: 1 slash(es) since the stage, last result=miss dealt=0 target=0
+TFMELEETEST multiplayer edge: ok   floor: a weapon_hkusp lies 40 u ahead (created), slash it (slashes before 2)
+TFMELEETEST multiplayer edge: ok   slashreport: 1 slash(es) since the stage, last result=miss dealt=0 target=0
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer target: ok   the previous target is removed (an NPC is gone at the next frame: wait before the next target)
+TFMELEETEST multiplayer target: ok   npc #26 at dist 40 offset 0, health 100
+TFMELEETEST multiplayer edge: ok   strip: slash pressed (target hp 100); the stage 'stripnow' removes the items a few frames later
+TFMELEETEST multiplayer edge: ok   stripnow: items removed mid-slash, attack held with nothing in hand
+TFMELEETEST multiplayer edge: ok   stripreport: target hp 65 (was 100 before the strip), slashes 1, nothing in hand: 1
+TFMELEETEST multiplayer setup: ok   carries weapon_knife=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_knife
+TFMELEETEST multiplayer deathdrop: FAIL the player is killed carrying the melee weapon and the gun
+TFMELEETEST multiplayer deathdropreport: FAIL died carrying weapon_knife + weapon_ak47: boxes 0 (want 1), a box holds the gun 0, a box holds weapon_knife 0
+TFMELEETEST multiplayer report: ok   slashes 1, last: flesh, target hp 65, boxes 0, active weapon_knife
+TFMELEETEST multiplayer setup: ok   carries weapon_devmelee=1 weapon_ak47=1, melee items 1, hud slot 2 (key 3), active weapon_devmelee
+TFMELEETEST multiplayer deathdrop: ok   the player is killed carrying the melee weapon and the gun
+TFMELEETEST multiplayer deathdropreport: ok   died carrying weapon_devmelee + weapon_ak47: boxes 2 (want 2), a box holds the gun 1, a box holds weapon_devmelee 1
+TFMELEETEST multiplayer report: ok   slashes 2, last: flesh, target hp 30, boxes 2, active nothing
