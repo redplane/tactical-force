@@ -1,0 +1,20 @@
+P15cw.4: An infected human drops his weapons (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2027-01-01; no product-owner pass yet). The product owner may rewrite it.
+Feature: the human's addition of 2027-01-01, verbatim:
+  "In addition, for classic zombie game play, instead of stripping user weapon when he is infected, drop the weapons like default game play"
+Changes: P15ci.2 decision Z15 ("The infected's weapons. Removed (not dropped), armour 0", 2026-12-24).
+Depends on: none in code; 66 for the carry limit of a human who picks up a dropped gun (works without it, with the normal limits).
+Single-player / multiplayer: multiplayer only (a Zombie match is multiplayer only).
+
+APPROVED by the human 2027-01-01 ("Approve all": Q9-Q12).
+
+ACCEPTANCE CRITERIA
+- In a Classic Zombie round (a Classic match, or a Mix round that plays Classic) a human who becomes a zombie (infected by a zombie's hit, or
+  picked as a first zombie at the end of the countdown) drops his weapons exactly as a dead player does in the Default game play: the primary
+  and the secondary, each in its own weapon box beside him, each with its loaded rounds and his reserve of its ammo type (bought packs
+  included). Grenades, the knife and armour are not dropped (as on a death); a grenade with the pin out goes back in, nothing is thrown.
+- He then becomes a zombie as today (knife / hand only, armour 0).
+- Humans may pick the boxes up (normal pick-up and carry-limit rules); zombies cannot (unchanged).
+- The boxes stay tf_weapon_staytime seconds (300 by default) and are removed at the next round start like every dropped weapon.
+- Survivor and Nemesis rounds (no infection) keep today's removal.
