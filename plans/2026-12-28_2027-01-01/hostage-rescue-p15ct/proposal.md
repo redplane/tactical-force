@@ -191,21 +191,21 @@ The approved answers of `goal.md` (the human, 2026-12-29: Q1-Q15 = H81-H95; the 
 
 | # | From | Decision |
 |---|---|---|
-| H81 | Q1 | Swap scope: only a hostage round on a map with hostages; a map with no hostage keeps today's spawns (task 41). |
-| H82 | Q2 | Ghost on a cs_ map: the ghosts (Rebels) also start near the zone, Special Force at the hostages. |
-| H83 | Q3 | `tf_mode hostage` on a non-cs_ map with hostages: the same swap. |
-| H84 | Q4 | Spawn file: our own `maps/<map>.hostage-spawns.cfg`, then the CSDM points near the zone, then navigation points, then the CT spawn (the navigation step is REPLACED by H113). |
-| H85 | Q5 | Near the zone: within 25 m flat and 3 m up or down; at least 8 points per map. |
-| H86 | Q6 | A Rebel never spawns inside a rescue zone. |
-| H87 | Q7 | Split: half of the Rebel bots rounded up hold the zone (at least one per zone while bots last), the rest hunt; a single bot holds (task 42). |
-| H88 | Q8 | Strays (Lost or Escaping alone) are taken home by hunters only; holders never leave the zone. |
+| H81 | Q1 | Swap scope: only a hostage round on a map with hostages; a map with no hostage keeps today's spawns (task 41). **Replaced by H121 (P15cv).** |
+| H82 | Q2 | Ghost on a cs_ map: the ghosts (Rebels) also start near the zone, Special Force at the hostages. **Replaced by H122 (P15cv).** |
+| H83 | Q3 | `tf_mode hostage` on a non-cs_ map with hostages: the same swap. **Replaced by H121 (P15cv).** |
+| H84 | Q4 | Spawn file: our own `maps/<map>.hostage-spawns.cfg`, then the CSDM points near the zone, then navigation points, then the CT spawn (the navigation step is REPLACED by H113). **Replaced by H122 (P15cv).** |
+| H85 | Q5 | Near the zone: within 25 m flat and 3 m up or down; at least 8 points per map. **Replaced by H122 (P15cv).** |
+| H86 | Q6 | A Rebel never spawns inside a rescue zone. **Replaced by H122 (P15cv).** |
+| H87 | Q7 | Split: half of the Rebel bots rounded up hold the zone (at least one per zone while bots last), the rest hunt; a single bot holds (task 42). **Replaced by H127 (P15cv).** |
+| H88 | Q8 | Strays (Lost or Escaping alone) are taken home by hunters only; holders never leave the zone. **Replaced by H127 (P15cv).** |
 | H89 | Q9 | Special Force roles: one leader per hostage group, escorts ahead on the leader's route, the rest flank to the zone (task 43). |
 | H90 | Q10 | Bot reaction fixes R1-R6 apply to every game play with bots (task 39). |
 | H91 | Q11 | Weapon rules H54-H56 stay (Rebels: no rifles; Special Force: no frag); decide after playing. |
 | H92 | Q12 | Per-weapon Counter-Strike armour penetration (human: "I want the penetration like counter strike"); the bots' armour chances unchanged; the six TF-only guns take the nearest CS twin; REVERSES P15bv.3 Q-PEN (task 40). |
 | H93 | Q13 | Sustained accuracy stays paused while moving. |
 | H94 | Q14 | The round stays 5:00 for the escort. |
-| H95 | Q15 | Win rules unchanged (H25-H27, H60, H61). |
+| H95 | Q15 | Win rules unchanged (H25-H27, H60, H61). **Replaced by H124 (P15cv).** |
 | H96 | task 45 | The rescuer is the Special Force member whose call made it follow; strict follow lasts until it is rescued, he stops it, dies, leaves or changes team. |
 | H97 | task 45 | No take-over while it follows its rescuer: another member's call is `taken`; overrides H18 / H20. |
 | H98 | task 45 | No gunfight pause or flight while it follows its Special Force rescuer; overrides H21 / H22 for it. |
@@ -213,7 +213,7 @@ The approved answers of `goal.md` (the human, 2026-12-29: Q1-Q15 = H81-H95; the 
 | H100 | task 45 | Single file, first 1.5 m behind him, each next 1.1 m further; overrides H23's 1.5-3 m band, H43's tie-break, H51's queue between followers of one rescuer. |
 | H101 | task 45 | His pace, catch-up up to 1.15 x a man's run (169.6 u/s, 56.5 u/s crouched); overrides H23's walk to 5 m / run beyond. |
 | H102 | task 45 | Never stuck: slide, graph, hop; no teleport. |
-| H103 | task 45 | Every led hostage moves this way (also one a Rebel leads home); H97 / H98 only for a Special Force rescuer. |
+| H103 | task 45 | Every led hostage moves this way (also one a Rebel leads home); H97 / H98 only for a Special Force rescuer. **Replaced by H125 (P15cv).** |
 | H104 | answer 2 | Hand-over: when the rescuer dies, leaves or changes team, the hostage follows the nearest other living Special Force member within 10 m in its sight at once, else it is Lost and acts by its trait (H70-H72 only then). |
 | H105 | answer 4 | A hostage runs to a rescue zone whose hostage route is at most 80 m (brave) / 50 m (neutral) / 30 m (coward); no line of sight needed; overrides H73's 20 m / 10 m sight reach (the human 2026-12-31: "accept current"). |
 | H106 | task 46 | Who may run: nobody leads it, Held or Lost (cowering too), not blinded, not stopped by its rescuer, no Special Force member it sees within 20 m. |
@@ -223,7 +223,7 @@ The approved answers of `goal.md` (the human, 2026-12-29: Q1-Q15 = H81-H95; the 
 | H110 | answer 3 | Rescue first: while a hostage needs rescue no Special Force bot hunts; two of every three spare bots are escorts. |
 | H111 | task 43 | A leader never leaves the lead to fight: he shoots on the walk, stops at most 2 s for an enemy within 15 m, never chases or turns back. |
 | H112 | task 43 | Re-fetch at once: every 0.5 s each hostage that needs rescue gets a fetcher; a hostage escaping alone gets an escort as cover. |
-| H113 | addendum 3 | Generated Rebel spawn points at map load (navigation nodes + random floor samples, up to 12) saved to `maps/<map>.hostage-spawns.cfg` for later use; a hand file is never overwritten (task 41). |
+| H113 | addendum 3 | Generated Rebel spawn points at map load (navigation nodes + random floor samples, up to 12) saved to `maps/<map>.hostage-spawns.cfg` for later use; a hand file is never overwritten (task 41). **Replaced by H122 (P15cv).** |
 | H114 | addendum 4 | Hit boxes = the drawn pose, lag-compensated as a whole; engine hull cache off (task 47); the human 2026-12-30: "Ok, approve". |
 
 Reported to the human, not changed: `zombie.mdl` has no head hit group, so zombies take no headshot multiplier.

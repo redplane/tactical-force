@@ -181,3 +181,24 @@ unless those are too far from the hostages. The aim is a clear, fair objective f
   In a hostage round, a player who is a team-less spectator at any time after the round goes Live (joined as spectator, or switched to
   spectator) does not spawn until the next round: the 20 s late-join spawn does not apply to him (`jointeam` is accepted, he waits). Hostages
   and counts reset every round, so what he saw is worthless by then. Implemented in task 62 (P15cv.4, the minimap / who-knows task).
+
+## Decisions H121-H134 (final, all tasks 59-64 merged; the later decision wins over H1-H120)
+
+| Id | Source | Rule | Replaces |
+|---|---|---|---|
+| H121 | Q1, task 59 | Special Force keep `info_player_start` unless the average walking route from their spawns to the nearest hostage is over 60 m or missing; decided once per map load (`TFHOSTAGE spawns swap=0\|1`). | H81 (always swapped) |
+| H122 | Q2, task 59 | Rebels (ghosts too) spawn in a band: 15-40 m of route from the nearest zone, outside every zone, at least 30 m (route and line) from and out of sight of the Special Force spawns in use, at least 20 m from every hostage; relaxed step by step (SF 20 m, then band 10-60 m) when fewer than 8 points fit; file v2, hand files never overwritten. | H82, H84-H86, H113 (Rebels near the zone) |
+| H123 | Q3, task 61 | Frags: Rebel kills a hostage +1, Special Force -1, the world 0, rescue +1 for the leader; no kill medal. | H28 (-1 for any killer) |
+| H124 | Q4, C2, task 61 | Every hostage death counts toward the Rebels' killed total. Target ceil( N / 2 ): Rebels win at killed >= target, Special Force at rescued >= target (a zone run counts) or every Rebel dead; every Special Force dead or the clock -> Rebels; the first target event wins. | H25-H27, H60, H61, H95 (win order by killer) |
+| H125 | Q5, C1, task 60 | States Held, Led by Special Force, Lost, Escaping alone, Rescued, Dead; a Rebel's Use does nothing; a Lost hostage takes cover by trait and waits for Special Force; the zone run stays. | H19, H57 (Rebel half), H70-H72 (goes home), H75-H77, H103 (Rebel lead) |
+| H126 | Q6, C2, task 60 | No punishments, no refusal memory, no obey drop; the call rolls stay. | H30-H33, H58, H59, H62 |
+| H127 | Q7, task 63 | Rebel bots: holders and hunters by the P15ct.4 counts (ghosts too); hunters go for the hostage groups by start position, then by their own sight or sound; any hostage seen is shot (self-defence against Special Force first); holders shoot hostages in sight within their leash; no hold fire for hostages; with none left, hunt Special Force. | H37, H63 (Rebel half), H64, H65, H78, H79, H87, H88, the P15cu.6b ghost cs_ mission |
+| H128 | Q8, task 62 | Every living hostage on the minimap of Special Force (alive, dead, spectating) and team-less spectators through walls (a named anti-wallhack exception, positions only); Rebels never; rescue zones on every player's minimap (green outline, real shape). | H75 (P15cq.7) |
+| H129 | Q9, task 61 | Counters show the target (RESCUED 1 / 2, DEAD 1 / 2); counters go only to Special Force and team-less spectators; round-end texts for everyone. | P15cm.5 counters to all |
+| H130 | Q10, task 60 | The HP bar only for Special Force-led hostages (Special Force and team-less spectators); Rebels never. | H115-H120 Rebel leader case |
+| H131 | Q11, task 60 | Rebels carry no frag grenade in a hostage round (loadout cleared, pick-up refused; ghosts keep the flashbang). | H54 (Rebel frag) |
+| H132 | Q12 (derived), task 61 | Rebels get no hostage kill-feed row; Special Force and team-less spectators do. | |
+| H133 | Q13, task 60 | Special Force may carry the frag grenade (loadout and pick-up); their bots never throw one whose blast reaches a hostage. | H55 |
+| H134 | Q14, task 62 | A player who is a team-less spectator after the round goes Live does not spawn until the next round. | the 20 s late-join spawn for him |
+
+Task 64 finding (Special Force bot hostage kill, see `64. P15cv.6 Acceptance and documents/evidence.md`): a hold-fire margin bug, fixed in PrimeXT `tf/p15cv6-acceptance` (no new decision id).
