@@ -833,3 +833,79 @@ after 45 and 46 merge, or rebase on them.
 ### Open questions (P15cu)
 
 None: all resolved by the human 2026-12-30.
+
+## P15cv: hostage rescue - Rebels hunt the hostages, rescue or kill half wins, spawns by distance, hostages and zones on the minimap (APPROVED by the human 2026-12-31)
+
+Source: `hostage-rescue-p15cv/goal.md` (11 of 11 questions resolved, Q12 derived; hostage decisions H121-H132). Q1-Q8 and Q10 take their
+defaults; Q9 changed by the human (verbatim: "Rebel cannot know how many hostages are alive, only special force can know": the hostage counters
+go to Special Force and team-less spectators only); Q11: no frag grenade for the Rebels in a hostage round; Q12 (derived): Rebels get no kill-feed row of
+a hostage death; Q13 (H133, later human decision): Special Force may carry the frag grenade in a hostage round (replaces H55), bots never throw
+one whose blast would reach a hostage. Overrides P15ct.3 (always-swapped spawns, Rebels near the zone), the win order H25-H27 / H60 / H61, the Rebel control of
+P15cq.3 (H57, H75-H77, H103), the Rebel parts of P15cq.5 (H70-H72), the punishments P15cq.4 (H58, H59, H62), the hostage memory H30-H33, the
+Rebel bot roles of P15ct.4 (H87, H88: protect, hold fire), the minimap rule P15cq.7 (H75), the Rebel case of the HP bar (P15cu.1) and the Rebel
+frag grenade of H54. **Multiplayer only** (single-player has no hostages, H3). Ghost on cs_ maps: the ghosts are the Rebels, every rule binds
+them. **Speed (human):** few tasks, short evidence (about 3 rounds per map, test build, `TF_LOADOUT_DIR` scratch), one real-build smoke for the
+batch (task 64). Acceptance criteria, edge cases and out of scope are in each task's `description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 59 | F40 (P15cv.1) | Spawns by distance: Special Force swapped beside the hostages only when their own spawns are over 60 m of route (or no route); Rebels in a band 15-40 m of route from a zone, away from Special Force and the hostages (H121, H122) | As a Rebel, I want to start where I must both defend the zone and hunt; as Special Force, I want my own spawn when it is close enough | - | Must |
+| 60 | F41 (P15cv.2) | Rebels lose control of the hostages: no Use, no Rebel leading or going home, no punishments, no hostage memory, no frag grenade for Rebels and the frag allowed for Special Force in a hostage round, HP bar for Special Force only (H125, H126, H130, H131, H133) | As a Rebel, I want to kill hostages freely; as Special Force, I want hostages that wait for me | - | Must |
+| 61 | F42 (P15cv.3) | Rescue or kill half wins: the count rule, frags, kill-feed row and counters for Special Force only, round-end texts (H123, H124, H129, H132) | As either team, I want a clear target that decides the round | 60 | Must |
+| 62 | F43 (P15cv.4) | Minimap: Special Force see every living hostage, Rebels none; both teams see the rescue zones (H128) | As Special Force, I want to know where every hostage is; as anyone, I want to see the zones | 60 | Must |
+| 63 | F44 (P15cv.5) | Rebel bots hunt the hostages (zone holders and hostage hunters, no hold fire for hostages, ghosts too) (H127) | As a player against Rebel bots, I want them to go for the hostages | 59, 60, 61 | Must |
+| 64 | F45 (P15cv.6) | Acceptance and documents | As the human, I want it shown working together and written down | 59-63 | Must |
+
+Parallel lanes (separate worktrees): **59** and **60** can start at the same time; **61** and **62** after 60 (they can run in parallel); **63**
+after 59, 60 and 61; **64** last. Recommended order (one lane): **60, 61, 59, 62, 63, 64**. All touch the hostage code: merge one at a time.
+
+### F40 (P15cv.1) Spawns by distance - Must
+
+- **User story:** As a Rebel, I want to start away from the rescue zone and from Special Force, so that I must both defend the zone and hunt; as
+  Special Force, I want to start at my own spawns unless they are too far from the hostages.
+- **Acceptance (summary):** once per map load the average route from the Special Force spawns to the nearest hostage decides: at most 60 m ->
+  own spawns, over 60 m or no route -> beside the hostages (P15ct.3 rule), logged; Rebels at a random free point 15-40 m of route from the nearest
+  zone, outside every zone, >= 30 m (route and straight line) from and out of sight of every Special Force spawn in use, >= 20 m from every hostage;
+  fewer than 8 points -> limits relax step by step (Special Force distance to 20 m, then the band to 10-60 m), never inside a zone or beside the
+  Special Force spawns; generated spawn files regenerated, hand points outside the band skipped; waypoints always win.
+
+### F41 (P15cv.2) Rebels lose control of the hostages - Must
+
+- **User story:** As a Rebel, I want to kill any hostage without punishment; as Special Force, I want hostages that wait for me to rescue them.
+- **Acceptance (summary):** a Rebel's Use on a hostage does nothing; states Held, Led by Special Force, Lost, Escaping alone, Rescued, Dead (Going
+  home and Led by a Rebel gone); a Lost hostage takes cover by its trait and waits for Special Force; zone run alone kept and counts as rescued;
+  scared pose and gunfight reactions kept; no punishment loadout; H30-H33 memory gone (call rolls kept); no frag grenade for the Rebels in a
+  hostage round (loadout cleared, pick-up refused); Special Force may carry it (loadout and pick-up, humans and bots; H55 replaced by H133) and a
+  Special Force bot never throws a frag whose blast would reach a hostage; HP bar only for Special Force-led hostages, never to Rebels.
+
+### F42 (P15cv.3) Rescue or kill half wins - Must
+
+- **User story:** As either team, I want a clear target that decides the round.
+- **Acceptance (summary):** N hostages at round start; Rebels win at killed >= ceil(N / 2) (every death counts), Special Force at rescued >=
+  ceil(N / 2) or every Rebel dead; every Special Force dead or the clock out -> Rebels; a map with no hostage: elimination; frags Rebel +1, Special
+  Force -1, world 0; kill-feed row and ALIVE / RESCUED / DEAD counters with targets sent only to Special Force and team-less spectators; new
+  round-end texts shown to everyone.
+
+### F43 (P15cv.4) Minimap: hostages for Special Force, zones for both - Must
+
+- **User story:** As Special Force, I want to see every hostage on my minimap; as any player, I want to see the rescue zones.
+- **Acceptance (summary):** Special Force (alive, dead, spectating) and team-less spectators get every living hostage's marker live through walls
+  (positions only, a human-named anti-wallhack exception); Rebels never (no message holds a hostage position); every player sees the zones in
+  their real shape all round; `TFRADARHOSTAGE` with no leak line.
+
+### F44 (P15cv.5) Rebel bots hunt the hostages - Must
+
+- **User story:** As a player against Rebel bots, I want them to go for the hostages while some hold the zone.
+- **Acceptance (summary):** holders / hunters split kept; hunters go to the nearest reachable hostage group first and kill hostages (start
+  positions known, moved hostages tracked by sight or sound only), led hostages and leaders shot when seen, then Special Force; holders stay within
+  15 m of their zone and shoot Special Force and any hostage in sight; no hold fire for hostages; ghost bots on cs_ the same with their sneak.
+
+### F45 (P15cv.6) Acceptance and documents - Must
+
+- **User story:** As the human, I want the new hostage round shown working together and written down.
+- **Acceptance (summary):** F40-F44 together on 2-3 cs_ maps (Default and Ghost), about 3 rounds per map with bots and a human client; one
+  real-build smoke; `CLAUDE.md`, the agent wiring blocks and `TACTICAL_FORCE.md` updated, the replaced H-decisions marked.
+
+### Open questions (P15cv)
+
+None: all resolved by the human 2026-12-31.

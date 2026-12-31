@@ -1,0 +1,45 @@
+P15cv.5: Rebel bots hunt the hostages (Must)
+
+Feature: F44 (P15cv.5) in features.md, section P15cv.
+Request (human 2026-12-31, verbatim, "special force" clarified as the Rebels): "they will prioritize killing hostages" and "So rebel must defend
+the hostage rescue zone and hunt Special force."
+Source: hostage-rescue-p15cv/goal.md, APPROVED by the human 2026-12-31 (11 of 11 questions resolved, Q12 derived, Q13 a later human
+decision); hostage decisions H121-H133. The later decision wins over H1-H120.
+Depends on: 59 (Rebel spawns), 60 (no Rebel control, no frag for Rebels), 61 (the kill target).
+Needed by: 64.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; every Rebel rule below binds them, humans and bots.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 64.
+
+User story: As a player against Rebel bots, I want them to go for the hostages while some of them hold the zone.
+
+Decisions
+- H127 The P15ct.4 split into zone holders and hunters (same counts) stays, but hunters go for the hostages first: each hunter picks the nearest
+  hostage group it can reach and kills hostages there (shooting Special Force on the way and whoever guards them); a led hostage or its leader
+  is a target whenever seen; when no hostage is reachable or left to find, a hunter hunts Special Force. Holders stay within 15 m of their zone
+  and shoot Special Force and any hostage that comes into sight. Bots know the hostages' start positions (map knowledge) but follow a hostage
+  that moved only by sight or sound, never through walls. Rebel bots no longer protect or hold fire for any hostage (RebelProtects and the
+  Rebel hold-fire for hostages removed). Ghost bots on cs_ maps follow the same plan with their sneak style (P15cu.6).
+- Special Force bots are unchanged (escort plan P15ct.5, hold fire for every hostage, plus the frag rule of task 60).
+
+Acceptance criteria
+- AC1 Given a hostage round with Rebel bots, the split is logged at the start (holders per zone, hunters per hostage group); hunters head for
+  the hostage groups first.
+- AC2 A hunter that sees a hostage (any state) shoots it; one that sees a led hostage or its leader shoots either; with no hostage left to find
+  it hunts Special Force.
+- AC3 A hunter whose hostage group moved out of its sight goes to the last place it saw or heard it (no wall knowledge); logged.
+- AC4 Holders stay within 15 m of their zone (leash as today) and shoot any hostage in sight.
+- AC5 Ghost bots on a cs_ map hunt hostages with the sneak approach.
+- AC6 Self-tests for the target choice (hostage first, then leader, then Special Force; knowledge by sight / sound only after the start).
+- AC7 Short measured evidence: 2 cs_ maps (Default) and 1 cs_ map (Ghost), about 3 rounds each, 5 v 5 bots: per round the hostages killed by
+  Rebel bots, the round result by condition; reported honestly (no win rate target).
+
+Edge cases
+- No reachable hostage group (map navigation): the hunter hunts Special Force; logged.
+- A hostage Escaping alone toward a zone held by a holder: the holder shoots it.
+- A bot that joins mid-round takes the smaller side (as P15ct.4).
+
+Out of scope
+- Bot tuning for a target win rate (the human accepted rare bot rescue wins, H52). Special Force bot routes.
