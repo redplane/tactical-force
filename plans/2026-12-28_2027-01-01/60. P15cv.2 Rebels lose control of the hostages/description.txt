@@ -1,0 +1,63 @@
+P15cv.2: Rebels lose control of the hostages (Must)
+
+Feature: F41 (P15cv.2) in features.md, section P15cv.
+Request (human 2026-12-31, verbatim, with the clarification that "special force" here means the Rebels): "Now special force can kill hostage
+even they are not being rescued. They can not Use hostage anymore, and they will prioritize killing hostages." Later: "Now I want special force
+can carry explosive grenade".
+Source: hostage-rescue-p15cv/goal.md, APPROVED by the human 2026-12-31 (11 of 11 questions resolved, Q12 derived, Q13 a later human
+decision); hostage decisions H121-H133. The later decision wins over H1-H120.
+Depends on: none.
+Needed by: 61, 62, 63, 64.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; every Rebel rule below binds them, humans and bots.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 64.
+
+User story: As a Rebel, I want to kill any hostage without punishment; as Special Force, I want hostages that wait for me to rescue them.
+
+Decisions
+- C1 / H125 A Rebel can no longer Use, lead, send home or scare-by-Use a hostage (his Use on a hostage does nothing). The control states are
+  Held (at its spot), Led by Special Force, Lost, Escaping alone, Rescued, Dead; Going home and Led by a Rebel are removed. A Held or Lost
+  hostage never moves toward the Rebels: a Lost one takes cover by its trait (a coward runs, then cowers; a neutral or brave takes cover near
+  where its leader died) and waits for Special Force. The zone run alone (P15ct.8, reach 80 / 50 / 30 m and its safety rules) stays, and a
+  hostage that reaches a zone alone counts as rescued. The scared pose when it sees a Rebel and the gunfight reactions stay; strict follow,
+  hand-over and never-stall (P15ct.7, P15ct.10) are unchanged.
+- C2 No punishments: the punishment loadout of P15cq.4 (H58, H59, H62) is removed for every case.
+- H126 The hostage memory is removed: no refusal of a Special Force player who killed a hostage (H30), no obey drop when a following hostage
+  dies (H31-H33). The call rolls (brave 80 %, neutral 50 %, coward 0 % beyond 2 m) stay.
+- H130 HP bar: a hostage led by Special Force shows its bar to Special Force (and team-less spectators) live and in the kill cam as today; the
+  Rebels never see a hostage HP bar.
+- H131 (Q11) The Rebels carry no frag grenade in a hostage round: cleared from the loadout at spawn and refused as a pick-up (floor, weapon box,
+  armoury, give), humans and bots, ghosts included. Flashbang rules unchanged.
+- H133 (Q13, replaces H55) Special Force may carry the frag grenade in a hostage round, from the loadout and from pick-ups, humans and bots
+  alike. A Special Force bot may throw frags but never one whose blast radius (the grenade's blast radius at its expected landing point) would
+  reach a hostage (the bots' hold-fire rule for hostages extended to grenades).
+
+Acceptance criteria
+- AC1 Given a hostage round, when a Rebel (human or bot) presses Use on a hostage at 1 m and at 10 m, then nothing happens (no lead, no state
+  change, no scare by Use).
+- AC2 Given a hostage whose Special Force leader dies with nobody for the hand-over, then it is Lost, takes cover by its trait and never goes
+  toward a Rebel; Special Force can call it again; a safe one may run to a zone alone and is counted rescued on arrival.
+- AC3 Given a Rebel or a Special Force player kills a hostage in any state, then neither spawns the next round with a punishment loadout, and
+  every hostage still obeys Special Force by the plain call rolls (no refusal, no obey drop).
+- AC4 Given a Rebel (human or bot, ghost too) with a frag grenade in his loadout, when he spawns in a hostage round, the frag is cleared (no
+  refund); he cannot pick a frag up from the floor, a weapon box or an armoury, nor be given one.
+- AC5 Given a Special Force player (human or bot) with a frag in his loadout, when he spawns in a hostage round, he keeps it; he can pick one up.
+- AC6 Given a Special Force bot with a frag and an enemy whose position is within the frag's blast radius of a hostage, the bot does not throw
+  (logged with the reason); with no hostage within the radius, it may throw.
+- AC7 HP bar: a Special Force-led hostage shows the bar to Special Force only; a Rebel never receives the hostage health message (message log
+  per client).
+- AC8 Self-tests: the control transition table (no Rebel transitions), the weapon ban by team in a hostage round (Rebel frag refused, Special
+  Force frag allowed), the bot frag-near-hostage check; every changed existing test is listed with the decision that changed it.
+- AC9 Short evidence on 2 cs_ maps, about 3 rounds each, with bots and a human client: the logs of AC1-AC7.
+
+Edge cases
+- A hostage led by Special Force when this task lands keeps following (strict follow unchanged).
+- A dropped Special Force frag on the floor: a Rebel cannot take it.
+- Ghost on cs_: ghosts keep the flashbang (P15cu.3) and have no frag.
+- A frag already in flight when a hostage moves into its radius: not recalled (only the throw decision is checked).
+
+Out of scope
+- The round result, frags and counters (task 61); the minimap (task 62); Rebel bot behaviour toward hostages (task 63).
+- Non-hostage game plays: weapon rules unchanged.
