@@ -1,0 +1,136 @@
+P15cx.2: Special Force bots - rescuers and attackers, the clear-route report, a wider route search, snipers down long halls (Must)
+
+Feature: F51 (P15cx.2) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "If gameplay is default (not ghost), special force will become aggress to split and attack the rebel
+because they need to clear the paths for hostages. Only 2 or 3 members of Special Force (depend on the total player) will go to Use hostage.
+That means other members will launch initial attack while the hostage rescuer will go after to protect the hostages." and "In hostage rescue
+gameplay, Special Force must be more aggressive because the only way they can win the game is to bring hostages to rescue zone or kill all
+rebels." Addition (the later word): "I saw special force always stuck at the hostage spawn point (cs_italy_cz), cs_italy should be the same. I
+don't want that. So 1 or 2 member of Special Force go to Use hostage and lead the hostage follow him, the rest will be aggressive, launch initial
+attack. The rest can notify to hostage rescuer which way is safe to bring the hostage to". Second addition: "in cs_italy_cz, cs_italy, ... I saw
+there are many long hall, so Special Force can use sniper rifle to advance." Answers: "17. Yes, look for more"; "18. Ok, also, bots can use
+markman rifle like aug a3. 19. At least 40m."
+Source: hostage-rescue-p15cx/proposal.md, ALL QUESTIONS ANSWERED and APPROVED by the human 2027-01-01 (sections 3b, 5 and 5b); hostage
+decisions H135-H140, H149-H154, H158 (this task; H158 answers Q23, human 2027-01-01: "calculate multiple routes, depends on the experience in the
+past, pick the best ones (at least 1) for the current route").
+The later decision wins over H1-H134.
+Depends on: none (can run in parallel with 69).
+Needed by: 71 (the route set and the long halls), 72, 73.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; single-player has no hostages, H3).
+Ghost: the rescuer / attacker split, the clear-route report and the wider route search apply in a Ghost match too (H140); the sniper and
+marksman part does not (Special Force carry none in Ghost, P15cu.4; H156).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 73.
+
+User story: As a player in a hostage round with Special Force bots, I want one or two of them to lead the hostages while the rest attack the
+Rebels, clear the routes, tell the rescuer which route is clear and push down long halls with long rifles, so that Special Force no longer stand
+stuck at the hostage spawn and actually bring hostages to a zone.
+
+Decisions
+- H135 (replaces H110: one leader per group, escorts, flankers) Rescuers by the living Special Force players (bots and humans) counted at the
+  first live tick: 1-4 players -> 1 rescuer, 5 or more -> 2; with 2 or more players at least one is an attacker.
+- H136 (replaces H112) A human Special Force player who leads at least one hostage counts as one rescuer (the bots name fewer); when there are
+  more rescuers than hostage groups, the extra rescuers fetch the largest group together; a rescuer that dies is replaced by the nearest
+  attacker after 2 s; only rescuers fetch (no re-fetch by spare bots every 0.5 s), so attackers never go back to the hostage spawn.
+- H137 (replaces H110 "no Special Force bot hunts while a hostage needs rescue", H89 escorts 6-12 m ahead) The attackers are dealt over the
+  planned routes between the hostage groups and the zones (at least one per route), run them from their spawn, sweeping each route from
+  whichever end is nearer the bot (on a swapped map they start beside the hostages; on an unswapped map, H121, they start at the map's own
+  spawns, whose route to the hostages is at most 60 m), fight every Rebel they see or hear, may chase up to
+  15 m off the route, hold the zone entrances at the route's end until the rescuers arrive, then hunt freely. With no hostage left to rescue,
+  every Special Force bot hunts.
+- H138 (wording changed by H158: the best-valued clear route, not the shortest) The rescuers fetch and call at once and lead out along the
+  clear route with the best value from past rounds (H158; length breaks a tie); with none clear they hold in cover near the
+  hostage spawn at most 20 s, then take the route with the most living attackers on it; while walking, a route reported unsafe makes them
+  re-route at the next junction when another route is clear; they leave with the hostages that follow (no wait beyond today's 6 s for a
+  lagging follower); the leader rules H111 stay (shoot on the walk, stop at most 2 s for an enemy within 15 m, never chase).
+- H139 No other aggression change (no clock rule, no change of the general fight code).
+- H140 The split applies in a Ghost match too.
+- H149 A route is CLEAR when a living attacker has reached within 10 m of its zone end (or its middle, for the half nearest the hostages) and no
+  Rebel was seen or heard by any Special Force bot within 15 m of the route in the last 10 s; it is UNSAFE again as soon as one is. Team
+  knowledge of the bots only (what they really saw or heard), no wallhack.
+- H150 Human Special Force players get the hint as a team chat plan line from an attacker bot through the existing bot chat rationing (P15co.6,
+  host setting tf_bot_chat), naming the route by the nearest map place (else left / middle / right), at most one line per route change; no
+  minimap drawing; never sent to a Rebel.
+- H151 (against the default; replaces the P15cq.10 / H68 route limit for hostage rounds only) Widen the route search: in a hostage round the
+  other routes may be up to 4 x route 1 (instead of 2.5 x); the planted-bomb retake keeps 2.5 x and its distinctness rule. For hostage escort
+  routes the distinctness rule is changed by H158.
+- H158 (Q23, later human answer 2027-01-01; replaces H151's "last 15 m share" rule for hostage escort routes and H138's "shortest clear
+  route") Several routes, chosen by experience: up to 5 candidate routes per hostage group (4 x route 1, distinctness measured without each
+  route's first and last 15 m, so routes may share the way out of the hostage spot and into the zone). A per-map record, maps/<map>.tfroutes,
+  kept across map loads and restarts, stores how each route fared (rounds used, hostages led, rescued and lost on it, Special Force deaths
+  near it, Rebel contacts near it); old rounds fade (half-life 1 h of play, weight capped at 20 rounds). Each round uses the best-scoring
+  route and every route close to it (at most 3, AT LEAST 1); a route never or rarely used gets a bonus so it is still tried. The attackers
+  are dealt over the routes in use; the rescuer takes the clear route with the best value (the shorter on a tie). The file is generated,
+  never committed; a broken file, or a changed map or navigation, discards it and starts empty. Rebel and ghost ambushers use the same
+  candidates, weighted by past Special Force use (tasks 71, 72).
+- H152 In a Default hostage round on a map with a long hall on an escort route, the attackers get their primary by role: one in three (at least
+  one when there are 2 or more attackers) a sniper or marksman rifle (AWP, Scout, AR-10, Dragunov, AUG A3), the other attackers a rifle; the
+  rescuers keep their rolled primary; on other maps and in other game plays the normal roll.
+- H153 A long hall is a straight stretch of an escort route with a clear line of sight at least 40 m long, measured once per map load.
+- H154 A sniper or marksman attacker holds the near end of a long hall (a sniper node first), scoped, up to 8 s while the other attackers move
+  down it, then moves to the next end (leap-frog); a rescuer with followers never stops for this.
+- Kept: the Special Force bot hold-fire rule for every hostage (HoldsFireFor, PickClearAimPoint, the side step), the frag-near-hostage rule,
+  the call rolls (no cheat), strict follow and hand-over, the leader rules H111, the planted-bomb retake routes (P15cq.10).
+
+Acceptance criteria
+- AC1 Before numbers: a short diagnostic on today's tree (cs_italy_cz and cs_italy, Default, 5 v 5 bots, about 3 rounds) logs where every
+  Special Force bot is 30 s after Live (distance to the hostage spawn), the roles, the re-fetches, the fights at the hostage spawn, the routes
+  found (TFBOTFLANK plan ... routes=) and the long halls of the escort routes per map (TFBOTFLANK hall route= len= from= to=).
+- AC2 Given a hostage round, at the first live tick the roles are logged (TFBOTH roles rescuers= attackers=) with the counts of H135 (1-4
+  living Special Force players -> 1 rescuer, 5 or more -> 2, at least one attacker with 2 or more players), a human leading a hostage counted
+  as a rescuer.
+- AC3 Given the attackers, then each route has at least one, they run it, fight Rebels seen or heard, never chase more than 15 m off it, hold
+  the zone entrances at its end until the rescuers arrive, then hunt; no attacker goes back to fetch a hostage (no re-fetch log by a
+  non-rescuer).
+- AC4 Given a dead bot rescuer, then the nearest attacker becomes a rescuer after 2 s (logged).
+- AC5 Given the route board, then a route turns clear and unsafe by H149 (logged TFBOTFLANK route id= clear=0|1 why=); a rescuer leads along the
+  best-valued clear route (H158; the shorter on a tie), waits at most 20 s in cover with none clear and then takes the route with the most
+  living attackers, and re-routes at a
+  junction when his route turns unsafe and another is clear (logged).
+- AC6 Given bot chat On or Team plans only, then a human Special Force player gets a team line naming the clear route at most once per route
+  change; a Rebel never gets it; with bot chat Off no line is sent.
+- AC7 Given cs_italy and cs_italy_cz, then the widened search finds more routes than before where the map has them (routes= before and after
+  logged); the bomb retake still uses 2.5 x.
+- AC8 Given a Default hostage round on a map with a long hall, then the attackers' primaries follow H152 (logged per bot); in Ghost, on maps
+  without a long hall and in other game plays the roll is unchanged.
+- AC9 Given a sniper or marksman attacker at the near end of a long hall, then it holds scoped up to 8 s while others move down, then leap-frogs
+  (logged); a rescuer with followers never stops for it.
+- AC10 TARGET (H148): on cs_italy_cz and cs_italy, 30 s after Live no Special Force bot other than a rescuer is within 15 m of the hostage spawn.
+- AC11 Ghost match (cs_ map, about 3 rounds): the split, the route board and the hint work; no sniper or marksman rifle is given.
+- AC7b (H158, the route file) Given a hostage round, then at the round end (and the map end) the server saves maps/<map>.tfroutes with each
+  route's record, and at the next load of that map reads it back (logged TFBOTFLANK route-learn load map= records= / save records=); given a
+  file that is broken (bad header, checksum, version or size) or made for another build of the map or another navigation source / navigation
+  data, then it is discarded, the round starts with an empty record and a new file is written (logged ... load ... new why=). The file is
+  never committed (git-ignored).
+- AC7c (H158, the choice) Given up to 5 candidate routes per hostage group (logged per candidate with its record, value, score and whether
+  it is active), then the round uses the best-scoring route plus every route close to it, at most 3 and always at least 1 when any route
+  exists; given a record where one route rescued hostages and another lost them, then the better route is picked more often over the
+  following rounds; given a route never tried, then it is still tried within the first rounds (the exploration bonus), and old results fade.
+- AC7d (H158) Given cs_italy and cs_italy_cz, then the candidate count, the routes used and the saved records are shown over about 3 rounds
+  and after one map reload (the record survives the reload and changes the choice when the results differ).
+- AC12 Self-tests: the role rule, the attacker pace / hold rule, the route-clear rule, the 4 x route limit, the long-hall rule and the H158
+  rules (value, score with the exploration bonus, active-route pick with at least 1 and at most 3, route matching, fading, file header check),
+  replacing
+  TestEscortRoles, TestEscortAction (if the escort role goes) and the NeedsRescue "rescue first" checks (rewritten, not deleted without a
+  replacement); the escort stages of tf_test_bot_hostage and tf_bot_flank_test rewritten. Test-build tf_dev_sf_old 1 still gives the P15ct.5
+  behaviour.
+- AC13 After numbers: the AC1 run on the new tree, per round the roles, the routes cleared, the hostages rescued and the result, reported
+  honestly (observations, not targets, except AC10).
+
+Edge cases
+- One Special Force player alive: he is the rescuer (no attacker).
+- Only human Special Force players lead: the bots are all attackers.
+- More rescuers than groups: the extra rescuer goes with the largest group.
+- A map with one route even after widening: the attackers all sweep it; the rescuer follows when it is clear (or after 20 s).
+- No route between a hostage group and any zone (cs_assault style): the attackers hunt, the rescuer leads by the hostage graph as today; logged.
+- Every hostage rescued, dead or nobody left to fetch: every Special Force bot hunts.
+- A Special Force bot that joins mid-round becomes an attacker (no new rescuer unless one is missing).
+- A map with no place names: the hint names the route left / middle / right.
+- First round on a map (no route file): every candidate is untried; the pick goes by the exploration bonus and length, at least 1 route.
+- A route of the file that no longer matches any candidate (the navigation moved it): its record is left to fade; the new route starts empty.
+- The file cannot be written (read-only folder): the round plays with the record in memory; logged, no error.
+- tf_dev_sf_old 1 (test build): the record is neither read nor written.
+
+Out of scope
+- Rebel and ghost bots (tasks 71, 72). Human players' rules and loadouts. Tuning to a win rate (H52). The planted-bomb retake.
