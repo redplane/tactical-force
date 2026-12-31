@@ -1,0 +1,16 @@
+# P15cv.4 evidence (test build rebased on tf-base-470, cs_office 2 brush zones / 4 hostages, 6 bots + human host; cs_italy 1 point zone, natural rounds, 8 bots; cs_assault 10 fallback zones; TF_LOADOUT_DIR = scratch folder)
+tf_minimap_selftest: 237 passed, 0 failed
+tf_hostage_selftest: 586 passed, 0 failed, 0 skipped
+tf_bomb_selftest: 345 passed, 0 failed (includes TestMaySpawnLate)
+
+TFHOSTAGETEST multiplayer radar: ok 0 of 20 rows wrong (each control state to a Rebel, a Special Force and a team-less spectator receiver, the leak guard probe, then the kill); real leaks=0
+  per row: Rebel client 0 hostage entries; Special Force client 4 (every state: held, led-sf, lost, held-again, escaping, zone-run-ended); team-less spectator 4; guard probe dropped 12 (probe), 0 real leaks; killed hostage gone.
+TFHOSTAGETEST multiplayer spectator-noted: ok host 1 team-less in a Live round (6.5 s in): noted=1 jointeam accepted=1
+TFHOSTAGETEST multiplayer spectator-waits: ok host 1 on team 1, 7.0 s into the round (inside the 20 s window): inRound=0 alive=0
+TFHOSTAGETEST multiplayer spectator-next: ok round 3 -> 4: host inRound=1 alive=1 spectated-flag=0
+
+No "TFRADARHOSTAGE leak" line in any log (office, italy 3+ natural rounds, assault).
+Real build smoke (cs_office, 45 s): logcheck: engine log OK (0 warnings).
+
+Screenshots (minimap crops, 3x): screenshots/office_...png = Special Force alive (hostage markers through walls), Special Force dead, Special Force next to a brush zone, team-less spectator (hostages shown),
+Rebel (no hostage marker, zones), Rebel at the zone, Rebel dead; screenshots/italy-point-zone_assault-fallback-zones.png = point zone as SF and as Rebel (cs_italy), fallback circles as SF and Rebel (cs_assault).

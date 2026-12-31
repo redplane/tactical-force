@@ -1,0 +1,54 @@
+P15cv.4: Minimap - hostages for Special Force, zones for both (Must)
+
+Feature: F43 (P15cv.4) in features.md, section P15cv.
+Request (human 2026-12-31, verbatim): "Now, rebel cannot see hostages anymore, special force can always see hostage location. Rebel and special
+force can see the hostage rescue zone on minimap."
+Source: hostage-rescue-p15cv/goal.md, APPROVED by the human 2026-12-31 (11 of 11 questions resolved, Q12 derived, Q13 a later human
+decision); hostage decisions H121-H133. The later decision wins over H1-H120.
+Depends on: 60 (the control states this replaces).
+Needed by: 64.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; every Rebel rule below binds them, humans and bots.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 64.
+
+User story: As Special Force, I want to see every hostage on my minimap; as any player, I want to see the rescue zones.
+
+Decisions
+- C3 / H128 Living, dead and spectating Special Force players and team-less spectators see every living hostage (the pale-yellow hostage marker,
+  live at the radar rate, through walls, whatever its state); the Rebels (alive, dead or spectating on their team; ghosts included) never see a
+  hostage on the minimap, even one in plain sight; bots get no radar message. Rescued or dead hostages are removed. This replaces P15cq.7 (H75,
+  "the team that controls it").
+- Anti-wallhack: a human-named exception, like the nemesis radar (P15cs.3): Special Force are sent hostage positions through walls, positions
+  only; no model the culling holds back is ever sent; a Rebel's radar message never holds a hostage position (TFRADARHOSTAGE, a leak line must
+  never appear).
+- Rescue zones are drawn on every player's minimap (both teams and spectators, all round, from the first frame of the round) as a green
+  outlined area in the zone's real shape: a func_hostage_rescue brush's footprint, the 128 u square of an info_hostage_rescue point, the 4 m
+  circle round an info_player_start point when the map has neither.
+
+Acceptance criteria
+- AC1 Given a hostage round, a Special Force player (alive, then dead, then spectating) sees every living hostage marker through walls, moving
+  live, Held, Led, Lost or Escaping alone alike; screenshots.
+- AC2 A Rebel (and a ghost) never sees a hostage marker; per-client message logs show no hostage position in any message to a Rebel client;
+  no leak line in TFRADARHOSTAGE.
+- AC3 Every player (both teams, a spectator) sees every rescue zone in its real shape; shown on one map of each zone kind that is shipped
+  (brush, point, info_player_start fallback, the last one by tf_mode hostage or a test map if no cs_ map uses it).
+- AC4 Self-tests: who may receive a hostage position (team, alive / dead / spectator, ghost), the zone shapes.
+- AC5 Short evidence: 2 cs_ maps, about 3 rounds each.
+- AC6 (added scope, goal.md Q14 / H134, see the developer gate note at the end) A player who is a team-less spectator at any time after a hostage round goes Live
+  does not spawn until the next round, even inside the first 20 s (jointeam is accepted, he waits); a player who was never a spectator keeps the 20 s late-join spawn.
+
+Edge cases
+- A hostage rescued or killed: its marker goes at once.
+- A team change mid-round: the markers come or go at once.
+- Zones on several floors: drawn like other minimap objects (no new layer rule).
+
+Out of scope
+- The HP bar (task 60), the counters (task 61), bot knowledge (task 63; bots get no radar message).
+
+Developer gate note (2026-12-31, at the main session's request): ADDED SCOPE from hostage-rescue-p15cv/goal.md Q14 (H134), a later human decision, verbatim:
+"Spectator cannot join the round once the round starts". In a hostage round, a player who is a team-less spectator at any time after the round goes Live (joined as
+spectator, or switched to spectator mid-round) does not spawn until the next round: the 20 s late-join spawn does not apply to him (jointeam is accepted, he waits).
+This closes the loophole where a Rebel peeks at hostage positions as a spectator and rejoins. Added as AC6; self-test: tf_round_rules::MaySpawnLate and the test-build
+stage `tf_test_hostage spectator`.
