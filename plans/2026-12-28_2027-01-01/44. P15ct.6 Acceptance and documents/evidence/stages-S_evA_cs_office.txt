@@ -1,0 +1,103 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=11 map=cs_office file=11 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGE follow-stats ent=266 leader=8 secs=18.0 lag-avg=0.81 lag-p95=2.00 lag-max=2.30 stand-behind=1.3 modes=direct:17.1,trail:0.0,graph:0.1 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=taken-over strict=1 samples=121
+TFHOSTAGE follow-stats ent=265 leader=8 secs=16.3 lag-avg=0.64 lag-p95=2.00 lag-max=2.39 stand-behind=1.0 modes=direct:15.6,trail:0.0,graph:0.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=taken-over strict=1 samples=114
+TFHOSTAGETEST strict-follower-put ent=300 beside the first hostage (ok)
+TFHOSTAGETEST multiplayer strict-follow: leader walks the hostage route (25 nodes, 113 m) at the run pace with 3 follower(s), strict=1
+TFHOSTAGETEST strict-progress t=1 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-start after 2.5 s: the file is in its places
+TFHOSTAGETEST strict-progress t=6 leader=(1707 664 -124) idx=1/25 final=1 speed=148 lag=0.41 m
+TFHOSTAGETEST strict-progress t=11 leader=(1218 492 -124) idx=5/25 final=1 speed=154 lag=0.83 m
+TFHOSTAGETEST strict-progress t=16 leader=(989 -25 -124) idx=8/25 final=1 speed=148 lag=0.81 m
+TFHOSTAGETEST strict-progress t=21 leader=(945 -577 -124) idx=9/25 final=1 speed=148 lag=0.74 m
+TFHOSTAGETEST strict-progress t=26 leader=(636 -900 -134) idx=12/25 final=1 speed=148 lag=0.97 m
+TFHOSTAGETEST strict-progress t=31 leader=(414 -1366 -244) idx=16/25 final=1 speed=148 lag=0.68 m
+TFHOSTAGETEST strict-progress t=36 leader=(256 -1828 -300) idx=20/25 final=1 speed=148 lag=0.80 m
+TFHOSTAGE follow-stats ent=291 leader=2 secs=40.0 lag-avg=0.88 lag-p95=1.75 lag-max=2.48 stand-behind=1.9 modes=direct:35.9,trail:0.0,graph:3.8 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=rescued strict=1 samples=277
+TFHOSTAGE follow-stats ent=292 leader=2 secs=40.1 lag-avg=0.52 lag-p95=1.25 lag-max=2.52 stand-behind=1.9 modes=direct:33.6,trail:1.5,graph:4.6 stalls=1 recover=slide:1,graph-ahead:1,hop:0 why=rescued strict=1 samples=278
+TFHOSTAGE follow-stats ent=300 leader=2 secs=40.3 lag-avg=0.14 lag-p95=0.75 lag-max=2.71 stand-behind=0.3 modes=direct:34.1,trail:1.2,graph:4.7 stalls=1 recover=slide:1,graph-ahead:1,hop:0 why=rescued strict=1 samples=280
+TFHOSTAGETEST STRICTSUM map=cs_office strict=1 stage=strict-follow pace=run n=3 p95=1.75 max=2.71 standmax=0.5 stalls=2 graph=13.2 trail=2.7 direct=103.4 samples=832 ok=0
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=1.75 m max=2.71 m longest-stand-behind=0.5 s stalls=2 | f0(p95=1.75 max=2.48 standmax=0.5 stalls=0) f1(p95=1.25 max=2.52 standmax=0.3 stalls=1) f2(p95=0.75 max=2.71 standmax=0.3 stalls=1) | leader-snaps=0 stops-ok=0/0 order-violations=0 crouched-samples=0 rescued=3/3 secs=40
+TFHOSTAGETEST strict-follower-put ent=26 beside the first hostage (ok)
+TFHOSTAGETEST multiplayer strict-follow: leader walks the hostage route (25 nodes, 113 m) at the mixed pace with 3 follower(s), strict=1
+TFHOSTAGETEST strict-progress t=1 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-progress t=6 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.81 m
+TFHOSTAGETEST strict-progress t=11 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.81 m
+TFHOSTAGETEST strict-start after 12.0 s: the file is not settled (12 s)
+TFHOSTAGETEST strict-progress t=16 leader=(1715 651 -124) idx=1/25 final=1 speed=148 lag=0.24 m
+TFHOSTAGETEST strict-progress t=21 leader=(1236 533 -124) idx=4/25 final=1 speed=148 lag=0.86 m
+TFHOSTAGETEST strict-progress t=26 leader=(1007 12 -124) idx=8/25 final=1 speed=69 lag=0.52 m
+TFHOSTAGETEST strict-progress t=31 leader=(941 -236 -124) idx=9/25 final=1 speed=69 lag=0.35 m
+TFHOSTAGETEST strict-progress t=36 leader=(946 -539 -124) idx=9/25 final=1 speed=69 lag=0.55 m
+TFHOSTAGETEST strict-progress t=41 leader=(948 -647 -124) idx=10/25 final=1 speed=49 lag=0.11 m
+TFHOSTAGETEST strict-progress t=46 leader=(844 -858 -124) idx=11/25 final=1 speed=69 lag=0.30 m
+TFHOSTAGETEST strict-progress t=51 leader=(563 -908 -182) idx=13/25 final=1 speed=49 lag=0.44 m
+TFHOSTAGETEST strict-progress t=56 leader=(436 -975 -206) idx=14/25 final=1 speed=49 lag=3.16 m
+TFHOSTAGETEST strict-progress t=61 leader=(413 -1367 -244) idx=16/25 final=1 speed=148 lag=0.73 m
+TFHOSTAGETEST strict-progress t=66 leader=(415 -1779 -300) idx=19/25 final=1 speed=0 lag=0.32 m
+TFHOSTAGETEST strict-progress t=71 leader=(-21 -1883 -300) idx=22/25 final=1 speed=148 lag=0.87 m
+TFHOSTAGE follow-stats ent=18 leader=2 secs=72.8 lag-avg=0.77 lag-p95=1.75 lag-max=3.71 stand-behind=3.5 modes=direct:42.8,trail:8.3,graph:14.9 stalls=2 recover=slide:2,graph-ahead:0,hop:0 why=rescued strict=1 samples=415
+TFHOSTAGE follow-stats ent=19 leader=2 secs=73.0 lag-avg=0.72 lag-p95=3.50 lag-max=4.79 stand-behind=5.4 modes=direct:41.3,trail:6.4,graph:18.5 stalls=3 recover=slide:3,graph-ahead:0,hop:0 why=rescued strict=1 samples=417
+TFHOSTAGE follow-stats ent=26 leader=2 secs=73.1 lag-avg=0.30 lag-p95=1.75 lag-max=2.47 stand-behind=2.6 modes=direct:46.3,trail:5.3,graph:14.7 stalls=4 recover=slide:4,graph-ahead:1,hop:0 why=rescued strict=1 samples=418
+TFHOSTAGETEST STRICTSUM map=cs_office strict=1 stage=strict-follow pace=mixed n=3 p95=3.50 max=4.79 standmax=1.0 stalls=9 graph=48.2 trail=20.1 direct=129.9 samples=1247 ok=0
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=mixed n=3 rescued=3: worst p95=3.50 m max=4.79 m longest-stand-behind=1.0 s stalls=9 | f0(p95=1.75 max=3.71 standmax=0.6 stalls=2) f1(p95=3.50 max=4.79 standmax=1.0 stalls=3) f2(p95=1.75 max=2.47 standmax=0.5 stalls=4) | leader-snaps=0 stops-ok=2/2 order-violations=0 crouched-samples=1487 rescued=3/3 secs=73
+TFHOSTAGETEST multiplayer strict-follow: leader walks the hostage route (25 nodes, 113 m) at the crouch pace with 2 follower(s), strict=1
+TFHOSTAGETEST strict-progress t=1 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-progress t=6 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.87 m
+TFHOSTAGETEST strict-progress t=11 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.87 m
+TFHOSTAGETEST strict-start after 12.0 s: the file is not settled (12 s)
+TFHOSTAGETEST strict-progress t=16 leader=(1723 671 -142) idx=1/25 final=1 speed=49 lag=0.33 m
+TFHOSTAGETEST strict-progress t=21 leader=(1593 526 -142) idx=3/25 final=1 speed=49 lag=0.43 m
+TFHOSTAGETEST strict-progress t=26 leader=(1398 535 -142) idx=4/25 final=1 speed=49 lag=0.26 m
+TFHOSTAGETEST strict-progress t=31 leader=(1240 512 -142) idx=5/25 final=1 speed=4 lag=0.61 m
+TFHOSTAGETEST strict-progress t=36 leader=(1213 356 -142) idx=5/25 final=1 speed=49 lag=0.41 m
+TFHOSTAGETEST strict-progress t=41 leader=(1129 181 -142) idx=7/25 final=1 speed=49 lag=0.66 m
+TFHOSTAGETEST strict-progress t=46 leader=(1017 24 -142) idx=8/25 final=1 speed=49 lag=0.72 m
+TFHOSTAGETEST strict-progress t=51 leader=(943 -146 -142) idx=9/25 final=1 speed=49 lag=0.31 m
+TFHOSTAGETEST strict-progress t=56 leader=(945 -342 -142) idx=9/25 final=1 speed=49 lag=0.73 m
+TFHOSTAGETEST strict-progress t=61 leader=(947 -555 -142) idx=9/25 final=1 speed=49 lag=0.74 m
+TFHOSTAGETEST strict-progress t=66 leader=(927 -778 -142) idx=10/25 final=1 speed=49 lag=0.33 m
+TFHOSTAGETEST strict-progress t=71 leader=(744 -884 -142) idx=12/25 final=1 speed=49 lag=0.28 m
+TFHOSTAGETEST strict-progress t=76 leader=(523 -915 -194) idx=13/25 final=1 speed=49 lag=0.69 m
+TFHOSTAGETEST strict-progress t=82 leader=(448 -1009 -206) idx=14/25 final=1 speed=49 lag=2.75 m
+TFHOSTAGETEST strict-progress t=87 leader=(380 -1109 -206) idx=15/25 final=1 speed=49 lag=5.02 m
+TFHOSTAGETEST strict-progress t=92 leader=(410 -1338 -262) idx=16/25 final=1 speed=49 lag=0.44 m
+TFHOSTAGETEST strict-progress t=97 leader=(414 -1556 -262) idx=17/25 final=1 speed=49 lag=0.52 m
+TFHOSTAGETEST strict-progress t=102 leader=(380 -1763 -318) idx=19/25 final=1 speed=49 lag=0.55 m
+TFHOSTAGETEST strict-progress t=107 leader=(164 -1821 -318) idx=21/25 final=1 speed=49 lag=0.54 m
+TFHOSTAGETEST strict-progress t=112 leader=(-50 -1899 -318) idx=22/25 final=1 speed=49 lag=0.31 m
+TFHOSTAGE follow-stats ent=18 leader=2 secs=115.3 lag-avg=0.65 lag-p95=2.00 lag-max=5.71 stand-behind=3.1 modes=direct:91.7,trail:4.3,graph:13.7 stalls=3 recover=slide:3,graph-ahead:1,hop:0 why=rescued strict=1 samples=809
+TFHOSTAGE follow-stats ent=19 leader=2 secs=115.8 lag-avg=0.29 lag-p95=2.25 lag-max=5.56 stand-behind=2.4 modes=direct:92.4,trail:2.8,graph:15.5 stalls=1 recover=slide:1,graph-ahead:0,hop:0 why=rescued strict=1 samples=813
+TFHOSTAGETEST STRICTSUM map=cs_office strict=1 stage=strict-follow pace=crouch n=2 p95=2.25 max=5.71 standmax=0.5 stalls=4 graph=29.1 trail=7.1 direct=183.7 samples=1620 ok=0
+TFHOSTAGETEST multiplayer strict-follow: FAIL strict=1 pace=crouch n=2 rescued=2: worst p95=2.25 m max=5.71 m longest-stand-behind=0.5 s stalls=4 | f0(p95=2.00 max=5.71 standmax=0.5 stalls=3) f1(p95=2.25 max=5.56 standmax=0.5 stalls=1) | leader-snaps=0 stops-ok=0/0 order-violations=0 crouched-samples=10241 rescued=2/2 secs=116
+TFHOSTAGETEST strict-follower-put ent=101 beside the first hostage (ok)
+TFHOSTAGETEST strict-follower-put ent=100 beside the first hostage (ok)
+TFHOSTAGETEST multiplayer strict-follow: leader walks the hostage route (25 nodes, 113 m) at the walk pace with 4 follower(s), strict=1
+TFHOSTAGETEST strict-progress t=1 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-progress t=6 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.81 m
+TFHOSTAGETEST strict-progress t=11 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.81 m
+TFHOSTAGETEST strict-start after 12.0 s: the file is not settled (12 s)
+TFHOSTAGETEST strict-leader-snap #1 to waypoint 1 at (1677 622 -124): the leader was held for 2 s at (1748 764 -124), link style run, ahead free at 40 u
+TFHOSTAGETEST strict-progress t=16 leader=(1671 612 -124) idx=2/25 final=1 speed=69 lag=1.64 m
+TFHOSTAGETEST strict-progress t=21 leader=(1405 534 -124) idx=3/25 final=1 speed=69 lag=0.53 m
+TFHOSTAGETEST strict-progress t=26 leader=(1220 421 -124) idx=5/25 final=1 speed=69 lag=0.61 m
+TFHOSTAGETEST strict-progress t=31 leader=(1104 148 -124) idx=7/25 final=1 speed=69 lag=0.37 m
+TFHOSTAGETEST strict-progress t=36 leader=(960 -94 -124) idx=8/25 final=1 speed=69 lag=0.59 m
+TFHOSTAGETEST strict-progress t=41 leader=(944 -364 -124) idx=9/25 final=1 speed=69 lag=0.54 m
+TFHOSTAGETEST strict-progress t=46 leader=(946 -659 -124) idx=10/25 final=1 speed=69 lag=0.53 m
+TFHOSTAGETEST strict-progress t=51 leader=(821 -867 -124) idx=11/25 final=1 speed=69 lag=0.32 m
+TFHOSTAGETEST strict-progress t=56 leader=(533 -913 -172) idx=13/25 final=1 speed=69 lag=0.80 m
+TFHOSTAGETEST strict-progress t=61 leader=(427 -1098 -188) idx=15/25 final=1 speed=69 lag=0.28 m
+TFHOSTAGETEST strict-progress t=66 leader=(414 -1380 -244) idx=16/25 final=1 speed=69 lag=0.42 m
+TFHOSTAGETEST strict-progress t=71 leader=(415 -1651 -260) idx=18/25 final=1 speed=69 lag=0.51 m
+TFHOSTAGETEST strict-progress t=76 leader=(232 -1816 -300) idx=20/25 final=1 speed=69 lag=0.84 m
+TFHOSTAGETEST strict-progress t=81 leader=(-47 -1897 -300) idx=22/25 final=1 speed=69 lag=0.57 m
+TFHOSTAGE follow-stats ent=18 leader=2 secs=83.4 lag-avg=0.55 lag-p95=1.25 lag-max=2.64 stand-behind=1.6 modes=direct:65.8,trail:0.1,graph:15.5 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=rescued strict=1 samples=540
+TFHOSTAGE follow-stats ent=19 leader=2 secs=83.6 lag-avg=0.15 lag-p95=1.00 lag-max=1.73 stand-behind=0.9 modes=direct:62.0,trail:1.8,graph:18.2 stalls=4 recover=slide:4,graph-ahead:4,hop:3 why=rescued strict=1 samples=544
+TFHOSTAGE follow-stats ent=101 leader=2 secs=84.1 lag-avg=0.11 lag-p95=0.75 lag-max=1.63 stand-behind=0.5 modes=direct:66.8,trail:0.3,graph:15.3 stalls=1 recover=slide:1,graph-ahead:1,hop:0 why=rescued strict=1 samples=547
+TFHOSTAGE follow-stats ent=100 leader=2 secs=84.3 lag-avg=0.11 lag-p95=0.75 lag-max=2.15 stand-behind=0.3 modes=direct:61.8,trail:2.8,graph:17.9 stalls=2 recover=slide:2,graph-ahead:2,hop:0 why=rescued strict=1 samples=549
+TFHOSTAGETEST STRICTSUM map=cs_office strict=1 stage=strict-follow pace=walk n=4 p95=1.25 max=2.64 standmax=0.4 stalls=7 graph=66.9 trail=5.0 direct=256.0 samples=2176 ok=1
+TFHOSTAGETEST multiplayer strict-follow: ok strict=1 pace=walk n=4 rescued=4: worst p95=1.25 m max=2.64 m longest-stand-behind=0.4 s stalls=7 | f0(p95=1.25 max=2.64 standmax=0.4 stalls=0) f1(p95=1.00 max=1.73 standmax=0.4 stalls=4) f2(p95=0.75 max=1.63 standmax=0.3 stalls=1) f3(p95=0.50 max=2.15 standmax=0.3 stalls=2) | leader-snaps=1 stops-ok=0/0 order-violations=0 crouched-samples=0 rescued=4/4 secs=84

@@ -1,0 +1,20 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=11 map=cs_italy file=11 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+TFBOTFLANKTEST stage=check objective=zone leaders/escorts/flankers=1/2/1 (rule for 4 bots in 1 groups: 1/2/1) routes=1 sf-alive=4 ok
+TFBOTFLANKTEST summary pass=1 fail=0
+TFBOTHTEST stage=escort-roles bots=4 leaders=1 escorts=2 flankers=1 (rule for 1 groups: 1 / 2 / 1) routes=1 roles=2:flanker/g0/r1 4:escort/g0 6:leader/g0 8:escort/g0  ok
+TFBOTHTEST escort armed: waiting up to 90 s for a leader with followers and an escort 6-12 m ahead of him
+TFBOTHTEST summary pass=1 fail=0
+TFBOTFLANKTEST stage=push no push in an escort plan (H89: nobody holds at a cover spot first) ok
+TFBOTHTEST stage=escort a leader has followers and escort 4 walked 9.7 m ahead of him after 28.2 s ok
+TFHOSTAGE follow-stats ent=85 leader=6 secs=75.1 lag-avg=1.54 lag-p95=6.50 lag-max=15.25 stand-behind=6.3 modes=direct:62.6,trail:7.9,graph:3.3 stalls=3 recover=slide:3,graph-ahead:1,hop:0 why=rescued strict=1 samples=555
+TFHOSTAGE follow-stats ent=214 leader=6 secs=74.3 lag-avg=1.20 lag-p95=7.50 lag-max=14.41 stand-behind=9.3 modes=direct:54.2,trail:15.1,graph:0.9 stalls=6 recover=slide:6,graph-ahead:0,hop:0 why=rescued strict=1 samples=550
+TFBOTHTEST arm-god armed: the Rebel bots take no damage
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST arm-god-sf armed: the Special Force bots take no damage
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST rescue-first armed (part 4, the no-hunt check, runs for 60 s from now beside parts 1 to 3)
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST stage=rescue-first-nohunt samples=464 bots-not-on-a-rescue-role=0 (every 0.5 s for 60 s) ok
+TFBOTHTEST stage=rescue-first-lead-fight no leader with followers walking in 90 s FAIL
+TFBOTHTEST stage=rescue-first-refetch no leader with followers in 90 s FAIL
+TFBOTHTEST rescue-first part=3 hostage=110 put escaping alone, the nearest escort is 84.1 m away

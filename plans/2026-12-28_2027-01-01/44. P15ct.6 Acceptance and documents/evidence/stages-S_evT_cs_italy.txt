@@ -1,0 +1,50 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=11 map=cs_italy file=11 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+TFBOTHTEST arm-god armed: the Rebel bots take no damage
+TFBOTHTEST summary pass=0 fail=0
+TFBOTHTEST arm-god-sf armed: the Special Force bots take no damage
+TFBOTHTEST summary pass=0 fail=0
+TFBOTHTEST stage=guard zones=1 rebels=5 holders=3 hunters=2 (rule 3 holders) every-zone-held=1 living-holders=3 within-15m-of-zone=3 on-post=3 farthest=10.4 m per-zone=Z0:3 holders=3@Z0:9m,5@Z0:10m,6@Z0:2m ok
+TFBOTHTEST summary pass=1 fail=0
+TFBOTHTEST ambush-bot slot=2 phase=ambush group=0 route=1 ambush=1 arrived=1 t=73.0 left=0.6 m straight-from-hostages=16 m bad-nodes=1 chasing=0
+TFBOTHTEST ambush-bot slot=4 phase=ambush group=0 route=1 ambush=1 arrived=1 t=71.4 left=0.7 m straight-from-hostages=10 m bad-nodes=1 chasing=0
+TFBOTHTEST stage=hunt-ambush hunters=2 arrived-within-150s=2 slowest=73.0s | 2:R1/G0 arrived t=73.0s, 4:R1/G0 arrived t=71.4s ok
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST stage=leash-far guard=3 put 22.2 m from its group's centre, Special Force target 7 29.8 m from the centre and 7.6 m from the guard in its view (the leash allows a chase while both are within 23 m) ok
+TFBOTHTEST summary pass=3 fail=0
+TFBOTHTEST stage=leash-check far target (30 m): it walks back to within 15 m: walk-back frames=385 fire-frames=295 (R4: a holder walking back fires at a target in range: in range), now 14.6 m from the centre (start 22.2 m), farthest 22.2 m (cap 24.2 m: it never followed beyond the leash) ok
+TFBOTHTEST summary pass=4 fail=0
+TFBOTHTEST stage=leash-near guard=3 put 8.1 m from its group's centre, Special Force target 7 17.6 m from the centre and 10.7 m from the guard in its view (the leash allows a chase while both are within 23 m) ok
+TFBOTHTEST summary pass=5 fail=0
+TFBOTHTEST stage=leash-check near target (19 m): no walk back: walk-back frames=0 fire-frames=0 (R4: a holder walking back fires at a target in range: in range), now 8.8 m from the centre (start 8.1 m), farthest 8.8 m (cap 24.2 m: it never followed beyond the leash) ok
+TFBOTHTEST summary pass=6 fail=0
+TFBOTHTEST stage=hunt-setup rebel=2 sf=7 hostage=86 dir=0 last=0 control=led-sf ok
+TFBOTHTEST summary pass=7 fail=0
+TFBOTHTEST hunt-bot slot=2 role=hunt-rescue phase=chase hunt-leader=7 pick=none
+TFBOTHTEST hunt-bot slot=3 role=hold-zone phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST hunt-bot slot=4 role=hunt-rescue phase=chase hunt-leader=7 pick=none
+TFBOTHTEST hunt-bot slot=5 role=hold-zone phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST hunt-bot slot=6 role=hold-zone phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST stage=hunt-check rebels=5 hunters=2 chasing=2 (every hunter chases a led hostage's leader; none: back in the ambush) in-ambush=0 holders=3 holders-chasing=0 hostage-alive=1 alive=4 rescued=0 ok
+TFBOTHTEST summary pass=8 fail=0
+TFHOSTAGE follow-stats ent=86 leader=7 secs=6.6 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.5,trail:0.0,graph:0.4 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=cleared strict=1 samples=0
+TFBOTHTEST stage=hunt-end the rescue is over (the hostage has no leader); the hunters return to guarding at the next team tick ok
+TFBOTHTEST summary pass=9 fail=0
+TFBOTHTEST hunt-bot slot=2 role=hunt-rescue phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST hunt-bot slot=3 role=hold-zone phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST hunt-bot slot=4 role=hunt-rescue phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST hunt-bot slot=5 role=hold-zone phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST hunt-bot slot=6 role=hold-zone phase=ambush hunt-leader=0 pick=none
+TFBOTHTEST stage=hunt-check rebels=5 hunters=2 chasing=0 (every hunter chases a led hostage's leader; none: back in the ambush) in-ambush=2 holders=3 holders-chasing=0 hostage-alive=1 alive=4 rescued=0 ok
+TFBOTHTEST summary pass=10 fail=0
+TFBOTHTEST stage=holdfire hostage=86 sf=7 rebel=2 (none) dir=0 holds-before=0 hostage-health=100 ok
+TFBOTHTEST summary pass=11 fail=0
+TFBOTHTEST stage=holdfire-check holds=19 hostage-alive=0 health=0 (was 100) aim-point=-1 (0 first choice, 1 the other of head / chest, 2 3 a shoulder, -1 every point blocked, -2 no hostage rule) FAIL
+TFBOTHTEST summary pass=11 fail=1
+TFBOTHTEST stage=holdfire no hostage with 200 u of open floor on both sides FAIL
+TFBOTHTEST summary pass=11 fail=2
+TFBOTHTEST stage=holdfire-check holds=19 hostage-alive=0 health=0 (was 100) aim-point=-1 (0 first choice, 1 the other of head / chest, 2 3 a shoulder, -1 every point blocked, -2 no hostage rule) FAIL
+TFBOTHTEST summary pass=11 fail=3
+TFBOTHTEST stage=holdfire no hostage with 200 u of open floor on both sides FAIL
+TFBOTHTEST summary pass=11 fail=4
+TFBOTHTEST stage=holdfire-check holds=19 hostage-alive=0 health=0 (was 100) aim-point=-1 (0 first choice, 1 the other of head / chest, 2 3 a shoulder, -1 every point blocked, -2 no hostage rule) FAIL
+TFBOTHTEST summary pass=11 fail=5

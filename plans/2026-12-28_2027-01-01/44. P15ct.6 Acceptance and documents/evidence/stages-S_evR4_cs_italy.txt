@@ -1,0 +1,38 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=11 map=cs_italy file=11 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST multiplayer link-jump: 9 jump links a hostage may take on this map (the best first); stage number 0
+TFHOSTAGETEST resolve: link 31 -> 32: no goal node (candidates beyond 250 u: 69)
+TFHOSTAGETEST resolve: link 32 -> 40: no goal node (candidates beyond 250 u: 66)
+TFHOSTAGETEST multiplayer link-jump: start node 423, the link 423 -> 294 (rise 32, gap 76), the leader's goal node 286 (-817 1171 0), the hostage's own route has 4 nodes
+TFHOSTAGETEST link-jump: hostage feet (-744 854 8) nearest node 423 (wanted 423), leader goal node 286
+TFHOSTAGETEST link-jump: ... 2 s: hostage (-776 1021 0) state=following move=stand ducked=0 air=0 dist-to-leader=3.9 m blocked=0 waits=0
+TFHOSTAGETEST multiplayer link-jump: ok link 423 -> 294, leader goal node 286: the hostage arrived 2.3 m from its leader after 2.3 s; ducked=0 airborne=1 (route nodes 4)
+TFHOSTAGETEST multiplayer link-drop: 96 drop links a hostage may take on this map (the best first); stage number 0
+TFHOSTAGETEST multiplayer link-drop: start node 339, the link 339 -> 241 (rise -168, gap 145), the leader's goal node 374 (731 408 -160), the hostage's own route has 3 nodes
+TFHOSTAGETEST link-drop: hostage feet (436 272 7) nearest node 339 (wanted 339), leader goal node 374
+TFHOSTAGETEST link-drop: ... 2 s: hostage (531 408 -152) state=following move=stand ducked=0 air=0 dist-to-leader=5.1 m blocked=0 waits=0
+TFHOSTAGETEST multiplayer link-drop: ok link 339 -> 241, leader goal node 374: the hostage arrived 2.6 m from its leader after 2.6 s; ducked=0 airborne=1 (route nodes 3)
+TFHOSTAGETEST multiplayer link-crouch: 0 crouch links a hostage may take on this map (the best first); stage number 0
+TFHOSTAGETEST multiplayer link-crouch: start node 1, the link 183 -> 187 (rise -32, gap 162), the leader's goal node 187 (-83 2544 -64), the hostage's own route has 5 nodes
+TFHOSTAGETEST link-crouch: hostage feet (469 2078 0) nearest node 1 (wanted 183), leader goal node 187
+TFHOSTAGETEST link-crouch: ... 2 s: hostage (297 2325 0) state=following move=run ducked=0 air=0 dist-to-leader=11.3 m blocked=0 waits=0
+TFHOSTAGETEST link-crouch: ... 4 s: hostage (37 2493 -32) state=following move=walk ducked=1 air=0 dist-to-leader=3.4 m blocked=0 waits=0
+TFHOSTAGETEST multiplayer link-crouch: ok link 183 -> 187, leader goal node 187: the hostage arrived 3.0 m from its leader after 4.4 s; ducked=1 airborne=0 (route nodes 5)
+TFHOSTAGETEST multiplayer lead: the leader walks 35 waypoints from node 408 to the zone node 61 (stage 2, then off the graph to the zone point)
+TFHOSTAGETEST multiplayer lead: ... 5 s: waypoint 9 of 35, hostage at (911 2106 0) state=following move=stand, leader at (732 1830 31), 8.4 m apart, leader 101.7 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 10 s: waypoint 15 of 35, hostage at (769 1315 -64) state=following move=stand, leader at (766 842 -84), 12.0 m apart, leader 78.9 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 15 s: waypoint 22 of 35, hostage at (760 595 -144) state=following move=run, leader at (278 9 -124), 19.3 m apart, leader 54.5 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 20 s: waypoint 29 of 35, hostage at (311 154 -160) state=following move=stand, leader at (-350 -696 -124), 27.4 m apart, leader 32.3 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 25 s: waypoint 34 of 35, hostage at (-108 -444 -152) state=following move=stand, leader at (-542 -1612 -204), 31.7 m apart, leader 8.5 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 30 s: waypoint 35 of 35, hostage at (-451 -1007 -205) state=following move=run, leader at (-701 -2025 -204), 26.6 m apart, leader 0.0 m from the zone
+TFHOSTAGETEST multiplayer lead: ... 35 s: waypoint 35 of 35, hostage at (-556 -1726 -240) state=following move=stand, leader at (-701 -2025 -204), 8.5 m apart, leader 0.0 m from the zone
+TFHOSTAGE follow-stats ent=39 leader=2 secs=36.8 lag-avg=18.77 lag-p95=16.00 lag-max=39.30 stand-behind=4.1 modes=direct:3.0,trail:22.0,graph:11.7 stalls=2 recover=slide:2,graph-ahead:1,hop:0 why=rescued strict=1 samples=240
+TFHOSTAGETEST multiplayer lead: ok rescued=1 after 36.8 s, the leader's frags 0 -> 1, rescued-count=1 alive=3
+TFHOSTAGETEST multiplayer lead: the other 3 hostage(s) are sent to the zone to end the round
+TFHOSTAGE follow-stats ent=40 leader=2 secs=0.3 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=rescued strict=1 samples=0
+TFHOSTAGE follow-stats ent=41 leader=2 secs=0.3 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=rescued strict=1 samples=0
+TFHOSTAGE follow-stats ent=86 leader=2 secs=0.3 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=rescued strict=1 samples=0
+TFHOSTAGETEST multiplayer lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0

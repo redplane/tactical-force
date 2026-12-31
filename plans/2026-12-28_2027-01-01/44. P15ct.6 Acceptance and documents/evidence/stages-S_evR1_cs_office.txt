@@ -1,0 +1,19 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=12 map=cs_office file=12 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGE follow-stats ent=266 leader=8 secs=21.0 lag-avg=0.55 lag-p95=1.25 lag-max=2.31 stand-behind=1.2 modes=direct:15.5,trail:4.0,graph:0.0 stalls=1 recover=slide:1,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=149
+TFHOSTAGE follow-stats ent=267 leader=8 secs=22.2 lag-avg=0.67 lag-p95=1.50 lag-max=1.96 stand-behind=1.6 modes=direct:16.4,trail:4.0,graph:0.0 stalls=1 recover=slide:1,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=158
+TFHOSTAGE follow-stats ent=300 leader=2 secs=0.7 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.5 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=test strict=1 samples=0
+TFHOSTAGETEST multiplayer call-brave: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+TFHOSTAGE follow-stats ent=19 leader=2 secs=0.6 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.5 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=test strict=1 samples=0
+TFHOSTAGETEST multiplayer call-neutral: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+TFHOSTAGETEST multiplayer call-coward: crosshair missed: hit=func_wall ent=180 frac=0.73 hostage=18 at dist 395 u
+TFHOSTAGETEST multiplayer call-coward: FAIL crosshair=0 | 10 m roll 0.99: yield following=0 | 10 m roll 0.00: yield following=0 | 1.7 m roll 0.99: follow following=1
+TFHOSTAGE follow-stats ent=20 leader=2 secs=1.0 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.5 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=called-off strict=1 samples=0
+TFHOSTAGETEST multiplayer stop: ok followed=1, second Use: stop, then following=0 state=yielding move=stand
+TFHOSTAGETEST multiplayer lock: ok t=0 roll 0.99: roll-failed (lock 5.0 s); t=4.0 roll 0.00: locked following=0; t=5.1 roll 0.00: follow following=1
+TFHOSTAGETEST multiplayer rebel-use: ok a Rebel's Use: scared, state=scared following=0
+TFHOSTAGE follow-stats ent=20 leader=2 secs=0.3 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=called-off strict=1 samples=0
+TFHOSTAGETEST multiplayer takeover: ok first leader=1, second member (1.7 m) while it follows the first: taken (still the first's, no lock: 1), the first's second Use: stop, then the second member: follow, leader now 4 (the second member is 4)

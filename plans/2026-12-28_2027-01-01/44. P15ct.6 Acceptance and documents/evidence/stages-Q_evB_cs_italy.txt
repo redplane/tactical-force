@@ -1,0 +1,30 @@
+TFHOSTAGE spawngen map=cs_italy have=2 target=12 nav-cand=31 samples=256 accepted=10 rej-solid=205 rej-ledge=14 rej-liquid=0 rej-hurt=0 rej-spacing=0 rej-unreachable=0 ms=0.6 seed=1880383808 saved=maps/cs_italy.hostage-spawns.cfg why=missing
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-gen points=12 map=cs_italy file=0 csdm=2 gen=10 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST strict-progress t=1 leader=(898 2446 36) idx=1/35 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-progress t=6 leader=(641 2319 36) idx=3/35 final=1 speed=72 lag=0.42 m
+TFHOSTAGETEST strict-progress t=11 leader=(822 2192 36) idx=5/35 final=1 speed=69 lag=0.30 m
+TFHOSTAGETEST strict-progress t=16 leader=(848 2020 36) idx=7/35 final=1 speed=69 lag=0.91 m
+TFHOSTAGETEST strict-progress t=21 leader=(730 1771 36) idx=9/35 final=1 speed=69 lag=2.57 m
+TFHOSTAGETEST strict-progress t=26 leader=(753 1480 -3) idx=11/35 final=1 speed=69 lag=0.62 m
+TFHOSTAGETEST STRICTSUM map=cs_italy strict=1 stage=strict-fight pace=walk n=2 p95=2.75 max=3.54 standmax=0.1 stalls=1 graph=6.5 trail=1.8 direct=44.8 samples=304 ok=1
+TFHOSTAGETEST multiplayer strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=2.75 m max=3.54 m longest-stand-behind=0.1 s stalls=1 | f0(p95=2.75 max=3.54 standmax=0.1 stalls=0) f1(p95=0.50 max=0.71 standmax=0.0 stalls=1) | fight 10 s: p95=1.00 m max=1.19 m longest-stand=0.0 s; traits=neutral,coward not-following=0 paused=0 cowered=0 fight-seen-samples=468 blind: stood=1 caught-up=1 lag-now=0.18 m (state-blinded=1 stood-still=1 moved=0 u)
+TFHOSTAGE follow-stats ent=39 leader=2 secs=1.0 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:1.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=called-off strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-takeover: ok first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second member's call after the stop: follow (follows him: 1)
+TFHOSTAGE follow-stats ent=19 leader=2 secs=1.1 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.8 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=taken-over strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=coward variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.1 m away)
+TFHOSTAGE follow-stats ent=39 leader=2 secs=1.1 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.8 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=coward variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 control=led-sf lost-plan-started=0 plan=runs (1.2 m away)
+TFHOSTAGE follow-stats ent=19 leader=2 secs=1.0 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.8 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=neutral variant=arrives within 2 s: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.0 m away)
+TFHOSTAGE follow-stats ent=39 leader=2 secs=1.0 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.1,trail:0.0,graph:0.8 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=brave variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control=lost lost-plan-started=1 plan=cover (7.5 m away)
+TFHOSTAGETEST strict-progress t=1 leader=(898 2446 36) idx=1/35 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-progress t=6 leader=(640 2319 36) idx=3/35 final=1 speed=72 lag=0.57 m
+TFHOSTAGETEST strict-progress t=11 leader=(773 2205 36) idx=5/35 final=1 speed=0 lag=4.29 m
+TFHOSTAGETEST strict-progress t=16 leader=(773 2205 36) idx=5/35 final=1 speed=0 lag=6.71 m
+TFHOSTAGETEST STRICTSUM map=cs_italy strict=1 stage=strict-stuck pace=walk n=1 p95=6.15 max=6.15 standmax=0.5 stalls=3 graph=10.4 trail=1.7 direct=7.4 samples=2 ok=1
+TFHOSTAGETEST multiplayer strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=6.15 m max=6.15 m longest-stand-behind=0.5 s stalls=3 | f0(p95=6.15 max=6.15 standmax=0.5 stalls=3) | body on trail point 16 (a corridor 129 u wide), the follower put 1 m before it: longest stand 0.5 s, steps slide=3 graph-ahead=3 hop=3, in its place 9.6 s later: 1 (lag now 0.84 m), nobody teleported during the wait
