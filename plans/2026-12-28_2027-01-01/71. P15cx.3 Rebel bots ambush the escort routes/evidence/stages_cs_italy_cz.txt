@@ -1,0 +1,34 @@
+TFBOTFLANK escort-routes group=0 routes=5 found=5 rejected=0 detour=4.0 trim=1 len=155/199/205/180/216
+TFBOTH ambush-deal route=0 weight=0.10 spots=25 preferred=15 bots=1
+TFBOTH ambush-deal route=1 weight=0.10 spots=28 preferred=12 bots=1
+TFBOTH ambush-deal route=2 weight=0.10 spots=27 preferred=12 bots=1
+TFBOTH ambush-deal route=3 weight=0.10 spots=31 preferred=21 bots=1
+TFBOTH ambush-deal route=4 weight=0.10 spots=27 preferred=8 bots=0
+TFBOTH ambush slot=9 route=0 kind=escort spot=14 dist=3.0 sight=2.0 preferred=1 weight=0.10 why=first-tick
+TFBOTH ambush slot=5 route=1 kind=escort spot=475 dist=3.2 sight=2.0 preferred=1 weight=0.10 why=first-tick
+TFBOTH ambush slot=3 route=2 kind=escort spot=125 dist=3.4 sight=4.0 preferred=1 weight=0.10 why=first-tick
+TFBOTH ambush slot=7 route=3 kind=escort spot=360 dist=3.4 sight=8.0 preferred=1 weight=0.10 why=first-tick
+TFBOTH split ambushers=4 routes=5 escort=5 approach=0 ghosts=0 hunters=0
+TFBOTHTEST stage=ambush-spots ambushers=4 holders=0 hunters=0 other=0 preferred=4 bad=0 to-route=3.0..3.4 m min-hostage=25.9 m max-sight=8.0 m routes=5 per-route(ambushers/spots)=R0:1/25,R1:1/28,R2:1/27,R3:1/31,R4:0/27 ok t=16.3
+TFBOTHTEST stage=ambush-fire mode=far ambusher=3 sf=2 dist=32.0 m dir=180 fires-before=0 ok t=16.3
+TFBOTHTEST stage=ambush-fire-check mode=far fires=0 gate=1 weapon=weapon_hkusp (far: none; near and selfdef: shots) ok t=21.3
+TFBOTHTEST stage=ambush-fire mode=near ambusher=3 sf=2 dist=12.0 m dir=150 fires-before=0 ok t=21.3
+TFBOTREACT slot=3 target=2 first-seen=16.33 first-shot=21.40 delay=5.07 difficulty=normal weapon=weapon_hkusp kind=pistol dist=12.0 moving=0 angle=18 turn-held=0.12 why-held=ambush
+TFBOTH ambush-fire slot=3 target=2 dist=12.0 weapon=pistol why=in-range
+TFBOTHTEST stage=ambush-fire-check mode=near fires=147 gate=1 weapon=weapon_hkusp (far: none; near and selfdef: shots) ok t=26.3
+TFBOTHTEST stage=zone-alarm zone=0 leader-leads=0 sf=2 seen-by=3 zone-dist=8.0 m rebels=4 expected-answerers=2 alarms-before=0 ok t=26.3
+TFBOTHTEST stage=zone-alarm-check alarms=0 answers=0 answering-now=0 seer=3 sees-leader=0 hostage-state=0 (expected no alarm) ok t=31.3
+TFBOTHTEST stage=zone-alarm zone=0 leader-leads=1 sf=2 seen-by=3 zone-dist=8.0 m rebels=4 expected-answerers=2 alarms-before=0 ok t=31.3
+TFBOTH alarm zone=0 by=3 leader=2 dist=8.1 answer=9,7 want=2
+TFBOTH answer slot=9 zone=0 from-route=-1
+TFBOTH answer slot=7 zone=0 from-route=-1
+TFBOTH ambush-fire slot=9 target=2 dist=10.0 weapon=smg why=in-range
+TFBOTHTEST stage=zone-alarm-check alarms=1 answers=2 answering-now=2 seer=3 sees-leader=2 hostage-state=1 (expected exactly 1 alarm, at least 1 answer, no second alarm inside 15 s) ok t=36.3
+TFBOTH ambush-fire slot=7 target=2 dist=30.0 weapon=smg why=in-range
+TFBOTHTEST stage=zone-alarm-check alarms=1 answers=2 answering-now=2 seer=3 sees-leader=2 hostage-state=1 (expected exactly 1 alarm, at least 1 answer, no second alarm inside 15 s) ok t=43.3
+TFBOTHTEST stage=zone-alarm-end the Special Force bot was put at the hostages; answering-now=2 ok t=43.3
+TFBOTREACT slot=5 target=2 first-seen=26.48 first-shot=-1 delay=-1 difficulty=normal weapon=- dist=- moving=- why-held=ambush
+TFBOTH ambush-fire slot=5 target=8 dist=14.7 weapon=shotgun why=in-range
+TFBOTH alarm-end zone=0 after=21.5 released=2
+TFBOTHTEST stage=zone-alarm-check alarms=1 answers=2 answering-now=0 seer=3 sees-leader=0 hostage-state=1 (expected exactly 1 alarm, at least 1 answer, no second alarm inside 15 s) ok t=58.3
+TFBOTH ambush-fire slot=3 target=6 dist=15.3 weapon=pistol why=in-range

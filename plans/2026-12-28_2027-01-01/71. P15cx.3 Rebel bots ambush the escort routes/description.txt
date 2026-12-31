@@ -1,0 +1,76 @@
+P15cx.3: Rebel bots ambush the escort routes at close range and answer a zone alarm (Must)
+
+Feature: F52 (P15cx.3) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "Rebel will prefer ambush the special force in the ways Special force will go to rescue hostages. If rebel
+sees special force reaching the hostage rescue zone, they will notice his teammates, other rebel can consider reaching rescue zone to prevent
+the rescue". Second addition: "Because of this, Rebel should prefer ambush because they use SMG, which has less damage and less range than
+rifles". Answers: Q7, Q9, Q21, Q22 defaults, with "19. At least 40m" moving the Q21 hard limit.
+Source: hostage-rescue-p15cx/proposal.md, ALL QUESTIONS ANSWERED and APPROVED by the human 2027-01-01 (sections 5 and 5b); hostage
+decisions H141, H143, H155, H156, H158 (the ambush part; this task). The later decision wins over H1-H134.
+Depends on: 70 (the escort route set, the wider search and the long halls are shared).
+Needed by: 72, 73.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; single-player has no hostages, H3).
+Ghost: this task is the Default (non-ghost) Rebels; ghost bots are task 72 (the zone alarm rule here is shared with them there).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 73.
+
+User story: As a player in a hostage round against Rebel bots, I want them to wait in close-range ambushes on the routes Special Force use and
+to rush to a zone a teammate sees Special Force reaching, so that the Rebels fight with their short-range guns where those guns win.
+
+Decisions
+- H141 (replaces H87, H88 and the holders / hunters split of H127) Every Default Rebel bot takes an ambush spot on the routes Special Force will
+  take (the hostage-to-zone routes; on an unswapped map also the Special Force spawn-to-hostage routes), spread over the routes, at least 15 m
+  from every hostage start position and outside every zone; no zone holders and no hunters at the start. A Rebel bot still shoots any hostage
+  it sees (H127) and holds fire for no hostage; self-defence first.
+- H155 (refines H141's spot choice) A spot is 3-12 m from the escort route at a corner, a doorway or the near end of a hall; spots that see at
+  most 15 m down the route (toward where Special Force come from) are chosen first, 15-40 m only when no shorter spot exists on that route, a
+  spot that sees 40 m or more is refused. From the spot the bot opens fire only when the first Special Force player is inside its weapon's
+  useful range (shotgun 15 m, SMG 30 m, pistol 20 m).
+- H143 Zone alarm: a Rebel bot (ghosts too) that sees, by its own sight, a Special Force player leading at least one hostage within 30 m of a
+  rescue zone raises the alarm for that zone; the 2 nearest Rebel bots by route that are not in a fight (1 when the team has 3 or fewer Rebel
+  bots) leave their spots and go to that zone, stay while the escort is there plus 10 s, then return to ambush; one alarm per zone per 15 s; the
+  bot that saw it says a team plan line through the existing bot chat rationing (P15co.6, tf_bot_chat) so human Rebels learn it too.
+- H158 (ambush part; Q23, human 2027-01-01: "calculate multiple routes, depends on the experience in the past, pick the best ones (at least 1)
+  for the current route") The ambushers watch every
+  candidate escort route of task 70 (up to 5 per hostage group, not only the routes Special Force use this round: the Rebels cannot know
+  that), spread by weight: more ambushers on the routes Special Force used most in past rounds (the route record maps/<map>.tfroutes), at
+  least one on a used route before a second goes to any route; with no record (first round) the spread is even.
+- H156 The Rebel pool is unchanged (SMGs, shotguns, pistols, the knife, the shield; H54-H56, H131); no human loadout changes.
+- Kept: Rebel spawns (H122), the Rebel weapon rules, PickBestItem within 15 m with no enemy known, no Rebel knowledge of hostages through walls.
+
+Acceptance criteria
+- AC1 Given a Default hostage round with Rebel bots, at the first live tick every Rebel bot is given an ambush spot (logged TFBOTH ambush slot=
+  route= spot= dist= sight=), spread over the routes, each 3-12 m from its route, at least 15 m from every hostage start position, outside every
+  zone; no holder / hunter split is logged.
+- AC2 Given the spot choice, then spots that see at most 15 m down the route are used first, 15-40 m only when a route has no shorter spot,
+  and no spot sees 40 m or more down the route (shown on cs_italy and cs_italy_cz, which have long halls).
+- AC3 Given an ambushing Rebel bot, then it holds fire until the first Special Force player is inside its weapon's useful range, then fights;
+  a Special Force player who hits or shoots at it first is fought at once (self-defence).
+- AC4 Given a hostage in sight, then a Rebel bot shoots it as before.
+- AC5 Given a Rebel bot that sees a Special Force player leading at least one hostage within 30 m of a zone, then an alarm is raised for that
+  zone (logged TFBOTH alarm zone= by= answer=), the 2 nearest Rebel bots by route not in a fight (1 with 3 or fewer bots) go there, stay while
+  the escort is there plus 10 s and return to their spots; a second sight within 15 s raises no new alarm for that zone.
+- AC6 Given bot chat On or Team plans only, then human Rebels get the alarm team line; Special Force never get it.
+- AC7 Given a Special Force player without hostages near a zone, or one seen only through a wall, then no alarm.
+- AC7b (H158) Given a route record in which Special Force used one route more than the others, then more Rebel bots take ambush spots on
+  that route (logged with each route's weight); given no record, the ambushers are spread evenly over the candidates; every candidate route
+  is watched when there are at least as many Rebel bots as routes.
+- AC8 Self-tests: the spot rule (distance band, keep-away, sightline limits, spread by H158 weight), the alarm rule and answer count, the
+  fire-range gate,
+  replacing TestZoneHolderCount, TestDealZones and TestRebelHunterGoal for the hostage round (rewritten, not deleted without a replacement); the
+  holder stages of tf_test_bot_hostage rewritten.
+- AC9 Short measured evidence: cs_office, cs_italy, cs_italy_cz (Default), about 3 rounds each, 5 v 5 bots: per round the ambush spots taken,
+  the alarms and answers, the fights by range, the hostages killed and the result, reported honestly (observations, not targets, H52).
+
+Edge cases
+- A route with no spot in the 3-12 m band that passes the limits: its bots take a spot on another route; logged.
+- More Rebel bots than spots: two bots may share a route, at different spots.
+- A bot that joins mid-round takes a spot on the route with the fewest ambushers for its weight.
+- Fewer Rebel bots than candidate routes: the routes with the most past Special Force use are watched first.
+- An answering bot killed on the way: no replacement until a new alarm.
+- Two zones alarmed at once: each zone gets its own answerers; a bot answers one alarm only.
+- No route at all (cs_assault style): the Rebels hunt Special Force; logged.
+
+Out of scope
+- Ghost bots (task 72). Special Force bots (task 70). Rebel weapon choices. Tuning to a win rate (H52).
