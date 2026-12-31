@@ -1,0 +1,14 @@
+===S saferun-neutral 
+TFHOSTAGETEST multiplayer saferun-neutral: ok flags=0x1f (need 0x1f): far: -- (no spot in sight of a zone at 52 to 60 m) | not-seen: a zone within 50 m behind a wall: no run in 6 s, hold why=not-seen | route-long: -- (no spot in sight within 50 m with a route over 75 m on this map) | run: route 37.8 m: started after 0.3 s (limit 9 s), sees the zone: 1 (Live 20.4 s) |  | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
+===S saferun-unsafe 
+TFHOSTAGETEST multiplayer saferun-unsafe: ok flags=0x3f (need 0x3f): fight: a shot within 15 m: no run, hold why=fight | route: a Rebel bot 8 m from the zone goal: no run in 12 s, hold why=route | the Rebel moved away, a Special Force bot in sight at 10 m (no hold): the run started after 0.6 s (limit 7 s), Live 22.9 s | a Rebel in sight 8 m away on the way: phase 4 (2-4 = cover) | the run went on 5.0 s after the Rebel left |  | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
+===S saferun-cower 
+TFHOSTAGETEST multiplayer saferun-cower: ok flags=0xf (need 0xf): cowered after the fight, the run began 9.4 s after the last shot (quiet window 8 s: between 8 and 22 s), no longer cowering: 1 | rescued alone: 1 (rescues 0 -> 1), nobody got a frag: 1
+===S saferun-follow 
+TFHOSTAGETEST multiplayer saferun-follow: ok flags=0x7 (need 0x7): it left its leader after 0.3 s and runs alone (leader 2 kept for the frag), no longer led (the HP bar goes) |  | rescued alone: 1 (rescues 0 -> 1), the leader it left got +1 frag: 1
+===S saferun-follow rejoin 
+TFHOSTAGETEST multiplayer saferun-follow: ok flags=0x1f (need 0x1F): it left its leader after 0.3 s and runs alone (leader 2 kept for the frag), no longer led (the HP bar goes) | the run ended without the rescue: it is led by its Special Force bot again (after=rejoin) | 
+===S zonerun-brave fight 
+TFHOSTAGETEST multiplayer zonerun-brave: no spot in sight of a zone at 52 to 60 m on this map: the out-of-range check is skipped (--)
+TFHOSTAGETEST multiplayer zonerun-brave: quiet for 3.3 s: the run goes on
+TFHOSTAGETEST multiplayer zonerun-brave: ok flags=0x1f (need 0x1f): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: cover (brave, neutral) or scatter (coward), then the run went on
