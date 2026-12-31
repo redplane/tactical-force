@@ -1,0 +1,37 @@
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFDROP weapon_sg552 clip=30 reserve-packed=60 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_tmp clip=30 reserve-packed=30 reserve-left=0 staytime=300 (0 = never)
+TFDROP first: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=2 boxes=2 why=first
+TFZOMBIE select living=6 count=1 picked=2
+TFDROP weapon_mp7 clip=30 reserve-packed=30 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=12 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=5 boxes=2 why=infect
+TFDROP weapon_m3 clip=6 reserve-packed=8 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=24 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=4 boxes=2 why=infect
+TFZOMBIETEST infectdrop before human=1 items=4 pin-out=1 m4-clip=30 reserve556=90 reserve45=60 boxes=6 classic=1
+TFZOMBIETEST ok infectdrop: the human holds the M4A1, the USP and a frag
+TFZOMBIETEST ok infectdrop: the frag in hand has its pin out
+TFDROP weapon_m4a1 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=60 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=1 boxes=2 why=infect
+TFZOMBIETEST ok infectdrop: the infection resolves
+TFZOMBIETEST infectdrop after boxes-near=2 boxes-all=6->8 items=1 live-grenades=0->0
+TFZOMBIETEST infectdrop box class=weapon_m4a1 clip=30 ammo=556nato rounds=90 dist=12
+TFZOMBIETEST infectdrop box class=weapon_hkusp clip=12 ammo=45acp rounds=60 dist=12
+TFZOMBIETEST ok infectdrop: he holds only the knife, armour 0
+TFZOMBIETEST ok infectdrop: no live grenade appeared (the pin went back in, nothing was thrown)
+TFZOMBIETEST ok infectdrop: two weapon boxes appeared within 64 u of him (and no grenade box)
+TFZOMBIETEST ok infectdrop: the M4A1 box holds its loaded rounds and his 5.56 reserve
+TFZOMBIETEST ok infectdrop: the USP box holds its rounds and his .45 ACP reserve
+TFZOMBIETEST ok infectdrop: he keeps no ammunition
+TFZOMBIETEST ok infectdrop: a zombie touching a box takes nothing
+TFDROP box taken: weapon_m4a1 by Sierra
+TFDROP box ammo: 556nato 90 of 90 taken
+TFZOMBIETEST infectdrop pickup human=3 has-m4a1=1 reserve556=90 limit556=-1
+TFZOMBIETEST ok infectdrop: a second human touching the box gets the M4A1
+tf_test_zombie: 11 passed, 0 failed
