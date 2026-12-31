@@ -629,3 +629,207 @@ the shared Zombie files are resolved by whichever lands second.
 ### Open questions (P15cs)
 
 None: all 20 resolved by the human 2026-12-29.
+
+## P15ct: hostage rescue - reversed spawns, zone defence, bots that fire at once, armour like Counter-Strike (APPROVED by the human 2026-12-29) - DONE: F22-F30 merged (tasks 39-47; acceptance task 44, game/primext tf-base-466)
+
+Source: `hostage-rescue-p15ct/goal.md` (15 of 15 questions resolved, decisions H81-H95) and the architect's design
+`hostage-rescue-p15ct/proposal.md`. The human: Q12 "I want the penetration like counter strike"; the TF-only guns "Take the nearest"; "about the
+rest, I approve" (every other default, the overrides of proposal section 6 and the listed test changes). Bots and the hostage round are
+**multiplayer only**; the armour change applies in single-player and multiplayer alike. Every task is built in its own worktree; evidence uses
+the test build, every PR also gets a real-build smoke run; agent runs set `TF_LOADOUT_DIR` to a scratch folder. One task folder per feature,
+acceptance criteria, edge cases and out of scope in each `description.txt`:
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 39 | F22 (P15ct.1) | Bots open fire as soon as they can: no hold for a fire-mode switch, a short burst pause while moving, a fair sight-trace budget with a counter, a guard fires while walking back, a fast first turn (every game play) | As a player with bots, I want a bot that sees an enemy to shoot as soon as its difficulty allows | - | Must |
+| 40 | F23 (P15ct.2) | Armour penetration per weapon as in Counter-Strike (TF-only guns take their nearest twin), and a test-build hit-box overlay | As a player, I want an armoured enemy to die from a believable number of hits | - | Must |
+| 41 | F24 (P15ct.3) | Reversed spawns in a hostage round: Special Force at the hostages, Rebels at random points near the zone (our spawn file, CSDM, points generated at map load and saved, CT spawn; H113), the spawn file tool | As a player, I want Special Force to start at the hostages and escort them to the zone through the Rebels | - | Must |
+| 42 | F25 (P15ct.4) | Rebel bots: zone holders and hunters (ambush, then chase the rescue), the escort routes, the hostage line-of-fire geometry | As a Special Force player, I want Rebels defending the zone and hunting my escort | 41, 39 | Must |
+| 43 | F26 (P15ct.5) | Special Force bots escort the hostages to the zone: leader, escorts ahead, flankers | As a player with Special Force bots, I want them to escort the hostages to the zone, rescue first (H110-H112) | 41, 42, 45, 46 | Must |
+| 44 | F27 (P15ct.6) | Acceptance and documents | As the human, I want every part shown together and the rules written down | 39-43, 45, 46, 47 | Must |
+| 45 | F28 (P15ct.7) | Hostages follow their rescuer strictly: only the Special Force member who called them (no take-over, no gunfight pause or flight while they follow him), on his own path in single file 1.5 m + 1.1 m per place behind him, at his pace with a 4.31 m/s catch-up, never stuck more than 3 s; hand-over to the nearest other Special Force member within 10 m in sight when he dies (H96-H104; added 2026-12-29) | As a Special Force player, I want the hostages I called to stay right behind me on my path until they are rescued | 41 | Must |
+| 46 | F29 (P15ct.8) | Hostages run to the rescue zone when it is safe: a hostage nobody leads (Held or Lost, also cowering) runs by its route (80 / 50 / 30 m by trait, no sight of the zone needed) when it is safe (no fight near, no Rebel seen or near, no Rebel watching the route or the zone), not in the first 10 s, not while a Special Force member it sees is within 20 m; hides or scatters on the way when it is not (H105-H109; added 2026-12-29) | As a Special Force player, I want a hostage nobody leads to run to the zone by itself when it is safe | 41, 45 | Must |
+| 47 | F30 (P15ct.9) | Hit boxes follow the drawn player pose: a shot hits a player where the shooter's screen showed him when he fired (gait layer, upper-body blend, torso twist, cross-fades, at the time his client drew him; bots, NPC shots and single-player at the current pose), a zombie's back box traced again, the engine hull cache replaced (H114; added 2026-12-30) | As a player, I want my shot to hit an enemy exactly where I saw him | 40 | Must |
+
+Parallel lanes (separate worktrees): **39**, **40** and **41** have no dependency and can run at the same time (39 first if only one lane: it is
+the quickest win and every game play gains from it); **45** after 41; **46** after 45; **42** after 41 and 39; **43** after 42, 45 and 46; **47** after 40 (independent of 39 and 41: a parallel lane); **44** last.
+Recommended order (one lane): **39, 40, 41, 45, 46, 42, 43, 47, 44** (47 may run any time after 40).
+
+### F28 (P15ct.7) Hostages follow their rescuer strictly - Must (added 2026-12-29)
+
+Request (human 2026-12-29, verbatim): "I saw that the hostages didnt follow the special force member well. So now, I want them to follow strictly
+to the one who rescued them." With "I only care about the final result", the architect's defaults are the decisions H96-H103 (recorded in
+`hostage-rescue-p15ct/goal.md`); design `45. P15ct.7 Hostages follow their rescuer strictly/architecture-design.md`; acceptance criteria, edge
+cases and out of scope in that folder's `description.txt`. Multiplayer only (the hostage round, H3).
+
+- **User story:** As a Special Force player leading hostages, I want the hostages I called to stay right behind me, on the path I take and at my
+  pace, until they are rescued, so that an escort is not lost to hostages that trail, stall, wander off or get taken by a teammate.
+- **Acceptance (summary):** only the rescuer leads it (another member's call: `taken`, H97); no gunfight pause or flight while it follows him
+  (H98; a flashbang still blinds it); it walks his trail and leaves it only where a hostage cannot go (H99); single file 1.5 m + 1.1 m per place,
+  lag p95 <= 1.5 m and max <= 4 m beyond its place while he moves, closed up within 2 s after he stops (H100); his pace, catch-up 169.6 u/s
+  standing / 56.5 u/s crouched (H101); stuck less than 3 s, never a teleport (H102); a Rebel-led hostage moves the same way but keeps H21 / H22
+  (H103); everything else of the hostage round unchanged.
+- **Hand-over (H104, the human's follow-up answer 2, 2026-12-29):** when the rescuer dies, leaves or changes team, a hostage that was following
+  him follows the nearest other living Special Force member within 10 m in its sight (no roll, every trait, within 2 s of the death); only
+  when nobody qualifies is it Lost and acts by its trait (a coward runs randomly, H70). Stage `strict-handover`, self-test `TestHandover`.
+- **Changed stages (APPROVED):** `tf_test_hostage takeover` and `gunfight-neutral` (the human's follow-up answer 1 confirms them, 2026-12-29).
+- **Dependencies:** after 41; tasks 46 and 43 depend on it (43's leader pacing reads the follower trail lag); task 44 runs its checks.
+
+### F29 (P15ct.8) Hostages run to the rescue zone when it is safe - Must (added 2026-12-29)
+
+Request (human 2026-12-29, verbatim, follow-up answer 4): "I dont see hostages run to the rescue zone when it is safe, I want them to be more
+active". With "I only care about the final result", the architect's defaults are the decisions H105-H109 (recorded in
+`hostage-rescue-p15ct/goal.md`); design `46. P15ct.8 Hostages run to the rescue zone when it is safe/architecture-design.md`; acceptance
+criteria, edge cases and out of scope in that folder's `description.txt`. Multiplayer only (the hostage round, H3).
+
+- **User story:** As a Special Force player in a hostage round, I want a hostage that nobody leads to run to the rescue zone by itself when the
+  way there is safe, and to hide when it is not, so that hostages take part in their own rescue instead of standing still.
+- **Acceptance (summary):** reach by hostage route, 80 m brave / 50 m neutral / 30 m coward, no sight of the zone needed (H105); Held or Lost,
+  also cowering, not following, not blinded, not stopped by its rescuer, not while a Special Force member it sees is within 20 m (H106); safe =
+  no fight within 15 m for 3 / 5 / 8 s, no Rebel seen in that time or within 8 m, no Rebel within 10 m of the route or 12 m of the zone with a
+  line of sight (H107); on the way a fight, a Rebel seen within 15 m or a watched route / held zone sends a brave or neutral to cover and a
+  coward scattering, and the run goes on when safe again; rescued alone with no frag (H108); never in the first 10 s of Live (H109); one
+  `zone-run ... hold why=` line at most every 10 s; everything else of the hostage round unchanged.
+- **Changed tests (APPROVED as a direct consequence of answer 4, flagged for the human's veto):** `TestSeesZone` is replaced by `TestRunReach`
+  and `TestMayRun`; the out-of-range step of `tf_test_hostage zonerun-<trait>` moves beyond the new route reach.
+- **Dependencies:** after 41 and 45; task 43 depends on it (its escorts cover a hostage running alone, H112); task 44 runs its checks.
+
+### F30 (P15ct.9) Hit boxes follow the drawn player pose - Must (added 2026-12-30)
+
+Request: the follow-up of task 40's hit-box overlay finding (the server traced a player's boxes in a different pose from the one drawn:
+legs off by up to 36 u running, arms 7-26 u, head 1-9 u). The human (2026-12-30, verbatim): "Ok, approve"; behind it the complaint "enemies
+are nearly impossible to kill"; defaults, no questions, only the final result. Decision H114 (recorded in `hostage-rescue-p15ct/goal.md`);
+design `47. P15ct.9 Hit boxes follow the drawn player pose/architecture-design.md`; acceptance criteria, edge cases and out of scope in that
+folder's `description.txt`. Single-player and multiplayer (every game play).
+
+- **User story:** As a player, I want my shot to hit an enemy (human or bot) exactly where my screen showed him when I fired, head, chest,
+  arms and legs as drawn, running, crouched or crouch-walking, so that enemies are no longer nearly impossible to kill.
+- **Acceptance (summary):** drawn-vs-traced box gap p90 <= 2 u core / <= 4 u limbs for every stance, human and bot target, 0 and 100 ms
+  shooter latency, n >= 30 per cell, beside the old engine-pose table; the shared pose equals the renderer within 0.05 u; >= 9 of 10 headshots
+  on the drawn head of a running, crouched and crouch-walking target; drawn limbs outside the player box are hit; the ballistic shield
+  unchanged; SP and MP alike (bots, NPCs and SP at the current pose, humans rewound); kill cam on the drawn body; <= 0.5 ms average / 2 ms
+  p99 per server frame with 32 players and fps within 5 %; a zombie's back box traced again; no engine change.
+- **Existing tests:** none changes by design. Only if `tf_test_botaim ray` leaves its +-5 points is the bot aim calibration table
+  (`ModelAccuracy`) re-measured (the approved hit shares stay); any other existing expectation that fails is a stop-and-report to the human,
+  never an edit.
+- **Reported to the human, not changed:** `zombie.mdl` has no head hit group (zombies take no headshots).
+- **Dependencies:** after 40 (merged); independent of 39 and 41; task 44 runs its checks.
+
+### F24 (P15ct.3) addendum: generated Rebel spawn points (H113, added 2026-12-29)
+
+The human (verbatim): "if the spawn point are very few near hostage rescue zone (to spawn Rebel), during the map load, calculate and generate randomly, then update the spawn point for future use". When our spawn file and the CSDM points near a zone give fewer than 8 Rebel points, the map load generates checked points near the zone up to 12 and saves them to `maps/<map>.hostage-spawns.cfg` (marked generated, regenerated when the map changes; a hand-recorded file is never overwritten); the second load reads the file and does not generate again; under 50 ms; log `rebel=zone-gen` plus `file-kind=`; a file is committed only where the generated points look poor in screenshots (check cs_siege at least). Design: task 41 `architecture-design.md` ADDENDUM A; criteria in its `description.txt`.
+
+### F26 (P15ct.5) addendum: rescue first (H110-H112, added 2026-12-29)
+
+The human's follow-up answer 3 (verbatim): "Special force will prioritize rescueing hostage and take them to the rescue zone". While a hostage
+needs rescue no Special Force bot hunts, two of every three spare bots escort (H110); a leader never leaves his route to fight (shoots while
+walking, stops at most 2 s for an enemy within 15 m, never more than 3 m off the route, H111); every hostage that needs rescue gets a fetcher
+within 0.5 s and a hostage running alone gets an escort as cover (H112). Task 43 now depends on 41, 42, 45 and 46.
+
+### Open questions (P15ct)
+
+None: all 15 resolved by the human 2026-12-29.
+
+## P15cu: hostage HP bar, Ghost rebalance, no Special Force snipers in Ghost, ammo bought by calibre (APPROVED by the human 2026-12-30) - DONE: F31-F39 merged (tasks 48-57; acceptance task 56, game/primext tf-base-464)
+
+Source: `p15cu-hostage-hp-ghost-ammo/goal.md` (24 of 24 questions and 6 of 6 sub-questions resolved; hostage decisions H115-H120). The human's
+last answer (verbatim): "7b. Agree, in addition, when the knife hits the shield, the hit shield sound must be emitted. For the rest, defaults are
+ok". Overrides P15cf.6 (ghost shield, ghost without armour), P15cg.4 (no shield for Special Force in Ghost), P15cg.7 (one-hit ghost knife),
+P15cj.1 (70 % shield ghost bots and the shield approach styles), parts of P15cf.10 (ghost bot approach and targets) and P15cr.3 (extra magazines
+per slot). The hostage bar, the Ghost parts and the bots are **multiplayer only**; the ammo packs and the knife-on-shield sound apply in
+**single-player and multiplayer alike**. Every task is built in its own worktree; evidence uses the test build with `TF_LOADOUT_DIR` set to a
+scratch folder; every PR also gets a real-build smoke run. Acceptance criteria, edge cases and out of scope are in each task's
+`description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 48 | F31 (P15cu.1) | Hostage HP bar while a hostage is led: above its head, for the leader's team only (H115-H118, H120) | As a player escorting or guarding a hostage, I want to see how hurt it is | - | Must |
+| 49 | F32 (P15cu.2) | Hostage HP bar in the personal and the final kill cam, by the watcher's team (H119) | As a killed player, I want the replay to show the health of the hostage my team was leading | 48 | Must |
+| 50 | F33 (P15cu.3) | Ghost equipment: no shield for ghosts, ghost armour (loadout and bots), the ghost-bot shield removed | As a ghost, I want armour instead of a shield | - | Must |
+| 51 | F34 (P15cu.4) | Special Force in a Ghost match: the shield allowed again, no sniper or marksman rifle (loadout, pick-up, note) | As a Special Force player in Ghost, I want rifles, shotguns, SMGs and the shield, and nobody sniping ghosts | 50 | Must |
+| 52 | F35 (P15cu.5) | The ghost knife: plain knife damage, x 1.5 from behind (rear 90 degrees); a knife on a shield always plays the shield-hit sound (every game play, SP and MP) | As a ghost, I want a sneak attack from behind to pay off | - | Must |
+| 53 | F36 (P15cu.6) | Ghost bots sneak: attack from behind, never charge a group, flank with the flashbang, mission first, avoid a shield's covered side | As a player against ghost bots, I want them careful and sneaky | 50, 51, 52 | Must |
+| 54 | F37 (P15cu.7) | Ammo packs by calibre: 12 types at 1 point each, kept whatever the guns, carry limit, pick-up, death, profile and wire migration (SP and MP) | As a player, I want to buy ammunition by type for any gun I may use | - | Must |
+| 55 | F38 (P15cu.8) | Ammo packs in the Equipment tab: a card per type, "-" / "+", the "(No gun compatible)" warning | As a player, I want to choose my ammunition in the loadout menu | 54 | Must |
+| 56 | F39 (P15cu.9) | Acceptance and documents | As the human, I want every part shown together and the rules written down | 48-55 | Must |
+
+Parallel lanes (separate worktrees): **48**, **50**, **52** and **54** have no dependency on each other and can start at the same time; **49**
+after 48; **51** after 50 (same Ghost loadout filters); **55** after 54; **53** after 50, 51 and 52; **56** last. Recommended order (one lane):
+**54, 55, 50, 51, 52, 53, 48, 49, 56**. Shared files only (CMake lists, `TACTICAL_FORCE.md`, the loadout catalogue): 50, 51 and 54 all touch the
+loadout filters and should merge one at a time. Tasks 48 and 49 touch the hostage code that the open P15ct tasks 45 and 46 change: start them
+after 45 and 46 merge, or rebase on them.
+
+### F31 (P15cu.1) Hostage HP bar while a hostage is led - Must
+
+- **User story:** As a player whose team leads a hostage, I want to see its health above its head, so that the escort knows when to protect it and
+  the guards know when theirs is in danger.
+- **Acceptance (summary):** a hostage led by a Rebel shows a pale-yellow health bar (P15ca.20 tag look, one bar, no name) to every Rebel (alive,
+  dead, spectating) and a team-less spectator, never to Special Force; led by Special Force the reverse; Held, Going home, Lost, Escaping alone,
+  cowering, rescued or dead: no bar; a take-over moves it in the same frame; the health reaches only the clients allowed (message log per client);
+  drawn only when visible (packet, line of sight, 52 m, not scoped, not flashed); ghosts on cs_ hostage maps lead like any Rebel; MP only.
+
+### F32 (P15cu.2) Hostage HP bar in the kill cam - Must
+
+- **User story:** As a killed player, I want the replay to show the health of a hostage my team was leading, so that I see what happened to it.
+- **Acceptance (summary):** personal and final kill cam: a replayed hostage shows the bar with its recorded health while, at that moment, it was
+  led by the watcher's team; never for a hostage the other team led; a hostage the killer could not see is not in the replay (P15cq.8 unchanged).
+
+### F33 (P15cu.3) Ghost equipment - Must
+
+- **User story:** As a ghost, I want to wear Kevlar or Kevlar + Helmet instead of carrying a shield, so that I survive a little longer but must
+  sneak.
+- **Acceptance (summary):** no ghost (human or bot) spawns with, picks up or is given a shield on any map; a ghost keeps the armour of his loadout;
+  ghost bots get armour by the bot rule; the ghost-bot shield (70 %) and its approach styles are gone; flashbang tactics and concussion immunity
+  unchanged; armour changes nothing in speed, opacity, shadow or sound.
+
+### F34 (P15cu.4) Special Force weapons in a Ghost match - Must
+
+- **User story:** As a Special Force player in Ghost, I want rifles, shotguns, SMGs and the shield, and no sniping, so that the ghosts are fought
+  up close.
+- **Acceptance (summary):** AWP, Scout, AR-10, Dragunov and AUG A3 cleared at spawn (no refund) and never picked up or given (humans, bots, the
+  VIP); a cleared human gets one chat note per map; Special Force humans may carry the shield (loadout, pick-up, armoury; as_ VIP ban kept);
+  Special Force bots never carry a shield; other game plays unchanged.
+
+### F35 (P15cu.5) The ghost knife and the knife on a shield - Must
+
+- **User story:** As a ghost, I want my knife to hurt more from behind, so that a sneak attack pays off; as any player, I want to hear a knife
+  strike a shield.
+- **Acceptance (summary):** the one-hit kill is gone; a ghost's slash / stab on Special Force does the plain knife damage, x 1.5 when he is in the
+  victim's rear 90 degree arc at the hit (a full stab from behind kills a 100 HP armoured player, a slash does not); other knives unchanged; every
+  knife hit a shield stops or reduces (in hand or on the back) plays the shield-hit sound at the contact point, SP and MP, every game play.
+
+### F36 (P15cu.6) Ghost bots sneak and play the mission - Must
+
+- **User story:** As a player against ghost bots, I want them to sneak up from behind, avoid groups, flank with the flashbang and play the
+  mission, so that they are dangerous instead of running straight into the guns.
+- **Acceptance (summary):** ghost bots approach from behind and out of view; never approach while 2 or more Special Force players can see the way
+  in; use the flashbang to flank a held position (cs_ maps included); mission first (as_ the VIP, de_ the bomb, cs_ the escort leader, then any
+  Special Force player), ambush where there is no mission; against a shield holder they go for the uncovered side; measured over bot rounds.
+
+### F37 (P15cu.7) Ammo packs by calibre - Must
+
+- **User story:** As a player, I want to buy ammunition packs by calibre with my loadout points, kept whatever my guns, so that I can carry ammo
+  for my own guns or for a gun I plan to pick up.
+- **Acceptance (summary):** 12 ammo types, 1 point per pack (.338 10, 7.62 NATO 10, 5.56 30, 7.62x39 30, 9 mm 30, .45 ACP 30, 4.6x30 30, 5.7x28
+  30, .357 SIG 26, .50 AE 14, .357 Magnum 12, 12-gauge 8), several packs, the 10-point budget only; packs kept when a gun changes or is removed
+  by a rule; carry limit = free spare magazines + bought rounds; a picked-up gun adds its spare magazines and its own ammo on top; at death the
+  gun drops its type's reserve, unused types vanish; old `primaryMags` / `secondaryMags` and the v4 wire converted (no version change); bots
+  unchanged; SP and MP alike; every gun's ammo type has a pack row (self-test).
+
+### F38 (P15cu.8) Ammo packs in the Equipment tab - Must
+
+- **User story:** As a player, I want a card per ammo type with "-" / "+" and a warning when no gun of mine uses it, so that I choose my ammo
+  easily.
+- **Acceptance (summary):** the two magazine cards are replaced by 12 cards (the loadout's types first), each "5.56 NATO - 30 rounds - 1 point",
+  "-" / "+", "Packs: N", "(No gun compatible)" when neither Primary nor Secondary uses the type; the Primary / Secondary rows read "M4A1 - 2 spare
+  magazines + 60 rounds"; over-budget "+" refused with a reason; read-only in a game.
+
+### F39 (P15cu.9) Acceptance and documents - Must
+
+- **User story:** As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+- **Acceptance (summary):** F31-F38 shown together (Ghost on de_, cs_ and as_ with bots and a human; a hostage round; the loadout menu in SP and
+  MP); `CLAUDE.md`, the agent wiring blocks and `TACTICAL_FORCE.md` updated; real-build smoke run clean.
+
+### Open questions (P15cu)
+
+None: all resolved by the human 2026-12-30.

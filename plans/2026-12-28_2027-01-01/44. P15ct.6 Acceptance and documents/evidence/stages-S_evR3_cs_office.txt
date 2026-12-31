@@ -1,0 +1,52 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=12 map=cs_office file=12 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGE follow-stats ent=18 leader=2 secs=1.1 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.6 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGETEST multiplayer lost-coward: ok checks=0x7f: led, lost, plan started, 3 runs then cower, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (2.9 m from it)
+TFHOSTAGE follow-stats ent=20 leader=2 secs=1.1 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:1.0 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGETEST multiplayer lost-neutral: ok checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (3.0 m from it)
+TFHOSTAGE follow-stats ent=19 leader=2 secs=1.0 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.7 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGE follow-stats ent=19 leader=4 secs=1.1 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.7 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=leader-dead strict=1 samples=0
+TFHOSTAGETEST multiplayer lost-brave: FAIL the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+TFHOSTAGETEST multiplayer blocked: the hostage at node 96, its leader's goal node 150, the blocker (a Special Force bot, not the leader, and a second bot beside it) at (1210 459 -160), the free width there 80 u
+TFHOSTAGETEST blocked: hostage feet (1495 1029 -160) nearest node 96 (wanted 96), leader goal node 150
+TFHOSTAGETEST blocked: ... 2 s: hostage (1380 741 -160) state=following move=run ducked=0 air=0 dist-to-leader=22.3 m blocked=0 waits=0
+TFHOSTAGETEST blocked: ... 4 s: hostage (1225 517 -160) state=following move=run ducked=0 air=0 dist-to-leader=16.5 m blocked=0 waits=0
+TFHOSTAGETEST blocked: ... 6 s: hostage (1212 486 -160) state=following move=run ducked=0 air=0 dist-to-leader=15.8 m blocked=1 waits=0
+TFHOSTAGETEST blocked: ... 8 s: hostage (1212 486 -160) state=following move=stand ducked=0 air=0 dist-to-leader=15.8 m blocked=2 waits=0
+TFHOSTAGETEST blocked: ... 10 s: hostage (1210 504 -160) state=following move=run ducked=0 air=0 dist-to-leader=16.2 m blocked=3 waits=0
+TFHOSTAGETEST blocked: ... 12 s: hostage (1210 487 -160) state=following move=stand ducked=0 air=0 dist-to-leader=15.8 m blocked=4 waits=0
+TFHOSTAGETEST blocked: the blocker leaves after 14 s (hostage 15.8 m from the leader, 4 block events, state following)
+TFHOSTAGETEST blocked: ... 14 s: hostage (1212 374 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=4 waits=0
+TFHOSTAGETEST blocked: ... 16 s: hostage (1023 49 -160) state=following move=run ducked=0 air=0 dist-to-leader=8.1 m blocked=4 waits=0
+TFHOSTAGETEST multiplayer blocked: ok blocker at (1210 459 -160) (free width 80 u): the hostage reached its leader (3.0 m) after 18.2 s, 4 block events, after the blocker left
+TFHOSTAGETEST multiplayer blocked-hostage: the hostage at node 96, its leader's goal node 150, the blocker (a Special Force bot, not the leader) at (1210 459 -160), the free width there 80 u
+TFHOSTAGETEST blocked-hostage: hostage feet (1495 1029 -160) nearest node 96 (wanted 96), leader goal node 150
+TFHOSTAGETEST blocked-hostage: ... 2 s: hostage (1375 747 -160) state=following move=run ducked=0 air=0 dist-to-leader=22.4 m blocked=0 waits=0
+TFHOSTAGETEST blocked-hostage: ... 4 s: hostage (1226 516 -160) state=following move=run ducked=0 air=0 dist-to-leader=16.5 m blocked=0 waits=0
+TFHOSTAGETEST blocked-hostage: ... 6 s: hostage (1209 480 -160) state=following move=run ducked=0 air=0 dist-to-leader=15.7 m blocked=1 waits=0
+TFHOSTAGETEST blocked-hostage: ... 8 s: hostage (1209 480 -160) state=following move=stand ducked=0 air=0 dist-to-leader=15.7 m blocked=2 waits=0
+TFHOSTAGETEST blocked-hostage: ... 10 s: hostage (1210 480 -160) state=following move=run ducked=0 air=0 dist-to-leader=15.7 m blocked=3 waits=0
+TFHOSTAGETEST blocked-hostage: ... 12 s: hostage (1222 480 -160) state=following move=stand ducked=0 air=0 dist-to-leader=15.6 m blocked=4 waits=0
+TFHOSTAGETEST blocked-hostage: ... 14 s: hostage (1214 480 -160) state=following move=run ducked=0 air=0 dist-to-leader=15.6 m blocked=4 waits=0
+TFHOSTAGETEST blocked-hostage: ... 16 s: hostage (1212 480 -160) state=following move=stand ducked=0 air=0 dist-to-leader=15.6 m blocked=6 waits=0
+TFHOSTAGETEST blocked-hostage: ... 18 s: hostage (1223 480 -160) state=following move=run ducked=0 air=0 dist-to-leader=15.6 m blocked=6 waits=0
+TFHOSTAGETEST blocked-hostage: ... 20 s: hostage (1205 448 -160) state=following move=run ducked=0 air=0 dist-to-leader=14.9 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 22 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 24 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 26 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 29 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 31 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 33 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 35 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST blocked-hostage: ... 37 s: hostage (1222 375 -160) state=following move=run ducked=0 air=0 dist-to-leader=13.0 m blocked=7 waits=0
+TFHOSTAGETEST multiplayer blocked-hostage: FAIL the hostage died or is gone
+TFHOSTAGETEST multiplayer link-refused: refused by long-jump: node 24 (-1546 -556 -240) -> node 19 (-1349 -485 -336), the hostage's search finds no route
+TFHOSTAGETEST link-refused: hostage feet (-1546 -556 -240) nearest node 24 (wanted 24), leader goal node 19
+TFHOSTAGETEST link-refused: ... 2 s: hostage (-1546 -556 -240) state=following move=stand ducked=0 air=0 dist-to-leader=5.9 m blocked=0 waits=11
+TFHOSTAGETEST link-refused: ... 4 s: hostage (-1546 -556 -240) state=following move=stand ducked=0 air=0 dist-to-leader=5.9 m blocked=0 waits=23
+TFHOSTAGETEST link-refused: ... 6 s: hostage (-1546 -556 -240) state=following move=run ducked=0 air=0 dist-to-leader=5.9 m blocked=0 waits=40
+TFHOSTAGETEST multiplayer link-refused: ok refused by long-jump: the hostage waited (54 thinks with no route), moved at most 0 u from its start in 8 s, 5.9 m from its leader, airborne=0, still following=1
+TFHOSTAGETEST multiplayer nav-source: ok source=waypoints nodes=357 links=1309 (walk/run/crouch/jump/ladder/swim/drop/crouchjump) hostage-takes=0/851/225/3/0/0/108/0 refused=0/47/11/39/1/0/12/12 refused-by-rule: boost=0 crouch-jump=12 long-jump=38 high-drop=0; nodes: crouch=56 ladder=2 no-hostage=28

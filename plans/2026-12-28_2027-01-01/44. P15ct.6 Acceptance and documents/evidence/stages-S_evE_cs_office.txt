@@ -1,0 +1,18 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=12 map=cs_office file=12 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+TFBOTFLANKTEST stage=check objective=zone leaders/escorts/flankers=2/2/0 (rule for 4 bots in 2 groups: 2/2/0) routes=3 sf-alive=4 ok
+TFBOTFLANKTEST summary pass=1 fail=0
+TFBOTHTEST stage=escort-roles bots=4 leaders=2 escorts=2 flankers=0 (rule for 2 groups: 2 / 2 / 0) routes=3 roles=2:escort/g0 4:leader/g0 6:leader/g1 8:escort/g1  ok
+TFBOTHTEST escort armed: waiting up to 90 s for a leader with followers and an escort 6-12 m ahead of him
+TFBOTHTEST summary pass=1 fail=0
+TFBOTFLANKTEST stage=push no push in an escort plan (H89: nobody holds at a cover spot first) ok
+TFBOTHTEST stage=escort a leader has followers and escort 8 walked 10.5 m ahead of him after 18.2 s ok
+TFBOTHTEST arm-god armed: the Rebel bots take no damage
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST arm-god-sf armed: the Special Force bots take no damage
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST rescue-first armed (part 4, the no-hunt check, runs for 60 s from now beside parts 1 to 3)
+TFBOTHTEST summary pass=2 fail=0
+TFBOTHTEST stage=rescue-first-nohunt samples=464 bots-not-on-a-rescue-role=0 (every 0.5 s for 60 s) ok
+TFBOTHTEST stage=rescue-first-lead-fight no leader with followers walking in 90 s FAIL
+TFBOTHTEST stage=rescue-first-refetch no leader with followers in 90 s FAIL
+TFBOTHTEST rescue-first part=3 hostage=241 put escaping alone, the nearest escort is 15.0 m away

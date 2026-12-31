@@ -1,0 +1,71 @@
+P15cu.7: Ammo packs by calibre (Must)
+
+Feature: F37 (P15cu.7) in features.md, section P15cu.
+Request (human 2026-12-30, verbatim): "Also, in the equipment, instead of using primary ammo, secondary ammo,.. Now, I want a list of ammo type,
+so player can equip, 1 point for all ammo type with quantity depends on type of ammo, for example: 10 for .338, 30 for 5.56, 30 for 9mm, 30 for
+.45 acp. About the rest, i want suggestion"; Q18 "For .57x28, 1 point can only buy 30, not 50"; Q19 "No, 5.56 Nato is still there, so Ak47
+cannot use them. Treat the ammo box is a separate item, so only display a small warning text in ammo box like: (No gun compatible) if both
+secondary and primary cannot use that ammo"; Q21 "No, they wont, the ammo still with player, when they pick up a weapon that can use the ammo,
+beside the backpack ammo goes with weapon, they can see the additional ammo that they bring to the game".
+Source: p15cu-hostage-hp-ghost-ammo/goal.md, APPROVED 2026-12-30; Q16-Q24, Q19a, Q21a. Overrides P15cr.3 (extra magazines per Primary /
+Secondary slot, priced by gun kind; profile keys primaryMags / secondaryMags; wire v4 as the way to buy). P15cr.2 (free spare magazines at
+spawn) stays.
+Depends on: none (the menu is task 55). Shares the loadout code with 50 and 51: merge one at a time.
+Needed by: 55, 56.
+Single-player / multiplayer: both, the same rules (SP/MP parity).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder (scratch profiles, never the human's), run.bat 1600x900, no
+mouse capture; the PR also gets a real-build smoke run.
+
+User story: As a player, I want to spend loadout points on ammunition packs by calibre, kept whatever my guns, so that I carry more ammo for my
+own guns or for a gun I plan to pick up.
+
+Rules (decided)
+- 12 ammo types, each pack costs 1 point: .338 Lapua 10 rounds, 7.62 NATO 10, 5.56 NATO 30, 7.62x39 30, 9x19 mm 30, .45 ACP 30, 4.6x30 30,
+  5.7x28 30, .357 SIG 26, .50 AE 14, .357 Magnum 12, 12-gauge 8. Several packs of a type; no cap but the 10-point budget (shared with guns,
+  grenades and armour); grenades and armour stay as they are.
+- A pack is a separate item of the loadout: changing or removing a gun never drops a pack or gives points back.
+- A type's carry limit for the life = the free spare magazines of the loadout's guns of that type (P15cr.2) + the bought rounds of that type.
+- Packs are never lost: he spawns with every bought pack, also when no gun of his uses it or a rule removed the gun (fy_ / aim_ melee only, the
+  hostage weapon rules, the as_ ban, the Ghost rules), and carries the rounds for the life.
+- A picked-up gun of a type: the pack rounds become its reserve on top of the ammo that came with the gun; the first gun of a type his loadout
+  did not give still raises the limit by its own free spare magazines (P15cr.2, once per weapon class).
+- At death the dropped gun carries his reserve of its own type (pack rounds included); rounds of a type no gun of his uses are not dropped.
+- Old profiles and old clients: each saved extra magazine (primaryMags / secondaryMags) becomes packs of that gun's type giving at least the same
+  rounds (rounded up; always within the budget); the profile is saved in the new form; the server still accepts the old v4 loadout from an
+  older client and converts it the same way; game_shared/tf_version.h is not changed.
+- Bots unchanged (full reserve, buy nothing). A Survivor round's unlimited reserve and a Nemesis round's normal reserve apply as before.
+
+Acceptance criteria
+- AC1 (table and rule for new guns) Given the pure ammo-pack table, then it has exactly the 12 rows above (size and cost 1 each), pinned by a
+  self-test changed only by the human; a self-test fails when any gun's ammo type has no pack row (the rule every new gun follows, written
+  into CLAUDE.md in task 56); the P15cr.3 per-kind extra-magazine prices are gone and their tests changed as a direct consequence (listed in the
+  PR).
+- AC2 (cost and budget) Given loadouts, then cost = guns + grenades x count + armour + packs; an M4A1 (4) + HK USP (2) + 4 packs = 10 is
+  accepted; one more pack is refused with "over 10 points"; a pack count below 0 or a non-number is refused.
+- AC3 (spawn, matching gun) Given an M4A1 and 3 packs of 5.56 (single-player and a listen server), when he spawns, then the M4A1 is loaded (30),
+  the reserve is 60 + 90 = 150, the limit 150; an ammo box or a dropped M4A1 refills him only up to 150; the HUD reserve shows 150.
+- AC4 (shared type) Given an MP5 + Glock 18 and 2 packs of 9 mm, then the 9 mm reserve and limit are 190 + 60 = 250.
+- AC5 (no matching gun) Given an M4A1 and 2 packs of 7.62x39, when he spawns, then he carries 60 rounds of 7.62x39 (limit 60); when he picks
+  up an AK-47 (30 loaded) from a body that carried 60 spare, then his AK reserve is 60 + 60 = 120 (limit 120) and the HUD shows it.
+- AC6 (gun removed by a rule) Given an AWP and 2 packs of .338 on an fy_ map (melee only), on a hostage map as a Rebel (rifles banned) and as
+  Special Force in a Ghost match (sniper ban), then he spawns without the gun but with the 20 .338 rounds, and a picked-up AWP uses them.
+- AC7 (death) Given a dead player with an M4A1 (reserve 150) and 60 rounds of 7.62x39 and no AK, then the dropped M4A1 carries the 150 and no
+  7.62x39 box is left on the floor.
+- AC8 (profiles) Given a scratch profile file with "AK-47, primaryMags 1" and "HK USP, secondaryMags 2", when it loads, then they become 1 pack
+  of 7.62x39 and 1 pack of .45 ACP, the costs fall within 10, and the file is saved in the new form; a file with no packs loads with none.
+- AC9 (old clients) Given an old v4 loadout wire with extra magazines, then the server converts it as AC8 and equips the player; the new wire is
+  refused nowhere by the server; game_shared/tf_version.h unchanged.
+- AC10 (bots and rounds) Bots spawn with the full reserve as before; a Survivor round's survivor keeps an unlimited reserve; Nemesis-round humans
+  get their packs as usual; the VIP's fixed kit is unchanged and he keeps his bought pack rounds (packs are never lost).
+- AC11 (logs and tests) A spawn log line per type with reserve, limit and the bought rounds (`TFMAG` style, both builds); test-build stages
+  covering AC3-AC9 in single-player and on a listen server with bots; every existing magazine and loadout test passes or is changed as listed.
+
+Edge cases
+- A pack of a type whose gun he never finds: the rounds stay unused for the life (no warning in game).
+- A reserve above 254: shown and predicted correctly (the AmmoX short of P15cr.2).
+- A hand-edited profile with an unknown ammo type or a negative count: that entry is refused and the rest loads.
+- Changing the loadout in a game (B key): the new packs apply at the next spawn, like the rest of the loadout.
+
+Out of scope
+- The menu (task 55); new ammo types; changes to the free spare magazines; bot ammunition.

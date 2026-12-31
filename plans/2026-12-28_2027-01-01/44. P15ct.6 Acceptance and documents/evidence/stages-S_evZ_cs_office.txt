@@ -1,0 +1,16 @@
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-file points=12 map=cs_office file=12 csdm=0 gen=0 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST multiplayer zonerun-coward: ok flags=0x13 (need 0x13): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1)
+TFHOSTAGETEST multiplayer zonerun-neutral: ok flags=0x13 (need 0x13): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1)
+TFHOSTAGETEST multiplayer zonerun-brave: ok flags=0x13 (need 0x13): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1)
+TFHOSTAGETEST multiplayer zonerun-coward: fight 1.3 s: phase=5 (coward 5 = scatter, brave / neutral 2-4 = cover) control=escaping 12.0 m from its goal
+TFHOSTAGETEST multiplayer zonerun-coward: ok flags=0x3f (need 0x3f): out of range it stays (coward), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: it scattered and ran into the zone: rescued there (the run going on and the lean statistics are not observable)
+TFHOSTAGETEST multiplayer zonerun-neutral: fight 1.5 s: phase=3 (coward 5 = scatter, brave / neutral 2-4 = cover) control=escaping 13.3 m from its goal
+TFHOSTAGETEST multiplayer zonerun-neutral: quiet for 5.2 s: the run goes on
+TFHOSTAGETEST multiplayer zonerun-neutral: ok flags=0x1f (need 0x1f): out of range it stays (neutral), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: cover (brave, neutral) or scatter (coward), then the run went on
+TFHOSTAGETEST multiplayer zonerun-brave: fight 1.1 s: phase=3 (coward 5 = scatter, brave / neutral 2-4 = cover) control=escaping 12.3 m from its goal
+TFHOSTAGETEST multiplayer zonerun-brave: quiet for 3.4 s: the run goes on
+TFHOSTAGETEST multiplayer zonerun-brave: ok flags=0x1f (need 0x1f): out of range it stays (brave), in range it runs as escaping-alone (not being rescued), it is rescued with no leader (rescues 0 -> 1); the fight: cover (brave, neutral) or scatter (coward), then the run went on

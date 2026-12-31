@@ -1,0 +1,87 @@
+P15ct.6: Acceptance and documents (Must)
+
+Feature: F27 (P15ct.6) in features.md, section P15ct.
+Source: hostage-rescue-p15ct/goal.md, APPROVED by the human 2026-12-29; design hostage-rescue-p15ct/proposal.md section 9; task 45's
+architecture-design.md (H96-H104); task 46's architecture-design.md (H105-H109); task 43's architecture-design.md section 4 (H110-H112);
+task 47's architecture-design.md (H114).
+Depends on: 39-43, 45, 46, 47 (recommended order: 39, 40, 41, 45, 46, 42, 43, 47, 44; this task last)
+Single-player / multiplayer: multiplayer for the bots and the hostage round; single-player too for the armour (P15ct.2) and the hit boxes
+(P15ct.9).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As the human, I want every part shown working together and the rules written down, so that later work keeps them.
+
+Acceptance criteria
+- Natural 5 v 5 Default and Ghost rounds on cs_office, cs_italy, cs_assault and cs_siege with bots and at least one human client (test build)
+  show together: Special Force starting at the hostages and Rebels near the zone, holders at the zone and hunters on the escort routes, the Special
+  Force escort, the time from first sighting to first shot per difficulty (expert about 0.4 s or less) with no mode / burst / budget holds, and the
+  hits to kill an armoured bot per weapon at the Counter-Strike counts; one non-hostage team game play with bots shows the bot fire fixes too.
+- Clean x64 real and test builds; a real-build smoke run with no Host_Error; every self-test passes, `TestNavSourcePriority` included.
+- CLAUDE.md, the agent wiring blocks and `TACTICAL_FORCE.md` updated: the Hostage rescue bullet (the reversed spawns and the Rebel spawn sources,
+  H29 reworded, holders and hunters replacing H37 / H64 / H65 / H79, the escort replacing H68 in hostage rounds, the hold-fire geometry, decisions
+  H81-H95); the "Damage kinds and armour" bullet (per-weapon Counter-Strike armour penetration, the TF-only twins); a new-gun rule "every new gun
+  adds its armour-penetration row, `TestArmourPenetrationTable` fails without it" next to the other new-weapon rules; the bot fire rules (no hold
+  for a mode switch, the moving burst pause per difficulty, the shared trace budget); the spawn file tool. The hostage decisions table gets
+  H81-H95 (in `hostage-rescue-p15ct/proposal.md` or a section 8 like P15cq's).
+- If P15ct.2's hit-box overlay showed a mismatch, the human has been told and a follow-up task is listed.
+
+Added for task 45 (P15ct.7, hostages follow their rescuer strictly, H96-H104)
+- Given the natural Default and Ghost rounds above, then the escorts show hostages following their Special Force rescuer strictly: one
+  `TFHOSTAGE follow-stats` line per follow with lag p95 <= 1.5 m and max <= 4 m beyond its place while the leader moves (outliers explained in
+  the evidence), no `call ... result=taken` follow change, no gunfight pause or flight of a following hostage, no stall longer than 3 s, and small
+  screenshots of a single file of hostages behind a running and a crouching leader.
+- Given the test build, then `tf_test_hostage strict-follow` (walk, run, crouch, mixed; 1-4 followers), `strict-fight`, `strict-takeover`,
+  `strict-stuck`, `strict-jump` and the changed `takeover` and `gunfight-neutral` stages pass on cs_office and cs_italy, and the
+  `tf_hostage_selftest` follow tests pass, together with the other P15ct checks.
+- Documents: the CLAUDE.md and agent wiring "Hostage rescue" bullet, "Call and follow": the followers of a Special Force rescuer walk his
+  trail in single file 1.5 m + 1.1 m per place behind him at his pace (catch-up 4.31 m/s), the graph only where a hostage cannot walk his trail;
+  no take-over while it follows him; no gunfight pause or flight while it follows him; when he dies it follows the nearest other Special Force
+  member within 10 m in its sight, else it is Lost and acts by its trait (H96-H104); the decisions table holds H96-H104.
+- Given the natural rounds above, then a rescuer killed with a teammate within 10 m in sight hands his hostages over (`TFHOSTAGE handover`
+  lines, counted per map), and `tf_test_hostage strict-handover` passes on cs_office and cs_italy.
+
+Added for task 46 (P15ct.8, hostages run to the rescue zone when it is safe, H105-H109)
+- Given the natural Default and Ghost rounds above, then per map the hostage zone runs started, rescued alone and ended unsafe and the
+  `zone-run ... hold why=` counts are reported; at least one hostage is seen running alone to a safe zone (or the evidence explains why none
+  could, from the `hold why=` counts), and no run starts while Rebels hold the zone or watch the way, in the first 10 s of Live, or while a
+  Special Force member it sees is within 20 m.
+- Given the test build, then `tf_test_hostage saferun-<coward|neutral|brave>`, `saferun-unsafe`, `saferun-cower` and the changed
+  `zonerun-<trait> [fight]` stages pass on cs_office and cs_italy, and `TestRunReach`, `TestSafe`, `TestMayRun` and `TestRunReaction` pass.
+- Documents: in the "Hostage rescue" bullet the "Zone run" sentence becomes: a hostage that nobody leads (Held or Lost, also cowering) runs to a
+  rescue zone whose hostage route is at most 80 m (brave) / 50 m (neutral) / 30 m (coward) long when it is safe (no fight within 15 m for 3 / 5
+  / 8 s, no Rebel seen in that time or within 8 m, no Rebel watching the route or within 12 m of the zone), never in the first 10 s of the round
+  and never while a Special Force member it sees is within 20 m; on the way a Rebel seen within 15 m or a fight sends a brave or neutral to cover
+  and a coward scattering (H105-H109); `TACTICAL_FORCE.md` holds the subsection "Hostages run to a safe zone"; the decisions table holds
+  H105-H109.
+
+Added for task 43's rescue first (P15ct.5, H110-H112)
+- Given the natural rounds above, then while a hostage needs rescue no Special Force bot hunts (share of bot-seconds on rescue tasks reported,
+  expected 100 %), leaders walk on while fighting, and Lost hostages are re-fetched (`TFBOTH refetch` counts per map).
+- Documents: the "Bots" part of the "Hostage rescue" bullet states rescue first (no hunt while a hostage needs rescue, two of every three spare
+  bots escort, a leader never leaves his route to fight, the immediate re-fetch and the cover of a hostage running alone); the decisions table
+  holds H110-H112.
+
+Change note (product owner, 2026-12-29): task 45 (P15ct.7) added on the human's request that hostages follow their rescuer strictly;
+"Depends on" now lists 45 and the acceptance run and documents include its checks (the section above).
+
+Change note (product owner, 2026-12-29, second): after the human's follow-up answers 1-4, "Depends on" lists 46 and the acceptance run
+and documents also cover the hand-over H104 (task 45), the safe zone run H105-H109 (task 46) and the rescue-first rules H110-H112 (task 43).
+
+Added for task 47 (P15ct.9, hit boxes follow the drawn player pose, H114)
+- The task-40 criterion "If P15ct.2's hit-box overlay showed a mismatch, the human has been told and a follow-up task is listed" is met by
+  task 47 (the human approved it 2026-12-30); the evidence links task 47's evidence.
+- Given the natural rounds above (after task 47 is merged), then the hits to kill an armoured bot per weapon are taken on the drawn-pose hit
+  boxes, and one natural round per map runs with the test-build shot log: `scripts\hitbox_gap.py` shows p90 <= 2 u for head, chest, stomach
+  and pelvis boxes and <= 4 u for arm and leg boxes for the cells with n >= 30 (stair samples excluded and counted).
+- Given the test build, then `tf_test_hitbox setup`, `memo`, `scope`, `context` and `far` and the `tf_hitbox_selftest` tests pass, together
+  with the other P15ct checks; `tf_test_botaim ray` / `ghost`, the shield, melee, armour and pitch stages pass with their current expectations
+  (only the bot aim calibration table `ModelAccuracy` may have been re-measured by task 47; any other changed expectation is a stop-and-report).
+- Given single-player, then an NPC's shots hit the player's drawn boxes (one check), and the real-build smoke run includes a listen server with
+  a second client.
+- Documents: CLAUDE.md, the agent wiring blocks and `TACTICAL_FORCE.md` hold the "Hit boxes = the drawn pose (P15ct.9)" bullet / section
+  (written by task 47; this task checks they are present and consistent with the rest of P15ct); the decisions table holds H114; the note
+  "zombie.mdl has no head hit group: zombies take no headshots" is listed as reported to the human, not changed.
+
+Change note (product owner, 2026-12-30): task 47 (P15ct.9, hit boxes follow the drawn player pose, F30, H114) added on the human's approval of
+task 40's follow-up; "Depends on" lists 47 and the acceptance run and documents include its checks (the section above).

@@ -1,0 +1,31 @@
+TFHOSTAGE spawngen map=cs_office have=6 target=12 nav-cand=78 samples=512 accepted=6 rej-solid=461 rej-ledge=21 rej-liquid=0 rej-hurt=0 rej-spacing=0 rej-unreachable=0 ms=1.5 seed=1880383808 saved=maps/cs_office.hostage-spawns.cfg why=missing
+TFHOSTAGE spawns swap=1 sf=info_player_deathmatch rebel=zone-gen points=12 map=cs_office file=0 csdm=6 gen=6 ct=0 file-kind=generated nav-source=waypoints
+tf_hostage_selftest: 645 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2371 passed, 0 failed
+tf_nav_selftest: 350 passed, 0 failed
+tf_navmesh_selftest: 233 passed, 0 failed
+TFHOSTAGETEST multiplayer strict-jump: leader walks the hostage route (25 nodes, 109 m) at the run pace with 1 follower(s), strict=1
+TFHOSTAGETEST strict-progress t=1 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.00 m
+TFHOSTAGETEST strict-progress t=6 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.81 m
+TFHOSTAGETEST strict-progress t=11 leader=(1791 812 -124) idx=1/25 final=1 speed=0 lag=0.81 m
+TFHOSTAGETEST strict-start after 12.0 s: the file is not settled (12 s)
+TFHOSTAGETEST strict-progress t=16 leader=(1544 510 -124) idx=3/25 final=1 speed=149 lag=3.16 m
+TFHOSTAGETEST strict-progress t=21 leader=(1174 245 -124) idx=6/25 final=1 speed=148 lag=0.89 m
+TFHOSTAGETEST strict-progress t=26 leader=(934 -320 -124) idx=10/25 final=1 speed=148 lag=0.77 m
+TFHOSTAGETEST strict-progress t=31 leader=(443 -536 -124) idx=13/25 final=1 speed=148 lag=0.86 m
+TFHOSTAGETEST strict-progress t=36 leader=(-223 -502 -124) idx=18/25 final=1 speed=148 lag=0.92 m
+TFHOSTAGETEST strict-progress t=41 leader=(-252 -482 -86) idx=18/25 final=1 speed=44 lag=4.88 m
+TFHOSTAGETEST strict-leader-snap #1 to waypoint 18 at (-475 -520 -244): the leader was held for 2 s at (-252 -504 -86), link style drop, ahead func_breakable at 0 u
+TFHOSTAGETEST strict-progress t=46 leader=(-616 -652 -300) idx=20/25 final=1 speed=151 lag=10.22 m
+TFHOSTAGETEST strict-progress t=51 leader=(-1069 -1048 -300) idx=23/25 final=1 speed=148 lag=26.06 m
+TFHOSTAGETEST strict-progress t=56 leader=(-1191 -1573 -300) idx=25/25 final=0 speed=0 lag=30.94 m
+TFHOSTAGETEST strict-leader-push #1: the leader walks on into the zone (0 of 1 rescued)
+TFHOSTAGETEST strict-progress t=61 leader=(-1203 -1664 -300) idx=25/25 final=0 speed=0 lag=25.54 m
+TFHOSTAGETEST strict-leader-push #2: the leader walks on into the zone (0 of 1 rescued)
+TFHOSTAGE follow-stats ent=19 leader=2 secs=63.5 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=7.1 modes=direct:22.8,trail:4.1,graph:32.7 stalls=4 recover=slide:4,graph-ahead:3,hop:1 why=rescued strict=1 samples=0
+TFHOSTAGETEST STRICTSUM map=cs_office strict=1 stage=strict-jump pace=run n=1 p95=0.00 max=0.00 standmax=0.0 stalls=4 graph=32.7 trail=4.0 direct=22.8 samples=0 ok=1
+TFHOSTAGETEST multiplayer strict-jump: ok strict=1 pace=run n=1 rescued=1: worst p95=0.00 m max=0.00 m longest-stand-behind=0.0 s stalls=4 | f0(p95=0.00 max=0.00 standmax=0.0 stalls=4) | leader-snaps=1 stops-ok=0/0 order-violations=0 crouched-samples=0 rescued=1/1 secs=64 graph-then-trail=1
+TFHOSTAGE follow-stats ent=19 leader=2 secs=1.0 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.7 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=taken-over strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.1 m away)
+TFHOSTAGE follow-stats ent=18 leader=2 secs=1.1 lag-avg=0.00 lag-p95=0.00 lag-max=0.00 stand-behind=0.0 modes=direct:0.0,trail:0.0,graph:0.9 stalls=0 recover=slide:0,graph-ahead:0,hop:0 why=taken-over strict=1 samples=0
+TFHOSTAGETEST multiplayer strict-handover: ok trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (15.2 m away)

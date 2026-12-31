@@ -1,0 +1,87 @@
+P15ct.5: Special Force bots escort the hostages to the zone (Must)
+
+Feature: F26 (P15ct.5) in features.md, section P15ct.
+Source: hostage-rescue-p15ct/goal.md, APPROVED by the human 2026-12-29 (Q9 / H89: default); design hostage-rescue-p15ct/proposal.md D5.
+Follow-up answer 3 (human 2026-12-29, verbatim): "Special force will prioritize rescueing hostage and take them to the rescue zone". Designed as
+decisions H110-H112 ("Rescue first", design section 4, recorded in hostage-rescue-p15ct/goal.md).
+Overrides H68 in hostage rounds (routes from the hostages to the zone instead of to the hostages), makes H49 moot and adds bot-rescue logic beyond
+H52 (asked for by the human); H110 also overrides the P15cq ordering in which a Special Force bot with no hostage task hunted.
+Depends on: 41. P15ct.3 Reversed spawns in a hostage round; 42. P15ct.4 Rebel bots hold the rescue zone and hunt the escort (the escort routes);
+45. P15ct.7 Hostages follow their rescuer strictly (the followers it leads move by those rules; its leader pacing reads their trail lag; a
+hostage handed over by H104 needs no fetch); 46. P15ct.8 Hostages run to the rescue zone when it is safe (its escorts cover a hostage running
+alone, H112). Recommended order: 39, 40, 41, 45, 46, 42, 43, 44.
+Single-player / multiplayer: Multiplayer only (bots and the hostage round exist only in multiplayer).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence: test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder; the PR also gets a real-build smoke run.
+
+User story: As a player with Special Force bots in a hostage round, I want them to take the hostages from where they start and escort them to the
+rescue zone, so that the bots play the escort the reversed spawns create.
+
+Decisions (H110-H112, recorded in hostage-rescue-p15ct/goal.md)
+- H110 Every Special Force bot works for the rescue while a hostage needs it. A hostage needs rescue while it is alive, not rescued and not
+  followed by a Special Force member (Held, Going home, Led by a Rebel, Lost, Escaping alone, or stopped by a rescuer who died). While one exists
+  no Special Force bot hunts or roams after kills; two of every three spare bots (after the leaders) are escorts, the rest flankers, and the
+  flankers' push only clears the leader's way into the zone (they do not chase Rebels who leave the zone area). Only when no hostage needs rescue
+  and none is being led do the bots hunt.
+- H111 A leader never leaves the lead to fight: a bot with followers keeps walking his route to the zone while he fights; he shoots an enemy in
+  sight while moving (the P15ct.1 fire rules), stops for at most 2 s to aim at an enemy within 15 m, never chases, never leaves his route by more
+  than 3 m, never turns back for a kill or a dropped weapon, and walks on the moment the enemy is out of sight or dead. His escorts do the
+  fighting ahead of him. He still waits or goes back for a lagging hostage, never for an enemy.
+- H112 Re-fetch at once: every 0.5 s each hostage that needs rescue gets one fetcher: the nearest escort or flanker of its group by route, else
+  any Special Force bot without followers. The fetcher walks to it and calls it (the normal call and rolls; to a coward or a cowering hostage he
+  walks to 2 m, where the call always works), then leads it as a leader of that group. A hostage running alone to a zone (Escaping alone, task
+  46) gets the nearest escort as its cover: he walks within 5 m of it, between it and the nearest known Rebel, until it is rescued or he calls
+  it (he calls it only when a Rebel is in sight of it). A hostage handed over by H104 needs no fetch: the bot that received it is its leader.
+
+Acceptance criteria
+- Given Special Force bots spawning beside the hostages, then from the first live moment they go to, call (the same rolls as a human, no cheat) and
+  lead the hostages out.
+- Given the round plan of a hostage round, then it is made from each hostage group to the nearest reachable rescue zone over the escort routes
+  (up to 3); one log line `TFBOTFLANK plan objective=zone routes=<n> from=hostages`.
+- Given the roles, then one bot per hostage group leads (the bot that got the followers); of the remaining bots two of every three (rounded so
+  that flankers = remaining / 3, floor) are escorts, dealt over the leaders, who walk the leader's route 6-12 m ahead of him and stop when he
+  lags; the flankers go on routes 2 and 3 and push to the zone to engage its holders when the leader is within 30 m of the zone, or at once when
+  there is only one route (or after waiting 20 s). Log `TFBOTH escort slot= leader= ahead=` (self-test `TestEscortRoles`: 5 bots and 1 group
+  -> 1 leader / 3 escorts / 1 flanker; 5 bots and 3 groups -> 3 / 2 / 0; 10 bots and 1 group -> 1 / 6 / 3; more groups than bots -> every bot a
+  leader; the three numbers always sum to the bots).
+- (H110) Given a hostage that needs rescue, then no Special Force bot has the hunt task (checked every 0.5 s for 60 s in stage `rescue-first`,
+  part 4) and the flankers do not chase a Rebel who leaves the zone area; when no hostage needs rescue and none is led, the plan ends
+  (`TFBOTFLANK end why=no-hostage`) and the bots hunt. Self-test `TestRescueFirst`: `NeedsRescue` for every control state with and without a
+  Special Force follower.
+- (H111) Given a leader with followers and a Rebel bot showing itself 10 m off his route, then he shoots from his route, stands at most 2 s,
+  never leaves the route by more than 3 m and walks on (`TFBOTH lead` positions every 0.5 s; stage `rescue-first`, part 1).
+- (H112) Given a leader killed with no teammate within 10 m (so no hand-over), then within 0.5 s a fetcher is named (`TFBOTH refetch slot= ent=
+  state= dist=`), reaches and calls the Lost hostages and leads them on (stage `rescue-first`, part 2). Given a hostage escaping alone, then an
+  escort covers it (`TFBOTH cover-run slot= ent=`) until it is rescued (part 3). Self-test `TestRescueFirst`: `PickFetcher` prefers a same-group
+  escort over a nearer bot of another group, never picks a bot with followers, skips the dead, ties by index, an empty list gives none.
+- Given a hostage round, then the Special Force bots never hold at a cover spot before pushing (the P15cq.10 hold-and-push stays for the
+  planted-bomb retake of bomb defuse only, unchanged).
+- Given the leader dies, then his following hostages are handed over to a Special Force member within 10 m in sight (H104, task 45), else they
+  are Lost and are re-fetched (H112); given every hostage of a group rescued or dead, then its escorts and flankers join the nearest group with
+  living hostages, and with none left the bots fight on (hunt the Rebels).
+- Given the hostage hold-fire rule, the "Special Force carries no frag" rule and the call / follow rules, then they are unchanged.
+- Given natural 5 v 5 Default rounds on cs_office, cs_italy, cs_assault and cs_siege, then the logs and screenshots show leaders moving the
+  hostages along planned routes toward the zone with escorts ahead and flankers on other routes; the evidence counts rescues, kills per round and
+  round results (no minimum rescue rate is required, H52), the fetches (`refetch`), the hand-overs, and the share of Special Force
+  bot-seconds spent on rescue tasks while a hostage needed rescue (expected 100 %); one Ghost round on a cs_ map with Special Force bots
+  escorting.
+- Self-tests: new `TestEscortRoles`, `TestEscortAction`, `TestRescueFirst`, `TestFlankerPace` and `TestAlongPolyline` pass; the changed `TestBotSplit...` hostage-kind cases and the P15cq.10 flank stages for hostage rounds
+  (approved with the answers) pass; the bomb-defuse flank stages keep passing; the new stages `tf_test_bot_hostage escort` (the roles) and
+  `tf_test_bot_hostage rescue-first` (parts 1-4 above) pass.
+
+Edge cases: one Special Force bot (it leads alone, and fetches the next hostage after a rescue); more hostage groups than bots (the nearest groups first); a hostage that refuses or flees (go
+back for it, as today); no route from the hostages to a zone (the bots fight the Rebels, the hostages stay); a fetcher killed on the way (the next fetcher is named
+within 0.5 s); a leader full at 4 followers while hostages of his group remain (the nearest escort becomes a second caller); a coward or a
+cowering hostage (the fetcher walks to 2 m); Ghost on a cs_ map (Special Force bots
+escort the same way).
+
+Out of scope: Rebel bot behaviour (P15ct.4); the bomb-defuse retake; hostage obedience and traits; tuning for a target rescue rate.
+
+Change note (product owner, 2026-12-29): "Depends on" now also lists task 45 (P15ct.7, strict follow, H96-H103), added on the human's
+request that hostages follow their rescuer strictly; the escort bots lead hostages that follow by those rules. Nothing else changed.
+
+Change note (product owner, 2026-12-29): the human's follow-up answer 3 ("Special force will prioritize rescueing hostage and take them to the
+rescue zone") adds decisions H110-H112 (rescue first: no hunting while a hostage needs rescue, two of every three spare bots as escorts, a leader
+who fights without leaving his route, an immediate re-fetch and the cover of a hostage running alone) with their acceptance criteria, the new
+self-tests and the stage `rescue-first`; "Depends on" now also lists task 46 (P15ct.8, the zone run; H112 covers a hostage running alone) and
+notes the hand-over H104 of task 45. Recommended order 39, 40, 41, 45, 46, 42, 43, 44.
