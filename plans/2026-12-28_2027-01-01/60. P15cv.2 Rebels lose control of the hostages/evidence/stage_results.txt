@@ -1,0 +1,14 @@
+# P15cv.2 evidence (test build, cs_office, 6 bots + human host, TF_LOADOUT_DIR = scratch folder)
+tf_hostage_selftest: 574 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2376 passed, 0 failed
+
+# tf_test_hostage stages (p15cv2_stages.cfg; control rerun with p15cv2_control.cfg after fixing a DevResetCall inside the test itself)
+TFHOSTAGETEST multiplayer weapons: ok default rules wrong=0            (Rebel: no frag in loadout or pick-up, no flashbang; Special Force: frag allowed)
+TFHOSTAGETEST multiplayer fragban: ok default rules wrong=0
+TFHOSTAGETEST multiplayer rebel-use: ok a Rebel's Use at 3 m: ignored, at 10 m: ignored, control=held
+TFHOSTAGETEST multiplayer control: ok checks=0x3ff                      (Rebel Use ignored at 1.5 m / 10 m / on a Special Force-led / on a Lost hostage; SF call leads; leader dead -> Lost; second SF member takes it; the zone rescues it)
+TFHOSTAGETEST multiplayer radar: ok 0 of 13 rows wrong
+TFHOSTAGETEST multiplayer hpbar: ok 0 of 40 reads wrong                 (a Rebel receiver never gets an entry; bots get 0 TFHostHP messages)
+TFHOSTAGETEST multiplayer sffrag: ok                                    (landing 3 m from a hostage held: hostage-in-radius; landing far from every hostage: thrown)
+TFHOSTAGETEST multiplayer lost-coward: ok checks=0x3f                   (stays Lost with a Rebel near it for 10 s, never sent home)
+TFHOSTAGETEST multiplayer lost-neutral: ok checks=0x3f
