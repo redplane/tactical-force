@@ -1,0 +1,16 @@
+P15ct.10 Hostages never stall and keep up with their leader
+
+What
+A follow-up to the P15ct hostage rescue batch (task 44 acceptance, tasks 45 and 46). Two defects of the strict follow (H96-H104) remain:
+1. A hostage can stand still for minutes. In `tf_test_hostage lead` on cs_italy (1 run in 5) a hostage stood from 35 s to 150 s at (-381 -1076 -152), 25.5 m from its leader, at the top of a 78 u drop: the stuck ladder logged slide, graph-ahead and hop (3.0 s) and then nothing. The never-stuck recovery gives up.
+2. In natural 5 v 5 bot rounds the hostages lag far behind a bot leader (median per-follow p95 2.5 to 16 m, the worst max 80 m on cs_assault) and stall (9 `hop` recoveries in 5 rounds on cs_office). Known causes (task 45): one-at-a-time doors, ledges and stairs that both the straight walk and the trail refuse (the fall back to the route walk costs about 0.6 s), a test leader held by a wall, stranded hostages on cs_assault.
+
+Why
+H96-H104 (goal.md of hostage-rescue-p15ct): a hostage follows its rescuer strictly, is never stuck for more than 3 s, its lag is at most 1.5 m (p95) and 4 m (max). The human accepted the task 44 acceptance with these two items reported, and asked for them to be fixed ("hostages never stall and keep up with their leader"). Human-approved, no approval gates.
+
+Acceptance criteria
+AC1  The cs_italy ledge stall is reproduced by a deterministic stage and fixed: a hostage put at (-381 -1076 -152) while its leader stands at the zone reaches the leader (is rescued) and is never without a new recovery attempt for more than 3 s.
+AC2  The stuck ladder has no last rung that stops: every 3 s without progress starts a new round of attempts (slide, graph or rejoin the trail, hop or rejoin), a hostage that has no way back by the route walk walks back to the rescuer's trail, steps off a ledge or hops a step as the trail does. No teleport, ever (H99). A pure rule with self-tests.
+AC3  In natural 5 v 5 bot rounds (Default, cs_office, cs_italy, cs_assault, cs_siege, the method of task 44) the follow lag and the stalls are lower than before: the median per-follow p95, the share of follows within p95 <= 1.5 m and max <= 4 m, the worst max, the `hop` recoveries and the stand-behind seconds are measured before and after and reported honestly.
+AC4  The strict-* stages and every existing hostage rule (CLAUDE.md, H1-H114) keep working; every change to an existing rule is listed. Waypoints always win (`TestNavSourcePriority`).
+AC5  Real build smoke run on the final merged source; evidence in `evidence.md`.

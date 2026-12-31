@@ -1,0 +1,163 @@
+=== suiteA_a (map ch=off mode=hostage-rescue map=cs_office)
+  call-brave: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  call-neutral: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  call-coward: ok crosshair=1 | 10 m roll 0.99: yield following=0 | 10 m roll 0.00: yield following=0 | 1.7 m roll 0.99: follow following=1
+  stop: ok followed=1, second Use: stop, then following=0 state=yielding move=stand
+  lock: ok t=0 roll 0.99: roll-failed (lock 5.0 s); t=4.0 roll 0.00: locked following=0; t=5.1 roll 0.00: follow following=1
+  rebel-use: ok a Rebel's Use: scared, state=scared following=0
+  takeover: ok first leader=1, second member (1.7 m) while it follows the first: taken (still the first's, no lock: 1), the first's second Use: stop, then the second member: follow, leader now 3 (the second member is 3)
+  gunfight-coward: ok after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=1 moved=44 u hidden=1; Use at 1.7 m: follow, then following=1 cowering=0
+  gunfight-neutral: ok following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: gunfight; 5 s later: state=following paused=0
+=== suiteA_b (map tch=off mode=hostage-rescue map=cs_italy)
+  call-brave: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  call-neutral: ok crosshair=1 | 10 m roll 0.99: roll-failed following=0 | 10 m roll 0.00: follow following=1 | 1.7 m roll 0.99: follow following=1
+  call-coward: ok crosshair=1 | 10 m roll 0.99: yield following=0 | 10 m roll 0.00: yield following=0 | 1.7 m roll 0.99: follow following=1
+  stop: ok followed=1, second Use: stop, then following=0 state=yielding move=stand
+  lock: ok t=0 roll 0.99: roll-failed (lock 5.0 s); t=4.0 roll 0.00: locked following=0; t=5.1 roll 0.00: follow following=1
+  rebel-use: ok a Rebel's Use: scared, state=scared following=0
+  takeover: ok first leader=1, second member (1.7 m) while it follows the first: taken (still the first's, no lock: 1), the first's second Use: stop, then the second member: follow, leader now 3 (the second member is 3)
+  gunfight-coward: FAIL after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=0 moved=0 u hidden=0; Use at 1.7 m: follow, then following=1 cowering=0
+  gunfight-neutral: ok following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: gunfight; 5 s later: state=following paused=0
+=== suiteA_c (map tch=off mode=hostage-rescue map=cs_siege)
+  call-brave: FAIL no clear spot
+  call-neutral: FAIL no clear spot
+  call-coward: FAIL no clear spot
+  stop: FAIL no clear spot
+  lock: FAIL no clear spot
+  rebel-use: ok a Rebel's Use: scared, state=scared following=0
+  takeover: FAIL no clear spot
+  gunfight-coward: FAIL after 1 s: state=cowering cowering=1; at cover: state=cowering hasCover=0 moved=0 u hidden=1; Use at 1.7 m: follow, then following=1 cowering=0
+  gunfight-neutral: FAIL following=1, a gunfight 8 m away: state=paused paused=1 move=stand; a call during it: (no caller); 5 s later: state=following paused=0
+=== suite2_a (map ch=off mode=hostage-rescue map=cs_office)
+  doorway: ok followed=1, the leader walked into it: it moved 25 u, 25 u of it to the side (a 32 u step-aside); leader speed (-120 -0) at (1759 695) hostage at (1729 695)
+  leader-duck: ok the leader ducked: the hostage ducked=1 (sequence 19, role 1); the leader stood: the hostage ducked=0 leaderDuck=0
+  link-crouch: ok link 64 -> 63, leader goal node 63: the hostage arrived 2.6 m from its leader after 5.6 s; ducked=1 airborne=0 (route nodes 7)
+  link-drop: ok link 255 -> 75, leader goal node 76: the hostage arrived 2.6 m from its leader after 1.6 s; ducked=0 airborne=1 (route nodes 3)
+  link-jump: FAIL link 230 -> 225: after 45 s the hostage is 13.8 m from its leader, state=following move=stand ducked=0 airborne=1 (needed time in the air)
+  link-refused: ok refused by long-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 5.9 m from its leader, airborne=0, still following=1
+  blocked: ok blocker at (1210 459 -160) (free width 80 u): the hostage reached its leader (2.8 m) after 19.2 s, 5 block events, after the blocker left
+  blocked-hostage: FAIL a standing hostage in the narrowest spot (80 u wide) at (1210 459 -160): the hostage did not reach its leader (15.7 m) after 45.0 s, 18 block events, 0 yields (blocker alive=1)
+  lost-neutral: ok checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (2.9 m from it)
+=== suite2_b (map tch=off mode=hostage-rescue map=cs_italy)
+  doorway: ok followed=1, the leader walked into it: it moved 39 u, 39 u of it to the side (a 32 u step-aside); leader speed (-120 -0) at (929 2384) hostage at (899 2384)
+  leader-duck: ok the leader ducked: the hostage ducked=1 (sequence 18, role 6); the leader stood: the hostage ducked=0 leaderDuck=0
+  link-crouch: ok link 183 -> 187, leader goal node 187: the hostage arrived 2.9 m from its leader after 4.5 s; ducked=1 airborne=0 (route nodes 5)
+  link-drop: ok link 339 -> 241, leader goal node 374: the hostage arrived 2.9 m from its leader after 1.7 s; ducked=0 airborne=1 (route nodes 3)
+  link-jump: ok link 423 -> 294, leader goal node 286: the hostage arrived 3.0 m from its leader after 1.4 s; ducked=0 airborne=1 (route nodes 4)
+  link-refused: ok refused by crouch-jump: the hostage waited (64 thinks with no route), moved at most 0 u from its start in 8 s, 3.4 m from its leader, airborne=0, still following=1
+  blocked: ok blocker at (938 2115 0) (free width 80 u): the hostage reached its leader (2.9 m) after 21.6 s, 4 block events, after the blocker left
+  blocked-hostage: ok a standing hostage in the narrowest spot (80 u wide) at (938 2115 0): the hostage reached its leader (2.9 m) after 26.5 s, 3 block events, 1 yields (blocker alive=1)
+  lost-neutral: ok checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (2.9 m from it)
+=== suite2_c (map tch=off mode=hostage-rescue map=cs_siege)
+  doorway: ok followed=1, the leader walked into it: it moved 39 u, 39 u of it to the side (a 32 u step-aside); leader speed (-120 -0) at (3643 -502) hostage at (3613 -502)
+  leader-duck: FAIL the leader ducked: the hostage ducked=0 (sequence 10, role 1); the leader stood: the hostage ducked=0 leaderDuck=0
+  link-crouch: FAIL link 155 -> 156: after 45 s the hostage is 0.7 m from its leader, state=following move=stand ducked=0 airborne=1 (needed a crouch)
+  link-drop: ok link 160 -> 86, leader goal node 85: the hostage arrived 2.8 m from its leader after 1.8 s; ducked=0 airborne=1 (route nodes 3)
+  link-jump: ok link 370 -> 371, leader goal node 375: the hostage arrived 3.0 m from its leader after 1.4 s; ducked=0 airborne=1 (route nodes 5)
+  link-refused: FAIL no clear spot for the leader at node 118
+  blocked: ok blocker at (1659 -610 -64) (free width 64 u): the hostage reached its leader (3.0 m) after 19.5 s, 4 block events, after the blocker left
+  blocked-hostage: ok a standing hostage in the narrowest spot (64 u wide) at (1659 -610 -64): the hostage reached its leader (2.8 m) after 15.1 s, 3 block events, 1 yields (blocker alive=1)
+  lost-neutral: FAIL checks=0x57: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (1.1 m from it)
+=== suite3_a (map ch=off mode=hostage-rescue map=cs_office)
+  lost-neutral: ok checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (2.9 m from it)
+  lost-brave: FAIL the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+  lead-round: FAIL winner=draw why= hostages=4 alive=4 rescued=0 dead=0 killer=0
+  lead: FAIL rescued=0 after 70.5 s, the leader's frags 0 -> 0, rescued-count=0 alive=4, longest still behind its place 3.7 s (limit 6 s)
+  strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=1.00 m max=4.67 m longest-stand-behind=1.0 s stalls=4 | f0(p95=1.00 max=4.67 standmax=1.0 stalls=0) f1(p95=0.50 max=3.25 standmax=0.7 stalls=3) f2(p95=0.25 max=2.12 standmax=0.0
+  strict-follow: ok strict=1 pace=mixed n=3 rescued=3: worst p95=1.25 m max=2.05 m longest-stand-behind=0.0 s stalls=4 | f0(p95=0.85 max=0.85 standmax=0.0 stalls=0) f1(p95=0.50 max=1.31 standmax=0.0 stalls=3) f2(p95=1.25 max=2.05 standmax=0.0
+  strict-follow: FAIL strict=1 pace=crouch n=2 rescued=2: worst p95=2.25 m max=3.88 m longest-stand-behind=1.0 s stalls=5 | f0(p95=2.25 max=3.88 standmax=1.0 stalls=1) f1(p95=1.50 max=2.57 standmax=0.1 stalls=4) | leader-snaps=0 stops-ok=0/0 
+=== suite3_b (map tch=off mode=hostage-rescue map=cs_italy)
+  lost-neutral: ok checks=0x7f: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (3.0 m from it)
+  lost-brave: FAIL the hostage died or is gone (a new round started: the stage kills Special Force bots, keep one alive)
+  lead: ok rescued=1 after 36.1 s, the leader's frags 0 -> 1, rescued-count=1 alive=3, longest still behind its place 0.3 s (limit 6 s)
+  lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+  lead: ok rescued=1 after 34.8 s, the leader's frags 4 -> 5, rescued-count=1 alive=3, longest still behind its place 5.1 s (limit 6 s)
+  lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+  lead: ok rescued=1 after 30.2 s, the leader's frags 8 -> 9, rescued-count=1 alive=3, longest still behind its place 2.4 s (limit 6 s)
+  lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+  strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=4.00 m max=4.89 m longest-stand-behind=0.6 s stalls=2 | f0(p95=1.00 max=1.94 standmax=0.2 stalls=0) f1(p95=4.00 max=4.89 standmax=0.6 stalls=2) f2(p95=0.25 max=1.94 standmax=0.0
+  strict-follow: FAIL strict=1 pace=mixed n=3 rescued=3: worst p95=1.50 m max=2.04 m longest-stand-behind=0.7 s stalls=7 | f0(p95=1.25 max=1.25 standmax=0.7 stalls=1) f1(p95=0.50 max=1.25 standmax=0.0 stalls=3) f2(p95=1.50 max=2.04 standmax=0
+  strict-follow: ok strict=1 pace=crouch n=2 rescued=2: worst p95=1.25 m max=1.48 m longest-stand-behind=0.0 s stalls=2 | f0(p95=1.25 max=1.44 standmax=0.0 stalls=0) f1(p95=1.25 max=1.48 standmax=0.0 stalls=2) | leader-snaps=1 stops-ok=0/0 or
+=== suite3_c (map tch=off mode=hostage-rescue map=cs_siege)
+  lost-neutral: FAIL checks=0x57: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (1.2 m from it)
+  lost-brave: FAIL checks=0x1d7: led, lost, plan started, cover within 15 m of the death spot, stays for the far or unaimed Rebel, home for the near / seen / aiming one, Held at its spot (0.9 m from it), re-called and lost again
+  lead-round: FAIL winner=draw why= hostages=4 alive=4 rescued=0 dead=0 killer=0
+  lead: FAIL rescued=0 after 70.5 s, the leader's frags 0 -> 0, rescued-count=0 alive=4, longest still behind its place 0.3 s (limit 6 s)
+  strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=1.00 m max=5.57 m longest-stand-behind=2.9 s stalls=2 | f0(p95=1.00 max=1.40 standmax=0.0 stalls=0) f1(p95=1.00 max=5.57 standmax=1.6 stalls=2) f2(p95=0.25 max=2.24 standmax=2.9
+  strict-follow: ok strict=1 pace=mixed n=3 rescued=3: worst p95=1.50 m max=2.94 m longest-stand-behind=0.0 s stalls=0 | f0(p95=1.00 max=1.51 standmax=0.0 stalls=0) f1(p95=0.50 max=1.46 standmax=0.0 stalls=0) f2(p95=1.50 max=2.94 standmax=0.0
+  strict-follow: FAIL strict=1 pace=crouch n=2 rescued=0: worst p95=1.00 m max=2.82 m longest-stand-behind=0.1 s stalls=1 | f0(p95=1.00 max=2.82 standmax=0.1 stalls=0) f1(p95=0.50 max=2.17 standmax=0.0 stalls=1) | leader-snaps=1 stops-ok=0/0 
+=== s2_cs_office (map ch=off mode=hostage-rescue map=cs_office)
+  lead: ok rescued=1 after 35.9 s, the leader's frags 0 -> 1, rescued-count=1 alive=3, longest still behind its place 1.6 s (limit 6 s)
+  lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+  strict-follow: ok strict=1 pace=walk n=4 rescued=4: worst p95=1.00 m max=1.46 m longest-stand-behind=0.0 s stalls=9 | f0(p95=0.75 max=1.46 standmax=0.0 stalls=0) f1(p95=0.00 max=0.00 standmax=0.0 stalls=7) f2(p95=1.00 max=1.31 standmax=0.0 
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=5.25 m max=6.33 m longest-stand-behind=0.1 s stalls=1 | f0(p95=5.25 max=6.33 standmax=0.1 stalls=1) f1(p95=0.50 max=0.98 standmax=0.0 stalls=0) | fight 10 s: p95=1.00 m max=1.02 m
+  strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=9.28 m max=9.28 m longest-stand-behind=0.0 s stalls=2 | f0(p95=9.28 max=9.28 standmax=0.0 stalls=2) | body on trail point 16 (a corridor 204 u wide), the follower put 1 m before i
+  strict-takeover: ok first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second member's call after the stop: follow (follows him: 1)
+  strict-handover: ok trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (3.8 m away)
+  strict-handover: ok trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control=lost lost-plan-started=1 plan=cover (12.3 m away)
+=== s2_cs_italy (map tch=off mode=hostage-rescue map=cs_italy)
+  lead-round: FAIL winner=draw why= hostages=4 alive=4 rescued=0 dead=0 killer=0
+  lead: FAIL rescued=0 after 120.5 s, the leader's frags 0 -> 0, rescued-count=0 alive=4, longest still behind its place 0.4 s (limit 6 s)
+  lead: ok rescued=1 after 26.6 s, the leader's frags 0 -> 1, rescued-count=1 alive=3, longest still behind its place 3.9 s (limit 6 s)
+  lead-round: ok winner=sf why=hostages-rescued hostages=4 alive=0 rescued=4 dead=0 killer=0
+  lead-round: FAIL winner=draw why= hostages=4 alive=4 rescued=0 dead=0 killer=0
+  lead: FAIL rescued=0 after 120.5 s, the leader's frags 4 -> 4, rescued-count=0 alive=4, longest still behind its place 0.4 s (limit 6 s)
+  strict-follow: ok strict=1 pace=walk n=4 rescued=4: worst p95=0.00 m max=0.00 m longest-stand-behind=0.0 s stalls=11 | f0(p95=0.00 max=0.00 standmax=0.0 stalls=1) f1(p95=0.00 max=0.00 standmax=0.0 stalls=4) f2(p95=0.00 max=0.00 standmax=0.0
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=3.00 m max=4.13 m longest-stand-behind=0.1 s stalls=1 | f0(p95=3.00 max=4.13 standmax=0.1 stalls=0) f1(p95=0.25 max=0.65 standmax=0.0 stalls=1) | fight 10 s: p95=0.59 m max=0.59 m
+  strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=9.59 m max=9.59 m longest-stand-behind=1.0 s stalls=3 | f0(p95=9.59 max=9.59 standmax=1.0 stalls=3) | body on trail point 16 (a corridor 131 u wide), the follower put 1 m before i
+  strict-jump: ok strict=1 pace=run n=1 rescued=1: worst p95=1.50 m max=2.96 m longest-stand-behind=0.3 s stalls=0 | f0(p95=1.50 max=2.96 standmax=0.3 stalls=0) | leader-snaps=0 stops-ok=0/0 order-violations=0 crouched-samples=0 rescued=1/1 s
+  strict-takeover: ok first call: followed=1 | second member's call while it follows the first: taken (still the first's: 1) | the first's second Use: stop | the second member's call after the stop: follow (follows him: 1)
+  strict-handover: ok trait=brave variant=near, in sight: the rescuer was killed, the second member within 10 m in sight: following the second member=1 control=led-sf lost-plan-started=0 plan=cover (2.3 m away)
+  strict-handover: ok trait=neutral variant=far, out of sight: the rescuer was killed, the second member 12 m or more away out of sight: following the second member=0 control=lost lost-plan-started=1 plan=cover (7.5 m away)
+=== bcells_a (map ch=off mode=hostage-rescue map=cs_office)
+  strict-follow: ok strict=1 pace=run n=3 rescued=3: worst p95=1.25 m max=2.37 m longest-stand-behind=0.2 s stalls=5 | f0(p95=1.00 max=1.51 standmax=0.0 stalls=0) f1(p95=1.25 max=2.29 standmax=0.2 stalls=4) f2(p95=0.75 max=2.37 standmax=0.0 s
+  strict-follow: FAIL strict=1 pace=mixed n=3 rescued=3: worst p95=2.25 m max=3.52 m longest-stand-behind=0.3 s stalls=7 | f0(p95=2.00 max=3.52 standmax=0.3 stalls=0) f1(p95=2.00 max=3.15 standmax=0.1 stalls=5) f2(p95=2.25 max=3.00 standmax=0
+  strict-follow: FAIL strict=1 pace=crouch n=2 rescued=2: worst p95=1.75 m max=3.58 m longest-stand-behind=0.1 s stalls=5 | f0(p95=1.75 max=3.58 standmax=0.1 stalls=1) f1(p95=1.50 max=2.91 standmax=0.0 stalls=4) | leader-snaps=0 stops-ok=0/0 
+  strict-follow: FAIL strict=1 pace=walk n=4 rescued=4: worst p95=14.25 m max=18.04 m longest-stand-behind=1.7 s stalls=15 | f0(p95=1.25 max=2.65 standmax=0.4 stalls=0) f1(p95=14.25 max=18.04 standmax=1.7 stalls=9) f2(p95=1.75 max=3.57 standm
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=5.50 m max=6.60 m longest-stand-behind=0.1 s stalls=1 | f0(p95=5.50 max=6.60 standmax=0.1 stalls=1) f1(p95=1.00 max=1.49 standmax=0.0 stalls=0) | fight 10 s: p95=1.25 m max=1.39 m
+  strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=9.33 m max=9.33 m longest-stand-behind=0.0 s stalls=2 | f0(p95=9.33 max=9.33 standmax=0.0 stalls=2) | body on trail point 16 (a corridor 204 u wide), the follower put 1 m before i
+  link-crouch: ok link 64 -> 63, leader goal node 63: the hostage arrived 2.6 m from its leader after 5.6 s; ducked=1 airborne=0 (route nodes 7)
+  link-drop: ok link 255 -> 75, leader goal node 76: the hostage arrived 2.7 m from its leader after 1.5 s; ducked=0 airborne=1 (route nodes 3)
+=== bcells_b (map tch=off mode=hostage-rescue map=cs_italy)
+  strict-follow: ok strict=1 pace=run n=3 rescued=3: worst p95=1.50 m max=2.05 m longest-stand-behind=0.0 s stalls=2 | f0(p95=1.49 max=1.49 standmax=0.0 stalls=0) f1(p95=1.22 max=1.22 standmax=0.0 stalls=2) f2(p95=1.50 max=2.05 standmax=0.0 s
+  strict-follow: FAIL strict=1 pace=mixed n=3 rescued=3: worst p95=4.50 m max=7.02 m longest-stand-behind=2.6 s stalls=1 | f0(p95=1.50 max=1.98 standmax=0.3 stalls=0) f1(p95=4.50 max=7.02 standmax=0.8 stalls=1) f2(p95=1.25 max=2.56 standmax=2
+  strict-follow: FAIL strict=1 pace=crouch n=2 rescued=2: worst p95=5.75 m max=6.36 m longest-stand-behind=1.7 s stalls=4 | f0(p95=5.75 max=6.36 standmax=1.7 stalls=0) f1(p95=5.50 max=6.09 standmax=1.5 stalls=4) | leader-snaps=1 stops-ok=0/0 
+  strict-follow: ok strict=1 pace=walk n=4 rescued=4: worst p95=1.00 m max=2.17 m longest-stand-behind=0.3 s stalls=5 | f0(p95=1.00 max=2.07 standmax=0.3 stalls=0) f1(p95=0.75 max=2.17 standmax=0.0 stalls=3) f2(p95=0.25 max=1.31 standmax=0.0 
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=3.00 m max=4.06 m longest-stand-behind=0.1 s stalls=1 | f0(p95=3.00 max=4.06 standmax=0.1 stalls=0) f1(p95=0.50 max=0.96 standmax=0.0 stalls=1) | fight 10 s: p95=0.75 m max=0.84 m
+  strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=9.56 m max=9.56 m longest-stand-behind=0.3 s stalls=2 | f0(p95=9.56 max=9.56 standmax=0.3 stalls=2) | body on trail point 16 (a corridor 131 u wide), the follower put 1 m before i
+  link-crouch: ok link 183 -> 187, leader goal node 187: the hostage arrived 2.9 m from its leader after 4.5 s; ducked=1 airborne=0 (route nodes 5)
+  link-drop: ok link 339 -> 241, leader goal node 374: the hostage arrived 2.9 m from its leader after 1.7 s; ducked=0 airborne=1 (route nodes 3)
+=== bcells_c (map tch=off mode=hostage-rescue map=cs_siege)
+  strict-follow: ok strict=1 pace=run n=3 rescued=3: worst p95=1.00 m max=3.46 m longest-stand-behind=0.7 s stalls=2 | f0(p95=1.00 max=1.75 standmax=0.0 stalls=0) f1(p95=1.00 max=1.30 standmax=0.0 stalls=1) f2(p95=0.75 max=3.46 standmax=0.7 s
+  strict-follow: FAIL strict=1 pace=mixed n=3 rescued=2: worst p95=16.00 m max=69.27 m longest-stand-behind=1.3 s stalls=7 | f0(p95=1.50 max=5.14 standmax=1.0 stalls=2) f1(p95=1.50 max=2.00 standmax=0.3 stalls=2) f2(p95=16.00 max=69.27 standm
+  strict-follow: FAIL strict=1 pace=walk n=4 rescued=4: worst p95=4.00 m max=7.46 m longest-stand-behind=0.6 s stalls=8 | f0(p95=4.00 max=6.87 standmax=0.6 stalls=3) f1(p95=0.75 max=1.74 standmax=0.3 stalls=1) f2(p95=2.25 max=7.46 standmax=0.
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=3.25 m max=4.02 m longest-stand-behind=0.1 s stalls=3 | f0(p95=3.25 max=4.02 standmax=0.1 stalls=1) f1(p95=0.00 max=0.00 standmax=0.0 stalls=2) | fight 10 s: p95=0.75 m max=0.98 m
+  strict-stuck: FAIL strict=1 pace=walk n=1 rescued=0: worst p95=10.00 m max=10.00 m longest-stand-behind=0.6 s stalls=1 | f0(p95=10.00 max=10.00 standmax=0.6 stalls=1) | body on trail point 15 (a corridor 129 u wide), the follower put 1 m be
+  link-crouch: FAIL link 155 -> 156: after 45 s the hostage is 0.7 m from its leader, state=following move=stand ducked=0 airborne=1 (needed a crouch)
+  link-drop: ok link 160 -> 86, leader goal node 85: the hostage arrived 2.8 m from its leader after 1.8 s; ducked=0 airborne=1 (route nodes 3)
+=== ncells_a (map ch=off mode=hostage-rescue map=cs_office)
+  strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=1.00 m max=5.12 m longest-stand-behind=0.4 s stalls=5 | f0(p95=1.00 max=2.56 standmax=0.4 stalls=0) f1(p95=0.50 max=2.14 standmax=0.2 stalls=4) f2(p95=1.00 max=5.12 standmax=0.2
+  strict-follow: FAIL strict=1 pace=mixed n=3 rescued=3: worst p95=2.50 m max=4.57 m longest-stand-behind=0.9 s stalls=7 | f0(p95=2.50 max=4.57 standmax=0.9 stalls=1) f1(p95=1.50 max=2.38 standmax=0.1 stalls=3) f2(p95=1.75 max=2.51 standmax=0
+  strict-follow: ok strict=1 pace=crouch n=2 rescued=2: worst p95=1.49 m max=1.49 m longest-stand-behind=0.0 s stalls=3 | f0(p95=0.00 max=0.00 standmax=0.0 stalls=1) f1(p95=1.49 max=1.49 standmax=0.0 stalls=2) | leader-snaps=1 stops-ok=0/0 or
+  strict-follow: FAIL strict=1 pace=walk n=4 rescued=4: worst p95=2.50 m max=5.00 m longest-stand-behind=1.0 s stalls=8 | f0(p95=1.75 max=3.47 standmax=1.0 stalls=0) f1(p95=2.50 max=5.00 standmax=0.3 stalls=5) f2(p95=0.50 max=1.60 standmax=0.
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=5.25 m max=6.35 m longest-stand-behind=0.1 s stalls=1 | f0(p95=5.25 max=6.35 standmax=0.1 stalls=1) f1(p95=0.75 max=1.00 standmax=0.0 stalls=0) | fight 10 s: p95=1.13 m max=1.13 m
+  strict-stuck: ok strict=1 pace=walk n=1 rescued=0: worst p95=9.33 m max=9.33 m longest-stand-behind=0.0 s stalls=2 | f0(p95=9.33 max=9.33 standmax=0.0 stalls=2) | body on trail point 16 (a corridor 203 u wide), the follower put 1 m before i
+  link-crouch: ok link 64 -> 63, leader goal node 63: the hostage arrived 2.6 m from its leader after 5.6 s; ducked=1 airborne=0 (route nodes 7)
+  link-drop: ok link 255 -> 75, leader goal node 76: the hostage arrived 2.7 m from its leader after 1.5 s; ducked=0 airborne=1 (route nodes 3)
+=== ncells_b (map tch=off mode=hostage-rescue map=cs_italy)
+  strict-follow: FAIL strict=1 pace=run n=3 rescued=3: worst p95=4.00 m max=5.03 m longest-stand-behind=0.6 s stalls=2 | f0(p95=1.00 max=2.07 standmax=0.3 stalls=0) f1(p95=4.00 max=5.03 standmax=0.6 stalls=2) f2(p95=0.25 max=2.00 standmax=0.0
+  strict-follow: ok strict=1 pace=mixed n=3 rescued=3: worst p95=1.25 m max=1.92 m longest-stand-behind=0.0 s stalls=1 | f0(p95=1.25 max=1.48 standmax=0.0 stalls=0) f1(p95=1.25 max=1.45 standmax=0.0 stalls=1) f2(p95=1.25 max=1.92 standmax=0.0
+  strict-follow: ok strict=1 pace=crouch n=2 rescued=2: worst p95=1.25 m max=1.49 m longest-stand-behind=0.0 s stalls=2 | f0(p95=1.25 max=1.49 standmax=0.0 stalls=0) f1(p95=1.25 max=1.46 standmax=0.0 stalls=2) | leader-snaps=1 stops-ok=0/0 or
+  strict-follow: ok strict=1 pace=walk n=4 rescued=4: worst p95=0.75 m max=2.17 m longest-stand-behind=0.3 s stalls=4 | f0(p95=0.75 max=2.17 standmax=0.3 stalls=0) f1(p95=0.75 max=1.98 standmax=0.0 stalls=2) f2(p95=0.25 max=1.36 standmax=0.1 
+  strict-fight: ok strict=1 pace=walk n=2 rescued=0: worst p95=3.00 m max=4.07 m longest-stand-behind=0.1 s stalls=1 | f0(p95=3.00 max=4.07 standmax=0.1 stalls=0) f1(p95=0.25 max=0.63 standmax=0.0 stalls=1) | fight 10 s: p95=0.59 m max=0.59 m
+  strict-stuck: FAIL strict=1 pace=walk n=1 rescued=0: worst p95=9.57 m max=9.57 m longest-stand-behind=0.9 s stalls=4 | f0(p95=9.57 max=9.57 standmax=0.9 stalls=4) | body on trail point 16 (a corridor 131 u wide), the follower put 1 m before
+  link-crouch: ok link 183 -> 187, leader goal node 187: the hostage arrived 2.9 m from its leader after 4.5 s; ducked=1 airborne=0 (route nodes 5)
+  link-drop: ok link 339 -> 241, leader goal node 374: the hostage arrived 2.9 m from its leader after 1.7 s; ducked=0 airborne=1 (route nodes 3)
+=== ncells_c (map tch=off mode=hostage-rescue map=cs_siege)
+  strict-follow: ok strict=1 pace=run n=3 rescued=3: worst p95=1.00 m max=2.15 m longest-stand-behind=0.2 s stalls=0 | f0(p95=1.00 max=1.54 standmax=0.0 stalls=0) f1(p95=0.50 max=1.09 standmax=0.0 stalls=0) f2(p95=0.25 max=2.15 standmax=0.2 s
+  strict-follow: FAIL strict=1 pace=mixed n=3 rescued=2: worst p95=16.00 m max=127.51 m longest-stand-behind=51.7 s stalls=26 | f0(p95=2.00 max=2.15 standmax=0.1 stalls=0) f1(p95=0.75 max=1.51 standmax=0.0 stalls=0) f2(p95=16.00 max=127.51 st
+  strict-follow: FAIL strict=1 pace=walk n=4 rescued=4: worst p95=5.50 m max=10.20 m longest-stand-behind=0.6 s stalls=5 | f0(p95=1.00 max=2.25 standmax=0.6 stalls=1) f1(p95=5.50 max=10.20 standmax=0.5 stalls=4) f2(p95=0.25 max=0.67 standmax=
+  strict-fight: FAIL strict=1 pace=walk n=2 rescued=0: worst p95=0.05 m max=0.05 m longest-stand-behind=0.0 s stalls=16 | f0(p95=0.00 max=0.00 standmax=0.0 stalls=15) f1(p95=0.05 max=0.05 standmax=0.0 stalls=1) | fight 10 s: p95=0.05 m max=0.
+  strict-stuck: FAIL strict=1 pace=walk n=1 rescued=0: worst p95=9.99 m max=9.99 m longest-stand-behind=0.6 s stalls=4 | f0(p95=9.99 max=9.99 standmax=0.6 stalls=4) | body on trail point 15 (a corridor 129 u wide), the follower put 1 m before
+  link-crouch: FAIL link 155 -> 156: after 45 s the hostage is 0.7 m from its leader, state=following move=stand ducked=0 airborne=1 (needed a crouch)
+  link-drop: ok link 160 -> 86, leader goal node 85: the hostage arrived 2.8 m from its leader after 1.8 s; ducked=0 airborne=1 (route nodes 3)
