@@ -1,0 +1,413 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE spawn player=1 side=Human file point origin=(-151 1589 67)
+TFMAG spawn player=1 none
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE spawn player=1 side=Human file point origin=(-762 1308 -60)
+TFMAG spawn player=1 none
+TFZOMBIE countdown start round=1 seconds=12
+TFZOMBIE countdown n=12 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 12" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=11 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 11" bitmap 165x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=10 sound=zombie/countdown/10.wav
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE spawn player=2 side=Human file point origin=(724 -329 51)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE spawn player=3 side=Human file point origin=(466 2493 -76)
+TFZOMBIE look player=4 look=sf reason=bot
+TFZOMBIE spawn player=4 side=Human file point origin=(-2172 -561 179)
+TFZOMBIE look player=5 look=rebel reason=bot
+TFZOMBIE spawn player=5 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE look player=6 look=sf reason=bot
+TFZOMBIE spawn player=6 side=Human file point origin=(-485 -241 51)
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 10" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=9 sound=zombie/countdown/9.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 9" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=8 sound=zombie/countdown/8.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 8" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=7 sound=zombie/countdown/7.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 7" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=6 sound=zombie/countdown/6.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 6" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 5" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 4" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 3" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 2" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 1" bitmap 159x20 (engine size x1.25 x hud scale 1.00)
+TFDROP weapon_xm1014 clip=7 reserve-packed=14 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=24 reserve-left=0 staytime=300 (0 = never)
+TFDROP first: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=2 boxes=2 why=first
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=7500 why=first
+TFZOMBIE select living=6 count=1 picked=2
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE state player=1 phase=3 kind=0 max=-1 health=-1
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE speedkey player=2 value=1s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=7500 cost=0
+TFZOMBIE pickup refused player=2 what=weaponbox
+TFZOMBIE shove victim=2 attacker=6 kind=bullet dmg=32.0 push=265.7 before=124.3,251.3,0.0 after=-20.1,-270.2,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=2 on
+TFZOMBIE heal-block player=2 why=hurt
+TFZOMBIE stagger player=2 off
+TFZOMBIE damage blocked attacker=2 victim=6 side=Human
+TFDROP weapon_sg552 clip=24 reserve-packed=30 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=12 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=6 boxes=2 why=infect
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE zombify player=6 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=2 victim=6 armour=100 kind=slash
+TFZOMBIE appear sound=zombie/appear_4.wav
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE pickup refused player=2 what=weaponbox
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE pickup refused player=2 what=weaponbox
+TFZOMBIE pickup refused player=6 what=weaponbox
+TFZOMBIE heal-block player=2 why=attack
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE damage blocked attacker=2 victim=1 side=Human
+TFDROP infect: 0 weapon(s) dropped
+TFZOMBIE infect-drop player=1 boxes=0 why=infect
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=infect
+TFZOMBIE state player=1 phase=3 kind=0 max=2500 health=2500
+TFZOMBIE infect attacker=2 victim=1 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE heal-block player=1 why=move
+TFZOMBIE heal-block player=2 why=attack
+TFZOMBIE msg kind=0 maxHealth=2500 health=2500 phase=3
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE skill end player=2 why=time
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE shove victim=2 attacker=5 kind=bullet dmg=31.0 push=265.7 before=-108.7,259.5,0.0 after=-164.2,-249.4,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=2 on
+TFZOMBIE heal-block player=2 why=hurt
+TFZOMBIE stagger player=2 off
+TFZOMBIE shove victim=2 attacker=5 kind=bullet dmg=32.0 push=265.7 before=41.9,246.5,0.0 after=-41.4,-262.5,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=2 on
+TFZOMBIE stagger player=2 off
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE skill end player=6 why=time
+TFZOMBIE shove victim=2 attacker=5 kind=bullet dmg=32.0 push=265.7 before=40.2,246.7,0.0 after=-42.7,-262.3,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=2 on
+TFZOMBIE stagger player=2 off
+TFZOMBIE damage blocked attacker=2 victim=5 side=Human
+TFDROP weapon_sg552 clip=14 reserve-packed=30 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=12 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=5 boxes=2 why=infect
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=2 victim=5 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE pickup refused player=2 what=weaponbox
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE pickup refused player=5 what=weaponbox
+TFZOMBIE heal-block player=2 why=attack
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE skill end player=5 why=time
+TFZOMBIE speedkey player=2 value=1s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=6801 cost=0
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=72.0 push=318.9 before=270.3,-96.4,0.0 after=-321.1,-80.8,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE heal-block player=6 why=hurt
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE stagger player=6 off
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE skill end player=2 why=time
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=73.0 push=318.9 before=274.4,21.7,0.0 after=-318.2,34.2,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE stagger player=6 off
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE damage blocked attacker=6 victim=4 side=Human
+TFDROP weapon_scout clip=8 reserve-packed=20 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=12 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=4 boxes=2 why=infect
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=6 victim=4 armour=100 kind=slash
+TFZOMBIE appear sound=zombie/appear_5.wav
+TFZOMBIE heal-block player=4 why=move
+TFZOMBIE speedkey player=4 value=1s
+TFZOMBIE skill player=4 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE pickup refused player=4 what=weaponbox
+TFZOMBIE heal-block player=6 why=attack
+TFZOMBIE heal-block player=4 why=move
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE pickup refused player=4 what=weaponbox
+TFZOMBIE pickup refused player=4 what=weaponbox
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE pickup refused player=2 what=weaponbox
+TFZOMBIE round-end winner=human why=time-up kind=classic
+TFZOMBIE win sound=zombie/win_human.wav
+TFZOMBIE state player=1 phase=0 kind=0 max=2500 health=2500
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE skill end player=6 why=time
+TFZOMBIE round-kind round=2 kind=classic type=classic
+TFZOMBIE state player=1 phase=0 kind=0 max=2500 health=2500
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE spawn player=1 side=Human file point origin=(-762 1308 -60)
+TFMAG spawn player=1 none
+TFZOMBIE speedkey player=2 value=0
+TFZOMBIE humanize player=2 reason=round
+TFZOMBIE spawn player=2 side=Human file point origin=(-2172 -561 179)
+TFZOMBIE spawn player=3 side=Human file point origin=(288 2707 147)
+TFZOMBIE skill end player=4 why=humanize
+TFZOMBIE speedkey player=4 value=0
+TFZOMBIE humanize player=4 reason=round
+TFZOMBIE spawn player=4 side=Human file point origin=(-1242 2447 68)
+TFZOMBIE speedkey player=5 value=0
+TFZOMBIE humanize player=5 reason=round
+TFZOMBIE spawn player=5 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE speedkey player=6 value=0
+TFZOMBIE humanize player=6 reason=round
+TFZOMBIE spawn player=6 side=Human file point origin=(1583 62 -129)
+TFZOMBIE countdown start round=2 seconds=12
+TFZOMBIE countdown n=12 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE msg kind=0 maxHealth=-1 health=-1 phase=0
+TFZOMBIE countdown text "Zombies appear in 12" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=11 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 11" bitmap 165x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=10 sound=zombie/countdown/10.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 10" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=9 sound=zombie/countdown/9.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 9" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=8 sound=zombie/countdown/8.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 8" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=7 sound=zombie/countdown/7.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 7" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=6 sound=zombie/countdown/6.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 6" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 5" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 4" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 3" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 2" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 1" bitmap 159x20 (engine size x1.25 x hud scale 1.00)
+TFDROP first: 0 weapon(s) dropped
+TFZOMBIE infect-drop player=1 boxes=0 why=first
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=7500 why=first
+TFZOMBIE state player=1 phase=1 kind=0 max=7500 health=7500
+TFZOMBIE select living=6 count=1 picked=1
+TFZOMBIE appear sound=zombie/appear_2.wav
+TFZOMBIE heal-block player=1 why=move
+TFZOMBIE state player=1 phase=3 kind=0 max=7500 health=7500
+TFZOMBIE msg kind=0 maxHealth=7500 health=7500 phase=1
+TFZOMBIE round-end winner=human why=time-up kind=classic
+TFZOMBIE win sound=zombie/win_human.wav
+TFZOMBIE state player=1 phase=0 kind=0 max=7500 health=7500
+TFZOMBIE round-kind round=3 kind=classic type=classic
+TFZOMBIE state player=1 phase=0 kind=0 max=7500 health=7500
+TFZOMBIE speedkey player=1 value=0
+TFZOMBIE humanize player=1 reason=round
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE spawn player=1 side=Human file point origin=(-2014 612 83)
+TFMAG spawn player=1 none
+TFZOMBIE spawn player=2 side=Human file point origin=(-709 484 51)
+TFZOMBIE spawn player=3 side=Human file point origin=(-858 -983 200)
+TFZOMBIE spawn player=4 side=Human file point origin=(1767 1930 108)
+TFZOMBIE spawn player=5 side=Human file point origin=(-86 2255 -76)
+TFZOMBIE spawn player=6 side=Human file point origin=(1125 217 51)
+TFZOMBIE countdown start round=3 seconds=12
+TFZOMBIE countdown n=12 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE msg kind=0 maxHealth=-1 health=-1 phase=0
+TFZOMBIE countdown text "Zombies appear in 12" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=11 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 11" bitmap 165x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=10 sound=zombie/countdown/10.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 10" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=9 sound=zombie/countdown/9.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 9" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=8 sound=zombie/countdown/8.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 8" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=7 sound=zombie/countdown/7.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 7" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=6 sound=zombie/countdown/6.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 6" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 5" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 4" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 3" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 2" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 1" bitmap 159x20 (engine size x1.25 x hud scale 1.00)
+TFDROP weapon_scout clip=10 reserve-packed=10 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=12 reserve-left=0 staytime=300 (0 = never)
+TFDROP first: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=3 boxes=2 why=first
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE zombify player=3 class=zombie-classic health=7500 why=first
+TFZOMBIE select living=6 count=1 picked=3
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE state player=1 phase=3 kind=0 max=-1 health=-1
+TFZOMBIE heal-block player=3 why=move
+TFZOMBIE speedkey player=3 value=1s
+TFZOMBIE skill player=3 class=zombie-classic result=started health=7500 cost=0
+TFZOMBIE damage blocked attacker=3 victim=2 side=Human
+TFDROP weapon_m3 clip=8 reserve-packed=8 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=12 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=2 boxes=2 why=infect
+TFZOMBIE speedkey player=2 value=1
+TFZOMBIE zombify player=2 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=3 victim=2 armour=100 kind=slash
+TFZOMBIE appear sound=zombie/appear_5.wav
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE heal-block player=3 why=attack
+TFZOMBIE pickup refused player=3 what=weaponbox
+TFZOMBIE pickup refused player=3 what=weaponbox
+TFZOMBIE speedkey player=3 value=1
+TFZOMBIE skill end player=3 why=time
+TFZOMBIE heal-block player=3 why=move
+TFZOMBIE speedkey player=2 value=1s
+TFZOMBIE skill player=2 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE damage blocked attacker=2 victim=5 side=Human
+TFDROP weapon_ump45 clip=25 reserve-packed=25 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=5 boxes=2 why=infect
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=2 victim=5 armour=100 kind=slash
+TFZOMBIE appear sound=zombie/appear_2.wav
+TFZOMBIE heal-block player=2 why=attack
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE pickup refused player=5 what=weaponbox
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE round-end winner=human why=time-up kind=classic
+TFZOMBIE win sound=zombie/win_human.wav
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE heal-block player=2 why=move
+TFZOMBIE damage blocked attacker=3 victim=1 side=Human
+TFZOMBIE damage blocked attacker=3 victim=1 side=Human
+TFZOMBIE heal-block player=3 why=attack
+TFZOMBIE heal-block player=5 why=hurt
+TFZOMBIE damage blocked attacker=3 victim=1 side=Human
+TFZOMBIE damage blocked attacker=3 victim=1 side=Human
+TFZOMBIE round-kind round=4 kind=classic type=classic
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFDROP box expired or removed (contents: weapon 1)
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE spawn player=1 side=Human file point origin=(-858 -983 200)
+TFMAG spawn player=1 none
+TFZOMBIE skill end player=2 why=humanize
+TFZOMBIE speedkey player=2 value=0
+TFZOMBIE humanize player=2 reason=round
+TFZOMBIE spawn player=2 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE speedkey player=3 value=0
+TFZOMBIE humanize player=3 reason=round
+TFZOMBIE spawn player=3 side=Human file point origin=(-1430 676 83)
+TFZOMBIE spawn player=4 side=Human file point origin=(1054 3035 243)
+TFZOMBIE skill end player=5 why=humanize
+TFZOMBIE speedkey player=5 value=0
+TFZOMBIE humanize player=5 reason=round
+TFZOMBIE spawn player=5 side=Human file point origin=(-2172 -561 179)
+TFZOMBIE spawn player=6 side=Human file point origin=(-280 1701 -76)
+TFZOMBIE countdown start round=4 seconds=12
+TFZOMBIE countdown n=12 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 12" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=11 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 11" bitmap 165x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=10 sound=zombie/countdown/10.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 10" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=9 sound=zombie/countdown/9.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 9" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
