@@ -1,0 +1,28 @@
+P15cv.6: Acceptance and documents (Must)
+
+Feature: F45 (P15cv.6) in features.md, section P15cv.
+Source: hostage-rescue-p15cv/goal.md, APPROVED by the human 2026-12-31 (11 of 11 questions resolved, Q12 derived, Q13 a later human
+decision); hostage decisions H121-H133. The later decision wins over H1-H120.
+Depends on: 59-63.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; every Rebel rule below binds them, humans and bots.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 64.
+
+User story: As the human, I want the new hostage round shown working together and the rules written down, so that later work keeps them.
+
+Acceptance criteria
+- AC1 F40-F44 shown together on 2-3 cs_ maps (Default and Ghost), about 3 rounds per map, 5 v 5 bots plus one human client on each team in
+  turn: spawns (swap decision and Rebel band), Rebel Use refused, Rebel frag refused and Special Force frag kept, a Special Force bot not
+  throwing near a hostage, each round end by count, counters and kill-feed rows only for Special Force, hostages on the Special Force minimap
+  only, zones on both. No repeat batches.
+- AC2 One real-build smoke run on the final merged source (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC3 Documents: CLAUDE.md and every agent's "Project wiring - hl" block (kept in sync) rewrite the hostage bullet for H121-H133 and mark the
+  replaced decisions (P15ct.3 spawns, the win order H25-H27 / H60 / H61, P15cq.3 Rebel control, P15cq.4 punishments, H30-H33, P15cq.5 Rebel
+  parts, P15ct.4 Rebel protection, P15cq.7 minimap, the Rebel HP bar case, H54 Rebel frag, H55); game/primext/TACTICAL_FORCE.md "Hostage rescue
+  on cs_ maps" updated; the decisions table of the hostage plans extended; features.md section P15cv marked done.
+- AC4 The final report lists every changed existing test with the decision that changed it, and the evidence folder per task.
+
+Out of scope
+- New behaviour beyond F40-F44.
