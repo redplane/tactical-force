@@ -1,0 +1,295 @@
+TFZOMBIE match=on map=de_dust2_cz
+TFZOMBIE type=classic why=host match=on
+TFZOMBIE precache model=1 hand=1 handsounds=1 painsounds=1 regain=1
+TFZOMBIE assign player=1 look=rebel why=auto
+TFZOMBIE spawn player=1 side=Human file point origin=(350 456 67)
+TFMAG spawn player=1 none
+TFZOMBIE round-kind round=1 kind=classic type=classic
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE state player=1 phase=0 kind=0 max=-1 health=-1
+TFZOMBIE spawn player=1 side=Human file point origin=(350 456 67)
+TFMAG spawn player=1 none
+TFZOMBIE countdown start round=1 seconds=12
+TFZOMBIE countdown n=12 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 12" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=11 sound=none
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 11" bitmap 165x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=10 sound=zombie/countdown/10.wav
+TFZOMBIE look player=2 look=sf reason=bot
+TFZOMBIE spawn player=2 side=Human file point origin=(-2081 2977 83)
+TFZOMBIE look player=3 look=rebel reason=bot
+TFZOMBIE spawn player=3 side=Human file point origin=(-1768 980 83)
+TFZOMBIE look player=4 look=sf reason=bot
+TFZOMBIE spawn player=4 side=Human file point origin=(1767 1930 108)
+TFZOMBIE look player=5 look=rebel reason=bot
+TFZOMBIE spawn player=5 side=Human file point origin=(1054 3035 243)
+TFZOMBIE look player=6 look=sf reason=bot
+TFZOMBIE spawn player=6 side=Human file point origin=(-858 -983 200)
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 10" bitmap 168x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=9 sound=zombie/countdown/9.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 9" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=8 sound=zombie/countdown/8.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 8" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=7 sound=zombie/countdown/7.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 7" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=6 sound=zombie/countdown/6.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 6" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=5 sound=zombie/countdown/5.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 5" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=4 sound=zombie/countdown/4.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 4" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=3 sound=zombie/countdown/3.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 3" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=2 sound=zombie/countdown/2.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 2" bitmap 161x20 (engine size x1.25 x hud scale 1.00)
+TFZOMBIE countdown n=1 sound=zombie/countdown/1.wav
+TFZOMBIE state player=1 phase=1 kind=0 max=-1 health=-1
+TFZOMBIE countdown text "Zombies appear in 1" bitmap 159x20 (engine size x1.25 x hud scale 1.00)
+TFDROP weapon_mac10 clip=30 reserve-packed=30 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=0 reserve-left=0 staytime=300 (0 = never)
+TFDROP first: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=6 boxes=2 why=first
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE zombify player=6 class=zombie-classic health=7500 why=first
+TFZOMBIE select living=6 count=1 picked=6
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE state player=1 phase=3 kind=0 max=-1 health=-1
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIETEST ammo matchOn=1
+TFMAG zombie-floor player=1 type=556nato guns=0 spare=90
+TFMAG zombie-floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=556nato reserve=90 limit=90 bought=0 guns=weapon_m4a1
+TFMAG spawn player=1 type=9mm reserve=120 limit=120 bought=0 guns=weapon_glock18
+TFZOMBIETEST ok a-m4a1-glock
+TFZOMBIETEST ammo case=a-m4a1-glock PASS
+TFMAG zombie-floor player=1 type=762x39 guns=0 spare=90
+TFMAG zombie-floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=9mm reserve=120 limit=120 bought=0 guns=weapon_elite
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 bought=0 guns=weapon_ak47
+TFZOMBIETEST ok b-ak47-elite
+TFZOMBIETEST ammo case=b-ak47-elite PASS
+TFMAG zombie-floor player=1 type=556nato guns=0 spare=90
+TFMAG zombie-floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=556nato reserve=90 limit=90 bought=0 guns=weapon_galil
+TFMAG spawn player=1 type=9mm reserve=120 limit=120 bought=0 guns=weapon_tmp
+TFZOMBIETEST ok c-galil-tmp
+TFZOMBIETEST ammo case=c-galil-tmp PASS
+TFMAG zombie-floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=9mm reserve=190 limit=190 bought=0 guns=weapon_mp5navy,weapon_glock18
+TFZOMBIETEST ok d-mp5-glock
+TFZOMBIETEST ammo case=d-mp5-glock PASS
+TFMAG zombie-floor player=1 type=556nato guns=0 spare=90
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=90 limit=90 bought=0 guns=weapon_aug
+TFZOMBIETEST ok e-aug-usp
+TFZOMBIETEST ammo case=e-aug-usp PASS
+TFMAG zombie-floor player=1 type=762nato guns=0 spare=90
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=762nato reserve=90 limit=90 bought=0 guns=weapon_scout
+TFZOMBIETEST ok f-scout-usp
+TFZOMBIETEST ammo case=f-scout-usp PASS
+TFMAG zombie-floor player=1 type=12gauge guns=0 spare=56
+TFMAG zombie-floor player=1 type=12gauge guns=24 spare=56
+TFMAG spawn player=1 type=12gauge reserve=56 limit=56 bought=0 guns=weapon_m3,weapon_serbu
+TFZOMBIETEST ok f2a-m3-serbu
+TFZOMBIETEST ammo case=f2a-m3-serbu PASS
+TFMAG zombie-floor player=1 type=12gauge guns=0 spare=56
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=12gauge reserve=56 limit=56 bought=0 guns=weapon_xm1014
+TFZOMBIETEST ok f2b-xm1014-usp
+TFZOMBIETEST ammo case=f2b-xm1014-usp PASS
+TFMAG zombie-floor player=1 type=12gauge guns=0 spare=56
+TFMAG packs player=1 list=12gauge:1(8) rounds=8
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=12gauge reserve=64 limit=64 bought=8 guns=weapon_m3
+TFZOMBIETEST ok f2c-m3-1pack
+TFZOMBIETEST ammo case=f2c-m3-1pack PASS
+TFMAG zombie-floor player=1 type=556nato guns=0 spare=90
+TFMAG packs player=1 list=556nato:2(60) rounds=60
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=150 limit=150 bought=60 guns=weapon_m4a1
+TFZOMBIETEST ok g-m4a1-2packs
+TFZOMBIETEST ammo case=g-m4a1-2packs PASS
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=46x30 reserve=90 limit=90 bought=0 guns=weapon_mp7
+TFZOMBIETEST ok unchanged-mp7
+TFZOMBIETEST ammo case=unchanged-mp7 PASS
+TFMAG spawn player=1 type=45acp reserve=150 limit=150 bought=0 guns=weapon_mac10,weapon_hkusp
+TFZOMBIETEST ok unchanged-mac10-usp
+TFZOMBIETEST ammo case=unchanged-mac10-usp PASS
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG raise player=1 weapon=weapon_m4a1 type=556nato limit=0->90
+TFZOMBIETEST ok h-pickup-m4a1
+TFZOMBIETEST ammo case=h-pickup-m4a1 PASS
+TFZOMBIETEST ammo h limit556=90 reserve556=90 hasM4=1
+TFZOMBIETEST ok i-bot-unchanged
+TFZOMBIETEST ammo case=i-bot-unchanged PASS
+TFZOMBIETEST ammo i bot=2 alive=1 limited=0 reserve45=30 max=100
+tf_test_zombie: 14 passed, 0 failed
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=7500 cost=0
+TFZOMBIE damage blocked attacker=6 victim=1 side=Human
+TFDROP weapon_m4a1 clip=30 reserve-packed=90 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=60 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=1 boxes=2 why=infect
+TFZOMBIE speedkey player=1 value=1
+TFZOMBIE zombify player=1 class=zombie-classic health=2500 why=infect
+TFZOMBIE state player=1 phase=3 kind=0 max=2500 health=2500
+TFZOMBIE infect attacker=6 victim=1 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_2.wav
+TFZOMBIE heal-block player=1 why=move
+TFZOMBIE heal-block player=6 why=attack
+TFZOMBIE msg kind=0 maxHealth=2500 health=2500 phase=3
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE skill end player=6 why=time
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=5 kind=bullet dmg=31.0 push=265.7 before=-2.8,250.9,0.0 after=3.3,-265.7,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE heal-block player=6 why=hurt
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=5 kind=bullet dmg=32.0 push=265.7 before=-20.4,249.2,0.0 after=-23.9,-265.6,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=5 kind=bullet dmg=32.0 push=265.7 before=-34.0,247.9,0.0 after=-49.3,-264.4,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=5 kind=bullet dmg=32.0 push=265.7 before=-20.7,255.9,0.0 after=-75.5,-259.2,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE damage blocked attacker=6 victim=5 side=Human
+TFDROP weapon_famasg2 clip=6 reserve-packed=30 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=24 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=5 boxes=2 why=infect
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE zombify player=5 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=6 victim=5 armour=0 kind=slash
+TFZOMBIE appear sound=zombie/appear_3.wav
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE heal-block player=5 why=move
+TFZOMBIE heal-block player=6 why=attack
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=18.0 push=143.5 before=-100.9,229.4,0.0 after=172.7,189.4,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE heal-block player=6 why=hurt
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE stagger player=6 off
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=18.0 push=143.5 before=-33.3,234.9,0.0 after=156.8,223.7,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=7020 cost=0
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE skill end player=5 why=time
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=19.0 push=151.5 before=-275.7,10.5,0.0 after=98.4,161.2,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE stagger player=6 off
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=19.0 push=151.5 before=-186.9,43.9,0.0 after=82.2,176.2,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=19.0 push=151.5 before=-244.2,-133.9,0.0 after=90.3,130.1,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=20.0 push=159.4 before=-213.9,-172.9,-196.8 after=122.5,102.1,-196.8 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE stagger player=6 off
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE shove victim=6 attacker=4 kind=bullet dmg=20.0 push=159.4 before=-212.8,-174.2,0.0 after=123.4,101.0,0.0 scale=1.00 stagger=1
+TFZOMBIE stagger player=6 on
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=6 value=1
+TFZOMBIE stagger player=6 off
+TFZOMBIE skill end player=6 why=time
+TFZOMBIE damage blocked attacker=6 victim=4 side=Human
+TFDROP weapon_p90 clip=31 reserve-packed=50 reserve-left=0 staytime=300 (0 = never)
+TFDROP weapon_hkusp clip=12 reserve-packed=24 reserve-left=0 staytime=300 (0 = never)
+TFDROP infect: 2 weapon(s) dropped
+TFZOMBIE infect-drop player=4 boxes=2 why=infect
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE zombify player=4 class=zombie-classic health=2500 why=infect
+TFZOMBIE infect attacker=6 victim=4 armour=100 kind=slash
+TFZOMBIE appear sound=zombie/appear_1.wav
+TFZOMBIE heal-block player=4 why=move
+TFZOMBIE speedkey player=4 value=1s
+TFZOMBIE skill player=4 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE heal-block player=4 why=move
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE heal-block player=6 why=move
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=4 value=1
+TFZOMBIE skill end player=4 why=time
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=5 value=1s
+TFZOMBIE skill player=5 class=zombie-classic result=started health=2500 cost=0
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=6 value=1s
+TFZOMBIE skill player=6 class=zombie-classic result=started health=6884 cost=0
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE speedkey player=5 value=1
+TFZOMBIE skill end player=5 why=time
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
+TFZOMBIE pickup refused player=1 what=weaponbox
