@@ -1,0 +1,46 @@
+P15cv.1: Spawns by distance (Must)
+
+Feature: F40 (P15cv.1) in features.md, section P15cv.
+Request (human 2026-12-31, verbatim): "Only swap Special Force spawn point if their spawn points are too far from hostages location. In addition,
+rebel now cannot spawn at the rescue zone anymore, they must be spawn a bit further from rescue zone, but not near Special Force spawn. So rebel
+must defend the hostage rescue zone and hunt Special force."
+Source: hostage-rescue-p15cv/goal.md, APPROVED by the human 2026-12-31; hostage decisions H121 (when Special Force are swapped) and H122 (where the
+Rebels start). The later decision wins over H81-H86 and H113 (P15ct.3, always swapped, Rebels near a zone).
+Depends on: P15ct.3 (the spawn module and generated files). Tasks 60 and 61 are merged.
+Needed by: 63 (Rebel bots defend and hunt from the new starts).
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; the Rebel start rule binds them.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build, TF_LOADOUT_DIR set to a scratch folder, about 3 natural rounds on one or two cs_ maps, the swapped
+and (where a map or the test limit allows) the kept case, one real-build smoke run.
+
+User story: As a Special Force player I start where I am near the hostages or at my own spawn; as a Rebel I start away from the rescue zone and
+away from Special Force, so I must defend the zone and hunt.
+
+Decisions
+- H121 Per map load, measure the walking route (hostage / bot navigation, waypoints win as always) from each Special Force spawn point
+  (info_player_start) to its nearest hostage at round start and take the average. Keep the own spawns when it is at most 60 m; swap beside the
+  hostages (the map's info_player_deathmatch, as P15ct.3) when it is longer or when no route exists. Logged: TFHOSTAGE spawns swap=0|1 route=<m>.
+- H122 The Rebels start at a random free point whose walking route to the nearest rescue zone is 15 to 40 m (outside every zone), at least 30 m
+  (route and straight line) from every Special Force spawn in use, with no line of sight to them, and at least 20 m from every hostage. Points
+  come from the map's spawn file, the CSDM points and generated points as P15ct.3 does (generated files are regenerated for the band; a
+  hand-recorded point that breaks the band is skipped and the set completed in memory). When fewer than 8 points fit, the limits relax step by
+  step (Special Force distance first to 20 m, then the zone band to 10-60 m), logged. The Rebels never start inside a zone or beside the Special
+  Force spawns.
+
+Acceptance criteria
+- AC1 Pure rules with self-tests: the swap decision (60 m, no route), each band limit at its edge, the three relaxation steps, the step choice,
+  the route distances on a small graph, the spawn class of each team swapped and kept, the file header v2 (step, swap) and its stale reasons.
+- AC2 In game (test build, 1-2 cs_ maps, about 3 natural rounds): the swap decision and its route in the log; every Rebel start inside the band
+  of the step used; every Special Force start at the class the decision names; the kept case shown (on a map whose route is short, or with the
+  test-build limit command).
+- AC3 No Rebel is ever spawned inside a zone or within 20 m of a hostage; a map with no hostage keeps today's spawns; other modes unchanged.
+
+Edge cases
+- No navigation graph (or still building): Special Force swapped (no route), the band uses the straight line; a build waiting for the mesh is
+  redone when it is ready.
+- A map whose Special Force spawns lie in the rescue zone (the usual cs_ layout): the band becomes about 30-40 m of route, relaxed when short.
+- A hand-recorded file point that breaks the band is skipped; the file is never rewritten.
+
+Out of scope
+- Rebel bot behaviour (task 63), the minimap (62), the documents (64), single-player.
