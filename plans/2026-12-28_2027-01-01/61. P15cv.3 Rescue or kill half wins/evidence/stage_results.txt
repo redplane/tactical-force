@@ -1,0 +1,15 @@
+# P15cv.3 evidence (test build, cs_office 4 hostages target 2, 6 bots + human host, TF_LOADOUT_DIR = scratch folder; cs_italy natural rounds, 8 bots)
+tf_hostage_selftest: 586 passed, 0 failed, 0 skipped
+tf_bot_selftest: 2376 passed, 0 failed
+
+TFHOSTAGETEST multiplayer killhalf-rebel: ok winner=rebel why=hostages-killed hostages=4 alive=2 rescued=0 dead=2 target=2 frag-delta=1 expect=1 slot=3   (round already at 1 kill; Rebel +1)
+TFHOSTAGETEST multiplayer killhalf-sf: ok winner=rebel why=hostages-killed hostages=4 alive=2 rescued=0 dead=2 target=2 frag-delta=-2 expect=-2 slot=1   (Special Force -1 per hostage)
+TFHOSTAGETEST multiplayer killhalf-world: ok winner=rebel why=hostages-killed hostages=4 alive=2 rescued=0 dead=2 target=2 frag-delta=0 expect=0 slot=0   (the world 0, still counts)
+TFHOSTAGETEST multiplayer rescuehalf: ok winner=sf why=hostages-rescued hostages=4 alive=2 rescued=2 dead=0 target=2
+TFHOSTAGETEST multiplayer sametick: ok winner=rebel why=hostages-killed hostages=4 alive=0 rescued=2 dead=2 target=2   (log: TFHOSTAGE target-late kind=rescued first=killed)
+TFHOSTAGETEST multiplayer timeout: ok winner=rebel why=hostages-not-rescued hostages=4 alive=4 rescued=0 dead=0 target=2
+
+# per-client sends (AC4): stages run (human = Special Force): "TFHOSTAGE sent counts ... to=1 team=sf" only (19 sends), "sent killed ... to=1 team=sf"; never a bot or a Rebel in a to=.
+# switch run (p15cv3_rebel.cfg): as SF 4 counts sends to=1; after jointeam 1 (Rebel) 0 further sends; Rebel screenshot shows no counters and no hostage kill-feed row, end text "The Rebels killed enough hostages" shown.
+# natural rounds cs_italy (8 bots + SF human): 2 rounds ended hostages-not-rescued (clock), bots do not yet hunt hostages (task 63); no crash.
+# real-build smoke: scripts\smoke-map.bat cs_office 45 -> logcheck: engine log OK (0 warnings)

@@ -1,0 +1,50 @@
+P15cv.3: Rescue or kill half wins (Must)
+
+Feature: F42 (P15cv.3) in features.md, section P15cv.
+Request (human 2026-12-31, verbatim): "If half of hostages are killed, Rebel will win the round. Special force can only win if they kill all
+Rebel or rescue at least half of hostages." Clarified: Rebels win at "kill more than half number of hostage (rounding up)"; Special Force at
+"rescue at least half (rounding half)". On the counters: "Rebel cannot know how many hostages are alive, only special force can know".
+Source: hostage-rescue-p15cv/goal.md, APPROVED by the human 2026-12-31 (11 of 11 questions resolved, Q12 derived, Q13 a later human
+decision); hostage decisions H121-H133. The later decision wins over H1-H120.
+Depends on: 60 (no punishments, no who-killed-it rule).
+Needed by: 63, 64.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; every Rebel rule below binds them, humans and bots.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 64.
+
+User story: As either team, I want a clear target that decides the round.
+
+Decisions
+- C2 With N hostages at round start: Rebels win as soon as killed >= ceil(N / 2); Special Force win as soon as rescued >= ceil(N / 2) (a hostage
+  that reached a zone alone counts) or every Rebel is dead; every Special Force player dead -> Rebels; the clock out before Special Force reach
+  the target -> Rebels. A map with no hostage: elimination as today. The old order (who killed the last hostage, every living hostage rescued) is
+  removed.
+- H124 Every hostage death counts toward killed (a Rebel, a Special Force player, a grenade, a fall, any world damage).
+- H123 Frags: a Rebel who kills a hostage +1, a Special Force player who kills a hostage -1, the world 0; no kill medal. A rescue keeps +1 for
+  the Special Force leader.
+- H129 The ALIVE / RESCUED / DEAD counters show the targets (e.g. RESCUED 1 / 2, DEAD 1 / 2; ALIVE unchanged). They are sent to and drawn for
+  Special Force (alive, dead or spectating on the team) and team-less spectators only; a Rebel (ghosts included) is sent no hostage counter
+  message and sees no counters. Round-end texts: "Special Force rescued enough hostages", "The Rebels killed enough hostages", plus the existing
+  elimination texts and "Special Force failed to rescue the hostages" for the clock; shown to everyone as the round ends.
+- H132 (derived) Rebels are not sent the kill-feed row of a hostage death (a Rebel who killed it still gets his frag); Special Force and
+  team-less spectators get the row.
+
+Acceptance criteria
+- AC1 A pure round-result rule with self-tests for N = 1 to 6 (and the largest N on a shipped map): Rebel win at killed = ceil(N / 2), Special
+  Force win at rescued = ceil(N / 2), every Rebel dead, every Special Force dead, clock out, no hostage, both events in the same frame (the
+  first event recorded wins), a death by the world counted.
+- AC2 In game (2 cs_ maps, about 3 rounds each, with bots and a test-build stage that kills or rescues hostages on demand): each end condition
+  reached once with its round-end text on screen for both teams.
+- AC3 Frags on the scoreboard after a Rebel kill (+1), a Special Force kill (-1) and a world kill (0).
+- AC4 Per-client message logs: Special Force and a team-less spectator receive the counters and the hostage kill-feed rows; a Rebel (alive, dead,
+  spectating on his team; a ghost too) receives neither; screenshots of the HUD from both sides.
+
+Edge cases
+- N changes during a round (a hostage removed by the map): the target stays the one taken at round start.
+- A hostage killed while it is being rescued at the zone edge in the same frame: the first recorded event wins; logged.
+- A Rebel who switches to Special Force mid-round (or the reverse) gets or loses the counters at once.
+
+Out of scope
+- The minimap (task 62); Rebel bot targets (task 63).
