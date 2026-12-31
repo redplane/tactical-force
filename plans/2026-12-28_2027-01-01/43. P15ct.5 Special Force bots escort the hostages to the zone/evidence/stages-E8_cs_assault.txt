@@ -1,0 +1,8 @@
+TFBOTFLANKTEST stage=check objective=zone leaders/escorts/flankers=1/2/1 (rule for 4 bots in 1 groups: 1/2/1) routes=3 sf-alive=4 ok
+TFBOTHTEST stage=escort-roles bots=4 leaders=1 escorts=2 flankers=1 (rule for 1 groups: 1 / 2 / 1) routes=3 roles=2:escort/g0 4:leader/g0 6:escort/g0 8:flanker/g0/r2  ok
+TFBOTFLANKTEST stage=push no push in an escort plan (H89: nobody holds at a cover spot first) ok
+TFBOTHTEST stage=escort a leader has followers and escort 2 walked 7.5 m ahead of him after 58.8 s ok
+TFBOTHTEST stage=rescue-first-lead-fight leader=6 fight-frames=461 longest-stop=1.62 s (limit 2) off-route-max=0.0 m (limit 3) walked-on=1.2 m FAIL
+TFBOTHTEST stage=rescue-first-refetch leader killed with 4 followers; bot 2 worked on a Lost hostage 0.00 s after the hostages were Lost (limit 1.2; they were Lost 0.5 s after the kill) and one follows Special Force again 4.5 s after the kill ok
+TFBOTHTEST stage=rescue-first-nohunt samples=84 bots-not-on-a-rescue-role=0 (every 0.5 s for 60 s) ok
+TFBOTHTEST stage=rescue-first-cover 70 s: cover assigned=1 nearest cover bot 9.5 m FAIL
