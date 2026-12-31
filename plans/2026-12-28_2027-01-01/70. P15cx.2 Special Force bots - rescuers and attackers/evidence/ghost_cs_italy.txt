@@ -1,0 +1,58 @@
+--- TFROUND live round=1 clock=90 t=1.0
+TFBOTFLANK hall-scan group=0 route=0 points=40 longest-straight=52.8 m longest-clear=52.8 m halls=1
+TFBOTFLANK hall group=0 route=0 len=52.8 from=(-1022 -38 -160) to=(-723 -2092 -240)
+TFBOTFLANK escort-routes group=0 routes=1 found=1 rejected=10 detour=4.0 trim=1 len=208
+TFBOTFLANK route-learn load map=cs_italy records=1
+TFBOTFLANK route-cand group=0 idx=0 len=208.2 rec=0 used=3.0 value=0.48 score=0.69 active=1
+TFBOTFLANK plan id=1 objective=zone rescue=1 routes=1 groups=1 rescuers=1 attackers=3 bots=4
+TFBOTH roles rescuers=1 attackers=3 humans-leading=0 players=4 long-rifles=0 weapons=off-ghost
+TFBOTH rescuer-route slot=4 route=0 state=unsafe why=waited waited=20.1
+TFBOTFLANK at30 slot=2 role=attacker dist-hostage-spawn=76.9
+TFBOTFLANK at30 slot=4 role=rescuer dist-hostage-spawn=6.1
+TFBOTFLANK at30 slot=6 role=attacker dist-hostage-spawn=73.6
+TFBOTFLANK at30 slot=8 role=attacker dist-hostage-spawn=71.2
+TFBOTFLANK at30 round=1 near=1 of=4 near-non-rescuer=0
+TFROUND end winner=rebel why=hostages-killed round=1 score=1-0 t=41.4
+TFBOTFLANK route-round group=0 idx=0 led=0 rescued=0 lost=0 sf-deaths=2 contacts=1 now-used=3.95 value=0.46
+TFBOTFLANK route-learn save map=cs_italy records=1 bytes=244 why=round-end
+--- TFROUND live round=2 clock=90 t=44.4
+TFBOTFLANK escort-routes group=0 routes=1 found=1 rejected=10 detour=4.0 trim=1 len=208
+TFBOTFLANK stats round=1 sf-bot-s=182 need-bot-s=182 rescue-bot-s=38 share=21.2 refetch=0 cover=0 handovers=0 plan=escort
+TFBOTFLANK route-cand group=0 idx=0 len=208.2 rec=0 used=3.9 value=0.46 score=0.66 active=1
+TFBOTFLANK plan id=2 objective=zone rescue=1 routes=1 groups=1 rescuers=2 attackers=3 bots=5
+TFBOTH roles rescuers=2 attackers=3 humans-leading=0 players=6 long-rifles=0 weapons=off-ghost
+TFBOTH rescuer-route slot=2 route=0 state=unsafe why=waited waited=20.0
+TFBOTH rescuer-route slot=4 route=0 state=unsafe why=waited waited=20.0
+TFBOTFLANK at30 slot=2 role=rescuer dist-hostage-spawn=2.7
+TFBOTFLANK at30 slot=4 role=rescuer dist-hostage-spawn=3.3
+TFBOTFLANK at30 slot=6 role=attacker dist-hostage-spawn=49.0
+TFBOTFLANK at30 slot=8 role=attacker dist-hostage-spawn=50.1
+TFBOTFLANK at30 slot=10 role=attacker dist-hostage-spawn=48.8
+TFBOTFLANK at30 round=2 near=2 of=5 near-non-rescuer=0
+TFROUND end winner=rebel why=hostages-not-rescued round=2 score=2-0 t=90.0
+TFBOTFLANK route-round group=0 idx=0 led=0 rescued=0 lost=0 sf-deaths=1 contacts=2 now-used=4.88 value=0.46
+TFBOTFLANK route-learn save map=cs_italy records=1 bytes=244 why=round-end
+--- TFROUND live round=3 clock=90 t=136.4
+TFBOTFLANK hall-scan group=0 route=0 points=40 longest-straight=52.8 m longest-clear=52.8 m halls=1
+TFBOTFLANK hall group=0 route=0 len=52.8 from=(-1022 -38 -160) to=(-723 -2092 -240)
+TFBOTFLANK escort-routes group=0 routes=1 found=1 rejected=10 detour=4.0 trim=1 len=209
+TFBOTFLANK stats round=2 sf-bot-s=424 need-bot-s=238 rescue-bot-s=94 share=39.6 refetch=0 cover=0 handovers=0 plan=escort
+TFBOTFLANK route-cand group=0 idx=0 len=209.4 rec=0 used=4.9 value=0.46 score=0.65 active=1
+TFBOTFLANK plan id=3 objective=zone rescue=1 routes=1 groups=1 rescuers=2 attackers=3 bots=5
+TFBOTH roles rescuers=2 attackers=3 humans-leading=0 players=6 long-rifles=0 weapons=off-ghost
+TFBOTH rescuer-route slot=8 route=0 state=unsafe why=waited waited=20.5
+TFBOTH rescuer-route slot=10 route=0 state=unsafe why=waited waited=20.5
+TFBOTFLANK at30 slot=2 role=attacker dist-hostage-spawn=77.3
+TFBOTFLANK at30 slot=4 role=attacker dist-hostage-spawn=69.8
+TFBOTFLANK at30 slot=6 role=attacker dist-hostage-spawn=27.8
+TFBOTFLANK at30 slot=8 role=rescuer dist-hostage-spawn=6.7
+TFBOTFLANK at30 slot=10 role=rescuer dist-hostage-spawn=2.4
+TFBOTFLANK at30 round=3 near=2 of=5 near-non-rescuer=0
+TFBOTFLANKTEST stage=rescue rescuers=1 attackers=3 humans=0 sf=4 (the counts of H135 for the plan start: rescuers 1) ok
+TFBOTFLANKTEST stage=rescue attackers on routes: 3/0/0/0/0 (route index 0..4), routes with an attacker=1, long-rifles=0 holding a sniper or marksman rifle=0 ok
+TFBOTFLANKTEST stage=rescue-long every long-rifle attacker holds a sniper or marksman rifle (0 of 0) ok
+TFBOTFLANKTEST summary pass=3 fail=0
+TFBOTFLANKTEST stage=rescue rescuers=2 attackers=3 humans=1 sf=6 (the counts of H135 for the plan start: rescuers 2) ok
+TFBOTFLANKTEST stage=rescue attackers on routes: 3/0/0/0/0 (route index 0..4), routes with an attacker=1, long-rifles=0 holding a sniper or marksman rifle=0 ok
+TFBOTFLANKTEST stage=rescue-long every long-rifle attacker holds a sniper or marksman rifle (0 of 0) ok
+TFBOTFLANKTEST summary pass=6 fail=0
