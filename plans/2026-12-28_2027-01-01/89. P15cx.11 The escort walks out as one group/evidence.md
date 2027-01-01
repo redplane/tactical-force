@@ -26,3 +26,35 @@ The after run is better than the before (Default SF share 22 % -> 50-56 %). H197
 
 ## Deviations
 Stages group-form, formation, guide-handover, route-trap, ghost-group not written (the natural rounds and the self-tests carry the evidence). Human rescuer: attackers do not walk ahead of him. Ghost group: one rescuer leads (no guide), escorts keep a 3.5 m ring sector; no 1.5 m min gap (G3). Raw tallies are in `evidence/`.
+
+
+---
+# FIX ROUND (coordinator: stuck guide, Ghost chase limit, Live + 30 s scoring, formation; human H198 hostages approach, H199 no ghost chase)
+Final build = test build of `tf/p15cx11-group-escort` after this round. Self-tests: `tf_bot_selftest` 2765 passed, `tf_hostage_selftest` 626 passed, 0 failed (new: `TestHostageApproach`, `GhostMayHunt`). Real x64 build and smoke pass. Raw tallies: `evidence/fix-*`.
+
+## Balance (Special Force share of decided rounds, 40-60 % wanted)
+| Mode / build step | rounds | SF | share | reasons |
+|---|---|---|---|---|
+| **Default, final build** (cs_italy 4, cs_italy_cz 4, cs_office 4) | 12 | 5 | **42 %** | SF: hostages-rescued 4, rebels-eliminated 1. Rebels: sf-eliminated 7 |
+| Default, previous build (before H198 / stuck escape) | 12 | 6 | 50 % | rescued 6, sf-eliminated 4, not-rescued 2 |
+| **Ghost, final values** (slow beyond 9 m, hold beyond 14 m for 4.5 s, two keepers) | 11 | 4 | **36 %** | SF: rebels-eliminated 3, hostages-rescued 1. Rebels: hostages-not-rescued 7 |
+| Ghost step 3: design pace values (10 / 15 m, 5 s), two keepers | 11 | 7 | 64 % | rescued 6, eliminated 1 / not-rescued 4 |
+| Ghost step 4: 8 / 12 m, 4 s | 11 | 4 | 36 % | rescued 2, eliminated 2 / not-rescued 7 |
+| Ghost before the fix round (one keeper, H198 / H199 absent) | 10 / 7 | 4 / 4 | 40 % / 57 % | |
+| Ghost after H198 / H199, one keeper, pace 12 / 18 m | 11 and 10 | 8 and 7 | 73 % and 70 % | too strong: this pushed the balance out of range |
+The final Ghost value measured 36 % in its own 11 rounds (slightly under 40 %); the three nearby settings pooled (steps 3, 4, 5: 33 rounds) give 15 / 33 = 45 %. The per-run noise of 10-11 rounds is about 15 points. Tuning steps: H198 / H199 raised Special Force from 40 % to 70 %; two Rebel keepers (Ghost) and the pace values brought it back; no further iteration was made.
+
+## Checks (final build)
+1. **Stuck guide:** the cs_italy_cz spot (688, 2296, 128) did not recur in the final runs. `lead-stuck-near` showed nothing solid near the stuck bots in the diagnosis run, so the cause was not found; a 9 s escape was added (`TFBOTH stuck-escape`: the stuck guide steps out of the lead for 30 s, a stuck rescuer takes another route). Episodes of 9 s or more (`skip-node` lines) still happen: 0-7 per round, in 5 of the 12 final Default rounds (drop-guide escapes logged). NOT MET in the strict form (no stand over 10 s).
+2. **Ghost G8:** escort fights limited to 7 m from the group centre (or when hit), H199 gate, straight walk out of graph pockets. Member medians vs the group centre: design pace values (step 3): 5 of 11 rounds with every median at most 9 m, several rounds with medians 3-6 m; final values: most rounds 10-25 m. No bot more than 15 m for over 5 s: not met in most rounds. NOT MET.
+3. **Live + 30 s:** scored and logged `TFBOTFLANK at30-group ... rescuers=<slot:verdict(m from spawn)>` with `collect` / `forming` / `moving` / `MISS-at-spawn` (never moved 8 m from its Live position) / `MISS-moving-at-start`. Final Default rounds: 12 rounds, 4 with a miss (all `MISS-moving-at-start`: a group that moved for over 20 s whose rescuer is still within 8 m of the hostage start), 0 `MISS-at-spawn`. Partly met.
+4. **Formation order** (tolerance 2 m, first 6 s of a move excluded): per round 60-100 % of the lines in rounds with no stuck guide (cs_italy_cz 60, 73, 79 %; cs_office 100, 96, 100 %; cs_italy 62 %); 90 % reached in the cs_office rounds only. NOT MET in most maps.
+
+## H198 hostages come to Special Force
+`TFHOSTAGE approach` lines per round (final Default runs): cs_italy 10-16, cs_italy_cz 7-22, cs_office 2-36; stops logged as arrived (2 m), lost-sight, not-eligible. Time from Live to the first collect end (rescuer with his first followers), median over the rounds: before (task 86 behaviour) about 14 s, after (final) about 22 s on cs_italy and cs_italy_cz, 2-27 s on cs_office: NOT shorter, the groups wait for their attackers to gather before leaving (the collect itself starts earlier when hostages come).
+
+## H199
+`GhostMayHunt` pinned by a self-test; `TFBOTH ghost-gate` refuses HuntEnemy and AnswerHit of every Special Force bot of a Ghost match group while a hostage needs rescue. In the final runs the gate line never fired: the bots did not enter those tasks (fight selection is limited by `RoleAllowsTarget`).
+
+## Not merged
+Balance holds for Default (42 %) and is borderline for Ghost (36 % final run, 45 % pooled), but checks 1, 2 and 4 are not met and check 3 only partly; per the coordinator's rule the PRs stay open for a decision.

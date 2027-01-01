@@ -15,3 +15,11 @@ Stages `group-form`, `formation`, `guide-handover`, `route-trap` and `ghost-grou
 
 ## H197 (human 2027-01-01, replaces H195): balance target
 Special Force win 40-60 % of the decided rounds (draws excluded), Default (at least 12 rounds over cs_italy, cs_italy_cz, cs_office) and Ghost (at least 9 rounds on cs_italy) separately. The Ghost group values (G3-G5), the Default spacing and forming wait (H191, H192) and the Rebel keepers (H189) may be tuned; every step and its numbers are in `evidence.md`. H184 does not change. Recorded in `hostage-rescue-p15cx/proposal.md` section 5b and `features.md`.
+
+## Fix round (coordinator, human decisions H198 and H199)
+- Stuck guide (cs_italy_cz, 688 2296 128): diagnosed with `lead-stuck-near` (what stands within 80 u); the spot did not recur in a 4-round diagnosis run; a 9 s escape was added (`EscapeStuck`: the guide steps out of the lead for 30 s and the rescuer leads, a rescuer takes another route), log `TFBOTH stuck-escape`.
+- Ghost G4 chase limit: a Ghost escort fights only within 7 m of the group centre or when hit (replaces the 20 m leash).
+- Live + 30 s check scored as `collect` / `forming` / `moving` / `MISS-at-spawn` / `MISS-moving-at-start` (`TFBOTFLANK at30-group ... rescuers=`).
+- H198: `CNpcHostage::ServiceApproach`, pure `tf_hostage_rules::ApproachMove` (2 m stop, 8 m run edge, 3 s), logs `TFHOSTAGE approach`, `approach-stop`.
+- H199: `tf_bot_escort::GhostMayHunt`; the task gate removes `HuntEnemy` and `AnswerHit` of every Special Force bot of a Ghost match group while a hostage needs rescue (`TFBOTH ghost-gate`).
+- Self-tests: bot 2765, hostage 626.

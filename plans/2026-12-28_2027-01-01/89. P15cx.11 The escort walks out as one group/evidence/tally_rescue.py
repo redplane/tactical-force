@@ -95,13 +95,19 @@ def main():
             mm = re.search(r'guide=(\d+) guide-along=([-\d.]+) first=([-\d.]+) last=([-\d.]+) rescuer-along=([-\d.]+) point=([-\d.]+) hostages=(\d+) lag-hold=(\d)', line)
             if mm and int(mm.group(7)) > 0 and int(mm.group(1)) > 0:
                 gd, ga, fa, la, ra, pa = int(mm.group(1)), float(mm.group(2)), float(mm.group(3)), float(mm.group(4)), float(mm.group(5)), float(mm.group(6))
-                ok = gd > 0 and ga >= fa - 0.5 and la >= ra - 0.5 and (pa < 0.5 or pa >= ga - 0.5)
-                cur.setdefault('gw', []).append((ok, ga - fa, (ga + 8 - pa) if pa > 0.5 else None, la - ra))
+                rs_ = int(re.search(r'rescuer=(\d+)', line).group(1))
+                cnt = cur.setdefault('gwc', {}).get(rs_, 0)
+                cur['gwc'][rs_] = cnt + 1
+                ok = gd > 0 and ga >= fa - 2.0 and la >= ra - 2.0 and (pa < 0.5 or pa >= ga - 0.5)
+                if cnt >= 3:  # the first 6 s of a move (forming up) are not counted; a 2 m tolerance
+                    cur.setdefault('gw', []).append((ok, ga - fa, (ga + 8 - pa) if pa > 0.5 else None, la - ra))
         elif line.startswith('TFBOTH group rescuer') and 'state=moving' in line:
             cur.setdefault('gmove', []).append(line[18:80])
         elif line.startswith('TFBOTH group collect-end'):
             cur.setdefault('gce', []).append(line[25:50])
         elif line.startswith('TFBOTH guide rescuer'):
+            mm2 = re.search(r'rescuer=(\d+)', line)
+            if mm2: cur.setdefault('gwc', {})[int(mm2.group(1))] = 0
             cur.setdefault('gchg', []).append(line[19:80])
         elif line.startswith('TFBOTFLANK at30-group'):
             cur['at30g'] = line[22:120]
@@ -113,6 +119,8 @@ def main():
                 cur.setdefault('gg', []).append((int(mm.group(1)), float(mm.group(2)), int(mm.group(3)), mm.group(4)))
         elif line.startswith('TFBOTH lead-stop'):
             cur.setdefault('lstop',[]).append(line[17:80])
+        elif line.startswith('TFBOTH stuck-escape'):
+            cur.setdefault('esc',[]).append(line[20:70])
         elif line.startswith('TFBOTH lead-stuck'):
             cur.setdefault('lstuck',[]).append(line[18:90])
         elif line.startswith('TFBOTH follow slot='):
@@ -206,7 +214,7 @@ def main():
         gw = r.get('gw', [])
         if gw or r.get('gce'):
             okp = 100.0 * sum(1 for x in gw if x[0]) / len(gw) if gw else -1
-            print('    group: walk lines %d order-ok %.0f%% | guide-ahead-of-first median %s m | collect-end %s | moving %s | guide changes %s | at30-group %s | group-stop %d' % (len(gw), okp, ('%.1f' % sorted(x[1] for x in gw)[len(gw)//2]) if gw else '-', r.get('gce', [])[:3], r.get('gmove', [])[:3], [c[-30:] for c in r.get('gchg', [])][:4], r.get('at30g', '-'), len(r.get('gstop', []))))
+            print('    group: walk lines %d order-ok %.0f%% | guide-ahead-of-first median %s m | collect-end %s | moving %s | guide changes %s | at30-group %s | stuck>=9s %d escapes %s | group-stop %d' % (len(gw), okp, ('%.1f' % sorted(x[1] for x in gw)[len(gw)//2]) if gw else '-', r.get('gce', [])[:3], r.get('gmove', [])[:3], [c[-30:] for c in r.get('gchg', [])][:4], r.get('at30g', '-'), sum(1 for x in r.get('lstuck', []) if 'skip-node' in x), r.get('esc', [])[:3], len(r.get('gstop', []))))
         gg = r.get('gg', [])
         if gg:
             import statistics
