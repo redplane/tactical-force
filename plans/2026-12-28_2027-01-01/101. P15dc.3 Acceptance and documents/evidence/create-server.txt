@@ -1,0 +1,25 @@
+===S open 
+===S 1-tdm-default 
+===S 2-click-gungame 
+===S 3-click-sequential 
+===S 4-fill-bots-17-rows 
+===S 5-ffa-random 
+===S 6-default-hidden 
+===S 7-back-tdm-remembered 
+===S 8-ghost-hidden 
+===S 9-tdm-default-hides-row 
+===S 10-start 
+TFCREATE start team=auto map=as_oilrig play="Team Deathmatch" mode=tdm target=- roundtime=- kills=100 time=10 bots=fill botkick=on botdiff=normal spectate=team weather=random weathertime=random botchat=on zombietype=classic deathmatchtype=gungame gungameorder=sequential players=8 cap=30 room="Tactical Force" password=empty
+TFGUNGAME order=sequential requested=sequential why=host match=on
+===S after-start 
+
+play="Team Deathmatch" subplay=default subplayrow=2  order=random orderrow=-1 
+play="Team Deathmatch" subplay=gungame subplayrow=2  order=random orderrow=3 
+play="Team Deathmatch" subplay=gungame subplayrow=2  order=sequential orderrow=3 
+play="Team Deathmatch" subplay=gungame subplayrow=2  order=sequential orderrow=3 
+play="Free For All" subplay=random subplayrow=2  order=random orderrow=3 
+play="Default" subplay=random subplayrow=-1  order=random orderrow=-1 
+play="Team Deathmatch" subplay=random subplayrow=2  order=random orderrow=3 
+play="Ghost" subplay=random subplayrow=-1  order=random orderrow=-1 
+play="Team Deathmatch" subplay=default subplayrow=2  order=random orderrow=-1 
+play="Team Deathmatch" subplay=gungame subplayrow=2  order=sequential orderrow=3

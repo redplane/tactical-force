@@ -546,3 +546,23 @@ None (20 of 20 answered; N1-N12 are within the approved defaults and can be chan
 | 36 | P15cs.4 Bots in a Nemesis round | 33 (34, 35 once merged, does not wait) | done |
 | 37 | P15cs.5 Nemesis in Create Server, the vote, the server list and Mix | 33 | done |
 | 38 | P15cs.6 Acceptance and documents | 33-37 | done |
+
+## P15dc: Gun game - the gun is kept on respawn, and a weapon order Sequential / Random (human 2027-01-01, approved 2027-01-02)
+
+Source: `gun-game-order-p15dc/goal.md` (O1-O16 answered 2027-01-01; features F80-F82 and readings R1-R9 approved 2027-01-02, "approve"),
+`features.md` section P15dc, tasks 99-101. Code read at PrimeXT `tf-base-496` (`5372466e`). Designs: the `architecture-design.md` of folders
+99, 100, 101. Builds on P15cz (tasks 77-82).
+
+### 1. Stack, data, API, configuration
+
+Stack unchanged, no engine change, no database, no loadout or profile change. Multiplayer only (Gun game is). New server cvars:
+`tf_gungame_order` (`random` default | `sequential`, `FCVAR_SERVER`, read once per map load; task 99), the one-shot `tf_gungame_order_vote`
+(task 99 reads it, task 100's vote writes it), the published `sv_tf_gungame_order` (task 100); menu cvar `ui_tf_cs_gungame_order` (archived,
+task 100). Network (task 100): the `TFVote` Play stage grows from 15 to 19 options, gets a four-part context and a new `myVote` packing for the
+Play stage; the server's vote buffer grows from 192 to 256 bytes (`tf_map_vote::kMaxMessageBytes`; stock FWGS carries variable user messages up
+to 2047 bytes with a 16-bit size). **Version:** `tf_version.h` `kVersion` and `kMinClient` both 1.1.0 (O14, R7), so a client built before
+P15dc is refused at connect.
+
+### 2. Module map (fork `redplane/PrimeXT`)
+
+- `game_shared/tf_gungame_order.{h,cpp}` (new, task 99): the order enum (Sequential, Random), words, labels, `FromWord` / `FromSaved`.
