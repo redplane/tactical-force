@@ -1,0 +1,102 @@
+P15da.1: The server keeps the profile and the count (Must)
+
+Feature: F71 (P15da.1) in features.md, section P15da.
+Source: loadout-profile-change-p15da/goal.md, APPROVED by the human 2027-01-01 ("Approve"); decisions L1-L17 in its "Decisions (final,
+2027-01-01)" table. This task: L1-L5, L8, L10, L11, L13, L14 (server side), L15, L16.
+Depends on: none.
+Single-player / multiplayer: both (L13, the SP/MP parity rule); bots are unaffected.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+test stages plus short runs, no repeat batches; the PR also gets one real-build smoke run.
+
+User story: As a player in a game, I want to switch to another of my saved loadout profiles up to twice per map, and the server to refuse a
+third change and any way around it, so that every player has the same limited chance to adapt his loadout to the map, the teams and the game
+play.
+
+Terms
+- "Profile": one of the player's saved profiles: a name, 3 loadouts (Loadout 1, 2, 3) and the selected one. The name stays on the player's
+  machine (L11): the server only ever knows the 3 loadouts and which one is selected.
+- "Registered profile": the profile the server holds for the player on this map.
+- "The gate": today's rule for using a loadout at once: alive, the game play allows it, within 10 m of his spawn point, no weapon used since
+  the spawn (P15aq.3).
+
+Acceptance criteria
+- AC1 (L3) Given a current client joins a game (or a new map starts while he stays connected), when his client sends the selected profile,
+  then the server registers it, it is not counted, and he has 2 changes left. The first (joining) registration is stored exactly as sent, even
+  when one of its loadouts is invalid; an invalid loadout still goes through today's connect refusal / kick (P15bv.5) when it is used.
+- AC2 (L1, L2) Given a registered profile, when the player sends a profile whose 3 loadouts differ from the registered ones (whatever its
+  name), then it is accepted as a change and his changes left go from 2 to 1, then from 1 to 0; the limit is 2 per map, a constant that only the
+  human changes (no host setting).
+- AC3 (L10) Given the player sends a profile with the same 3 loadouts as the registered one (a renamed copy included), then it is not a change:
+  nothing is counted, his loadout is unchanged, he is told it is the same profile.
+- AC4 (L10) Given 0 changes left, when he sends a different profile, then it is refused ("No profile changes left on this map"), his registered
+  profile and loadout are kept, nothing is counted.
+- AC5 (L10) Given a profile any of whose 3 loadouts is invalid (malformed, rejected or over the 10-point budget, the P15bv.5 rule), then the
+  change is refused with the reason, nothing is counted, nobody is kicked.
+- AC6 (L14) Given a Gun game match, when he sends a different profile, then it is refused ("Loadouts are not used in Gun game"), nothing is
+  counted. Every other game play (Default with every mission, Team Deathmatch, Free For All, Ghost, Zombie including a zombie player, classic)
+  and single-player allow it.
+- AC7 (L8) Given an accepted change and the gate allows it, then he is re-equipped at once with the new profile's selected loadout; given the
+  gate does not allow it (dead, far from his spawn, a weapon used, before his first spawn), then that loadout is used at his next spawn; the
+  change is counted in both cases.
+- AC8 (L4) Given a registered profile, when he switches between its Loadout 1, 2, 3 (Use now, the tab keys), then it is never counted and
+  follows today's gate exactly as before.
+- AC9 (L10, the lock) Given a registered profile, when a loadout reaches the server by any other path (the player's setting changed from the
+  console, a loadout apply command) and it is not one of the registered profile's 3 loadouts, then it is ignored, his current loadout is kept
+  and it is logged; nobody is kicked for it (it is a valid loadout, just not his). An invalid loadout keeps today's P15bv.5 connect refusal and
+  kick.
+- AC10 (L1, L13) Given a new map load (the end-of-match vote, changelevel, a server restart; in single-player a level transition or a loaded
+  save), then every player's count is back to 2 and the profile his client sends is registered free (AC1). A new round of a round game play
+  (bomb defuse, hostage, VIP, Ghost, Zombie, Survivor, Nemesis, Mix) does not reset the count.
+- AC11 (L5) Given a player leaves and comes back on the same map, then his count and registered profile are restored (the same player is
+  recognised by his engine identity and address, not by slot or name); if he comes back with a different profile selected, it counts as a
+  change when he has one left.
+- AC12 (L5) Given two players connected at the same time from one address (two game instances on one PC, a LAN where every identity looks
+  the same, the listen host), then each has his own count and profile; they never share or overwrite each other's.
+- AC13 (L12) Given he comes back (or his file was edited outside the game) with a different profile selected and 0 changes left, then the
+  server keeps and equips the registered profile and tells him so.
+- AC14 (L16) Given a client built before P15da (it never registers a profile), then the server keeps today's behaviour for him (any valid
+  loadout, no limit) and logs him once as a legacy client (TFLOADOUT profile legacy), 10 s after his first spawn of the map with no
+  registration; it never sends him the new profile messages.
+- AC15 (L15) Chat notes: a change applied at once sends today's "applied" notes (him "You now use Loadout N: ...", his teammates "<name> changed
+  loadout: <primary and secondary>"); a change kept for the next spawn tells only him "Profile changed (N changes left on this map). Its Loadout
+  N will be used at your next spawn"; a refusal tells only him, with the reason. The profile name is never in a note; enemies get nothing;
+  single-player shows his own notes as the chat does there today (no teammates).
+- AC16 (L11) The profile name is never sent to the server, logged or shown to another player.
+- AC17 The server tells the player's client, after every profile it receives and at his first spawn of each map, his changes left and the
+  result (registered, changed, same, refused and the reason), and also the 3 registered loadouts (message TFLoadSet), so the screen (task
+  91) can show the registered profile, including "Previous profile (locked on this map)" after a game restart.
+- AC18 Bots never register and never change profile; their loadouts are unchanged.
+- AC19 Log lines in both builds for: register, change (changes left, applied now or at next spawn), same, refuse (reason), lock (the path that
+  was ignored), legacy, reset at map load; none carries the profile name.
+- AC20 Self-tests (test build): the decision rule (every outcome and its order: first registration, same, Gun game, invalid, no changes left,
+  changed), the set comparison (renamed copy is the same, same name with other contents differs), the loadout-in-profile check, the identity
+  (reconnect, two players from one address, the listen host), the count reset. Test stages (test build) for register, change, same, limit,
+  invalid, lock through the setting, lock through apply, applied now, next spawn, reconnect, map change, Gun game, legacy client and bot, each in
+  single-player and multiplayer where it applies.
+
+Edge cases
+- He sends a new profile while dead or spectating: accepted and counted (changes left permitting), used at his next spawn.
+- He sends a new profile before his first spawn of the map (in the team menu): accepted as the registration (AC1) if none exists yet, else as
+  a change; used at his first spawn.
+- The profile's selected loadout is one the game play bans in part (hostage Rebel ban, Ghost bans, the as_ VIP ban, fy_ / aim_ melee only):
+  the change is accepted as usual; the per-mode weapon rules apply at equip exactly as today (no refund beyond them).
+- Two profile messages arrive back to back (a double click): each is judged in order; the second is "same" if it repeats the first.
+- A profile message with a wrong loadout count, a selected number out of 1-3 or an over-long text: refused as malformed, nothing counted, no
+  crash, logged.
+- The map changes while a change is kept for the next spawn: the count resets; the profile his client sends at the new map is registered free.
+- A player changes team after a change: nothing is counted for it; the team notes follow today's rules.
+- Ammo packs belong to the loadout: a change never drops, refunds or moves a pack beyond what the new loadout says.
+- Gun game: the count resets at the next map as usual; a change refused in Gun game is not remembered.
+
+Out of scope
+- The screen, the Change button, the profile list, the confirm box with its preview, B always opening the screen, saving the file and the
+  client sending the profile (task 91); documents and the final acceptance (task 92).
+- Editing profiles in a game (New, Rename, Delete, the catalogue stay main-menu only); the main-menu profile editing before joining is
+  unchanged and unlimited.
+- Any change to tf_version.h (the human updates every client).
+
+Changed 2027-01-01 (product owner): clarifications found by the architect and confirmed by the human ("yes to both"): AC1 states that the
+joining registration is stored as sent even with an invalid loadout (today's connect refusal / kick still applies when it is used); AC14 logs
+the legacy line once, 10 s after the first spawn with no registration; AC17 also sends the 3 registered loadouts (TFLoadSet) so task 91 can
+show the locked profile after a game restart.

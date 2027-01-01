@@ -1,0 +1,80 @@
+P15da.2: The Change button on the in-game loadout screen (Must)
+
+Feature: F72 (P15da.2) in features.md, section P15da.
+Source: loadout-profile-change-p15da/goal.md, APPROVED by the human 2027-01-01 ("Approve"); decisions L1-L17 in its "Decisions (final,
+2027-01-01)" table. This task: L6, L7 (CHANGED: B always opens the screen), L8 and L9 (client side), L12, L14 (screen side), L17 (the preview).
+Depends on: 90 (P15da.1, the server keeps the profile and the count).
+Single-player / multiplayer: both (L13, the SP/MP parity rule).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+screenshots of each screen state; the PR also gets one real-build smoke run.
+
+User story: As a player in a game, I want B to open the loadout screen with my profile's name at the top and a Change button beside it showing
+how many changes I have left, and a preview of the profile I pick before I confirm, so that I can switch profile without spending a change on
+the wrong one.
+
+Acceptance criteria
+- AC1 (L7, REPLACES the human's 2026-12-09 rule "When the loadout cannot be changed in game, press B will do nothing") Given a game (single-
+  player or multiplayer, any game play, Gun game included), when he presses B, then the loadout screen always opens: alive or dead, spectating,
+  anywhere on the map, with or without a weapon used. Esc -> Loadouts opens the same screen.
+- AC2 (L7, L4) Given the screen is open, then Use now and the tabs 1-3 of the profile in use behave exactly as today: used at once when the gate
+  allows (alive, within 10 m of his spawn, no weapon used), otherwise kept for his next spawn with today's note. The screen stays read-only as
+  today (no New, Rename, Delete, catalogue or Remove).
+- AC3 (L9, L12) Given the screen is open in a game, then the top bar shows the name of the profile in use (the one the server registered);
+  when no saved profile matches it any more (the file edited outside the game, another profile after a reconnect with 0 left), it reads
+  "Previous profile (locked on this map)" and the tabs show the registered loadouts.
+- AC4 (L6) Given changes are left, then beside the name a button reads "Change (2 left)" or "Change (1 left)" and is enabled, alive or dead.
+- AC5 (L6) Given 0 changes left, then it reads "Change (0 left)", is greyed and shows the hint "No profile changes left on this map"; a click
+  does nothing.
+- AC6 (L14) Given a Gun game match, then the button is greyed with "Loadouts are not used in Gun game"; a click does nothing.
+- AC7 (L6) Given he clicks Change, then a list of his saved profiles (up to 10) opens over the screen: the profile in use marked "In use" (a
+  pick of it does nothing), a profile with an invalid loadout greyed with its reason (the P15bv.5 rule), every other one selectable; Cancel /
+  Esc closes it with nothing sent.
+- AC8 (L17, ADDITION by the human 2027-01-01) Given he picks a profile, then a confirm box reads "Change to <name>? N changes left on this map"
+  and previews the picked profile's 3 loadouts: Loadout 1, Loadout 2, Loadout 3, each with its primary and secondary and the rest of the
+  loadout (grenades, armour, ammo packs; an empty slot shown as empty), the profile's selected loadout marked; Yes / No. No closes it with
+  nothing sent.
+- AC9 (L8) Given he presses Yes, then the profile is sent to the server and the button waits (greyed, "Waiting for the server") until the
+  answer; accepted: the top bar shows the new profile's name, the tabs show its 3 loadouts, the count is updated; refused: nothing changes and
+  the reason is shown ("No profile changes left on this map", the invalid loadout's reason, "Loadouts are not used in Gun game"). "Same
+  profile" is not a refusal: the server treats it as a separate outcome that counts nothing (task 90 AC3), and the screen says "Same profile"
+  with nothing changed. No answer within a few seconds (a lost message): the button comes back with the last known count; nothing is saved.
+- AC10 (L9) Given an accepted change, then that profile becomes the selected profile in his saved file, so his next game starts with it; a
+  refused change leaves the file untouched.
+- AC11 (L3, L1) Given he joins a game or a new map starts (single-player level transitions and loaded saves included), then his client sends
+  the selected profile (its 3 loadouts and the selected one, never the name) to the server, which registers it free; the screen then shows 2
+  changes left.
+- AC12 The screen keeps the count up to date while open (a change made, a map change, a reconnect).
+- AC13 The profile name is never sent to the server; the screen finds the name of the profile in use by matching the registered loadouts
+  against his saved profiles.
+- AC14 Test-build menu commands open the change list, pick a profile, confirm and print the screen state (profile in use, changes left,
+  whether Change is enabled and why), so an evidence run can drive and check every step without the mouse; a log line per step.
+- AC15 Single-player and multiplayer behave the same on this screen (AC1-AC13), including the case where he has several saved profiles and
+  changes twice, then is refused.
+
+Edge cases
+- He has only one saved profile: Change opens the list with that one marked "In use"; nothing can be picked (the button stays enabled while
+  changes are left, so the reason is visible).
+- Two saved profiles with the same 3 loadouts: either name may show at the top (the first match); picking the other one is "Same profile" (not
+  counted).
+- He opens the list, then the map changes or he is kicked: the list and the confirm box close; nothing is sent.
+- He presses Yes twice quickly: only one profile is sent (the button is greyed while waiting).
+- The saved file cannot be read or has no profile: the top bar shows "Previous profile (locked on this map)" or the default profile name as
+  today, Change lists nothing selectable.
+- The file cannot be written after an accepted change: the change stays accepted on the server; the failure is logged; he is not charged twice.
+- An old server (built before P15da) that never answers: the top bar shows the profile name as today and Change is greyed ("Not supported by
+  this server"); B still opens the screen.
+- The client registers its profile once per map (not at every spawn): a reconnect with 0 changes left and another profile selected is
+  refused once, not again at every respawn.
+- Main menu (not in a game): the profile screen and its New, Rename, Delete, catalogue are unchanged and unlimited; no Change button there.
+
+Existing self-test changed (confirmed by the human 2027-01-01)
+- TestLoadoutBKey is deleted and replaced by TestBOpensScreen (the rule ShouldOpenOnB becomes BOpensScreen(inGame)), as L7 requires.
+
+Out of scope
+- The server's count, refusals, lock and notes (task 90); documents and the final acceptance (task 92).
+- Editing profiles in a game.
+
+Changed 2027-01-01 (product owner): clarifications found by the architect and confirmed by the human ("yes to both"): AC9 makes clear that
+"Same profile" is not a refusal (a separate outcome that counts nothing); a new edge case: the client registers once per map, so a reconnect
+with 0 left is refused once, not at every respawn; the existing-test change TestLoadoutBKey -> TestBOpensScreen (L7) recorded.
