@@ -1,0 +1,26 @@
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=on
+===S votestart-tdm-default-kind 
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=45 current=Team Deathmatch resultEnd=20.4
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix,Default,Gun game,Random,Default,Gun game,Random,Sequential,Random,Sequential,Random seconds=10
+TFVOTE vote player=1 stage=play option=2
+TFVOTE vote player=1 stage=play option=10
+TFVOTEMENUSTATE visible=1 stage=play seq=9 title="Vote: next game play" context="What do we play next?" myVote=10 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,1 vote]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the Rebels are ghosts,0 votes]|Zombie[Rounds: survive the zombies,0 votes]|Classic[,0 votes,hidden]|Survivor[,0 votes,hidden]|Nemesis[,0 votes,hidden]|Mix[,0 votes,hidden]|Default[,1 vote]|Gun game[,0 votes]|Random[,0 votes]|Default[,0 votes,hidden]|Gun game[,0 votes,hidden]|Random[,0 votes,hidden]|Seque
+TFVOTE refuse player=1 why=no-order-row
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Team Deathmatch counts=0,1,0,0,0 why=votes
+TFVOTE zombie-type type=none counts=0,0,0,0 why=none
+TFVOTE deathmatch-type play=tdm type=default counts=1,0,0 why=votes
+TFVOTE gungame-order play=tdm order=none counts=0,0 why=kind-default
+TFVOTEMENUSTATE visible=1 stage=map seq=11 title="Vote: next map" context="Team Deathmatch (Default)" myVote=0 winner=0 tiles=de_dust2_cz[Team Deathmatch (Default),0 votes]|cs_backalley[Team Deathmatch (Default),0 votes]|cs_downed_cz[Team Deathmatch (Default),0 votes]|cs_office_cz[Team Deathmatch (Default),0 votes]|de_stadium_cz[Team Deathmatch (Default),0 votes]|de_train[Team Deathmatch (Default),0 votes] hint="Click a tile to vote; you can change it until the time is up. Esc hides this screen."
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE vote player=1 stage=team option=3 order=1
+TFVOTE close stage=team why=all-voted
+TFVOTE result stage=team counts=0,0,1
+TFVOTE finished map=de_dust2_cz play=Team Deathmatch weather=""
+TFVOTE deathmatch tf_deathmatch_type_vote="default"
+TFGUNGAME type=default requested=default why=voted roll=- match=off mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=off

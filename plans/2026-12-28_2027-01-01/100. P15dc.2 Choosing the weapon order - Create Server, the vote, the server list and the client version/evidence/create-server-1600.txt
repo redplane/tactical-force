@@ -1,0 +1,32 @@
+===S open 
+===S 1-tdm-default 
+TFCREATE state ok TFCREATESTATE subplay=default subplayrow=2 order=random orderrow=-1
+===S 2-click-gungame 
+TFCREATE click ok
+TFCREATE state ok TFCREATESTATE subplay=gungame subplayrow=2 order=random orderrow=3
+===S 3-click-sequential 
+TFCREATE click ok
+TFCREATE state ok TFCREATESTATE subplay=gungame subplayrow=2 order=sequential orderrow=3
+===S 4-fill-bots-17-rows 
+TFCREATE state ok TFCREATESTATE subplay=gungame subplayrow=2 order=sequential orderrow=3
+===S 5-ffa-random 
+TFCREATE click ok
+TFCREATE gungameorder ok
+TFCREATE state ok TFCREATESTATE subplay=random subplayrow=2 order=random orderrow=3
+===S 6-default-hidden 
+TFCREATE state ok TFCREATESTATE subplay=random subplayrow=-1 order=random orderrow=-1
+TFCREATE gungameorder refused row-hidden
+===S 7-back-tdm-remembered 
+TFCREATE state ok TFCREATESTATE subplay=random subplayrow=2 order=random orderrow=3
+===S 8-ghost-hidden 
+TFCREATE state ok TFCREATESTATE subplay=random subplayrow=-1 order=random orderrow=-1
+===S 9-tdm-default-hides-row 
+TFCREATE state ok TFCREATESTATE subplay=default subplayrow=2 order=random orderrow=-1
+TFCREATE gungameorder refused row-hidden
+TFCREATE gungameorder ok
+TFCREATE state ok TFCREATESTATE subplay=gungame subplayrow=2 order=sequential orderrow=3
+===S 10-start 
+TFCREATE start team=auto map=as_oilrig play="Team Deathmatch" mode=tdm target=- roundtime=- kills=100 time=10 bots=fill botkick=on botdiff=normal spectate=team weather=random weathertime=random botchat=on zombietype=classic deathmatchtype=gungame gungameorder=sequential players=8 cap=30 room="Tactic
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+TFGUNGAME order=sequential requested=sequential why=host match=on
+===S after-start 

@@ -1,0 +1,27 @@
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=on
+===S votestart-ffa-random-seq 
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=45 current=Team Deathmatch resultEnd=20.2
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix,Default,Gun game,Random,Default,Gun game,Random,Sequential,Random,Sequential,Random seconds=10
+TFVOTE vote player=1 stage=play option=2
+TFVOTE refuse player=1 why=no-order-row
+TFVOTE vote player=1 stage=play option=3
+TFVOTE vote player=1 stage=play option=15
+TFVOTEMENUSTATE visible=1 stage=play seq=9 title="Vote: next game play" context="What do we play next?" myVote=27 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,0 votes]|Free For All[Everyone for himself,1 vote]|Ghost[Rounds: the Rebels are ghosts,0 votes]|Zombie[Rounds: survive the zombies,0 votes]|Classic[,0 votes,hidden]|Survivor[,0 votes,hidden]|Nemesis[,0 votes,hidden]|Mix[,0 votes,hidden]|Default[,0 votes,hidden]|Gun game[,0 votes,hidden]|Random[,0 votes,hidden]|Default[,0 votes]|Gun game[,0 votes]|Random[,1 vote]|Seque
+TFVOTE vote player=1 stage=play option=18
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Free For All counts=0,0,1,0,0 why=votes
+TFVOTE zombie-type type=none counts=0,0,0,0 why=none
+TFVOTE deathmatch-type play=ffa type=random counts=0,0,1 why=votes
+TFVOTE gungame-order play=ffa order=sequential counts=1,0 why=votes
+TFVOTEMENUSTATE visible=1 stage=map seq=12 title="Vote: next map" context="Free For All (Random, Sequential order)" myVote=0 winner=0 tiles=de_dust2_cz[Free For All (Random, Sequential order),0 votes]|cs_downed_cz[Free For All (Random, Sequential order),0 votes]|cs_militia_cz[Free For All (Random, Sequential order),0 votes]|cs_siege[Free For All (Random, Sequential order),0 votes]|de_tides_cz[Free For All (Random, Sequential order),0 votes]|de_torn_cz[Free For All (Random, Sequential order),0 votes] hint="Click a tile to vote; you can change it until the time is up. Esc hides this screen."
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTEMENUSTATE visible=1 stage=show seq=15 title="Next: de_dust2_cz" context="Free For All (Random, Sequential order)" myVote=0 winner=1 tiles=de_dust2_cz[Free For All (Random, Sequential order),] hint="Click a tile to vote; you can change it until the time is up. Esc hides this screen."
+TFVOTE finished map=de_dust2_cz play=Free For All weather=""
+TFVOTE deathmatch tf_deathmatch_type_vote="random"
+TFVOTE gungame-order tf_gungame_order_vote="sequential"
+TFGUNGAME type=gungame requested=random why=voted roll=0.64 match=on mode=free-for-all
+TFGUNGAME order=sequential requested=sequential why=voted match=on

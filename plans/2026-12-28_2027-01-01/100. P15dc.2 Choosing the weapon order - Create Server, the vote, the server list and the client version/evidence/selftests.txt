@@ -1,0 +1,73 @@
+tf_map_vote_selftest: 290 passed, 0 failed
+tf_create_server_selftest: 186 passed, 0 failed
+tf_handshake_selftest: 60 passed, 0 failed
+tf_server_list_selftest: 49 passed, 0 failed
+tf_version_selftest: 34 passed, 0 failed
+tf_gungame_selftest: 84 passed, 0 failed
+tf_bot_selftest: 2778 passed, 0 failed
+tf_loadout_selftest: 659 passed, 0 failed
+TFHANDSHAKETEST multiplayer ok sv_tf_handshake is 1
+TFHANDSHAKETEST multiplayer ok version 1.1.0, accepts 1.1.0 to below 2.0.0
+TFHANDSHAKETEST multiplayer ok sv_tf_gameplay names the game play really running
+TFHANDSHAKETEST multiplayer ok sv_tf_id has 16 characters
+TFHANDSHAKETEST multiplayer ok the published values parse as a valid answer
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_gameplay and sv_tf_version are put back
+TFHANDSHAKETEST multiplayer ok sv_tf_zombie_type follows tf_zombie_type_server::MatchType() in a Zombie match, empty otherwise
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_zombie_type is put back
+TFHANDSHAKETEST multiplayer ok the published values give the server list label
+TFHANDSHAKETEST multiplayer ok sv_tf_deathmatch_type follows tf_gungame_server::MatchType() in a Team Deathmatch / Free For All match, empty otherwise
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_deathmatch_type is put back (the list never shows random)
+TFHANDSHAKETEST multiplayer ok the published kind gives the server list label
+TFHANDSHAKETEST multiplayer ok sv_tf_gungame_order follows tf_gungame_server::MatchOrder() in a Gun game match, empty otherwise
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_gungame_order is put back
+TFHANDSHAKETEST multiplayer ok the published order gives the server list label (Gun game, <order>) in a Gun game match, the plain name otherwise
+TFHANDSHAKETEST multiplayer ok 1.1.0 is accepted
+TFHANDSHAKETEST multiplayer ok 1.0.0 (a client built before P15dc) is refused as too old, the text names 1.0.0 and 1.1.0 (P15dc.2)
+TFHANDSHAKETEST multiplayer ok 0.9.0 is refused as too old, both versions named
+TFHANDSHAKETEST multiplayer ok 2.0.0 is refused as too new, both versions named
+TFHANDSHAKETEST multiplayer ok no or malformed version is refused
+TFHANDSHAKETEST multiplayer ok a bot is not checked
+TFHANDSHAKETEST multiplayer ok a null edict is accepted
+TFMAPVOTETEST dm-kind: ok the rows are Zombie (4 kinds), Team Deathmatch (3), Free For All (3) at kind positions 0, 4, 7
+TFMAPVOTETEST dm-kind: ok Gun game / Random tie, roll 0.0 -> Gun game
+TFMAPVOTETEST dm-kind: ok Gun game / Random tie, roll 0.99 -> Random
+TFMAPVOTETEST dm-kind: ok 2 Gun game -> Gun game
+TFMAPVOTETEST dm-early: ok a TDM voter with no kind has not voted; a kind in his row, or a play with no row, has
+TFMAPVOTETEST dm-kind: ok the Play context round trip
+TFMAPVOTETEST dm-kind: ok the result labels
+TFMAPVOTETEST summary passed=7 failed=0
+TFMAPVOTETEST dm-worst: ok options=19 bytes=225 (limit 256)
+TFMAPVOTETEST summary passed=8 failed=0
+TFMAPVOTETEST gg-order: ok order rows: TDM 1:2 at tile 10, FFA 2:2 at tile 12
+TFMAPVOTETEST gg-order: ok 2 Sequential vs 1 Random (the no-kind voter counts, the Default voter does not)
+TFMAPVOTETEST gg-order: ok a Gun game voter with no order counts Random: 2 / 2 tie
+TFMAPVOTETEST gg-order: ok the tie is broken by the roll
+TFMAPVOTETEST gg-order: ok no Free For All voter: the host's setting
+TFMAPVOTETEST gg-order-early: ok a Gun game voter needs an order in his row; a Default kind, another play, a Zombie kind need none
+TFMAPVOTETEST gg-order: ok the Play vote byte round trip, a play above 7 packs as none
+TFMAPVOTETEST gg-order: ok the result labels
+TFMAPVOTETEST gg-order: ok SplitPlayLabel recognises the order labels
+TFMAPVOTETEST summary passed=17 failed=0
+TFMAPVOTETEST dm-zombie-both: ok Zombie row: Survivor; Team Deathmatch row: Gun game
+TFMAPVOTETEST dm-zombie-both: ok a kind pick counts only inside its own row
+TFMAPVOTETEST summary passed=19 failed=0
+TFMAPVOTETEST zombie-kind: ok Survivor / Mix tie, roll 0.0 -> Survivor
+TFMAPVOTETEST zombie-kind: ok Survivor / Mix tie, roll 0.99 -> Mix
+TFMAPVOTETEST zombie-kind: ok 2 Survivor -> Survivor, the non-Zombie voter ignored
+TFMAPVOTETEST zombie-kind: ok no Zombie voter -> no type
+TFMAPVOTETEST zombie-early: ok Zombie without a kind has not voted; with a kind or another play he has
+TFMAPVOTETEST zombie-kind: ok 2 Nemesis + 1 Mix -> Nemesis
+TFMAPVOTETEST zombie-nemesis: ok the result reads Zombie (Nemesis)
+TFMAPVOTETEST zombie-kind: ok PlayKindCount: 3 and 4 kinds accepted, 0 and 5 not
+TFMAPVOTETEST zombie-kind: ok the Play context round trip and the old format
+TFMAPVOTETEST summary passed=28 failed=0
+TFMAPVOTETEST timeline: ok weather=0 team=0 order=result>play>map>show>finished showEnd=129.0
+TFMAPVOTETEST timeline: ok weather=1 team=0 order=result>play>map>weather>show>finished showEnd=139.0
+TFMAPVOTETEST timeline: ok weather=0 team=1 order=result>play>map>team>show>finished showEnd=139.0
+TFMAPVOTETEST timeline: ok weather=1 team=1 order=result>play>map>team>weather>show>finished showEnd=149.0
+TFMAPVOTETEST summary passed=32 failed=0
+TFMAPVOTETEST ties: ok tie with the current option keeps it
+TFMAPVOTETEST ties: ok tie without the current option, roll 0.99
+TFMAPVOTETEST ties: ok no votes, stage 2
+TFMAPVOTETEST ties: ok no votes, stage 1 keeps the current play
+TFMAPVOTETEST summary passed=36 failed=0

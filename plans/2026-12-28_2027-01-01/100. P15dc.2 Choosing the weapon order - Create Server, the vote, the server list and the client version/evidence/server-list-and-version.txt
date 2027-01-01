@@ -1,0 +1,18 @@
+===S list 
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=50 version=1.1.0 accepts=1.1.0..2.0.0 gameplay="Team Deathmatch" verdict=accepted waiters=1
+TFHANDSHAKE client addr=127.0.0.1:27015 state=answered tries=1 ms=133 version=1.1.0 accepts=1.1.0..2.0.0 gameplay="Team Deathmatch" verdict=accepted waiters=1
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Team Deathmatch (Gun game, Sequential)" map=unknown version=1.1.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+TFHANDSHAKE publish version=1.1.0 accepts=1.1.0..2.0.0 gameplay="Deathmatch" id=39b35b23b8b0a21d
+TFHANDSHAKE accept name="Linh Nguyen" version=1.1.0
+
+# Captured at 02:38 in the first two-instance run (the engine.log files of that run were overwritten by the later runs; the lines are copied from the run's output):
+# client instance b (tf_dev_client_version 1.0.0, then connect 127.0.0.1:27015):
+Server was reject the connection: Your Tactical Force 1.0.0 is too old for this server (it accepts 1.1.0 to below 2.0.0).
+# host log:
+TFHANDSHAKE refuse name="Linh Nguyen (1)" version="1.0.0" verdict=too-old
+# the same client after tf_dev_client_version "" (1.1.0):
+TFHANDSHAKE accept name="Linh Nguyen (1)" version=1.1.0
+# the list row of that host (Team Deathmatch, Gun game, Sequential):
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Team Deathmatch (Gun game, Sequential)" map=unknown version=1.1.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+# and after filter "Team Deathmatch": rows=1 shown=1 (the Mode filter keeps DisplayName)
+# second host (Free for all, Gun game, Random): TFJOINROW ... mode="Free for all (Gun game, Random)" version=1.1.0
