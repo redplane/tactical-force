@@ -1,0 +1,24 @@
+P15cw.1: Stronger and longer zombie knockback (Must)
+
+DRAFTED BY THE ARCHITECT at the human's request (2027-01-01; no product-owner pass yet). The product owner may rewrite it.
+Feature: the human's request of 2027-01-01, verbatim:
+  "in zombie game play:
+  - Weapon knock back is too weak, I want to increase the knockback power by 50% and the distance of knockback by 25%"
+Changes: the P15cp.4 option A numbers of the Zombie exception of the knockback rule (CLAUDE.md "Hit knockback in real units": bullets and
+melee 4.5 m/s at 30 damage, explosion 6.0 m/s at 100 damage, one shove per 0.75 s, 0.25 s stagger, nemesis half strength and no stagger).
+Depends on: none (fork: the latest tf-base-N tag).
+Single-player / multiplayer: multiplayer only (a Zombie match is multiplayer only; the existing named exception).
+
+The human's answers of 2027-01-01 (verbatim): "Q1. Push back more, shotguns must have stronger push back than smg, rifle, ...
+Q2. Yes  Q3. 80%, not half".
+APPROVED by the human 2027-01-01 ("Approve all": Q1a-Q1d and the changed P15cp.4 / nemesis tests).
+
+ACCEPTANCE CRITERIA
+- Power +50 %: a human's bullet or knife shoves a living zombie of a Live round at 6.75 m/s (265.7 u/s) at 30 damage (the base), an explosion at
+  9.0 m/s (354.3 u/s) at 100 damage; linear below, never below a quarter; the flashbang never shoves; horizontal, away from the attacker.
+- Distance +25 %: the stagger lasts 0.3125 s (was 0.25 s; his run still a fifth).
+- A bullet shove depends on the gun kind: shotgun (M3, XM1014, Serbu) 1.75 x the base, full at 60 damage per pull (all pellets of the pull
+  summed); sniper 1.2; rifle and marksman 1.0; SMG 0.9; pistol 0.8; the knife 1.0. A shotgun pushes harder than every other gun.
+- The nemesis is shoved at 80 % of the zombie shove (was 50 %) and is still never staggered.
+- The 0.75 s interval, the stagger factor 1/5 and the no-shove-on-a-climb rule are unchanged; every other hit keeps P15cd.3.
+- Measured: the step back of one rifle bullet and one close shotgun pull on a standing zombie, and tf_test_zombie chase, before and after.
