@@ -1,0 +1,80 @@
+P15cx.4: Ghost bots ambush on a hostage map, never the hostage start area, a near hostage first (Must)
+
+Feature: F53 (P15cx.4) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "If gameplay is ghost, because ghosts use the melee weapon, so they will not actively launch attack to
+hostage spawn location, they will ambush in the way the special force will go to bring the hostages to rescue zone. As I inspect in the
+previous games, ghosts in hostage rescue game, they were very aggressive, they attacked the hostage spawn zone, it was wrong, in hostage rescue
+game play, Special force must do the best to rescue the hostages." Later input (H157): "I didn't see ghost prioritized killing hostages when
+the hostages were near them."
+Source: hostage-rescue-p15cx/proposal.md, ALL QUESTIONS ANSWERED and APPROVED by the human 2027-01-01 (sections 5 and 5b); hostage
+decisions H142, H143, H157, H158 (the ambush part) (this task; H157 is later and replaces H142's target order). The later decision wins over H1-H134.
+Depends on: 71 (the route ambush and the zone alarm), and through it 70.
+Needed by: 73.
+Single-player / multiplayer: multiplayer only (Ghost and bots are multiplayer only).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 73.
+
+User story: As a Special Force player in a Ghost match on a hostage map, I want the ghost bots to lie in wait on the way to the zone instead of
+storming the hostage spawn and to go for a hostage that comes near them, so that Special Force can do their best to rescue the hostages and
+the ghosts strike the escort.
+
+Decisions
+- H142 (replaces the ghost part of H127 and the P15cu.6b cs_ mission) Ghost bots ambush on the hostage-to-zone routes only, never within 15 m
+  of a hostage start position and never walking to the hostage spawn area; they strike the passing Special Force player (the leader of
+  hostages first) with the existing sneak and from-behind code; the flashbang flank stays. Its hostage gate ("swing at a hostage only when it
+  passes within about 10 m and no other Special Force player sees the way in") and its target order are replaced by H157.
+- H157 (later human input 2027-01-01; replaces H142's target order and the holder refusal, the hostage ghost-wait and the 'nearest > 100 u' /
+  hit-recently gates of the P15cv.5 ghost hostage pick) A living hostage (any state but Rescued or Dead) within 10 m straight line of a ghost
+  bot, with a clear line from its eyes (no view cone; never through a wall) and a walking route of at most 15 m, is that ghost's FIRST target,
+  ahead of every Special Force player: the ghost leaves its ambush spot (or its answer to an alarm) for it; the ghost-wait (two or more Special
+  Force see the way in) does not hold it back; a Special Force player within 2.5 m or a hit in the last 3 s does not cancel it; every ghost bot
+  may do it (not only a hunter). The knife strikes the hostage (the sneak pace only while the hostage is more than 3 m away and nobody sees the
+  ghost, else the dash). With no hostage that near, the H142 order applies (the passing Special Force player, the leader of hostages first).
+  The ghost still never walks to the hostage spawn area and never learns a hostage through a wall.
+- H143 The zone alarm of task 71 applies to ghost bots too (raise and answer).
+- H158 (ambush part; Q23, human 2027-01-01) Ghost ambushers watch every candidate escort route of task 70 (up to 5 per hostage group), spread
+  by weight: more ghosts on the routes Special Force used most in past rounds (the route record maps/<map>.tfroutes); with no record (first
+  round) the spread is even.
+- Kept: ghost equipment, speed, knife damage and the x 1.5 from behind (P15cu.3-P15cu.5), "never start an approach while two or more Special
+  Force players can see the way in" (ghost-wait) for Special Force targets only (never for a near hostage, H157), the sneak pace, the hostage
+  weapon rules, every hostage rule binding ghosts.
+
+Acceptance criteria
+- AC1 Given a Ghost match on a cs_ map, at the first live tick every ghost bot takes an ambush spot on a hostage-to-zone route (logged), at
+  least 15 m from every hostage start position; none heads to a hostage start position (no hunt-target ... source=start for a ghost).
+- AC2 Given a Special Force player passing an ambush and no hostage within the H157 reach of the ghost, then the ghost strikes him by the
+  sneak / from-behind approach, the leader of hostages first when several pass.
+- AC3 (H157) Given a living hostage within 10 m straight line of a ghost bot, with a clear line and a walking route of at most 15 m, then the
+  ghost targets it first, ahead of every Special Force player, leaves its ambush spot or alarm answer for it and strikes it with the knife
+  (logged TFBOT ghost-hostage ... action=swing), even while two or more Special Force players see the way in, a Special Force player is within
+  2.5 m or the ghost was hit in the last 3 s; it uses the sneak pace only while the hostage is more than 3 m away and nobody sees the ghost,
+  else the dash.
+- AC3b (H157) Given a hostage behind a wall (no clear line), farther than 10 m, or with a walking route over 15 m, then it is not a target by
+  this rule (the ghost keeps its ambush or the H142 order); a ghost never learns a hostage through a wall.
+- AC4 Given a ghost that sees a Special Force player leading a hostage within 30 m of a zone, then it raises the alarm; ghost bots answer alarms
+  by the task-71 rule.
+- AC5 The flashbang flank still happens on a held position.
+- AC5b (H158) Given a route record in which Special Force used one route more than the others, then more ghost bots take ambush spots on
+  that route (logged with each route's weight); given no record, the ghosts are spread evenly over the candidate routes.
+- AC6 Self-tests: the ghost spot rule (route only, 15 m keep-away) and the H157 target order (near hostage first; 10 m, clear line, 15 m route;
+  no ghost-wait, 2.5 m or hit-recently gate for it); the ghost-hostage stages of the test build rewritten for the ambush and the near hostage.
+- AC7 Short measured evidence: cs_office, cs_italy, cs_italy_cz in Ghost, about 3 rounds each, 5 v 5 bots: per round the closest any ghost came
+  to a hostage start position in the first 30 s, the ambush strikes, from-behind hits, near hostages targeted and struck (H157), alarms and the
+  result, reported honestly
+  (observations, not targets, H52).
+
+Edge cases
+- A route that passes within 15 m of a hostage start position: ghost spots are taken only on its part farther than 15 m.
+- A map with no hostage-to-zone route: ghosts take ambush spots as on a map with no mission (today's rule), never at the hostage start area.
+- A ghost bot that joins mid-round takes the route with the fewest ambushers for its weight.
+- Fewer ghost bots than candidate routes: the routes with the most past Special Force use are watched first.
+- Hostages led past a ghost while two or more Special Force see the way in: a hostage within the H157 reach is still struck first (no
+  ghost-wait for it); a hostage beyond it is not chased and the ghost-wait holds the approach to the Special Force players.
+- A ghost answering an alarm, or in a fight with a Special Force player, that gets a hostage within the H157 reach: it switches to the hostage.
+- Several hostages within reach: the nearest by walking route first.
+- A hostage spawned or held at its start spot: H157 applies only if a ghost is already within 10 m of it; a ghost still never walks to the
+  hostage spawn area to find one (H142).
+
+Out of scope
+- Ghost bots on de_ / as_ maps and maps with no hostage (unchanged). Default Rebels (task 71). Ghost rules for human players.

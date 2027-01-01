@@ -1,0 +1,21 @@
+TFGHOSTREBELTEST stage=hostage held: rebel=3 sf=2 hostage=312 control=held dummy-yaw=0 hostages=4 ok
+TFGHOSTREBELTEST summary pass=1 fail=0
+TFGHOSTREBELTEST stage=hostage-check hit: hostage-health 100->100 hunts=2 knife-swings=0 control=held FAIL
+TFGHOSTREBELTEST summary pass=1 fail=1
+TFGHOSTREBELTEST stage=hostage far: rebel=3 sf=2 hostage=312 control=led-sf dummy-yaw=180 hostages=4 ok
+TFGHOSTREBELTEST summary pass=2 fail=1
+TFGHOSTREBELTEST stage=hostage-check safe: hostage-health 100->30 hunts=1 knife-swings=388 control=led-sf FAIL
+TFGHOSTREBELTEST summary pass=2 fail=2
+TFGHOSTREBELTEST stage=hostage sfnear: rebel=3 sf=2 hostage=312 control=led-sf dummy-yaw=0 hostages=4 ok
+TFGHOSTREBELTEST summary pass=3 fail=2
+TFGHOSTREBELTEST stage=hostage-check hit: hostage-health 100->0 hunts=1 knife-swings=34 control=dead ok
+TFGHOSTREBELTEST summary pass=4 fail=2
+TFGHOSTREBELTEST stage=hostage escort: rebel=3 sf=2 hostage=313 control=led-sf dummy-yaw=85 hostages=3 ok
+TFGHOSTREBELTEST summary pass=5 fail=2
+TFGHOSTREBELTEST stage=hostage-check hit: hostage-health 100->0 hunts=1 knife-swings=49 control=dead ok
+TFGHOSTREBELTEST summary pass=6 fail=2
+TFGHOSTREBELTEST stage=hostage last: rebel=3 sf=2 hostage=86 control=led-sf dummy-yaw=90 hostages=4 ok
+TFGHOSTREBELTEST summary pass=7 fail=2
+TFGHOSTREBELTEST stage=hostage-check hit: hostage-health 100->0 hunts=1 knife-swings=0 control=dead FAIL
+TFGHOSTREBELTEST summary pass=7 fail=3
+===DONE 
