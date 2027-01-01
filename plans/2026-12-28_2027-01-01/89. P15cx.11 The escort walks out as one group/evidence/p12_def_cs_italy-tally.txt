@@ -1,0 +1,51 @@
+file .tools/runs6/p12_def_cs_italy.log rounds parsed 7 skipped 0
+--- round 3 (players 10)  rebel won by hostages-killed  130 s  hostages=4 target=1
+    roles: rescuers=2 attackers=3 humans-leading=0 players=5 long-rifles=1 weapons=on
+    rescued 0 (leader 0, alone 0) at [] | killed 4 at ['67(rebel)', '68(rebel)', '128(rebel)', '130(rebel)']
+    collect-end [(7, 'none-left', 0.2), (11, 'none-left', 0.0)] | collect lines>20 s 0 | max task changes per (slot,hostage) 3 | unreachable 0 | stall-calls 0
+    lead-through 0 [] ends [] | lead-wait in-zone lines {}
+    rescuer-wait lines 0 | why=waited 0 | route picks {'best': 2} | replace [] | guard-replace 2 | guard lines 5
+    follow-stats why: {'killed': 4} | leash ignore 2 fight 6 back 7
+    at30: round=3 near=0 of=2 near-non-rescuer=0 rescuers=2 rescuers-far=2 rescuers-strayed=2 guards=0 | rescuer states ['strayed', 'strayed']
+    group: walk lines 16 order-ok 75% | guide-ahead-of-first median 1.8 m | collect-end ['rescuer=7 t=87.4', 'rescuer=11 t=93.9'] | moving ['er=7 state=moving attackers=0 near=0 since=0.2', 'er=11 state=moving attackers=0 near=0 since=0.2'] | guide changes ['r=7 guide=11 was=0 why=group', 'guide=0 was=11 why=no-attacker'] | at30-group round=3 at-spawn=4 rescuers-at-spawn=0 hostages-at-spawn=4 states=7:gathering,11:gathering | group-stop 0
+    gap(all follow lines, m): n=0 p10/median/p90/max - | lead-stop 0 [] | lead-stuck 0 []
+    follow: walk lines 0 gap min/median/max - | hold lines 0 | my beyond the running front 0 | alone [] | clearers lines 0 [] | rescuer-gate {}
+    lead-fight lines 0 (stop=1: 0) | hand-overs [] (beyond 10 m: 0) | second trips ['slot=11 none -> hunt'] | guard-cover 1
+--- round 4 (players 10)  rebel won by sf-eliminated  102 s  hostages=4 target=1
+    roles: rescuers=2 attackers=3 humans-leading=0 players=5 long-rifles=1 weapons=on
+    rescued 0 (leader 0, alone 0) at [] | killed 3 at ['95(rebel)', '95(rebel)', '98(rebel)']
+    collect-end [(7, 'none-left', 0.6), (9, 'none-left', 0.0)] | collect lines>20 s 0 | max task changes per (slot,hostage) 2 | unreachable 0 | stall-calls 1
+    lead-through 0 [] ends [] | lead-wait in-zone lines {}
+    rescuer-wait lines 0 | why=waited 0 | route picks {'best': 2} | replace [] | guard-replace 1 | guard lines 10
+    follow-stats why: {'killed': 3, 'leader-dead': 1} | leash ignore 5 fight 1 back 8
+    at30: round=4 near=2 of=3 near-non-rescuer=0 rescuers=2 rescuers-far=0 rescuers-strayed=0 guards=1 | rescuer states ['at-group', 'at-group']
+    group: walk lines 0 order-ok -1% | guide-ahead-of-first median - m | collect-end ['rescuer=7 t=184.7', 'rescuer=9 t=196.4'] | moving ['er=7 state=moving attackers=0 near=0 since=6.6', 'er=9 state=moving attackers=0 near=0 since=0.4'] | guide changes [] | at30-group round=4 at-spawn=6 rescuers-at-spawn=2 hostages-at-spawn=4 states=7:moving,9:moving | group-stop 0
+    gap(all follow lines, m): n=0 p10/median/p90/max - | lead-stop 0 [] | lead-stuck 0 []
+    follow: walk lines 0 gap min/median/max - | hold lines 0 | my beyond the running front 0 | alone [] | clearers lines 0 [] | rescuer-gate {}
+    lead-fight lines 62 (stop=1: 0) | hand-overs [] (beyond 10 m: 0) | second trips ['slot=7 none -> hunt'] | guard-cover 1
+--- round 5 (players 10)  sf won by hostages-rescued  122 s  hostages=4 target=1
+    roles: rescuers=2 attackers=3 humans-leading=0 players=5 long-rifles=1 weapons=on
+    rescued 1 (leader 1, alone 0) at ['122'] | killed 0 at []
+    collect-end [(11, 'none-left', 0.0), (9, 'none-left', 0.0), (11, 'none-left', 0.0), (11, 'none-left', 0.0)] | collect lines>20 s 0 | max task changes per (slot,hostage) 0 | unreachable 2 | stall-calls 1
+    lead-through 0 [] ends [] | lead-wait in-zone lines {}
+    rescuer-wait lines 0 | why=waited 0 | route picks {'best': 3} | replace ['dead=7 new=9 after=2.0'] | guard-replace 2 | guard lines 26
+    follow-stats why: {'run-ahead': 3} | leash ignore 6 fight 8 back 8
+    at30: round=5 near=2 of=3 near-non-rescuer=0 rescuers=2 rescuers-far=0 rescuers-strayed=0 guards=1 | rescuer states ['at-group', 'at-group']
+    group: walk lines 0 order-ok -1% | guide-ahead-of-first median - m | collect-end ['rescuer=11 t=301.8', 'rescuer=9 t=336.5'] | moving ['er=11 state=moving attackers=0 near=0 since=4.4', 'er=9 state=moving attackers=0 near=0 since=0.1'] | guide changes [] | at30-group round=5 at-spawn=5 rescuers-at-spawn=1 hostages-at-spawn=4 states=9:gathering,11:moving | group-stop 0
+    gap(all follow lines, m): n=0 p10/median/p90/max - | lead-stop 0 [] | lead-stuck 2 ['slot=3 along=0.0 pos=(51 2419 71) action=replan skip=0', 'diag slot=3 own-node=183 comp=0 goal-node=40 goal-comp=0 replan-at=0.0 f']
+    follow: walk lines 0 gap min/median/max - | hold lines 0 | my beyond the running front 0 | alone [] | clearers lines 0 [] | rescuer-gate {}
+    lead-fight lines 3 (stop=1: 0) | hand-overs [] (beyond 10 m: 0) | second trips [] | guard-cover 2
+--- round 6 (players 10)  sf won by rebels-eliminated  50 s  hostages=4 target=1
+    roles: rescuers=2 attackers=3 humans-leading=0 players=5 long-rifles=1 weapons=on
+    rescued 0 (leader 0, alone 0) at [] | killed 0 at []
+    collect-end [(7, 'none-left', 0.0), (9, 'none-left', 0.6)] | collect lines>20 s 0 | max task changes per (slot,hostage) 2 | unreachable 0 | stall-calls 0
+    lead-through 0 [] ends [] | lead-wait in-zone lines {}
+    rescuer-wait lines 0 | why=waited 0 | route picks {'best': 2} | replace [] | guard-replace 1 | guard lines 13
+    follow-stats why: {} | leash ignore 2 fight 2 back 2
+    at30: round=6 near=2 of=5 near-non-rescuer=0 rescuers=2 rescuers-far=0 rescuers-strayed=0 guards=1 | rescuer states ['at-group', 'at-group']
+    group: walk lines 0 order-ok -1% | guide-ahead-of-first median - m | collect-end ['rescuer=7 t=409.1', 'rescuer=9 t=414.2'] | moving ['er=9 state=moving attackers=0 near=0 since=0.2', 'er=7 state=moving attackers=2 near=0 since=15.3'] | guide changes [] | at30-group round=6 at-spawn=4 rescuers-at-spawn=1 hostages-at-spawn=3 states=7:moving,9:moving | group-stop 0
+    gap(all follow lines, m): n=0 p10/median/p90/max - | lead-stop 0 [] | lead-stuck 2 ['slot=5 along=0.0 pos=(-757 1036 -160) action=replan skip=0', 'diag slot=5 own-node=256 comp=0 goal-node=239 goal-comp=0 replan-at=0.0 ']
+    follow: walk lines 0 gap min/median/max - | hold lines 0 | my beyond the running front 0 | alone [] | clearers lines 0 [] | rescuer-gate {}
+    lead-fight lines 7 (stop=1: 0) | hand-overs [] (beyond 10 m: 0) | second trips [] | guard-cover 1
+--- round 7 NOT COMPLETE (cut by the end of the run)
+== complete rounds counted 4 | hostages rescued 1 | rounds won by hostages-rescued 1

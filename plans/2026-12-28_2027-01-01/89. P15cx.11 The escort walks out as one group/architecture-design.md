@@ -5,7 +5,7 @@
   task 87 (cancelled 2027-01-01) together with task 88.
 - **`description.txt`:** to be written by the product owner from this design and the proposal.
 - **Depends on:** 88 (the one-rescue win rule: this task's target is measured under it), 86 (merged, `tf-base-486`). **Needed by:** 73.
-- **Status:** ready ("Do it, I care about the final result"). **To confirm with the human (not blocking):** H190 (who the hostages trail),
+- **Status:** ready ("Do it, I care about the final result"). **Ghost variant: H196, section 4b** (its details to confirm). **To confirm with the human (not blocking):** H190 (who the hostages trail),
   H191 (the guard folds into the attackers), H195 (the target).
 - **Reuse:** the stuck-leader fix of task 87's work in progress (branch `tf/p15cx9-close-follow`: the node-by-node route walk, the replan
   after 3 s, the unstuck watchdog after 6 s; design 87 D8) is taken over **if its code is sound** (the developer reads it against design 87 D8
@@ -34,6 +34,7 @@ route: the attackers in front, the hostages following the front, the rescuer las
 | H193 | architect | Replaces H182 / H183 (clear ahead, follow a front) for the walk out; the group moves together, no front. The stuck fix (node walk, replan 3 s, unstuck 6 s) applies to the guide and the rescuer. A guide or rescuer stands still at most 5 s without a named reason (call, hostage lag, in-zone walk-through, forming). |
 | H194 | architect (coordinator's mechanical check) | At Live + 30 s no rescuer and no hostage is within 8 m of its start position unless its group is `forming` (logged `TFBOTFLANK at30 ... state=forming`); forming lasts at most 15 s after the collect ends. |
 | H195 | architect | The target of the after run (the win rule is H184): **at least 4 of the 9 Default rounds won by `hostages-rescued`**, plus the mechanics below. |
+| H196 | human 2027-01-01 ("As I inspect, in Ghost mode, the Special Force must go together because they can use gun while ghost can only use knife. It is a bit different from default hostage rescue mode") | **Ghost match on a hostage map: the whole Special Force bot team moves as one tight group** (to the hostages, during the collect, on the walk out); no attacker roams, clears ahead or hunts alone; the group's guns cover every side. Section 4b gives the rules; the details marked **to confirm** are the architect's. Default keeps H185-H195 as they are. |
 
 Kept: collect, stall call, lead-through a small zone (done by the guide), H179's 20 m control hand-over, H180's second trip (only if the round
 goes on: one rescue wins), the rescuer gate of task 86 (no hunt / answer before the walk), the route record H158, the hold-fire rule for
@@ -116,6 +117,44 @@ hand-over choice `int NextGuide( ... )` mirroring `PickGuide` for the hostage si
 - **Stuck fix:** the reused node walk and watchdog for the guide, the rescuer and the attackers walking to the group
   (`TFBOTH lead-stuck ... action=replan|unstuck|skip-node`).
 
+### 4b. Ghost match variant (H196)
+
+Applies when `tf_ghost_server::MatchOn()` and the round is a hostage round (Ghost on a cs_ map); Default keeps sections 1-5. The escort
+rules of sections 2-5 still hold inside the group (the guide, the strict file, the rescuer's call, the stuck fix), with these changes
+(every number **to confirm**):
+
+| # | Point | Choice (to confirm) |
+|---|---|---|
+| G1 | Roles | Rescuers as H135 (1 for 1-4 Special Force players, 2 for 5 or more); **every other bot is an escort of one single group** (no attacker split, no point men, no guard role, no clearers, no sweep, no hunt). With two rescuers, the group collects the **nearest** rescuer's hostages first, then walks to the other's; the second rescuer stays in the group (he is not sent alone to another room). |
+| G2 | The first stage | **No separate "attackers go to the hostages" stage:** at the first live tick the whole team forms at the spawn (at most 5 s, then goes with whoever is there) and walks to the hostages as the group, the rescuer in the middle. |
+| G3 | Spacing | Every member within **7 m of the group's centre** (the mean of the living members and the hostages that follow); members keep at least **1.5 m** from each other (no bunching in a doorway). On the move the guide walks the route at the group's pace (the slowest member's, with followers the lead pace). |
+| G4 | Facings (cover every side) | The members' view sectors are dealt around the group's direction of travel: 1 member -> front; 2 -> front, rear; 3 -> front, left-rear, right-rear; 4 -> front, left, right, rear; 5+ -> the 4 sectors, the extra ones front. The **rescuer takes the rear** while his hostages follow (H185 kept: he walks last, facing back). A member fights an enemy in his sector or one who hit him; he **never leaves the group** to chase (at most 7 m from the centre, then back). Pure: `int tf_bot_escort::GhostSectorFor( int memberIdx, int members, bool isRescuer )` (degrees offset from the travel direction). |
+| G5 | A member who falls behind | The group **slows** (the guide walks at half pace) while a member is farther than 10 m from the centre; beyond **15 m for 5 s** the whole group **stops and holds** (members face out) until he is within 10 m, at most **10 s**; then it goes on and the straggler runs to it (he never hunts on his way). A dead member is dropped from the count at once. |
+| G6 | The collect | While the rescuer calls, the others stand around him within 7 m, facings by G4 (the rescuer's sector is free while he calls: the front member turns to cover it). |
+| G7 | The ghost near a hostage (H157) | Unchanged on the Rebel side; inside the group the hostages are within the ring of guns, which is the point of H196. |
+| G8 | Check (Ghost rounds) | Logged every 2 s: `TFBOTH ghost-group size=%d centre=(...) spread-max=%.1f members=<slot:dist,...>`; per round the **median distance of each Special Force bot to the group centre** (pass: at most 7 m for every bot) and **no Special Force bot more than 15 m from the centre for more than 5 s** except while dead, during G2's first 5 s or inside G5's hold (a straggler running back counts as a failure only past the 10 s hold). |
+
+Pure rules (in `game_shared/bot/tf_bot_escort.{h,cpp}`):
+
+```cpp
+namespace tf_bot_escort
+{
+constexpr float kGhostRingU = 7.0f * kUnitsPerMeter, kGhostMinGapU = 1.5f * kUnitsPerMeter;
+constexpr float kGhostSlowU = 10.0f * kUnitsPerMeter, kGhostStopU = 15.0f * kUnitsPerMeter, kGhostStopAfterS = 5.0f, kGhostHoldMaxS = 10.0f, kGhostFormS = 5.0f;
+bool GhostGroupMode( bool ghostMatch, bool hostageRound );			// both
+float GhostSectorFor( int memberIdx, int members, bool isRescuerLeading );	// G4: offset in degrees from the travel direction (0 front, 180 rear)
+enum class GhostPace : unsigned char { Walk = 0, Slow, Hold };
+GhostPace GhostGroupPace( float farthestMemberU, float farthestSinceS, float heldS );	// G5
+bool GhostMayChase( float distFromCentreU );					// <= kGhostRingU
+}
+```
+
+Server: `server/bot/tf_bot_flank_run.cpp` builds the one group (roles logged `TFBOTH roles mode=ghost-group rescuers=%d escorts=%d`), keeps
+its centre and the sectors every 0.25 s; `server/bot/tf_bot_attack_run.cpp` gains the escort member step (position on the ring by sector,
+the G5 pace); the rescuer and guide steps read `GhostGroupPace`. Tests: `client/tf_bot_selftest.cpp` `TestGhostSectors`, `TestGhostGroupPace`,
+`TestGhostMayChase`; stage `ghost-group` (new, `tf_test_bot_hostage`, Ghost on cs_italy): the team forms, walks to the hostages as one group,
+collects, walks out; a member held back by the stage makes the group slow, then hold at most 10 s; the G8 numbers printed.
+
 ### 5. Edge cases
 
 - One Special Force bot: rescuer and guide in one (task 83 lead). Two: 1 rescuer, 1 attacker = the guide.
@@ -153,7 +192,8 @@ edges), `TestPickGuide` (nearest ahead; none ahead; none alive -> -1), `TestForm
 
 - Test build, own worktree and dist, `TF_LOADOUT_DIR` scratch, 1600x900, `TF_NO_MOUSE=1`; `mp_roundtime 0` (5:00), `tf_bot_quota 10`, the host
   a team-less spectator (no god, no notarget), Default, cs_italy, cs_italy_cz, cs_office, **3 complete rounds each** with 10 players, the route
-  record reset per map, `sys_timescale 3`; about 3 Ghost rounds on cs_italy after. Both runs under task 88's win rule.
+  record reset per map, `sys_timescale 3`; about 3 Ghost rounds on cs_italy after (the H196 group; before = `tf_dev_rescue_86 1` is not
+  re-run for Ghost). Both runs under task 88's win rule.
 - **Before:** `tf_dev_rescue_86 1` in the same build; **after:** 0. No repeat batches.
 - **Per round:** result and why, the time of the first rescue, group forming time (collect end to `moving`), formation distances (the
   `group-walk` lines), guide hand-overs, control hand-overs, rescuer and guide deaths, `at30` states, `group-stop` and `lead-stuck` lines.
@@ -161,7 +201,8 @@ edges), `TestPickGuide` (nearest ahead; none ahead; none alive -> -1), `TestForm
   per-round reasons (H52) for the human; no re-runs to chase it.
 - **Mechanics, every after round (a miss is a defect fixed here):** `at30 ... at-spawn=0` (H194); no `group-stop why=none` over 5 s and no
   guide or rescuer in one spot (0.5 m) for more than 10 s; the formation order on 90 % of the `group-walk` lines; every group that reaches a
-  zone ends the round with a rescue; `rescuers-strayed=0` (task 86's gate).
+  zone ends the round with a rescue; `rescuers-strayed=0` (task 86's gate). **Ghost rounds (H196, G8):** every Special Force bot's median
+  distance to the group centre at most 7 m, and no bot more than 15 m from it for more than 5 s outside the named exceptions.
 
 ## Done when
 
