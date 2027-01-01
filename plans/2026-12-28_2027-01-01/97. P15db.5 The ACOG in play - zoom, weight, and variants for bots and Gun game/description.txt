@@ -1,0 +1,53 @@
+P15db.5: The ACOG in play - zoom, weight, and variants for bots and Gun game (Must)
+
+Feature: F78 (P15db.5) in features.md, section P15db.
+Source: weapon-variants-p15db/goal.md, APPROVED by the human 2027-01-02; architect draft weapon-variants-p15db/proposal.md sections 5.8 and 5.9
+with the human's answers in its section 9. This task: V9, V10, V17, V18, readings R1-R6.
+Depends on: 93 (P15db.1), 96 (P15db.4).
+Single-player / multiplayer: the zoom and the weight in both (the parity rule). The pool is multiplayer only by nature (SyPB bots are
+multiplayer only; Gun game is multiplayer only); single-player NPCs are unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build, TF_LOADOUT_DIR set to a scratch folder, short runs with bots (about 3 rounds per map), no repeat
+batches; screenshots of the zoom overlay.
+
+User story: As a player, I want the ACOG to zoom like the AUG A3's scope and to weigh what it weighs, and to meet ACOG guns carried by bots and
+rolled in Gun game, so that the attachment matters in play.
+
+Acceptance criteria
+- AC1 (V9) Given an ACOG gun in hand, when the player presses the secondary attack (right button), then the view zooms exactly like the AUG A3's
+  scope: the same zoom level, the same reticle overlay, blur while moving, the view model (and its ACOG) and the crosshair hidden while zoomed,
+  the same zoom sound; a second press zooms out; the zoom stays through shots; a reload start, a holster, a weapon switch, a drop and death end
+  it. The gun's accuracy follows the AUG A3's rule (the zoom does not change the accuracy tier) and its shot cycle is unchanged by the zoom (R1).
+- AC2 Given a plain gun of the six (or any other gun with no scope), then the right button does what it does today (nothing).
+- AC3 (V10, R2) The ACOG adds 0.45 kg to its gun's weight in the move-speed rule (about 1.35 u/s slower) while that gun is in hand; a plain gun
+  is unchanged. (V9 + V10) While zoomed the AUG A3's zoomed speed rule applies on top; the AUG A3 has no zoomed penalty today, so nothing more
+  changes (R1); if it ever gets one, the ACOG follows.
+- AC4 The zoom is predicted on the client as the AUG A3's is (no visible lag or snap on a listen server or a remote client), and works for a
+  first-person spectator (he sees the zoomed view and overlay as the AUG A3's).
+- AC5 (V17, V18, R3) At every map load the server builds a pool of random variants for the guns that take attachments (today: one ACOG variant
+  for each of the six guns, named by the game from its attachments, "ACOG"); the pool lives only for that map and is removed at map change
+  (nothing written to disk). A log line lists it.
+- AC6 (V17, R4) Given a bot is given one of the six guns (its class loadout, a round or spawn re-roll), then the game draws Default or one of
+  that gun's pool variants, each with equal chance (today 50 % plain, 50 % ACOG), and gives the gun accordingly. A bot's default secondary (HK
+  USP) takes no attachment. A bot that picks up an ACOG gun keeps it (task 93).
+- AC7 (R5) A bot with an ACOG gun zooms with it exactly as it uses the AUG A3's scope today.
+- AC8 (V18, R4, R6) Given a Gun game roll (Random or Sequential, P15dc) gives one of the six guns to a human or a bot, then the variant is drawn
+  for that player as in AC6; the centre line reads "New weapon: M4A1 (ACOG)" for a pool variant and "New weapon: M4A1" for Default; a respawn
+  that gives back the same gun (P15dc) gives back the same variant. The player's own variants are never used in Gun game (the loadout is not
+  used).
+- AC9 The fy_ / aim_ knife-only spawn, the Ghost, hostage and as_ weapon rules still win; an ACOG gun is the plain gun for them.
+- AC10 Log lines in both builds: the pool at map load, each draw (player, gun, variant, why: bot or gungame), the zoom in and out (test build
+  detail). Self-tests (test build): the ACOG scope row equals the AUG A3's; the weight with the ACOG; the pool built from the attachment table
+  (a gun added to the table joins it); the equal-chance draw; the pool cleared at map change. Test stages: zoom in SP and MP, bot draw, Gun game
+  draw and kept-gun respawn.
+
+Edge cases
+- A map change in the middle of a Gun game match: the new map builds a new pool; players get their next gun from it.
+- Only one gun of the six in the Gun game pool (a future catalogue change): the draw still works.
+- A zoomed player is killed: the zoom ends; the dropped gun keeps its ACOG.
+- A survivor in a Survivor round with an ACOG gun: the unlimited reserve and the zoom both apply.
+- A zombie picks up nothing (today's rule): no change.
+
+Out of scope
+- A real-lens (picture-in-picture) view; other zoom levels; any change to the AUG A3 itself; attachments for bots beyond the pool; an
+  attachment point budget.
