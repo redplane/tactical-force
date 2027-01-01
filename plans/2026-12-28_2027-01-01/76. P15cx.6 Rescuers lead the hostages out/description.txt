@@ -1,0 +1,101 @@
+P15cx.6: Rescuers lead the hostages out (Must)
+
+Feature: F57 (P15cx.6) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "in hostage rescue game play, Special force must do the best to rescue the hostages"; "Special Force must be
+more aggressive because the only way they can win the game is to bring hostages to rescue zone or kill all rebels". Natural bot rounds after
+tasks 69-72 rescue almost no hostage (task 70: 0 in 9 rounds, task 71: 1 hostage in 8 rounds).
+Source: hostage-rescue-p15cx/rescue-rate-diagnosis.md (architect, 2027-01-01: causes C1-C5, fixes 1-8) and the human's answers of 2027-01-01
+quoted below (decisions H173-H176).
+Decision ids: the coordinator named these H159-H162, but H159-H172 are already the P15cy decisions (hostage-rescue-p15cy/goal.md, task 74),
+so they are recorded here as H173 (rescuer leash), H174 (no wait), H175 (guards), H176 (self-test expectation). The later decision wins over
+H1-H158.
+Depends on: 69-72 (the P15cx.1 run-ahead, the rescuer / attacker plan, the route record and board, the Rebel and ghost ambushes).
+Needed by: 73 (P15cx acceptance), and through it 74 (P15cy, which scatters the hostages and makes the collect walks more frequent: the
+diagnosis asks for this task before P15cy). Numbering note: 76 is the next free folder number, so this task is a deliberate exception to "a
+task depends only on lower-numbered tasks": 73 and 74 wait for it.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; single-player has no hostages, H3).
+Ghost: the rescuer and guard rules apply in a Ghost match too (H140); no ghost rule changes.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 complete rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 73.
+
+User story: As a player in a hostage round with Special Force bots, I want the bot rescuers to gather the hostages quickly, stay with them, leave
+at once with guards around them and bring every follower into the zone, so that Special Force actually win rounds by rescue.
+
+Decisions
+- Fix 1 (bug against H138, no decision change) Collect without thrash: a rescuer with followers keeps the hostage he chose to collect (no
+  switching between two near hostages every think), a hostage counts as near by walking path (not straight line) with a margin so one at the
+  edge does not flip in and out, and collecting ends a short time after the first follower: he leads out with whoever follows (the rest is
+  the second rescuer's or a later trip's). A hostage he cannot reach is given up after a short time measured per hostage (a switch never
+  restarts it) and not retried at once. Distances and times: the diagnosis proposes enter 8 m / leave 10 m, path at most 12 m and at most 2 x
+  the straight distance, an 8 s cap, give-up 8 s, forget 30 s; the architect confirms them.
+- Fix 2 (no decision change) Call from where the walk stalls: a rescuer whose walk to a hostage in sight within 15 m stops gaining ground calls
+  it from there with the same rolls as a human (H15-H19; within 2 m it always follows; no cheat); a body or another hostage in the way counts
+  as blocking the approach.
+- Fix 3 (no decision change; the strict-follow file H96-H104 is kept) Finish in a small zone: when the leader reaches a zone too small for his
+  file of followers (or a follower is still outside it after a short wait), he walks through the zone and on far enough that every follower
+  passes into it; each is rescued on entry as today.
+- Fix 4 (bug) Any hold of the rescuer at the route's middle that remains after H174 never restarts its timer and has a fixed upper limit; it
+  never holds a rescuer for longer than that limit in all.
+- Fix 5 (measurement) The natural rounds are measured with the real round clock (mp_roundtime 0 = 5:00 for Default and Ghost on cs_), a real
+  5 v 5 of bots (the host a team-less spectator, H134, so he neither plays nor shields a team), complete rounds, before and after fixes 1-4.
+- H173 (human 2027-01-01: "Stay with hostages"; changes H139's "no change of the general fight code" for rescuers) Rescuer leash: until he leads
+  the hostages out, a rescuer fights only an enemy near him or near the hostages (or one that just hit him), never leaves to hunt, chase or
+  throw at range, and goes back to the hostages after a fight. Distances are the architect's (the diagnosis proposes 15 m and a hit in the
+  last 2 s). Attackers are unchanged.
+- H174 (human 2027-01-01: "Leave at once"; replaces H138's "hold in cover near the hostage spawn at most 20 s" wait) No wait: as soon as
+  collecting ends the rescuer leads out on the best route (the best-valued route of H158, clear or not), and switches to another route when an
+  attacker reports trouble on his (a Rebel seen or heard near it, H149 unsafe) and another route is better; the junction re-route of H138 stays.
+- H175 (human 2027-01-01, verbatim: "Some members from special force must guard and cover the rescuers") Guards: besides the 1 or 2 rescuers
+  (H135), some Special Force bots are guards: they stay close to the rescuers and their hostages, cover them (face and fight threats to the
+  group, walk with it on the lead) and do not leave to hunt; the remaining bots are attackers (H137). OPEN DEFAULTS for the architect to
+  propose and the human to confirm: how many guards by team size, how close they stay, whether a guard replaces a dead rescuer before an
+  attacker does (H136 says the nearest attacker), and whether a guard counts for the hand-over (H104).
+- H176 (human 2027-01-01: "Yes, change it") The existing self-test TestDecideHostageTask may change an expectation (for example "the nearest
+  hostage within 8 m first") where fix 1 changes the rule; the change is listed in the evidence with the reason.
+- Kept: the call rolls and no-cheat rule, strict follow and hand-over (H96-H104) unless H175's open defaults change the hand-over, the
+  run-ahead of P15cx.1 (H146), the leader rules H111 on the walk, the route record (H158), the attackers (H137), the Rebel and ghost bots
+  (tasks 71, 72), every hostage and win rule.
+
+Acceptance criteria
+- AC1 Before numbers (fix 5): natural rounds on the current tree (cs_italy, cs_italy_cz, cs_office, Default), 5:00 clock, real 5 v 5 bots,
+  the host a team-less spectator, about 3 complete rounds per map: per round the hostages rescued, Special Force wins by rescue and by
+  elimination, the round time of each rescue and the reason a lead did not finish (collect stall, leader death, small zone, rescuer away,
+  wait), in the form of the diagnosis's section 3 table.
+- AC2 (fix 1) Given a rescuer with followers and two callable hostages at nearly the same distance, then he keeps one target until it follows
+  or is given up (no flips: at most a few task changes per hostage, logged); given a hostage at the edge of the collect ring, then it does
+  not flip in and out; given a short time after the first follower, then he leads out with whoever follows (logged with the count); given a
+  hostage he cannot reach, then it is given up after the per-hostage time, whatever targets he switched to, and not retried at once.
+- AC3 (fix 2) Given a rescuer whose walk to a hostage in sight within 15 m stalls (a body, a follower or another hostage in the way), then he
+  calls from where he stands with the normal roll (logged), instead of walking at it for the old 25 s.
+- AC4 (fix 3) Given cs_italy or cs_italy_cz (a 128 u point zone) and a leader with 4 followers, then the leader walks through the zone and every
+  follower enters it and is rescued, also while a fight goes on near the zone (test-build stage and natural rounds).
+- AC5 (fix 4) Given a rescuer held at the route's middle, then the hold time never restarts and never exceeds its limit (logged).
+- AC6 (H173) Given a rescuer before he leads, then he fights only enemies within the leash of him or the hostages (or that just hit him), does
+  not hunt, chase, or throw at range, and returns to the hostages; 30 s after Live every living bot rescuer is within the leash of his hostage
+  group (logged, TFBOTFLANK at30 or equivalent).
+- AC7 (H174) Given collecting has ended, then the rescuer leads out at once on the best route, with no 20 s wait (no why=waited pick); given an
+  attacker reports a Rebel near his route and another route is better, then he switches (logged).
+- AC8 (H175) Given a hostage round with enough Special Force bots, then the roles are logged as rescuers, guards and attackers; guards stay
+  within the chosen distance of their rescuer and his hostages, fight threats to the group and walk with it on the lead; the remaining bots
+  attack as in H137. The H148 target ("no Special Force bot other than a rescuer within 15 m of the hostage spawn 30 s after Live") counts
+  guards with the rescuers (they are meant to be there).
+- AC9 Self-tests: the collect rule (keep target, path ring and margin, cap, per-hostage give-up), the stall call, the small-zone walk-through
+  stop point, the middle-hold limit, the rescuer leash, the no-wait route pick and the guard roles; TestDecideHostageTask updated under H176
+  (each changed expectation listed with its reason); every other changed test listed with the decision that changed it.
+- AC10 After numbers: the AC1 protocol on the new tree (Default; plus about 3 Ghost rounds on one cs_ map), reported in the same table next to
+  the before numbers; observations, not targets (H52).
+
+Edge cases
+- One Special Force bot alive: he is the rescuer; no guard, no attacker.
+- Too few bots for rescuers, guards and attackers: the architect's default says which role is dropped first; logged.
+- A guard's rescuer dies: the guard keeps covering the hostages (hand-over or replacement by the open default of H175).
+- A human Special Force player leads hostages (H136): whether bot guards cover him follows H175's open default; logged.
+- A zone with waypoints inside or a large brush zone: the leader stops inside as today when every follower fits; the walk-through is used
+  only when the file does not fit.
+- Every route reported unsafe at the end of collecting: the rescuer still leaves at once on the best-valued route (H174).
+- Followers that refused or fled during collecting: left to the second rescuer or a later trip, not waited for.
+
+Out of scope
+- The diagnosis's fix 8 options beyond H175 (a wider hand-over radius H104, the leader's fight stop H111): not decided, unchanged. What
+  "clear" means (H149): unchanged. Hostage spawns (P15cy, task 74). Tuning to a win rate (H52).

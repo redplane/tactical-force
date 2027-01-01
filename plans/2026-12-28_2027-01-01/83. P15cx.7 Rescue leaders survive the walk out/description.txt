@@ -1,0 +1,75 @@
+P15cx.7: Rescue leaders survive the walk out (Must)
+
+Feature: F64 (P15cx.7) in features.md, section P15cx.
+Why: task 76 (P15cx.6) merged short of its rescue target: 7 hostages rescued and 3 rounds won by rescue in 9 Default rounds, against the
+target of at least 8 rescued and at least 2 rescue wins (task 76 evidence.md). The causes seen there: leaders die on the walk out; with 2
+rescuers and 2 guards only 1 of the 5 Special Force bots attacks; a rescuer usually leads one hostage, because the hostages start in
+different rooms.
+Source: the human's choice of 2027-01-01, "One more fix round", with the four changes below, all approved by him; decisions H177-H181
+(the next free ids: H159-H172 are P15cy, H173-H176 are task 76). The later decision wins over H1-H176.
+Depends on: 76 (P15cx.6: rescuers, guards, collect, no wait, lead-through, the measuring protocol), and through it 69-72.
+Needed by: 73 (P15cx acceptance). Numbering note: 83 is the next free folder number, so like 76 this task is an exception to "a task depends
+only on lower-numbered tasks": 73 (and P15cy task 74 after it) waits for it.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; single-player has no hostages, H3).
+Ghost: the Special Force rules below apply in a Ghost match too (H140); no ghost rule changes.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+the task 76 protocol; the one real-build smoke run for the batch is in task 73.
+
+User story: As a player in a hostage round with Special Force bots, I want more of them attacking, the leader to keep walking under fire,
+his hostages to go to a teammate nearby when he falls, and a rescuer to go back for the hostages in other rooms, so that Special Force bring
+enough hostages to the zone to win by rescue.
+
+Decisions
+- H177 (replaces H175's guard count) Fewer guards: one guard for two rescuers. With 2 rescuers: 1 guard, the rest attackers (5 v 5: 2
+  rescuers, 1 guard, 2 attackers). With 1 rescuer: 1 guard only when at least 2 other Special Force players are left (so at least one attacker
+  remains), else no guard. The rest of H175 stays (what a guard does, bots only, a dead rescuer's guard takes his role, drop order with few
+  bots: attackers first, then the guard, never the rescuer); which rescuer a single guard covers is the architect's choice.
+- H178 (replaces H111's "stop at most 2 s for an enemy within 15 m") The leader keeps walking: a rescuer leading hostages never stops for a
+  fight; he shoots while he walks the route. "Never chase or turn back" (H111) stays.
+- H179 (replaces H104's 10 m hand-over radius) Wider hand-over: when the leader dies, leaves or changes team, each of his hostages goes at once
+  (no roll, any trait) to the nearest living Special Force member within 20 m that it can see; only when nobody qualifies is it Lost. This is
+  the hostage rule, so it applies to a human leader as well as a bot.
+- H180 Second trip: after a rescue, or when his group is complete (every hostage he can collect there follows him), a rescuer goes back for
+  hostages still Held or Lost in other rooms (by the known hostage positions Special Force have, H128) and leads them out the same way; he
+  stops when no hostage is left to fetch, then the normal "every Special Force bot hunts" rule applies.
+- H181 (replaces task 76's "every living bot rescuer within 15 m of his hostage group at Live + 30 s"; task 76 deviation accepted) The 30 s
+  check passes for a rescuer who is within 15 m of his group, or is walking to his hostages and not hunting (no hunt, chase or far fight since
+  Live). The H148 check (no non-rescuer, non-guard within 15 m of the hostage spawn at 30 s) is unchanged.
+- Kept: task 76's collect rules, stall call, lead-through a small zone, no wait (H174), rescuer leash before the lead (H173), the route record
+  (H158), strict follow (apart from H179's radius), the call rolls, the attackers, the Rebel and ghost bots.
+
+Acceptance criteria
+- AC1 Before numbers: the task 76 code (as merged), the task 76 protocol: mp_roundtime 0 (5:00), tf_bot_quota 10 with the host a team-less
+  spectator (real 5 v 5, no god, no notarget), Default, cs_italy, cs_italy_cz and cs_office, 3 complete rounds each (a round cut by the run's
+  end is not counted), the route record reset per map at the start; reported per round in the task 76 form (hostages rescued and by whom,
+  result and why, the time of each rescue, roles, at30, leader deaths and hand-overs, second trips, why each lead did not finish).
+- AC2 (H177) The roles are logged at Live: with 5 Special Force bots 2 rescuers, 1 guard, 2 attackers; with 1 rescuer a guard only when at
+  least 2 other Special Force players are left; self-test over team sizes 1 to 8 (and humans leading, H136).
+- AC3 (H178) Given a leader with followers who meets an enemy, then he shoots while he keeps walking (no lead-fight stop line, no stand still
+  beyond the walk's normal pauses); shown in a test-build stage and counted in the natural rounds.
+- AC4 (H179) Given a leader killed with followers and a Special Force member 11-20 m away in the hostages' sight, then they follow that member
+  at once (logged hand-over with the distance); with nobody within 20 m in sight they are Lost; the same for a human leader; self-test of the
+  radius and the sight rule.
+- AC5 (H180) Given a rescuer who has rescued his group or whose group is complete, and hostages still Held or Lost elsewhere, then he goes back
+  for them (logged second-trip with the target group) and leads them out; with none left he hunts.
+- AC6 (H181) At Live + 30 s each living bot rescuer is within 15 m of his group or walking to it without hunting; the log shows which.
+- AC7 TARGET (the final result, as task 76): the after run (9 Default rounds) rescues at least 8 hostages and wins at least 2 rounds by
+  hostages-rescued; reported with the before numbers next to it. If it is missed, the report gives the numbers and the per-round reasons
+  (H52: bots decide fights) and the human decides.
+- AC8 Task 76's mechanics still hold in every after round (collect at most 20 s from the first follower, at most 4 collect task changes per
+  hostage, no wait line, every lead that reaches a zone with followers ends with every follower rescued).
+- AC9 Self-tests: the guard count, the no-stop lead, the hand-over radius and sight, the second-trip choice and the 30 s check; every changed
+  existing test listed with the decision that changed it. About 3 Ghost rounds on cs_italy after.
+
+Edge cases
+- 2 or 3 Special Force players: 1 rescuer; a guard only with at least 2 others left, so 2 players -> rescuer + attacker, 3 players -> rescuer,
+  guard, attacker.
+- The single guard's rescuer dies: the guard takes his role (H175); the other rescuer goes on without a guard until a new one is named.
+- A leader shot while walking through a narrow door with followers: he keeps walking; followers keep the strict-follow file.
+- Hand-over candidates at equal distance: the nearest by straight line wins; a bot attacker that receives hostages becomes a rescuer (logged).
+- A second trip to a hostage that another rescuer or a human is already fetching: skipped, the next group is chosen.
+- A second trip with little round time left: still made (the clock decides; H52).
+
+Out of scope
+- What "clear" means (H149), the route choice (H158), Rebel and ghost bots, hostage spawns (P15cy), tuning beyond these four changes.
