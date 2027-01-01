@@ -58,3 +58,7 @@ The final Ghost value measured 36 % in its own 11 rounds (slightly under 40 %); 
 
 ## Not merged
 Balance holds for Default (42 %) and is borderline for Ghost (36 % final run, 45 % pooled), but checks 1, 2 and 4 are not met and check 3 only partly; per the coordinator's rule the PRs stay open for a decision.
+
+
+## H200 (human 2027-01-01: "Merge as is, no more work")
+The human accepted task 89 with the known residuals: stalls of 9 s or more freed by the escape rule; Ghost cohesion loosened to pace 9 / 14 m, 4.5 s for balance with G8 missed; formation below 90 % on cs_italy and cs_italy_cz. PrimeXT PR #495 merged, tag `tf-base-494`. No follow-up work.
