@@ -1,0 +1,43 @@
+P15da.3: Acceptance and documents (Must)
+
+Feature: F73 (P15da.3) in features.md, section P15da.
+Source: loadout-profile-change-p15da/goal.md, APPROVED by the human 2027-01-01 ("Approve"); decisions L1-L17 in its "Decisions (final,
+2027-01-01)" table.
+Depends on: 90 (P15da.1), 91 (P15da.2).
+Single-player / multiplayer: both.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder for every instance (a different
+folder per instance), run.bat 1600x900, no mouse capture; one short run per case, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want profile changes shown working in multiplayer and single-player and written down, so later work keeps the
+rule.
+
+Acceptance criteria
+- AC1 Multiplayer: a listen server and a second game instance, each with at least 3 saved profiles: the joining profile registered free (2
+  left); a first change applied at once near the spawn (re-equipped, the "applied" notes to him and a teammate, nothing to an enemy); a second
+  change made while dead or far from the spawn, used at the next spawn (his note only); a third refused with "Change (0 left)" greyed and its
+  hint (screenshots of the top bar at 2, 1 and 0 left).
+- AC2 The confirm box with the preview of the target profile's 3 loadouts (screenshot) and No sending nothing.
+- AC3 B opens the screen while dead and while far from the spawn (screenshots), and Use now there keeps today's next-spawn behaviour.
+- AC4 A loadout of another profile set from the console is ignored (log line, loadout unchanged, no kick).
+- AC5 The second instance disconnects and reconnects on the same map: still 0 left, the registered profile kept even with another profile
+  selected ("Previous profile (locked on this map)" or its name); a map change then gives 2 left and registers the profile sent free.
+- AC6 Single-player: two changes, the third refused; a level change (or a loaded save) resets to 2.
+- AC7 Gun game: Change greyed with "Loadouts are not used in Gun game"; no count.
+- AC8 The old-client path shown by its test stage (today's behaviour, the legacy log line); bots unaffected.
+- AC9 The self-tests of tasks 90 and 91 pass; the final report lists every changed existing self-test.
+- AC10 One real-build smoke run on the final merged source (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC11 Documents: CLAUDE.md and the "Project wiring - hl" block of the three agents (product-owner, architect, developer; kept in sync) get a
+  loadout-profile bullet (2 changes per map load, the joining profile free, the server lock, B always opens the screen, the confirm preview, Gun
+  game greyed, SP and MP alike, old clients unchanged); the 2026-12-09 "B does nothing when the loadout cannot be changed" rule is stated only
+  in TACTICAL_FORCE.md (CLAUDE.md and the wiring blocks do not state it), so it is rewritten there only; game/primext/TACTICAL_FORCE.md gets a section "Loadouts: changing the profile in a game (P15da)" and the
+  "Loadouts: the B change (P15aq.3)" section is updated for the new B rule; features.md section P15da marked done with the evidence folder.
+
+Edge cases
+- A run where an instance cannot reach the server: recorded and repeated once, not in batches.
+
+Out of scope
+- New behaviour beyond F71 and F72.
+
+Changed 2027-01-01 (product owner): clarification found by the architect and confirmed by the human ("yes to both"): AC11 rewrites the
+2026-12-09 B rule in TACTICAL_FORCE.md only (CLAUDE.md and the wiring blocks do not state it).
