@@ -1,0 +1,29 @@
+TFGUNGAME type=gungame requested=random why=host roll=0.80 match=on mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=on
+===S votestart 
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=45 current=Team Deathmatch resultEnd=44.3
+TFMAPVOTETEST summary passed=0 failed=0
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix,Default,Gun game,Random,Default,Gun game,Random,Sequential,Random,Sequential,Random seconds=10
+TFVOTE vote player=1 stage=play option=2
+TFVOTEMENUSTATE visible=1 stage=play seq=7 title="Vote: next game play" context="What do we play next?" myVote=2 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,1 vote]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the Rebels are ghosts,0 votes]|Zombie[Rounds: survive the zombies,0 votes]|Classic[,0 votes,hidden]|Survivor[,0 votes,hidden]|Nemesis[,0 votes,hidden]|Mix[,0 votes,hidden]|Default[,0 votes]|Gun game[,0 votes]|Random[,0 votes]|Default[,0 votes,hidden]|Gun game[,0 votes,hidden]|Random[,0 votes,hidden]|Seque
+TFVOTE vote player=1 stage=play option=11
+TFVOTEMENUSTATE visible=1 stage=play seq=8 title="Vote: next game play" context="What do we play next?" myVote=18 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,1 vote]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the Rebels are ghosts,0 votes]|Zombie[Rounds: survive the zombies,0 votes]|Classic[,0 votes,hidden]|Survivor[,0 votes,hidden]|Nemesis[,0 votes,hidden]|Mix[,0 votes,hidden]|Default[,0 votes]|Gun game[,1 vote]|Random[,0 votes]|Default[,0 votes,hidden]|Gun game[,0 votes,hidden]|Random[,0 votes,hidden]|Seque
+TFVOTE vote player=1 stage=play option=16
+TFVOTEMENUSTATE visible=1 stage=play seq=9 title="Vote: next game play" context="What do we play next?" myVote=82 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the kill limit,1 vote]|Free For All[Everyone for himself,0 votes]|Ghost[Rounds: the Rebels are ghosts,0 votes]|Zombie[Rounds: survive the zombies,0 votes]|Classic[,0 votes,hidden]|Survivor[,0 votes,hidden]|Nemesis[,0 votes,hidden]|Mix[,0 votes,hidden]|Default[,0 votes]|Gun game[,1 vote]|Random[,0 votes]|Default[,0 votes,hidden]|Gun game[,0 votes,hidden]|Random[,0 votes,hidden]|Seque
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Team Deathmatch counts=0,1,0,0,0 why=votes
+TFVOTE zombie-type type=none counts=0,0,0,0 why=none
+TFVOTE deathmatch-type play=tdm type=gungame counts=0,1,0 why=votes
+TFVOTE gungame-order play=tdm order=sequential counts=1,0 why=votes
+TFVOTE vote player=1 stage=map option=1
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE vote player=1 stage=team option=3 order=1
+TFVOTE close stage=team why=all-voted
+TFVOTE result stage=team counts=0,0,1
+TFVOTEMENUSTATE visible=1 stage=show seq=15 title="Next: de_dust2_cz" context="Team Deathmatch (Gun game, Sequential)   Your team: Special Force" myVote=0 winner=1 tiles=de_dust2_cz[Team Deathmatch (Gun game, Sequential),] hint="Click a tile to vote; you can change it until the time is up. Esc hides this screen."
+TFVOTE finished map=de_dust2_cz play=Team Deathmatch weather=""
+TFVOTE deathmatch tf_deathmatch_type_vote="gungame"
+TFVOTE gungame-order tf_gungame_order_vote="sequential"
+TFGUNGAME type=gungame requested=gungame why=voted roll=- match=on mode=team-deathmatch
+TFGUNGAME order=sequential requested=sequential why=voted match=on

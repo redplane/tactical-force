@@ -1,0 +1,25 @@
+tf_map_vote_selftest: 290 passed, 0 failed
+tf_handshake_selftest: 60 passed, 0 failed
+TFMAPVOTETEST start: FAIL needs a running multiplayer match
+TFMAPVOTETEST summary passed=0 failed=1
+TFHANDSHAKETEST single-player ok sv_tf_handshake is 1
+TFHANDSHAKETEST single-player ok version 1.1.0, accepts 1.1.0 to below 2.0.0
+TFHANDSHAKETEST single-player ok sv_tf_gameplay names the game play really running
+TFHANDSHAKETEST single-player ok sv_tf_id has 16 characters
+TFHANDSHAKETEST single-player ok the published values parse as a valid answer
+TFHANDSHAKETEST single-player ok a hand-set sv_tf_gameplay and sv_tf_version are put back
+TFHANDSHAKETEST single-player ok sv_tf_zombie_type follows tf_zombie_type_server::MatchType() in a Zombie match, empty otherwise
+TFHANDSHAKETEST single-player ok a hand-set sv_tf_zombie_type is put back
+TFHANDSHAKETEST single-player ok the published values give the server list label
+TFHANDSHAKETEST single-player ok sv_tf_deathmatch_type follows tf_gungame_server::MatchType() in a Team Deathmatch / Free For All match, empty otherwise
+TFHANDSHAKETEST single-player ok a hand-set sv_tf_deathmatch_type is put back (the list never shows random)
+TFHANDSHAKETEST single-player ok the published kind gives the server list label
+TFHANDSHAKETEST single-player ok sv_tf_gungame_order follows tf_gungame_server::MatchOrder() in a Gun game match, empty otherwise
+TFHANDSHAKETEST single-player ok a hand-set sv_tf_gungame_order is put back
+TFHANDSHAKETEST single-player ok the published order gives the server list label (Gun game, <order>) in a Gun game match, the plain name otherwise
+TFHANDSHAKETEST single-player ok 1.1.0 is accepted
+TFHANDSHAKETEST single-player ok 1.0.0 (a client built before P15dc) is refused as too old, the text names 1.0.0 and 1.1.0 (P15dc.2)
+TFHANDSHAKETEST single-player ok 0.9.0 is refused as too old, both versions named
+TFHANDSHAKETEST single-player ok 2.0.0 is refused as too new, both versions named
+TFHANDSHAKETEST single-player ok no or malformed version is refused
+TFHANDSHAKETEST single-player ok a null edict is accepted

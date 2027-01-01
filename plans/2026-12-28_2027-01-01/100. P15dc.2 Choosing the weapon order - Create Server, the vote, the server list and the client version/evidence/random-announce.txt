@@ -1,0 +1,28 @@
+TFGUNGAME type=gungame requested=random why=host roll=0.71 match=on mode=team-deathmatch
+TFGUNGAME order=sequential requested=sequential why=host match=on
+TFGUNGAME announce type=gungame humans=1
+tf_gungame_selftest: 84 passed, 0 failed
+===S tf_test_gungame random 
+PASS tf_test_gungame random 40 draws of Random give both Default and Gun game
+PASS tf_test_gungame random the resolved kind of the map is never Random
+PASS tf_test_gungame random the map was loaded with tf_deathmatch_type random (requested=random)
+PASS tf_test_gungame random a Random map load announced its pick to the human
+TFGUNGAME randomtest announce="Sub game play: Gun game (Sequential)"
+PASS tf_test_gungame random the announcement text names the order when Random drew Gun game (Sub game play: Gun game (Sequential) / (Random)), else Default
+PASS tf_test_gungame random only humans were told
+TFGUNGAME randomtest type=gungame announced=1 count=1
+tf_test_gungame random: 6 passed, 0 failed
+TFGUNGAME type=gungame requested=random why=host roll=0.97 match=on mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=on
+TFGUNGAME announce type=gungame humans=1
+tf_gungame_selftest: 84 passed, 0 failed
+===S tf_test_gungame random 
+PASS tf_test_gungame random 40 draws of Random give both Default and Gun game
+PASS tf_test_gungame random the resolved kind of the map is never Random
+PASS tf_test_gungame random the map was loaded with tf_deathmatch_type random (requested=random)
+PASS tf_test_gungame random a Random map load announced its pick to the human
+TFGUNGAME randomtest announce="Sub game play: Gun game (Random)"
+PASS tf_test_gungame random the announcement text names the order when Random drew Gun game (Sub game play: Gun game (Sequential) / (Random)), else Default
+PASS tf_test_gungame random only humans were told
+TFGUNGAME randomtest type=gungame announced=1 count=1
+tf_test_gungame random: 6 passed, 0 failed
