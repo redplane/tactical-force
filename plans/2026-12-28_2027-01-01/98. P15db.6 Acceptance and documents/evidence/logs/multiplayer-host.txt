@@ -1,0 +1,50 @@
+================================================================================
+================================================================================
+TFVARIANT pool map=de_dust2 n=6 list=weapon_mp5navy:ACOG,weapon_mp7:ACOG,weapon_tmp:ACOG,weapon_galil:ACOG,weapon_m4a1:ACOG,weapon_sg552:ACOG
+TFCHAT note audience=all subject=1 to=1 slots=1 text="Player joined the Rebels."
+TFVARIANT draw player=3 bot=1 gun=weapon_tmp variant=Default why=bot roll=0.293
+TFCHAT note audience=all subject=4 to=2 slots=1,4 text="Player (1) joined Special Force."
+===MATES 
+TFCHAT note audience=one subject=1 to=1 slots=1 text="You now use your loadout: M4A1, TMP, Knife"
+TFCHAT note audience=team subject=1 to=1 slots=4 text="Player changed loadout: M4A1 (Long range), TMP"
+TFCHAT note audience=one subject=1 to=1 slots=1 text="You now use your loadout: M4A1, TMP, Knife"
+TFCHAT note audience=team subject=1 to=1 slots=4 text="Player changed loadout: M4A1, TMP"
+TFATTACHTEST stage=attach-note mates="Hawk changed loadout: M4A1 (Long range), TMP" pass=1
+TFATTACHTEST stage=attach-equip pass=1
+===CLIENT-GUNS 
+TFATTACHTEST stage=use player=2 weapon=weapon_m4a1
+TFATTACHTEST stage=hand player=2 hand=1 packed=1 vuser2z=1 weapondata=1 pass=1
+TFATTACHTEST stage=place target=2 yaw=0
+TFATTACHTEST stage=look target=2 dist=75 side=-90 height=16
+TFATTACHTEST stage=look target=2 dist=75 side=-130 height=16
+TFATTACHTEST stage=use player=2 weapon=weapon_knife
+TFATTACHTEST stage=look target=2 dist=75 side=-140 height=16
+===CLIENT-DROP 
+TFATTACHTEST stage=use player=2 weapon=weapon_m4a1
+TFATTACHTEST stage=look target=148 dist=60 side=0 height=40
+===STAGES-MP 
+TFATTACHTEST stage=attach-drop bot=1 pass=1
+TFATTACHTEST stage=attach-names-bad tried=7 pass=1
+TFATTACHTEST connect wire=6,ak47,tmp,knife,,,,,,000000000000,a0 ok=0 reason=Tactical Force: your loadout is not valid: Loadout: an attachment does not fit its weapon (ak47). Fix it in Loadouts.
+TFATTACHTEST connect wire=6,m4a1,serbu,knife,,,,,,000000000000,0a ok=0 reason=Tactical Force: your loadout is not valid: Loadout: an attachment does not fit its weapon (serbu). Fix it in Loadouts.
+TFATTACHTEST connect wire=6,,tmp,knife,,,,,,000000000000,a0 ok=0 reason=Tactical Force: your loadout is not valid: Loadout: an attachment does not fit its weapon (-). Fix it in Loadouts.
+TFATTACHTEST connect wire=6,ballisticshield,tmp,knife,,,,,,000000000000,a0 ok=0 reason=Tactical Force: your loadout is not valid: Loadout: an attachment does not fit its weapon (ballisticshield). Fix it in Loadouts
+TFATTACHTEST connect wire=6,m4a1,tmp,knife,,,,,,000000000000,a ok=0 reason=Tactical Force: your loadout is not valid: Loadout could not be read (attachments). Fix it in Loadouts.
+TFATTACHTEST connect wire=6,m4a1,tmp,knife,,,,,,000000000000,ax ok=0 reason=Tactical Force: your loadout is not valid: Loadout could not be read (attachments). Fix it in Loadouts.
+TFATTACHTEST stage=attach-refuse refused=1 pass=1
+TFATTACHTEST stage=attach-rules pass=1
+TFATTACHTEST stage=attach-oldclient pass=1
+TFATTACHTEST stage=attach-equip pass=1
+TFCHATTEST tf_chat_selftest: passed=188 failed=0
+TFATTACHTEST stage=pool n=6 map=de_dust2 want=6 pass=1
+TFATTACHTEST stage=bots bot=2 gun=weapon_m4a1 item=acog active=1 fov=0
+TFATTACHTEST stage=bots bot=2 gun=weapon_hkusp item=none active=0 fov=0
+TFATTACHTEST stage=bots bot=3 gun=weapon_tmp item=none active=1 fov=0
+TFATTACHTEST stage=bots guns=3 acog=1 hkusp=1 hkuspAcog=0 pass=1
+TFATTACHTEST stage=bots bot=2 gun=weapon_m4a1 item=acog active=1 fov=0
+TFATTACHTEST stage=bots bot=2 gun=weapon_hkusp item=none active=0 fov=0
+TFATTACHTEST stage=bots bot=3 gun=weapon_tmp item=none active=1 fov=0
+TFATTACHTEST stage=bots guns=3 acog=1 hkusp=1 hkuspAcog=0 pass=1
+TFVARIANT pool cleared
+================================================================================
+================================================================================

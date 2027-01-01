@@ -1,0 +1,45 @@
+P15db.6: Acceptance and documents (Must)
+
+Feature: F79 (P15db.6) in features.md, section P15db.
+Source: weapon-variants-p15db/goal.md, APPROVED by the human 2027-01-02; decisions V1-V20 and V-TEST in its "Decisions (final, 2027-01-02)"
+table, readings R1-R8.
+Depends on: 93 (P15db.1), 94 (P15db.2), 95 (P15db.3), 96 (P15db.4), 97 (P15db.5).
+Single-player / multiplayer: both.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder for every instance (a different folder
+per instance), run.bat 1600x900, no mouse capture; one short run per case, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want weapon variants and the ACOG shown working in single-player and multiplayer and written down, so later work
+keeps the rules.
+
+Acceptance criteria
+- AC1 The three pages (screenshots): the loadout screen with the Variants buttons; an M4A1 Variants page with Default and two player variants
+  (Equip, Rename, Delete, Create); the Create page with Scope, the scope list open and a name typed; a refused name; Create greyed on a gun with
+  no slot; the loadout rows showing the variant name and no attachment text.
+- AC2 The six guns with the ACOG (screenshots): first person idle and during reload; third person right side and behind-right; on the back
+  (the five Primaries); on the floor; a plain gun beside them for comparison.
+- AC3 Multiplayer: a listen server and a second game instance: the second player sees the first's ACOG gun in hand and on the back; the
+  teammates' note "<name> changed loadout: M4A1 (Long range), TMP" reaches a teammate and nothing reaches an enemy; a dropped ACOG gun picked up
+  by the other player keeps its ACOG; the kill cam and a first-person spectator show it.
+- AC4 The zoom: the overlay like the AUG A3's (screenshot), zoom out on reload; the move speed with the ACOG (the 0.45 kg) by its log or test
+  stage; SP and MP.
+- AC5 Single-player: an ACOG Primary and an ACOG TMP carried; dropping the Primary selects the TMP; save and load keep both ACOGs.
+- AC6 Bots and Gun game: a short bot match with pool ACOG variants drawn (log lines and a screenshot of a bot's ACOG gun); a Gun game match
+  rolling an ACOG gun with the centre line naming it; a respawn keeping the same variant (if P15dc is merged by then; otherwise recorded as
+  pending P15dc).
+- AC7 Compatibility: a loadout without attachments is sent as before (test stage); the refusal of a hand-made loadout with an ACOG on a gun that
+  does not take it; the old-server refusal and the old-client path by their test stages.
+- AC8 The self-tests of tasks 93-97 pass; the final report lists every changed existing self-test (the four version-6 checks of V-TEST).
+- AC9 One real-build smoke run on the final merged source (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC10 Documents: CLAUDE.md and the "Project wiring - hl" block of the three agents (product-owner, architect, developer; kept in sync) get a
+  weapon-variants bullet (variants per weapon shared by all profiles, the Variants and Create pages, the ACOG on the six guns drawn on v_ and
+  p_, the AUG-like zoom, 0.45 kg, 0 points for now, the per-map pool for bots and Gun game, the teammates' note with the variant name, SP and MP)
+  and a "New gun -> its attachment row" rule (a new gun that should take an attachment adds its row to the attachment table and a mount point
+  and fit row; a new attachment adds its row and its models); game/primext/TACTICAL_FORCE.md gets a section "Weapon variants and the ACOG
+  (P15db)"; features.md section P15db marked done with the evidence folder.
+
+Edge cases
+- A run where an instance cannot reach the server: recorded and repeated once, not in batches.
+
+Out of scope
+- New behaviour beyond F74-F78.

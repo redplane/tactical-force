@@ -910,6 +910,100 @@ after 59, 60 and 61; **64** last. Recommended order (one lane): **60, 61, 59, 62
 
 None: all resolved by the human 2026-12-31.
 
+## P15db: weapon variants and the ACOG scope (goal APPROVED by the human 2027-01-02) - DONE 2027-01-02: tasks 93-98 merged (PrimeXT tf-base-500, 501, 502, 504, 506, 507 and 508; hl #566, #567, #568, #570, #572 and #573); evidence in the task folders (task 98: "98. P15db.6 Acceptance and documents/evidence.md")
+
+Source: `weapon-variants-p15db/goal.md` (human request 2027-01-01 verbatim; architect draft `weapon-variants-p15db/proposal.md`, human answers
+in its section 9, 2027-01-02). Decisions V1-V20 and V-TEST in the goal's "Decisions (final, 2027-01-02)" table: **changed by the human:** V3
+(variants shared by all profiles), V9 (the ACOG works exactly like the AUG A3's scope), V10 (the ACOG weighs 0.45 kg), V11 (attachments cost no
+loadout points for now), V17 + V18 (one pool of random variants per map load for bots and Gun game, removed at map change), V19 (the teammates'
+note uses the variant name, so the name reaches the server); the rest approved as proposed, with the three-screen UI (no attachment text on a
+variant card or a loadout row). Product-owner readings R1-R8 (goal.md) are listed for the human to confirm. **Single-player and multiplayer
+alike** for everything a human does; bots, Gun game and the teammates' note are multiplayer only by nature. **Started after P15da (tasks 90-92) merged.** Speed: short evidence, one real-build smoke (task 98). Full acceptance criteria, edge cases and out of scope are in each task's
+`description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 93 | F74 (P15db.1) | The attachment table (slot Scope, item ACOG, the six guns), the loadout carrying attachments (wire v6, only when an attachment is set) and the variant names to the server, the server check (refusals as P15bv.5), the gun instance keeps its ACOG (given, dropped, picked up, SP save), the teammates' note with the variant name, 0 points, bans unchanged, logs, self-tests, test give (V4-V6, V11, V15, V16, V19, V-TEST, R7, R8) | As a player, I want the server to give me my gun with its ACOG and my teammates to read my variant's name | P15da merged (90-92) | Must |
+| 94 | F75 (P15db.2) | Variants in the player's file: one list per weapon shared by all profiles, create / rename / delete with the name rules and the cap of 10, a loadout slot naming its variant, fallbacks when a variant is missing or no longer valid, the client sending the attachments and names with every loadout (V3, V7, V8, V12) | As a player, I want my variants saved once and usable in every profile | 93 | Must |
+| 95 | F76 (P15db.3) | The Variants and Create pages: Variants button on every gun card, the gun's page (Default + Equip, player variants with Equip / Rename / Delete, Create), the Create page (slot column, scope list None / ACOG, 24-character name), loadout rows with the variant name, no attachment text, the in-game read-only screen and P15da's preview showing variant names, test-build menu hooks (V1, V2, V12, V14, UI) | As a player, I want to build and equip variants from the loadout screen | 94 | Must |
+| 96 | F77 (P15db.4) | The ACOG drawn on the gun: the models installed, the missing `scope_mount` bones added, the ACOG on the v_ model, the p_ in hand, on the back, on the floor, in the kill cam and for spectators, faded with a ghost's gun, fitted per gun by screenshot (V5, V13, V16, V20) | As a player, I want to see the ACOG on my gun and on other players' guns | 93 | Must |
+| 97 | F78 (P15db.5) | The ACOG in play: the right button zooms like the AUG A3's scope (FOV, overlay, sound, accuracy and speed rule), the 0.45 kg weight, and the per-map variant pool that bots and Gun game draw from beside the Default (V9, V10, V17, V18, R1-R6) | As a player, I want the ACOG to work like a real optic and to meet ACOG guns on bots and in Gun game | 93, 96 | Must |
+| 98 | F79 (P15db.6) | Acceptance (SP and MP: the three pages, the six guns with the ACOG in first and third person, back, floor, kill cam, spectator, a second client seeing it, the zoom, the weight, drop and pick-up, SP save, the note with the variant name, bots and Gun game with pool variants, an old-wire client, the refusal of a hand-made wire, one real-build smoke) and documents (CLAUDE.md, the three agent wiring blocks, TACTICAL_FORCE.md) | As the human, I want it shown working and written down | 93-97 | Must |
+
+Order: **93 first**, then **94** and **96** (they can run in parallel: different files), then **95** (after 94) and **97** (after 96), then
+**98**.
+
+### F74 (P15db.1) The attachment table, the loadout with attachments and names, and the server - Must
+
+- **User story:** As a player, I want the loadout I send to carry each gun's attachments and variant name, and the server to check them and
+  give me the gun with its ACOG, so that my variant is what I play with and my teammates know it by its name.
+- **Acceptance (summary):** one table names the slot (Scope), the item (ACOG) and the six guns that take it (MP5, MP7, TMP, Galil, M4A1, SG
+  552); a loadout with an attachment reaches the server (a new wire version only when an attachment is set; a loadout without one is sent byte
+  for byte as today); the variant names of the Primary and Secondary reach the server too (the carrier is the architect's); an attachment on a
+  gun that does not take it, on an empty slot or malformed is refused like any invalid loadout today; attachments cost 0 points; the server
+  gives the gun with its ACOG; the ACOG stays with that gun through drop and pick-up (any player) and single-player save and load; the
+  teammates' note reads "<name> changed loadout: M4A1 (Long range), TMP"; the hostage, Ghost, as_ and fy_ / aim_ rules treat an ACOG gun as the
+  plain gun; armoury items, map weapons and `give` give a plain gun; a new client with an ACOG on an old server is refused at connect, an old
+  client plays as today; log lines; self-tests (the four version-6 checks changed as approved); a test-build give with the ACOG; SP and MP.
+
+### F75 (P15db.2) Variants in the player's profile file - Must
+
+- **User story:** As a player, I want my variants saved once per weapon and usable in every profile and loadout, so that I build a variant
+  once and use it anywhere.
+- **Acceptance (summary):** one list per weapon shared by all profiles; create (name 1-24 profile-name characters, unique per weapon in any
+  letter case, "Default" reserved, at least one attachment, only on a gun that takes it, at most 10 per weapon), rename (same rules), delete
+  (every loadout using it falls back to Default); a loadout slot remembers its variant; reading the file drops an unknown or no longer valid
+  variant and turns a missing one into Default (counted and saved at once); an older file without variants reads unchanged; the client sends
+  each loadout with its attachments and variant names at join, Use now and a P15da profile change; the P15da registration sees a variant change
+  as a different loadout; self-tests; SP and MP.
+
+### F76 (P15db.3) The Variants and Create pages - Must
+
+- **User story:** As a player, I want a Variants button on every gun card that opens the gun's page where I equip the Default or one of my
+  variants and create new ones, so that building and choosing a variant is quick.
+- **Acceptance (summary):** every Primary and Secondary gun card shows Variants (a click on the card opens the same page); the page shows
+  Default first and the player's variants, each with Equip (Rename and Delete on a player variant); Create (greyed with its reason for a gun
+  with no slot, at the cap, with no profile) opens the Create page: the slot column (Scope, showing the chosen scope or "None"), the scope list
+  (None, ACOG), the name field (24 characters), Create and Cancel; Create saves and returns to the page with the new variant focused, not
+  equipped; the loadout rows show "M4A1 (Long range)"; no attachment text anywhere on a card or row; the in-game read-only screen and P15da's
+  Change preview show variant names; status lines for every refusal; test-build menu hooks; screenshots; SP and MP.
+
+### F77 (P15db.4) The ACOG drawn on the gun - Must
+
+- **User story:** As a player, I want to see the ACOG on my gun in first person and on every ACOG gun in the world, so that a variant is
+  visible to everyone.
+- **Acceptance (summary):** the ACOG models installed by the import (never committed; the hand-copied folder removed); the p_ MP7 and the v_ and
+  p_ Galil get the mount point (their other attachments unchanged); the ACOG is drawn on the v_ model (with the gun's view settings), the p_ in
+  a player's hands, on his back, on the floor, in both kill cams and for first- and third-person spectators, fading with a ghost's gun, lit as
+  the gun; a plain gun shows no ACOG; every other player sees the right gun with the right ACOG (hand and back apart); a model without a mount
+  point draws no ACOG and logs it once; each of the six guns fitted by screenshot (first person idle and reload; third person right side and
+  behind-right; back; floor) with the iron sights kept (V20); self-tests; SP and MP.
+
+### F78 (P15db.5) The ACOG in play: zoom, weight, and variants for bots and Gun game - Must
+
+- **User story:** As a player, I want the ACOG to zoom like the AUG A3's scope and to weigh what it weighs, and to meet ACOG guns carried by
+  bots and rolled in Gun game, so that the attachment matters in play.
+- **Acceptance (summary):** the right button of an ACOG gun zooms exactly like the AUG A3's scope (same FOV, reticle overlay, blur, hidden view
+  model and crosshair, sound, zoom kept through shots, dropped by reload and holster, accuracy and speed rule; R1); a plain gun's right button
+  does nothing as today; the ACOG adds 0.45 kg to the gun's weight (R2); at each map load the game builds the variant pool (an ACOG variant for
+  each of the six guns, R3) and removes it at map change; a bot given one of the six guns and a Gun game roll of one of them draw Default or a
+  pool variant with equal chance (R4); bots zoom as with the AUG A3 (R5); Gun game kept-gun respawn keeps the variant, the centre line names it
+  (R6); the fy_ / aim_ knife-only rule still wins; logs; self-tests; SP and MP for the zoom and the weight.
+
+### F79 (P15db.6) Acceptance and documents - Must
+
+- **User story:** As the human, I want weapon variants and the ACOG shown working in single-player and multiplayer and written down, so later
+  work keeps the rules.
+- **Acceptance (summary):** evidence in SP and MP of every feature F74-F78 (screenshots of the three pages, the six guns with the ACOG in every
+  view, a second client seeing it, the zoom overlay, the note with the variant name, drop and pick-up, SP save, bots and Gun game with pool
+  variants, an old-wire client, the refusal of a hand-made wire); one real-build smoke; CLAUDE.md and the three agent wiring blocks (in sync)
+  get a "New weapon -> attachment row" rule and a weapon-variants bullet; TACTICAL_FORCE.md gets a section; this section marked done.
+
+### Open questions (P15db)
+
+None. V1-V20 and V-TEST were answered by the human 2027-01-02; the readings R1-R8 (R1 no zoomed speed penalty for the ACOG because the AUG A3 has none, R2 the 0.45 kg counts while the gun is in hand, R3 the pool is one ACOG variant per gun per map load named "ACOG", R4 Default or a pool variant at equal chance, R5 bots zoom as with the AUG A3, R6 Gun game draws per player and keeps the variant on respawn, R7 the note "M4A1 (Long range), TMP", R8 a picked-up gun keeps the ACOG but not the name) are **accepted with their defaults (human 2027-01-02: run to the end)**.
+
+
 ## P15dc: Gun game - the gun is kept on respawn, and a weapon order Sequential / Random (goal APPROVED by the human 2027-01-01) - DONE 2027-01-02: tasks 99, 100, 101 merged (PrimeXT tf-base-499, 503, 505; hl #565, #569, acceptance in `101. P15dc.3 Acceptance and documents/evidence.md`)
 
 Source: `gun-game-order-p15dc/goal.md` (human 2027-01-01, verbatim request and answers in the goal). Decisions O1-O16 in its "Decisions (final,
