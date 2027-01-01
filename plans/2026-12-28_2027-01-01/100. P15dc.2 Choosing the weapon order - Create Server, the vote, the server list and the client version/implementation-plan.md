@@ -5,7 +5,7 @@ Design: `architecture-design.md` (D2.1 - D2.14). Decisions O10-O14, readings R2-
 
 ## Branches
 
-- Fork `redplane/PrimeXT`: `tf/p15dc2-gungame-order-choice` from `tf-base-499` (task 99), PR into `master`, merge, tag `tf-base-500`... (the next free number).
+- Fork `redplane/PrimeXT`: `tf/p15dc2-gungame-order-choice` from `tf-base-499` (task 99), PR into `master`, merge, tag `tf-base-503` (PrimeXT PR #504; tf-base-500 to 502 went to the P15db tasks meanwhile, origin/master was merged into the branch).
 - `hl`: `features/p15dc2-gungame-order-choice` from `origin/main`, bumps the `game/primext` gitlink, carries this folder (plan and evidence).
 - Own worktree `D:\big-projects\hl-p15dc1` with its own `dist`; test build for evidence (`TF_EXPECT_KIND=test`, `TF_LOADOUT_DIR` a scratch folder, `TF_NO_MOUSE=1`).
 
