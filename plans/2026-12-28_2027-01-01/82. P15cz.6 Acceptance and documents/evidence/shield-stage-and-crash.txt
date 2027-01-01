@@ -1,0 +1,25 @@
+# tf_test_botstab shield stage: stabA, shield, shield2, shield3 (timing dependent, see evidence.md)
+TFBOTSTABTEST check shield|too-healthy FAIL no decision recorded for bot #2 on #1
+TFBOTCHAT skip bot=2 event=retreat why=no-team
+TFBOTSTABTEST check shield|too-healthy FAIL no decision recorded for bot #2 on #1
+TFBOTCHAT skip bot=2 event=retreat why=no-team
+TFBOTSTABTEST check shield|too-healthy FAIL no decision recorded for bot #2 on #1
+TFBOTSTABTEST check shield|too-healthy FAIL no decision recorded for bot #2 on #1
+TFBOTSTABTEST check shield|too-healthy FAIL first decision was stab why=kills pred=96.0 hp=50 armour=0 mult=1.00 dist=77
+# one crash in the first shield rerun (p82-shield.out)
+run: build kind=test
+run: log=verbose (TF_NO_MOUSE=1)
+start-unfocused: CRASH DIALOG (Sys_Crash):
+Ver: Xash3D FWGS 0.21 (build 4255-bc1b4515-master, win32-amd64)
+Crash: address 00007FFB1430B3B6, code 00000000C0000005
+Exception: weapons.cpp:1516:6
+PC: weapons.cpp:1516:6
+ 0: 00007FFB1430B3B6 CWeaponBox::TF_IsBomb (weapons.cpp:1516:6) (server_amd64.dll)
+ 1: 00007FFB1430B099 CWeaponBox::TF_BombKind (weapons.h:283:9) (server_amd64.dll)
+ 2: 00007FFB14294D27 AddToFullPack (client.cpp:1471:26) (server_amd64.dll)
+ 3: 00007FFB37EFBAAE SV_AddEntitiesToPacket (sv_frame.c:122:69) (xash.dll)
+ 4: 00007FFB37EFE484 SV_WriteEntitiesToClient (sv_frame.c:624:0) (xash.dll)
+ 5: 00007FFB37EFD64C SV_SendClientDatagram (sv_frame.c:693:0) (xash.dll)
+ 6: 00007FFB37EFDA4C SV_SendClientMessages (sv_frame.c:909:8) (xash.dll)
+ 7: 00007FFB37F12E36 Host_ServerFrame (sv_main.c:718:0) (xash.dll)
+ 8: 00007FFB37E88814 Host_Frame (host.c:674:0) (xash.dll)

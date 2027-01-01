@@ -1,0 +1,41 @@
+P15cz.6: Acceptance and documents (Must)
+
+Feature: F63 (P15cz.6) in features.md, section P15cz.
+Source: gun-game-p15cz/goal.md, APPROVED by the human 2027-01-01 (Q1-Q19 = decisions G1-G19, Q6 with the human's clarification).
+Depends on: 77, 78, 79, 80, 81, 84, 85.
+Single-player / multiplayer: multiplayer only; single-player shown unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want Gun game shown working in Team Deathmatch and Free For All with bots and written down, so later work keeps it.
+
+Acceptance criteria
+- AC1 Team Deathmatch Gun game on one de_ or cs_ map with bots (limit lowered for the run, e.g. with the test tools): rolls per kill, no repeat,
+  the team entering the knife stage (living members stripped at once), only a knife kill of that team ending the match, a time-out result with
+  the first-kill tie-break shown (test tool or a short time limit).
+- AC2 Free For All Gun game with bots: rolls, the knife stage at frag limit - 1, the knife kill win, a time-out result.
+- AC3 Random: two map loads showing the draw and the announcement; Create Server row (screenshot); the vote with the kind rows (screenshot) and
+  a voted kind applied to the next map only; the server list label.
+- AC4 No extras: no grenade, armour or ammo pack given; Drop, pick-up (floor, armoury_entity) and the death drop refused; a map ammo box refill
+  within the limit; the one chat note about the loadout.
+- AC5 The per-gun bot check lists every pool gun; the knife-rush log.
+- AC6 Default Team Deathmatch and Free For All unchanged (one short match each); single-player unchanged (one map load).
+- AC7 One real-build smoke run on the final merged source (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC8 Documents: CLAUDE.md and every agent's "Project wiring - hl" block (kept in sync) get a Gun game bullet (G1-G19, R1-R4); any rule of a
+  bullet it narrows is noted (loadout given at spawn, magazines and carry limit, pick-up and drop, the vote); game/primext/TACTICAL_FORCE.md gets
+  a "Gun game" section; features.md section P15cz marked done; a new gun's checklist notes that it joins the Gun game pool through its catalogue
+  row.
+- AC9 The final report lists every changed existing self-test and the evidence folder per task.
+- AC10 (G23, task 84) In a Gun game match the rolled guns show the floored spare and the per-roll reset (an M4A1 then a FAMAS: 90, then 90; a
+  Glock 120; a 12-gauge gun 56); one Default spawn shows the floors outside Gun game and Zombie.
+- AC11 (G20, task 85) A knife-stage bot in Gun game stabs for a one-hit kill and slashes otherwise; one bot stab outside Gun game.
+- AC8 also covers: the "Zombie match spare floors" bullet of CLAUDE.md and the wiring blocks rewritten for every game play (task 84, G23, the
+  readings R6-R8 and R12 as the human confirmed them), and the 2026-12-09 "a bot never stabs" rule replaced by the bot slash-and-stab rule (task
+  85, G20, R9-R11 as confirmed) wherever the documents state it.
+
+Out of scope
+- New behaviour beyond F58-F62, F65 and F66.
+
+Changed 2027-01-01 (product owner): depends also on 84 (P15cz.7, spare floors in every game play, G23) and 85 (P15cz.8, bots slash and stab
+in every game play, G20); AC10 and AC11 added and AC8 extended so the acceptance shows them with Gun game and the documents carry them.

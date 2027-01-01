@@ -1,0 +1,30 @@
+# p82-rand (TDM)
+TFGUNGAME type=default requested=random why=host roll=0.27 match=off mode=team-deathmatch
+TFGUNGAME announce type=default humans=1
+TFGUNGAME type=default requested=random why=host roll=0.44 match=off mode=team-deathmatch
+TFGUNGAME announce type=default humans=1
+TFGUNGAME type=default requested=random why=host roll=0.25 match=off mode=team-deathmatch
+TFGUNGAME announce type=default humans=1
+# p82-rand2 (FFA)
+TFGUNGAME type=default requested=random why=host roll=0.45 match=off mode=free-for-all
+TFGUNGAME announce type=default humans=1
+TFGUNGAME type=default requested=random why=host roll=0.44 match=off mode=free-for-all
+TFGUNGAME announce type=default humans=1
+TFGUNGAME type=default requested=random why=host roll=0.13 match=off mode=free-for-all
+TFGUNGAME announce type=default humans=1
+TFGUNGAME type=default requested=random why=host roll=0.10 match=off mode=free-for-all
+TFGUNGAME announce type=default humans=1
+TFGUNGAME type=gungame requested=random why=host roll=0.69 match=on mode=free-for-all
+TFGUNGAME announce type=gungame humans=1
+TFGUNGAME type=gungame requested=random why=host roll=0.72 match=on mode=free-for-all
+TFGUNGAME announce type=gungame humans=1
+TFGUNGAME type=default requested=random why=host roll=0.28 match=off mode=free-for-all
+TFGUNGAME announce type=default humans=1
+# vote run (Random host setting, then a voted kind)
+TFGUNGAME type=gungame requested=random why=host roll=0.75 match=on mode=team-deathmatch
+TFGUNGAME announce type=gungame humans=1
+TFVOTE refuse player=1 why=no-zombie
+TFVOTE refuse player=1 why=no-kind-row
+TFVOTE deathmatch-type play=tdm type=gungame counts=0,1,0 why=votes
+TFVOTE deathmatch tf_deathmatch_type_vote="gungame"
+TFGUNGAME type=gungame requested=gungame why=voted roll=- match=on mode=team-deathmatch

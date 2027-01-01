@@ -1,0 +1,60 @@
+TFGUNGAME note player=1 what=loadout
+PASS tf_test_gungame spawn a Gun game match is on
+PASS tf_test_gungame spawn player 1 (human): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 1: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 2 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 2: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 3 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 3: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 4 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 4: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 5 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 5: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 6 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 6: no grenade, no armour, 2 items
+tf_test_gungame spawn: 13 passed, 0 failed
+PASS tf_test_gungame extras the scratch profile builds
+TFGUNGAME note player=1 what=loadout
+PASS tf_test_gungame extras after 3 spawns with a full profile: 2 items (knife + one gun), armour 0
+PASS tf_test_gungame extras no grenade item and no grenade ammo
+PASS tf_test_gungame extras no pack rounds: 5.56 reserve 0 limit 0
+PASS tf_test_gungame extras the chat note was sent 1 time(s) over three spawns (want 1)
+PASS tf_test_gungame extras his saved loadout (raw _tfl) is unchanged
+PASS tf_test_gungame extras the parsed loadout still holds the two packs
+tf_test_gungame extras: 7 passed, 0 failed
+TFGUNGAME refuse player=1 item=weapon_elite via=drop why=gungame
+PASS tf_test_gungame drop the gun: TF_DropItem refused, still in hand
+PASS tf_test_gungame drop the gun: a drop with the reserve is refused too
+PASS tf_test_gungame drop the G tap and hold (DropPlayerItem): nothing dropped, no weaponbox
+PASS tf_test_gungame drop the knife: nothing happens
+tf_test_gungame drop: 4 passed, 0 failed
+PASS tf_test_gungame death the rules say: no weapon drop, no ammo drop
+PASS tf_test_gungame death a kill left no weaponbox and no loose ammo within 256 u
+PASS tf_test_gungame death the victim's weapons are gone
+tf_test_gungame death: 3 passed, 0 failed
+TFGUNGAME refuse player=1 item=weapon_ak47 via=pickup why=gungame
+PASS tf_test_gungame pickup a weapon_ak47 touched by the human: refused, it stays on the floor
+PASS tf_test_gungame pickup the same weapon touched by a bot: refused too
+PASS tf_test_gungame pickup a weaponbox touched: refused, it stays
+PASS tf_test_gungame pickup map armour: refused
+PASS tf_test_gungame pickup armoury and armour refused, health kit and ammo allowed
+PASS tf_test_gungame pickup the bot searches ignore every gun (PickupBanned)
+PASS tf_test_gungame pickup no weaponbox was made
+tf_test_gungame pickup: 7 passed, 0 failed
+PASS tf_test_gungame ammo 5.56 boxes refill the M4A1's reserve to the limit 90 and no further (reserve 90)
+PASS tf_test_gungame ammo a .45 ACP box gives nothing to an M4A1 player (type limit 0)
+tf_test_gungame ammo: 2 passed, 0 failed
+PASS tf_test_gungame give the test build never refuses give
+PASS tf_test_gungame give give weapon_awp works in the test build (DevGiveScope, why=test-build)
+PASS tf_test_gungame give inside the DevGiveScope the drop refusal stands down
+TFGUNGAME refuse player=1 item=weapon_awp via=drop why=gungame
+PASS tf_test_gungame give outside it the drop is refused again
+tf_test_gungame give: 4 passed, 0 failed
+TFGUNGAME refuse player=1 item=weapon_tmp via=pickup why=gungame
+TFGUNGAME refuse player=1 item=weapon_tmp via=pickup why=gungame
+TFGUNGAME refuse player=1 item=weapon_tmp via=pickup why=gungame
+TFGUNGAME refuse player=1 item=weapon_tmp via=pickup why=gungame
+PASS tf_test_gungame roll a gun kill: the score is +1
+PASS tf_test_gungame roll a gun kill: next frame a different pool gun in hand, one gun and the knife
+PASS tf_test_gungame roll a knife kill also rolls a new gun (score +2)
+tf_test_gungame roll: 3 passed, 0 failed

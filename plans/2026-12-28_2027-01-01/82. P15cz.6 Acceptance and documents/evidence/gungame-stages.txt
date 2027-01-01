@@ -1,0 +1,222 @@
+# stgtdm: TDM run (after knife-tdm the teams stay at limit - 1: the default/noextras/random/bot-same-rules FAIL lines of this run are stages that need another match state, run fresh below)
+PASS tf_test_gungame spawn a Gun game match is on
+PASS tf_test_gungame spawn player 1 (human): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 1: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 2 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 2: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 3 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 3: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 4 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 4: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 5 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 5: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 6 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 6: no grenade, no armour, 2 items
+tf_test_gungame spawn: 13 passed, 0 failed
+PASS tf_test_gungame roll a gun kill: the score is +1
+PASS tf_test_gungame roll a gun kill: next frame a different pool gun in hand, one gun and the knife
+PASS tf_test_gungame roll a knife kill also rolls a new gun (score +2)
+tf_test_gungame roll: 3 passed, 0 failed
+PASS tf_test_gungame nocount a world kill changes nobody's gun or score
+PASS tf_test_gungame nocount a suicide adds no score
+PASS tf_test_gungame nocount a team kill adds no score
+tf_test_gungame nocount: 3 passed, 0 failed
+PASS tf_test_gungame multikill three queued rolls: three draws, none equal to its predecessor
+PASS tf_test_gungame multikill the last roll is kept and in hand
+tf_test_gungame multikill: 2 passed, 0 failed
+PASS tf_test_gungame knife-tdm a teammate's kill takes the team to limit - 1
+PASS tf_test_gungame knife-tdm next frame every living member of the team is knife only
+PASS tf_test_gungame knife-tdm a member who dies respawns knife only
+PASS tf_test_gungame knife-tdm a kill by the other team still rolls its killer
+PASS tf_test_gungame knife-tdm only a knife kill of that team reaches the kill limit
+tf_test_gungame knife-tdm: 5 passed, 0 failed
+tf_test_gungame carry: 12 passed, 0 failed
+PASS tf_test_gungame join a bot moved to the team at limit - 1 spawns knife only
+PASS tf_test_gungame join moved back, he spawns with a gun
+tf_test_gungame join: 2 passed, 0 failed
+tf_test_gungame notes: 7 passed, 0 failed
+FAIL tf_test_gungame noextras no Gun game match
+FAIL tf_test_gungame noextras no Gun game refusal of a pick-up or a drop
+FAIL tf_test_gungame noextras the death drop rules are today's
+FAIL tf_test_gungame noextras the bots' pick-up searches are untouched
+FAIL tf_test_gungame noextras the drop makes a weaponbox as today
+FAIL tf_test_gungame noextras a death leaves a weaponbox as today
+tf_test_gungame noextras: 0 passed, 6 failed
+PASS tf_test_gungame random 40 draws of Random give both Default and Gun game
+PASS tf_test_gungame random the resolved kind of the map is never Random
+FAIL tf_test_gungame random the map was loaded with tf_deathmatch_type random (requested=random)
+FAIL tf_test_gungame random a Random map load announced its pick to the human
+PASS tf_test_gungame random only humans were told
+tf_test_gungame random: 3 passed, 2 failed
+FAIL tf_test_gungame default no Gun game match (tf_deathmatch_type default)
+FAIL tf_test_gungame default a spawn gives the loadout as today (TFLOADOUT equip ran)
+FAIL tf_test_gungame default P15cz.5: no Gun game line or note in a Default match
+tf_test_gungame default: 0 passed, 3 failed
+PASS tf_test_gungame bot-same-rules bot 2: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 2: carry-limited like a human (reserve 35, limit 35)
+FAIL tf_test_gungame bot-same-rules bot 3: the knife and one pool gun, no grenade, no armour (1 items, armour 0)
+FAIL tf_test_gungame bot-same-rules bot 3: carry-limited like a human (reserve -1, limit -1)
+PASS tf_test_gungame bot-same-rules bot 4: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 4: carry-limited like a human (reserve 90, limit 90)
+FAIL tf_test_gungame bot-same-rules bot 5: the knife and one pool gun, no grenade, no armour (1 items, armour 0)
+FAIL tf_test_gungame bot-same-rules bot 5: carry-limited like a human (reserve -1, limit -1)
+PASS tf_test_gungame bot-same-rules bot 6: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 6: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules at least one living bot
+tf_test_gungame bot-same-rules: 7 passed, 4 failed
+PASS tf_test_gungame bot-dry a living bot holds a pool gun
+PASS tf_test_gungame bot-dry the bot's clip and reserve set to 0 (run bot-dry-check 2 s later)
+tf_test_gungame bot-dry: 2 passed, 0 failed
+tf_test_gungame bot-dry-check: 3 passed, 0 failed
+PASS tf_test_gungame bot-reroll a living bot holds a pool gun
+PASS tf_test_gungame bot-reroll a roll queued for the bot mid-fight (run bot-reroll-check next frame)
+tf_test_gungame bot-reroll: 2 passed, 0 failed
+PASS tf_test_gungame bot-reroll-check the new gun is in hand, one gun and the knife
+PASS tf_test_gungame bot-reroll-check the per-weapon state was reset (low-ammo action None)
+tf_test_gungame bot-reroll-check: 2 passed, 0 failed
+# stgffa: FFA run (join needs TDM; default/noextras/random need another match state)
+PASS tf_test_gungame spawn a Gun game match is on
+PASS tf_test_gungame spawn player 1 (human): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 1: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 2 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 2: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 3 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 3: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 4 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 4: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 5 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 5: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 6 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 6: no grenade, no armour, 2 items
+tf_test_gungame spawn: 13 passed, 0 failed
+PASS tf_test_gungame roll a gun kill: the score is +1
+PASS tf_test_gungame roll a gun kill: next frame a different pool gun in hand, one gun and the knife
+PASS tf_test_gungame roll a knife kill also rolls a new gun (score +2)
+tf_test_gungame roll: 3 passed, 0 failed
+PASS tf_test_gungame nocount a world kill changes nobody's gun or score
+PASS tf_test_gungame nocount a suicide adds no score
+tf_test_gungame nocount: 2 passed, 0 failed
+PASS tf_test_gungame multikill three queued rolls: three draws, none equal to its predecessor
+PASS tf_test_gungame multikill the last roll is kept and in hand
+tf_test_gungame multikill: 2 passed, 0 failed
+PASS tf_test_gungame knife-ffa a gun kill at limit - 2 goes to limit - 1
+PASS tf_test_gungame knife-ffa a second gun kill before the strip is not counted (not-knife-at-stage)
+PASS tf_test_gungame knife-ffa next frame: knife only, reserve 0, every ammo limit 0
+PASS tf_test_gungame knife-ffa dying in the knife stage: respawns knife only, the score stays
+PASS tf_test_gungame knife-ffa a knife kill at limit - 1 reaches the frag limit (match won)
+tf_test_gungame knife-ffa: 5 passed, 0 failed
+tf_test_gungame carry: 12 passed, 0 failed
+FAIL tf_test_gungame join needs Team Deathmatch
+tf_test_gungame join: 0 passed, 1 failed
+tf_test_gungame notes: 6 passed, 0 failed
+FAIL tf_test_gungame noextras no Gun game match
+FAIL tf_test_gungame noextras no Gun game refusal of a pick-up or a drop
+FAIL tf_test_gungame noextras the death drop rules are today's
+FAIL tf_test_gungame noextras the bots' pick-up searches are untouched
+FAIL tf_test_gungame noextras the drop makes a weaponbox as today
+FAIL tf_test_gungame noextras a death leaves a weaponbox as today
+tf_test_gungame noextras: 0 passed, 6 failed
+PASS tf_test_gungame random 40 draws of Random give both Default and Gun game
+PASS tf_test_gungame random the resolved kind of the map is never Random
+FAIL tf_test_gungame random the map was loaded with tf_deathmatch_type random (requested=random)
+FAIL tf_test_gungame random a Random map load announced its pick to the human
+PASS tf_test_gungame random only humans were told
+tf_test_gungame random: 3 passed, 2 failed
+FAIL tf_test_gungame default no Gun game match (tf_deathmatch_type default)
+FAIL tf_test_gungame default a spawn gives the loadout as today (TFLOADOUT equip ran)
+FAIL tf_test_gungame default P15cz.5: no Gun game line or note in a Default match
+tf_test_gungame default: 0 passed, 3 failed
+PASS tf_test_gungame bot-same-rules bot 2: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 2: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 3: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 3: carry-limited like a human (reserve 56, limit 56)
+PASS tf_test_gungame bot-same-rules bot 4: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 4: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 5: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 5: carry-limited like a human (reserve 20, limit 20)
+PASS tf_test_gungame bot-same-rules bot 6: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 6: carry-limited like a human (reserve 120, limit 120)
+PASS tf_test_gungame bot-same-rules at least one living bot
+tf_test_gungame bot-same-rules: 11 passed, 0 failed
+PASS tf_test_gungame bot-rush a living bot holds a pool gun
+PASS tf_test_gungame bot-rush the bots' standing set to limit - 1 (run bot-rush-check 3 s later)
+tf_test_gungame bot-rush: 2 passed, 0 failed
+# stgtdm2: TDM fresh
+PASS tf_test_gungame bot-same-rules bot 2: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 2: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 3: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 3: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 4: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 4: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 5: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 5: carry-limited like a human (reserve 75, limit 75)
+PASS tf_test_gungame bot-same-rules bot 6: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 6: carry-limited like a human (reserve 120, limit 120)
+PASS tf_test_gungame bot-same-rules at least one living bot
+tf_test_gungame bot-same-rules: 11 passed, 0 failed
+PASS tf_test_gungame bot-rush a living bot holds a pool gun
+PASS tf_test_gungame bot-rush the bots' standing set to limit - 1 (run bot-rush-check 3 s later)
+tf_test_gungame bot-rush: 2 passed, 0 failed
+# stgdef: Default TDM
+PASS tf_test_gungame default no Gun game match (tf_deathmatch_type default)
+PASS tf_test_gungame default a spawn gives the loadout as today (TFLOADOUT equip ran)
+PASS tf_test_gungame default P15cz.5: no Gun game line or note in a Default match
+tf_test_gungame default: 3 passed, 0 failed
+# stgdef2: Default TDM, later
+PASS tf_test_gungame noextras no Gun game match
+PASS tf_test_gungame noextras no Gun game refusal of a pick-up or a drop
+PASS tf_test_gungame noextras the death drop rules are today's
+PASS tf_test_gungame noextras the bots' pick-up searches are untouched
+PASS tf_test_gungame noextras the drop makes a weaponbox as today
+PASS tf_test_gungame noextras a death leaves a weaponbox as today
+tf_test_gungame noextras: 6 passed, 0 failed
+# stgrand: Random
+PASS tf_test_gungame random 40 draws of Random give both Default and Gun game
+PASS tf_test_gungame random the resolved kind of the map is never Random
+PASS tf_test_gungame random the map was loaded with tf_deathmatch_type random (requested=random)
+PASS tf_test_gungame random a Random map load announced its pick to the human
+PASS tf_test_gungame random only humans were told
+tf_test_gungame random: 5 passed, 0 failed
+# srv: server-side vote / handshake stages
+TFHANDSHAKETEST multiplayer ok sv_tf_handshake is 1
+TFHANDSHAKETEST multiplayer ok version 1.0.0, accepts 1.0.0 to below 2.0.0
+TFHANDSHAKETEST multiplayer ok sv_tf_gameplay names the game play really running
+TFHANDSHAKETEST multiplayer ok sv_tf_id has 16 characters
+TFHANDSHAKETEST multiplayer ok the published values parse as a valid answer
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_gameplay and sv_tf_version are put back
+TFHANDSHAKETEST multiplayer ok sv_tf_zombie_type follows tf_zombie_type_server::MatchType() in a Zombie match, empty otherwise
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_zombie_type is put back
+TFHANDSHAKETEST multiplayer ok the published values give the server list label
+TFHANDSHAKETEST multiplayer ok sv_tf_deathmatch_type follows tf_gungame_server::MatchType() in a Team Deathmatch / Free For All match, empty otherwise
+TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_deathmatch_type is put back (the list never shows random)
+TFHANDSHAKETEST multiplayer ok the published kind gives the server list label
+TFHANDSHAKETEST multiplayer ok 1.0.0 is accepted
+TFHANDSHAKETEST multiplayer ok 0.9.0 is refused as too old, both versions named
+TFHANDSHAKETEST multiplayer ok 2.0.0 is refused as too new, both versions named
+TFHANDSHAKETEST multiplayer ok no or malformed version is refused
+TFHANDSHAKETEST multiplayer ok a bot is not checked
+TFHANDSHAKETEST multiplayer ok a null edict is accepted
+tf_test_handshake: 18 passed, 0 failed
+TFMAPVOTETEST dm-kind: ok the rows are Zombie (4 kinds), Team Deathmatch (3), Free For All (3) at kind positions 0, 4, 7
+TFMAPVOTETEST dm-kind: ok Gun game / Random tie, roll 0.0 -> Gun game
+TFMAPVOTETEST dm-kind: ok Gun game / Random tie, roll 0.99 -> Random
+TFMAPVOTETEST dm-kind: ok 2 Gun game -> Gun game
+TFMAPVOTETEST dm-early: ok a TDM voter with no kind has not voted; a kind in his row, or a play with no row, has
+TFMAPVOTETEST dm-kind: ok the Play context round trip
+TFMAPVOTETEST dm-kind: ok the result labels
+TFMAPVOTETEST summary passed=7 failed=0
+TFMAPVOTETEST dm-zombie-both: ok Zombie row: Survivor; Team Deathmatch row: Gun game
+TFMAPVOTETEST dm-zombie-both: ok a kind pick counts only inside its own row
+TFMAPVOTETEST summary passed=9 failed=0
+TFMAPVOTETEST dm-worst: ok options=15 bytes=177 (limit 192)
+TFMAPVOTETEST summary passed=10 failed=0
+TFMAPVOTETEST zombie-kind: ok Survivor / Mix tie, roll 0.0 -> Survivor
+TFMAPVOTETEST zombie-kind: ok Survivor / Mix tie, roll 0.99 -> Mix
+TFMAPVOTETEST zombie-kind: ok 2 Survivor -> Survivor, the non-Zombie voter ignored
+TFMAPVOTETEST zombie-kind: ok no Zombie voter -> no type
+TFMAPVOTETEST zombie-early: ok Zombie without a kind has not voted; with a kind or another play he has
+TFMAPVOTETEST zombie-kind: ok 2 Nemesis + 1 Mix -> Nemesis
+TFMAPVOTETEST zombie-nemesis: ok the result reads Zombie (Nemesis)
+TFMAPVOTETEST zombie-kind: ok PlayKindCount: 3 and 4 kinds accepted, 0 and 5 not
+TFMAPVOTETEST zombie-kind: ok the Play context round trip and the old format
+TFMAPVOTETEST summary passed=19 failed=0
