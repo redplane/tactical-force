@@ -1,0 +1,71 @@
+P15cx.8: Attackers clear the route, rescuers follow (Must)
+
+Feature: F67 (P15cx.8) in features.md, section P15cx.
+Why: task 83 (P15cx.7) merged short of its rescue target: 6 hostages rescued and 3 rounds won by rescue in 9 Default rounds, against at
+least 8 and 2 (task 83 evidence.md). Leaders still die before the first zone in 6 of 9 rounds with no teammate within 20 m; and a defect:
+the Live + 30 s rescuer check (rescuers-strayed) failed in 5 of 9 rounds, rescuers 55-75 m from their hostages, fighting on the way.
+Request (human 2027-01-01, verbatim): "Attackers will attack to clean the route, the rescuer will follow. Rescuers should not go alone".
+Source: the human's answer above; decision H182 (the next free id: H159-H172 are P15cy, H173-H176 task 76, H177-H181 task 83). The later
+decision wins over H1-H181.
+Depends on: 83 (P15cx.7: guard count, walking leader, 20 m hand-over, second trip, the 30 s check), and through it 76 and 69-72.
+Needed by: 73 (P15cx acceptance). Numbering note: 86 is the next free folder number, so like 76 and 83 this task is an exception to "a task
+depends only on lower-numbered tasks": 73 (and P15cy task 74 after it) waits for it.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; single-player has no hostages, H3).
+Ghost: the Special Force rules below apply in a Ghost match too (H140); no ghost rule changes.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+the task 76 / 83 protocol; the one real-build smoke run for the batch is in task 73.
+
+User story: As a player in a hostage round with Special Force bots, I want the attackers to push along the rescuer's route and clear it while
+the rescuer, his hostages and his guard follow behind them, so that the rescuer never walks into the Rebels alone and the hostages reach the
+zone.
+
+Decisions
+- H182 (human 2027-01-01: "Attackers will attack to clean the route, the rescuer will follow. Rescuers should not go alone"; replaces H174's
+  "leave at once" and the independent attacker sweep of H137 while a rescuer leads or is about to lead) The attackers push along the
+  rescuer's chosen route ahead of him and clear it (fight every Rebel they meet on it); the rescuer, with his hostages and his guard, follows
+  behind them on the same route and never walks a stretch of it that no teammate has gone through ahead of him. He moves when the attackers
+  move. The architect decides and the design states: the spacing between the attackers and the rescuer, how the attackers are shared when
+  there are two rescuers or two routes, what the rescuer does when the attackers stall or all die (he must still not go alone: wait in cover,
+  take another covered route, or the architect's alternative), how this fits the 20 m hand-over (H179), the walking leader (H178) and the
+  second trip (H180), and the route choice (H158: the attackers go down the route the rescuer will take).
+- Fix (defect, no decision change) rescuers-strayed: until he leads the hostages out a rescuer stays with them (H173's leash: he fights only
+  an enemy within 15 m of him or of the group, or one that just hit him, no hunt, no chase, and walks back after a fight); the 30 s check of
+  H181 passes in every round. The design names the cause found in task 83's logs.
+- Kept: task 76 and 83 rules not named above (collect, stall call, lead-through, guards H177, walking leader H178, hand-over H179, second
+  trip H180), the call rolls, strict follow, the route record, the Rebel and ghost bots.
+
+Acceptance criteria
+- AC1 Before numbers: the task 83 code in the same build, the task 76 / 83 protocol: mp_roundtime 0 (5:00), tf_bot_quota 10 with the host a
+  team-less spectator (real 5 v 5, no god, no notarget), Default, cs_italy, cs_italy_cz and cs_office, 3 complete rounds each (a round cut by
+  the run's end is not counted), the route record reset per map at the start; reported per round in the task 76 / 83 form, plus for each
+  lead where the nearest attacker was relative to the rescuer along the route.
+- AC2 (H182) Given a rescuer about to lead, then the attackers are sent along his chosen route ahead of him (logged with the route and
+  their slots) and he starts walking only behind them; during the lead the logs show, at a fixed cadence, the distance along the route from
+  the rescuer to the nearest living attacker ahead of him, and he never passes a point of the route that no teammate has reached first.
+- AC3 (H182) Given the attackers stall (a fight, a blocked path) the rescuer waits or acts as the design says, without walking ahead of
+  them; given every attacker ahead of him dies, then he does what the design says and still does not walk an unchecked stretch alone (logged
+  with the reason); shown in test-build stages.
+- AC4 (fix) At Live + 30 s every living bot rescuer passes the H181 check in every after round (no rescuers-strayed line); the cause found in
+  task 83's logs is named in the evidence and shown fixed.
+- AC5 TARGET (the final result, as tasks 76 and 83): the after run (9 Default rounds) rescues at least 8 hostages and wins at least 2 rounds
+  by hostages-rescued; reported with the before numbers next to it, plus the leader deaths before the first zone and whether a teammate was
+  within 20 m. If the target is missed, the report gives the numbers and the per-round reasons (H52) and the human decides.
+- AC6 Task 76's and 83's mechanics still hold in every after round (collect limits, no wait line except the H182 follow, every lead that
+  reaches a zone with followers ends with every follower rescued, the H177 roles).
+- AC7 Self-tests: the follow-behind rule (spacing, never ahead of the cleared point, the stall and no-attacker cases), the attacker
+  assignment to the rescuer's route and the leash; every changed existing test listed with the decision that changed it. About 3 Ghost rounds
+  on cs_italy after.
+
+Edge cases
+- One Special Force bot (the rescuer only) or no attacker left: no teammate can clear ahead; the design's rule applies (he does not go
+  alone unless the design, approved, says otherwise), logged.
+- Two rescuers on different routes: attackers split as the design says; a route with no attacker is not walked alone.
+- A human Special Force player walking ahead on the route counts as a teammate who went through it.
+- The rescuer's route turns unsafe (H149) behind the attackers: the rule of H182 holds; re-routing follows the design.
+- A second trip (H180): the attackers clear its route too before the rescuer walks it.
+- The clock near its end: the rule still holds (the clock decides; H52).
+
+Out of scope
+- What "clear" means for the route board (H149) beyond this follow rule; Rebel and ghost bots; hostage spawns (P15cy); changes to human
+  players' rules.
