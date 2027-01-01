@@ -1,0 +1,75 @@
+P15db.1: The attachment table, the loadout with attachments and names, and the server (Must)
+
+Feature: F74 (P15db.1) in features.md, section P15db.
+Source: weapon-variants-p15db/goal.md, APPROVED by the human 2027-01-02; architect draft weapon-variants-p15db/proposal.md with the human's
+answers in its section 9. This task: V4, V5 (the server half: which guns take the ACOG), V6, V11, V15, V16, V19, V-TEST, readings R7, R8.
+Depends on: P15da merged (tasks 90, 91, 92).
+Single-player / multiplayer: both (the parity rule). The teammates' note exists only in multiplayer (single-player has no teammates).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+test stages plus short runs, no repeat batches; the PR also gets one real-build smoke run.
+
+User story: As a player, I want the loadout I send to carry each gun's attachments and variant name, and the server to check them and give me
+the gun with its ACOG, so that my variant is what I play with and my teammates know it by its name.
+
+Terms
+- "Attachment slot": a place on a gun that takes one attachment. Today only Scope.
+- "Attachment": an item for a slot. Today only the ACOG (Scope).
+- "ACOG gun": one of the six guns given with the ACOG mounted.
+- "Variant name": the name the player gave a variant (1-24 characters); "Default" means the plain gun and is never sent as a name.
+
+Acceptance criteria
+- AC1 (V6) One table, used by every part of the game (menu, loadout check, server, drawing, tests), lists the attachment slots (Scope), the
+  attachments (ACOG, in the Scope slot, weight 0.45 kg, cost 0) and which guns take which attachment: exactly the MP5, MP7, TMP, Galil, M4A1
+  and SG 552 take the ACOG; no other weapon takes any attachment. A self-test pins it.
+- AC2 (V4) Given a loadout whose Primary or Secondary carries an attachment, when the client sends it (join, Use now, a P15da profile
+  change), then the server receives each gun's attachment with it. Given a loadout with no attachment, then it is sent exactly as today, byte
+  for byte (an older server accepts it, every existing loadout test keeps passing).
+- AC3 (V19) Given a loadout whose Primary or Secondary is a player variant, then the variant name of each reaches the server with the loadout,
+  for every path of AC2, with no change to what an old server accepts when no name is set, and never over the engine's per-player limits (the
+  architect picks the carrier). Default sends no name.
+- AC4 (V11) Attachments cost 0 loadout points: an ACOG gun costs what the plain gun costs; the 10-point budget is unchanged.
+- AC5 Given a loadout with an attachment on a gun that does not take it, on an empty slot, or an attachment field that is malformed, then it is
+  refused exactly as an invalid loadout is refused today (P15bv.5: connect refused, the kick on use), with a log line naming the reason. Only a
+  hand-made loadout can carry one (the menu never builds it).
+- AC6 Given a variant name that breaks the name rule (empty, over 24 characters, characters outside the profile-name set, "Default"), then the
+  server ignores the name (the gun is given as sent, the note shows the gun name alone) and logs it; nobody is kicked for a name.
+- AC7 Given a valid loadout with an ACOG gun, when the player spawns (or his loadout is applied at once), then that gun is given with the ACOG
+  mounted; the plain guns of the same loadout stay plain.
+- AC8 (V16, R8) Given an ACOG gun is dropped (the Drop key, a death drop, the Classic zombie infection drop), then the gun on the floor keeps
+  its ACOG and whoever picks it up (human or bot, either team) carries it with the ACOG. The variant name does not go with it.
+- AC9 Given single-player, when the game is saved and loaded (and across a level transition), then every ACOG gun the player carries keeps its
+  ACOG.
+- AC10 (V19, R7) Given a multiplayer loadout change is applied, then the teammates' note reads "<name> changed loadout: M4A1 (Long range),
+  TMP": the variant name in brackets after the gun, the gun name alone for Default. Enemies get nothing (as today). The name is shown only in
+  this note and in logs; it is never sent to an enemy.
+- AC11 The weapon-class rules treat an ACOG gun as the plain gun: the hostage Rebel ban, the Ghost Special Force sniper ban (an ACOG is not a
+  sniper rifle), the as_ VIP ban, the fy_ / aim_ melee-only spawn, Gun game (the loadout is not used), the magazine, ammo pack, chamber,
+  sustained-accuracy and rate-of-fire rules are unchanged.
+- AC12 Armoury items, map-placed weapons, the VIP kit and the plain `give` / `tf_test_give` give a plain gun. The test build adds a way to give
+  a gun with the ACOG (for example `tf_test_give weapon_m4a1 acog`); a gun that does not take the ACOG is refused with a log line.
+- AC13 (V15) Given a new client with an ACOG in his loadout on a server built before P15db, then he is refused at connect (the v5 packs
+  precedent). Given a client built before P15db on a new server, then he plays as today. tf_version.h is not changed.
+- AC14 (V-TEST, approved) The four existing checks in client/tf_loadout_selftest.cpp that pin wire version 6 as unknown are changed: version 6
+  is the attachment wire, version 7 the first unknown one. The final report lists these changed checks.
+- AC15 Log lines in both builds: the loadout equip line names each slot's attachment; a line when a gun gets its ACOG (why: loadout, pickup,
+  test); a refusal line (the reason). The variant name appears in the equip line only.
+- AC16 Self-tests (test build): the attachment table; a loadout with attachments round trip; a loadout without them byte-identical to today;
+  every refusal of AC5; the cost with the ACOG; the longest loadout with attachments still within today's length limit; the name carrier and
+  the name rule of AC6; the P15da registration sees an ACOG change as a different loadout. Test stages (test build), each in single-player and
+  multiplayer where it applies: equip, drop and pick-up by another player, single-player save and load, the note, the hand-made refusal.
+
+Edge cases
+- A loadout where both the Primary and the Secondary are ACOG guns (for example M4A1 and TMP): both carry it; dropping one keeps the other.
+- A player picks up an ACOG gun of the same class as a plain one he had: the rules of today's pick-up apply; the gun he ends with shows what
+  that instance carries.
+- Two variants with the same name on two guns: allowed (names are unique per weapon only); the note shows each.
+- The ballistic shield in the Primary: it takes no attachment; an attachment on it is refused (AC5).
+- A P15da profile change that only changes a variant name (same attachments): handled by P15da's rule on what it receives (the architect
+  states whether a name-only difference is a different loadout and adds it to the self-test).
+- A bot: never sends a loadout; what bots carry is task 97.
+
+Out of scope
+- The variants in the player's file and the client building the loadout from them (task 94); the pages (task 95); drawing the ACOG (task 96);
+  the zoom, the weight in play and the bot / Gun game pool (task 97); acceptance and documents (task 98).
+- An attachment point budget (later, not in P15db); any change to tf_version.h.

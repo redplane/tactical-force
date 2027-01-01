@@ -1,0 +1,65 @@
+================================================================================
+================================================================================
+tf_attach_selftest: 111 passed, 0 failed
+tf_scope_selftest: 166 passed, 0 failed
+tf_loadout_selftest: 659 passed, 0 failed
+tf_player_anim_selftest: 199 passed, 0 failed, 0 skipped
+===AC5-EQUIP 
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACHTEST stage=attach-equip pass=1
+TFLOADOUTTEST single-player attach-equip: ok
+TFATTACHTEST stage=hand player=1 hand=1 packed=1 vuser2z=1 weapondata=1 pass=1
+===AC4-ZOOM 
+TFATTACHTEST stage=weight player=1 weapon=weapon_m4a1 item=1 maxspeed=133.078 penalty=14.422 weightKg=3.40 attachKg=0.45
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACHTEST stage=attach-equip pass=1
+TFLOADOUTTEST single-player attach-equip: ok
+TFATTACHTEST stage=weight player=1 weapon=weapon_m4a1 item=1 maxspeed=133.078 penalty=14.422 weightKg=3.40 attachKg=0.45
+TFATTACHTEST stage=zoom player=1 weapon=weapon_m4a1 item=1 fov=55 want=55 mountZoomed=1 aimingScoped=1 pass=1
+TFATTACHTEST stage=weight player=1 weapon=weapon_m4a1 item=1 maxspeed=133.078 penalty=14.422 weightKg=3.40 attachKg=0.45
+TFATTACHTEST stage=zoom player=1 weapon=weapon_m4a1 item=1 fov=0 want=0 mountZoomed=0 aimingScoped=0 pass=1
+===AC5-DROP 
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACHTEST stage=attach-equip pass=1
+TFLOADOUTTEST single-player attach-equip: ok
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=pickup
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACHTEST stage=attach-drop bot=0 pass=1
+TFLOADOUTTEST single-player attach-drop: ok
+TFATTACHTEST stage=hand player=1 hand=0 packed=0 vuser2z=0 weapondata=0 pass=0
+===AC5-SAVE 
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_m4a1 item=acog why=loadout
+TFATTACH set player=1 weapon=weapon_tmp item=acog why=loadout
+TFATTACHTEST stage=attach-equip pass=1
+TFLOADOUTTEST single-player attach-equip: ok
+TFATTACH restore weapon=m4a1 item=acog
+TFATTACH restore weapon=tmp item=acog
+TFATTACH restore weapon=m4a1 item=acog
+TFATTACH restore weapon=tmp item=acog
+TFATTACHTEST stage=attach-report m4a1=1 tmp=1
+TFLOADOUTTEST single-player attach-report: ok
+TFATTACHTEST stage=hand player=1 hand=1 packed=1 vuser2z=1 weapondata=1 pass=1
+================================================================================
+================================================================================
