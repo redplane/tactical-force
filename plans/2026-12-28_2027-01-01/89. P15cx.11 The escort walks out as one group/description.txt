@@ -1,0 +1,91 @@
+P15cx.11: The escort walks out as one group (Must)
+
+Feature: F70 (P15cx.11) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "some rescuers will get the hostages, then the attacker will group with rescuer. The attacker will lead
+the way while the rescuer will cover the back." His answers: walk-out order attackers, then hostages, then the rescuer last; cancel task 87
+and redesign. Pre-approved: "Do it, I care about the final result".
+Source: hostage-rescue-p15cx/proposal.md section 5b, decisions H185 (formation), H186 (sequence), H190 (the guide), H191 (group forming),
+H192 (spacing), H193 (move together, the stuck fix), H194 (the 30 s spawn check), H195 (the target); architecture-design.md of this folder.
+The later decision wins over H1-H184. Replaces task 87 (P15cx.9, cancelled) together with task 88.
+To confirm with the human afterwards (not blocking): H190, H191, H195.
+Depends on: 88 (the one-rescue win rule: this task's target is measured under it), 86 (merged).
+Needed by: 73. Numbering: like 76, 83 and 86, a higher-numbered task that 73 waits for.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only; single-player has no hostages, H3).
+Ghost: the Special Force rules below apply in a Ghost match too (H140); no ghost rule changes.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+the tasks 76-86 protocol below; the real-build smoke of the batch is task 73's.
+
+User story: As a player in a hostage round with Special Force bots, I want the rescuers to call the hostages, the attackers to join them and
+the whole group to walk out together, attackers in front, hostages in the middle and the rescuer last covering the rear, so that the
+hostages are never walked into the Rebels alone and nobody is left at the hostage spawn.
+
+Decisions
+- H186 (human; replaces H182 / H183's "clear ahead first, follow a front") Sequence: the rescuers (1-2, H135) go and Use the hostages; the
+  attackers group with their rescuer at the hostages; then the group walks out together with the attackers leading.
+- H185 (human answer 3; replaces the strict follow's walk-behind target for a bot group, H96-H104 otherwise kept) Formation on the walk
+  out: the attackers in front, then the hostages, the rescuer last, covering the rear.
+- H190 (architect, to confirm) The hostages walk behind a guide: the group's front attacker (bots only). The control leader (the caller:
+  frag, HP bar, strict ownership) is unchanged. Guide dies or leaves -> the next living attacker of the group (nearest ahead on the route) at
+  once, no roll; no attacker left -> the rescuer guides. Rescuer dies -> H179's control hand-over (20 m, in sight; usually a group attacker,
+  who then walks last as the rescuer); the guide stays. A human rescuer's hostages follow him as today; the bot attackers of his group walk
+  ahead of him on his route; a human is never a guide.
+- H191 (architect, to confirm; replaces H177's guard role in a hostage round) Group forming: at the first live tick the attackers are dealt
+  over the rescuers (most hostages first, at least one each while attackers last) and walk to their rescuer; the H177 guard is one more
+  attacker. The group leaves when the rescuer's collect has ended and min( 2, living attackers of the group ) are within 10 m of him, or 15 s
+  after the collect ended with whoever is there.
+- H192 (architect) Spacing: the guide walks the rescuer's chosen route (H158); the first hostage 1.5 m behind him (the strict file, then
+  1.1 m each); the other attackers 6-10 m ahead of the guide (never more than 15 m); the rescuer 3-5 m behind the last hostage, facing back
+  unless an enemy is seen ahead. The guide never stops for a fight (H178) and keeps the 6 s wait for a lagging hostage.
+- H193 (architect; replaces H182, H183 for the walk out) The group moves together (no front, no clearing far ahead). The stuck fix (a
+  node-by-node route walk, a replan after 3 s, an unstuck step after 6 s; taken from task 87's work if its code is sound, else written to its
+  design) applies to the guide, the rescuer and the attackers walking to the group. A guide or rescuer stands still at most 5 s without a
+  named reason (a call, a hostage lag, the in-zone walk-through, forming).
+- H194 (coordinator's mechanical check; replaces H148 / H181 as the 30 s check of this mode) At Live + 30 s no rescuer and no hostage is
+  within 8 m of its start position unless its group is forming (logged); forming lasts at most 15 s after the collect ends.
+- H195 (architect, to confirm; replaces the 8 hostages / 2 rescue wins target of tasks 76-86) Target: at least 4 of the 9 Default after
+  rounds won by hostages-rescued, plus the mechanics of AC7.
+- Kept: collect, stall call, lead-through of a small zone (done by the guide), H179's 20 m control hand-over, H180's second trip (only while
+  the round goes on), task 86's rescuer gate (no hunt or alarm answer before the walk), the route record H158, the hold-fire rule for
+  hostages, the call rolls. Task 83 / 86 behaviours stay behind a test-build switch for the before run.
+
+Acceptance criteria
+- AC1 Before numbers: the task 86 behaviour in the same build behind a test-build switch, under task 88's win rule; protocol:
+  mp_roundtime 0 (5:00), tf_bot_quota 10 with the host a team-less spectator (real 5 v 5, no god, no notarget), Default, cs_italy,
+  cs_italy_cz and cs_office, 3 complete rounds each, the route record reset per map, no repeat batches; about 3 Ghost rounds on cs_italy after.
+  Reported per round: result and why, the time of the first rescue, forming time (collect end to moving), formation distances, guide and
+  control hand-overs, rescuer and guide deaths, the 30 s states, stops and stuck lines.
+- AC2 (H186, H191) Given a hostage round with 5 Special Force bots, then the roles are logged (rescuers and attackers, no guard) with each
+  attacker's rescuer; the attackers walk to their rescuer; the group state goes forming -> moving when the collect has ended and min( 2,
+  living attackers ) are within 10 m, or 15 s after the collect with one attacker held away (stage group-form on cs_italy).
+- AC3 (H185, H192) During the walk out the logs show, on at least 90 % of the group-walk lines, the guide first, the hostages 1.5-5 m behind
+  him, a point attacker 6-10 m ahead of the guide (never over 15 m) and the rescuer 3-5 m behind the last hostage (stage formation and the
+  natural rounds).
+- AC4 (H190) Given the guide is killed, then the next attacker guides at once and the hostages follow him (TFHOSTAGE guide ... why=guide-dead);
+  given every attacker dead, then the rescuer guides; given the rescuer killed, then the control hand-over (H179) names a group attacker who
+  walks last, the guide unchanged; the rescue frag and HP bar still follow the control leader (stage guide-handover).
+- AC5 (H190) Given a human rescuer, then his hostages follow him and the bot attackers of his group walk ahead of him on his route; no human
+  is ever made a guide.
+- AC6 (H193) Given the cs_italy_cz route-trap spot, then the guide replans within 3 s and is moving within 10 s (stage route-trap).
+- AC7 Mechanics, every after round (a miss is a defect fixed in this task): (H194) at Live + 30 s no rescuer and no hostage within 8 m of its
+  start position unless forming (at-spawn=0); no guide or rescuer stop over 5 s without a named reason and none in one spot (0.5 m) for more
+  than 10 s; the formation order on 90 % of the group-walk lines; every group that reaches a zone ends the round with a rescue; task 86's gate
+  (rescuers-strayed=0).
+- AC8 TARGET (H195): the after run wins at least 4 of the 9 Default rounds by hostages-rescued, reported next to the before; a miss is
+  reported with the per-round reasons (H52) for the human; no re-runs to chase it.
+- AC9 Self-tests: dealing attackers to rescuers, the group state (10 m, min( 2, alive ), 15 s edges), picking the guide (nearest ahead, none
+  ahead, none alive), the formation targets (point ahead, rear behind, facing back), the allowed stops (each reason, none at 5 s), the 30 s
+  spawn check (8 m edge, forming passes), and the hostage's guide rules; changed existing tests listed with the decision (the design expects
+  none).
+
+Edge cases
+- One Special Force bot: he is rescuer and guide in one (the task 83 walking lead, no wait).
+- Two Special Force bots: 1 rescuer and 1 attacker, who is the guide.
+- Two rescuers: two groups with the attackers dealt; the first group to reach a zone wins the round.
+- Guide and point attacker killed in one fight: the rescuer guides at once (why=no-attacker).
+- Hostages scattered over rooms: the collect cap still ends the collect; the group leaves with whoever follows.
+- An attacker cannot reach the group: after 15 s the group leaves without him.
+- The round ends during forming (a Rebel elimination): nothing more happens.
+
+Out of scope
+- The win rule (task 88). Rebel and ghost bots beyond task 88's keepers. Hostage spawns (P15cy). Human players' rules.
