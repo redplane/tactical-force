@@ -1,0 +1,10 @@
+TFZOMBIE nemesis-select living=2 count=1 nemeses=2 humans=1
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 100 armour 100 dist 60 front
+TFBOT stab slot=2 target=1 pred=172.8 hp=100 armour=100 mult=1.00 bonus=1 shield=0 dist=66 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=172.8 hp=100 armour=100 mult=1.00 bonus=1 shield=0 dist=66 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=66
+TFBOT stab-step slot=2 target=1 step=hold reach=53
+TFBOT stab-step slot=2 target=1 step=hold-timeout reach=53
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=37.2 reach=46.0 elapsed=0.102 progress=0.832 dmg=144 hp=100->-44 bot=1
+TFBOTSTABTEST check kills PASS decision=stab why=kills pred=172.8 hp=100 armour=100 mult=1.00 shield=0 dist=66
+TFBOTSTABTEST kill stab-kill PASS stab dist 37.2 dealt 144 hp 100 -> -44

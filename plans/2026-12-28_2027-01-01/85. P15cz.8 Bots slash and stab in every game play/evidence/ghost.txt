@@ -1,0 +1,11 @@
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 100 armour 100 dist 60 behind
+TFBOT stab slot=2 target=1 pred=83.7 hp=100 armour=100 mult=1.50 bonus=1 shield=0 dist=25 decision=slash why=too-healthy
+TFGHOST knife attacker=2 victim=1 kind=slash angle=2.6 behind=1 mult=1.5 base=63.0 after-shield=63.0 hp=100->44
+TFBOT stab slot=2 target=1 pred=83.7 hp=44 armour=97 mult=1.50 bonus=1 shield=0 dist=25 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=83.7 hp=44 armour=97 mult=1.50 bonus=1 shield=0 dist=25 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=25
+TFBOT stab-step slot=2 target=1 step=release reach=45
+TFGHOST knife attacker=2 victim=1 kind=stab angle=6.2 behind=1 mult=1.5 base=87.0 after-shield=87.0 hp=44->-34
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=22.0 reach=22.1 elapsed=0.068 progress=0.594 dmg=78 hp=44->-34 bot=1
+TFBOTSTABTEST check kills PASS decision=stab why=kills pred=83.7 hp=44 armour=97 mult=1.50 shield=0 dist=25
+TFBOTSTABTEST kill stab-kill PASS stab dist 22.0 dealt 78 hp 44 -> -34
