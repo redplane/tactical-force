@@ -1,0 +1,20 @@
+# list, Team Deathmatch (Gun game, Sequential) host; client instance b:
+===S list 
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Team Deathmatch (Gun game, Sequential)" map=unknown version=1.1.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Team Deathmatch (Gun game, Sequential)" map=unknown version=1.1.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+===S old-client-1.0.0 
+Server was reject the connection: Your Tactical Force 1.0.0 is too old for this server (it accepts 1.1.0 to below 2.0.0).
+Server was reject the connection: Your Tactical Force 1.0.0 is too old for this server (it accepts 1.1.0 to below 2.0.0).
+===S new-client 
+===S joined 
+# host:
+TFHANDSHAKE accept name="Linh Nguyen" version=1.1.0
+TFHANDSHAKE refuse name="Linh Nguyen (1)" version="1.0.0" verdict=too-old
+TFHANDSHAKE accept name="Linh Nguyen (1)" version=1.1.0
+# second host (Free for all, Random):
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Free for all (Gun game, Random)" map=unknown version=1.1.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+# single-player (spx):
+TFGUNGAME type=default requested=default why=host roll=- match=off mode=classic
+TFGUNGAME order=random requested=random why=host match=off
+TFLOADOUT equip player=1 why=spawn stripped=0 kept-c4=0 map-equip=0 given=weapon_knife armor=none armour=0 active=weapon_knife mode=classic sp=1 map-rule=full ghost=0 attach=primary:none,secondary:none
+tf_gungame_selftest: 84 passed, 0 failed
