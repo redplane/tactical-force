@@ -1,0 +1,38 @@
+P15cz.2: No loadout extras, pick-up or drop in Gun game (Must)
+
+Feature: F59 (P15cz.2) in features.md, section P15cz.
+Source: gun-game-p15cz/goal.md, APPROVED by the human 2027-01-01 (Q1-Q19 = decisions G1-G19, Q6 with the human's clarification).
+This task: G16, G17 (and G15's ammo-box rule).
+Depends on: 77 (P15cz.1: the Gun game match and its random gun).
+Single-player / multiplayer: multiplayer only; single-player unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a Gun game player, I want nobody to bring grenades, armour or extra ammo and nobody to pick up or drop guns, so that everybody
+fights only with the gun the game gave him.
+
+Acceptance criteria
+- AC1 (G16) Given a Gun game match, when a human or bot spawns, then no grenade, no armour (Kevlar or Kevlar + Helmet) and no ammo pack of his
+  loadout is given, and nothing is refunded; his saved loadout is not changed.
+- AC2 (G16) Given a human whose loadout holds anything beyond the knife, then once per match he gets the chat note "Gun game: your loadout is
+  not used" (to him only); bots get nothing.
+- AC3 (G17) Given the Drop key, then nothing happens (no weaponbox, the gun stays in hand), for the gun and the knife.
+- AC4 (G17) Given a player dies, then no weaponbox and no loose ammo are left; his weapons disappear.
+- AC5 (G17) Given a weapon lying on the floor or an armoury_entity of the map, when a player touches or uses it, then it is refused (he does not
+  get it, it stays where it is).
+- AC6 (G17) Given the real game, then "give" is refused in a Gun game match; the test build keeps it for evidence.
+- AC7 (G17) Given a map armour item, then it is refused; given a map ammo box, then it refills only the current gun's ammo type up to the carry
+  limit of G15.
+- AC8 The same refusals apply to bots; a log line per refused pick-up or drop (player, item, why=gungame).
+- AC9 Given a Default Team Deathmatch or Free For All match, then loadout, pick-up, drop and death drop behave exactly as today (checked in the
+  evidence).
+
+Edge cases
+- A weapon already lying on the map at load (a map's own item): refused, never removed from the map for other game plays.
+- The knife-stage player presses Drop: nothing happens.
+- A weaponbox left from a previous Default match cannot exist (map load resets), but any weaponbox is refused while Gun game plays.
+- The Classic infection drop (P15cw.4) is a Zombie rule and does not apply (Zombie has no Gun game).
+
+Out of scope
+- The random gun and the knife stage (task 77); Random and the menus (task 79); bots (task 80).
