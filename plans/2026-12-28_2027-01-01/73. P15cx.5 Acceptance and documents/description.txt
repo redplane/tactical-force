@@ -1,0 +1,104 @@
+P15cx.5: Acceptance and documents (Must)
+
+Feature: F54 (P15cx.5) in features.md, section P15cx.
+Source: hostage-rescue-p15cx/proposal.md, ALL QUESTIONS ANSWERED and APPROVED by the human 2027-01-01 (sections 5 and 5b); hostage
+decisions H135-H158, H173-H176 (task 76), H177-H181 (task 83), H182 (task 86), H184-H195 (tasks 88, 89; H183 of task 87 cancelled),
+this task H148. The later decision wins over H1-H134.
+Depends on: 69-72, 76 (P15cx.6, added 2027-01-01 after the rescue-rate diagnosis), 83 (P15cx.7, the second fix round), 86 (P15cx.8,
+the third), 88 (P15cx.10, one rescue wins) and 89 (P15cx.11, the group walk out); task 87 (P15cx.9) was cancelled by the human
+2027-01-01; higher numbers by exception.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged); bots are multiplayer only.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want the reworked hostage round shown working together and the rules written down, so that later work keeps them.
+
+Decisions
+- H148 Evidence: cs_office, cs_italy and cs_italy_cz, Default and Ghost, about 3 rounds each, 5 v 5 bots, the stages of each task, one
+  real-build smoke. The counts reported are observations, not targets (H52), except one target: on cs_italy_cz and cs_italy no Special Force
+  bot other than a rescuer is within 15 m of the hostage spawn 30 s after Live (guards count with the rescuers since H175). The natural rounds
+  use the 5:00 clock, a real 5 v 5 and the host as a team-less spectator (task 76, fix 5).
+- H184-H195 (human 2027-01-01, verbatim: "some rescuers will get the hostages, then the attacker will group with rescuer. The attacker will
+  lead the way while the rescuer will cover the back. Change the winning condition so that: Rebel can only win when they kill all Special
+  Force member or kill all hostages; Special Force will win when they can rescue at least 1 hostage or kill all the rebel"; tasks 88, 89):
+  - H184 (replaces P15cv.3's ceil( N / 2 ) targets) Special Force win at the first rescue or with every Rebel dead; the Rebels win with
+    every hostage dead, every Special Force player dead, or the clock out with no rescue. H187 a zone run alone counts. H188 HUD RESCUED
+    x / 1, DEAD x / N and the new round-end texts. H189 one Rebel keeper per zone cluster (replaces H141's 'no zone holders').
+  - H185, H186 (replace H182 / H183) the rescuers call the hostages, the attackers group with them, then the group walks out: attackers
+    in front, the hostages, the rescuer last. H190 the hostages walk behind a guide (the front attacker); H191 group forming (the H177
+    guard becomes an attacker); H192 spacing; H193 the group moves together and the stuck fix.
+  - H194 (replaces H148 / H181 as the 30 s check of this mode) at Live + 30 s no rescuer and no hostage within 8 m of its start unless
+    forming. H195 (replaces the 8 / 2 target of tasks 76-86) at least 4 of 9 Default rounds won by rescue.
+  - To confirm with the human afterwards: H187, H189, H190, H191, H195.
+- H183 (CANCELLED 2027-01-01 with task 87; kept for the record) (human 2027-01-01, "Keep rule, speed it up"; task 87; refines H182) The rescuer still never walks a stretch alone, but keeps about
+  10-15 m behind the attackers and moves when they move, never waiting on a stale front; the attackers advance together with the rescuer
+  group instead of running far ahead; task 87 also fixes the 'leader stuck in one spot' route trap and keeps task 86's
+  rescuers-stay-with-hostages gate.
+- H182 (human 2027-01-01, verbatim: "Attackers will attack to clean the route, the rescuer will follow. Rescuers should not go alone";
+  task 86; replaces H174's 'leave at once' and the independent attacker sweep of H137 while a rescuer leads) The attackers push along the
+  rescuer's chosen route ahead of him and clear it; the rescuer with his hostages and guard follows behind them on the same route and never
+  walks a stretch no teammate has gone through ahead of him; spacing, stall and no-attacker cases as task 86's design decides. Task 86 also
+  fixes the rescuers-strayed defect (H173 leash, H181 check).
+- H177-H181 (human 2027-01-01, "One more fix round", task 83; all approved):
+  - H177 (replaces H175's guard count) one guard for two rescuers (5 v 5: 2 rescuers, 1 guard, 2 attackers); with 1 rescuer, 1 guard only
+    when at least 2 other Special Force players are left.
+  - H178 (replaces H111's stop of up to 2 s) a leader with followers keeps walking and shoots while walking.
+  - H179 (replaces H104's 10 m) when the leader dies, leaves or changes team his hostages go to the nearest living Special Force member
+    within 20 m in their sight (humans and bots alike).
+  - H180 second trip: after a rescue, or when his group is complete, a rescuer goes back for hostages still held in other rooms.
+  - H181 (replaces task 76's 'every rescuer within 15 m of his group at Live + 30 s') the 30 s check passes for a rescuer walking to his
+    hostages with no hunt.
+- H173-H176 (human 2027-01-01, task 76; numbered H173-H176 because H159-H172 are the P15cy decisions; the architect's choices are in
+  hostage-rescue-p15cx/proposal.md section 5b and task 76's architecture-design.md):
+  - H173 ("Stay with hostages"; changes H139 for rescuers): until he leads out, a rescuer fights only an enemy within 15 m of him or of the
+    hostage group, or one that hit him in the last 2 s; no hunt, no chase, no grenade throw; he walks back to the group after a fight;
+    attackers unchanged.
+  - H174 ("Leave at once"; replaces H138's 20 s wait and its middle hold): when collecting ends the rescuer leads out at once on the
+    best-valued route (H158), clear or not; he switches at a junction when his route turned unsafe and another is not unsafe and valued at
+    least as high; the middle-of-route hold is removed too.
+  - H175 ("Some members from special force must guard and cover the rescuers"; architect's choices, human: "Do it, I care about the final
+    result"): guards = min( rescuers, living Special Force players - rescuers ) (5 v 5: 2 rescuers, 2 guards, 1 attacker), bots only, one per
+    rescuer (a human rescuer gets one too); with few bots the attackers are dropped first, then the guards, never the rescuer; a guard stays
+    within 8 m of the group (a cover spot 4-8 m toward the threat while collecting, 5 m ahead on the route while leading), fights an enemy
+    within 20 m of the group or one that hit him, chases at most 8 m beyond, never hunts; a dead rescuer's guard takes his role at once and a
+    new guard comes from the attackers after 2 s; H104 unchanged; guards count with the rescuers in the H148 30 s check.
+  - H176 ("Yes, change it"): TestDecideHostageTask may change an expectation where fix 1 changes the rule (the collect ring by path with
+    hysteresis, the kept target, the 8 s cap); each change listed with its reason.
+- H158 (Q23, human 2027-01-01: "calculate multiple routes, depends on the experience in the past, pick the best ones (at least 1) for the current
+  route"; tasks 70-72)
+  Hostage escort routes are chosen from experience: up to 5 candidates per hostage group, a per-map route record maps/<map>.tfroutes (saved,
+  reloaded, discarded when broken or when the map or navigation changed, never committed), each round uses the best routes (at most 3, at
+  least 1) while an untried route is still tried; the rescuer takes the best-valued clear route; Rebel and ghost ambushers weight the routes
+  by past Special Force use. The acceptance runs show the record saved and reloaded and the routes used per round.
+- H157 (later human input 2027-01-01, "I didn't see ghost prioritized killing hostages when the hostages were near them"; task 72) A living
+  hostage within 10 m of a ghost bot (clear line, walking route at most 15 m, no view cone, never through a wall) is the ghost's first target,
+  ahead of every Special Force player; the ghost-wait and the other gates do not apply to it. Replaces H142's target order. The acceptance
+  runs show it (near hostages targeted and struck in the Ghost rounds) and the documents record it.
+
+Acceptance criteria
+- AC1 F50-F53, F57, F64, F67, F69 and F70 shown together on cs_office, cs_italy and cs_italy_cz, Default and Ghost, about 3 rounds each, 5 v 5 bots (a human client on
+  each team in turn where a human-facing part is shown: the clear-route line for Special Force, the alarm line for Rebels, neither to the
+  other team). Per round: roles (rescuers / attackers), routes found and cleared, long halls and the long-rifle attackers (Default only),
+  Rebel ambush spots and their sightlines, ghost ambushes (no ghost at the hostage start area), alarms and answers, zone runs started and
+  rescued alone (following hostages included), hostages rescued / killed and the result by condition. No repeat batches.
+- AC2 The H148 target measured and reported on cs_italy_cz and cs_italy (pass or fail with the numbers).
+- AC3 One real-build smoke run on the final merged source (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC4 Documents: CLAUDE.md and every agent's "Project wiring - hl" block (kept in sync) rewrite the hostage bullet and the Ghost bullet for
+  H135-H158, H173-H176, H177-H181, H182 and H184-H195 (H183 cancelled) and mark what they replace (H105, H106, H107 zone check, H109; the strict follow for the run-ahead case; H110, H112, H89; H87, H88
+  and the holders / hunters of H127; the ghost part of H127 and the P15cu.6b cs_ mission, H142 target order by H157;
+  H151's last-15 m rule for hostage escort routes and H138's shortest clear route by H158;
+  H138's 20 s wait by H174; H139 for rescuers by H173; H135-H137 roles extended by H175 (guards); H175's guard count by H177; H111's
+  fight stop by H178; H104's 10 m hand-over by H179; task 76's 30 s rescuer check by H181; H174's 'leave at once' and H137's independent sweep during a lead
+  by H182; P15cv.3's ceil( N / 2 ) targets by H184; H141's 'no zone holders' by H189; H182 during the walk out by H185, H186, H193;
+  H177's guard role by H191; the H148 / H181 30 s check by H194;
+  the P15cq.10 / H68 route limit for hostage rounds);
+  game/primext/TACTICAL_FORCE.md "Hostage rescue after P15cv" (or a new P15cx section) updated; the hostage decisions table extended with
+  H135-H158, H173-H176, H177-H181, H182 and H184-H195; features.md section P15cx marked done. CLAUDE.md, the agent wiring blocks and TACTICAL_FORCE.md take the
+  H173-H176 choices as decided (task 76's numbers: the 15 m / 2 s rescuer leash, no wait and no middle hold, one guard per rescuer within
+  8 m, fighting within 20 m, the guard taking a dead rescuer's role), not the open wording of task 76's description, with the guard count
+  and the rest as changed by H177-H181 (task 83) H182 (task 86) and H184-H195 (tasks 88, 89).
+- AC5 The final report lists every changed existing test and stage with the decision that changed it, and the evidence folder per task.
+
+Out of scope
+- New behaviour beyond F50-F53, F57, F64, F67, F69 and F70. Bot tuning for a win rate (H52).
