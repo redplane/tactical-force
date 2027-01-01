@@ -1,0 +1,164 @@
+#!/usr/bin/env python
+"""P15cx.6 tally: per round of an engine.log of a natural hostage round run (Default or Ghost on a cs_ map).
+usage: python -I tally_rescue.py <engine-log> [--skip N]  (skip: the first N rounds do not count: the bots were still joining)
+One block per round: result, hostages rescued (by a leader / alone) with the round time of each, collect facts, lead-through uses, stall calls, waits, at30 facts."""
+import re
+import sys
+import collections
+
+
+def main():
+    path = sys.argv[1]
+    skip = 0
+    if '--skip' in sys.argv:
+        skip = int(sys.argv[sys.argv.index('--skip') + 1])
+    rounds = []
+    cur = None
+    pending = (None, None)
+    start_players = 0
+    for line in open(path, encoding='utf-8', errors='replace'):
+        line = line.rstrip()
+        m = re.search(r'TFROUND start round=(\d+) players=(\d+)', line)
+        if m:
+            start_players = int(m.group(2))
+            continue
+        m = re.search(r'TFROUND live round=(\d+) .*t=([\d.]+)', line)
+        if m:
+            cur = dict(players=start_players, round=int(m.group(1)), live=float(m.group(2)), end=None, why=None, winner=None, hostages=pending[0], target=pending[1],
+                       roles=None, rescued=[], killed=[], collects=[], collect_end=[], task_changes=collections.Counter(), through=0, through_lines=[],
+                       stall=0, unreach=0, waits=0, waited=0, middle=0, route_why=collections.Counter(), at30=None, at30slots=[], lead_wait=collections.Counter(),
+                       replace=[], guard_replace=0, follow_why=collections.Counter(), guard_lines=0, leash_ignore=0, leash_fight=0, leash_back=0, handovers=0,
+                       thr_end=[], switched=0, long_collect=0, stop1=0, fight_lines=0, ho=[], trips=[], cover=0, at30state=[])
+            rounds.append(cur)
+            continue
+        m = re.search(r'TFHOSTAGE target round=(\d+) hostages=(\d+) target=(\d+)', line)
+        if m:
+            pending = (int(m.group(2)), int(m.group(3)))
+            if cur is not None and cur['end'] is None and cur['hostages'] is None:
+                cur['hostages'], cur['target'] = pending
+            continue
+        if cur is None:
+            continue
+        m = re.search(r'TFROUND end winner=(\w+) why=([\w-]+) round=(\d+) .*t=([\d.]+)', line)
+        if m:
+            cur['winner'], cur['why'], cur['end'] = m.group(1), m.group(2), float(m.group(4))
+            continue
+        if cur['end'] is not None and not line.startswith('TFHOSTAGE rescued'):
+            # lines after the end of the round belong to the next one, except the end-of-round summaries
+            if not (line.startswith('TFBOTFLANK route-round') or line.startswith('TFHOSTAGE follow-stats') or line.startswith('TFBOTFLANK stats')):
+                continue
+        m = re.search(r'TFHOSTAGE target round=(\d+) hostages=(\d+) target=(\d+)', line)
+        if m:
+            cur['hostages'], cur['target'] = int(m.group(2)), int(m.group(3))
+        elif line.startswith('TFBOTH roles rescuers=') and 'why=' not in line:
+            cur['roles'] = line[len('TFBOTH roles '):][:110]
+        elif line.startswith('TFHOSTAGE rescued '):
+            m = re.search(r'ent=(\d+) leader=(\d+) .*rescued=(\d+)/(\d+) .*t=([\d.]+)', line)
+            if m:
+                cur['rescued'].append((int(m.group(1)), int(m.group(2)), float(m.group(5)) - cur['live']))
+        elif line.startswith('TFHOSTAGE killed '):
+            m = re.search(r'ent=(\d+) by=(\d+) team=(\w+) .*t=([\d.]+)', line)
+            if m:
+                cur['killed'].append((int(m.group(1)), m.group(3), float(m.group(4)) - cur['live']))
+        elif line.startswith('TFBOTH collect slot='):
+            m = re.search(r'slot=(\d+) task=(\w+) keep=(\d+) ent=(\d+) ring=(\d+) followers=(\d+) since-first=([\d.]+)', line)
+            if m:
+                cur['collects'].append((int(m.group(1)), m.group(2), float(m.group(7))))
+                if m.group(2) in ('goto', 'call') and float(m.group(7)) > 20.0:
+                    cur['long_collect'] += 1
+        elif line.startswith('TFBOTH collect-end '):
+            m = re.search(r'slot=(\d+) followers=(\d+) why=([\w-]+) since-first=([\d.]+)', line)
+            if m:
+                cur['collect_end'].append((int(m.group(1)), int(m.group(2)), m.group(3), float(m.group(4))))
+        elif line.startswith('TFBOTH task slot='):
+            m = re.search(r'slot=(\d+) task=(\w+) ent=(\d+) followers=(\d+)', line)
+            if m and m.group(2) in ('goto', 'call') and int(m.group(4)) >= 1:
+                cur['task_changes'][(int(m.group(1)), int(m.group(3)))] += 1
+        elif line.startswith('TFBOTH lead-through slot=') and 'why=' in line and 'result=' not in line:
+            cur['through'] += 1
+            cur['through_lines'].append(line[len('TFBOTH lead-through '):][:90])
+        elif line.startswith('TFBOTH lead-through-end'):
+            cur['thr_end'].append(line[len('TFBOTH lead-through-end '):][:70])
+        elif line.startswith('TFBOTH lead-fight slot=') and 'stop=' in line:
+            cur['fight_lines'] += 1
+            if 'stop=1' in line:
+                cur['stop1'] += 1
+        elif line.startswith('TFHOSTAGE handover '):
+            mm = re.search(r'dist=([\d.]+)m', line)
+            if mm:
+                cur['ho'].append(float(mm.group(1)))
+        elif line.startswith('TFBOTH second-trip'):
+            cur['trips'].append(line[len('TFBOTH second-trip '):][:60])
+        elif line.startswith('TFBOTH guard-cover'):
+            cur['cover'] += 1
+        elif line.startswith('TFBOTH stall-call '):
+            cur['stall'] += 1
+        elif line.startswith('TFBOTH unreachable slot='):
+            cur['unreach'] += 1
+        elif line.startswith('TFBOTH rescuer-wait'):
+            cur['waits'] += 1
+        elif line.startswith('TFBOTH rescuer-route '):
+            m = re.search(r'why=(\w[\w-]*)', line)
+            if m:
+                cur['route_why'][m.group(1)] += 1
+                if m.group(1) == 'waited':
+                    cur['waited'] += 1
+                if m.group(1) == 'switched':
+                    cur['switched'] += 1
+        elif line.startswith('TFBOTH lead-wait slot='):
+            m = re.search(r'slot=(\d+) in-zone followers=(\d+)', line)
+            if m and int(m.group(2)) > 0:
+                cur['lead_wait'][int(m.group(1))] += 1
+        elif line.startswith('TFBOTH rescuer-replace'):
+            cur['replace'].append(line[len('TFBOTH rescuer-replace '):][:70])
+        elif line.startswith('TFBOTH guard-replace'):
+            cur['guard_replace'] += 1
+        elif line.startswith('TFBOTH guard slot='):
+            cur['guard_lines'] += 1
+        elif line.startswith('TFBOTH rescuer-leash') or line.startswith('TFBOTH guard-fight'):
+            if 'action=ignore' in line:
+                cur['leash_ignore'] += 1
+            else:
+                cur['leash_fight'] += 1
+        elif line.startswith('TFBOTH leash slot='):
+            cur['leash_back'] += 1
+        elif line.startswith('TFHOSTAGE follow-stats'):
+            m = re.search(r'why=([\w-]+)', line)
+            if m:
+                cur['follow_why'][m.group(1)] += 1
+        elif line.startswith('TFBOTFLANK at30 round='):
+            cur['at30'] = line[len('TFBOTFLANK at30 '):][:120]
+        elif line.startswith('TFBOTFLANK at30 slot='):
+            cur['at30slots'].append(line[len('TFBOTFLANK at30 '):][:100])
+            mm = re.search(r'role=rescuer state=(\S+)', line)
+            if mm:
+                cur['at30state'].append(mm.group(1))
+    counted = [r for r in rounds if r['players'] >= 10 and r['why'] != 'dev'][skip:]
+    tot_rescued = tot_rescue_wins = n_complete = 0
+    print('file', path, 'rounds parsed', len(rounds), 'skipped', skip)
+    for r in counted:
+        if r['end'] is None:
+            print('--- round', r['round'], 'NOT COMPLETE (cut by the end of the run)')
+            continue
+        n_complete += 1
+        by_leader = [x for x in r['rescued'] if x[1] > 0]
+        alone = [x for x in r['rescued'] if x[1] == 0]
+        tot_rescued += len(r['rescued'])
+        if r['why'] == 'hostages-rescued':
+            tot_rescue_wins += 1
+        dur = r['end']  # the end line's t= is the round clock
+        print('--- round %d (players %d)  %s won by %s  %.0f s  hostages=%s target=%s' % (r['round'], r['players'], r['winner'], r['why'], dur, r['hostages'], r['target']))
+        print('    roles: %s' % r['roles'])
+        print('    rescued %d (leader %d, alone %d) at %s | killed %d at %s' % (len(r['rescued']), len(by_leader), len(alone), ['%.0f' % x[2] for x in r['rescued']], len(r['killed']), ['%.0f(%s)' % (x[2], x[1]) for x in r['killed']]))
+        ce = r['collect_end']
+        print('    collect-end %s | collect lines>20 s %d | max task changes per (slot,hostage) %d | unreachable %d | stall-calls %d' % (
+            [(c[0], c[2], c[3]) for c in ce], r['long_collect'], max(r['task_changes'].values()) if r['task_changes'] else 0, r['unreach'], r['stall']))
+        print('    lead-through %d %s ends %s | lead-wait in-zone lines %s' % (r['through'], r['through_lines'][:3], r['thr_end'][:3], dict(r['lead_wait'])))
+        print('    rescuer-wait lines %d | why=waited %d | route picks %s | replace %s | guard-replace %d | guard lines %d' % (r['waits'], r['waited'], dict(r['route_why']), r['replace'], r['guard_replace'], r['guard_lines']))
+        print('    follow-stats why: %s | leash ignore %d fight %d back %d' % (dict(r['follow_why']), r['leash_ignore'], r['leash_fight'], r['leash_back']))
+        print('    at30: %s | rescuer states %s' % (r['at30'], r['at30state']))
+        print('    lead-fight lines %d (stop=1: %d) | hand-overs %s (beyond 10 m: %d) | second trips %s | guard-cover %d' % (r['fight_lines'], r['stop1'], r['ho'], sum(1 for x in r['ho'] if x > 10.0), r['trips'], r['cover']))
+    print('== complete rounds counted %d | hostages rescued %d | rounds won by hostages-rescued %d' % (n_complete, tot_rescued, tot_rescue_wins))
+
+
+main()
