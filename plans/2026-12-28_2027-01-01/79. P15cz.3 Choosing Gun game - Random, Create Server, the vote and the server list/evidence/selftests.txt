@@ -1,0 +1,55 @@
+363:TFGUNGAME type=default requested=random why=host roll=0.13 match=off mode=team-deathmatch
+780:TFGUNGAME announce type=default humans=1
+980:tf_gungame_selftest: 56 passed, 0 failed
+1233:tf_map_vote_selftest: 252 passed, 0 failed
+1410:tf_create_server_selftest: 176 passed, 0 failed
+1460:tf_handshake_selftest: 49 passed, 0 failed
+1507:tf_server_list_selftest: 46 passed, 0 failed
+1599:tf_nemesis_selftest: 91 passed, 0 failed
+1601:PASS tf_test_gungame random 40 draws of Random give both Default and Gun game
+1602:PASS tf_test_gungame random the resolved kind of the map is never Random
+1603:PASS tf_test_gungame random the map was loaded with tf_deathmatch_type random (requested=random)
+1604:PASS tf_test_gungame random a Random map load announced its pick to the human
+1605:PASS tf_test_gungame random only humans were told
+1606:TFGUNGAME randomtest type=default announced=1 count=1
+1607:tf_test_gungame random: 5 passed, 0 failed
+1608:TFHANDSHAKETEST multiplayer ok sv_tf_handshake is 1
+1609:TFHANDSHAKETEST multiplayer ok version 1.0.0, accepts 1.0.0 to below 2.0.0
+1610:TFHANDSHAKETEST multiplayer ok sv_tf_gameplay names the game play really running
+1611:TFHANDSHAKETEST multiplayer ok sv_tf_id has 16 characters
+1612:TFHANDSHAKETEST multiplayer ok the published values parse as a valid answer
+1615:TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_gameplay and sv_tf_version are put back
+1616:TFHANDSHAKETEST multiplayer ok sv_tf_zombie_type follows tf_zombie_type_server::MatchType() in a Zombie match, empty otherwise
+1618:TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_zombie_type is put back
+1619:TFHANDSHAKETEST multiplayer ok the published values give the server list label
+1620:TFHANDSHAKETEST multiplayer ok sv_tf_deathmatch_type follows tf_gungame_server::MatchType() in a Team Deathmatch / Free For All match, empty otherwise
+1622:TFHANDSHAKETEST multiplayer ok a hand-set sv_tf_deathmatch_type is put back (the list never shows random)
+1623:TFHANDSHAKETEST multiplayer ok the published kind gives the server list label
+1624:TFHANDSHAKETEST multiplayer ok 1.0.0 is accepted
+1625:TFHANDSHAKETEST multiplayer ok 0.9.0 is refused as too old, both versions named
+1626:TFHANDSHAKETEST multiplayer ok 2.0.0 is refused as too new, both versions named
+1627:TFHANDSHAKETEST multiplayer ok no or malformed version is refused
+1628:TFHANDSHAKETEST multiplayer ok a null edict is accepted
+1630:TFMAPVOTETEST dm-kind: ok the rows are Zombie (4 kinds), Team Deathmatch (3), Free For All (3) at kind positions 0, 4, 7
+1631:TFMAPVOTETEST dm-kind: ok Gun game / Random tie, roll 0.0 -> Gun game
+1632:TFMAPVOTETEST dm-kind: ok Gun game / Random tie, roll 0.99 -> Random
+1633:TFMAPVOTETEST dm-kind: ok 2 Gun game -> Gun game
+1634:TFMAPVOTETEST dm-early: ok a TDM voter with no kind has not voted; a kind in his row, or a play with no row, has
+1635:TFMAPVOTETEST dm-kind: ok the Play context round trip
+1636:TFMAPVOTETEST dm-kind: ok the result labels
+1637:TFMAPVOTETEST summary passed=7 failed=0
+1638:TFMAPVOTETEST dm-zombie-both: ok Zombie row: Survivor; Team Deathmatch row: Gun game
+1639:TFMAPVOTETEST dm-zombie-both: ok a kind pick counts only inside its own row
+1640:TFMAPVOTETEST summary passed=9 failed=0
+1641:TFMAPVOTETEST dm-worst: ok options=15 bytes=177 (limit 192)
+1642:TFMAPVOTETEST summary passed=10 failed=0
+1643:TFMAPVOTETEST zombie-kind: ok Survivor / Mix tie, roll 0.0 -> Survivor
+1644:TFMAPVOTETEST zombie-kind: ok Survivor / Mix tie, roll 0.99 -> Mix
+1645:TFMAPVOTETEST zombie-kind: ok 2 Survivor -> Survivor, the non-Zombie voter ignored
+1646:TFMAPVOTETEST zombie-kind: ok no Zombie voter -> no type
+1647:TFMAPVOTETEST zombie-early: ok Zombie without a kind has not voted; with a kind or another play he has
+1648:TFMAPVOTETEST zombie-kind: ok 2 Nemesis + 1 Mix -> Nemesis
+1649:TFMAPVOTETEST zombie-nemesis: ok the result reads Zombie (Nemesis)
+1650:TFMAPVOTETEST zombie-kind: ok PlayKindCount: 3 and 4 kinds accepted, 0 and 5 not
+1651:TFMAPVOTETEST zombie-kind: ok the Play context round trip and the old format
+1652:TFMAPVOTETEST summary passed=19 failed=0
