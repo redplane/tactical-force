@@ -1,0 +1,8 @@
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 10 armour 0 dist 60 front
+TFBOT stab slot=2 target=1 pred=0.0 hp=10 armour=0 mult=1.00 bonus=1 shield=0 dist=28 decision=slash why=infects
+TFZOMBIE infect attacker=2 victim=1 armour=0 kind=slash
+TFMELEE slash p=2 w=knife result=flesh target=1 class=player dist=27.6 hull=0 dmg=0 hp=10->2500 cycle=0.400 bot-bonus=1 bot=1 attack2=0
+TFBOTSTABTEST check infects PASS decision=slash why=infects pred=0.0 hp=10 armour=0 mult=1.00 shield=0 dist=28
+TFBOTSTABTEST nostab no-stab PASS flesh stabs by #2: 0 (slashes recorded 1)
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 100 armour 100 dist 60 front
+TFBOTSTABTEST check kills FAIL no decision recorded for bot #2 on #1

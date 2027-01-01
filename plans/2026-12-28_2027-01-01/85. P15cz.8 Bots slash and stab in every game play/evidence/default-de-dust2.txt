@@ -1,0 +1,19 @@
+===S warm 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 300 armour 0 dist 40 front
+TFBOT stab slot=2 target=1 pred=80.0 hp=300 armour=0 mult=1.00 bonus=1 shield=0 dist=38 decision=slash why=too-healthy
+TFBOT stab slot=2 target=1 pred=80.0 hp=48 armour=0 mult=1.00 bonus=1 shield=0 dist=38 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=80.0 hp=48 armour=0 mult=1.00 bonus=1 shield=0 dist=38 decision=stab why=kills
+===S weak 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 50 armour 0 dist 100 front
+TFBOT stab slot=2 target=1 pred=96.0 hp=50 armour=0 mult=1.00 bonus=1 shield=0 dist=90 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=96.0 hp=50 armour=0 mult=1.00 bonus=1 shield=0 dist=71 decision=stab why=kills
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=27.8 reach=31.6 elapsed=0.085 progress=0.685 dmg=66 hp=50->-16 bot=1
+TFBOTSTABTEST check kills PASS decision=stab why=kills pred=96.0 hp=50 armour=0 mult=1.00 shield=0 dist=90
+TFBOTSTABTEST kill stab-kill PASS stab dist 27.8 dealt 66 hp 50 -> -16
+===S healthy 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 100 armour 100 dist 40 front
+TFBOT stab slot=2 target=1 pred=61.2 hp=100 armour=100 mult=1.00 bonus=1 shield=0 dist=30 decision=slash why=too-healthy
+TFBOT stab slot=2 target=1 pred=61.2 hp=26 armour=96 mult=1.00 bonus=1 shield=0 dist=30 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=61.2 hp=26 armour=96 mult=1.00 bonus=1 shield=0 dist=30 decision=stab why=kills
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=24.1 reach=31.6 elapsed=0.085 progress=0.627 dmg=54 hp=26->-28 bot=1
+TFBOTSTABTEST check too-healthy PASS decision=slash why=too-healthy pred=61.2 hp=100 armour=100 mult=1.00 shield=0 dist=30

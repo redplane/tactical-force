@@ -1,0 +1,73 @@
+TFBOT stab slot=2 target=1 pred=96.0 hp=100 armour=0 mult=1.00 bonus=1 shield=0 dist=111 decision=slash why=too-healthy
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 300 armour 0 dist 40 front
+TFBOT stab slot=2 target=1 pred=73.0 hp=300 armour=0 mult=1.00 bonus=1 shield=0 dist=33 decision=slash why=too-healthy
+TFBOT stab slot=2 target=1 pred=73.0 hp=48 armour=0 mult=1.00 bonus=1 shield=0 dist=33 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=73.0 hp=48 armour=0 mult=1.00 bonus=1 shield=0 dist=33 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=33
+TFBOT stab-step slot=2 target=1 step=release reach=48
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=26.9 reach=31.6 elapsed=0.085 progress=0.670 dmg=65 hp=48->-17 bot=1
+===S predict 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 300 armour 0 dist 40 front
+TFBOT stab slot=2 target=1 pred=96.0 hp=300 armour=0 mult=1.00 bonus=1 shield=0 dist=55 decision=stab why=too-healthy
+TFBOT stab-step slot=2 target=1 step=windup reach=55
+TFBOT stab-step slot=2 target=1 step=release reach=43
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=23.3 reach=31.6 elapsed=0.085 progress=0.613 dmg=59 hp=300->241 bot=1
+TFBOT stab slot=2 target=1 pred=67.0 hp=241 armour=0 mult=1.00 bonus=1 shield=0 dist=29 decision=stab why=too-healthy
+TFBOT stab-step slot=2 target=1 step=windup reach=29
+TFBOT stab-step slot=2 target=1 step=release reach=47
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=25.6 reach=31.6 elapsed=0.085 progress=0.649 dmg=62 hp=241->179 bot=1
+TFBOTSTABTEST predict stab PASS predicted 59 at 23.3 u, the target lost 59.0 (hp 300 -> 241)
+TFBOTSTABTEST predict stab PASS predicted 62 at 25.6 u, the target lost 62.0 (hp 241 -> 179)
+===S weak 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 50 armour 0 dist 100 front
+TFBOT stab slot=2 target=1 pred=96.0 hp=50 armour=0 mult=1.00 bonus=1 shield=0 dist=58 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=58
+TFBOT stab-step slot=2 target=1 step=release reach=42
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=25.1 reach=31.6 elapsed=0.085 progress=0.642 dmg=61 hp=50->-11 bot=1
+TFBOTSTABTEST check kills PASS decision=stab why=kills pred=96.0 hp=50 armour=0 mult=1.00 shield=0 dist=58
+TFBOTSTABTEST kill stab-kill PASS stab dist 25.1 dealt 61 hp 50 -> -11
+===S healthy 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 100 armour 100 dist 40 front
+TFBOT stab slot=2 target=1 pred=86.4 hp=100 armour=100 mult=1.00 bonus=1 shield=0 dist=53 decision=slash why=too-healthy
+TFBOT stab slot=2 target=1 pred=82.8 hp=63 armour=98 mult=1.00 bonus=1 shield=0 dist=45 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=82.8 hp=63 armour=98 mult=1.00 bonus=1 shield=0 dist=45 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=45
+TFBOT stab slot=2 target=1 pred=86.4 hp=63 armour=98 mult=1.00 bonus=1 shield=0 dist=48 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=48
+TFBOT stab-step slot=2 target=1 step=release reach=47
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=25.8 reach=31.6 elapsed=0.085 progress=0.653 dmg=55 hp=63->8 bot=1
+TFBOTSTABTEST check too-healthy PASS decision=slash why=too-healthy pred=86.4 hp=100 armour=100 mult=1.00 shield=0 dist=53
+===S nofreeze 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 50 armour 0 dist 75 front
+TFBOT stab slot=2 target=1 pred=48.0 hp=50 armour=0 mult=1.00 bonus=1 shield=0 dist=15 decision=slash why=too-healthy
+TFBOT stab slot=2 target=1 pred=48.0 hp=8 armour=0 mult=1.00 bonus=1 shield=0 dist=15 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=48.0 hp=8 armour=0 mult=1.00 bonus=1 shield=0 dist=15 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=15
+TFBOTSTABTEST move target-away PASS target #1 now 260 u from the bot
+TFBOTSTABTEST freeze no-freeze FAIL the wind-up ended (0), the bot's distance 260 -> 235 after 1.9 s
+TFBOTSTABTEST info t=26.97 bot=2 target=1 decision=slash why=too-healthy pred=48.0 hp=50 armour=0 mult=1.00 dist=15
+TFBOTSTABTEST info t=26.99 bot=2 target=1 decision=stab why=kills pred=48.0 hp=8 armour=0 mult=1.00 dist=15
+TFBOTSTABTEST info t=26.99 bot=2 target=1 decision=stab why=kills pred=48.0 hp=8 armour=0 mult=1.00 dist=15
+TFBOTSTABTEST info t=26.99 bot=2 target=1 step=windup reach=15
+===S botreport 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 400 armour 0 dist 100 front
+TFMELEETEST multiplayer botduel: ok   #2 (bot) placed 118 u from #1 (human)
+TFBOT stab slot=2 target=1 pred=96.0 hp=400 armour=0 mult=1.00 bonus=1 shield=0 dist=111 decision=slash why=too-healthy
+TFBOT stab slot=2 target=1 pred=48.0 hp=22 armour=0 mult=1.00 bonus=1 shield=0 dist=15 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=48.0 hp=22 armour=0 mult=1.00 bonus=1 shield=0 dist=15 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=15
+TFBOT stab-step slot=2 target=1 step=release reach=45
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=28.5 reach=31.6 elapsed=0.085 progress=0.695 dmg=67 hp=22->-45 bot=1
+TFMELEETEST multiplayer botreport: FAIL #2 (bot) slashed 9 times (9 hits on #1, 0 other), wrong damage 0 (want 42 each), gaps under the cycle 1, stabs that left b alive 0, health of #1 -45
+===S shield 
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 1000 armour 0 dist 100 front
+TFBOTSTABTEST duel setup PASS bot #2 target #1 hp 50 armour 0 dist 100 front
+TFBOT stab slot=2 target=1 pred=16.0 hp=50 armour=0 mult=1.00 bonus=1 shield=1 dist=108 decision=slash why=shield
+TFBOT stab slot=2 target=1 pred=16.0 hp=50 armour=0 mult=1.00 bonus=1 shield=1 dist=107 decision=slash why=shield
+TFBOT stab slot=2 target=1 pred=96.0 hp=50 armour=0 mult=1.00 bonus=1 shield=0 dist=83 decision=stab why=kills
+TFBOT stab slot=2 target=1 pred=96.0 hp=50 armour=0 mult=1.00 bonus=1 shield=0 dist=71 decision=stab why=kills
+TFBOT stab-step slot=2 target=1 step=windup reach=71
+TFBOT stab-step slot=2 target=1 step=release reach=41
+TFMELEE stab p=2 w=knife result=flesh target=1 dist=24.9 reach=31.6 elapsed=0.085 progress=0.639 dmg=61 hp=50->-11 bot=1
+TFBOTSTABTEST check shield|too-healthy PASS decision=slash why=shield pred=16.0 hp=50 armour=0 mult=1.00 shield=1 dist=108
+TFBOTSTABTEST nostab no-stab FAIL flesh stabs by #2: 1 (slashes recorded 0)
