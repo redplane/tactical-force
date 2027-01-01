@@ -1,0 +1,31 @@
+P15cz.5: Gun game notes on the HUD and in chat (Should)
+
+Feature: F62 (P15cz.5) in features.md, section P15cz.
+Source: gun-game-p15cz/goal.md, APPROVED by the human 2027-01-01 (Q1-Q19 = decisions G1-G19, Q6 with the human's clarification).
+This task: G19.
+Depends on: 77. May run in parallel with 78, 79 and 80.
+Single-player / multiplayer: multiplayer only.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a Gun game player, I want to see which gun I just got and who is one knife kill from winning, so that I know what I am fighting
+with and whom to watch.
+
+Acceptance criteria
+- AC1 (G19) Given a roll (spawn or counting kill), then the player sees a short centre line "New weapon: <display name of the gun>" (the
+  catalogue display name), for about 2 s; a multi-kill shows only the last gun.
+- AC2 (G19) Given a player (FFA) or team (TDM) enters the knife stage, then each player concerned sees the centre line "Knife only: one kill to
+  win", and every player gets one chat note "<name> is on the knife" (FFA) or "<team name> is on the knife" (TDM); the note is sent once per
+  entry (not per respawn).
+- AC3 (G19) Given the score frames and the kill feed, then they are unchanged (no new HUD element).
+- AC4 Given a Default match, then no Gun game line or note appears.
+- AC5 Given bots, then they get no message; a spectator watching a player sees no centre line of that player (only his own, if any).
+
+Edge cases
+- A roll at the same moment as another centre text (round / match messages): the match messages are not hidden for long; the roll line may be
+  replaced by the next one.
+- A player name with unusual characters: shown as in the chat today.
+
+Out of scope
+- A weapon ladder or progress bar; sounds for a roll.
