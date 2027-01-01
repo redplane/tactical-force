@@ -1,0 +1,65 @@
+P15cz.1: Gun game rules - random guns and the knife stage (Must)
+
+Feature: F58 (P15cz.1) in features.md, section P15cz.
+Source: gun-game-p15cz/goal.md, APPROVED by the human 2027-01-01 (Q1-Q19 = decisions G1-G19, Q6 with the human's clarification).
+This task: G1 (the host setting, values default and gungame; Random is task 79), G5-G15, the readings R1-R3.
+Depends on: none.
+Single-player / multiplayer: multiplayer only (Team Deathmatch and Free For All exist only in multiplayer); single-player unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a Team Deathmatch or Free For All player in a Gun game match, I want a random gun at every spawn and a new random gun after every
+kill, and the last kill made with the knife, so that the match is decided by how well I fight with any gun.
+
+Acceptance criteria
+- AC1 Given the host setting tf_deathmatch_type is "gungame" and the game play is Team Deathmatch or Free For All, then the match plays Gun game;
+  with "default" (or an unknown value, logged) it plays exactly as today. Other game plays (Default, Ghost, Zombie, classic) ignore the setting.
+- AC2 (G12, G13) Given a spawn (the first included), then the player holds the knife plus exactly one gun drawn at random from the pool, deployed
+  at once; the Primary and Secondary of his loadout are never given.
+- AC3 (G10) Given the pool, then it is every Primary and Secondary gun of the loadout catalogue (snipers, marksman rifles, shotguns, the Serbu,
+  the TMP included), each with an equal chance; never the Ballistic Shield, the C4, a tool or a dev weapon; a gun added to the catalogue later
+  joins it without another list to update.
+- AC4 (G11) Given two draws in a row for the same player (spawn or kill), then the second is never the same gun as the first.
+- AC5 (G13, G14) Given a counting kill (an enemy player killed in the live match, by any weapon including the knife), then the killer's gun is
+  removed and a new random gun is given and deployed at once; his score goes up by 1.
+- AC6 (G14) Given a suicide, a world or fall death, a team kill or a kill outside the live match, then nothing changes (no re-roll, no score).
+- AC7 (G14) Given one shot or blast that kills several enemies, then the gun re-rolls once per kill and the last roll is kept.
+- AC8 (G5) Free For All: given a player's frags reach frag limit - 1, then his gun is removed and he keeps only the knife; he respawns knife-only;
+  his next counting kill (a knife kill) wins the match.
+- AC9 (G6) Team Deathmatch: given a team's score reaches kill limit - 1, then every member of that team loses his gun at once (living members
+  immediately) and every member respawns knife-only from then on; before that point each member's own kills re-roll only his own gun.
+- AC10 (G6 clarification, R1) Given a player or team at limit - 1, then only a knife kill by that player (FFA) or by a member of that team (TDM)
+  ends the match; the other kills of the shot or blast that reached limit - 1 are not counted (the score stays at limit - 1).
+- AC11 (G8) Given a player or team in the knife stage, when he dies, then he stays in the knife stage and respawns knife-only; scores never go
+  down.
+- AC12 (G9, R3) Given the time ends with nobody at the limit, then Free For All: the higher score wins, then the one who reached it first;
+  Team Deathmatch: the higher score wins, then (equal scores) the team that scored the first counting kill of the match; no kill at all: the
+  plain Team Deathmatch result of today.
+- AC13 (G15, G23) Given a random gun is given, then it is loaded and the player gets the spare rounds the shared spare rule gives for that gun:
+  the normal spare magazines of its kind (rifle 2, marksman 2, sniper 2, SMG 3, pistol 5, Primary shotgun 3 tubes, the Serbu 5 tubes), raised
+  to its ammo type's floor once task 84 (P15cz.7) is in (90 for 5.56 NATO, 7.62x39 and 7.62 NATO, 120 for 9x19, 56 for 12-gauge); no bought
+  ammo pack; the carry limit is set to that new gun's amount at every roll and never grows over rolls (an M4A1 then a FAMAS: 90, then 90; never
+  180); a map ammo box refills only up to it.
+- AC14 (G7) Given the limits, then the same cvars, ranges and Create Server rows as plain Team Deathmatch and Free For All are used.
+- AC15 Pure rules with self-tests (test build): the pool (catalogue cover, the shield and the C4 excluded), no repeat, the count rules (which
+  kills count, the multi-kill, the cap at limit - 1, the knife-only finish), the knife-stage entry for FFA and TDM, the time-out results with
+  both tie-breaks, the carry-limit reset. A log line per roll and per stage change (player, gun, score, why).
+
+Edge cases
+- (R2) TDM: a player who joins or switches into a team at limit - 1 spawns knife-only; a player who leaves it for the other team spawns with a
+  random gun of his new team's state; a new FFA player starts at 0 with a random gun.
+- Both TDM teams at limit - 1 at once: both are knife-only; the first knife kill ends the match.
+- A kill made by the player's grenade or any non-gun means cannot happen in Gun game (no grenades, task 78); a kill the knife-stage player
+  makes in any other way (e.g. a map hazard he triggers) is not a knife kill and does not count.
+- The killer dies from the same blast as his victim: the kill counts; he respawns with a random gun (or knife-only if at limit - 1).
+- A roll while reloading, zooming or switching: the old gun is gone at once, the new one is deployed; no weapon is left half-switched.
+- The pool holds only one gun (a broken catalogue): the "no repeat" rule gives way and it is logged; never an empty hand.
+
+Out of scope
+- Loadout extras, pick-up, drop and the death drop (task 78); Random, Create Server, the vote and the server list (task 79); bot behaviour (task
+  80); the notes on the HUD and in chat (task 81); documents (task 82).
+
+Changed 2027-01-01 (product owner): AC13 now takes the spare from the shared spare rule, which task 84 (P15cz.7, decision G23: the P15cw.2
+floors in every game play, human "I want that to be applied in every game play") raises to the ammo type's floor. No new dependency: 77 uses
+the shared rule as it is when built; whichever of 77 / 84 merges second shows the floored Gun game roll.
