@@ -1,0 +1,76 @@
+P15cx.10: One rescue wins, every hostage dead loses (Must)
+
+Feature: F69 (P15cx.10) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "some rescuers will get the hostages, then the attacker will group with rescuer. The attacker will lead
+the way while the rescuer will cover the back. Change the winning condition so that: Rebel can only win when they kill all Special Force
+member or kill all hostages; Special Force will win when they can rescue at least 1 hostage or kill all the rebel". His answers: the clock
+running out with no rescue is a Rebel win; the first rescue ends the round at once; cancel task 87 and redesign. Pre-approved: "Do it, I care
+about the final result".
+Source: hostage-rescue-p15cx/proposal.md section 5b, decisions H184 (the win rule), H187 (a zone run counts), H188 (HUD and texts), H189
+(Rebel zone keepers); architecture-design.md of this folder. The later decision wins over H1-H183. Replaces task 87 (P15cx.9, cancelled)
+together with task 89.
+To confirm with the human afterwards (not blocking): H187 and H189.
+Depends on: 86 (merged).
+Needed by: 89 (its target is measured under this rule), 73. Numbering: like 76, 83 and 86, a higher-numbered task that 73 waits for.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3).
+Ghost: the rule is the same in a Ghost match on a cs_ map (the ghosts are the Rebels); ghost keepers use the ghost spot rules and H157.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+the stages below plus about 3 natural rounds on cs_italy; the before / after measurement is task 89's; the real-build smoke is task 73's.
+
+User story: As a player in a hostage round, I want one rescued hostage to win the round for Special Force and the Rebels to win only by
+killing every hostage, every Special Force player or by holding out to the clock, so that every rescue matters and the round is a clear race.
+
+Decisions
+- H184 (human; replaces P15cv.3's ceil( N / 2 ) targets, C2 and H124's targets) With N hostages at round start: Special Force win at the
+  FIRST rescued hostage or when every Rebel is dead; the Rebels win when every hostage is dead (any death counts, as H124), when every
+  Special Force player is dead, or when the clock runs out with no rescue and at least one hostage alive (hostages-not-rescued). The first
+  event ends the round at once (latched as today, a later one logged target-late). N = 0: the elimination rows. Both teams eliminated in the
+  same frame: the existing draw rule. Default and Ghost on cs_ maps and tf_mode hostage anywhere alike.
+- H187 (architect, to confirm) A hostage that reaches a zone alone (a zone run, or a run-ahead from its leader) is also the one rescue that
+  wins.
+- H188 (architect) HUD: RESCUED x / 1 and DEAD x / N (N = alive + rescued + dead); the TFHostage message stays 5 bytes, its target byte 1.
+  Round-end texts: "Special Force rescued a hostage", "The Rebels killed every hostage", "Special Force failed to rescue the hostages"
+  (unchanged), plus the elimination texts. Who receives the counts and the kill-feed row is unchanged (Special Force and team-less spectators
+  only, H129, H132); the texts go to everyone.
+- H189 (architect, to confirm; replaces H141's "no zone holders") Rebel bots keep the zones: at the first live tick one Rebel bot per
+  rescue-zone cluster (at most 2, at most half of the living Rebel bots rounded down, at least 1 when there are 2 or more Rebel bots) takes a
+  keeper post within 12 m of the zone's entrances, outside the zone, with the H155 sight limits (short sight first, 40 m or more refused); it
+  holds there, fights inside its weapon's useful range, shoots a hostage in sight (H127) and never answers an alarm; the other Rebel bots
+  ambush the routes (H141, H155; ghosts H142, H157) and answer the alarms (H143).
+- Kept: frags (H123), no punishments, the counts only for Special Force and spectators, the hostage behaviour, the Special Force bots (task
+  89 changes the escort).
+
+Acceptance criteria
+- AC1 (H184) Given a hostage round with N >= 1, when a hostage is led into a zone, then the round ends at once: Special Force win,
+  TFHOSTAGE end why=hostages-rescued, the text "Special Force rescued a hostage" for everyone (stage win-first-rescue, Default and Ghost on
+  cs_italy).
+- AC2 (H187) Given a hostage that reaches a zone alone (a zone run or a run-ahead), then the round ends the same way (same stage).
+- AC3 (H184) Given N - 1 hostages killed, then the round goes on; given the N-th killed (any cause), then the Rebels win at once,
+  why=hostages-killed, "The Rebels killed every hostage" (stage win-all-dead).
+- AC4 (H184) Given the clock runs out with no rescue and at least one hostage alive, then the Rebels win, why=hostages-not-rescued (stage
+  win-clock with a short mp_roundtime); every Rebel dead -> Special Force; every Special Force player dead -> Rebels; both in one frame -> the
+  draw rule.
+- AC5 (H184) Given both a rescue and the last hostage death, then the first latched event decides and the later one logs target-late.
+- AC6 (H188) Given a Special Force client, then its TFHostage message carries target 1 and the HUD shows RESCUED 0 / 1 and DEAD 0 / N (N =
+  alive + rescued + dead, e.g. DEAD 0 / 4); a Rebel gets no counts message and no hostage kill-feed row (stage hud-targets).
+- AC7 (H189) Given 5 Rebel bots on cs_italy (one zone), then 1 keeper at a post within 12 m of the zone and 4 ambushers; on cs_office (two
+  zone clusters) 2 keepers; keepers never answer an alarm and stay at the post; logged TFBOTH split ... keepers= and TFBOTH keeper
+  slot= zone= spot= sight= (stage keepers); a ghost keeper uses the ghost spot score and still strikes a near hostage first (H157).
+- AC8 Self-tests: the rescue target (0 -> 0, 1..16 -> 1) and the kill target (N), the decision table (first rescue for N = 1, 4, 7; 3 of 4
+  dead and 1 alive no decision; 4 of 4 dead Rebels; the latch both ways; every Rebel / every SF dead; the draw; the clock; N = 0), the
+  round-end texts, the DEAD target helper, and the keeper count (never over half, 1 with 2-3 bots, 2 with 5 bots on 2 clusters). The P15cv.3
+  checks and stages that pinned ceil( N / 2 ) are rewritten for H184 and listed in the evidence with the decision.
+- AC9 About 3 natural rounds on cs_italy (5:00, real 5 v 5, host a team-less spectator): rounds end at the first rescue, the keepers at
+  work; results and keeper lines reported as observations.
+
+Edge cases
+- N = 1: the one hostage rescued -> Special Force; killed -> Rebels.
+- A hostage killed after the first rescue (same frame or later): the rescue already ended the round (target-late logged).
+- A hostage rescued after the round ended (post-round walk-in): no effect on the result.
+- Rebel team with 1 bot: no keeper (it ambushes); 0 Rebel bots: no keeper.
+- A map with no hostage (N = 0): elimination only; no counts HUD.
+- A Rebel who switches to Special Force mid-round gets the counts at once (H129, unchanged).
+
+Out of scope
+- The Special Force escort (task 89). Hostage spawns (P15cy). Any change to who learns the counts (H129, H132) or to frags (H123).
