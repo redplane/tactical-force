@@ -1,0 +1,58 @@
+P15dc.1: The gun is kept on respawn, and the Sequential order (Must)
+
+Feature: F80 (P15dc.1) in features.md, section P15dc.
+Source: gun-game-order-p15dc/goal.md, APPROVED by the human 2027-01-01 (decisions O1-O16; this task O1-O10 for the setting itself, O15, O16;
+readings R1, R8, R9 to confirm).
+Depends on: none (builds on P15cz, tasks 77-82, merged).
+Single-player / multiplayer: multiplayer only (Gun game is); single-player, Default, Ghost, Zombie and classic unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a Team Deathmatch or Free For All player in a Gun game match, I want my gun to change only when I make a counting kill, and in a
+Sequential match everybody to walk the same list of guns, so that dying never takes away (or hands me) a gun and the match is fair and
+readable.
+
+Acceptance criteria
+- AC1 (O1, R8) Given a Gun game match (either order), when a player dies without a counting kill since his last gun and respawns, then he gets
+  the same gun again (plus the knife), deployed, fully loaded, with fresh spare rounds: the amount a new roll of that gun gives (floors
+  included: an M4A1 90 spare), carry limit reset as for a roll.
+- AC2 (O1) Given the first spawn of the match, or the first spawn of a player new to the match (late joiner, reconnect), then he gets a new
+  gun: Random a random pool gun (R9), Sequential the first gun of the list (O9).
+- AC3 (O2) Given a counting kill made in the same moment as the killer's death, or by his grenade after he died, then it still counts: his
+  score rises and he respawns with the next gun (Random: a new roll; Sequential: the next step), or in the knife stage when that kill took him
+  / his team to limit - 1.
+- AC4 (O10) Given the host setting tf_gungame_order, then it accepts random (the default) and sequential, is read once per map load, applies
+  whenever the map plays Gun game (chosen directly or drawn by a Random sub game play) and is ignored otherwise; an unknown value plays Random
+  and is logged once; a change during a match applies from the next map load.
+- AC5 (Random order) Given the Random order, then every counting kill gives a new random gun as today (P15cz: the pool, equal chance, never the
+  same gun twice in a row, a multi-kill rolls once per kill and keeps the last); only a respawn no longer rolls.
+- AC6 (O5, O7) Given the Sequential order, when the map loads, then the server builds one list: every gun of the pool once (26 today), in a
+  random order, no gun twice in one pass; every human and bot of both teams uses that same list.
+- AC7 (O8, O15) Given the Sequential order, when a player makes a counting kill, then he moves one step along the list and gets that gun,
+  deployed at once; a multi-kill moves one step per counting kill and he gets the gun he lands on; a teammate's kill never moves his step; the
+  kill that reaches limit - 1 gives the knife stage exactly as in P15cz.
+- AC8 (O6, R1) Given a player who goes past the last gun of a pass, then the next pass is a new random order of the whole pool, built once (the
+  first time anybody needs it) and the same for every player; its first gun is never the last gun of the pass before, so no player gets the
+  same gun twice in a row across the join.
+- AC9 (O3) Given a team change, or spectator and back, on the same connection, then the player keeps his gun (Random) or his step
+  (Sequential); P15cz R2 still wins (joining a TDM team at limit - 1 gives the knife only; leaving it gives back the kept gun / step).
+- AC10 (O4) Given a reconnect, then the player starts over as a new player (AC2); given a map change, then everybody starts over and Sequential
+  builds a new list; given a match restart on the same map (warm-up to live, a restart), then everybody starts over at step 1 of the same list.
+- AC11 (O16) Given bots, then they follow every rule above (keep the gun on respawn, the same list, the same steps); no bot tuning.
+- AC12 Given the knife stage, the win and time-out rules, the pool, the ammunition rules, no loadout extras / pick-up / drop and the notes of
+  P15cz, then they are unchanged in both orders.
+- AC13 Log lines for the order chosen at the map load, the list built (and each new pass), each step / roll and each kept-gun respawn; self-tests
+  for the rules (kept gun, steps, multi-kill, new pass with a different first gun, late joiner, restart).
+
+Edge cases
+- A pool of one gun cannot avoid a repeat: the rule never hangs (today the pool has 26).
+- A gun removed from the catalogue between maps is simply not in the next map's list.
+- A player in the knife stage who dies stays in the knife stage (P15cz), in both orders.
+- A suicide, a world or fall death, a team kill and a kill outside the live match move nothing (P15cz); the player still gets his kept gun.
+- A counting kill by a player who has already left the server changes nothing.
+- The fy_ / aim_ knife-only rule still wins.
+
+Out of scope
+- The Create Server row, the vote, the server list, the notes and the client version (task 100).
+- A fixed order by kind (rejected, O5); a step counter on the HUD (O12).

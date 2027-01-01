@@ -1,0 +1,97 @@
+TFGUNGAME pool n=26 list=weapon_ak47,weapon_ar10,weapon_aug,weapon_awp,weapon_dragunov,weapon_famasg2,weapon_galil,weapon_m3,weapon_m4a1,weapon_mac10,weapon_mp5navy,weapon_mp7,weapon_p90,weapon_scout,weapon_sg552,weapon_ump45,weapon_xm1014,weapon_hkusp,weapon_coltpython,weapon_glock18,weapon_deagle,weapon_fiveseven,weapon_elite,weapon_tmp,weapon_serbu,weapon_p228
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+TFGUNGAME order-bad value="zzz"
+TFGUNGAME order=random requested=random why=bad-host match=on
+TFGUNGAME restart order=random first=-
+TFGUNGAME kill killer=5 victim=4 score=0 limit=100 knife=0 counted=1 why=counted
+TFGUNGAME roll player=5 n=1/1 weapon=weapon_ar10 last=weapon_scout
+TFGUNGAME death-drop none player=4
+===S tf_gungame_selftest 
+PASS DeathmatchType words
+PASS DeathmatchType labels
+PASS FromWord: words and labels, letter case and spaces ignored
+PASS FromWord: empty, nullptr, an unknown and a too long text are false and leave Default
+PASS FromSaved: the saved word, else Default
+PASS AppliesTo: Team Deathmatch and Free For All only
+PASS Random: the word, the label, value 2
+PASS Random: FromWord and FromSaved
+PASS Resolve( Random ): below 0.5 Default, from 0.5 Gun game
+PASS Resolve( Random ): a NaN roll is Default
+PASS Resolve: Default and Gun game resolve to themselves, Count to Default
+PASS Resolve( Random ): 2000 rolls of a fixed sequence give 45 to 55 percent each
+PASS DisplayLabel: Team Deathmatch (Gun game)
+PASS DisplayLabel: Free for all (Random)
+PASS DisplayLabel: Count, a null name, a null or small buffer give nothing
+PASS BuildPool: every Primary and Secondary gun row of the catalogue, in catalogue order
+PASS BuildPool: never the shield, the knife, a grenade, the C4 or a tool
+PASS BuildPool: every pool gun has a tf_magazines row (its carry limit needs it)
+PASS BuildPool: the shield, knife, frag, flashbang and C4 are not in the pool
+PASS BuildPool: the count is capped by max; a null out array only counts
+PASS PoolSlot: Primary and Secondary only
+PASS PoolClass: the six gun classes only
+PASS Draw: 2000 chained draws never repeat the last gun
+PASS Draw: every pool gun appears
+PASS Draw: a last gun outside the pool draws uniformly over all n
+PASS Draw: the last gun is excluded at both ends
+PASS Draw: a one-gun pool returns it with repeatForced
+PASS Draw: a one-gun pool and another last gun is no repeat
+PASS Draw: an empty pool gives -1
+PASS Draw: NaN, negative, 1.0 and above stay in range
+PASS Judge: a kill far below the limit counts and rerolls
+PASS Judge: the kill to limit - 2 still rerolls
+PASS Judge: the kill reaching limit - 1 enters the knife stage and does not reroll
+PASS Judge: at limit - 1 a gun kill does not count (R1)
+PASS Judge: at limit - 1 a knife kill wins
+PASS Judge: a knife kill far below the limit counts and rerolls like any kill
+PASS Judge: a kill outside the live match counts nothing
+PASS Judge: a suicide or world kill counts nothing
+PASS Judge: a team kill counts nothing
+PASS Judge: a scorer with no side counts nothing
+PASS Judge: limit 1 is clamped to 2 (the first kill enters the knife stage)
+PASS Judge: limit 0 is clamped to 2 (a knife kill at 1 wins)
+PASS KillWhyName: every value and an unknown one
+PASS KnifeStageScore: limit - 1, clamped to 1 for limits below 2
+PASS InKnifeStage: at limit - 1 and above only
+PASS InKnifeStage: a limit below 2 is clamped
+PASS TDM time-out: equal scores go to the team of the first counting kill (R3)
+PASS TDM time-out: no kill at all is the plain draw
+PASS TDM time-out: the higher score wins
+PASS TDM: a team at limit - 1 has not won (only a knife kill reaches the limit)
+PASS FFA time-out: equal frags go to the player who reached them first (G9)
+PASS FFA time-out: the higher score wins
+PASS FFA: a player at limit - 1 has not won
+PASS PickupRefused: weaponbox, armoury_entity, every weapon_*, the three armour items are refused
+PASS PickupRefused: health kit, ammo entities, empty and look-alike names are allowed
+PASS PickupRefused: nullptr is allowed
+PASS RollText: New weapon: <display name>
+PASS RollText: nullptr and an empty name give an empty text
+PASS RollText: a small buffer is cut and ends with a terminator
+PASS RollText: no buffer, size 0
+PASS KnifeText: the centre line
+PASS KnifeNote: <subject> is on the knife
+PASS KnifeNote: nullptr and empty give an empty text
+PASS KnifeNote: a small buffer is cut
+PASS Order words
+PASS Order labels
+PASS FromWord: words and labels, letter case and spaces ignored
+PASS FromWord: empty, nullptr, an unknown and a too long text are false and leave Random
+PASS FromSaved: the saved word, else Random (the default)
+PASS AppendPass: one pass holds every pool gun exactly once
+PASS AppendPass: the same seed gives the same pass
+PASS AppendPass: 200 different seeds give at least 2 different first guns
+PASS AppendPass: seed 0 works
+PASS AppendPass: an empty pool appends nothing
+PASS AppendPass: a one-gun pool appends it
+PASS AppendPass: a one-gun pool repeats it on the second pass and reports repeatForced
+PASS a new pass: its first gun is never the last gun of the pass before (500 seeds)
+PASS a new pass is again a permutation of the whole pool
+PASS NeedsPass: true exactly at step == n (an existing step never needs one)
+PASS IdAt( 0 ) is the first gun of the list
+PASS steps 0 to 2n - 1 never give the same gun twice in a row; PassOf gives 1 and 2
+PASS IdAt( -1 ) and a step past a list that is not full give -1
+PASS a list filled to kMaxSequence is full and needs no more pass
+PASS past a full list IdAt wraps inside the last pass
+tf_gungame_selftest: 84 passed, 0 failed
+===S tf_test_gungame order-bad 
+PASS tf_test_gungame order-bad an unknown tf_gungame_order plays Random (see the TFGUNGAME order-bad line)
+tf_test_gungame order-bad: 1 passed, 0 failed
