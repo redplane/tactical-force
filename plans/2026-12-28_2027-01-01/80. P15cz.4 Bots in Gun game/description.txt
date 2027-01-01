@@ -1,0 +1,39 @@
+P15cz.4: Bots in Gun game (Must)
+
+Feature: F61 (P15cz.4) in features.md, section P15cz.
+Source: gun-game-p15cz/goal.md, APPROVED by the human 2027-01-01 (Q1-Q19 = decisions G1-G19, Q6 with the human's clarification).
+This task: G18.
+Depends on: 77, 78.
+Single-player / multiplayer: multiplayer only (bots are multiplayer only).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a player in a Gun game match with bots, I want the bots to play by the same rules and fight well with whatever gun they get, so
+that a bot match is a real Gun game.
+
+Acceptance criteria
+- AC1 (G18) Given a bot in a Gun game match, then it gets the random gun at spawn and per counting kill, enters the knife stage at limit - 1, and
+  never picks up, drops or gets grenades or armour, exactly like a human (the rules of tasks 77 and 78, no bot exception).
+- AC2 (G18) Given each gun of the pool (every Primary and Secondary of the catalogue, snipers, marksman rifles, shotguns, the Serbu, pistols,
+  SMGs), then a bot holding it engages and kills enemies with it (it aims, fires, zooms where the gun zooms, reloads, switches fire mode only
+  between contacts as today); shown by a per-gun check (test build) listing every pool gun with at least one bot kill or a pass line.
+- AC3 (G18, G20) Given a bot in the knife stage (FFA: itself; TDM: its team), then it rushes its nearest reachable enemy as a knife fighter (runs
+  at him, strafes in, slashes and stabs) and does not hide or hold a post; logged when it enters that behaviour. The attack itself (slash, or a
+  stab when the stab kills in one hit) is the every-game-play bot melee rule of task 85 (P15cz.8); this task builds no attack rule of its own
+  and keeps today's attack until 85 is in.
+- AC4 Given a bot whose gun re-rolls mid-fight, then it keeps fighting with the new gun without a pause beyond the draw.
+- AC5 Given a bot whose gun is empty with no spare rounds, then it fights with the knife (no pick-up to look for).
+- AC6 The bots-fire-at-once rules (P15ct.1) and the trace budget still hold.
+
+Edge cases
+- A bot that gets a sniper rifle on a close-quarters map: it still fights (unzoomed or zoomed as it decides); no stall.
+- A bot that gets the Serbu or a shotgun: it closes distance as it does today with shotguns.
+- A map ammo box: the bot may use it (refill only up to its limit).
+
+Out of scope
+- Bot tuning for a win rate; new bot skills beyond the knife rush.
+
+Changed 2027-01-01 (product owner): AC3 consistent with decision G20 (human: "Bot can slash and stab, if stab could kill enemy in one hit,
+they will prefer stabbing", "Every game play"), which answers the architect's Q-GG1 and replaces "a bot never stabs" (2026-12-09). The stab is
+built once for every game play in task 85; design D4.6's slash-only default no longer applies.
