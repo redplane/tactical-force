@@ -1,0 +1,23 @@
+# host
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+# client (second instance)
+===L open 
+TFJOIN open ok
+TFJOIN add checking 127.0.0.1:27025
+TFJOIN add ok checking
+TFHANDSHAKE client addr=127.0.0.1:27025 state=answered tries=1 ms=52 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team Deathmatch" verdict=accepted waiters=1
+TFJOIN add ok 127.0.0.1:27025
+TFHANDSHAKE client addr=127.0.0.1:27025 state=answered tries=1 ms=267 version=1.0.0 accepts=1.0.0..2.0.0 gameplay="Team Deathmatch" verdict=accepted waiters=1
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=2 shown=2 pending=0 removed=0 note=none open=none team=auto
+TFJOINROW addr=127.0.0.1:27015 name="127.0.0.1:27015" mode="Team rounds" map=unknown version=1.0.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+TFJOINROW addr=127.0.0.1:27025 name="127.0.0.1:27025" mode="Team Deathmatch (Gun game)" map=unknown version=1.0.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+===L filter-tdm 
+TFJOIN filter ok
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=2 shown=1 pending=0 removed=0 note=none open=none team=auto
+TFJOINROW addr=127.0.0.1:27025 name="127.0.0.1:27025" mode="Team Deathmatch (Gun game)" map=unknown version=1.0.0 players=0/0 ping=0 state=ok lan=1 lock=0 fav=1
+===L filter-ffa 
+TFJOIN filter ok
+TFJOIN state ok
+TFJOINSTATE tab=1 rows=2 shown=0 pending=0 removed=0 note=none open=none team=grey

@@ -1,0 +1,60 @@
+TFGUNGAME type=gungame requested=random why=host roll=0.75 match=on mode=team-deathmatch
+TFVOTE begin humans=1 plays=Default,Team Deathmatch,Free For All,Ghost,Zombie maps=45 current=Team Deathmatch resultEnd=15.2
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix,Default,Gun game,Random,Default,Gun game,Random seconds=10
+TFVOTE client stage=play options=15 strings=1 seconds=10.0 myVote=0 winner=0
+TFVOTE client open screen
+TFVOTE client stage=play options=15 strings=0 seconds=9.0 myVote=0 winner=0
+TFVOTEMENU open stage=play options=15
+TFVOTEMENUSTATE visible=1 stage=play seq=3 title="Vote: next game play" context="What do we play next?" myVote=0 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the ki
+TFVOTE client stage=play options=15 strings=0 seconds=9.0 myVote=0 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=4 title="Vote: next game play" context="What do we play next?" myVote=0 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the ki
+TFVOTE client stage=play options=15 strings=0 seconds=9.0 myVote=0 winner=0
+TFVOTE vote player=1 stage=play option=5
+TFVOTE client stage=play options=15 strings=0 seconds=9.0 myVote=5 winner=0
+TFVOTE vote player=1 stage=play option=7
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=37 winner=0
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=37 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=8 title="Vote: next game play" context="What do we play next?" myVote=37 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the k
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=37 winner=0
+TFVOTE vote player=1 stage=play option=2
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=2 winner=0
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=2 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=11 title="Vote: next game play" context="What do we play next?" myVote=2 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the k
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=2 winner=0
+TFVOTE refuse player=1 why=no-zombie
+TFVOTE refuse player=1 why=no-kind-row
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=2 winner=0
+TFVOTE vote player=1 stage=play option=11
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=98 winner=0
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=98 winner=0
+TFVOTEMENUSTATE visible=1 stage=play seq=15 title="Vote: next game play" context="What do we play next?" myVote=98 winner=0 tiles=Default[Rounds: the map sets the mission,0 votes]|Team Deathmatch[Two teams, first to the 
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=98 winner=0
+TFVOTE client stage=play options=15 strings=0 seconds=1.0 myVote=98 winner=0
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Team Deathmatch counts=0,1,0,0,0 why=votes
+TFVOTE zombie-type type=none counts=0,0,0,0 why=none
+TFVOTE deathmatch-type play=tdm type=gungame counts=0,1,0 why=votes
+TFVOTE stage=map options=de_dust2_cz,as_oilrig,de_cbble,de_inferno,de_nuke,de_storm seconds=12 current=shown
+TFVOTE client stage=map options=6 strings=1 seconds=12.0 myVote=0 winner=0
+TFVOTE client open screen
+TFVOTEMENUSTATE visible=1 stage=map seq=18 title="Vote: next map" context="Team Deathmatch (Gun game)" myVote=0 winner=0 tiles=de_dust2_cz[Team Deathmatch (Gun game),0 votes]|as_oilrig[Team Deathmatch (Gun game),0 votes]
+TFVOTE vote player=1 stage=map option=1
+TFVOTE client stage=map options=6 strings=0 seconds=1.0 myVote=1 winner=0
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE stage=team map=de_dust2_cz play=Team Deathmatch mode=team-deathmatch options=Rebel,Special Force,Random seconds=10
+TFVOTE client stage=team options=3 strings=1 seconds=10.0 myVote=0 winner=0
+TFVOTE client open screen
+TFVOTE client stage=team options=3 strings=0 seconds=9.0 myVote=0 winner=0
+TFVOTEMENUSTATE visible=1 stage=team seq=21 title="Vote: your team" context="Your team on de_dust2_cz (Team Deathmatch)" myVote=0 winner=0 tiles=Rebel[,0 votes]|Special Force[,0 votes]|Random[Placed on the smaller team,0
+TFVOTE vote player=1 stage=team option=3 order=1
+TFVOTE client stage=team options=3 strings=0 seconds=1.0 myVote=3 winner=0
+TFVOTE close stage=team why=all-voted
+TFVOTE team player=1 userid=1 pick=random order=1
+TFVOTE result stage=team counts=0,0,1
+TFVOTE stage=weather map=de_dust2_cz play=Team Deathmatch times=random,original,dawn,dusk,night kinds=random,clear,rain,fog,storm seconds=10
+TFVOTE client stage=weather options=10 strings=1 seconds=10.0 myVote=0 winner=0
+TFVOTE client open screen
+TFVOTE client stage=weather options=10 strings=0 seconds=9.0 myVote=0 winner=0
+TFVOTEMENUSTATE visible=1 stage=weather seq=24 title="Vote: weather" context="Time of day and weather on de_dust2_cz" myVote=0 winner=0 tiles=Random[,0 votes]|Original[,0 votes]|Dawn[,0 votes]|Dusk[,0 votes]|Night[,0 vot
+TFVOTE vote player=1 stage=weather option=1
