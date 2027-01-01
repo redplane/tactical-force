@@ -1,0 +1,50 @@
+P15db.4: The ACOG drawn on the gun (Must)
+
+Feature: F77 (P15db.4) in features.md, section P15db.
+Source: weapon-variants-p15db/goal.md, APPROVED by the human 2027-01-02; architect draft weapon-variants-p15db/proposal.md section 5.7 with the
+human's answers in its section 9. This task: V5, V13, V16 (shown on the floor), V20.
+Depends on: 93 (P15db.1).
+Repos: PrimeXT (game code), hl (import rows, data files); the ACOG and the recompiled gun models stay in the skins folder and are never
+committed.
+Single-player / multiplayer: both (first person in both; other players, spectators and the kill cam in multiplayer).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): screenshots at 1600x900 judged by eye against the plain gun (the visual-tuning rule); test build; TF_LOADOUT_DIR
+set to a scratch folder; a listen server with a second game instance for the other-player views.
+
+User story: As a player, I want to see the ACOG on my gun in first person and on every ACOG gun in the world, so that a variant is visible to
+everyone.
+
+Acceptance criteria
+- AC1 (V13) scripts\import-dev-assets.bat installs the ACOG models as models/weapons/acog/v_acog.mdl and models/weapons/acog/p_acog.mdl from
+  the skins folder and removes the hand-copied models/weapons/attachments/ folder. Nothing third-party is committed.
+- AC2 (V5) The p_ MP7 and the v_ and p_ Galil get the mount point the ACOG is drawn on (as the other four guns have), added after their
+  existing attachments so nothing else on those models moves (muzzle, shell, the Galil's view settings); installed by the existing import rows.
+- AC3 Given an ACOG gun in the player's hands, then the ACOG is drawn on his first-person model, moving with every animation (idle, draw,
+  shoot, reload, holster) and drawn with the gun's own view settings (the CS:S view field of the Galil and the M4A1 included).
+- AC4 Given another player holds an ACOG gun, then every other player sees the ACOG on the gun in his hands; given the ACOG gun is on his back
+  (a Primary not in hand), then it is drawn on the back gun; the hand and back guns are told apart (an ACOG M4A1 in hand and a plain gun on the
+  back show exactly that).
+- AC5 (V16) Given an ACOG gun lying on the floor (dropped, a death drop), then it shows the ACOG; an armoury item or a map weapon never does.
+- AC6 Given the personal or the final kill cam, or a first- or third-person spectator, then the ACOG guns show it exactly as live.
+- AC7 The ACOG is lit as its gun and follows the gun's render mode: a ghost's faded gun fades its ACOG too; weather and time of day treat it as
+  the gun.
+- AC8 A plain gun never shows an ACOG. A gun model without the mount point draws no ACOG and logs it once (no crash).
+- AC9 (V20) Each of the six guns gets a fit row in its weapon data file (first person and third person) so the ACOG sits on the rail above the
+  iron sights, tuned with test-build commands and judged on screenshots: first person idle and during draw and reload; third person right side
+  and behind-right, standing; on the back (the five Primaries); on the floor (standing view and close side view). If an iron sight visibly pokes
+  through the ACOG, it is reported for a separate small task (not fixed here).
+- AC10 Self-tests (test build): the ACOG models are installed with their mount bone; each of the six installed gun models has the mount point;
+  the six data files have a fit row and no other weapon has one; what is sent to other players for hand, back and floor round-trips for every
+  gun and attachment without touching the existing values it shares a field with; the existing checks of the back-weapon value stay unchanged.
+- AC11 Drawing costs little: with 10 players holding ACOG guns the frame time grows by no more than a plain extra gun model would (a short
+  measurement in the evidence).
+
+Edge cases
+- The player switches from an ACOG Primary to a plain Secondary and back: the ACOG appears and disappears with the gun, in first person and for
+  others.
+- A picked-up ACOG gun: shows the ACOG from the pick-up on.
+- A gun with a CS:S view model (Galil, M4A1): the ACOG uses the same view field and near plane as the gun.
+- The zoomed view hides the view model (task 97): the ACOG hides with it.
+
+Out of scope
+- The zoom and its overlay (task 97); any model work beyond the three missing mount points; hiding an iron sight (a separate task if needed).
