@@ -1,0 +1,74 @@
+# Gun game carry (p82-carry)
+TFMAG floor player=1 type=9mm guns=0 spare=120
+TFGUNGAME carry weapon=weapon_glock18 type=9mm limit=120 reserve=120
+TFMAG floor player=1 type=9mm guns=0 spare=120
+TFGUNGAME carry weapon=weapon_elite type=9mm limit=120 reserve=120
+TFMAG floor player=2 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_ar10 type=556nato limit=90 reserve=90
+TFMAG floor player=3 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_famasg2 type=556nato limit=90 reserve=90
+TFMAG floor player=4 type=9mm guns=0 spare=120
+TFGUNGAME carry weapon=weapon_glock18 type=9mm limit=120 reserve=120
+TFMAG floor player=5 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_m4a1 type=556nato limit=90 reserve=90
+TFGUNGAME carry weapon=weapon_awp type=338mag limit=20 reserve=20
+TFMAG floor player=1 type=12gauge guns=0 spare=56
+TFGUNGAME carry weapon=weapon_m3 type=12gauge limit=56 reserve=56
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_m4a1 last=weapon_m3
+TFMAG floor player=1 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_m4a1 type=556nato limit=90 reserve=90
+PASS tf_test_gungame carry human: M4A1 roll: reserve 90 = limit 90 (the shared spare rule), never 0
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_famasg2 last=weapon_m4a1
+TFMAG floor player=1 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_famasg2 type=556nato limit=90 reserve=90
+PASS tf_test_gungame carry human: FAMAS roll: limit 90 equals the M4A1 roll's 90, below the sum, m_tfMagGuns = its own spa
+PASS tf_test_gungame carry every other ammo type's limit is 0
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_glock18 last=weapon_famasg2
+TFMAG floor player=1 type=9mm guns=0 spare=120
+TFGUNGAME carry weapon=weapon_glock18 type=9mm limit=120 reserve=120
+PASS tf_test_gungame carry human: Glock 18 roll: 5.56 limit 0, 9x19 limit 120 = reserve 120
+PASS tf_test_gungame carry human: floors: M4A1 90, FAMAS 90 (want 90 / 90), Glock 120 (want 120)
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_m3 last=weapon_glock18
+TFMAG floor player=1 type=12gauge guns=0 spare=56
+TFGUNGAME carry weapon=weapon_m3 type=12gauge limit=56 reserve=56
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_scout last=weapon_m3
+TFMAG floor player=1 type=762nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_scout type=762nato limit=90 reserve=90
+PASS tf_test_gungame carry human: M3 roll 12-gauge limit 56 reserve 56 (want 56 / 56), Scout roll 7.62 NATO limit 90 (want
+TFMAG floor player=2 type=762nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_scout type=762nato limit=90 reserve=90
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_m4a1 last=weapon_scout
+TFMAG floor player=2 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_m4a1 type=556nato limit=90 reserve=90
+PASS tf_test_gungame carry bot: M4A1 roll: reserve 90 = limit 90 (the shared spare rule), never 0
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_famasg2 last=weapon_m4a1
+TFMAG floor player=2 type=556nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_famasg2 type=556nato limit=90 reserve=90
+PASS tf_test_gungame carry bot: FAMAS roll: limit 90 equals the M4A1 roll's 90, below the sum, m_tfMagGuns = its own spare
+PASS tf_test_gungame carry every other ammo type's limit is 0
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_glock18 last=weapon_famasg2
+TFMAG floor player=2 type=9mm guns=0 spare=120
+TFGUNGAME carry weapon=weapon_glock18 type=9mm limit=120 reserve=120
+PASS tf_test_gungame carry bot: Glock 18 roll: 5.56 limit 0, 9x19 limit 120 = reserve 120
+PASS tf_test_gungame carry bot: floors: M4A1 90, FAMAS 90 (want 90 / 90), Glock 120 (want 120)
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_m3 last=weapon_glock18
+TFMAG floor player=2 type=12gauge guns=0 spare=56
+TFGUNGAME carry weapon=weapon_m3 type=12gauge limit=56 reserve=56
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_scout last=weapon_m3
+TFMAG floor player=2 type=762nato guns=0 spare=90
+TFGUNGAME carry weapon=weapon_scout type=762nato limit=90 reserve=90
+PASS tf_test_gungame carry bot: M3 roll 12-gauge limit 56 reserve 56 (want 56 / 56), Scout roll 7.62 NATO limit 90 (want 9
+tf_test_gungame carry: 12 passed, 0 failed
+# Default de_ spawn (p82-floors)
+TFMAG floor player=1 type=12gauge guns=0 spare=56
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=12gauge reserve=64 limit=64 bought=8 guns=weapon_m3
+TFMAG floor player=1 type=12gauge guns=0 spare=56
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=12gauge reserve=64 limit=64 bought=8 guns=weapon_m3
+TFMAG floor player=1 type=556nato guns=0 spare=90
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=90 limit=90 bought=0 guns=weapon_m4a1
+TFMAG floor player=1 type=762x39 guns=0 spare=90
+TFMAG floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=9mm reserve=120 limit=120 bought=0 guns=weapon_glock18

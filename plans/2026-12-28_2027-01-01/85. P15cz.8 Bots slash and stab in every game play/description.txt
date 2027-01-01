@@ -1,0 +1,48 @@
+P15cz.8: Bots slash and stab in every game play (Must)
+
+Feature: F66 (P15cz.8) in features.md, section P15cz (added 2027-01-01).
+Source: gun-game-p15cz/goal.md, decision G20 (human 2027-01-01, verbatim: "Bot can slash and stab, if stab could kill enemy in one hit, they
+will prefer stabbing"; asked whether Gun game only or everywhere: "Every game play"); readings R9, R10, R11 (proposed defaults, awaiting the
+human's confirmation).
+REPLACES: the human's rule of 2026-12-09 (P15as.4) that a bot never stabs (today no code path lets a bot use the secondary melee attack).
+Depends on: none. Independent of 77-84; may run in parallel with them.
+  Relation to task 80 (Bots in Gun game): 80's knife-stage rush (its AC3, "slashes and stabs") uses this task's attack rule and builds none of
+  its own. If 80 merges before 85, its knife-stage bots slash only until 85 lands; whichever merges second shows a knife-stage bot stabbing for
+  a one-hit kill; task 82 shows the combined result.
+Single-player / multiplayer: every game play with bots (bots are multiplayer only; single-player has no bots and is unchanged).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short run per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a player fighting bots, I want a bot with a knife to slash and to stab, and to stab when a stab would finish me in one hit, so
+that bots use the knife like a player in every game play.
+
+Acceptance criteria
+- AC1 Given a bot holding a melee weapon in any game play (Default, Team Deathmatch, Free For All, Ghost, Zombie, classic, Gun game), then it
+  may use both attacks, the slash and the stab.
+- AC2 Given a target in stab reach whose current health and armour would be taken to 0 by one stab (R10: every multiplier the server applies
+  counted: the bot x 1.2 against a human, a ghost's x 1.5 from behind, the nemesis x 2, armour letting 90 % of melee through; the stab's damage
+  at the reach it will strike from), then the bot stabs.
+- AC3 (R11, proposed) Given no stab would kill in one hit, then the bot slashes as today.
+- AC4 (R9, proposed) Given the stab preference, then it applies to every melee attack a bot makes: the knife of any player, a ghost's knife, a
+  zombie's hand in a Survivor round, the nemesis hand; a Classic zombie's hit that infects a human instead of killing him keeps today's attack.
+- AC5 Given a stab the bot has started (the wind-up), when the target leaves reach or the one-hit condition no longer holds, then the bot never
+  freezes: it finishes or gives up the stab and keeps fighting (no stall beyond the stab's own length); it never turns its back or stops moving
+  only because it is stabbing.
+- AC6 Given the bots-fire-at-once rules (P15ct.1), the trace budget, the ghost bots' sneak and rear strike (P15cu.6), the zombie and nemesis bot
+  behaviour and the shield rules for melee (a knife on a shield: sound and sparks), then they all still hold.
+- AC7 A log line per stab decision (bot, target, predicted damage, target health, why), in both builds as the other TF lines; self-tests (test
+  build) for the one-hit decision (each multiplier, armour, the reach, a target one point too healthy, the infecting hit); the existing
+  self-tests and comments that pin "a bot never stabs" are listed in the design as changed.
+- AC8 Evidence: a bot's one-hit stab on a weakened human in Default or Team Deathmatch, a ghost bot's stab from behind, a nemesis bot's stab, and
+  a bot slashing when no stab would kill.
+
+Edge cases
+- A target at full health whom no stab can kill (e.g. 100 HP with Kevlar against a plain knife stab): the bot slashes.
+- Two targets in reach: the decision is made for the bot's current target.
+- The target is a hostage (a Rebel hunter or a ghost bot swinging at a hostage): the same rule (100 HP, no armour).
+- A target behind a ballistic shield: the shield rules decide what reaches him; the bot does not count damage the shield would stop.
+- A bot in the Gun game knife stage: the same rule; its knife rush (task 80) uses it.
+
+Out of scope
+- Bot tuning for a win rate; new melee weapons; human players' attacks (unchanged); the melee damage values themselves.

@@ -1,0 +1,26 @@
+run: build kind=test
+run: log=verbose (TF_NO_MOUSE=1)
+start-unfocused: CRASH DIALOG (Sys_Crash):
+Ver: Xash3D FWGS 0.21 (build 4255-bc1b4515-master, win32-amd64)
+Crash: address 00007FFB1430B3B6, code 00000000C0000005
+Exception: weapons.cpp:1516:6
+PC: weapons.cpp:1516:6
+ 0: 00007FFB1430B3B6 CWeaponBox::TF_IsBomb (weapons.cpp:1516:6) (server_amd64.dll)
+ 1: 00007FFB1430B099 CWeaponBox::TF_BombKind (weapons.h:283:9) (server_amd64.dll)
+ 2: 00007FFB14294D27 AddToFullPack (client.cpp:1471:26) (server_amd64.dll)
+ 3: 00007FFB37EFBAAE SV_AddEntitiesToPacket (sv_frame.c:122:69) (xash.dll)
+ 4: 00007FFB37EFE484 SV_WriteEntitiesToClient (sv_frame.c:624:0) (xash.dll)
+ 5: 00007FFB37EFD64C SV_SendClientDatagram (sv_frame.c:693:0) (xash.dll)
+ 6: 00007FFB37EFDA4C SV_SendClientMessages (sv_frame.c:909:8) (xash.dll)
+ 7: 00007FFB37F12E36 Host_ServerFrame (sv_main.c:718:0) (xash.dll)
+ 8: 00007FFB37E88814 Host_Frame (host.c:674:0) (xash.dll)
+ 9: 00007FFB37E8AF22 COM_Frame (host_state.c:221:18) (xash.dll)
+10: 00007FFB37E89BA5 Host_Main (host.c:1370:13) (xash.dll)
+11: 00007FF768D1782C WinMain (game.cpp:202:173) (xash3d.exe)
+12: 00007FF768D17C82 __scrt_common_main_seh (exe_common.inl:288:33) (xash3d.exe)
+13: 00007FFBBAA4259D BaseThreadInitThunk (KERNEL32.DLL)
+14: 00007FFBBC6EAF78 RtlUserThreadStart (ntdll.dll)
+
+start-unfocused: dismissed by bm_click
+start-unfocused: foreground handed back 1 time(s)
+start-unfocused: CRASH: the game exited with code 3221225477; the stack trace is in engine.log (and the dialog text in crash-dialog.txt)
