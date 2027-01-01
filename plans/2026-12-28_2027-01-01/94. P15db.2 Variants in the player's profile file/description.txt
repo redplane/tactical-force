@@ -1,0 +1,46 @@
+P15db.2: Variants in the player's profile file (Must)
+
+Feature: F75 (P15db.2) in features.md, section P15db.
+Source: weapon-variants-p15db/goal.md, APPROVED by the human 2027-01-02; architect draft weapon-variants-p15db/proposal.md section 5.4 with the
+human's answers in its section 9. This task: V3, V4 (the client half), V7, V8, V12, V19 (the client sends the names).
+Depends on: 93 (P15db.1).
+Single-player / multiplayer: both (the same file and the same loadout in both).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): self-tests plus one short run per case; TF_LOADOUT_DIR set to a scratch folder; test build.
+
+User story: As a player, I want my variants saved once per weapon and usable in every profile and loadout, so that I build a variant once and
+use it anywhere.
+
+Acceptance criteria
+- AC1 (V3) Variants are stored in the player's loadout file as one list per weapon, shared by all his profiles and all their loadouts.
+- AC2 (V7, V8) Create a variant for a gun with: a name of 1-24 characters from the profile-name character set (no leading or trailing space),
+  unique among that gun's variants in any letter case, not "Default" (any letter case); at least one attachment; only attachments the gun takes
+  (task 93's table); at most 10 variants per gun. Each refusal has its own reason (empty, too long, bad character, duplicate, reserved name, too
+  many, no attachment, not supported).
+- AC3 (V12) Rename a player variant under the same name rules (renaming to its own name in another letter case is allowed); every loadout
+  using it follows the new name. Delete a player variant; every loadout using it falls back to Default. Default can be neither renamed nor
+  deleted.
+- AC4 A loadout's Primary and Secondary slot each remember which variant they use (Default when none). Equipping a variant into a slot follows
+  today's placing rules (the slot of the gun's kind, the 10-point budget; attachments cost 0). Removing the gun from the slot clears its variant.
+- AC5 Reading the file: a variant with an unknown attachment, an attachment its gun no longer takes, a bad or duplicate name, or over the cap
+  is dropped; a slot naming a variant that does not exist reads as Default; each case is counted and the file is saved at once with the fix (the
+  P15cu.7 conversion precedent). A file written before P15db (no variants) reads exactly as today. The file format number does not change
+  (additive keys).
+- AC6 (V4, V19) The client sends each loadout with its attachments and variant names (task 93's carriers) at join, at Use now, at every map
+  change and with a P15da profile change (all 3 loadouts of the profile). A loadout of Default guns only is sent exactly as today.
+- AC7 Changing a variant's attachment or deleting it changes what the loadouts using it send from the next send; the file is the one place
+  that holds the variants (the server keeps no list).
+- AC8 Self-tests (test build, pure): every create / rename / delete outcome of AC2 and AC3, the cap, the reserved name, duplicates in any letter
+  case, equip over budget, delete falling back to Default, reading each broken case of AC5, a round trip through the file, an old file
+  unchanged, the loadout sent with and without variants.
+
+Edge cases
+- Two profiles use the same variant in different loadouts: both follow a rename; both fall back to Default on delete.
+- A variant is created for a gun that no loadout uses: kept in the file, shown on that gun's page (task 95).
+- The file is edited by hand with 12 variants on a gun: the first 10 (file order) are kept, the rest dropped and counted.
+- The file is shared across builds: an older build ignores the variant keys (and drops them only if it saves).
+- Variants cannot be edited in a game (the in-game loadout screen stays read-only), so no variant change happens inside a map.
+
+Out of scope
+- The pages and their buttons (task 95); the server side (task 93); the bot / Gun game pool (task 97).
+- A per-profile variant list (V3 decided shared).
