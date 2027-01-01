@@ -1,0 +1,48 @@
+P15cz.3: Choosing Gun game - Random, Create Server, the vote and the server list (Must)
+
+Feature: F60 (P15cz.3) in features.md, section P15cz.
+Source: gun-game-p15cz/goal.md, APPROVED by the human 2027-01-01 (Q1-Q19 = decisions G1-G19, Q6 with the human's clarification).
+This task: G1 (Random, the Create Server row), G2, G3, G4, reading R4.
+Depends on: 77 (the host setting tf_deathmatch_type and the Gun game match). May run in parallel with 78, 80 and 81.
+Single-player / multiplayer: multiplayer only (Create Server, the vote, the server list); single-player unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a host and as a voter, I want to pick Default, Gun game or Random for a Team Deathmatch or Free For All match, so that we play
+the kind of deathmatch we like.
+
+Acceptance criteria
+- AC1 (G1) Given the host setting tf_deathmatch_type, then it accepts default, gungame and random (default "default"); a dedicated server sets it
+  in its config.
+- AC2 (G1) Given Create Server with Team Deathmatch or Free For All as the game play, then a row "Sub game play: Default / Gun game / Random"
+  shows (hidden for the other game plays), Default first time, remembered like the other rows, and used for every map reached without a vote.
+- AC3 (G2, R4) Given Random, when a map loads, then the server picks Default or Gun game 50 / 50, once for that match, announces it to every
+  player at the match start (centre text and a chat note, e.g. "Sub game play: Gun game") and logs the pick; the next map draws again.
+- AC4 (G3) Given the end-of-match vote's Game play stage, when a voter clicks Team Deathmatch (or Free For All), then a second row of tiles
+  Default, Gun game, Random shows under it (same stage, same time), like the Zombie kind row; the game play wins on its total votes as today; if
+  it wins, the kind with the most votes among its voters wins (tie at random; a voter of it with no kind counts Random); such a voter counts as
+  voted for the early close only after picking a kind; the result reads e.g. "Team Deathmatch (Gun game)" / "Free for all (Random)".
+- AC5 (G3) Given a voted kind, then it applies to the voted map only (the map after it uses the host's setting again); a voted Random resolves
+  at that map's load (AC3).
+- AC6 (G3) Given the Zombie kind row, then it keeps working exactly as today next to the new rows (Zombie, Team Deathmatch and Free For All rows
+  can all be offered in the same vote).
+- AC7 (G4) Given the server list, then a Gun game server shows "Team Deathmatch (Gun game)" / "Free for all (Gun game)"; a Default server keeps
+  today's label; a Random match shows what it resolved to.
+- AC8 Given bots, then they never vote. The Team stage (P15cn) still runs after a Team Deathmatch win whatever the kind; the Weather stage
+  unchanged.
+
+Edge cases
+- An unknown value of the setting: treated as default, logged once.
+- An older client in the server list still sees "Team Deathmatch" / "Free for all".
+- (G21) An older client (built before P15cz) loses the vote's Play stage and can still vote the map, the team and the weather; accepted by the
+  human ("Update client"): no compatibility work.
+- The vote screen with every kind row at once (Zombie, Team Deathmatch, Free For All) fits and is readable at 1600x900 and smaller windows.
+- The host changes the setting during a match: it takes effect at the next map load.
+
+Out of scope
+- Per-round choice (the kind is per match); the Gun game rules (tasks 77, 78); bots (task 80).
+
+Changed 2027-01-01 (product owner): edge case added for decision G21 (the architect's Q-GG2, human: "Update client"). Decision G22: the four
+checks of client/tf_map_vote_selftest.cpp that pin the 9-option Play stage may change to 15 options (relayed as approved; reading R5 asks the
+human to confirm).
