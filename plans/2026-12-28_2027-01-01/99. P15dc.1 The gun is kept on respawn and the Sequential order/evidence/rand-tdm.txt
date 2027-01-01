@@ -1,0 +1,361 @@
+TFGUNGAME pool n=26 list=weapon_ak47,weapon_ar10,weapon_aug,weapon_awp,weapon_dragunov,weapon_famasg2,weapon_galil,weapon_m3,weapon_m4a1,weapon_mac10,weapon_mp5navy,weapon_mp7,weapon_p90,weapon_scout,weapon_sg552,weapon_ump45,weapon_xm1014,weapon_hkusp,weapon_coltpython,weapon_glock18,weapon_deagle,weapon_fiveseven,weapon_elite,weapon_tmp,weapon_serbu,weapon_p228
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=on
+TFGUNGAME restart order=random first=-
+===S tf_gungame_selftest 
+PASS DeathmatchType words
+PASS DeathmatchType labels
+PASS FromWord: words and labels, letter case and spaces ignored
+PASS FromWord: empty, nullptr, an unknown and a too long text are false and leave Default
+PASS FromSaved: the saved word, else Default
+PASS AppliesTo: Team Deathmatch and Free For All only
+PASS Random: the word, the label, value 2
+PASS Random: FromWord and FromSaved
+PASS Resolve( Random ): below 0.5 Default, from 0.5 Gun game
+PASS Resolve( Random ): a NaN roll is Default
+PASS Resolve: Default and Gun game resolve to themselves, Count to Default
+PASS Resolve( Random ): 2000 rolls of a fixed sequence give 45 to 55 percent each
+PASS DisplayLabel: Team Deathmatch (Gun game)
+PASS DisplayLabel: Free for all (Random)
+PASS DisplayLabel: Count, a null name, a null or small buffer give nothing
+PASS BuildPool: every Primary and Secondary gun row of the catalogue, in catalogue order
+PASS BuildPool: never the shield, the knife, a grenade, the C4 or a tool
+PASS BuildPool: every pool gun has a tf_magazines row (its carry limit needs it)
+PASS BuildPool: the shield, knife, frag, flashbang and C4 are not in the pool
+PASS BuildPool: the count is capped by max; a null out array only counts
+PASS PoolSlot: Primary and Secondary only
+PASS PoolClass: the six gun classes only
+PASS Draw: 2000 chained draws never repeat the last gun
+PASS Draw: every pool gun appears
+PASS Draw: a last gun outside the pool draws uniformly over all n
+PASS Draw: the last gun is excluded at both ends
+PASS Draw: a one-gun pool returns it with repeatForced
+PASS Draw: a one-gun pool and another last gun is no repeat
+PASS Draw: an empty pool gives -1
+PASS Draw: NaN, negative, 1.0 and above stay in range
+PASS Judge: a kill far below the limit counts and rerolls
+PASS Judge: the kill to limit - 2 still rerolls
+PASS Judge: the kill reaching limit - 1 enters the knife stage and does not reroll
+PASS Judge: at limit - 1 a gun kill does not count (R1)
+PASS Judge: at limit - 1 a knife kill wins
+PASS Judge: a knife kill far below the limit counts and rerolls like any kill
+PASS Judge: a kill outside the live match counts nothing
+PASS Judge: a suicide or world kill counts nothing
+PASS Judge: a team kill counts nothing
+PASS Judge: a scorer with no side counts nothing
+PASS Judge: limit 1 is clamped to 2 (the first kill enters the knife stage)
+PASS Judge: limit 0 is clamped to 2 (a knife kill at 1 wins)
+PASS KillWhyName: every value and an unknown one
+PASS KnifeStageScore: limit - 1, clamped to 1 for limits below 2
+PASS InKnifeStage: at limit - 1 and above only
+PASS InKnifeStage: a limit below 2 is clamped
+PASS TDM time-out: equal scores go to the team of the first counting kill (R3)
+PASS TDM time-out: no kill at all is the plain draw
+PASS TDM time-out: the higher score wins
+PASS TDM: a team at limit - 1 has not won (only a knife kill reaches the limit)
+PASS FFA time-out: equal frags go to the player who reached them first (G9)
+PASS FFA time-out: the higher score wins
+PASS FFA: a player at limit - 1 has not won
+PASS PickupRefused: weaponbox, armoury_entity, every weapon_*, the three armour items are refused
+PASS PickupRefused: health kit, ammo entities, empty and look-alike names are allowed
+PASS PickupRefused: nullptr is allowed
+PASS RollText: New weapon: <display name>
+PASS RollText: nullptr and an empty name give an empty text
+PASS RollText: a small buffer is cut and ends with a terminator
+PASS RollText: no buffer, size 0
+PASS KnifeText: the centre line
+PASS KnifeNote: <subject> is on the knife
+PASS KnifeNote: nullptr and empty give an empty text
+PASS KnifeNote: a small buffer is cut
+PASS Order words
+PASS Order labels
+PASS FromWord: words and labels, letter case and spaces ignored
+PASS FromWord: empty, nullptr, an unknown and a too long text are false and leave Random
+PASS FromSaved: the saved word, else Random (the default)
+PASS AppendPass: one pass holds every pool gun exactly once
+PASS AppendPass: the same seed gives the same pass
+PASS AppendPass: 200 different seeds give at least 2 different first guns
+PASS AppendPass: seed 0 works
+PASS AppendPass: an empty pool appends nothing
+PASS AppendPass: a one-gun pool appends it
+PASS AppendPass: a one-gun pool repeats it on the second pass and reports repeatForced
+PASS a new pass: its first gun is never the last gun of the pass before (500 seeds)
+PASS a new pass is again a permutation of the whole pool
+PASS NeedsPass: true exactly at step == n (an existing step never needs one)
+PASS IdAt( 0 ) is the first gun of the list
+PASS steps 0 to 2n - 1 never give the same gun twice in a row; PassOf gives 1 and 2
+PASS IdAt( -1 ) and a step past a list that is not full give -1
+PASS a list filled to kMaxSequence is full and needs no more pass
+PASS past a full list IdAt wraps inside the last pass
+tf_gungame_selftest: 84 passed, 0 failed
+===S tf_test_gungame spawn 
+PASS tf_test_gungame spawn a Gun game match is on
+PASS tf_test_gungame spawn player 1 (human): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 1: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 2 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 2: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 3 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 3: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 4 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 4: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 5 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 5: no grenade, no armour, 2 items
+PASS tf_test_gungame spawn player 6 (bot): the knife and exactly one pool gun in hand
+PASS tf_test_gungame spawn player 6: no grenade, no armour, 2 items
+tf_test_gungame spawn: 13 passed, 0 failed
+TFGUNGAME kill killer=3 victim=6 score=0 limit=100 knife=0 counted=1 why=counted
+TFGUNGAME death-drop none player=6
+TFGUNGAME roll player=3 n=1/1 weapon=weapon_hkusp last=weapon_deagle
+===S tf_test_gungame kept 
+TFGUNGAME keep player=1 weapon=weapon_fiveseven order=random step=-1
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_m4a1 last=weapon_fiveseven
+PASS tf_test_gungame kept the M4A1 was rolled (forced) and is loaded
+TFGUNGAME kill killer=0 victim=1 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+PASS tf_test_gungame kept human: killed by the world, respawned: the same gun in hand (weapon_m4a1), one gun and the knife
+PASS tf_test_gungame kept human: the kept gun comes fully loaded (clip 30, was 30) with fresh spare 90 / limit 90 (M4A1 90)
+PASS tf_test_gungame kept a respawn moves no step
+PASS tf_test_gungame kept Q-DC1: the 'New weapon' line still shows on a kept respawn
+TFGUNGAME kill killer=0 victim=1 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME kill killer=0 victim=1 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+PASS tf_test_gungame kept three deaths with no counting kill: still the same gun
+TFGUNGAME keep player=2 weapon=weapon_fiveseven order=random step=-1
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_m4a1 last=weapon_fiveseven
+PASS tf_test_gungame kept the M4A1 was rolled (forced) and is loaded
+TFGUNGAME kill killer=0 victim=2 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+PASS tf_test_gungame kept bot: killed by the world, respawned: the same gun in hand (weapon_m4a1), one gun and the knife
+PASS tf_test_gungame kept bot: the kept gun comes fully loaded (clip 30, was 30) with fresh spare 90 / limit 90 (M4A1 90)
+PASS tf_test_gungame kept a respawn moves no step
+PASS tf_test_gungame kept a bot gets no line
+TFGUNGAME kill killer=0 victim=2 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME kill killer=0 victim=2 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+PASS tf_test_gungame kept three deaths with no counting kill: still the same gun
+tf_test_gungame kept: 12 passed, 0 failed
+TFGUNGAME death-drop none player=1
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME death-drop none player=2
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+===S tf_test_gungame roll 
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME kill killer=1 victim=2 score=0 limit=100 knife=0 counted=1 why=counted
+PASS tf_test_gungame roll a gun kill: the score is +1
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_coltpython last=weapon_m4a1
+PASS tf_test_gungame roll a gun kill: next frame a different pool gun in hand, one gun and the knife
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME kill killer=1 victim=2 score=1 limit=100 knife=1 counted=1 why=counted
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_ak47 last=weapon_coltpython
+PASS tf_test_gungame roll a knife kill also rolls a new gun (score +2)
+tf_test_gungame roll: 3 passed, 0 failed
+TFGUNGAME death-drop none player=2
+===S tf_test_gungame nocount 
+TFGUNGAME keep player=1 weapon=weapon_ak47 order=random step=-1
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME kill killer=0 victim=2 score=0 limit=100 knife=0 counted=0 why=self-or-world
+PASS tf_test_gungame nocount a world kill changes nobody's gun or score
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME kill killer=2 victim=2 score=0 limit=100 knife=0 counted=0 why=self-or-world
+PASS tf_test_gungame nocount a suicide adds no score
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME keep player=3 weapon=weapon_hkusp order=random step=-1
+TFGUNGAME kill killer=2 victim=4 score=0 limit=100 knife=0 counted=0 why=team-kill
+PASS tf_test_gungame nocount a team kill adds no score
+tf_test_gungame nocount: 3 passed, 0 failed
+TFGUNGAME death-drop none player=4
+TFGUNGAME death-drop none player=2
+TFGUNGAME keep player=2 weapon=weapon_m4a1 order=random step=-1
+===S tf_test_gungame multikill 
+TFGUNGAME keep player=1 weapon=weapon_ak47 order=random step=-1
+TFGUNGAME roll player=1 n=1/3 weapon=weapon_elite last=weapon_ak47
+TFGUNGAME roll player=1 n=2/3 weapon=weapon_m3 last=weapon_elite
+TFGUNGAME roll player=1 n=3/3 weapon=weapon_ar10 last=weapon_m3
+PASS tf_test_gungame multikill three queued rolls: three draws, none equal to its predecessor
+PASS tf_test_gungame multikill the last roll is kept and in hand
+tf_test_gungame multikill: 2 passed, 0 failed
+TFGUNGAME keep player=6 weapon=weapon_mac10 order=random step=-1
+===S tf_test_gungame posthumous 
+TFGUNGAME restart order=random first=-
+TFGUNGAME kill killer=0 victim=1 score=0 limit=100 knife=0 counted=0 why=self-or-world
+PASS tf_test_gungame posthumous player 1 is dead
+TFGUNGAME kill killer=1 victim=2 score=0 limit=100 knife=0 counted=1 why=counted
+PASS tf_test_gungame posthumous a kill made while he is dead counts: score 1, one kill queued
+PASS tf_test_gungame posthumous no re-equip while dead
+TFGUNGAME spawn-apply player=1 pending=1
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_p228 last=weapon_galil
+PASS tf_test_gungame posthumous at his respawn the next gun: weapon_p228 (was weapon_galil)
+PASS tf_test_gungame posthumous one 'New weapon' line at the respawn
+tf_test_gungame posthumous: 5 passed, 0 failed
+TFGUNGAME death-drop none player=2
+TFGUNGAME death-drop none player=1
+TFGUNGAME keep player=1 weapon=weapon_p228 order=random step=-1
+===S tf_test_gungame posthumous-knife 
+TFGUNGAME keep player=1 weapon=weapon_p228 order=random step=-1
+TFGUNGAME kill killer=0 victim=1 score=0 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME kill killer=1 victim=2 score=98 limit=100 knife=0 counted=1 why=counted
+PASS tf_test_gungame posthumous-knife a kill made while he is dead takes him to limit - 1
+TFGUNGAME note what=knife who=team:Rebel
+PASS tf_test_gungame posthumous-knife at respawn: the knife only, nothing queued
+TFGUNGAME keep player=1 weapon=weapon_p228 order=random step=-1
+tf_test_gungame posthumous-knife: 2 passed, 0 failed
+TFGUNGAME death-drop none player=2
+TFGUNGAME death-drop none player=1
+TFGUNGAME keep player=1 weapon=weapon_p228 order=random step=-1
+===S tf_test_gungame notes 
+TFGUNGAME keep player=1 weapon=weapon_p228 order=random step=-1
+TFGUNGAME roll player=1 n=1/3 weapon=weapon_scout last=weapon_p228
+TFGUNGAME roll player=1 n=2/3 weapon=weapon_mp5navy last=weapon_scout
+TFGUNGAME roll player=1 n=3/3 weapon=weapon_p90 last=weapon_mp5navy
+PASS tf_test_gungame notes three queued rolls: one line, 'New weapon: <display name of the last gun>'
+TFGUNGAME keep player=1 weapon=weapon_p90 order=random step=-1
+PASS tf_test_gungame notes a spawn shows the roll line
+TFGUNGAME spawn-apply player=2 pending=1
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_fiveseven last=weapon_coltpython
+PASS tf_test_gungame notes a bot gets no line
+TFGUNGAME knife-stage player=1 who=team score=99 limit=100
+TFGUNGAME note what=knife who=team:Rebel
+TFGUNGAME knife-stage player=3 who=team score=99 limit=100
+TFGUNGAME knife-stage player=5 who=team score=99 limit=100
+PASS tf_test_gungame notes entering the knife stage: the knife line
+PASS tf_test_gungame notes one chat note '<team> is on the knife'
+PASS tf_test_gungame notes a knife-only respawn shows the knife line again, no second chat note
+PASS tf_test_gungame notes TDM: a teammate of the team on the knife adds no second note
+TFGUNGAME keep player=1 weapon=weapon_p90 order=random step=-1
+tf_test_gungame notes: 7 passed, 0 failed
+===S tf_test_gungame carry 
+TFGUNGAME keep player=1 weapon=weapon_p90 order=random step=-1
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_m4a1 last=weapon_p90
+PASS tf_test_gungame carry human: M4A1 roll: reserve 90 = limit 90 (the shared spare rule), never 0
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_famasg2 last=weapon_m4a1
+PASS tf_test_gungame carry human: FAMAS roll: limit 90 equals the M4A1 roll's 90, below the sum, m_tfMagGuns = its own spa
+PASS tf_test_gungame carry every other ammo type's limit is 0
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_glock18 last=weapon_famasg2
+PASS tf_test_gungame carry human: Glock 18 roll: 5.56 limit 0, 9x19 limit 120 = reserve 120
+PASS tf_test_gungame carry human: floors: M4A1 90, FAMAS 90 (want 90 / 90), Glock 120 (want 120)
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_m3 last=weapon_glock18
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_scout last=weapon_m3
+PASS tf_test_gungame carry human: M3 roll 12-gauge limit 56 reserve 56 (want 56 / 56), Scout roll 7.62 NATO limit 90 (want
+TFGUNGAME keep player=2 weapon=weapon_fiveseven order=random step=-1
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_m4a1 last=weapon_fiveseven
+PASS tf_test_gungame carry bot: M4A1 roll: reserve 90 = limit 90 (the shared spare rule), never 0
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_famasg2 last=weapon_m4a1
+PASS tf_test_gungame carry bot: FAMAS roll: limit 90 equals the M4A1 roll's 90, below the sum, m_tfMagGuns = its own spare
+PASS tf_test_gungame carry every other ammo type's limit is 0
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_glock18 last=weapon_famasg2
+PASS tf_test_gungame carry bot: Glock 18 roll: 5.56 limit 0, 9x19 limit 120 = reserve 120
+PASS tf_test_gungame carry bot: floors: M4A1 90, FAMAS 90 (want 90 / 90), Glock 120 (want 120)
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_m3 last=weapon_glock18
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_scout last=weapon_m3
+PASS tf_test_gungame carry bot: M3 roll 12-gauge limit 56 reserve 56 (want 56 / 56), Scout roll 7.62 NATO limit 90 (want 9
+tf_test_gungame carry: 12 passed, 0 failed
+===S tf_test_gungame join 
+TFGUNGAME kill killer=2 victim=2 score=0 limit=100 knife=0 counted=0 why=self-or-world
+PASS tf_test_gungame join a bot moved to the team at limit - 1 spawns knife only
+TFGUNGAME kill killer=2 victim=2 score=99 limit=100 knife=0 counted=0 why=self-or-world
+TFGUNGAME keep player=2 weapon=weapon_scout order=random step=-1
+PASS tf_test_gungame join moved back, he spawns with a gun
+TFGUNGAME keep player=1 weapon=weapon_scout order=random step=-1
+tf_test_gungame join: 2 passed, 0 failed
+TFGUNGAME death-drop none player=2
+TFGUNGAME keep player=2 weapon=weapon_scout order=random step=-1
+===S tf_test_gungame knife-tdm 
+TFGUNGAME keep player=1 weapon=weapon_scout order=random step=-1
+TFGUNGAME kill killer=3 victim=2 score=98 limit=100 knife=0 counted=1 why=counted
+PASS tf_test_gungame knife-tdm a teammate's kill takes the team to limit - 1
+TFGUNGAME knife-stage player=1 who=team score=99 limit=100
+TFGUNGAME knife-stage player=3 who=team score=99 limit=100
+PASS tf_test_gungame knife-tdm next frame every living member of the team is knife only
+TFGUNGAME kill killer=2 victim=3 score=0 limit=100 knife=0 counted=1 why=counted
+PASS tf_test_gungame knife-tdm a member who dies respawns knife only
+TFGUNGAME spawn-apply player=2 pending=1
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_glock18 last=weapon_scout
+TFGUNGAME kill killer=2 victim=3 score=1 limit=100 knife=0 counted=1 why=counted
+TFGUNGAME roll player=2 n=1/1 weapon=weapon_famasg2 last=weapon_glock18
+PASS tf_test_gungame knife-tdm a kill by the other team still rolls its killer
+TFGUNGAME kill killer=1 victim=2 score=99 limit=100 knife=1 counted=1 why=counted
+PASS tf_test_gungame knife-tdm only a knife kill of that team reaches the kill limit
+TFGUNGAME keep player=1 weapon=weapon_scout order=random step=-1
+tf_test_gungame knife-tdm: 5 passed, 0 failed
+TFGUNGAME death-drop none player=2
+TFGUNGAME death-drop none player=3
+===S tf_test_gungame noloadout 
+PASS tf_test_gungame noloadout the B loadout change is refused in a Gun game match and allowed otherwise
+tf_test_gungame noloadout: 1 passed, 0 failed
+===S tf_test_gungame extras 
+PASS tf_test_gungame extras the scratch profile builds
+TFGUNGAME note player=1 what=loadout
+TFGUNGAME keep player=1 weapon=weapon_scout order=random step=-1
+TFGUNGAME keep player=1 weapon=weapon_scout order=random step=-1
+PASS tf_test_gungame extras after 3 spawns with a full profile: 2 items (knife + one gun), armour 0
+PASS tf_test_gungame extras no grenade item and no grenade ammo
+PASS tf_test_gungame extras no pack rounds: 5.56 reserve 0 limit 0
+PASS tf_test_gungame extras the chat note was sent 1 time(s) over three spawns (want 1)
+PASS tf_test_gungame extras his saved loadout (raw _tfl) is unchanged
+PASS tf_test_gungame extras the parsed loadout still holds the two packs
+tf_test_gungame extras: 7 passed, 0 failed
+===S tf_test_gungame drop 
+TFGUNGAME keep player=1 weapon=weapon_scout order=random step=-1
+TFGUNGAME refuse player=1 item=weapon_scout via=drop why=gungame
+PASS tf_test_gungame drop the gun: TF_DropItem refused, still in hand
+PASS tf_test_gungame drop the gun: a drop with the reserve is refused too
+PASS tf_test_gungame drop the G tap and hold (DropPlayerItem): nothing dropped, no weaponbox
+PASS tf_test_gungame drop the knife: nothing happens
+tf_test_gungame drop: 4 passed, 0 failed
+===S tf_test_gungame death 
+TFGUNGAME keep player=2 weapon=weapon_famasg2 order=random step=-1
+TFGUNGAME death-drop none player=2
+PASS tf_test_gungame death the rules say: no weapon drop, no ammo drop
+TFGUNGAME kill killer=1 victim=2 score=0 limit=100 knife=1 counted=1 why=counted
+TFGUNGAME death-drop none player=2
+PASS tf_test_gungame death a kill left no weaponbox and no loose ammo within 256 u
+PASS tf_test_gungame death the victim's weapons are gone
+TFGUNGAME keep player=2 weapon=weapon_famasg2 order=random step=-1
+tf_test_gungame death: 3 passed, 0 failed
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_deagle last=weapon_scout
+TFGUNGAME death-drop none player=2
+TFGUNGAME keep player=2 weapon=weapon_famasg2 order=random step=-1
+TFGUNGAME keep player=3 weapon=weapon_mp7 order=random step=-1
+===S tf_test_gungame pickup 
+TFGUNGAME keep player=1 weapon=weapon_deagle order=random step=-1
+TFGUNGAME refuse player=1 item=weapon_ak47 via=pickup why=gungame
+PASS tf_test_gungame pickup a weapon_ak47 touched by the human: refused, it stays on the floor
+PASS tf_test_gungame pickup the same weapon touched by a bot: refused too
+PASS tf_test_gungame pickup a weaponbox touched: refused, it stays
+PASS tf_test_gungame pickup map armour: refused
+PASS tf_test_gungame pickup armoury and armour refused, health kit and ammo allowed
+PASS tf_test_gungame pickup the bot searches ignore every gun (PickupBanned)
+PASS tf_test_gungame pickup no weaponbox was made
+tf_test_gungame pickup: 7 passed, 0 failed
+TFGUNGAME kill killer=4 victim=5 score=0 limit=100 knife=0 counted=1 why=counted
+TFGUNGAME death-drop none player=5
+TFGUNGAME roll player=4 n=1/1 weapon=weapon_famasg2 last=weapon_dragunov
+===S tf_test_gungame ammo 
+TFGUNGAME keep player=1 weapon=weapon_deagle order=random step=-1
+TFGUNGAME roll player=1 n=1/1 weapon=weapon_m4a1 last=weapon_deagle
+PASS tf_test_gungame ammo 5.56 boxes refill the M4A1's reserve to the limit 90 and no further (reserve 90)
+PASS tf_test_gungame ammo a .45 ACP box gives nothing to an M4A1 player (type limit 0)
+tf_test_gungame ammo: 2 passed, 0 failed
+===S tf_test_gungame give 
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+TFGUNGAME give allowed player=1 why=test-build
+PASS tf_test_gungame give the test build never refuses give
+PASS tf_test_gungame give give weapon_awp works in the test build (DevGiveScope, why=test-build)
+PASS tf_test_gungame give inside the DevGiveScope the drop refusal stands down
+TFGUNGAME refuse player=1 item=weapon_awp via=drop why=gungame
+PASS tf_test_gungame give outside it the drop is refused again
+TFGUNGAME keep player=1 weapon=weapon_m4a1 order=random step=-1
+tf_test_gungame give: 4 passed, 0 failed
+===S tf_test_gungame bot-same-rules 
+PASS tf_test_gungame bot-same-rules bot 2: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 2: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 3: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 3: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 4: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 4: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules bot 6: the knife and one pool gun, no grenade, no armour (2 items, armour 0)
+PASS tf_test_gungame bot-same-rules bot 6: carry-limited like a human (reserve 90, limit 90)
+PASS tf_test_gungame bot-same-rules at least one living bot
+tf_test_gungame bot-same-rules: 9 passed, 0 failed
