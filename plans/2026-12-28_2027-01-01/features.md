@@ -909,3 +909,67 @@ after 59, 60 and 61; **64** last. Recommended order (one lane): **60, 61, 59, 62
 ### Open questions (P15cv)
 
 None: all resolved by the human 2026-12-31.
+
+## P15dc: Gun game - the gun is kept on respawn, and a weapon order Sequential / Random (goal APPROVED by the human 2027-01-01) - DONE 2027-01-02: tasks 99, 100, 101 merged (PrimeXT tf-base-499, 503, 505; hl #565, #569, acceptance in `101. P15dc.3 Acceptance and documents/evidence.md`)
+
+Source: `gun-game-order-p15dc/goal.md` (human 2027-01-01, verbatim request and answers in the goal). Decisions O1-O16 in its "Decisions (final,
+2027-01-01)" table: O1-O5, O7-O10, O15, O16 are the architect's defaults (O2 "Still count", O5 "Shuffled each map load", O9 "First gun");
+**changed by the human:** O6 (a new shuffle at the end of the list instead of a wrap), O11 (the server list always names the order), O12 (no
+step counter in the centre note), O13 (a new order row in the vote, Random by default), O14 (older clients must update; the minimum client
+version may be raised). Product-owner readings R1-R9 (goal.md) are listed for the human to confirm. **Multiplayer only** (Gun game is);
+single-player unchanged. Builds on P15cz (tasks 77-82, merged). Features F80-F82 (F74-F79 are reserved by the P15db proposal). Speed: short
+evidence, one real-build smoke (task 101). Full acceptance criteria, edge cases and out of scope are in each task's `description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 99 | F80 (P15dc.1) | Gun game rules: the gun changes only on a counting kill (a respawn gives back the same gun, freshly loaded); host setting `tf_gungame_order` random (default) / sequential, read per map load; Sequential: one shuffled pass of the whole pool per map, the same for every player and bot, one step per own counting kill, a new shared shuffle after the last gun (never the same gun across the join), late joiner and reconnect at step 1; kills made at or after death still count; team change keeps the gun / step; restart on the same map = step 1 of the same list; bots alike (O1-O9, O15, O16, R1, R8, R9) | As a Gun game player, I want to keep my gun when I die and, in Sequential, everybody to fight through the same guns in the same order | none | Must |
+| 100 | F81 (P15dc.2) | Choosing the order: the Create Server row "Weapon order" (Sequential / Random, Random by default), the vote's new order rows under the Team Deathmatch and Free For All tiles (no pick = Random, tie at random, voted map only), the server list "(Gun game, Random)" / "(Gun game, Sequential)", the Random sub game play note names the order, no step counter; the build and minimum client versions raised so older clients must update (O10-O14, R2-R7) | As a host and a voter, I want to choose Sequential or Random and see which one a server plays | 99 | Must |
+| 101 | F82 (P15dc.3) | Acceptance (TDM and FFA Gun game with bots in both orders: kept gun on respawn, the shared list, the new shuffle at the end, late joiner, Create Server, the vote with the order row, the server list, an older client refused, Default TDM / FFA and single-player unchanged, one real-build smoke) and documents (CLAUDE.md, the agent wiring blocks, TACTICAL_FORCE.md) | As the human, I want it shown working and written down | 99, 100 | Must |
+
+Order: **99 first**, then **100**, then **101**. Independent of P15da (loadout profiles) and of the P15db proposal, except that P15db may add guns
+to the pool (a new catalogue gun joins the Sequential list automatically).
+
+### F80 (P15dc.1) The gun is kept on respawn, and the Sequential order - Must
+
+- **User story:** As a Team Deathmatch or Free For All player in a Gun game match, I want my gun to change only when I make a counting kill, and
+  in a Sequential match everybody to walk the same list of guns, so that dying never takes away (or hands me) a gun and the match is fair and
+  readable.
+- **Acceptance (summary):** a respawn gives back the gun held at death, fully loaded with fresh spare rounds (floors included); only the first
+  spawn of the match (or of a new / reconnected player) gets a new gun; host setting `tf_gungame_order` random / sequential (unknown = random,
+  logged), read once per map load; Random = today's rolls per counting kill; Sequential = one pass of every pool gun shuffled at the map load,
+  the same for every human and bot of both teams, one step per own counting kill (a multi-kill moves one step per kill), a late joiner or
+  reconnect at step 1; after the last gun of a pass the next pass is a new shuffle, built once and shared by everybody, whose first gun differs
+  from the last gun of the pass before; a counting kill made at the moment of death or by a grenade after death still moves the player on (next
+  gun or the knife stage at respawn); a team or spectator change and back keeps the gun / step (P15cz R2 still wins); a map change starts over
+  with a new list, a restart on the same map starts everybody at step 1 of the same list; the knife stage, win, time-out, pool, ammunition, no
+  extras / pick-up / drop and notes of P15cz unchanged; bots alike; log lines and self-tests.
+
+### F81 (P15dc.2) Choosing the weapon order - Create Server, the vote, the server list and the client version - Must
+
+- **User story:** As a host and as a voter, I want to choose Sequential or Random for a Gun game match and see on the server list which one a
+  server plays.
+- **Acceptance (summary):** Create Server row "Weapon order" (Sequential / Random, Random the first time) shown only when Sub game play is Gun
+  game or Random, saved, used for every map reached without a vote; the vote's Play stage gets an order row (Sequential / Random) under the Team
+  Deathmatch and under the Free For All tile, shown when the voter's kind is Gun game or Random; tallied among that tile's Gun game / Random
+  voters, no pick = Random, tie at random, no such voter = the host's setting; the voter counts as voted for the early close only after an order
+  pick; the result reads e.g. "Team Deathmatch (Gun game, Sequential)"; the voted order applies to the voted map only; the Play stage holds up to
+  19 options and stays readable; the server list shows "(Gun game, Random)" / "(Gun game, Sequential)", a Default match unchanged; the Random
+  sub game play note names the order, the centre "New weapon" line has no step counter; the build version and the minimum client version are
+  raised together (1.1.0 proposed, R7) so a client built before P15dc is refused at connect with the version message; bots never vote.
+
+### F82 (P15dc.3) Acceptance and documents - Must - DONE 2027-01-02
+
+- **User story:** As the human, I want the kept gun and the weapon order shown working and written down, so later work keeps the rule.
+- **Acceptance (summary):** TDM and FFA Gun game with bots in Random and in Sequential: a death without a kill gives back the same gun, a kill
+  at death still counts, two players (a human and a bot) walk the same list, the end of a pass starts a new shuffle, a late joiner starts at the
+  first gun; Create Server, the vote with the order row, the server list labels; an older client refused; Default TDM / FFA and single-player
+  unchanged; one real-build smoke; CLAUDE.md, the agent wiring blocks (in sync; the Gun game bullet: "a random gun at every spawn" replaced)
+  and TACTICAL_FORCE.md updated; this section marked done.
+
+### Open questions (P15dc)
+
+None blocking: Q1-Q16 answered by the human 2027-01-01 (O1-O16). **For the human to confirm:** readings R1 (the next pass after the end of the
+list is one shared shuffle for everybody), R2 (the server list always names the order; a Default match unchanged), R3 (the Random sub game
+play note names the order), R4 (where the vote's order row shows and how it is tallied), R5 (the Play stage grows to 19 options and the vote
+message changes), R6 (Random is the default of the host setting, Create Server and the vote), R7 (build and minimum client version both to
+1.1.0), R8 (the kept gun is the same kind given new; Random rolls only on a counting kill), R9 (in Random a late joiner gets a random gun).

@@ -1,0 +1,14 @@
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=team-deathmatch
+TFGUNGAME order=random requested=random why=host match=on
+TFVOTE stage=play options=Default,Team Deathmatch,Free For All,Ghost,Zombie,Classic,Survivor,Nemesis,Mix,Default,Gun game,Random,Default,Gun game,Random,Sequential,Random,Sequential,Random seconds=10
+TFVOTE close stage=play why=all-voted
+TFVOTE result stage=play winner=Team Deathmatch counts=0,1,0,0,0 why=votes
+TFVOTE gungame-order play=tdm order=sequential counts=1,0 why=votes
+TFVOTE close stage=map why=all-voted
+TFVOTE result stage=map winner=de_dust2_cz counts=1,0,0,0,0,0 why=votes
+TFVOTE close stage=team why=all-voted
+TFVOTE result stage=team counts=0,0,1
+TFVOTE stage=show options=de_dust2_cz seconds=3
+TFVOTE gungame-order tf_gungame_order_vote="sequential"
+TFGUNGAME type=gungame requested=gungame why=voted roll=- match=on mode=team-deathmatch
+TFGUNGAME order=sequential requested=sequential why=voted match=on

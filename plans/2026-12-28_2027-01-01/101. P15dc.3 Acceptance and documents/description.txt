@@ -1,0 +1,34 @@
+P15dc.3: Acceptance and documents (Must)
+
+Feature: F82 (P15dc.3) in features.md, section P15dc.
+Source: gun-game-order-p15dc/goal.md, APPROVED by the human 2027-01-01 (O1-O16).
+Depends on: 99, 100.
+Single-player / multiplayer: multiplayer only; single-player shown unchanged.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want the kept gun and the weapon order shown working and written down, so later work keeps the rule.
+
+Acceptance criteria
+- AC1 Given a TDM and an FFA Gun game match with bots in the Random order, then the logs (and a screenshot) show a death without a kill giving
+  back the same gun, a kill rolling a new one, and a kill made at the moment of death counted at the respawn.
+- AC2 Given the Sequential order with bots, then the logs show one list for the map, a human and bots walking the same guns in the same order,
+  a multi-kill moving one step per kill, a new shuffle after the last gun with a first gun different from the last, a late joiner starting at
+  the first gun, a team change keeping the step, and a restart on the same map starting at step 1 of the same list.
+- AC3 Given Create Server, then screenshots show the "Weapon order" row for Gun game and Random and hidden for Default; the saved choice is
+  used.
+- AC4 Given the end-of-match vote, then a screenshot shows the order row under a Gun game kind, and the logs show the tally, the tie at random
+  (self-test) and the voted order on the voted map only.
+- AC5 Given the server list, then a screenshot shows "(Gun game, Sequential)" and "(Gun game, Random)"; a Default match unchanged.
+- AC6 Given a client built before P15dc, then it is refused at connect with the version message (shown by its test stage or a log).
+- AC7 Given Default TDM / FFA and single-player, then they are unchanged (short check); the P15cz knife stage and win rules still hold.
+- AC8 One real-build smoke run passes.
+- AC9 Documents: CLAUDE.md and the agent wiring blocks (kept in sync; the Gun game bullet's "a random gun at every spawn" replaced by the kept
+  gun and the order, the server list label, the vote's order row, the version rule), TACTICAL_FORCE.md "Gun game", and this section of
+  features.md marked done.
+
+Edge cases
+- A run where the vote tie cannot be produced naturally: the self-test shows it.
+
+Out of scope
+- Bot tuning (O16).
