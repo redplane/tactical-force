@@ -1,0 +1,59 @@
+P15cz.7: Spare-round floors in every game play (Must)
+
+Feature: F65 (P15cz.7) in features.md, section P15cz (added 2027-01-01).
+Source: gun-game-p15cz/goal.md, decision G23 (human 2027-01-01, verbatim: "B, check the previous tasks about backpack ammo, I want that to be
+applied in every game play"); readings R6, R7, R8, R12 (proposed defaults, awaiting the human's confirmation).
+Extends: P15cw.2 (task folder "66. P15cw.2 More spare rounds in a Zombie match", PR #538), which gave these floors only in a Zombie match.
+Depends on: none. Independent of 77-83 and 85; may run in parallel with them.
+  Relation to task 77 (Gun game): 77 gives each rolled gun "the spare the shared spare rule gives for that gun" and resets the carry limit at
+  every roll. This task changes that shared rule, so after both are merged a rolled gun gets the floor where one exists (an M4A1 then a FAMAS:
+  90, then 90; never 180). Whichever of 77 / 84 merges second keeps the other's behaviour and shows the Gun game case in its evidence; task 82
+  shows the combined result.
+Single-player / multiplayer: every game play; single-player too (R6, proposed: the SP/MP parity rule, one shared rule, the same amounts).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short run per case; the PR also gets one real-build smoke run.
+
+User story: As a player of any game play, I want at least 90 spare rounds for my 5.56 or 7.62 rifle, 120 for my 9 mm gun and 56 shells for my
+shotgun, so that I do not run dry after two magazines, whatever I play.
+
+Acceptance criteria
+- AC1 Given any game play (Default with every mission, Team Deathmatch, Free For All, Ghost, Zombie, classic) and a human whose loadout has a
+  5.56 NATO gun (FAMAS, Galil, M4A1, SG 552, AUG A3, AR-10), a 7.62x39 gun (AK-47) or a 7.62 NATO gun (Scout, Dragunov), when he spawns, then
+  he has at least 90 spare rounds of that type: max( the normal sum of his guns of that type, 90 ); rounds, not magazines (the Galil 90, not
+  105).
+- AC2 Given a 9x19 gun (Glock 18, Dual Elites, MP5, TMP), then at least 120 spare rounds: max( the normal sum, 120 ) (Glock + MP5 keep 190).
+- AC3 Given a 12-gauge gun (M3, XM1014, Serbu), then at least 56 spare shells: max( the normal sum, 56 ) (M3 + Serbu: 56).
+- AC4 Given any other ammo type (.338 Lapua, .45 ACP, 4.6x30, 5.7x28, .357 SIG, .50 AE, .357 Magnum), then the normal sum of today (P15cr.2).
+- AC5 Given bought ammo packs, then their rounds are added on top of the floored spare, in the reserve and in the carry limit, as today
+  (packs are never lost).
+- AC6 Given a picked-up gun of a type his loadout did not give, then that type's limit rises to at least the floor (as P15cw.2 did in Zombie).
+- AC7 Given a Zombie match, then the amounts are exactly those of P15cw.2 (no double floor); the Survivor round's unlimited reserve and the
+  Nemesis round's normal (now floored) reserve apply as before.
+- AC8 Given a Gun game match (task 77), then each rolled gun's spare and carry limit are the floor where its type has one (M4A1 90, Glock 120,
+  M3 56, Scout 90), reset at every roll, never piling up (M4A1 then FAMAS: 90, then 90); a gun of a type with no floor keeps its normal spare.
+- AC9 (R12, proposed) Given a rule that removes a gun at spawn (the hostage round's Rebel ban, the Ghost Special Force sniper ban, the as_ ban,
+  the fy_ / aim_ melee-only spawn), then no floor is given for a gun the player does not get; his bought packs still come.
+- AC10 (R7, proposed) Given a bot outside Gun game, then its reserve is unchanged (the full reserve of the type, no carry limit); in Gun game a
+  bot follows AC8 like a human.
+- AC11 (R8, proposed) Given the loadout screen's gun row (today "M4A1 - 2 spare magazines + 60 rounds"), then it shows the real spare in rounds
+  where a floor raises it ("M4A1 - 90 spare rounds + 60 rounds"); a gun with no floor keeps "N spare magazines"; when the Primary and the
+  Secondary share a type, both rows show the type's total, marked shared. (If the human picks the alternative, the text is unchanged.)
+- AC12 (R6, proposed) Given single-player, then the same amounts as multiplayer.
+- AC13 Self-tests (test build): the floor per type in every context (no Zombie-only branch left), the max rule, packs on top, the pick-up
+  raise, the Gun game reset, the other types unchanged, bots unchanged; existing self-tests that pin the Zombie-only floor or the normal
+  amounts outside Zombie are listed in the design as changed (for the human's confirmation).
+- AC14 Evidence: one short multiplayer run in Default (M4A1 90, Glock 120, M3 56), one in Team Deathmatch or Free For All, a Zombie spawn
+  unchanged from P15cw.2, a single-player spawn, and a screenshot of the loadout screen row.
+
+Edge cases
+- A loadout with no gun (melee only): no floor, packs still given.
+- Primary and Secondary of the same type (e.g. MP5 + Glock, both 9x19): the floor is per type, applied once to the sum, never per gun
+  (190, not 240).
+- A dropped gun carries its type's reserve as today; a map ammo box refills only up to the (floored) limit.
+- The VIP (as_) gets the floor for the guns he really carries.
+- A player who changes team or loadout mid-match: the floor is applied at his next spawn.
+
+Out of scope
+- New ammo types or pack sizes (TestAmmoPackTable unchanged); the magazine sizes; the Survivor unlimited reserve; bot reserves outside Gun game
+  (unless the human answers R7 otherwise); documents beyond the task's own notes (task 82 updates CLAUDE.md and the wiring blocks).
