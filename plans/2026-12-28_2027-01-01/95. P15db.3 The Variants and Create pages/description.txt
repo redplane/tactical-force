@@ -1,0 +1,51 @@
+P15db.3: The Variants and Create pages (Must)
+
+Feature: F76 (P15db.3) in features.md, section P15db.
+Source: weapon-variants-p15db/goal.md, APPROVED by the human 2027-01-02; the three-screen UI design approved by the human 2027-01-02 (artifact
+"Weapon variants UI proposal", described in weapon-variants-p15db/proposal.md section 5.5). This task: V1, V2, V12, V14 and the UI decision.
+Depends on: 94 (P15db.2).
+Single-player / multiplayer: both (the same main-menu loadout screen; the in-game screen stays read-only in both).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): screenshots at 1600x900 of each page and state, driven by the test-build menu hooks; TF_LOADOUT_DIR set to a
+scratch folder; test build.
+
+User story: As a player, I want a Variants button on every gun card that opens the gun's page, where I equip the Default or one of my variants
+and create new ones, so that building and choosing a variant is quick.
+
+Acceptance criteria
+- AC1 (V1, V2) On the loadout screen (main menu, before a game), every Primary and Secondary gun card shows a Variants button; a click on the
+  button or on the card opens that gun's Variants page. A card click no longer places the gun. The ballistic shield, knife, grenades, armour and
+  ammo pack cards keep today's click-to-place.
+- AC2 A gun card's line that tells in which loadouts it is used also names the variant when it is not Default ("Loadout 1 (Long range)").
+- AC3 The Variants page: title "<gun> variants"; the Default card first (the plain gun and its points), then the player's variants in creation
+  order (the name and the points); no attachment text ("Scope: ACOG") on any card. Each card has Equip; a player variant also has Rename and
+  Delete. The card used by the selected loadout is highlighted. Back returns to the loadout screen.
+- AC4 Equip puts that gun with that variant into its slot of the selected loadout of the selected profile and saves the file; over the budget
+  it is refused with today's status line ("Loadout over 10 points (12)"). With no profile: "Create a profile first" (today's text).
+- AC5 (V12) Rename opens a name field (24 characters, the profile-name filter) with the current name; a refused name shows its reason and
+  keeps the old name. Delete asks to confirm; after it, the loadouts that used the variant show Default and the status line says so.
+- AC6 Create at the top right of the page: greyed with "This weapon takes no attachments yet" for a gun with no attachment slot (every gun but
+  the six), with "10 variants at most" at the cap, and with "Create a profile first" with no profile.
+- AC7 The Create page: a left column lists the gun's attachment slots (today one row, Scope, showing the chosen scope or "None"); clicking
+  Scope shows the scope list (None, ACOG); a Name field of 24 characters; Create (enabled only with a name typed and at least one attachment
+  chosen) and Cancel. A refused name shows its reason on the page.
+- AC8 (V14) Create saves the variant, returns to the Variants page with the new variant's card focused and the status "Variant created"; it
+  does not equip it.
+- AC9 The Primary and Secondary loadout rows show the variant name in brackets ("M4A1 (Long range) - 2 spare magazines ..."); Default shows the
+  gun name alone; no attachment text. Remove clears the slot and its variant.
+- AC10 In a game (the read-only loadout screen, B or Esc -> Loadouts) there are no cards and no Variants page; the rows show the variant names,
+  and P15da's Change confirm preview shows them too.
+- AC11 The pages follow the loadout screen's layout, colours and fonts and fit the 1600x900 window and the smallest supported window without
+  overlap.
+- AC12 Test-build hooks drive the pages without a mouse (open a gun's page, create, equip, rename, delete), each logging a TFMENU line, for
+  evidence.
+
+Edge cases
+- The player deletes the variant the selected loadout uses while on its page: the loadout shows Default at once.
+- A name typed with characters the filter refuses: they are not entered.
+- The gun's page of a gun with no variants and no slot: only Default with Equip; Create greyed.
+- The selected loadout's slot holds another gun: Equip replaces it (today's placing rule) and the old gun's variant is cleared.
+- The Secondary TMP: its page works the same as a Primary's.
+
+Out of scope
+- Editing variants in a game; attachment point costs on the pages (attachments cost 0); drawing the ACOG (task 96).
