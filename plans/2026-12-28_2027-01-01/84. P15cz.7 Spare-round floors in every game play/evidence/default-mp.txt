@@ -1,0 +1,50 @@
+== selftest
+1847:tf_loadout_selftest: 470 passed, 0 failed
+== Default MP de_dust2 + 5 bots: TFLOADOUTTEST / floors
+TFLOADOUT floors-test case=a-m4a1-usp reserve=90 limit=90 PASS
+TFLOADOUT floors-test case=b-ak47-glock reserve=90 limit=90 PASS
+TFLOADOUT floors-test case=c-scout-elite reserve=90 limit=90 PASS
+TFLOADOUT floors-test case=d-galil-tmp reserve=90 limit=90 PASS
+TFLOADOUT floors-test case=e-mp5-glock reserve=190 limit=190 PASS
+TFLOADOUT floors-test case=f-m3-serbu reserve=56 limit=56 PASS
+TFLOADOUT floors-test case=g-xm1014-usp reserve=56 limit=56 PASS
+TFLOADOUT floors-test case=h-m4a1-2packs reserve=150 limit=150 PASS
+TFLOADOUT floors-test case=i-m3-1pack reserve=64 limit=64 PASS
+TFLOADOUT floors-test case=j-p90-fiveseven reserve=250 limit=250 PASS
+TFLOADOUT floors-test case=k-pickup reserve=130 limit=130 PASS
+TFLOADOUT floors-test case=l-melee-only-packs reserve=60 limit=60 PASS
+TFLOADOUT floors-test case=m-bot reserve=100 limit=-1 PASS
+TFLOADOUT floors-test case=n-ammo-box reserve=90 limit=90 PASS
+TFLOADOUTTEST multiplayer floors: ok
+TFLOADOUTTEST multiplayer full: ok
+TFLOADOUTTEST multiplayer serbu: ok
+TFLOADOUTTEST multiplayer ninemm-shared: FAIL the 9 mm carry limit is not 90
+TFLOADOUTTEST multiplayer beretta: ok
+TFLOADOUTTEST multiplayer change: ok
+TFLOADOUTTEST multiplayer mags-spawn: ok
+TFLOADOUTTEST multiplayer mags-shared: ok
+TFLOADOUTTEST multiplayer mags-limit: ok
+TFLOADOUTTEST multiplayer mags-pickup: ok
+TFLOADOUTTEST multiplayer mags-bot: ok
+TFLOADOUTTEST multiplayer packs-spawn: ok
+TFLOADOUTTEST multiplayer packs-shared: ok
+TFLOADOUTTEST multiplayer packs-nogun: ok
+TFLOADOUTTEST multiplayer packs-old-wire: ok
+TFLOADOUTTEST multiplayer packs-apply: ok
+TFLOADOUTTEST multiplayer packs-vip: ok
+TFLOADOUTTEST multiplayer round-setup: ok
+TFLOADOUTTEST multiplayer round-report: player=1 alive=1 items=weapon_glock18,weapon_knife,weapon_flashbang,weapon_m61, boxes=0 (before 0) equip-lines=65 (before 64)
+TFLOADOUTTEST multiplayer round-report: ok
+TFMAG spawn player=1 none
+TFMAG spawn player=1 none
+TFMAG floor player=1 type=556nato guns=0 spare=90
+TFMAG spawn player=1 type=45acp reserve=60 limit=60 bought=0 guns=weapon_hkusp
+TFMAG spawn player=1 type=556nato reserve=90 limit=90 bought=0 guns=weapon_m4a1
+TFMAG floor player=1 type=762x39 guns=0 spare=90
+TFMAG floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=9mm reserve=120 limit=120 bought=0 guns=weapon_glock18
+TFMAG spawn player=1 type=762x39 reserve=90 limit=90 bought=0 guns=weapon_ak47
+TFMAG floor player=1 type=762nato guns=0 spare=90
+TFMAG floor player=1 type=9mm guns=0 spare=120
+TFMAG spawn player=1 type=762nato reserve=90 limit=90 bought=0 guns=weapon_scout
+NOTE: the ninemm-shared FAIL above is my own test-edit slip (the MaxCarry( tmp ) == 90 check was changed to 120 by a replace); fixed in the fork before the PR, ninemm-shared passes in evidence/single-player.txt.
