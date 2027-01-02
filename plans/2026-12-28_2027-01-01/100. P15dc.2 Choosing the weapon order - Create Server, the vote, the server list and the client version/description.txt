@@ -1,0 +1,46 @@
+P15dc.2: Choosing the weapon order - Create Server, the vote, the server list and the client version (Must)
+
+Feature: F81 (P15dc.2) in features.md, section P15dc.
+Source: gun-game-order-p15dc/goal.md, APPROVED by the human 2027-01-01 (this task O10-O14; readings R2-R7 to confirm).
+Depends on: 99 (the host setting tf_gungame_order and the Sequential order).
+Single-player / multiplayer: multiplayer only (Create Server, the vote, the server list); single-player unchanged.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short match per case with bots; the PR also gets one real-build smoke run.
+
+User story: As a host and as a voter, I want to choose Sequential or Random for a Gun game match and see on the server list which one a server
+plays.
+
+Acceptance criteria
+- AC1 (O10, R6) Given Create Server with Team Deathmatch or Free For All and Sub game play Gun game or Random, then a row "Weapon order:
+  Sequential / Random" shows (hidden for Default and for the other game plays), Random the first time, remembered like the other rows, and used
+  for every map reached without a vote; a dedicated server sets tf_gungame_order in its config.
+- AC2 (O13, R4) Given the end-of-match vote's Play stage, when a voter picks the kind Gun game or Random under the Team Deathmatch (or Free For
+  All) tile, then an order row "Sequential / Random" shows under it (one per tile, same stage, same time); picking Default hides it.
+- AC3 (O13, R4) Given that tile wins and its kind resolves (now or at the map load) to Gun game, then the order with the most votes among the
+  tile's Gun game and Random voters wins (a voter with no kind counts Random, so he counts too; a voter with no order pick counts Random); a tie
+  is broken at random; no such voter: the host's setting.
+- AC4 (R4) Given a voter of a Gun game or Random kind, then he counts as voted for the early close only after picking an order too (as the kind
+  row works today).
+- AC5 (O13) Given a voted order, then it applies to the voted map only (the map after it uses the host's setting again); the result text reads
+  e.g. "Team Deathmatch (Gun game, Sequential)" / "Free for all (Random, Random)" or an equally clear wording the architect proposes.
+- AC6 (R5) Given every row shown at once (the Zombie kinds, both deathmatch kind rows, both order rows: up to 19 Play options), then the vote
+  screen stays readable at 1600x900 and at smaller windows; the Zombie kind row, the Team stage and the Weather stage work as today.
+- AC7 (O11, R2) Given the server list, then a Gun game server shows "Team Deathmatch (Gun game, Random)" / "Team Deathmatch (Gun game,
+  Sequential)" and the same for Free for all, with the order the match really plays; a Default match (chosen or drawn) keeps "Team Deathmatch" /
+  "Free for all".
+- AC8 (O12, R3) Given a Random sub game play that draws Gun game, then its announcement names the order ("Sub game play: Gun game
+  (Sequential)" / "Sub game play: Gun game (Random)"); the centre line on a new gun stays "New weapon: <name>" in both orders (no step counter).
+- AC9 (O14, R7) Given P15dc, then the build version and the minimum client version in tf_version.h are raised together (proposed 1.1.0, the
+  human names another number if he wants); a client built before P15dc is refused at connect with the existing version message; a P15dc
+  client joins.
+- AC10 Given bots, then they never vote.
+
+Edge cases
+- The host changes the setting during a match: it applies at the next map load.
+- A vote where nobody picks Team Deathmatch or Free For All: no order row is tallied; the host's setting stands.
+- A voted Random kind that draws Default at the map load: the voted order is not used and that map shows no order.
+- A server list entry from an older server (no order key): shows "(Gun game)" as today.
+
+Out of scope
+- The rules of the orders (task 99). Any change to the Zombie kind row or the weather stage.
