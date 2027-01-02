@@ -8,6 +8,10 @@
 
 An AI agent team (`product-owner` → `architect` → `developer`, each stopping at a human-approval
 gate) lives under `.claude/agents/`. It was modeled on the team in `D:\big-projects\configuration-service`.
+A fourth agent, `designer` (outside the pipeline), edits weapon v_ / p_ models in the human's Blender
+through the Blender MCP and compiles them in the skins folder (`D:\big-projects\tactical-force\skins`,
+which the other agents treat as read-only); it commits nothing to hl and hands the code side to the
+developer. It was modeled on `D:\big-projects\tactical-force\blender\.claude\agents\designer.md`.
 
 ## Conventions
 
