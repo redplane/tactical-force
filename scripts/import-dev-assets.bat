@@ -29,6 +29,7 @@ rem   TF_BERETTAM9_SOUND_DIR the Glock sound download folder sound\weapons\glock
 rem   TF_AK47_ADDON_DIR   the AK-47 download's Avto_Kalash_47 folder (holds models\v_ak47.mdl and p_ak47.mdl; the pack has no sounds, those come from CS_ROOT). Default: %USERPROFILE%\Downloads\avto_kalash_47\Avto_Kalash_47
 rem   TF_MAC10_ADDON_DIR  the MAC-10 download's normal-sling\V_models folder (holds 1_CSCZ\czero_addon\models and SOUNDS\czero_addon\sound\weapons). Default: %USERPROFILE%\Downloads\m10new2\normal-sling\V_models
 rem   TF_C4_ADDON_DIR   the C4 download folder "this_cannot_be_god_until_you_relea" (holds "original drop" with v_c4.mdl and p_c4.mdl, and sounder with c4_click.wav; P15d). Default: %USERPROFILE%\Downloads\this_cannot_be_god_until_you_relea
+rem   TF_SVD_SOUND_DIR the "svd_40923" download's SVD\sound\weapons\svd folder (cloth.wav, clipout.wav, cliptap.wav, clipin1.wav, back.wav, forward.wav; P15df.3, the new Dragunov model's six sounds). Default: %USERPROFILE%\Downloads\svd_40923 (1)\SVD\sound\weapons\svd
 rem   TF_DRAGUNOV_ADDON_DIR the Dragunov download's DRAGUNOV folder (holds Model-1, Sounds). Default: %USERPROFILE%\Downloads\_3860-\DRAGUNOV
 rem   TF_MP7_SOUND_DIR  the Counter Strike RED cstrike\sound\weapons\TFM_WPN folder (holds MP7-1.wav, the MP7 fire sound, P13f). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN
 rem   TF_PLAYER_MODEL_DIR the folder holding terror.mdl (the Counter-Strike player model, P12z). Default: %USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\models\player\terror
@@ -56,7 +57,7 @@ rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...), and the pinned P228 sounds of build_p228\sound\weapons\p228 (P15ca.13). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem   TF_REBUILT_DIR  the models this project rebuilt from the human's read-only skins folder (P15db.4): mp-7\p_mp-7.mdl with the scope_mount bone the ACOG is drawn on (the Galil models carry their own since P15db.7), made by scripts\assets\p15db4_mount_bones.py. Default: %ROOT%\.tools\p15db4-models (git-ignored; never committed). A missing file prints SKIP and the plain model stays.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in the total: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 518 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 523 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -103,6 +104,7 @@ if "%TF_M4A1_SOUND_DIR%"=="" set "TF_M4A1_SOUND_DIR=%USERPROFILE%\Downloads\_389
 if "%TF_SCOUT_SOUND_DIR%"=="" set "TF_SCOUT_SOUND_DIR=%USERPROFILE%\Downloads\scoutnew11\V_models\czero_addon\sound\weapons"
 if "%TF_MAC10_ADDON_DIR%"=="" set "TF_MAC10_ADDON_DIR=%USERPROFILE%\Downloads\m10new2\normal-sling\V_models"
 if "%TF_C4_ADDON_DIR%"=="" set "TF_C4_ADDON_DIR=%USERPROFILE%\Downloads\this_cannot_be_god_until_you_relea"
+if "%TF_SVD_SOUND_DIR%"=="" set "TF_SVD_SOUND_DIR=%USERPROFILE%\Downloads\svd_40923 (1)\SVD\sound\weapons\svd"
 if "%TF_DRAGUNOV_ADDON_DIR%"=="" set TF_DRAGUNOV_ADDON_DIR=%USERPROFILE%\Downloads\_3860-\DRAGUNOV
 if "%TF_MP7_SOUND_DIR%"=="" set "TF_MP7_SOUND_DIR=%USERPROFILE%\Downloads\Counter Strike RED\Counter Strike RED\Counter Strike RED\cstrike\sound\weapons\TFM_WPN"
 if "%TF_AR10_ADDON_DIR%"=="" set TF_AR10_ADDON_DIR=%USERPROFILE%\Downloads\ar_-10_ultra_pack\AR -10 Ultra Pack\cstrike
@@ -1032,13 +1034,12 @@ echo C4 skipped: a source is missing or differs; no C4 file installed
 rem ---- Dragunov (P13d). The model download is the third-party "Sovet Dragunov" pack (the human chose Model-1; no credits or licence file, the p_ / w_ names are www.csexe.ru: personal use, dev install only,
 rem never committed or copied). Its 8-bit fire sound is used (OQ-R2 alternative: the CS g3sg1-1.wav). The reload sounds, the dry-fire and zoom clicks, the select icons, the 7.62 HUD icon and the shell are from the
 rem Counter-Strike install, the reticle from the high resolution scopes pack, the pick-up pair is the Half-Life 9 mm clip (as the MP7 and P90 blocks).
-rem ALL-OR-NOTHING like the other weapon blocks: all 15 sources are checked (existence and SHA-256) first, only if all pass are the 15 files copied.
+rem ALL-OR-NOTHING like the other weapon blocks: all 14 sources are checked (existence and SHA-256) first, only if all pass are the 14 files copied (P15df.3: the download's p_g3sg1.mdl is no longer installed: the designer's p_dragunov.mdl comes from the skins folder only).
 rem The model plays three sounds from baked paths (weapons\g3sg1_clipout/clipin/boltpull.wav): the CS g3sg1_slide.wav is installed as g3sg1_boltpull.wav, the pack has none of them (OQ-D6).
 rem P15ar: the v_ model installed here is replaced by the human's (the "call :skin dragunov" line at the end); the human's model plays the same three baked weapons\g3sg1_*.wav paths.
 set G=%TF_DRAGUNOV_ADDON_DIR%
 set M3OK=1
 call :check "%G%\Model-1\v_g3sg1.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
-call :check "%G%\Model-1\p_g3sg1.mdl" a2002d6229429447c1ac898530cee217d33b73b17e0aa18272b2a71fee91456a
 call :check "%G%\Sounds\g3sg1-1.wav" 348e66206513cc03d5ea4fe03acf94a12d2b3832408666336b32d0c2d5f09e44
 call :check "%CS%\sound\weapons\g3sg1_clipout.wav" 523128273afaa928c151f46fe3f9f8d36d01bdb1fbc4118a7d80b64dea1ad1db
 call :check "%CS%\sound\weapons\g3sg1_clipin.wav" 17fa44af450550c7d4a530c93c727559f99ba328d49c7e86fe7c4872460f1aa0
@@ -1054,7 +1055,6 @@ call :check "%CSV%\w_9mmarclip.mdl" 85fb3214e606d12781f88847c116e59e9a3fe291ad33
 call :check "%CSV%\w_9mmarclipt.mdl" 9781029e78629e80ebdde1b61a34813fcdf551a337d158bd583d5513aef44016
 if not "!M3OK!"=="1" goto dragunov_skipped
 call :row "%G%\Model-1\v_g3sg1.mdl" "models\weapons\dragunov\v_dragunov.mdl" 94aeb0d1986a0674032066c46a066b5ee92cc0d430ea93a4da70f7f2e2491fab
-call :row "%G%\Model-1\p_g3sg1.mdl" "models\weapons\dragunov\p_dragunov.mdl" a2002d6229429447c1ac898530cee217d33b73b17e0aa18272b2a71fee91456a
 call :row "%G%\Sounds\g3sg1-1.wav" "sound\weapons\dragunov\dragunov.wav" 348e66206513cc03d5ea4fe03acf94a12d2b3832408666336b32d0c2d5f09e44
 call :row "%CS%\sound\weapons\g3sg1_clipout.wav" "sound\weapons\g3sg1_clipout.wav" 523128273afaa928c151f46fe3f9f8d36d01bdb1fbc4118a7d80b64dea1ad1db
 call :row "%CS%\sound\weapons\g3sg1_clipin.wav" "sound\weapons\g3sg1_clipin.wav" 17fa44af450550c7d4a530c93c727559f99ba328d49c7e86fe7c4872460f1aa0
@@ -1072,6 +1072,32 @@ goto dragunov_done
 :dragunov_skipped
 echo Dragunov skipped: a source is missing or differs; no Dragunov file installed
 :dragunov_done
+
+rem ---- Dragunov (SVD) sounds (P15df.3). The designer's new SVD v_ model (the CS:S conversion of the "svd_40923" pack, "call :skin dragunov" at the end) plays six sounds from its sequence events under
+rem weapons/dragunov/<role>_dragunov.wav: cloth, clipout, cliptap, clipin, boltpull, boltrelease (the old g3sg1_* sounds are no longer played by the model). The pack's folder name holds parentheses, which break the echo lines
+rem of :check / :row inside their if-blocks: the files are first copied to a plain temporary folder (single-line commands) and read from there. The five converted files go through :convert (16-bit PCM mono, the importer's own converter,
+rem whose output pins are below; cloth and clipin are byte-identical to the designer's copies); forward.wav is a plain row. ALL-OR-NOTHING like the Galil: the 6 sources are checked first, only if all pass are the 6 files installed.
+set "D=%TEMP%\tf-svd-src"
+if not exist "%D%" mkdir "%D%"
+if exist "%TF_SVD_SOUND_DIR%\cloth.wav" xcopy /y /q "%TF_SVD_SOUND_DIR%\*.wav" "%D%\" >nul
+set M3OK=1
+call :check "%D%\cloth.wav" 04c1ab3b10baafdaabf7d79f4053494d041f9e6297c3d3e9d39e6191fc95c76c
+call :check "%D%\clipout.wav" a42015d0735c3f667bcd672b612ea00d152d8abdeb2515109c504f1e6bb88da3
+call :check "%D%\cliptap.wav" 21f6c3763bd43ed389e3b119319119326e8dfda9fd93fa3d87ad277d4a23d8b0
+call :check "%D%\clipin1.wav" d67d46c3db2b02619984408204bcee1199f45ce33054d427992d37b1d6c4e0c0
+call :check "%D%\back.wav" 9596b901bb43240c5b4eac5ff3e322b48b3f8344fb9b4fb4a8b267da2dab2a10
+call :check "%D%\forward.wav" 77834e6637c15006ecfa9c69ba218501665e9470d46031486a1ed979a4dd0cdd
+if not "!M3OK!"=="1" goto svd_skipped
+call :convert "%D%\cloth.wav" "sound\weapons\dragunov\cloth_dragunov.wav" 04c1ab3b10baafdaabf7d79f4053494d041f9e6297c3d3e9d39e6191fc95c76c 4848b9cedcfc46a07397dd7130ea0e6bf336b9c6d98187c63c465196d4d14a77
+call :convert "%D%\clipout.wav" "sound\weapons\dragunov\clipout_dragunov.wav" a42015d0735c3f667bcd672b612ea00d152d8abdeb2515109c504f1e6bb88da3 77639aaeb2da65837fd45d5cc9821c442301c01faa89b1aa41525e9a4323026a
+call :convert "%D%\cliptap.wav" "sound\weapons\dragunov\cliptap_dragunov.wav" 21f6c3763bd43ed389e3b119319119326e8dfda9fd93fa3d87ad277d4a23d8b0 fc9fac6528e944df4d85fd8c995a100e3d8488e0574250c1b24f1ee889ee2981
+call :convert "%D%\clipin1.wav" "sound\weapons\dragunov\clipin_dragunov.wav" d67d46c3db2b02619984408204bcee1199f45ce33054d427992d37b1d6c4e0c0 33769587cf7f2e476563075c8a27a38d93c071da4e872a9ca83dd6b56a237b33
+call :convert "%D%\back.wav" "sound\weapons\dragunov\boltpull_dragunov.wav" 9596b901bb43240c5b4eac5ff3e322b48b3f8344fb9b4fb4a8b267da2dab2a10 89ef4891fd25de5df199666137d716a99d9b88f24d52d26e9301139146802624
+call :row "%D%\forward.wav" "sound\weapons\dragunov\boltrelease_dragunov.wav" 77834e6637c15006ecfa9c69ba218501665e9470d46031486a1ed979a4dd0cdd
+goto svd_done
+:svd_skipped
+echo Dragunov ^(SVD^) sounds skipped: a source is missing or differs; no new Dragunov sound installed
+:svd_done
 
 rem ---- The Counter-Strike player model (P12z): a single file, so no all-or-nothing group. Third-party (personal use, dev install only, never committed).
 rem The destination keeps CS's layout (models\player\terror\terror.mdl) because the engine's multiplayer rule draws models\player\<model key>\<model key>.mdl: a documented exception
@@ -1381,7 +1407,7 @@ call :skin famas-g2
 rem 2026-12-08 (P15an): the MAC-10 v_ and p_ models on the named 11-animation set (build_mac10\{v,p}_mac10.mdl installed as {v,p}_mac-10.mdl, right-handed, no suppressor), over the download's models above.
 rem An install of an older build keeps its mac10\ folders, unused. The model plays weapons\mac10_clipout, mac10_clipin, mac10_boltpull, holster-1 and dryfire_pistol from baked paths (installed above).
 call :skin mac-10 mac10
-rem 2026-12-09 (P15ar): the Dragunov v_ model on the named 11-animation set (build_dragunov_dragunov.mdl), over the download's Model-1 v_ model above; the skins folder has no p_dragunov.mdl, so that line prints SKIP and the download's p_ stays
+rem 2026-12-09 (P15ar): the Dragunov v_ model on the named 11-animation set (build_dragunov_dragunov.mdl), over the download's Model-1 v_ model above; P15df.3: the skins folder now holds v_ and p_ dragunov (the designer's new models, no scope, the bolt locked back when empty), both installed by that line
 call :skin dragunov
 rem 2026-12-09 (P15as): the knife v_ and p_ models on the 6-animation melee set (build_knife\{v,p}_knife.mdl); a knife has no old model, so a missing skins folder prints SKIP and no knife model is installed
 call :skin knife
@@ -1510,7 +1536,7 @@ call :row "%HS%\hretreat\sorry1.wav" "sound\hostage\hretreat\sorry1.wav" 50be6c2
 call :row "%HS%\hretreat\sorry2.wav" "sound\hostage\hretreat\sorry2.wav" a5ae9d6a4bc54454fa3c7f2c8f4920f2b71ff3b3441f30430cfaad493bb43c42
 call :row "%HS%\hretreat\sorry3.wav" "sound\hostage\hretreat\sorry3.wav" b505fd1508a7b55bdea8800ab891f0f46bd2c84f5007fd4698e2a0f8c2de16ed
 
-echo import-dev-assets: %COPIED% of 518 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 523 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
