@@ -1,0 +1,63 @@
+P15db.7: The ACOG at its true size on the Galil (Must)
+
+Feature: F83 (P15db.7) in features.md, section P15db.7 (a follow-up of P15db, F74-F79, all merged).
+Source: the human's bug report, 2027-01-02: "the ACOG scope was shrunk into the Galil's Picatinny tiny rail. So the designer agent must edit
+the Galil model to make the ACOG not shrunk on the weapon." Architect findings and design: architecture-design.md in this folder.
+Depends on: 96 (P15db.4, the ACOG drawn on the gun) and 98 (P15db.6, acceptance), both merged.
+Two parts in order: the designer edits the Galil models (in the skins folder, nothing committed to hl), then the developer installs them and
+does the game side (hl and the fork).
+Single-player / multiplayer: both (the ACOG is drawn the same in both).
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+one short run per view, no repeat batches; one real-build smoke run. Screenshots judged by eye against the other ACOG guns (visual-tuning
+rule).
+
+What is wrong (the architect's findings, accepted)
+- Nothing scales the ACOG. On the Galil the mount point of the ACOG was placed by a script about 0.5 u above the rail; in first person the fit
+  row then pushed the ACOG down 1.5 u, so it sinks about 1 u into the rail and the top cover hides its lower half: it looks shrunk. In third
+  person the ACOG floats about 0.3 u above the rail. The other five ACOG guns (MP5, MP7, TMP, M4A1, SG 552) are seated correctly.
+
+Decisions of the human (2027-01-02, all the defaults of the architect's Q1-Q3)
+- D1 (Q1) The Galil's rail stays as it is; only the mount point moves (onto the rail top).
+- D2 (Q2) The Galil's rear aperture sight stays as it is for now (no fold-down, no hiding when an ACOG is mounted).
+- D3 (Q3) The ACOG keeps its one true size on every gun (no per-gun scale). Looking slightly smaller on the Galil (about 15 % of the gun's
+  length, against about 20 % on the M4A1) is acceptable for now.
+
+User story: As a player, I want the ACOG on my Galil to sit on the rail at its full size, like on the other ACOG guns, so the variant looks
+right in my hands and in everybody else's view.
+
+Acceptance criteria
+- AC1 (seat) Given a Galil with the ACOG, then the ACOG's clamp sits on the rail top within 0.02 u (neither sunk into it nor floating above
+  it), with its whole body visible: in first person (idle, draw and reload), in third person in hand (right side and behind-right), on the
+  back and on the floor.
+- AC2 (the fix is in the model) The Galil's v_ and p_ models carry the mount point on the rail top on the rail's centre line, as the other five
+  ACOG guns do; the Galil's fit rows become zero or a small nudge (at most 0.3 u per axis and 3 degrees). Nothing else on the Galil models
+  moves: the gun mesh, the rail, the rear sight, the animations, the muzzle and shell points, the other mount points and the Galil's view
+  settings stay as they are.
+- AC3 (preview and comparison) The designer's preview (the ACOG on the new mount point, first-person camera and a side view, before and after)
+  is shown to the human beside the M4A1 and the SG 552 with their ACOG and approved before the models are exported; the game screenshots of
+  AC1 are shown beside the M4A1 and the SG 552 in the same views (and the MP7 in third person, whose seat is re-checked on screenshot).
+- AC4 (never scaled) The ACOG is drawn at its one true size on every ACOG gun; no scale is added anywhere (model, data file or code) (D3).
+- AC5 (self-tests) New test-build self-tests pass: every ACOG gun's fit rows are only small nudges; every installed ACOG gun model seats the
+  ACOG on its rail (within the test's tolerance) and draws it unscaled; the existing attachment self-tests keep passing unchanged
+  (tf_attach_selftest: 0 failed).
+- AC6 (zoom unchanged) The ACOG zoom on the Galil works as before (the overlay like the AUG A3's, zoom out on reload): one shot in
+  single-player and one in multiplayer.
+- AC7 (no other gun changes) The other five ACOG guns look exactly as before (screenshot comparison in first and third person).
+- AC8 (smoke) One real-build smoke run passes (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC9 (documents) TACTICAL_FORCE.md "Weapon variants and the ACOG (P15db)" gets the rule: the mount point sits on the rail top, a fit row is
+  only a nudge. The same sentence in CLAUDE.md, the agents' "Project wiring - hl" blocks and the designer agent's rules is proposed to the
+  human and changed only after he approves it.
+
+Edge cases
+- A dropped ACOG Galil, picked up by another player: seated the same on the floor and in the new holder's hands.
+- A ghost's faded ACOG Galil: seated the same, faded with the gun.
+- The kill cam and a spectator (first and third person): seated the same as live.
+- If the designer's measure on the mesh disagrees with the architect's starting numbers, the mesh wins (the rule is "on the rail top on the
+  centre line"); a fit-row correction larger than the nudge limit goes back to the designer, not into the data file.
+
+Out of scope
+- A new or taller rail on the Galil (D1); the rear aperture sight (D2, a separate task if the human asks later); a per-gun ACOG scale (D3).
+- Any change to the ACOG models, to how attachments are drawn, or to the other five guns' models.
+- Third-party models are never committed; the designer's models stay in the skins folder and reach a dev install only through
+  scripts\import-dev-assets.bat.
