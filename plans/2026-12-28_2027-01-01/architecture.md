@@ -547,6 +547,170 @@ None (20 of 20 answered; N1-N12 are within the approved defaults and can be chan
 | 37 | P15cs.5 Nemesis in Create Server, the vote, the server list and Mix | 33 | done |
 | 38 | P15cs.6 Acceptance and documents | 33-37 | done |
 
+## P15cw: Zombie knockback, spare rounds and the infection drop (human 2027-01-01)
+
+The human's request (verbatim): "in zombie game play: - Weapon knock back is too weak, I want to increase the knockback power by 50% and the
+distance of knockback by 25% - The rifle which uses 5.56 and 7.62 should give player 90 backpack ammo instead of 60 (2 mags) - 9mm will give
+player 120 backpack ammo". Answers the same day (verbatim): "Q1. Push back more, shotguns must have stronger push back than smg, rifle, ...
+Q2. Yes Q3. 80%, not half Q4. Yes, 5.56 is applied to all Q5. Yes Q6. Yes Q7. Yes Q8. Yes. In addition, for classic zombie game play, instead
+of stripping user weapon when he is infected, drop the weapons like default game play". It came straight to the architect; the task
+descriptions were drafted by the architect (no product-owner pass); `features.md` is not updated (product-owner owned).
+
+### 1. Stack, data, API, configuration
+
+Stack unchanged. No database, no network message, no cvar, no profile or wire change, `tf_version.h` unchanged. Multiplayer only (a Zombie
+match is multiplayer only).
+
+### 2. Module map (fork `redplane/PrimeXT`)
+
+- `game_shared/tf_knockback` (pure): x 1.5 shove, 0.3125 s stagger, a per-gun-kind bullet table (`GunShove`, keyed by `tf_magazines::Kind`),
+  `ShoveIn::gun`; `game_shared/tf_zombie_class` Nemesis `shoveScale` 0.8; `server/tf_zombie_server::Shove` passes the attacker's gun kind.
+  Task 65.
+- `game_shared/weapons/tf_magazines` (pure): `Context`, `SpareFloor` (by ammo type), `TypeSpareAfter`; `server/tf_magazines_server` passes
+  `tf_zombie_server::MatchOn()` as the context in `GiveSpare` and `BeforeNewGun`. Task 66.
+- `server/player` `TF_DropLoadoutWeapons` (the death drop, shared); `game_shared/tf_zombie_rules` `ZombifyCause`, `DropsWeaponsOnZombify`;
+  `server/tf_zombie_server::Zombify` drops before it strips. Task 68.
+
+### 3. Decisions (approved by the human 2027-01-01: "Approve all")
+
+- Task 65: Q1a shotgun scale 1.75 (full at 60 damage per pull); Q1b sniper 1.2 / rifle and marksman 1.0 / SMG 0.9 / pistol 0.8; Q1c per
+  pull (pellets summed); Q1d the same 0.3125 s stagger for every kind; nemesis 0.8, never staggered; the P15cp.4 / nemesis 0.5 tests change.
+- Task 66: Q4b the 7.62 NATO Scout and Dragunov get 90. Addition (verbatim): "In addition, for gauge, by default, they should be given by 56":
+  read as Zombie only, a floor of 56 for the 12-gauge type (M3, XM1014, Serbu), like the 9x19 rule.
+- Task 68: Q9 infection and the first zombies of a Classic round drop, Survivor and Nemesis do not; Q10 exactly the death drop; Q11 a pin-out
+  grenade goes back in; Q12 no extra box limit.
+
+### 4. Task order and status
+
+| # | Task | Depends on | Status |
+|---|---|---|---|
+| 65 | P15cw.1 Stronger and longer zombie knockback, shotguns hardest | - | ready (approved) |
+| 66 | P15cw.2 More spare rounds in a Zombie match | - | ready (approved) |
+| 68 | P15cw.4 An infected human drops his weapons | - (66 for the pick-up limit) | ready (approved) |
+| 67 | P15cw.3 Acceptance and documents | 65, 66, 68 | ready after 65, 66, 68 |
+
+## P15cz: Gun game, a sub game play of Team Deathmatch and Free For All (human 2027-01-01)
+
+Source: `gun-game-p15cz/goal.md` (G1-G19 approved, readings R1-R4 approved with the task division, reply "Approve", 2027-01-01),
+`features.md` section P15cz (F58-F63), tasks 77-82. Code read at PrimeXT `tf-base-481` (`0efa53e3`). Designs: the `architecture-design.md` of
+folders 77-82. **Follow-up 2027-01-01** (human reply "Approve"): decisions G20-G23 and readings R5-R12 as proposed in the goal, features F65
+(P15cz.7, task 84: the P15cw.2 spare-round floors in every game play) and F66 (P15cz.8, task 85: bots slash and stab in every game play);
+designs of folders 84 and 85; 77, 79, 80 and 82 updated to match.
+
+### 1. Stack, data, API, configuration
+
+Stack unchanged. No database, no profile or loadout wire change, `tf_version.h` unchanged. Gun game is multiplayer only (Team Deathmatch and
+Free For All do not exist in single-player); tasks 84 and 85 reach every game play (84 single-player too; 85 every game play with bots). New server cvars: `tf_deathmatch_type` (`default` | `gungame` | `random`, `FCVAR_SERVER`, default
+`default`; `random` from task 79), the one-shot `tf_deathmatch_type_vote` (task 79), the published `sv_tf_deathmatch_type` (task 79); menu
+cvar `ui_tf_cs_deathmatch_type` (archived, task 79). Test build only: `tf_dev_gungame_force`, `tf_dev_gungame_roll`, `tf_test_gungame`;
+`tf_dev_bot_stab`, `tf_dev_bot_stab_force`, `tf_test_botstab` (task 85); the stage `tf_test_loadout floors` (task 84).
+Network: the `TFVote` Play stage grows from 9 to 15 options and gets a three-part context (task 79); no new user message (the notes use
+`UTIL_HudMessage` and the chat note path).
+
+### 2. Module map (fork `redplane/PrimeXT`; `game_shared` is pure and checked by the client self-tests)
+
+- `game_shared/tf_deathmatch_type.{h,cpp}` (new, task 77; Random added by 79): the sub game play enum, words, labels, display labels,
+  `AppliesTo( Mode )`, the Random roll. Compiled into the server, the client and the menu DLL (like `tf_zombie_type`).
+- `game_shared/tf_gungame_rules.{h,cpp}` (new, task 77; 78 adds `PickupRefused`): the gun pool from the loadout catalogue, the no-repeat
+  draw, the kill verdict (which kills count, the cap at limit - 1, the knife finish, the knife-stage entry), the knife-stage test.
+- `server/tf_gungame_server.{h,cpp}` (new, task 77; 78, 79, 81 extend it): the host setting and the match type per map load, the spawn
+  equip (knife + one gun, or knife only), the deferred re-rolls and knife-stage strips applied in `Frame()`, the refusals (78), the Random
+  announcement (79), the centre lines and chat notes (81), the test-build tools and `tf_test_gungame`.
+- `server/gamerules/tf_mode.h`: `ITfGameMode::PlayerKilled` gains the inflictor; new `GunGameStanding`. `tf_tdm_mode.cpp`,
+  `tf_ffa_mode.cpp`: the kill verdict in Gun game, `AllowsLoadoutChange`, `PickupBanned` (78).
+- `server/tf_magazines_server`: `BeginGunGame` (the carry limit reset per roll, bots included; the rolled gun's spare is the shared rule's).
+- Task 84: `game_shared/weapons/tf_magazines` (the floor without a `Context`: `SpareFloor( ammo )`, `TypeSpareAfter( fromGuns, gun )`),
+  `server/tf_magazines_server` (no Zombie switch), `game_shared/weapons/tf_ammo_packs` (`GunRowSpare`, `GunRowSpareText`),
+  `menu/tf_loadout_menu.cpp` (the gun row).
+- Task 85: `game_shared/bot/tf_bot_melee.{h,cpp}` (new, pure: `JudgeStab`, `DecideMeleeButtons`), `server/bot/tf_bot_brain.cpp`
+  (`MeleeFightStep`), `server/bot/tf_bot_ghost_run.cpp`, read-only queries `tf_shield_server::MeleeShieldQuery`,
+  `tf_zombie_server::WouldInfect`, new stage file `server/bot/tf_bot_stab_test.cpp`.
+- `server/tf_loadout_server.cpp`, `server/bot/tf_bot_manager.cpp`: the spawn path hands a Gun game match to `tf_gungame_server`.
+- Task 79: `game_shared/tf_map_vote`, `server/tf_map_vote_server`, `menu/tf_vote_menu.cpp`, `game_shared/tf_create_server`,
+  `menu/tf_create_server_menu`, `game_shared/tf_handshake`, `server/tf_handshake_server`, `multiplay_gamerules.cpp` (`ChangeLevel`).
+- Task 80: `game_shared/bot/tf_bot_gungame.{h,cpp}` (new, pure: the rush target and the strafe), `server/bot/tf_bot_gungame_run.cpp`
+  (new), `server/bot/tf_bot_brain.cpp`, `server/bot/tf_bot_perception.cpp`, `server/bot/tf_bot_manager.cpp`.
+- Self-tests: `client/tf_gungame_selftest.cpp` (new command `tf_gungame_selftest`), `client/tf_map_vote_selftest.cpp`,
+  `client/tf_create_server_selftest.cpp`, `client/tf_handshake_selftest.cpp`, `client/tf_bot_selftest.cpp`, server `tf_test_gungame`.
+
+### 3. Cross-cutting
+
+- **No weapon change inside the weapon code.** A re-roll or a knife-stage strip never runs inside a weapon's attack (a shot that kills
+  removes its own gun: a use-after-free). Kills only queue work; `tf_gungame_server::Frame()` applies it at the start of the next server frame
+  (`CHalfLifeMultiplay::Think`, before any player thinks), so the new gun is in hand one frame (about 10-16 ms) after the kill.
+- **State, not events, for the knife stage.** Every frame a living player whose standing is at limit - 1 and who still carries a gun is
+  stripped to the knife. This covers the team entry (living members at once), a joiner (R2), the test-build score tools and a multi-kill.
+- **One equip routine.** Spawn, re-roll and knife stage all call the same re-equip (strip everything, reset the carry limits, give the knife,
+  then the gun and its spare magazines inside a grant scope, select the gun instantly), so no weapon is ever left half-switched.
+- **Bots follow the same rules.** The bot spawn kit, the unlimited-reserve refill, the armour and grenade rolls and the pick-up walks are
+  off in a Gun game match; bots are carry-limited like humans there (an exception to "a bot keeps the full reserve", named by G15 / G18).
+- **One spare rule (G23, task 84).** Every spare amount (spawn, pick-up, Gun game roll, the loadout screen) comes from
+  `tf_magazines::TypeSpareAfter`, which floors 5.56 NATO / 7.62x39 / 7.62 NATO at 90, 9x19 at 120 and 12-gauge at 56 in every game play and
+  in single-player; only `Limited` players get it (humans; bots only in Gun game, R7). A Gun game roll resets the type sums first, so the
+  floor never piles up over rolls (77 D1.13).
+- **One bot melee rule (G20, task 85).** Every melee attack a bot makes goes through `tf_bot_melee::DecideMeleeButtons`: the slash, or a stab
+  when `JudgeStab` says one stab kills the current target (the server's own damage order and multipliers); a started stab is finished,
+  never cancelled; the bot keeps moving.
+- **Logs (both builds):** `TFGUNGAME type|equip|roll|kill|knife-stage|refuse|note|announce|carry ...`, `TFVOTE deathmatch-type`,
+  `TFBOTGG rush|botgun`, `TFMAG floor` (84, was `TFMAG zombie-floor`), `TFBOT stab` / `TFBOT stab-step` (85). Self-tests and dev tools only
+  in the test build.
+
+### 4. Decisions taken by the architect (within the approved G1-G19 and R1-R4)
+
+- D-GG1: the knife kill is the existing kill-mark rule (`inflictor == killer` and a melee weapon in hand), moved into the header of
+  `tf_kill_mark_server` so both features use one rule.
+- D-GG2: the pool is built from the loadout catalogue rows of the Primary and Secondary slots whose registry class is a gun (pistol,
+  shotgun, rifle, marksman, sniper, SMG): 26 guns today (17 Primary without the shield, 9 Secondary).
+- D-GG3: the "no repeat" memory is per player slot and survives death and the knife stage; cleared at map load and disconnect.
+- D-GG4: on an `fy_` / `aim_` map (reachable only with `tf_mode tdm|ffa` by hand; Create Server and the vote never offer them for TDM / FFA)
+  the human's melee-only map rule wins: knife only, logged `why=melee-only-map`.
+- D-GG5: the "Knife only: one kill to win" centre line also shows at every knife-only respawn (the chat note stays once per entry).
+- D-GG6: a knife-stage bot follows its rush target's server position (as the zombie bots do), a narrow exception to the roam modes' "no
+  Server follow" (P15bc.2 D2), allowed by the 2026-12-03 rule that bots may know hidden positions.
+- D-GG7: an older client (built before P15cz) cannot decode a Play stage with 15 options and sees no Play stage (the Map stage and the rest
+  work). No capability flag: every player runs the same build (tf_version 1.0.0). Accepted by the human (G21: "Update client").
+- D-GG8 (task 84): the `tf_magazines::Context` switch is removed rather than kept with both values floored; the amounts keep the P15cw.2
+  numbers (no double floor in a Zombie match). `OnGunRemoved` (no caller since P15cv) is made floor-consistent.
+- D-GG9 (task 84, R8): the loadout row shows "N spare rounds" (with "(shared)" when the Primary and the Secondary share the type) only when
+  the floor raises the type's total; otherwise today's "N spare magazines". `GunRowText` is kept; new `GunRowSpare` / `GunRowSpareText`.
+- D-GG10 (task 85, R10): the one-hit prediction reproduces the server's order (hand Def, x 1.2 bot bonus, x 1.5 ghost rear, shield, infection,
+  armour 90 %, the integer truncation of `CBasePlayer::TakeDamage`) at the strike distance (the reach clamped to 16-48 u); a test-build
+  stage compares it with the dealt damage.
+- D-GG11 (task 85, AC5): the judgement is made at the wind-up start and the stab is finished (release in reach, or after 0.5 s in the Hold,
+  or at once when the target is gone or beyond 160 u); never a cancel, never a stop: the rule only sets the buttons.
+
+### 5. Questions
+
+Answered 2027-01-01 (human "Approve"):
+- **Q-GG1 -> G20:** bots slash and stab in every game play, preferring a one-hit-kill stab (task 85; replaces the 2026-12-09 never-stab rule).
+  Task 80 builds no attack rule.
+- **Q-GG2 -> G21:** accepted; older clients must update (D-GG7).
+- **Task 79's test changes -> G22 / R5:** the four `tf_map_vote_selftest` checks change from 9 to 15 options. Task 79 is unblocked.
+
+Open (for the human; defaults proposed, the designs follow the defaults):
+- **Task 84, existing test changes (AC13 asks for the list):** `TestZombieSpareRounds` -> `TestSpareRoundFloors` (the two checks that pin the
+  Zombie-only context removed), the outside-Zombie values of `tf_test_zombie ammo`, and the expected values of 14 `tf_test_loadout` stages
+  (60 -> 90, 100 -> 120, 75 / 90 -> 120, 15 / 21 / 24 / 39 -> 56, with packs on top). All are G23's arithmetic. **Default: confirm.**
+- **Task 85, existing test changes (AC7 asks for the list):** the comment and the `static_assert` message of `TestBotMelee` ("a bot never
+  stabs"), and `tf_test_melee botreport`'s `stabs == 0` -> "no flesh stab that left the target alive". **Default: confirm.**
+
+### 6. Task order and status
+
+| # | Task | Depends on | Status |
+|---|---|---|---|
+| 77 | P15cz.1 Gun game rules - random guns and the knife stage | - | ready |
+| 84 | P15cz.7 Spare-round floors in every game play | - | BLOCKED: existing test changes listed (awaiting the human's OK, default confirm); may run in parallel with 77 |
+| 85 | P15cz.8 Bots slash and stab in every game play | - | BLOCKED: existing test changes listed (awaiting the human's OK, default confirm); may run in parallel |
+| 78 | P15cz.2 No loadout extras, pick-up or drop in Gun game | 77 | ready after 77 |
+| 79 | P15cz.3 Choosing Gun game - Random, Create Server, the vote and the server list | 77 | ready after 77 (G21, G22 answered) |
+| 81 | P15cz.5 Gun game notes on the HUD and in chat | 77 | ready after 77 |
+| 80 | P15cz.4 Bots in Gun game | 77, 78 | ready after 78 (the attack is 85's rule; not a dependency) |
+| 82 | P15cz.6 Acceptance and documents | 77-81, 84, 85 | ready after all of them |
+
+The developer starts with 77 (ready now). 84 and 85 touch other files (the spare rule, the bot melee glue) and can be built in parallel once
+the human confirms their test lists; whichever of 77 / 84 and of 80 / 85 merges second shows the combined case (floored roll; knife-stage
+stab).
+
 ## P15dc: Gun game - the gun is kept on respawn, and a weapon order Sequential / Random (human 2027-01-01, approved 2027-01-02)
 
 Source: `gun-game-order-p15dc/goal.md` (O1-O16 answered 2027-01-01; features F80-F82 and readings R1-R9 approved 2027-01-02, "approve"),
@@ -566,3 +730,21 @@ P15dc is refused at connect.
 ### 2. Module map (fork `redplane/PrimeXT`)
 
 - `game_shared/tf_gungame_order.{h,cpp}` (new, task 99): the order enum (Sequential, Random), words, labels, `FromWord` / `FromSaved`.
+
+## P15dd: the AWP without a scope and with the ACOG, a crosshair on every gun, 15 % slower zoomed (human 2027-01-02, approved)
+
+Goal and decisions: `awp-acog-crosshair-p15dd/goal.md` (D1-D10, Q1-Q3, R1-R5). Tasks 103-106, designs beside each `description.txt`.
+
+- **Crosshair (103):** the hip exception is removed at its three places (`tf_scope::ScopeDef::hideHipCrosshair`, `crosshair_math::VisState::hipHidden`,
+  `tf_weapon_registry::HidesHipCrosshair`); `HidesCrosshair` (Equipment, Shield) is the only class rule; zoomed -> the reticle as today; observers see
+  no crosshair for any weapon (unchanged).
+- **Zoomed speed (104):** one pure rule `tf_speed::ZoomedSpeed( unzoomed ) = max( unzoomed x 0.85, 68.75 )`, applied as a penalty
+  (`tf_speed::ZoomPenalty`) through a non-virtual `CBaseWeaponContext::ExtraSpeedPenalty()`; who is zoomed is the virtual `SlowsAsZoomed()`
+  (`CScopedWeaponContext`: `IsZoomed()`, `CBasePlayerGun`: `IsMountZoomed()`, the test-build meter: false). `kScopeZoomExtraPenalty` and
+  `tf_attach_zoom` are removed. Server and client prediction share the code.
+- **AWP (105):** `CAWPWeaponContext` derives from `CBasePlayerGun` (the M4A1 pattern), its `tf_scope` row is removed, it is the seventh `kSupport`
+  row of `tf_weapon_attach`, so the ACOG zoom is the AUG A3's by `ScopeFor`. Accuracy: new AWP tiers (Q1), the Scout keeps the old ones
+  (`kSniperScopeBest` / `Worst`), NPCs keep today's AWP profile (`tf_accuracy::NpcProfile`, D8); the tier follows the mounted zoom through
+  `tf_scope::TierFollowsZoom` (table `{ WEAPON_AWP }`), used by the shot and the client crosshair alike. Bots ask `CBasePlayerGun::CanZoomNow()`
+  instead of the weapon class before waiting for a zoom. Weight 6.5 kg; the speed calibration constant stays 7.0 kg.
+- **Data / API / env:** no database, no new message, no new environment variable; `weapon_data_t.iuser3` of the AWP no longer carries a resume flag.

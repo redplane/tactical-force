@@ -1,0 +1,64 @@
+P15dd.3: The AWP without a scope, with the ACOG (Must)
+
+Feature: F86 (P15dd.3) in features.md, section P15dd.
+Source: awp-acog-crosshair-p15dd/goal.md, APPROVED by the human 2027-01-02 (D1-D9, Q1, R1-R3).
+Depends on: 103 (crosshair rule), 104 (zoomed speed rule).
+Single-player / multiplayer: everything a human does the same in both (variants, Equip, drawing, zoom, accuracy, weight, drop / pick-up,
+save / load); bots, Gun game and the per-map pool multiplayer only.
+
+User story: As a player, I want the AWP plain on its new model by default and zoomable with an ACOG variant exactly like the AUG, so that I
+choose between a light unscoped AWP and an ACOG AWP.
+
+Acceptance criteria
+Models and fit
+- AC1 The new AWP v_ and p_ models (the designer's build, D:\big-projects\tactical-force\skins\build_awp\) are installed by
+  import-dev-assets.bat and never committed; the v_ model holds the named 11-animation set; neither model shows a scope; both carry the
+  scope_mount point.
+- AC2 The AWP's back and ground rows are re-fitted to the new p_ model and judged on screenshots (right side and behind-right on the back;
+  standing view and close side view on the floor); its ACOG mounts rows (view and player) are fitted and judged on screenshots (the ACOG seated on
+  the rail, at its true size).
+
+The Default AWP
+- AC3 A Default AWP has no zoom: the right button does nothing; it shows the dynamic crosshair (task 103).
+- AC4 Its accuracy, standing and settled, is 75 % on the AWP scale (accuracy = 1 - spread / 0.25; spread 0.0625); the other tiers as in the
+  goal's Q1 table (ducking 75 %, moving 62 %, right after a shot 69 % / 72 % / 47 %, air spread 0.875); settle timing and sustained-fire row
+  unchanged.
+- AC5 It weighs 6.5 kg (today 7.0 kg); its run speed is about 123.2 u/s.
+
+The ACOG AWP
+- AC6 The AWP is the seventh ACOG gun: its Variants page offers Create with the Scope slot and the ACOG; the ACOG costs 0 points and adds
+  0.45 kg (6.95 kg, about 121.5 u/s not zoomed); wire v6, the server checks, drop / pick-up (a dropped AWP keeps its ACOG, not the variant name),
+  single-player save / load, drawing in hand, on the back, on the floor, in the kill cam and for spectators (in-eye too), faded with a ghost's
+  gun, all as for the six P15db ACOG guns.
+- AC7 Its zoom is exactly the AUG A3's (zoom, overlay, sound, the right button toggles, the zoom ends on reload, holster and death) and it stays
+  zoomed after a shot (today's unzoom-and-resume is gone, R2).
+- AC8 Zoomed, its accuracy standing and settled is 85 % (spread 0.0375); the other tiers as in the goal's Q1 table (ducking 85 %, moving 72 %,
+  right after a shot 79 % / 82 % / 57 %, air 0.85); unzoomed it is the Default AWP's accuracy.
+- AC9 Zoomed, it runs at 0.85 x its unzoomed speed (about 103.2 u/s, task 104 rule).
+
+Profiles
+- AC10 A saved loadout with the AWP loads as a Default AWP; nothing is converted to an ACOG variant (R3); an old client with an AWP still plays.
+
+Bots, Gun game, NPCs
+- AC11 The per-map pool gets one AWP ACOG variant; a bot given the AWP, and a Gun game roll of the AWP (human or bot), draw Default or ACOG with
+  equal chance; the centre line reads "New weapon: AWP (ACOG)" for the ACOG one; a kept gun respawns with the same variant (D7).
+- AC12 A bot with a Default AWP fires it unzoomed and never holds fire waiting for a zoom it cannot have (every place a bot checks for the zoom
+  knows whether its gun can zoom); a bot with an ACOG AWP zooms like with the AUG A3; the hostage long-hall sniper role (H154) works with either
+  (the logs show both).
+- AC13 A single-player NPC with an AWP keeps its sniper spread (D8).
+
+Unchanged rules (R1)
+- AC14 The AWP stays a sniper rifle for the as_ ban, the Ghost Special Force ban, the magazine kind (2 spare magazines), the armour ratio 1.95,
+  the ballistics row, the loadout cost and the sustained-fire row; a rule that clears the AWP clears its ACOG.
+
+Tests
+- AC15 Self-tests updated and passing: the attachment table counts 7 guns, the AWP has no built-in scope row, the accuracy tiers, the weight,
+  the installed models hold the animation set and the scope_mount, the fit rows exist.
+
+Edge cases
+- An AWP picked up from the floor with an ACOG by a player whose loadout held a Default AWP: he gets the ACOG one as dropped.
+- Switching weapons while zoomed with the ACOG AWP: the zoom ends, the speed returns.
+- A server older than P15db with an ACOG AWP loadout: refused at connect (the P15db rule).
+
+Out of scope
+- A sniper-scope attachment (D9); changes to the Scout, AR-10, Dragunov, AUG A3 scopes; tf_version.h.

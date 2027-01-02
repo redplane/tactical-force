@@ -1,0 +1,71 @@
+P15cx.1: Hostages run to a rescue zone they see (Must)
+
+Feature: F50 (P15cx.1) in features.md, section P15cx.
+Request (human 2027-01-01, verbatim): "As I inspected in previous games, I didn't see hostages ran to hostage rescue zone. When they see the
+hostage rescue zone (normally the hostage rescue zone is invisble, but they can be measured), with 50m, hostages can decide to run to rescue
+zone if it is safe."
+Source: hostage-rescue-p15cx/proposal.md, ALL QUESTIONS ANSWERED and APPROVED by the human 2027-01-01 (sections 5 and 5b); hostage decisions
+H144-H147 (this task). The later decision wins over H1-H134.
+Depends on: none.
+Needed by: 73.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: the rule is the same in a Ghost match; ghosts count as Rebels for every "Rebel" check below.
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; the one real-build smoke run for the batch is in task 73.
+
+User story: As a player in a hostage round, I want a hostage that can see a rescue zone close by to run into it when it is safe, so that
+hostages really run to the zones in real games and Special Force can win by bringing hostages near a zone.
+
+Decisions
+- H144 (replaces H105, the route reach 80 / 50 / 30 m) A hostage runs to a zone it SEES: a line of sight from its eyes to any point of the zone
+  (the brush's box, the 128 u box of a point zone, the 4 m circle round an info_player_start) and at most 50 m in a straight line to the
+  nearest point of that zone. The run then walks the hostage route, which must exist and be at most 75 m long (a zone seen across a wall with a
+  long way round is not run to).
+- H145 (replaces H105) 50 m for brave, neutral and coward alike; the traits differ only by the quiet window (3 / 5 / 8 s) and by the reaction on
+  the way (H108: a Rebel seen within 15 m or a fight within 15 m sends a brave or neutral to cover and a coward scattering 5-10 m). The old
+  route-only rule (run to a zone it cannot see) is removed.
+- H146 (narrows the strict follow H96-H104 for this case only) A hostage that FOLLOWS a Special Force player also leaves him and runs in when it
+  sees a zone within 50 m and is safe; it becomes Escaping alone, counts toward the Special Force rescue target when it arrives, and the leader
+  it left still gets his +1 frag for that rescue. Everything else of the strict follow stays.
+- H147 (replaces H106, H107's zone check, H109) Safe = no shot, impact or blast within 15 m during the trait's quiet window; no living Rebel seen
+  in that window or within 8 m; no Rebel with a line of sight within 10 m of the run (the old 12 m zone check is folded into this route check).
+  The "a Special Force member it sees within 20 m" hold and the "first 10 s of Live" hold are dropped.
+- Kept: hostage control states (H125), the zone-run checks on the way every 0.5 s (H108), a Special Force call still takes an Escaping alone
+  hostage (strict follow), a blinded hostage does not run, Rebels still shoot it, the win rules (H124).
+
+Acceptance criteria
+- AC1 Before numbers: a short diagnostic on today's tree (cs_office and cs_italy, Default, 5 v 5 bots, about 3 rounds) counts the zone runs
+  started and the hold reasons; reported as the "before" next to the "after" of AC8.
+- AC2 Given a hostage (any trait, Held, Lost, cowering or following) that sees a zone within 50 m straight line, whose hostage route to it is
+  at most 75 m, and that is safe, then it starts a run to that zone (logged TFHOSTAGE zone-run ... start with sees-zone=1 and the distance).
+- AC3 Given a zone 50 m or less away but not in sight (a wall in between), then the hostage does not run (hold why= not-seen or equivalent).
+- AC4 Given a zone in sight but more than 50 m away, then no run (hold why=far).
+- AC5 Given a zone in sight within 50 m but with no hostage route or a route longer than 75 m, then no run (hold why=no-route / why=route-long).
+- AC6 Given a shot, impact or blast within 15 m during the trait's window (3 s brave, 5 s neutral, 8 s coward), or a Rebel seen in that window
+  or within 8 m, or a Rebel with a line of sight within 10 m of the run, then no run (hold why= fight / rebel-seen / rebel-near / route).
+- AC7 Given a Special Force member within 20 m in sight, or the first 10 s of Live, then a hostage that otherwise may run does run (the two old
+  holds are gone).
+- AC8 Given a following hostage that may run, then it leaves its leader, runs in as Escaping alone, is rescued on arrival, the RESCUED count
+  rises for Special Force and the leader it left gets +1 frag; its HP bar goes when the leader no longer leads it (P15cu rule).
+- AC9 The way-there reactions (H108) and a Special Force call taking the running hostage work as before.
+- AC10 Self-tests: the pure rules for sight-and-distance, the 75 m route cap, the safe rule per trait and the following case, replacing
+  TestRunReach, TestSafe and TestMayRun (rewritten, not deleted without a replacement); the test-build stages tf_test_hostage saferun-* and
+  zonerun-* rewritten for the new rule, including a following hostage and a zone behind a wall.
+- AC11 After numbers: the same short run as AC1 on the new tree; runs started, rescued alone and the hold reasons per map, reported honestly
+  (observations, not targets, H52).
+
+Edge cases
+- Several zones in sight: the nearest seen zone within 50 m whose route is at most 75 m is used; if the nearest fails the route cap, the next
+  seen zone is tried.
+- A zone seen only through a window or a fence the hostage cannot pass: the route cap decides (no route or over 75 m -> no run).
+- The hostage stands inside the 50 m but its eyes see only the far corner of a large brush zone: a line of sight to any point counts; the 50 m is
+  measured to the nearest point of the zone, not the point seen.
+- A following hostage that runs while its leader still holds Use on it: the run wins; the leader's next Use on it is a normal call.
+- Several followers of one leader see the zone together: each decides alone; all may run.
+- A running hostage killed on the way counts toward the Rebel kill target as any hostage death.
+- cs_assault and maps with no hostage route to any zone: no run, logged once per round, no error.
+
+Out of scope
+- Bot behaviour (tasks 70-72). Any change to the hostage control table beyond the following -> Escaping alone event. Win rules, minimap, HP bar
+  rules, spawns.

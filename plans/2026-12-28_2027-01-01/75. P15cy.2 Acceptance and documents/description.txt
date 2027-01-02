@@ -1,0 +1,28 @@
+P15cy.2: Acceptance and documents (Must)
+
+Feature: F56 (P15cy.2) in features.md, section P15cy.
+Source: hostage-rescue-p15cy/goal.md, APPROVED 2027-01-01; hostage decisions H159-H172 (this task H172).
+Depends on: 74.
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Worktree: built in its own git worktree; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds per map, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want the random hostage starts shown working with the rest of the hostage round and written down, so later work
+keeps them.
+
+Acceptance criteria
+- AC1 cs_office, cs_italy and cs_italy_cz, Default and Ghost, about 3 rounds each, 5 v 5 bots: per round the hostage places (step used,
+  route to Special Force and to the zone), the Special Force spawn class, the Rebel starts and their distance to the hostages, and the P15cx
+  bot roles still working on the new positions (rescuers fetch, ambushers keep away from this round's hostage starts, ghosts never go to the
+  round's hostage area, near hostages still targeted by ghosts (H157)); hostages rescued / killed and the result by condition. No repeat
+  batches.
+- AC2 The H148 target re-measured with this round's hostage starts on cs_italy_cz and cs_italy (pass or fail with the numbers).
+- AC3 One real-build smoke run on the final merged source (scripts\smoke-map.bat, logcheck --quiet clean).
+- AC4 Documents: CLAUDE.md and every agent's "Project wiring - hl" block (kept in sync) rewrite the Spawns part of the hostage bullet for
+  H159-H171 and mark what they replace (H121; the fixed hostage start positions; spawn file v2 -> v3); game/primext/TACTICAL_FORCE.md
+  hostage section updated; the hostage decisions table extended with H159-H172; features.md section P15cy marked done.
+- AC5 The final report lists every changed existing test and stage with the decision that changed it, and the evidence folder per task.
+
+Out of scope
+- New behaviour beyond F55. Bot tuning for a win rate (H52).
