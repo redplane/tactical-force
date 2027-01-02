@@ -1,0 +1,26 @@
+TFGUNGAME pool n=26 list=weapon_ak47,weapon_ar10,weapon_aug,weapon_awp,weapon_dragunov,weapon_famasg2,weapon_galil,weapon_m3,weapon_m4a1,weapon_mac10,weapon_mp5navy,weapon_mp7,weapon_p90,weapon_scout,weapon_sg552,weapon_
+TFGUNGAME type=gungame requested=gungame why=host roll=- match=on mode=free-for-all
+TFGUNGAME order=random requested=random why=host match=on
+TFVARIANT pool map=de_dust2_cz n=7 list=weapon_mp5navy:ACOG,weapon_mp7:ACOG,weapon_tmp:ACOG,weapon_galil:ACOG,weapon_m4a1:ACOG,weapon_sg552:ACOG,weapon_awp:ACOG
+TFVARIANT draw player=1 bot=0 gun=weapon_awp variant=Default why=gungame roll=0.264
+TFGUNGAME equip player=1 why=spawn-first stage=gun weapon=weapon_awp last=weapon_awp score=0 limit=30 reserve=20 carry=20 order=random step=-
+TFGUNGAME carry weapon=weapon_awp type=338mag limit=20 reserve=20
+TFGUNGAME restart order=random first=-
+TFVARIANT draw player=1 bot=0 gun=weapon_awp variant=ACOG why=gungame roll=0.897
+TFGUNGAME equip player=1 why=spawn-first stage=gun weapon=weapon_awp last=weapon_awp score=0 limit=30 reserve=20 carry=20 order=random step=-
+TFGUNGAME carry weapon=weapon_awp type=338mag limit=20 reserve=20
+TFATTACHTEST stage=pool n=7 map=de_dust2_cz want=7 pass=1
+TFATTACHTEST stage=roll value=0.9
+TFVARIANT draw player=2 bot=1 gun=weapon_awp variant=ACOG why=gungame roll=0.900
+TFGUNGAME equip player=2 why=spawn-first stage=gun weapon=weapon_awp last=weapon_awp score=0 limit=30 reserve=20 carry=20 order=random step=-
+TFGUNGAME carry weapon=weapon_awp type=338mag limit=20 reserve=20
+TFGUNGAME death-drop none player=1
+TFGUNGAME keep player=1 weapon=weapon_awp order=random step=-1
+TFVARIANT draw player=1 bot=0 gun=weapon_awp variant=ACOG why=gungame roll=kept
+TFGUNGAME equip player=1 why=spawn-kept stage=gun weapon=weapon_awp last=weapon_awp score=0 limit=30 reserve=20 carry=20 order=random step=-
+TFGUNGAME carry weapon=weapon_awp type=338mag limit=20 reserve=20
+GG_HUMAN 
+TFATTACHTEST stage=weight player=1 weapon=weapon_awp item=1 maxspeed=121.465 penalty=26.035 weightKg=6.50 attachKg=0.45
+TFATTACHTEST stage=hand player=1 hand=1 packed=1 vuser2z=1 weapondata=1 pass=1
+GG_DONE 
+TFVARIANT pool cleared
