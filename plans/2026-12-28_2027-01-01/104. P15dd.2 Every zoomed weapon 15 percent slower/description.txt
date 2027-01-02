@@ -1,0 +1,33 @@
+P15dd.2: Every zoomed weapon 15 % slower (Must)
+
+Feature: F85 (P15dd.2) in features.md, section P15dd.
+Source: awp-acog-crosshair-p15dd/goal.md, APPROVED by the human 2027-01-02 (D4, Q2: option A plus the walk-speed floor).
+Depends on: none (can run in parallel with 103).
+Single-player / multiplayer: both, the same (bots in multiplayer follow the same speed rule).
+
+User story: As a player, I want zooming to cost the same 15 % of my speed with any scope, and never to make me slower than walking, so that
+the rule is the same for every scoped weapon.
+
+Human answer (verbatim): "Accept recommendation, make sure the slowed down speed could not be slower than walking speed".
+
+Acceptance criteria
+- AC1 Given a player holding a weapon zoomed (the Scout, AR-10, Dragunov, AUG A3 with its scope, or any gun zoomed with the ACOG), then his
+  top run speed is his speed with that weapon not zoomed x 0.85 (the weight penalty, the ACOG's 0.45 kg included, applied first).
+- AC2 The snipers' fixed zoom extra (39.3 u/s) is gone: expected zoomed speeds (u/s, +-0.2): Scout 113.9, AR-10 111.0, Dragunov 110.4, AUG A3
+  112.6, M4A1 / MP5 with the ACOG 113.1, SG 552 with the ACOG 112.2, Galil with the ACOG 109.9, MP7 with the ACOG 117.3, TMP with the ACOG 118.2
+  (the AWP with the ACOG 103.2 comes with task 105; until then the AWP's built-in scope follows the same rule from its 7.0 kg: 103.1).
+- AC3 A zoomed speed is never below the walk speed 68.75 u/s (a self-test with a very heavy weapon weight shows the floor).
+- AC4 Not zoomed, every weapon's speed is unchanged.
+- AC5 The walk key, the crouch speed rule (the crouch floor 49.1 u/s), the ghost and zombie speeds and the footstep rule are unchanged; the run
+  threshold 75 stays between the walk 68.75 and the slowest run, and a self-test keeps checking it.
+- AC6 The client's prediction gives the same speed as the server (no rubber-banding when zooming or unzooming while running).
+- AC7 Zooming and unzooming change the speed at once; the zoom ending on reload, holster or death returns the normal speed.
+- AC8 The sniper accuracy while moving keeps its still / moving thresholds (10 / 80 u/s) unchanged.
+- AC9 Self-tests pin the rule and the numbers above; the speed self-tests that pinned the old zoomed values are updated.
+
+Edge cases
+- A bot zoomed: the same speed rule.
+- A ghost or Classic zombie never zooms a scope with a human run rule; their own speeds are unchanged.
+
+Out of scope
+- Any change to the weights (except the AWP's, task 105), the walk or crouch speeds, or to the scopes' zoom levels.
