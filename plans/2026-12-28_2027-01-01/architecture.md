@@ -748,3 +748,25 @@ Goal and decisions: `awp-acog-crosshair-p15dd/goal.md` (D1-D10, Q1-Q3, R1-R5). T
   `tf_scope::TierFollowsZoom` (table `{ WEAPON_AWP }`), used by the shot and the client crosshair alike. Bots ask `CBasePlayerGun::CanZoomNow()`
   instead of the weapon class before waiting for a zoom. Weight 6.5 kg; the speed calibration constant stays 7.0 kg.
 - **Data / API / env:** no database, no new message, no new environment variable; `weapon_data_t.iuser3` of the AWP no longer carries a resume flag.
+
+## P15dg: one accuracy percentage per gun (human 2027-01-02, approved)
+
+Requirement, readings R1-R10, open questions Q1-Q4: `weapon-accuracy-p15dg/requirement.md`. Tasks 112-115 (after P15df, 109-111), designs
+beside each `description.txt`.
+
+- **Model (112, `game_shared/weapons/tf_accuracy`):** per gun type `WeaponAccuracy { max, min, drop, burstDrop, restoreTime }` (table
+  `AccuracyFor`, header constants `<W>_MAX_ACCURACY` ...); per instance `AccuracyState { deficit, crouchIdle, shots, age }`; cap = min( 100,
+  max + optic bonus while zoomed ) (`tf_scope::OpticFor`, `kItemScopes[].accuracy`); current = max( min, cap - deficit ), the deficit floored at
+  5 while not crouched; shot accuracy = current - movement penalty (5 / 20 / 40); spread = 0.25 x ( 1 - accuracy ); restore only for the part of
+  a step after the gun's next shot is ready (`ReadySeconds` from `m_flNextPrimaryAttack`), 1 point per 0.15 s to a deficit of 5, then after 1 s
+  crouched idle at 0.8 x that time to 0 (the restore time is per gun: handguns 0.10 / 0.12 s, the rest 0.15 s; final table 2027-01-03). Pure, shared by the server, the client prediction, the HUD, the bots and the NPCs.
+- **Player guns (113):** `CBasePlayerGun::SetAccuracy` / `ConsumeShotSpread()` / `AdvanceAccuracy( dt )` (both sides, after the timer
+  countdown); shotguns turn the pellet pattern by an aim error (`AimWithError`, `tf_pellets::AimSeed`); `tf_scope` loses the accuracy-tier
+  functions; network reuses `m_fReloadTime` (deficit) and `fuser1` (crouch idle), `iuser1` / `fuser4` stay for recoil, no `delta.lst` change; the
+  `TFAccuracy` message gets a new layout; the crosshair drops the movement factor; bots read `RecoveredPercent`. **Version:** 1.2.0 build and minimum client (Q1, approved).
+- **NPCs and clean-up (114):** NPCs use the same table with no optic; Part A, the sustained term and `NpcProfile` are deleted.
+- **Documents (115):** the CLAUDE.md convention "Weapon accuracy (every gun, always)" replaces "Sustained-fire accuracy".
+- **Shotgun damage (116, independent):** pellet damage x2.5 (M3 / Serbu 38, XM1014 30), full damage to 8 m (315 u), linear to 1 at 50 m;
+  `tf_ballistics` rows and the shotgun headers only.
+- **Order:** 112-115 wait for P15df (109-111) to merge; 116 does not.
+- No database, no environment variable, no HTTP API.
