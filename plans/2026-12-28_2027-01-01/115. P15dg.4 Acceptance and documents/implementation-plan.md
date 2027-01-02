@@ -36,7 +36,7 @@ None.
 - **Multiplayer** (listen server `+maxplayers 6`, `tf_mode classic`, 3 bots, de_dust2, about 60 s of play): the host with an M4A1 (30 shots logged), bots with FAMAS / Scout / AR-10 + 16x / M3 / USP
   (`TFSPREAD server p=2..4`, 100+ lines each), `TFBOT burst ... accuracy=0|1 resume=96`; no `Host_Error`, no `Sys_Error`, no prediction warnings. A second client instance (`cl_lw 0`) connected and
   played; it did not get a gun (no team pick), so its predicted-versus-server lines were not re-shown here: task 113 recorded them (`def=` client = server on `cl_lw 0`).
-- **Real build:** clean x64 build (`scriptsbuild-game.bat x64`, kind game), `scriptssmoke-map.bat de_dust2 45`: `logcheck: engine log OK (0 warnings)`.
+- **Real build:** clean x64 build (`scripts\build-game.bat x64`, kind game), `scripts\smoke-map.bat de_dust2 45`: `logcheck: engine log OK (0 warnings)`.
 
 ## Findings
 - The asset import (`build-game.bat`) installs the MP7 p_ model as the plain CS p_mp5 (no `scope_mount` bone) in a fresh worktree because the bone model is built by
