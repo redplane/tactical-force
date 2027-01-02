@@ -1,0 +1,19 @@
+112. P15dg.1 The accuracy model and the weapon table
+
+Written by the architect at the coordinator's request (no product-owner step; the human decided the model on 2027-01-02). The full
+requirement, the architect's readings R1-R10 and the open questions are in ../weapon-accuracy-p15dg/requirement.md.
+
+Goal: the new accuracy model exists as shared, pure code with every number the human named, proven by self-tests, before any weapon uses it.
+
+- One accuracy percentage per gun instance: max, min, drop per shot (points), restore time (seconds per 1 %, a per-gun value: handguns 0.10 / 0.12 s, the
+  rest 0.15 s).
+- spread = 0.25 x ( 1 - accuracy ).
+- A shot fires at the current accuracy minus the movement penalty (walking -5, running -20, in the air -40; never below 0), then the
+  accuracy drops by drop x ( 1 - optic drop cut ), floored at min. A FAMAS Burst round drops 4.
+- Restore only when the next shot is ready: standing still +1 % per restore time up to max - 5; crouched and idle for 1 s at 0.8 x that time up to max;
+  moving or in the air nothing (pause).
+- Optics while zoomed: ACOG +10 / 20 %, 8x +15 / 30 %, 16x +20 / 40 %; max capped at 100; the Dragunov is bare (P15df.3) and takes the three optics.
+- The per-weapon table of the requirement (item 8), final (human 2027-01-03).
+- Nothing in the game changes yet: no weapon, NPC, bot or HUD uses the new code in this task.
+
+Depends on: 109, 110, 111 (P15df: the 16x item, the bare AR-10 and Dragunov); waits for P15df to merge.
