@@ -1,0 +1,30 @@
+P15dd.4: Acceptance and documents (Must)
+
+Feature: F87 (P15dd.4) in features.md, section P15dd.
+Source: awp-acog-crosshair-p15dd/goal.md, APPROVED by the human 2027-01-02.
+Depends on: 103, 104, 105.
+Single-player / multiplayer: both shown.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+short runs, no repeat batches; one real-build smoke run.
+
+User story: As the human, I want the AWP change, the crosshair and the zoomed speed shown working in single-player and multiplayer and written
+down, so later work keeps the rules.
+
+Acceptance criteria
+- AC1 Screenshots in SP and MP: the crosshair on the AWP, Scout, AR-10 and Dragunov unzoomed; the reticle when zoomed; no crosshair on the
+  shield and the C4.
+- AC2 Logs or a speed readout: the zoomed speeds of the Scout, AUG A3, one ACOG gun and the ACOG AWP match 0.85 x unzoomed; never below 68.75.
+- AC3 Screenshots: the Default AWP (first person, on the back, on the floor) with no scope; the ACOG AWP in first person, zoomed, on the back,
+  on the floor and seen by another player / spectator; the Variants page with an AWP ACOG variant.
+- AC4 Logs: the AWP accuracy values unzoomed (75 %) and zoomed (85 %); a dropped ACOG AWP picked up with its ACOG; SP save and load keep it.
+- AC5 MP with bots: a Default AWP bot firing unzoomed, an ACOG AWP bot zooming; a Gun game roll "New weapon: AWP (ACOG)"; the per-map pool line.
+- AC6 All self-tests pass; one real-build smoke run passes.
+- AC7 Documents after the human approves the finished work: TACTICAL_FORCE.md (crosshair rule, zoomed speed rule, the AWP and the ACOG),
+  CLAUDE.md and the agent wiring blocks (kept in sync: the ACOG now on seven guns, the AWP has no scope, the zoomed speed rule replacing the
+  fixed sniper extra, the crosshair on every gun), and this section of features.md marked done.
+
+Edge cases
+- A case that cannot be produced naturally in a short run (for example the walk-speed floor) is shown by its self-test.
+
+Out of scope
+- Bot tuning.
