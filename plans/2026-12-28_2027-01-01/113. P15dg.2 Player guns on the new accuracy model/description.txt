@@ -1,0 +1,18 @@
+113. P15dg.2 Player guns on the new accuracy model
+
+Written by the architect at the coordinator's request (no product-owner step; the human decided the model on 2027-01-02). The full
+requirement, the architect's readings R1-R10 and the open questions are in ../weapon-accuracy-p15dg/requirement.md.
+
+Goal: every player gun (humans and bots, single-player and multiplayer) fires with the new accuracy model of task 112, and everything that
+shows or reads a player gun's accuracy follows it.
+
+- The 26 guns take their table values; the old per-kind formulas, the sustained-fire term, the AWP / Scout / AR-10 / Dragunov zoom and settle
+  tiers are no longer used for a player gun.
+- Optics give their bonus and drop cut only while zoomed.
+- Shotguns: the pellet cone is fixed; the accuracy adds an aim error that turns the whole pattern.
+- The client prediction and the server agree (the networked state, the cl_lw 0 message).
+- The dynamic crosshair (including the shotguns' range crosshair) and the test-build accuracy readout show the new spread.
+- Bots' burst and tap control read the new accuracy.
+- Evidence in single-player and multiplayer.
+
+Depends on: 112.
