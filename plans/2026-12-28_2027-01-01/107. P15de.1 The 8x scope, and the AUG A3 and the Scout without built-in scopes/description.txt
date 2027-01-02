@@ -1,0 +1,73 @@
+P15de.1: The 8x scope, and the AUG A3 and the Scout without built-in scopes (Must)
+
+Feature: F88 (P15de.1) in features.md, section P15de.
+Source: scope-attachments-p15de/goal.md, APPROVED by the human 2027-01-02 (D1-D3, Q1-Q4, readings R1-R8).
+Depends on: none (P15dd, tasks 103-106, merged).
+Single-player / multiplayer: everything a human does the same in both (variants, Equip, drawing, zoom, accuracy, weight, drop / pick-up,
+save / load); bots, Gun game and the per-map pool multiplayer only.
+
+User story: As a player, I want every scope to be an attachment I choose (the ACOG or the 8x) on any gun that can take one, with the AUG A3 and
+the Scout plain by default, so that I pick the optic for the range I play.
+
+Acceptance criteria
+Models
+- AC1 The designer's new AUG A3 and Scout v_ and p_ models (build_aug-a3, build_scout; no scope drawn; scope_mount attachment 3 on the AUG A3,
+  6 on the Scout) and the 8x models (build_8x_scope\8x_scope.mdl and p_8x_scope.mdl, installed as models/weapons/8x_scope/v_8x_scope.mdl and
+  p_8x_scope.mdl) are installed by import-dev-assets.bat and never committed.
+
+The bare AUG A3 and Scout
+- AC2 A bare AUG A3 or Scout (the Default variant) has no zoom: the right button does nothing; it shows the dynamic hip crosshair.
+- AC3 The bare Scout weighs 3.3 kg; the AUG A3 4.0 kg. A bare Scout fires with today's unscoped Scout accuracy; the AUG A3 keeps its CS AUG
+  accuracy (the firing mode picks it) with or without an optic.
+
+The two optics
+- AC4 Two optics in the Scope slot: the ACOG (token acog, wire code a, 0 points, 0.45 kg) and the 8x (token 8x, display "8x", wire code b,
+  0 points, 0.3 kg). Both are offered on exactly 9 guns: MP5, MP7, TMP, Galil, M4A1, SG 552, AWP, AUG A3, Scout. The Create page of each lists
+  None, ACOG, 8x; Equip, Rename, Delete, wire v6, the server checks (an optic on a gun that does not take it is refused), drop / pick-up (the gun
+  keeps its optic), single-player save / load and drawing (in hand, on the back, on the floor, kill cam, spectators, in-eye, faded ghost) work for
+  both as for the P15db ACOG.
+- AC5 The ACOG zooms exactly as today on every gun: FOV 55, the old AUG A3 overlay and zoom sound, the view model hidden, one level, the right
+  button toggles, the zoom ends on reload, holster and death, and a shot keeps the zoom.
+- AC6 The 8x zooms exactly like the old Scout scope: FOV 40, the Scout reticle (scope_scout) and zoom sound, the view model hidden, the blur.
+  On the Scout and the AWP (bolt actions) a shot drops the zoom and it returns after the bolt; on every other gun (the AUG A3 included) a shot
+  keeps the zoom, full-auto too.
+- AC7 Accuracy: a Scout with the 8x is exactly today's scoped Scout (zoomed: the scoped tiers; unzoomed: the unscoped tiers); a Scout with the
+  ACOG uses the scoped tiers while zoomed; the AWP with either optic uses its zoomed tiers (85 % standing settled) while zoomed and 75 %
+  otherwise; every other gun keeps the accuracy its firing mode gives, with either optic, zoomed or not.
+- AC8 Weight: the optic's weight counts while the gun is in hand (Scout + 8x = 3.6 kg, today's Scout; Scout + ACOG 3.75 kg; AUG A3 + 8x 4.3 kg);
+  zoomed, every optic gun runs at 0.85 x its unzoomed speed, never below the walk speed.
+- AC9 Each optic is seated on each of the 9 guns (no gap, no overlap with the rail or the receiver, at a believable size: the 8x is resized where
+  the gun is smaller than the Scout, for example the AUG A3), in first person and third person (hand, back, floor), judged on screenshots.
+
+Profiles
+- AC10 A saved loadout with an AUG A3 or a Scout loads bare (no optic); nothing is converted; an old client with an AUG A3 or a Scout still plays.
+
+Bots, Gun game
+- AC11 The per-map pool holds one ACOG and one 8x variant per supporting gun (18); a bot given one of the 9 guns, and a Gun game roll of one
+  (human or bot), draw Default, ACOG or 8x with equal chance; the centre line reads for example "New weapon: AUG A3 (8x)"; a kept gun respawns
+  with the same variant.
+- AC12 A bot with a bare AUG A3 or Scout fires unzoomed and never holds fire waiting for a zoom; a bot with an optic zooms by the range rule.
+
+Unchanged
+- AC13 The Scout stays a sniper rifle for every rule that names sniper rifles (as_ ban, Ghost bans, magazine kind, armour ratio, ballistics,
+  sustained-fire row, loadout cost); the AR-10 and the Dragunov keep their built-in scopes; a rule that clears a gun clears its optic.
+
+Import script
+- AC14 import-dev-assets.bat no longer copies the addon's old HK USP models over models\weapons\hk-usp (the skins folder supplies both; the
+  addon's sounds and sprites stay), its file counts match, and a full run installs the skins folder's v_hk-usp.mdl (sha256
+  9df4606e793609b9fa69d09fd81b0cc220a6f7ac8c1963a3103bad4432c7708a).
+
+Tests and documents
+- AC15 Self-tests updated and passing in the test build: the attachment table (2 items, 18 rows), the scope rows (no AUG A3 or Scout row; the
+  ACOG and 8x item rows), the resume and tier rules, the weights, the installed models (scope_mount on the 9 guns, the 8x models), the fit rows
+  (per gun and per optic, with scale), the pool; x64 real and test builds clean; a real-build smoke run clean.
+- AC16 TACTICAL_FORCE.md describes the two optics and the 9 guns; the CLAUDE.md / agent wiring wording is prepared (P15dd.4 precedent).
+
+Edge cases
+- A Scout with the 8x picked up from the floor by a player whose loadout had a bare Scout: he gets it with the 8x, as dropped.
+- Switching weapons while zoomed (either optic): the zoom ends, the speed returns; a pending 8x resume on the Scout or the AWP is cancelled by a
+  reload, a holster or a right-button toggle.
+- A server older than P15de with an 8x loadout: refused at connect (the P15db rule for an unknown attachment).
+
+Out of scope
+- The AR-10 and Dragunov scopes; a second slot or a third optic; NPC weapons; tf_version.h.

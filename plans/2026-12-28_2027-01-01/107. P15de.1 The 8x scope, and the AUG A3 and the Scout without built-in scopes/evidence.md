@@ -1,0 +1,37 @@
+# Evidence - 107. P15de.1 The 8x scope, and the AUG A3 and the Scout without built-in scopes
+
+Build: PrimeXT `tf-base-515` (PR #516). Test build for every run (`TF_EXPECT_KIND=test`), `TF_LOADOUT_DIR=D:\big-projects\hl\.tools\p15de\loadout` (scratch),
+`TF_NO_MOUSE=1`, 1600x900 through `scripts\run.bat`, map `de_dust2_cz`. Models installed by `scripts\import-dev-assets.bat` from the designer's skins folder (read only).
+Log excerpts are in `evidence/` (this folder). Screenshots and contact sheets (never committed) are in `D:\big-projects\hl\.tools\p15de\evidence\`.
+
+| AC | Result | Where |
+|---|---|---|
+| AC1 models | PASS. `skin aug-a3` / `skin scout` copy the designer's scope-less builds (sha256 50e6d0bc..., afeb9647..., 69e55f96..., 93e3a27c...); `models\weapons\8x_scope\{v,p}_8x_scope.mdl` installed (b52f2623..., 3cbeb2e4...). `tf_attach_selftest`: both 8x models and the nine guns' v_ and p_ models carry `scope_mount`. | `evidence/import.txt`, `evidence/selftests.txt` |
+| AC2 bare AUG A3 / Scout | PASS (SP). Right button: `TFATTACHTEST stage=zoom ... weapon_aug item=0 fov=0 want=0 ... pass=1`, same for `weapon_scout`; the hip crosshair in both screenshots. MP: a bot with a bare AUG A3 at 35 m fires unzoomed (`stage=hip band=long fires=122 zoomed=0`), a bare Scout too (`fires=89 zoomed=0`). | `sp-zoom_00.png` (top left, middle right), `evidence/sp-run.txt`, `evidence/mp-bots-run.txt` |
+| AC3 weight / accuracy (bare) | PASS. Bare Scout `weightKg=3.30 maxspeed=135.138`; AUG A3 `4.00`, `132.516`. Bare Scout shot `mode=sec acc=0.660 spread=0.0850` (today's unscoped Scout). AUG A3: the same cone bare, ACOG and 8x (`mode=sec spread=0.0040` first round, the same per-shot growth). | `evidence/sp-run.txt` |
+| AC4 two optics, nine guns | PASS. `tf_attach_selftest`: 2 items, 18 rows, 9 guns x {ACOG, 8x}, `b` / `8x`, wire `6,aug,tmp,...,ba` round trip, the 8x on an AK-47 refused. Create page lists `None,ACOG,8x` for the AUG A3 and the Scout (`TFMENUSTATE ... list=None,ACOG,8x`); variants created and saved in the profile file (`"scope": "8x"`). SP save / load keeps each optic (`TFATTACH restore weapon=aug-a3 item=8x ...`). | `menu-variants_00.png`, `evidence/menu-run.txt`, `evidence/sp-run.txt` |
+| AC5 ACOG zoom | PASS. AUG A3 + ACOG and Scout + ACOG: `TFSCOPE zoom=1 fov=55`, overlay in the screenshots; after a burst / a shot still `fov=55 pass=1`. | `sp-zoom_00.png`, `evidence/sp-run.txt` |
+| AC6 8x zoom | PASS. FOV 40 with the Scout reticle on the AUG A3, Scout, M4A1, AWP. Scout + 8x and AWP + 8x: `TFSCOPE zoom=0 (shot)`, then `TFSCOPE resume fov=40` after the bolt (`stage=zoom ... fov=40 pass=1`). AUG A3 + 8x: 10 full-auto rounds, still `fov=40 pass=1`; M4A1 + 8x after a burst `fov=40 pass=1`. | `sp-zoom_00.png`, `sp-zoom_01.png`, `evidence/sp-run.txt` |
+| AC7 accuracy | PASS. Scout + 8x zoomed `mode=pri acc=0.980 spread=0.0050` (today's scoped Scout), Scout + ACOG zoomed the same; AWP + 8x zoomed `acc=0.850 spread=0.0375`; AUG A3 and M4A1 keep their firing-mode cone. `tf_scope_selftest` pins every `TierFollowsZoom` / `ResumesAfterShot` branch. | `evidence/sp-run.txt`, `evidence/selftests.txt` |
+| AC8 weight / speed | PASS. Scout + 8x `maxspeed=134.014` (3.6 kg, as before), zoomed `113.912`; Scout + ACOG `133.452`; AUG A3 + ACOG `130.830`, zoomed `111.206`; AUG A3 + 8x `131.392`; AWP + 8x `122.027`. | `evidence/sp-run.txt` |
+| AC9 fit | PASS, judged on screenshots. Each optic on each of the nine guns, first person and third person (36 shots, `sheet_00..05.png`, close-ups `crops.png`, `crops_tp.png`); another player (a bot) holding a Scout + 8x and an AUG A3 + 8x (`mp-otherplayer_00.png`, `mp-otherplayer2_00.png`). Rows: the ACOG at scale 1 on the seven P15db guns and the AUG A3; the ACOG on the Scout at its true size (view 2.2 at z 0.34, player 1.19 at z 0.21: the measured rail top of the Scout models); the 8x at scale 1 on the Scout, 0.5 / 0.925 on the AUG A3, 0.456 / 0.843 with (0, -0.094, -0.18) on the other seven. The Scout's back row was re-fitted for the scope-less p_ model (`tf_dev_backweapon_fit scout 0.5 save`: nearest gap 0.50, flat side 0.8 degrees). | `D:\big-projects\hl\.tools\p15de\evidence\` |
+| AC10 profiles | PASS by construction and test: a stored AUG A3 / Scout has no attachment, so it loads bare; the retired AUG A1's ACOG variant now moves to the AUG A3 and is kept (`tf_loadout_selftest` 659/0). | `evidence/selftests.txt` |
+| AC11 pool, Gun game | PASS (MP). `TFVARIANT pool map=de_dust2_cz n=18`, `TFATTACHTEST stage=pool n=18 want=18 pass=1`; forced rolls: `variant=8x roll=0.900`, `variant=ACOG roll=0.500`, `variant=Default roll=0.100`; centre lines "New weapon: AUG A3 (8x)", "New weapon: AUG A3 (ACOG)", "New weapon: Scout (8x)". Random bot draws show 8x guns (`bot=3 gun=weapon_scout item=8x`, `gun=weapon_m4a1 item=8x`). The thirds are pinned over 10 000 seeded rolls. | `mp-gungame2_00.png`, `gg-lines.png`, `evidence/gungame-run.txt` |
+| AC12 bots | PASS (MP). Bare AUG A3 and bare Scout bots fire unzoomed at 35 m with no zoom wait; an AUG A3 + 8x bot fires zoomed (`stage=zoom band=medium fires=121 zoomed=121`), a Scout + 8x bot too (`zoomed=3`). | `evidence/mp-bots-run.txt` |
+| AC13 unchanged | PASS. AR-10 / Dragunov rows and tests unchanged (scope 187/0); the Scout stays SniperRifle (registry check). | `evidence/selftests.txt` |
+| AC14 import | PASS. The addon's HK USP model rows are gone; the run reports `476 of 512` (the missing rows are the human's moved download folders, unrelated); the installed `v_hk-usp.mdl` is `9df4606e793609b9fa69d09fd81b0cc220a6f7ac8c1963a3103bad4432c7708a`. | `evidence/import.txt` |
+| AC15 tests, builds | PASS but one known asset check: test-build self-tests all green except `tf_attach_selftest` 135/1, the P15db.7 seat check of the installed `p_mp-7.mdl` (the `TF_REBUILT_DIR` model: top -0.43 u under the ACOG; not touched here, the MP7 open item of P15dd.4). x64 real and test builds clean; real-build smoke `scripts\smoke-map.bat de_dust2_cz 30`: `logcheck: engine log OK (0 warnings)`. | `evidence/selftests.txt`, `evidence/smoke-real.txt` |
+| AC16 documents | `TACTICAL_FORCE.md` "P15de" section (PrimeXT #516). `CLAUDE.md` and the three agent wiring blocks: the wording is in `convention-changes.patch` (applies with `git apply --ignore-whitespace`); it waits for the human's own go-ahead, as in P15dd.4 (an agent message cannot authorise a change to `CLAUDE.md`). | this folder |
+
+## Notes
+
+- Screenshot timing: an engine `screenshot` in these scripts lands some frames after the command, so the first Gun game run caught the next roll's centre line; the second run (a screenshot 40 frames after each roll) shows each line with its gun.
+- The real-game screenshots show the night weather in some MP runs; the later runs use `tf_weather off`.
+
+## Video
+
+`D:\big-projects\hl\.tools\p15de\p15de-8x-scope.mp4` (2 min 14 s, 1280x720 H.264, 7.4 MB, not committed): made from per-frame engine screenshots
+(`scripts\make-clip.py`, `sys_timescale 0.15`) because a window grab of the game records black on this machine. Segments with captions: a bare AUG A3
+(right button does nothing, hip crosshair, firing), AUG A3 + ACOG (zoom in and out, firing), AUG A3 + 8x (full-auto while zoomed), a bare Scout, Scout + 8x
+(zoom, shot, re-zoom after the bolt), Scout + ACOG, M4A1 + 8x, AWP + 8x, third person with the optics on the player models, and the Variants / Create pages.
+The frames are in `D:\big-projects\hl\.tools\p15de\videoframes\` (about 9 GB; safe to delete).

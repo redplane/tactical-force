@@ -1546,3 +1546,37 @@ crosshair. Single-player and multiplayer alike for every human behaviour; bots, 
 ### Open questions (P15dd)
 
 None: Q1-Q3 answered by the human 2027-01-02; readings R1-R5 accepted (no objection).
+
+## P15de: the 8x scope, and the AUG A3 and the Scout without built-in scopes (goal APPROVED by the human 2027-01-02) - DONE 2027-01-02: task 107 merged (PrimeXT tf-base-515, #516); evidence in "107. P15de.1 ... /evidence.md"
+
+Source: the human's request 2027-01-02 ("tell designer to remove scope from models: aug-a3, scout. Take the scope from scout that named it as:
+8x_scope. Update the game that by default, aug-a3 will not have scope, but player can equip the scope. For now, we will support 2 types of scope:
+acog and 8x. Acog will behave has the current while 8x will behave like scout's one"); goal, decisions D1-D3, answers Q1-Q4 and readings R1-R8 in
+`scope-attachments-p15de/goal.md`. Key numbers: two optics, ACOG (FOV 55, 0.45 kg) and 8x (FOV 40, 0.3 kg), both 0 points, both on 9 guns (MP5,
+MP7, TMP, Galil, M4A1, SG 552, AWP, AUG A3, Scout); the bare Scout 3.3 kg, the AUG A3 4.0 kg; the 8x drops and resumes after a shot only on the
+bolt actions (Scout, AWP); the accuracy tier follows the zoom only on the Scout and the AWP. Single-player and multiplayer alike for every human
+behaviour; bots, Gun game and the per-map pool multiplayer only.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 107 | F88 (P15de.1) | The AUG A3 and the Scout on their new scope-less models; the 8x attachment (Scout zoom); the ACOG and the 8x on 9 guns (variants, drawing and fit per optic, zoom, accuracy, weight, wire, server checks, bots, Gun game, pool); the HK USP import fix; documents and acceptance | As a player, I want a plain AUG A3 and Scout by default and the choice of an ACOG or an 8x on any scope-capable gun | none | Must |
+
+### F88 (P15de.1) The 8x scope, and the AUG A3 and the Scout without built-in scopes - Must
+
+- **User story:** As a player, I want every scope to be an attachment I choose (the ACOG or the 8x) on any gun that can take one, with the AUG A3
+  and the Scout plain by default, so that I pick the optic for the range I play.
+- **Acceptance (summary):** the designer's new AUG A3 and Scout models (no scope, `scope_mount` on v_ and p_) and the 8x models installed by
+  `import-dev-assets.bat`; a bare AUG A3 / Scout cannot zoom (right button does nothing) and shows the hip crosshair; the Create page lists None,
+  ACOG, 8x on the 9 guns; the ACOG zooms exactly as today (FOV 55, the old AUG overlay and click), the 8x exactly like the old Scout scope (FOV 40,
+  the Scout reticle and click, view model hidden), the 8x drops and resumes after a shot on the Scout and the AWP only; accuracy by R3 (Scout 8x =
+  today's scoped Scout, AWP either optic 85 % zoomed, every other gun by its firing mode); weights by Q4; zoomed speed 0.85 x with the walk floor;
+  each optic seated on each gun in first and third person (hand, back, floor), judged on screenshots; wire v6 code `b`, server refusal of an
+  unsupported optic, drop / pick-up and SP save / load keep the optic; old profiles load bare; the pool holds 18 variants (an ACOG and an 8x per
+  gun), bots and Gun game draw Default / ACOG / 8x 1/3 each ("New weapon: AUG A3 (8x)"); a bare AUG A3 / Scout bot never waits for a zoom; every
+  Scout sniper rule unchanged; the HK USP models come only from the skins folder; `TACTICAL_FORCE.md` updated and the `CLAUDE.md` / agent wiring
+  wording prepared; self-tests pass; x64 real and test builds clean; evidence SP and MP.
+- **Out of scope:** the AR-10 and Dragunov scopes; NPC weapons; `tf_version.h`; a second slot or a third optic.
+
+### Open questions (P15de)
+
+None: Q1-Q4 answered by the human 2027-01-02; readings R1-R8 taken with their defaults.

@@ -1,0 +1,86 @@
+STEP bare-aug 
+TFATTACHTEST stage=weight player=1 weapon=weapon_aug item=0 maxspeed=132.516 penalty=14.984 weightKg=4.00 attachKg=0.00
+TFATTACHTEST stage=zoom player=1 weapon=weapon_aug item=0 fov=0 want=0 mountZoomed=0 aimingScoped=0 pass=1
+SHOT fp bare AUG A3 after right button (no zoom , hip crosshair) 
+STEP aug-acog 
+TFATTACH set player=1 weapon=weapon_aug item=acog why=test
+TFATTACHTEST stage=weight player=1 weapon=weapon_aug item=1 maxspeed=130.830 penalty=16.670 weightKg=4.00 attachKg=0.45
+TFSCOPE zoom=1 fov=55 side=server
+TFATTACHTEST stage=zoom player=1 weapon=weapon_aug item=1 fov=55 want=55 mountZoomed=1 aimingScoped=1 pass=1
+TFATTACHTEST stage=weight player=1 weapon=weapon_aug item=1 maxspeed=111.206 penalty=36.294 weightKg=4.00 attachKg=0.45
+SHOT AUG A3 + ACOG zoomed (FOV 55 , ACOG overlay) 
+STEP aug-acog-after-burst 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_aug item=1 fov=55 want=55 mountZoomed=1 aimingScoped=1 pass=1
+TFSCOPE zoom=0 fov=0 side=server
+STEP aug-8x 
+TFATTACH set player=1 weapon=weapon_aug item=8x why=test
+TFATTACHTEST stage=weight player=1 weapon=weapon_aug item=2 maxspeed=131.392 penalty=16.108 weightKg=4.00 attachKg=0.30
+TFSCOPE zoom=1 fov=40 side=server
+TFATTACHTEST stage=zoom player=1 weapon=weapon_aug item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+SHOT AUG A3 + 8x zoomed (FOV 40 , 8x reticle) 
+STEP aug-8x-after-fullauto 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_aug item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+TFSCOPE zoom=0 fov=0 side=server
+STEP bare-scout 
+TFATTACHTEST stage=weight player=1 weapon=weapon_scout item=0 maxspeed=135.138 penalty=12.362 weightKg=3.30 attachKg=0.00
+TFATTACHTEST stage=zoom player=1 weapon=weapon_scout item=0 fov=0 want=0 mountZoomed=0 aimingScoped=0 pass=1
+SHOT fp bare Scout after right button (no zoom , hip crosshair) 
+TFSPREAD server p=1 w=Scout mode=sec tier=stand acc=0.660 shots=0 age=10.000 spread=0.0850 dx=0.03450 dy=-0.03045 speed=0.0 settle=1.000 sust=100.00
+STEP scout-8x 
+TFATTACH set player=1 weapon=weapon_scout item=8x why=test
+TFATTACHTEST stage=weight player=1 weapon=weapon_scout item=2 maxspeed=134.014 penalty=13.486 weightKg=3.30 attachKg=0.30
+TFSCOPE zoom=1 fov=40 side=server
+TFATTACHTEST stage=zoom player=1 weapon=weapon_scout item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+TFATTACHTEST stage=weight player=1 weapon=weapon_scout item=2 maxspeed=113.912 penalty=33.588 weightKg=3.30 attachKg=0.30
+SHOT Scout + 8x zoomed (FOV 40 , the Scout reticle) 
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSPREAD server p=1 w=Scout mode=pri tier=stand acc=0.980 shots=0 age=10.000 spread=0.0050 dx=0.00387 dy=-0.00133 speed=0.0 settle=1.000 sust=100.00
+STEP scout-8x-just-after-shot 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_scout item=2 fov=0 want=0 mountZoomed=0 aimingScoped=1 pass=1
+TFSCOPE resume fov=40 side=server
+STEP scout-8x-after-bolt 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_scout item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+TFSCOPE zoom=0 fov=0 side=server
+STEP scout-acog 
+TFATTACH set player=1 weapon=weapon_scout item=acog why=test
+TFATTACHTEST stage=weight player=1 weapon=weapon_scout item=1 maxspeed=133.452 penalty=14.048 weightKg=3.30 attachKg=0.45
+TFSCOPE zoom=1 fov=55 side=server
+TFATTACHTEST stage=zoom player=1 weapon=weapon_scout item=1 fov=55 want=55 mountZoomed=1 aimingScoped=1 pass=1
+SHOT Scout + ACOG zoomed (FOV 55 , the ACOG overlay) 
+TFSPREAD server p=1 w=Scout mode=pri tier=stand acc=0.980 shots=0 age=10.000 spread=0.0050 dx=-0.00284 dy=0.00362 speed=0.0 settle=1.000 sust=100.00
+STEP scout-acog-after-shot 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_scout item=1 fov=55 want=55 mountZoomed=1 aimingScoped=1 pass=1
+TFSCOPE zoom=0 (holster) fov=0 side=server
+STEP m4a1-8x 
+TFATTACH set player=1 weapon=weapon_m4a1 item=8x why=test
+TFSCOPE zoom=1 fov=40 side=server
+TFATTACHTEST stage=zoom player=1 weapon=weapon_m4a1 item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+SHOT M4A1 + 8x zoomed 
+STEP m4a1-8x-after-burst 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_m4a1 item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+TFSCOPE zoom=0 fov=0 side=server
+STEP awp-8x 
+TFATTACH set player=1 weapon=weapon_awp item=8x why=test
+TFATTACHTEST stage=weight player=1 weapon=weapon_awp item=2 maxspeed=122.027 penalty=25.473 weightKg=6.50 attachKg=0.30
+TFSCOPE zoom=1 fov=40 side=server
+TFATTACHTEST stage=zoom player=1 weapon=weapon_awp item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+SHOT AWP + 8x zoomed 
+TFSCOPE zoom=0 (shot) fov=0 side=server
+TFSPREAD server p=1 w=AWP mode=pri tier=stand acc=0.850 shots=0 age=10.000 spread=0.0375 dx=-0.00265 dy=0.01522 speed=0.0 settle=1.000 sust=100.00
+STEP awp-8x-just-after-shot 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_awp item=2 fov=0 want=0 mountZoomed=0 aimingScoped=1 pass=1
+TFSCOPE resume fov=40 side=server
+STEP awp-8x-after-bolt 
+TFATTACHTEST stage=zoom player=1 weapon=weapon_awp item=2 fov=40 want=40 mountZoomed=1 aimingScoped=1 pass=1
+STEP save-load 
+TFATTACH restore weapon=aug-a3 item=acog
+TFATTACH restore weapon=aug-a3 item=8x
+TFATTACH restore weapon=scout item=8x
+TFATTACH restore weapon=scout item=acog
+TFATTACH restore weapon=m4a1 item=8x
+TFATTACH restore weapon=awp item=8x
+TFATTACHTEST stage=hand player=1 hand=2 packed=2 vuser2z=2 weapondata=2 pass=0
+TFATTACHTEST stage=weight player=1 weapon=weapon_awp item=2 maxspeed=122.027 penalty=25.473 weightKg=6.50 attachKg=0.30
+STEP floor 
+TFATTACHTEST stage=floor player=1 weapon=38 tag=0x2026 tagItem=0 armouryItem=0 pass=0
+SP-DONE 
