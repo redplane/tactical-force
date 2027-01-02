@@ -1,0 +1,13 @@
+114. P15dg.3 NPCs on the new model, and the old formulas removed
+
+Written by the architect at the coordinator's request (no product-owner step; the human decided the model on 2027-01-02). The full
+requirement, the architect's readings R1-R10 and the open questions are in ../weapon-accuracy-p15dg/requirement.md.
+
+Goal: single-player NPCs fire with the same accuracy model and weapon table as players (open question Q2, default), and the old per-kind
+Counter-Strike accuracy code (Part A and the sustained term) is deleted from the game.
+
+- An NPC's gun has the same max / min / drop / restore as the player's gun, with no optic; the NPC's own aim error stays as it is.
+- The old accuracy profiles, the NPC AWP profile (P15dd.3 D8), the sustained rows and their header constants are removed.
+- NPC evidence in single-player (the death-on-the-floor rule is not touched).
+
+Depends on: 113.
