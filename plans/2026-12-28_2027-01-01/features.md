@@ -910,6 +910,414 @@ after 59, 60 and 61; **64** last. Recommended order (one lane): **60, 61, 59, 62
 
 None: all resolved by the human 2026-12-31.
 
+## P15cx: hostage rescue - Special Force rescuers and attackers, Rebels ambush the escort routes, hostages run to a zone they see (APPROVED by the human 2027-01-01)
+
+Source: `hostage-rescue-p15cx/proposal.md` (22 of 22 questions answered by the human 2027-01-01, verbatim: "17. Yes, look for more. About the
+rest, I approve" and "18. Ok, also, bots can use markman rifle like aug a3. 19. At least 40m. About the rest, I approve"; hostage decisions
+H135-H156 in its section 5b, and the later human inputs of 2027-01-01: H157 on ghost bots and near hostages, H158 (Q23) on routes chosen from experience). Q1-Q16 and Q20-Q22 take their defaults; Q17 against the default (widen the route search, 4 x route 1 in a
+hostage round); Q18 adds the marksman rifles (AUG A3) to the long-range attacker's draw; Q19 a long hall is at least 40 m (and the Q21 hard
+limit moves to 40 m). Overrides the zone-run reach and holds H105, H106, H107 (zone check), H109; the strict follow (H96-H104) only for a
+following hostage that sees a zone; the Special Force escort plan H89, H110, H112 (H111 kept for the rescuers); the Rebel holders / hunters
+(H87, H88, H127) in Default; the ghost part of H127 and the P15cu.6b cs_ mission; the P15cq.10 / H68 route limit in hostage rounds only.
+**Multiplayer only** (hostages and bots). No rule for human players changes (the human Special Force get a team chat hint, the human Rebels an
+alarm line). Ghost on cs_ maps: the Special Force split applies (H140), the long-rifle part does not (H156). **Speed (human):** short evidence
+(about 3 rounds per map, test build, `TF_LOADOUT_DIR` scratch), one real-build smoke for the batch (task 73). F46-F49 are left for P15cw
+(tasks 65-68, no section here yet). Acceptance criteria, edge cases and out of scope are in each task's `description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 69 | F50 (P15cx.1) | Hostages run to a rescue zone they see: line of sight and 50 m straight line, route at most 75 m, every trait, a following hostage too (leader keeps +1), simpler safe rule (H144-H147) | As a player, I want hostages that see a zone close by to run in when it is safe | - | Must |
+| 70 | F51 (P15cx.2) | Special Force bots: 1-2 rescuers, the rest attackers that clear the routes and hunt, the clear-route report (and a team chat hint for humans), a wider route search, sniper / marksman attackers down long halls, routes chosen from experience (H135-H140, H149-H154, H158) | As Special Force with bots, I want the team to attack and clear the way while one or two lead the hostages | - | Must |
+| 71 | F52 (P15cx.3) | Rebel bots ambush the escort routes at close range, weighted by past Special Force use, and answer a zone alarm (H141, H143, H155, H156, H158) | As a player against Rebel bots, I want them in short-range ambushes on the routes and rushing to a threatened zone | 70 | Must |
+| 72 | F53 (P15cx.4) | Ghost bots ambush on a hostage map, never the hostage start area, a near hostage first (H142, H143, H157) | As Special Force in Ghost, I want the ghosts to ambush the escort, not storm the hostage spawn | 71 | Must |
+| 73 | F54 (P15cx.5) | Acceptance and documents (H148; decisions table H135-H158, H173-H176, H177-H181, H182, H183 (cancelled) and H184-H195) | As the human, I want it shown working together and written down | 69-72, 76, 83, 86, 88, 89 | Must |
+| 76 | F57 (P15cx.6) | Rescuers lead the hostages out: collect without thrash, call where the walk stalls, walk through a small zone, the middle hold never restarts, measured at 5:00 with a real 5 v 5; rescuer leash, no wait, guards (diagnosis fixes 1-5, H173-H176) | As a player with Special Force bots, I want the rescuers to gather the hostages fast, stay with them, leave at once with guards and bring every follower in | 69-72 | Must (added 2027-01-01) |
+| 83 | F64 (P15cx.7) | Rescue leaders survive the walk out: 1 guard for 2 rescuers, the leader walks on and shoots, a 20 m hand-over, a second trip for hostages in other rooms, the 30 s check for a rescuer walking to his hostages (H177-H181) | As a player with Special Force bots, I want the leaders to survive the walk out and more hostages brought in | 76 | Must (added 2027-01-01) |
+| 86 | F67 (P15cx.8) | Attackers clear the route, rescuers follow: the attackers push down the rescuer's chosen route ahead of him, the rescuer with his hostages and guard follows, never alone; the rescuers-strayed fix (H182) | As a player with Special Force bots, I want the route cleared ahead of the rescuer so the hostages reach the zone | 83 | Must (added 2027-01-01) |
+| 87 | F68 (P15cx.9) | **CANCELLED 2027-01-01** (replaced by 88 and 89; the stuck-leader fix of its work in progress is reused by 89). Rescuers follow close behind the attackers: the rescuer about 10-15 m behind the live front, moving when the attackers move; the attackers advance with the rescuer group; the stuck-leader route-trap fix; task 86 gate kept (H183) | As a player with Special Force bots, I want the rescuer group and the attackers to move down the route together | 86 | Must (added 2027-01-01) |
+| 88 | F69 (P15cx.10) | One rescue wins, every hostage dead loses: Special Force win at the first rescue (a zone run too) or with every Rebel dead; the Rebels only with every hostage dead, every Special Force player dead, or the clock with no rescue; HUD RESCUED x / 1, DEAD x / N, new round-end texts; Rebel bots keep one post per zone (H184, H187-H189) | As a player, I want one rescue to win the round and the Rebels to need every hostage dead | 86 | Must (added 2027-01-01; description.txt pending) |
+| 89 | F70 (P15cx.11) | The escort walks out as one group: rescuers call the hostages, the attackers join them, then the group walks out with the attackers in front, the hostages following the front attacker (the guide), the rescuer last covering the rear; the stuck-leader fix; nobody left at the hostage spawn at 30 s unless forming; in a Ghost match the whole team as one tight group (H185, H186, H190-H196) | As a player with Special Force bots, I want the attackers, the hostages and the rescuer to walk out together in that order | 88 | Must (added 2027-01-01; description.txt pending) |
+
+Parallel lanes (separate worktrees): **69** and **70** can start at the same time; **71** after 70; **72** after 71; **76** after 69-72;
+**83** after 76; **86** after 83; **87 cancelled** (2027-01-01); **88** after 86; **89** after 88; **73** last (after 76, 83, 86, 88 and 89; numbering
+exception: 76, 83, 86, 88 and 89 were the next free numbers, and P15cy task 74 also waits for 73). Recommended order (one lane): **69, 70, 71, 72, 76, 83, 86, 88, 89, 73**. All touch the hostage or bot code: merge one at a time.
+
+### F50 (P15cx.1) Hostages run to a rescue zone they see - Must
+
+- **User story:** As a player in a hostage round, I want a hostage that sees a rescue zone close by to run in when it is safe, so that hostages
+  really run to zones in real games.
+- **Acceptance (summary):** a hostage (Held, Lost, cowering or following) runs when it has a line of sight to any point of a zone within 50 m
+  straight line and a hostage route of at most 75 m, for every trait (H144, H145); safe = no shot / impact / blast within 15 m in the trait's
+  3 / 5 / 8 s window, no Rebel seen in it or within 8 m, no Rebel with a line of sight within 10 m of the run; the 20 m Special Force hold and
+  the first 10 s of Live are gone (H147); a following hostage leaves its leader, counts as rescued and the leader keeps +1 frag (H146); before
+  and after diagnostic counts; self-tests and stages rewritten.
+
+### F51 (P15cx.2) Special Force bots: rescuers and attackers - Must
+
+- **User story:** As a player with Special Force bots, I want one or two to lead the hostages and the rest to attack, clear the routes and say
+  which one is clear, so that Special Force no longer stand stuck at the hostage spawn.
+- **Acceptance (summary):** rescuers 1 (1-4 living Special Force) or 2 (5 or more), a human leader counts, only rescuers fetch, a dead rescuer
+  replaced after 2 s (H135, H136); attackers dealt over the routes, fight, chase at most 15 m off, hold the zone entrances, then hunt (H137);
+  rescuers lead by the best-valued clear route, at most 20 s wait, re-route on unsafe (H138 as changed by H158); route clear / unsafe by H149, team chat hint for
+  human Special Force (H150); route search up to 4 x in hostage rounds (H151); long halls >= 40 m, one attacker in three a sniper or marksman
+  rifle in Default, leap-frog hold up to 8 s (H152-H154); Ghost too except the long rifles (H140, H156); target: on cs_italy_cz and cs_italy no
+  non-rescuer Special Force bot within 15 m of the hostage spawn 30 s after Live (H148); **H158 (Q23, human 2027-01-01: "calculate multiple routes, depends on the experience in the past, pick the best ones (at least 1) for the current route"):** up to
+  5 candidate routes per hostage group, a per-map route record `maps/<map>.tfroutes` (saved and reloaded, discarded when broken or when the
+  map or navigation changed, never committed), each round uses the best routes from experience (at most 3, at least 1) while an untried route
+  is still tried.
+
+### F52 (P15cx.3) Rebel bots ambush the escort routes - Must
+
+- **User story:** As a player against Rebel bots, I want them to ambush at close range on the routes Special Force use and to answer a zone
+  alarm, so that they fight where their short-range guns win.
+- **Acceptance (summary):** every Default Rebel bot on an ambush spot 3-12 m from a route, >= 15 m from every hostage start, outside every zone,
+  no holders or hunters (H141); spots seeing <= 15 m down the route first, 15-40 m only as fallback, 40 m or more refused, fire only inside the
+  weapon's useful range (H155); hostages in sight still shot; zone alarm on seeing a Special Force leader with hostages within 30 m of a zone,
+  2 nearest free bots answer (1 with 3 or fewer), stay while the escort is there plus 10 s, one alarm per zone per 15 s, team line for human
+  Rebels (H143); Rebel pool unchanged (H156); the ambushers watch every candidate route, more on the routes Special Force used most in past
+  rounds (H158).
+
+### F53 (P15cx.4) Ghost bots ambush on a hostage map - Must
+
+- **User story:** As Special Force in a Ghost match on a hostage map, I want the ghosts to ambush on the way to the zone, not storm the hostage
+  spawn.
+- **Acceptance (summary):** ghost bots take spots on the hostage-to-zone routes only, never within 15 m of a hostage start, strike the passing
+  Special Force player (the leader first) by the sneak / from-behind code, keep the flashbang flank, raise and answer zone alarms (H142,
+  H143); **H157 (later human input 2027-01-01: "I didn't see ghost prioritized killing hostages when the hostages were near them"):** a
+  living hostage within 10 m of a ghost bot (clear line, walking route at most 15 m, no view cone, never through a wall) is its first target,
+  ahead of every Special Force player; the ghost-wait and the other gates do not apply to it (replaces H142's target order).
+
+### F54 (P15cx.5) Acceptance and documents - Must
+
+- **User story:** As the human, I want the reworked hostage round shown working together and written down.
+- **Acceptance (summary):** F50-F53 together on cs_office, cs_italy and cs_italy_cz, Default and Ghost, about 3 rounds each, 5 v 5 bots; the
+  H148 target measured; one real-build smoke; `CLAUDE.md`, the agent wiring blocks and `TACTICAL_FORCE.md` updated, the replaced decisions
+  marked, the decisions table extended with H135-H158.
+
+### F57 (P15cx.6) Rescuers lead the hostages out - Must (added 2027-01-01)
+
+- **Source:** `hostage-rescue-p15cx/rescue-rate-diagnosis.md` (Natural bot rounds after tasks 69-72 rescued almost no hostage: task 70 0 in 9 rounds, task 71 1 in 8) and the human's
+  answers of 2027-01-01. Decision ids H173-H176 (the coordinator named them H159-H162, but H159-H172 are the P15cy decisions).
+- **User story:** As a player with Special Force bots, I want the rescuers to gather the hostages quickly, stay with them, leave at once with
+  guards around them and bring every follower into the zone, so that Special Force win rounds by rescue.
+- **Acceptance (summary):** fixes 1-5 of the diagnosis: a rescuer with followers keeps his collect target, measures near by path with a
+  margin, leads out a short time after the first follower, gives up an unreachable hostage per hostage; a stalled walk calls from where it
+  stands (same rolls); a leader walks through a zone too small for his file so every follower enters (cs_italy, cs_italy_cz); the middle hold
+  never restarts; before and after natural rounds at 5:00 with a real 5 v 5 (host a team-less spectator). **H173** ("Stay with hostages";
+  changes H139 for rescuers): a rescuer fights only near himself or the hostages and never hunts until he leads out. **H174** ("Leave at
+  once"; replaces H138's 20 s wait): lead out at once on the best route, switch when an attacker reports trouble on it. **H175** ("Some
+  members from special force must guard and cover the rescuers"): guards stay close to the rescuers and cover them, the rest attack; guard
+  count, distances and their part in the replacement / hand-over are open defaults for the architect to propose and the human to confirm.
+  **H176** ("Yes, change it"): `TestDecideHostageTask` may change its expectation.
+- **Decisions (architect's choices, `hostage-rescue-p15cx/proposal.md` section 5b, task 76 `architecture-design.md`):**
+  - **H173** ("Stay with hostages"; changes H139 for rescuers): until he leads out, a rescuer fights only an enemy within 15 m of him or of the
+    hostage group, or one that hit him in the last 2 s; no hunt, no chase, no grenade throw; he walks back to the group after a fight;
+    attackers unchanged.
+  - **H174** ("Leave at once"; replaces H138's 20 s wait and its middle hold): when collecting ends the rescuer leads out at once on the
+    best-valued route (H158), clear or not; he switches at a junction when his route turned unsafe and another is not unsafe and valued at
+    least as high; the middle-of-route hold is removed too.
+  - **H175** ("Some members from special force must guard and cover the rescuers"; architect's choices, human: "Do it, I care about the final
+    result"): guards = min( rescuers, living Special Force players - rescuers ) (5 v 5: 2 rescuers, 2 guards, 1 attacker), bots only, one per
+    rescuer (a human rescuer gets one too); with few bots the attackers are dropped first, then the guards, never the rescuer; a guard stays
+    within 8 m of the group (a cover spot 4-8 m toward the threat while collecting, 5 m ahead on the route while leading), fights an enemy
+    within 20 m of the group or one that hit him, chases at most 8 m beyond, never hunts; a dead rescuer's guard takes his role at once and a
+    new guard comes from the attackers after 2 s; H104 unchanged; guards count with the rescuers in the H148 30 s check.
+  - **H176** ("Yes, change it"): TestDecideHostageTask may change an expectation where fix 1 changes the rule (the collect ring by path with
+    hysteresis, the kept target, the 8 s cap); each change listed with its reason.
+
+### F64 (P15cx.7) Rescue leaders survive the walk out - Must (added 2027-01-01)
+
+- **Source:** task 76 merged short of its rescue target (7 hostages rescued and 3 rescue wins in 9 rounds, against at least 8 and 2):
+  leaders die on the walk out, only 1 of 5 Special Force bots attacks, a rescuer usually leads one hostage because the hostages start in
+  different rooms. The human chose "One more fix round" (2027-01-01), all four changes approved. Task folder 83, depends on 76; 73 waits
+  for it.
+- **User story:** As a player with Special Force bots, I want more of them attacking, the leader walking on under fire, his hostages going to
+  a teammate nearby when he falls, and a rescuer going back for hostages in other rooms, so that Special Force win by rescue.
+- **Decisions:** **H177** (replaces H175's count) one guard for two rescuers (5 v 5: 2 rescuers, 1 guard, 2 attackers); with 1 rescuer, 1
+  guard only when at least 2 other Special Force players are left. **H178** (replaces H111's stop of up to 2 s) the leader keeps walking and
+  shoots while walking. **H179** (replaces H104's 10 m) the hand-over goes to any living Special Force member within 20 m in the hostages'
+  sight. **H180** second trip: after a rescue or when his group is complete, a rescuer goes back for hostages still held in other rooms.
+  **H181** (replaces task 76's 'within 15 m at 30 s') the 30 s check passes for a rescuer walking to his hostages with no hunt.
+- **Acceptance (summary):** task 76's protocol (5:00, real 5 v 5 with the host a team-less spectator, 3 complete rounds on cs_italy,
+  cs_italy_cz and cs_office; before = the task 76 code); the roles, the no-stop lead, the 20 m hand-over, the second trips and the 30 s check
+  logged and self-tested; target as task 76: at least 8 hostages rescued and at least 2 rescue wins in the 9 after rounds (if missed, the
+  numbers and per-round reasons go to the human, H52); task 76's mechanics still hold.
+
+### F67 (P15cx.8) Attackers clear the route, rescuers follow - Must (added 2027-01-01)
+
+- **Source:** task 83 merged short of its rescue target (6 hostages rescued and 3 rescue wins in 9 rounds, against at least 8 and 2):
+  leaders die before the first zone in 6 of 9 rounds with no teammate within 20 m, and the Live + 30 s check found rescuers 55-75 m from
+  their hostages in 5 of 9 rounds (rescuers-strayed). The human (2027-01-01, verbatim): "Attackers will attack to clean the route, the
+  rescuer will follow. Rescuers should not go alone". Task folder 86, depends on 83; 73 waits for it.
+- **User story:** As a player with Special Force bots, I want the attackers to clear the rescuer's route ahead of him and the rescuer to
+  follow them, never alone, so that the hostages reach the zone.
+- **Decisions:** **H182** (replaces H174's 'leave at once' and H137's independent sweep while a rescuer leads) the attackers push along the
+  rescuer's chosen route ahead of him and clear it; the rescuer with his hostages and guard follows behind on the same route and never walks
+  a stretch no teammate has gone through ahead of him; spacing and the stall / no-attacker cases are the architect's design. Plus the
+  rescuers-strayed fix (H173 leash, H181 check pass in every round).
+- **Acceptance (summary):** the task 76 / 83 protocol (before = task 83 code in the same build); attackers sent down the rescuer's route and
+  the rescuer never ahead of the cleared point (logged distance to the nearest attacker ahead); stall and no-attacker cases shown; no
+  rescuers-strayed line; target as tasks 76 and 83: at least 8 hostages rescued and at least 2 rescue wins in the 9 after rounds (if missed,
+  the numbers and per-round reasons go to the human, H52).
+
+### F68 (P15cx.9) Rescuers follow close behind the attackers - CANCELLED 2027-01-01 (replaced by F69 and F70, tasks 88 and 89)
+
+- **Source:** task 86 made rescues worse (4 hostages rescued and 1 rescue win in 9 rounds, against 7 and 3 for the task 83 code in the same
+  build; target at least 8 and 2): the rescuer lagged 80-180 m behind a stale front on cs_italy, attackers died on the route, the clock ran
+  out, and in 2 rounds a leader stood in one spot for minutes. The human chose "Keep rule, speed it up" (2027-01-01). Task folder 87,
+  depends on 86; 73 waits for it.
+- **User story:** As a player with Special Force bots, I want the attackers and the rescuer group to move down the route together, the
+  rescuer close behind the attackers, so that he is never alone, never left far behind, and the hostages arrive before the clock ends.
+- **Decisions:** **H183** (refines H182) the rescuer never walks a stretch alone, keeps about 10-15 m behind the attackers and moves when
+  they move, never waiting on a stale front; the attackers advance together with the rescuer group instead of running far ahead; plus the
+  'leader stuck in one spot' route-trap fix; the task 86 rescuers-stay-with-hostages gate is kept.
+- **Acceptance (summary):** the task 76 / 83 / 86 protocol (before = the task 86 behaviour behind a test-build switch in the same build);
+  rescuer-to-front distance logged and near 10-15 m, never ahead of the cleared point; attackers never beyond the design's limit ahead; no
+  leader standing beyond the design's limit; no rescuers-strayed line; target as before: at least 8 hostages rescued and at least 2
+  rescue wins in the 9 after rounds (if missed, the numbers and per-round reasons go to the human, H52).
+
+### F69 (P15cx.10) One rescue wins, every hostage dead loses - Must (added 2027-01-01)
+
+- **Source:** the human 2027-01-01, verbatim: "As I see, the rescuer stuck in the hostage spawn zone, here's the plan, some rescuers will get
+  the hostages, then the attacker will group with rescuer. The attacker will lead the way while the rescuer will cover the back. Change the
+  winning condition so that: Rebel can only win when they kill all Special Force member or kill all hostages; Special Force will win when they
+  can rescue at least 1 hostage or kill all the rebel", and his answers 1-2 (the clock with no rescue: Rebels; the first rescue ends the round;
+  the Rebels need every hostage dead). Task folder 88 (description.txt to be written from the architect's design); replaces task 87 with F70.
+- **Decisions:** H184 (the rule), H187 (a zone run also wins; to confirm), H188 (HUD and texts), H189 (one Rebel keeper per zone; to confirm).
+- **Acceptance (summary):** `DecideHostage` by the new rule in Default, Ghost on cs_ and `tf_mode hostage`; RESCUED x / 1 and DEAD x / N;
+  the new round-end texts; Rebel keepers at the zones; stages for first rescue, all dead, the clock; self-tests rewritten (changed by H184).
+
+### F70 (P15cx.11) The escort walks out as one group - Must (added 2027-01-01)
+- H197 (human 2027-01-01, replaces H195): the target of task 89 is balance: Special Force win 40-60 % of the decided rounds, Default (12+ rounds) and Ghost (9+ rounds) separately; the values are tuned and every step reported.
+- H198 (human 2027-01-01): a Held or Lost hostage that sees a living Special Force member walks (within 8 m) or runs (beyond) to him and stops 2 m away; out of sight for 3 s it stops; not a follow, the Use call is still needed; Default and Ghost.
+- H199 (human 2027-01-01): in a Ghost match Special Force bots never leave the group to chase a ghost, a lost ghost or a sound while a hostage needs rescue (every role); hunting only when no hostage is left.
+- DONE 2027-01-01 (task 73, F50-F54, F57, F64, F67, F69, F70): PrimeXT tags tf-base-491 (88), tf-base-494 (89), tf-base-495 (documents); H200 accepted the task 89 residuals; task 87 and H183 cancelled.
+
+- **Source:** the same input and the human's answers 3-4 (formation attackers, hostages, rescuer last; sequence: rescuers Use the hostages,
+  the attackers group with the rescuer, then the group walks out). Task folder 89 (description.txt to be written from the architect's
+  design); depends on 88.
+- **Decisions:** H185, H186 (human); H190 (the hostages walk behind a guide, the front attacker; to confirm), H191 (group forming, the guard
+  folded into the attackers; to confirm), H192 (spacing), H193 (the stuck fix, reused from task 87's work), H194 (the 30 s check), H195
+  (target: at least 4 of 9 Default rounds won by rescue; to confirm).
+- **Ghost variant (H196, human 2027-01-01):** in a Ghost match on a hostage map the whole Special Force bot team moves as one tight group
+  (to the hostages, in the collect, on the walk out), guns covering every side, nobody alone; details (7 m ring, sectors, straggler hold,
+  the check) in task 89's design section 4b, to confirm.
+- **Acceptance (summary):** the tasks 76-86 protocol (before = the task 86 behaviour behind a test-build switch, both runs under F69's rule);
+  formation order on the walk, guide hand-overs, nobody at the hostage spawn at 30 s unless forming, no unexplained stop over 5 s, the target.
+
+### Open questions (P15cx)
+
+None blocking (the human: "Do it, I care about the final result"). To confirm afterwards: H187, H189 (F69), H190, H191, H195 and H196's details (F70); see
+`hostage-rescue-p15cx/proposal.md` section 5b.
+
+## P15cy: hostage rescue - hostages start at random points near Special Force, Special Force always at the far spawn (APPROVED by the human 2027-01-01)
+
+Source: `hostage-rescue-p15cy/goal.md` (human 2027-01-01, verbatim: "In addition, I don't want to use default hostage spawn point, same as
+Rebel, I want the hostages to spawn randomly, but near the Special Force." and "I mean the new spawn point of Special Force, not the old one").
+Hostage decisions H159-H172: Q1-Q4 answered by the human (10-25 m by route, scattered, Special Force always at `info_player_deathmatch`
+replacing H121, a batch after P15cx); Q5-Q14 product-owner defaults approved under the human's speed instruction. Appended after P15cx
+(tasks 69-73 untouched); starts when task 73 is merged. **Multiplayer only.** Speed: short evidence (about 3 rounds per map), one real-build
+smoke (task 75). Acceptance criteria, edge cases and out of scope are in each task's `description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 74 | F55 (P15cy.1) | Hostages start at random scattered points 10-25 m by route from the Special Force spawn, at least 5 m apart, far from zones, drawn every round; Special Force always at the far spawn; Rebel band filtered by this round's hostages; relax steps and the mapper spots last; spawn file v3; P15cx bots read this round's positions (H159-H172) | As a player, I want the hostages at new places near Special Force every round | 73 | Must |
+| 75 | F56 (P15cy.2) | Acceptance and documents (H172; decisions table H159-H172) | As the human, I want it shown working and written down | 74 | Must |
+
+Order: **74, then 75** (one lane; both touch the hostage spawn and bot code).
+
+### F55 (P15cy.1) Hostages start at random points near Special Force - Must
+
+- **User story:** As a Special Force player I start at the far spawn with the hostages scattered a short walk away, at new places every round;
+  as a Rebel I must find them.
+- **Acceptance (summary):** Special Force always at `info_player_deathmatch` (fallback `info_player_start`, H161, H170); each hostage at its own
+  random point 10-25 m by route from the nearest Special Force spawn in use, at least 5 m from another, route to a zone at least 40 m (straight
+  25 m), never in a zone, walkable with a route to a zone (H159, H160, H163-H165); per round order Special Force, hostages, then the Rebel band
+  filtered (20 m from every hostage, no line of sight, the draw keeps 8 Rebel points; H166); relax steps 0-4, the mapper's spots last, `why=no-nav`
+  without navigation (H167, H169); candidates from the navigation source in the spawn file v3, positions drawn every round (H168); the P15cx
+  bot code reads this round's positions, the route record kept per hostage area (H171); `TFHOSTAGE place` / `place-summary` logs and test-build
+  tools (H172).
+
+### F56 (P15cy.2) Acceptance and documents - Must
+
+- **User story:** As the human, I want it shown working together and written down.
+- **Acceptance (summary):** cs_office, cs_italy, cs_italy_cz, Default and Ghost, about 3 rounds each, 5 v 5 bots; H148 re-measured on the new
+  positions; one real-build smoke; `CLAUDE.md`, the agent wiring blocks and `TACTICAL_FORCE.md` updated (H121 and the fixed start positions
+  marked replaced), the decisions table extended with H159-H172; features.md section P15cy marked done.
+
+### Open questions (P15cy)
+
+None: Q1-Q4 answered by the human 2027-01-01; Q5-Q14 defaults (goal.md).
+
+## P15cz: Gun game, a sub game play of Team Deathmatch and Free For All (goal APPROVED by the human 2027-01-01; **DONE 2027-01-01: tasks 77-82, 84 and 85 merged; acceptance in `82. P15cz.6 Acceptance and documents/evidence.md`, PrimeXT tag tf-base-493, hl PR #558**)
+
+Source: `gun-game-p15cz/goal.md` (human 2027-01-01, verbatim request in the goal). Decisions G1-G19 = the architect's defaults Q1-Q19, all
+approved by the human; Q6 is option A with the human's clarification ("only knife kill from the team which reaches the final number could end
+the game"; time out: more kills, then the team with the first kill). Product-owner readings R1-R4 (goal.md) follow from the answers and are
+listed for the human to confirm. **Multiplayer only** (Team Deathmatch and Free For All); single-player unchanged. An independent batch (no
+hostage code); may run beside P15cx / P15cy. Speed: short evidence, one real-build smoke (task 82). Acceptance criteria, edge cases and out of
+scope are in each task's `description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 77 | F58 (P15cz.1) | Gun game rules: host setting `tf_deathmatch_type` default / gungame; knife + one random catalogue gun (no shield) at every spawn and per counting kill, never the same twice; the knife stage at limit - 1 (FFA per player, TDM per team, living members stripped at once); only a knife kill of the player / team at limit - 1 ends the match; time-out results; loaded gun + its normal spare magazines, carry limit reset per roll (G1, G5-G15, R1-R3) | As a player, I want a new random gun per kill and a knife finish | none | Must |
+| 78 | F59 (P15cz.2) | No grenades, armour or ammo packs from the loadout (no refund, one chat note); Drop does nothing, no death drop, floor / armoury / map armour refused, `give` refused in the real game, map ammo boxes refill to the limit (G16, G17) | As a player, I want everybody to fight only with the gun the game gave | 77 | Must |
+| 79 | F60 (P15cz.3) | Choosing Gun game: Random (50 / 50 per match, announced, logged), the Create Server row "Sub game play", the vote kind rows under Team Deathmatch and Free For All (one-shot `tf_deathmatch_type_vote`), the server list labels (G1-G4, R4) | As a host and voter, I want to choose Default, Gun game or Random | 77 | Must |
+| 80 | F61 (P15cz.4) | Bots under the same rules; a bot fights with every gun of the pool (per-gun check); knife-stage bots rush as knife fighters (G18) | As a player, I want bots that play Gun game well | 77, 78 | Must |
+| 81 | F62 (P15cz.5) | "New weapon: <name>" on each roll; "Knife only: one kill to win" and the chat note "<name> / <team> is on the knife" (G19) | As a player, I want to know my gun and who is one kill from winning | 77 | Should |
+| 82 | F63 (P15cz.6) | Acceptance (TDM and FFA with bots, Random, Create Server, vote, server list, no extras, per-gun bot check, Default and single-player unchanged, one real-build smoke) and documents (CLAUDE.md, the agent wiring blocks, TACTICAL_FORCE.md); also the floors everywhere (84) and bots stabbing (85), added 2027-01-01 | As the human, I want it shown working and written down | 77-81, 84, 85 | Must |
+| 84 | F65 (P15cz.7) | The spare-round floors of P15cw.2 in every game play: at least 90 spare rounds of 5.56 NATO, 7.62x39 and 7.62 NATO, 120 of 9x19, 56 of 12-gauge, max( normal sum, floor ), packs on top, a pick-up raises the limit to the floor; Gun game's rolled gun gets the floor, reset per roll (G23, R6-R8, R12; added 2027-01-01) | As a player, I want enough spare rounds in every game play | none | Must |
+| 85 | F66 (P15cz.8) | Bots slash and stab in every game play; a stab that would kill in one hit is preferred; replaces "a bot never stabs" (2026-12-09) (G20, R9-R11; added 2027-01-01) | As a player, I want bots that use the knife like a player | none | Must |
+
+Order: **77 first**; then **78, 79 and 81 in parallel**; **80** after 78; **84** and **85** (added 2027-01-01, no dependency, in parallel with
+any of 77-81); **82** last. 84 changes the shared spare rule that 77 uses for every roll; 85 changes the bot melee attack that 80's knife rush
+uses. Whichever of 77 / 84 (80 / 85) merges second keeps the other working; 82 shows the combined result.
+
+### F58 (P15cz.1) Gun game rules - random guns and the knife stage - Must
+
+- **User story:** As a Team Deathmatch or Free For All player in a Gun game match, I want a random gun at every spawn and a new one after every
+  kill, and the last kill made with the knife.
+- **Acceptance (summary):** `tf_deathmatch_type gungame` plays Gun game in TDM and FFA only; knife + one random Primary / Secondary catalogue gun
+  (shield, C4, tools, dev weapons excluded; equal chance; never the same twice in a row) at every spawn and per counting kill, deployed at once,
+  knife kills included; suicide, world, team kills and kills outside the live match change nothing; a multi-kill rolls per kill; at limit - 1
+  the knife stage (FFA: the player; TDM: the whole team, living members at once), kept through death; only a knife kill of the player / team at
+  limit - 1 ends the match, other kills capped (R1); time out: FFA higher score then first reach, TDM higher score then the team with the first
+  kill (R3); gun loaded with its normal spare magazines, no ammo packs, carry limit reset per roll; pure rules with self-tests and log lines.
+
+### F59 (P15cz.2) No loadout extras, pick-up or drop in Gun game - Must
+
+- **User story:** As a Gun game player, I want nobody to bring grenades, armour or extra ammo or to pick up or drop guns.
+- **Acceptance (summary):** no grenade, armour or ammo pack of the loadout given, no refund, one chat note per match to the human; Drop does
+  nothing; no weaponbox or ammo left at death; floor, `armoury_entity` and map armour refused; `give` refused in the real game (kept in the test
+  build); map ammo boxes refill only up to the carry limit; bots alike; Default TDM / FFA unchanged.
+
+### F60 (P15cz.3) Choosing Gun game - Must
+
+- **User story:** As a host and as a voter, I want to pick Default, Gun game or Random for a TDM or FFA match.
+- **Acceptance (summary):** `tf_deathmatch_type` default / gungame / random; the Create Server row "Sub game play" only for TDM and FFA, saved;
+  Random drawn 50 / 50 at each map load, announced (centre text and chat note) and logged; the vote's kind rows under the TDM and FFA tiles (no
+  pick = Random, tie at random, early close only after a kind, result "Team Deathmatch (Gun game)", voted map only, the Zombie kind row
+  unchanged); the server list labels with the resolved kind; bots never vote.
+
+### F61 (P15cz.4) Bots in Gun game - Must
+
+- **User story:** As a player with bots, I want them to play Gun game by the same rules and fight with any gun.
+- **Acceptance (summary):** bots under every rule of F58 and F59; a per-gun check shows a bot fighting with every pool gun; knife-stage bots rush
+  their nearest reachable enemy; a re-roll mid-fight keeps them fighting; the bots-fire-at-once rules hold.
+
+### F62 (P15cz.5) Gun game notes on the HUD and in chat - Should
+
+- **User story:** As a Gun game player, I want to see which gun I got and who is one knife kill from winning.
+- **Acceptance (summary):** "New weapon: <name>" for about 2 s per roll (last of a multi-kill); "Knife only: one kill to win" for the players
+  concerned and one chat note to everyone "<name> is on the knife" (FFA) / "<team> is on the knife" (TDM) per entry; score frames and kill feed
+  unchanged; nothing in Default; bots get no message.
+
+### F63 (P15cz.6) Acceptance and documents - Must
+
+- **User story:** As the human, I want Gun game shown working and written down.
+- **Acceptance (summary):** TDM and FFA Gun game with bots (rolls, knife stage, knife finish, time-out tie-breaks), Random, Create Server, vote,
+  server list, no extras, the per-gun bot check; Default TDM / FFA and single-player unchanged; one real-build smoke; CLAUDE.md, the agent wiring
+  blocks (in sync) and TACTICAL_FORCE.md updated; this section marked done. **Added 2027-01-01:** the Gun game rolls show the floored spare
+  (M4A1 then FAMAS: 90, 90), the knife-stage bots stab for a one-hit kill; the documents also carry F65 and F66.
+
+### F65 (P15cz.7) Spare-round floors in every game play - Must (added 2027-01-01)
+
+- **Source:** goal.md G23 (human 2027-01-01, verbatim: "B, check the previous tasks about backpack ammo, I want that to be applied in every game
+  play"). Extends P15cw.2 (task 66), which gave the floors only in a Zombie match.
+- **User story:** As a player of any game play, I want at least 90 spare rounds for my 5.56 / 7.62 rifle, 120 for my 9 mm gun and 56 shells
+  for my shotgun, so that I do not run dry after two magazines.
+- **Acceptance (summary):** in every game play a human spawns with max( the normal sum, the floor ) spare rounds per ammo type: 90 for 5.56
+  NATO, 7.62x39 and 7.62 NATO (Scout and Dragunov included), 120 for 9x19, 56 for 12-gauge; other types unchanged; bought packs on top and in
+  the carry limit; a picked-up gun of a type the loadout did not give raises the limit to at least the floor; Gun game: the rolled gun's spare
+  and limit are the floor where one exists, reset per roll; the Zombie match keeps exactly the P15cw.2 amounts; the Survivor unlimited reserve
+  unchanged; single-player alike (R6, to confirm); bots unchanged outside Gun game (R7, to confirm); the loadout screen per R8 (to confirm).
+
+### F66 (P15cz.8) Bots slash and stab in every game play - Must (added 2027-01-01)
+
+- **Source:** goal.md G20 (human 2027-01-01, verbatim: "Bot can slash and stab, if stab could kill enemy in one hit, they will prefer stabbing";
+  "Every game play"). REPLACES the rule of 2026-12-09 (P15as.4) that a bot never stabs.
+- **User story:** As a player fighting bots, I want a bot with a knife to stab when a stab finishes me, so that bots use the knife like a
+  player.
+- **Acceptance (summary):** a bot holding a melee weapon in any game play may slash or stab; when a stab would kill its target in one hit (R10)
+  and the target is in stab reach, it stabs; otherwise it slashes (R11, to confirm); applies to every melee attack of a bot (knife, ghost
+  knife, Survivor zombie hand, nemesis hand; R9, to confirm), a Classic infecting hit unchanged; the stab wind-up never freezes the bot or
+  breaks the bots-fire-at-once rules; single-player has no bots; a log line per stab decision; self-tests.
+
+### Open questions (P15cz)
+
+None blocking: Q1-Q19 answered by the human 2027-01-01. For the human to confirm with this list: readings **R1** (kills beyond limit - 1 that
+are not a knife kill are not counted), **R2** (a player joining a TDM team at limit - 1 spawns knife-only), **R3** (the time-out tie-break is the
+team that scored the first kill of the match, not the first to reach the tied score), **R4** (Random is drawn again at every map load).
+
+Follow-up 2027-01-01 (goal.md G20-G23): the human answered the architect's Q-GG1 (bots slash and stab, every game play: F66, task 85), Q-GG2
+(older clients: "Update client", accepted, G21) and the vote self-test change 9 -> 15 options (G22), and asked for the P15cw.2 spare floors in
+every game play (F65, task 84). **Still to confirm:** readings R5 (the vote self-test change), R6 (floors in single-player too), R7 (bots'
+reserves unchanged outside Gun game), R8 (the loadout screen shows the floored spare in rounds), R9 (the stab preference for every bot melee:
+knife, ghost knife, Survivor zombie and nemesis hands; a Classic infecting hit unchanged), R10 (the bot judges one hit from the real health,
+armour and multipliers), R11 (otherwise it slashes), R12 (a gun removed by a ban rule brings no floor; packs still come). F65, F66 and tasks
+84-85 wait for the human's approval.
+
+## P15da: change the loadout profile in a game, twice per map (goal APPROVED by the human 2027-01-01) - DONE 2027-01-02: tasks 90, 91, 92 merged (PrimeXT tf-base-496, 497, 498; hl #562, #563, #564); evidence in the three task folders (task 92: "92. P15da.3 Acceptance and documents/evidence.md")
+
+Source: `loadout-profile-change-p15da/goal.md` (human 2027-01-01, verbatim request in the goal). Decisions L1-L17 in its "Decisions (final,
+2027-01-01)" table: L1-L6 and L8-L16 are the architect's defaults, approved; **L7 changed** (B always opens the loadout screen in a game,
+REPLACING the human's 2026-12-09 rule that B does nothing when the loadout cannot be changed); **L17 added** (the Change confirm box previews
+the target profile's 3 loadouts). **Single-player and multiplayer alike** (L13, the SP/MP parity rule). An independent batch (loadout code
+only; it reads the Gun game state); may run beside P15cx / P15cy. Speed: short evidence, one real-build smoke (task 92). Full acceptance
+criteria, edge cases and out of scope are in each task's `description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 90 | F71 (P15da.1) | The server keeps the player's profile (its 3 loadouts and selected tab, never the name) and a count of 2 changes per map load: the joining profile free, a different profile counted, refusals (0 left, invalid, Gun game), any loadout outside the registered profile ignored, reconnect keeps the count, map change resets it, old clients unchanged, the chat notes, the state sent to the client, logs and self-tests, SP and MP (L1-L5, L8, L10-L16) | As a player, I want the server to allow exactly two profile changes per map and nobody to get around it | none | Must |
+| 91 | F72 (P15da.2) | The in-game loadout screen: B always opens it (L7), the profile name at the top with "Change (N left)", the profile list, the confirm box with the preview of the 3 loadouts (L17), the greyed states, saving the accepted profile, the client sends the profile at join and map change (L6, L7, L9, L12, L14, L17) | As a player, I want to see my profile and switch it with a Change button | 90 | Must |
+| 92 | F73 (P15da.3) | Acceptance (MP with two instances, reconnect, map change, single-player, Gun game, old-client path, one real-build smoke) and documents (CLAUDE.md, the three agent wiring blocks, TACTICAL_FORCE.md) | As the human, I want it shown working and written down | 90, 91 | Must |
+
+Order: **90 first**, then **91**, then **92**.
+
+### F71 (P15da.1) The server keeps the profile and the count - Must
+
+- **User story:** As a player in a game (single-player or multiplayer), I want to switch to another of my saved loadout profiles up to twice per
+  map, and the server to refuse a third change and any trick around it, so that every player has the same limited chance to adapt.
+- **Acceptance (summary):** the profile a current client joins with (or re-sends after a map change) is registered free; a switch to a
+  different set of 3 loadouts is counted (2 per map load, a constant; the name never reaches the server); the same set again is not a change; a
+  change with 0 left, a profile with an invalid loadout (reason, no kick, no count) and any change in Gun game are refused; a loadout sent by
+  any other path that is not one of the registered profile's 3 is ignored and the current loadout kept (no kick); the tabs of the registered
+  profile stay free under today's gate; an accepted change is equipped at once when the gate allows (alive, within 10 m of the spawn, no weapon
+  used), else at the next spawn, counted in both cases; a new map load (vote, `changelevel`, restart; an SP level transition or loaded save)
+  resets the count to 2, a new round does not; a player who leaves and comes back on the same map keeps his count and profile (two players from
+  one address at the same time are kept apart); with 0 left and another profile on return the server keeps the registered one; old clients
+  keep today's behaviour and are logged; bots unaffected; the chat notes of L15 (never the profile name, enemies nothing); the client is told
+  the changes left and each result; log lines for every register, change, same, refusal, lock, legacy and reset; self-tests for the rule;
+  test stages in SP and MP.
+
+### F72 (P15da.2) The Change button on the in-game loadout screen - Must
+
+- **User story:** As a player in a game, I want B to open the loadout screen, with my profile's name at the top and a Change button beside it
+  that shows how many changes I have left, so that I can pick another profile without spending a change on the wrong one.
+- **Acceptance (summary):** B always opens the loadout screen in a game (alive or dead, anywhere; replaces "B does nothing" of 2026-12-09), the
+  same screen as Esc -> Loadouts; Use now and the tabs keep today's gate; the top bar shows the profile in use (the one the server registered;
+  "Previous profile (locked on this map)" when no local profile matches) and "Change (2 left)" / "(1 left)" / "(0 left)" greyed with "No
+  profile changes left on this map", or greyed with "Loadouts are not used in Gun game"; Change lists the saved profiles ("In use" marked,
+  invalid ones greyed with the reason, not editable); a pick opens the confirm box "Change to <name>? N changes left on this map" with its
+  Loadout 1 / 2 / 3 (primary, secondary and the rest) and Yes / No; Yes sends it, the button waits for the server's answer; an accepted change
+  shows the new profile and its tabs and selects it in the saved file; a refused one changes nothing and shows the reason; the client sends the
+  selected profile at join and at every map change; test-build menu commands drive every step; SP and MP.
+
+### F73 (P15da.3) Acceptance and documents - Must
+
+- **User story:** As the human, I want profile changes shown working in multiplayer and single-player and written down, so later work keeps
+  the rule.
+- **Acceptance (summary):** MP listen server with a second game instance (scratch loadout folders): two changes, the third refused and the
+  button greyed (screenshots), the confirm preview (screenshot), B opening the screen while dead and far from the spawn, a change applied at
+  once and one kept for the next spawn, a console loadout of another profile ignored, reconnect keeps 0 left, a map change gives 2 again;
+  single-player two changes, the third refused, a level change resets; Gun game greyed; the old-client path by its test stage; one real-build
+  smoke; CLAUDE.md, the three agent wiring blocks (in sync) and TACTICAL_FORCE.md updated, the 2026-12-09 B rule replaced wherever stated;
+  this section marked done.
+
+### Open questions (P15da)
+
+None: L1-L17 decided by the human 2027-01-01 (goal.md, "Decisions (final, 2027-01-01)").
+
 ## P15db: weapon variants and the ACOG scope (goal APPROVED by the human 2027-01-02) - DONE 2027-01-02: tasks 93-98 merged (PrimeXT tf-base-500, 501, 502, 504, 506, 507 and 508; hl #566, #567, #568, #570, #572 and #573); evidence in the task folders (task 98: "98. P15db.6 Acceptance and documents/evidence.md")
 
 Source: `weapon-variants-p15db/goal.md` (human request 2027-01-01 verbatim; architect draft `weapon-variants-p15db/proposal.md`, human answers
@@ -1067,3 +1475,74 @@ list is one shared shuffle for everybody), R2 (the server list always names the 
 play note names the order), R4 (where the vote's order row shows and how it is tallied), R5 (the Play stage grows to 19 options and the vote
 message changes), R6 (Random is the default of the host setting, Create Server and the vote), R7 (build and minimum client version both to
 1.1.0), R8 (the kept gun is the same kind given new; Random rolls only on a counting kill), R9 (in Random a late joiner gets a random gun).
+
+## P15db.7: the ACOG at its true size on the Galil (human bug report 2027-01-02; decisions D1-D3 by the human 2027-01-02, all defaults)
+
+Source: the human's bug report 2027-01-02 ("the ACOG scope was shrunk into the Galil's Picatinny tiny rail. So the designer agent must edit the
+Galil model to make the ACOG not shrunk on the weapon."); architect findings in `102. P15db.7 The ACOG at its true size on the Galil/architecture-design.md`
+(nothing scales the ACOG: the Galil's mount point is 0.5 u above the rail, the first-person row sinks the ACOG about 1 u into it, the third-person
+view floats it about 0.3 u above; the other five ACOG guns are fine). Decisions: D1 keep the rail, move only the mount point; D2 the rear aperture
+sight stays for now; D3 the ACOG keeps its one true size (slightly smaller look on the Galil accepted for now). Full criteria in the task's
+`description.txt`.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 102 | F83 (P15db.7) | The Galil's v_ and p_ mount point moved onto the rail top by the designer (preview beside the M4A1 and SG 552, approved by the human), the Galil's fit rows back to zero or a nudge, the ACOG seated within 0.02 u in first and third person, on the back and on the floor, never scaled; new self-tests (rows are nudges, every installed ACOG gun seats the ACOG unscaled); zoom unchanged in SP and MP; one real-build smoke | As a player, I want the ACOG on my Galil at its full size on the rail, like on the other ACOG guns | 96, 98 | Must |
+
+### Open questions (P15db.7)
+
+None: Q1-Q3 of the architect's design answered by the human 2027-01-02 (D1-D3, the defaults).
+
+## P15dd: the AWP without a scope (the ACOG on the AWP), a crosshair on every gun, every zoomed weapon 15 % slower (goal APPROVED by the human 2027-01-02)
+
+Source: the human's request 2027-01-02 ("I have updated the model of the AWP using Blender. By default the AWP will not have a scope; it can
+attach the ACOG scope and zoom like the AUG. Every weapon has a dynamic crosshair now, including sniper rifles."); goal, decisions D1-D10,
+answers Q1-Q3 and readings R1-R5 in `awp-acog-crosshair-p15dd/goal.md`. Key numbers: the AWP 75 % accurate not zoomed, 85 % zoomed with the
+ACOG (points on accuracy = 1 - spread / 0.25, standing settled; spread 0.0625 / 0.0375); weight 6.5 kg (+ 0.45 kg ACOG); zoomed speed = speed
+not zoomed x 0.85 for every zoomed weapon (replacing the snipers' fixed 39.3 u/s), never below the walk 68.75 u/s; the shield and the C4 keep no
+crosshair. Single-player and multiplayer alike for every human behaviour; bots, Gun game and the per-map pool multiplayer only.
+
+| # | Id | Feature | User story (short) | Depends on | Priority |
+|---|---|---|---|---|---|
+| 103 | F84 (P15dd.1) | A dynamic crosshair on every gun when not zoomed (the AWP, Scout, AR-10 and Dragunov too); the reticle replaces it while zoomed; shield and C4 none | As a player, I want a crosshair on every gun I hold unzoomed, so I can aim any gun the same way | none | Must |
+| 104 | F85 (P15dd.2) | Every zoomed weapon 15 % slower (the four built-in scopes and every ACOG gun), never below the walk speed | As a player, I want one clear speed cost for zooming, the same for every scope | none (parallel with 103) | Must |
+| 105 | F86 (P15dd.3) | The AWP on its new models with no scope, 6.5 kg, 75 % / 85 % accuracy, the seventh ACOG gun (variants, drawing, zoom like the AUG, wire, server checks), bots that know whether they can zoom, Gun game and the per-map pool | As a player, I want a plain AWP by default and an ACOG AWP as a variant | 103, 104 | Must |
+| 106 | F87 (P15dd.4) | Acceptance and documents | As the human, I want it shown working and written down | 103-105 | Must |
+
+### F84 (P15dd.1) A dynamic crosshair on every gun when not zoomed - Must
+
+- **User story:** As a player, I want every gun to show the dynamic crosshair when it is not zoomed (the snipers too), so that I aim every gun
+  the same way; zoomed, the scope reticle as today.
+- **Acceptance (summary):** the AWP, Scout, AR-10 and Dragunov show the dynamic crosshair unzoomed, sized by their real spread like every gun;
+  zooming hides it and shows the reticle / overlay, unzooming brings it back; the AUG A3, the ACOG guns and every other gun unchanged; the knife
+  and the grenades keep it; the ballistic shield and the C4 keep none; a first-person spectator sees the spectated player's crosshair rule; SP and
+  MP alike; self-tests updated.
+
+### F85 (P15dd.2) Every zoomed weapon 15 % slower - Must
+
+- **User story:** As a player, I want zooming to cost the same 15 % of my speed with any scope, never slower than walking.
+- **Acceptance (summary):** zoomed speed = speed not zoomed x 0.85 for the Scout, AR-10, Dragunov, AUG A3 and every gun zoomed with the ACOG
+  (the snipers' fixed 39.3 u/s extra removed); never below 68.75 u/s; unzoomed speeds unchanged; the run threshold 75 stays between the walk and
+  the slowest run; client prediction matches the server (no jitter); crouch and walk rules unchanged; the ghost and zombie speeds unchanged; SP
+  and MP alike.
+
+### F86 (P15dd.3) The AWP without a scope, with the ACOG - Must
+
+- **User story:** As a player, I want the AWP plain by default and zoomable with an ACOG variant like the AUG, on its new model.
+- **Acceptance (summary):** the new v_ / p_ AWP models (named 11-animation set, `scope_mount` on both) installed by `import-dev-assets.bat`;
+  back and ground rows re-fitted on screenshots; a Default AWP has no zoom (right button does nothing) and 75 % accuracy; the AWP is the seventh
+  ACOG gun (0 points, + 0.45 kg, `mounts` row, Variants / Create / Equip, wire v6, server checks, drop / pick-up keeps the ACOG, SP save / load,
+  drawn in hand, on the back, on the floor, kill cam and spectators); an ACOG AWP zooms like the AUG (stays zoomed after a shot) at 85 %
+  accuracy; weight 6.5 kg; an old profile's AWP becomes a Default AWP; bots: a Default AWP bot fires unzoomed and never waits for a zoom, an ACOG
+  AWP bot zooms like the AUG, the long-hall sniper role works with either; per-map pool and Gun game draw Default / ACOG 50 / 50 ("New weapon: AWP
+  (ACOG)"); NPC AWP unchanged; every other sniper rule unchanged (R1).
+
+### F87 (P15dd.4) Acceptance and documents - Must
+
+- **User story:** As the human, I want the change shown working in SP and MP and written down, so later work keeps the rules.
+- **Acceptance (summary):** screenshots / logs for F84-F86 in SP and MP with bots; one real-build smoke; `TACTICAL_FORCE.md`, `CLAUDE.md` and
+  the agent wiring blocks updated (in sync) after the human approves the finished work; this section marked done.
+
+### Open questions (P15dd)
+
+None: Q1-Q3 answered by the human 2027-01-02; readings R1-R5 accepted (no objection).

@@ -1,0 +1,71 @@
+P15cy.1: Hostages start at random points near Special Force (Must)
+
+Feature: F55 (P15cy.1) in features.md, section P15cy.
+Request (human 2027-01-01, verbatim): "In addition, I don't want to use default hostage spawn point, same as Rebel, I want the hostages to spawn
+randomly, but near the Special Force." and "I mean the new spawn point of Special Force, not the old one".
+Source: hostage-rescue-p15cy/goal.md, APPROVED 2027-01-01; hostage decisions H159-H172. The later decision wins over H1-H158 (here: H121, and
+the fixed hostage start positions that H122, H141, H142, H148, H157 and H158 read).
+Depends on: 73 (P15cx.5, the whole P15cx batch merged: its bot code reads the hostage start positions).
+Single-player / multiplayer: multiplayer only (single-player has no hostages, H3, unchanged).
+Ghost: on a cs_ hostage map the ghosts are the Rebels; the Rebel band binds them; Special Force start at the far spawn as in Default.
+Worktree: built in its own git worktree with its own dist; never the human's checkout or dist\x64.
+Evidence (human wants speed): test build (TF_EXPECT_KIND=test), TF_LOADOUT_DIR set to a scratch folder, run.bat 1600x900, no mouse capture;
+about 3 rounds on one or two cs_ maps with bots; the full set of maps is task 75.
+
+User story: As a Special Force player I start at the far spawn with the hostages scattered a short walk away, at new places every round; as a
+Rebel I start in my band near the zones and must find them, so the hostage round is never decided by a known hostage spot.
+
+Decisions (details in goal.md)
+- H161 In a hostage round Special Force always start at info_player_deathmatch (replaces H121's 60 m rule); a map with no
+  info_player_deathmatch uses info_player_start (H170). Log per map load: TFHOSTAGE spawns swap=1 why=always|no-far-spawn.
+- H159 / H160 Every round each hostage starts at its own random point whose walking route to the nearest Special Force spawn point in use is
+  10 to 25 m.
+- H163 Two hostages at least 5 m apart (straight line).
+- H164 Never inside a zone; hostage route to the nearest zone at least 40 m, straight line at least 25 m.
+- H165 On the floor, hull free, at least 1.5 m from every spawn point in use, on ground a hostage can walk (no ladder, water, no-hostage mark),
+  with a hostage route to at least one zone; random facing.
+- H166 Order each round: Special Force spawn set (fixed), then the hostages, then the Rebel points of the H122 band filtered for this round
+  (at least 20 m from every hostage, no line of sight to any hostage). The hostage draw skips a candidate that would leave fewer than 8 Rebel
+  points while another candidate exists. With fewer than 8 Rebel points the line-of-sight limit is dropped first, then the H122 relax steps;
+  the 20 m from every hostage is never relaxed (H122 last resort only).
+- H167 Hostage relax steps, only for the hostages the stricter step could not place: 0 band 10-25 m, spacing 5 m, zone route 40 m; 1 spacing
+  3 m; 2 band 8-35 m; 3 band 5-50 m, zone route 30 m and straight line 20 m; 4 the mapper's own unused hostage spots. Never in a zone.
+- H168 Candidates generated at map load from the navigation source tf_nav_source::Choose picks (waypoints always win) and saved as a hostage
+  section of maps/<map>.hostage-spawns.cfg, file version 3 (v2 regenerated; stale on map, zones, Special Force spawn set or navigation
+  change). A hand-recorded file is never rewritten (its hostage points used, else generated candidates in memory). Positions drawn anew
+  every round.
+- H169 No navigation (or a mesh still building): the mapper's spots that round (why=no-nav); the draw from the first round after it is ready.
+- H171 Every bot rule that reads "the hostage start positions" (Rebel hunters' KnownGroups, the 15 m keep-away of Rebel and ghost ambush spots,
+  the ghost "hostage spawn area", the H148 measure) reads this round's drawn positions at round start. The H158 route record is kept per
+  hostage area (Special Force spawn area to each zone), so the experience carries over rounds; a record saved before this change is
+  discarded once as stale. H141's unswapped spawn-to-hostage routes no longer occur.
+- H172 Logs: TFHOSTAGE place (per hostage per round: index, position, step, route to nearest Special Force spawn, route to nearest zone),
+  TFHOSTAGE place-summary (per round: count per step, Rebel points left after the hostage filter, line-of-sight limit dropped or not).
+  Test-build tools to list, draw and re-draw the hostage places and regenerate the candidates.
+
+Acceptance criteria
+- AC1 Pure rules with self-tests: the Special Force spawn class (always far, no-far-spawn fallback); each hostage limit at its edge (band 10 /
+  25 m, spacing 5 m, zone route 40 m, straight line 25 m, 1.5 m from spawn points, in a zone refused); every relax step and its choice; the
+  draw order and the "keep 8 Rebel points" skip; the Rebel filter (20 m, line of sight dropped first, 20 m never relaxed); file header v3 and
+  its stale reasons; two draws with different seeds give different positions. The existing spawn self-tests that pinned H121 are changed and
+  listed with H161.
+- AC2 In game (test build, 1-2 cs_ maps, about 3 rounds, bots): every round the hostages stand at new positions; every TFHOSTAGE place line
+  inside the limits of its step; no two hostages within 5 m at step 0; no hostage in or within the zone limits; every Special Force start at
+  info_player_deathmatch; every Rebel start inside its band, at least 20 m from every hostage of that round, and (when the summary says the
+  limit held) with no line of sight to one; screenshots of the scattered hostages seen from a Special Force start and the draw overlay.
+- AC3 The P15cx bot logs show this round's positions in use (Rebel hunt targets and ambush keep-away measured from them, no ghost going to the
+  round's hostage area, the route record reloaded across rounds and maps).
+- AC4 A map with no hostage keeps today's spawns; other game plays and single-player unchanged; the mapper-spot fallback shown once (with the
+  test-build tool or a map without navigation).
+- AC5 The navigation rule holds: TestNavSourcePriority passes and the waypoints-win case is in the evidence (candidates generated from a .pwf).
+
+Edge cases
+- Fewer candidate points than hostages: the relax steps, then the mapper spots; never two hostages on one spot (a spot already used is
+  skipped; a hostage that still cannot be placed stands at its own mapper spot, logged).
+- A hostage candidate blocked at round start (a player or body standing on it): the next candidate.
+- A late joiner, a team change or a spectator joining does not move the hostages; positions change only at a round start.
+- The map changes zones or spawns (a different version): the file is regenerated (generated files only).
+- Very small maps (cs_ maps whose far spawn is near a zone): the steps relax; the log names the step; never inside a zone.
+
+Out of scope
+- New bot behaviour beyond reading the new positions; win rules, control, zone run, minimap; single-player; the documents (task 75).
