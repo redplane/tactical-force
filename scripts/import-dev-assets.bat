@@ -50,12 +50,13 @@ rem   TF_SCOUT_SOUND_DIR the Scout sound pack's sound\weapons folder (holds scou
 rem   TF_DEAGLE_SOUND_DIR the Desert Eagle sound download's sound\weapons folder (holds deagle-1.wav, Draw.wav, slideforward.wav, clipout.wav, Clipthrow.wav, clipin.wav; P15ay.1; read as data only). Default: %USERPROFILE%\Downloads\mills_deagle_iiopn_anims\sound\weapons
 rem   TF_UMP45_SOUND_DIR the UMP-45 sound download's sound\weapons\ump45 folder (holds ump45-1.wav, ump45_clipout.wav, ump45_clipin.wav, ump45_boltpull.wav, ump45_boltslap.wav; P15bf.1; read as data only). Default: %USERPROFILE%\Downloads\acogump\sound\weapons\ump45
 rem   TF_FIVESEVEN_SOUND_DIR the Five-seveN sound download's sound\weapons\fiveseven folder (holds fiveseven-1.wav, fiveseven_magout.wav, fiveseven_magin.wav, fiveseven_maghit.wav, fiveseven_sliderelease.wav; P15bl.1; read as data only). Default: %USERPROFILE%\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons\fiveseven
+rem   TF_AR10T_SOUND_DIR the "New AR10(T) animations" download's sound\weapons\AR10 folder (cloth.wav, clipout.wav, cliptap.wav, clipin1.wav, back.wav, forward.wav; P15df.2, the new AR-10 model's six sounds). Default: %USERPROFILE%\Downloads\new_ar10_t_animations\New AR10(T) animations\sound\weapons\AR10
 rem   TF_GALIL_SOUND_DIR the ACE 23 Galil download's sound\weapons\galil folder (holds galil-1.wav, Boltpull.wav, Clipout.wav, Clipin.wav; P15br.1, supersedes the P15ay.2 z7_galil_mar_1 sounds; read as data only). Default: %USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil
 rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-1.wav, mp5_boltpull.wav, mp5_boltslap.wav, mp5_clipin.wav, mp5_clipout.wav, mp5_safety.wav; P15au.2; read as data only). Default: %USERPROFILE%\Downloads\mp5package
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...), and the pinned P228 sounds of build_p228\sound\weapons\p228 (P15ca.13). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem   TF_REBUILT_DIR  the models this project rebuilt from the human's read-only skins folder (P15db.4): mp-7\p_mp-7.mdl with the scope_mount bone the ACOG is drawn on (the Galil models carry their own since P15db.7), made by scripts\assets\p15db4_mount_bones.py. Default: %ROOT%\.tools\p15db4-models (git-ignored; never committed). A missing file prints SKIP and the plain model stays.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in the total: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 512 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 518 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -71,6 +72,7 @@ if "%TF_MP5_PACKAGE_DIR%"=="" set "TF_MP5_PACKAGE_DIR=%USERPROFILE%\Downloads\mp
 if "%TF_DEAGLE_SOUND_DIR%"=="" set "TF_DEAGLE_SOUND_DIR=%USERPROFILE%\Downloads\mills_deagle_iiopn_anims\sound\weapons"
 if "%TF_UMP45_SOUND_DIR%"=="" set "TF_UMP45_SOUND_DIR=%USERPROFILE%\Downloads\acogump\sound\weapons\ump45"
 if "%TF_FIVESEVEN_SOUND_DIR%"=="" set "TF_FIVESEVEN_SOUND_DIR=%USERPROFILE%\Downloads\cso2_fiveseven\cso2_fiveseven\sound\weapons\fiveseven"
+if "%TF_AR10T_SOUND_DIR%"=="" set "TF_AR10T_SOUND_DIR=%USERPROFILE%\Downloads\new_ar10_t_animations\New AR10(T) animations\sound\weapons\AR10"
 if "%TF_GALIL_SOUND_DIR%"=="" set "TF_GALIL_SOUND_DIR=%USERPROFILE%\Downloads\ace23-galil_mrdfps\custom\Galil\sound\weapons\galil"
 if "%TF_COLT_ADDON_DIR%"=="" set TF_COLT_ADDON_DIR=%USERPROFILE%\Downloads\colt_python_-_updated_2\Colt Python .357\cstrike
 if "%TF_AWP_ADDON_DIR%"=="" set TF_AWP_ADDON_DIR=%USERPROFILE%\Downloads\cso2_awp_on_unkn0wn_animation
@@ -377,6 +379,32 @@ goto ar10_done
 :ar10_skipped
 echo AR-10 skipped: a source is missing or differs; no AR-10 file installed
 :ar10_done
+
+rem ---- AR-10 (T) sounds (P15df.2). The new AR-10 v_ model (the human's CS:S conversion of the "New AR10(T) animations" pack, "call :skin ar-10" at the end) plays six sounds from its sequence events under
+rem weapons/ar-10/<role>_ar-10.wav: cloth, clipout, cliptap, clipin, boltpull, boltrelease. cloth.wav and cliptap.wav are 16-bit stereo and are installed as 16-bit PCM mono through :convert (a 3D sound is attenuated by distance
+rem only when it is mono; the output pins are this script's converter, which keeps the loudness, not the designer's plain average); clipout, clipin1, back and forward are plain rows. ALL-OR-NOTHING like the Galil: the 6 sources are checked (existence and SHA-256) first, only if all pass are the 6 files installed (2 converted, 4 copied).
+rem The pack's folder name holds parentheses, which break the echo lines of :check / :row inside their if-blocks: the six files are first copied (single-line commands, no block) to a plain temporary folder and read from there.
+set "D=%TEMP%\tf-ar10t-src"
+if not exist "%D%" mkdir "%D%"
+if exist "%TF_AR10T_SOUND_DIR%\cloth.wav" xcopy /y /q "%TF_AR10T_SOUND_DIR%\*.wav" "%D%\" >nul
+set M3OK=1
+call :check "%D%\cloth.wav" 3797740cb7d31295e76c1a3155591528d8b533db67b2dd0912d01562d187d3d4
+call :check "%D%\clipout.wav" c2f9c421955e1687029e370852a31bc67b450e82f8f76fa14ba05699047df6ab
+call :check "%D%\cliptap.wav" f393f25ea73174fbd8f468ad13f44cd20a681ad079b0dd9b1cb3819dfb7e47c7
+call :check "%D%\clipin1.wav" d58cd2715e42216952ea8f202ebc328112ded56e75df86d6748eba881272f5c9
+call :check "%D%\back.wav" ee2597ce3a0edf8a2a4bb3e940a24784ee82b72ba5c7f6409390d263dade3bd3
+call :check "%D%\forward.wav" 3a9baa8893076cf9d57be95560562a65c84d0b5392fa864068de45e8d4a1d08b
+if not "!M3OK!"=="1" goto ar10t_skipped
+call :convert "%D%\cloth.wav" "sound\weapons\ar-10\cloth_ar-10.wav" 3797740cb7d31295e76c1a3155591528d8b533db67b2dd0912d01562d187d3d4 927d62a9034adaa480ab56380115a73132bddc2ebe74ff825b4f224e8e16edeb
+call :row "%D%\clipout.wav" "sound\weapons\ar-10\clipout_ar-10.wav" c2f9c421955e1687029e370852a31bc67b450e82f8f76fa14ba05699047df6ab
+call :convert "%D%\cliptap.wav" "sound\weapons\ar-10\cliptap_ar-10.wav" f393f25ea73174fbd8f468ad13f44cd20a681ad079b0dd9b1cb3819dfb7e47c7 28348a5738f54dcc51fed07b049056bd5eb151bb89a2472a988197180f40af1c
+call :row "%D%\clipin1.wav" "sound\weapons\ar-10\clipin_ar-10.wav" d58cd2715e42216952ea8f202ebc328112ded56e75df86d6748eba881272f5c9
+call :row "%D%\back.wav" "sound\weapons\ar-10\boltpull_ar-10.wav" ee2597ce3a0edf8a2a4bb3e940a24784ee82b72ba5c7f6409390d263dade3bd3
+call :row "%D%\forward.wav" "sound\weapons\ar-10\boltrelease_ar-10.wav" 3a9baa8893076cf9d57be95560562a65c84d0b5392fa864068de45e8d4a1d08b
+goto ar10t_done
+:ar10t_skipped
+echo AR-10 ^(T^) sounds skipped: a source is missing or differs; no new AR-10 sound installed
+:ar10t_done
 
 rem ---- HK MP7 (P13b). The model download is the third-party "[CZ MP5] DarkElfa's Navy Seal Tactical HK MP-7 PDW" (a TMP-based MP-7 compiled to replace the Condition Zero MP5;
 rem credits.txt names its authors; no licence: personal use, dev install only, never committed or copied). The fire sound (MP7-1.wav from Counter Strike RED TFM_WPN, P13f), the dry-fire click, the select
@@ -1482,7 +1510,7 @@ call :row "%HS%\hretreat\sorry1.wav" "sound\hostage\hretreat\sorry1.wav" 50be6c2
 call :row "%HS%\hretreat\sorry2.wav" "sound\hostage\hretreat\sorry2.wav" a5ae9d6a4bc54454fa3c7f2c8f4920f2b71ff3b3441f30430cfaad493bb43c42
 call :row "%HS%\hretreat\sorry3.wav" "sound\hostage\hretreat\sorry3.wav" b505fd1508a7b55bdea8800ab891f0f46bd2c84f5007fd4698e2a0f8c2de16ed
 
-echo import-dev-assets: %COPIED% of 512 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 518 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
