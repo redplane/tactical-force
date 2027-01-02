@@ -55,7 +55,7 @@ rem   TF_MP5_PACKAGE_DIR the MP5 sound download folder (holds sound\weapons\mp5-
 rem   TF_SKINS_DIR    the human's re-authored weapon models: build_<code>\v_<code>.mdl and p_<code>.mdl (P15p), and the sounds named by "call :skinsound" lines (raw\<code>\sound\...), and the pinned P228 sounds of build_p228\sound\weapons\p228 (P15ca.13). Default: D:\big-projects\tactical-force\skins. Read-only for us.
 rem   TF_REBUILT_DIR  the models this project rebuilt from the human's read-only skins folder (P15db.4): mp-7\p_mp-7.mdl with the scope_mount bone the ACOG is drawn on (the Galil models carry their own since P15db.7), made by scripts\assets\p15db4_mount_bones.py. Default: %ROOT%\.tools\p15db4-models (git-ignored; never committed). A missing file prints SKIP and the plain model stays.
 rem The Condition Zero maps with a SyPB waypoint (P15by.1, 41 maps: every CZ map of %TF_CZ_ROOT%\cstrike\maps that has Waypoints\<map>.pwf in SyPB_Waypoint at the commit pinned in scripts\assets\cz-maps.tsv, except as_oilrig and de_dust2_cz, which keep their blocks) are a MANIFEST block, not counted in the total: scripts\assets\cz_maps.py installs each map all-or-nothing (bsp, pwf, WADs, sky, models, sprites, sounds), never over an existing file, and prints its own totals. Its exit codes 6 / 7 / 5 / 8 set the mismatch / missing flags here.
-rem Exit codes: 0 all 514 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
+rem Exit codes: 0 all 512 files copied; 1 usage; 6 a file had a hash mismatch (skipped); 7 a source file is missing (skipped). The CSDM spawn file of de_dust2_cz (1 file, P15bk.1) is a plain row; the other CSDM spawn files are a bulk copy (never overwriting, at most 64 KiB each), not pinned and not counted in 377 (P15bk.1, D14). The bomb notification (1 file, P15g) is a plain row. The kill mark images (16, P15ca.6, NORMAL set of the TFM_EffectKiller plugin) are all-or-nothing. The zombie files (22: the model, 13 ZP sounds, 8 knife sounds) are plain rows, each on its own. The Zombie round files (23, P15ci.3: 10 countdown sounds, 4 infected cries, 5 appear sounds, 2 win sounds, 2 winner images) are plain rows too. The knife files (11: 9 Counter-Strike sounds and 2 HUD cells, P15as) are plain rows too; its models come from the skins folder ("call :skin knife"). The ballistic shield files (2 HUD cells of the Counter-Strike shield, P15az.5, and the metal ricochet of a stopped hit, P15az.6) are plain rows too; its models come from the skins folder ("call :skin ballistic-shield"). The M3 files (12), the FAMAS files (13) the AUG A2 files (13) the AR-10 files (11) the MP7 files (13) the MP5 files (10) the TMP files (7, P15aw) the Desert Eagle files (13, P15ay.1) the Galil files (7, P15ay.2) the UMP-45 files (8, P15bf.1), the Five-seveN files (8, P15bl.1) the P90 files (14) the XM1014 files (9), the Serbu files (6, P15ca.9), the 9 mm ammo files (4, P15bw.1) the Glock 18 files (8, P15bw.1), the Beretta M9 files (9, P15ca.8), the P228 files (13, P15ca.13: 9 weapon files and 4 .357 SIG ammo files), the SG 552 files (7), the M4A1 files (10), the Scout files (12), the AK-47 files (13), the Dragunov files (15) and the C4 files (15) are each all-or-nothing, as are the de_dust2_cz map files (13; the waypoint and decals.wad are separate units) and the as_oilrig map files (10, P15ba.1; the VIP model and the waypoint are separate plain rows).
 setlocal EnableDelayedExpansion
 set ARCH=%1
 if "%ARCH%"=="" set ARCH=x64
@@ -121,9 +121,9 @@ set CS=%CS_ROOT%\cstrike
 set AMMO=%HL_ROOT%\valve\models
 if not exist "%AMMO%\w_9mmclip.mdl" set AMMO=%CS_ROOT%\valve\models
 
-call :row "%A%\Models\v_p228.mdl" "models\weapons\hk-usp\v_hk-usp.mdl" e6733ec53ed5e5ff1c7d926ffabaab783e867295c72a7782d1149a00895b8f68
-call :row "%A%\Models\p_p228.mdl" "models\weapons\hk-usp\p_hk-usp.mdl" 17860df959a08b88d23ab5f7453214a8b0e5ec9c35b4b9c69e6b51f781186a13
-rem the five sounds are played by the addon model itself, from this baked path
+rem P15de.1 (2027-01-02): the addon's HK USP models (v_p228.mdl / p_p228.mdl) are no longer installed: the skins folder supplies both ("call :skin hk-usp" below),
+rem so a run that stops early or reads another TF_SKINS_DIR can no longer leave the old addon v_hk-usp.mdl. The addon's sounds and the Counter-Strike sprites stay.
+rem the five sounds were played by the addon model itself, from this baked path
 call :row "%U%\clipin.wav" "sound\weapons\CustomOffensive\usp_compact\clipin.wav" 1ac308714470746ccaee9010701c4f9dddfc3466d34498c3b5779dc83e48b732
 call :row "%U%\clipout.wav" "sound\weapons\CustomOffensive\usp_compact\clipout.wav" 867bca580935fe1f66e785a70c7ae94471dbfef07b79db20148234f7585eca67
 call :row "%U%\draw.wav" "sound\weapons\CustomOffensive\usp_compact\draw.wav" 1c275ebae5b11433df78cbbaedf5c4b274bb0a66be4261395317b2ec67c6ab0a
@@ -1317,6 +1317,7 @@ rem P15az.6: the metal ricochet played where the shield stops a hit (the Counter
 call :row "%CS%\sound\weapons\ric_metal-1.wav" "sound\weapons\ballistic-shield\hit_ballistic-shield.wav" e1fb440e88fac0680be54c5a8e82feaadeebbccdfaa3691f58bc454160093593
 
 rem P15p: the human's new right-handed models (the skins folder), AFTER every pinned row so they replace the old downloads' models. One line per weapon.
+rem P15de.1: the HK USP's only model source (no addon model row any more)
 call :skin hk-usp
 rem P15q, P15bw.1: the Glock 18 (replaces the Glock 17) and the SG 552; the skins folder keeps its own names (build_glock18\v_glock18.mdl, build_sg552\v_sg552.mdl), the install uses the codes glock-18 and sg-552
 call :skin glock-18 glock18
@@ -1384,6 +1385,10 @@ rem hand-copied models\weapons\attachments\ folder of the first ACOG trials is r
 rem scripts\assets\p15db4_mount_bones.py from copies of the sources; nothing is written into the skins folder), AFTER the skin rows above so they replace the plain models.
 call :skinas "%TF_SKINS_DIR%\build_acog\acog.mdl" "models\weapons\acog\v_acog.mdl"
 call :skinas "%TF_SKINS_DIR%\build_acog\p_acog.mdl" "models\weapons\acog\p_acog.mdl"
+rem 2027-01-02 (P15de.1): the 8x scope, the Scout's old scope taken off its models by the designer (build_8x_scope\8x_scope.mdl is the view model, v_scout size; p_8x_scope.mdl the
+rem player model, x0.5406; read-only for us), installed as models\weapons\8x_scope\{v,p}_8x_scope.mdl. The AUG A3 and Scout models without their scopes come from the plain skin rows above.
+call :skinas "%TF_SKINS_DIR%\build_8x_scope\8x_scope.mdl" "models\weapons\8x_scope\v_8x_scope.mdl"
+call :skinas "%TF_SKINS_DIR%\build_8x_scope\p_8x_scope.mdl" "models\weapons\8x_scope\p_8x_scope.mdl"
 if exist "%DST%\models\weapons\attachments" rd /s /q "%DST%\models\weapons\attachments"
 call :skinas "%TF_REBUILT_DIR%\mp-7\p_mp-7.mdl" "models\weapons\mp-7\p_mp-7.mdl"
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
@@ -1473,7 +1478,7 @@ call :row "%HS%\hretreat\sorry1.wav" "sound\hostage\hretreat\sorry1.wav" 50be6c2
 call :row "%HS%\hretreat\sorry2.wav" "sound\hostage\hretreat\sorry2.wav" a5ae9d6a4bc54454fa3c7f2c8f4920f2b71ff3b3441f30430cfaad493bb43c42
 call :row "%HS%\hretreat\sorry3.wav" "sound\hostage\hretreat\sorry3.wav" b505fd1508a7b55bdea8800ab891f0f46bd2c84f5007fd4698e2a0f8c2de16ed
 
-echo import-dev-assets: %COPIED% of 514 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
+echo import-dev-assets: %COPIED% of 512 files copied to %DST% ^(the CZ maps above are counted on their own lines^)
 if %MISSING% neq 0 exit /b 7
 if %MISMATCH% neq 0 exit /b 6
 exit /b 0
