@@ -27,7 +27,7 @@ Every scope becomes an attachment. The AUG A3 and the Scout lose their built-in 
 ## Readings taken with their default (coordinator, 2027-01-02; the human may object, not blocking)
 
 - **R1 "ACOG behaves as the current":** the ACOG zoom is exactly today's (the AUG A3 row: FOV 55, its overlay and sound). Since the AUG loses its own scope row, the ACOG row becomes the ACOG item's own scope row, not "like the AUG". The values stay byte-identical; the AUG A3's scope sprite and zoom sound stay as the ACOG's assets.
-- **R2 "8x behaves like the Scout's":** the 8x item's row = today's Scout row (FOV 40, the Scout reticle `scope_scout`, the Scout zoom sound, view model hidden, blur). On the bolt-action rifles (Scout, AWP) it keeps the Scout's drop-and-resume after a shot. On every other gun there is no resume: the zoom stays on while firing (answer Q3 generalised).
+- **R2 "8x behaves like the Scout's"** (**corrected by the human 2027-01-02, task 108 P15de.2:** "I dont see awp behaves like scout. It kept zoom after a shot and pull the bolt": on the AWP and the Scout a zoomed shot drops the zoom and it returns after the bolt with **either** optic, the ACOG as well as the 8x; every other gun keeps the zoom while firing): the 8x item's row = today's Scout row (FOV 40, the Scout reticle `scope_scout`, the Scout zoom sound, view model hidden, blur). On the bolt-action rifles (Scout, AWP) it keeps the Scout's drop-and-resume after a shot. On every other gun there is no resume: the zoom stays on while firing (answer Q3 generalised).
 - **R3 Accuracy:** a Scout with the 8x is exactly today's scoped Scout (tiers, settle). A bare Scout uses today's unscoped Scout tier. A Scout with the ACOG zoomed uses the scoped Scout tier (the tier follows the zoom, like the AWP). The AWP with the 8x uses the AWP's zoomed tier (85 %), like its ACOG. On every other gun either optic leaves accuracy exactly as the ACOG does today (the firing mode picks it; the AUG A3 keeps its CS AUG accuracy).
 - **R4** A bare AUG A3 or Scout: the right button does nothing, and the hip crosshair shows (the P15dd.1 rule). The zoomed speed rule is 0.85 x with the walk floor (P15dd.2), for both optics.
 - **R5** Existing saved loadouts with an AUG A3 or a Scout load bare (no scope), with no migration (the P15dd.3 R3 precedent). Both optics cost 0 loadout points.
@@ -70,6 +70,8 @@ No other question is open.
 | # | Task | Depends on |
 |---|---|---|
 | 107 | P15de.1 The 8x scope, and the AUG A3 and the Scout without built-in scopes (models, attachment table, zoom, accuracy, weight, drawing and fit, bots, Gun game, the import script and its HK USP fix, documents, acceptance) | none (P15dd merged) |
+
+| 108 | P15de.2 The bolt actions drop and resume the zoom with either optic (the human's follow-up) | 107 |
 
 One task: the human asked for one PrimeXT PR and one hl PR; the work is one rule change (every scope is an attachment) touching the same files.
 

@@ -1,0 +1,22 @@
+P15de.2: The bolt actions drop and resume the zoom with either optic (Must)
+
+Feature: F89 (P15de.2) in features.md, section P15de.
+Source: the human's follow-up 2027-01-02, verbatim: "I dont see awp behaves like scout. It kept zoom after a shot and pull the bolt". It corrects the
+P15de.1 reading R2 (only the 8x dropped the zoom on a bolt action). Recorded in scope-attachments-p15de/goal.md.
+Depends on: 107 (P15de.1, merged).
+Single-player / multiplayer: both (the same weapon code; client prediction and server agree).
+
+User story: As a player, I want the AWP and the Scout to leave the scope while the bolt is worked and come back to it afterwards, whichever optic
+they carry, like the old scoped Scout.
+
+Acceptance criteria
+- AC1 AWP + ACOG, AWP + 8x, Scout + ACOG, Scout + 8x: a shot fired while zoomed drops the zoom (FOV 0, the view model and the bolt shown); the zoom
+  (the optic's FOV: 55 ACOG, 40 8x) comes back when the bolt cycle is over; a reload, a holster or a right-button toggle cancels the pending return.
+- AC2 Every other gun, the AUG A3 included, keeps the zoom while firing with either optic (an AUG A3 + 8x full-auto burst stays at FOV 40).
+- AC3 Accuracy tiers, FOVs, overlays, weights and speeds unchanged.
+- AC4 Self-tests updated (the checks that pinned "the ACOG keeps the zoom on the Scout / AWP") and passing; TACTICAL_FORCE.md and the CLAUDE.md
+  wording (convention-changes.patch, not applied) updated.
+- AC5 Evidence in game: the four bolt-action cases zoomed -> shot -> unzoomed during the bolt -> zoomed again, and the AUG A3 + 8x regression; a short
+  captioned MP4 of the five cases.
+
+Out of scope: the AR-10 and Dragunov (own rows, unchanged); NPCs.

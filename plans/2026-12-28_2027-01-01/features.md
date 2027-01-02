@@ -1580,3 +1580,10 @@ behaviour; bots, Gun game and the per-map pool multiplayer only.
 ### Open questions (P15de)
 
 None: Q1-Q4 answered by the human 2027-01-02; readings R1-R8 taken with their defaults.
+
+### F89 (P15de.2) The bolt actions drop and resume the zoom with either optic - Must (human follow-up 2027-01-02) - DONE: task 108
+
+- **User story:** As a player, I want the AWP and the Scout to leave the scope while the bolt is worked and come back to it afterwards, with the ACOG as
+  well as the 8x ("I dont see awp behaves like scout. It kept zoom after a shot and pull the bolt").
+- **Acceptance (summary):** the four bolt-action cases drop and resume; every other gun keeps the zoom while firing (the AUG A3 + 8x full-auto);
+  nothing else changes.
