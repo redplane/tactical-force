@@ -1,0 +1,31 @@
+P15dd.1: A dynamic crosshair on every gun when not zoomed (Must)
+
+Feature: F84 (P15dd.1) in features.md, section P15dd.
+Source: awp-acog-crosshair-p15dd/goal.md, APPROVED by the human 2027-01-02 (D1, D10, Q3, R4, R5).
+Depends on: none (can run in parallel with 104).
+Single-player / multiplayer: both, the same.
+
+User story: As a player, I want every gun to show the dynamic crosshair when it is not zoomed, the sniper rifles too, so that I aim every gun
+the same way; zoomed, I see the scope reticle as today.
+
+Acceptance criteria
+- AC1 Given a player holding the AWP, Scout, AR-10 or Dragunov not zoomed, when he looks at the screen, then the dynamic crosshair is drawn
+  (today none), in single-player and in multiplayer.
+- AC2 Given those guns, then the crosshair's size follows the gun's real current spread by the same dynamic rule as every other gun (it opens
+  when he moves, jumps or fires and closes as the gun settles), with no per-weapon tuning (R4).
+- AC3 Given a gun with a built-in scope (Scout, AR-10, Dragunov, AUG A3) or an ACOG gun, when he zooms, then the crosshair is hidden and the
+  reticle / overlay is shown as today; when he unzooms (right button, reload, holster, death), the crosshair comes back (D10).
+- AC4 Given the AUG A3, the ACOG guns, pistols, SMGs, shotguns, rifles, the knife and the grenades, then their crosshair is unchanged.
+- AC5 Given the ballistic shield or the C4 in hand, then no crosshair is drawn, as today (Q3: "No").
+- AC6 Given a first-person spectator (and the kill cam where a crosshair is shown today), then the spectated player's weapon follows the same
+  rule.
+- AC7 The self-tests that pinned "snipers have no hip crosshair" are updated to the new rule and pass; a self-test pins that every gun shows
+  the crosshair unzoomed and the shield and the C4 show none.
+
+Edge cases
+- Switching from a zoomed sniper to another gun and back: the crosshair is shown unzoomed on both, never stuck hidden.
+- A flashed player: the crosshair behaves as for every other gun today.
+- The AWP in this task still has today's built-in scope (task 105 removes it): zoomed it shows the reticle, unzoomed the crosshair.
+
+Out of scope
+- Crosshair style or size settings; the scope reticles themselves; the AWP scope removal (105); the zoomed speed (104).
