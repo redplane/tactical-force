@@ -1389,6 +1389,10 @@ rem 2027-01-02 (P15de.1): the 8x scope, the Scout's old scope taken off its mode
 rem player model, x0.5406; read-only for us), installed as models\weapons\8x_scope\{v,p}_8x_scope.mdl. The AUG A3 and Scout models without their scopes come from the plain skin rows above.
 call :skinas "%TF_SKINS_DIR%\build_8x_scope\8x_scope.mdl" "models\weapons\8x_scope\v_8x_scope.mdl"
 call :skinas "%TF_SKINS_DIR%\build_8x_scope\p_8x_scope.mdl" "models\weapons\8x_scope\p_8x_scope.mdl"
+rem 2027-01-02 (P15df.1): the 16x scope, made by the designer from the old AR-10 scope (build_16x_scope\16x_scope.mdl is the view model, p_16x_scope.mdl the player model, true scale, root bone scope_mount),
+rem installed as models\weapons\16x_scope\{v,p}_16x_scope.mdl. Its reticle and click are the AR-10 block's scope_ar-10.spr and zoom_ar-10.wav.
+call :skinas "%TF_SKINS_DIR%\build_16x_scope\16x_scope.mdl" "models\weapons\16x_scope\v_16x_scope.mdl"
+call :skinas "%TF_SKINS_DIR%\build_16x_scope\p_16x_scope.mdl" "models\weapons\16x_scope\p_16x_scope.mdl"
 if exist "%DST%\models\weapons\attachments" rd /s /q "%DST%\models\weapons\attachments"
 call :skinas "%TF_REBUILT_DIR%\mp-7\p_mp-7.mdl" "models\weapons\mp-7\p_mp-7.mdl"
 rem The human's HK USP sounds (TF_SKINS_DIR\raw\hk-usp\sound\weapons): the fire sound replaces the Counter-Strike usp_unsil-1 row above, and the five sounds
